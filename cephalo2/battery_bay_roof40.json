@@ -1,0 +1,271 @@
+{
+ "assumptions": {
+  "brick": {
+   "dims": [
+    155.0,
+    50.0,
+    45.0
+   ],
+   "Ah": 5.0,
+   "Wh": 111.0,
+   "kg": 0.76
+  },
+  "fill": 0.85,
+  "R_per_5Ah_ohm": 0.019,
+  "clearance_mm": 1.5,
+  "roof_raise_mm": 40.0,
+  "basis": "cephalo2-baseline.md 14.81 kg, 2 x 0.81 kg packs at z 50; hand3 low 21.48 N; rotor 54.8 N"
+ },
+ "bays": {
+  "sector45": {
+   "az": 45.0,
+   "w": 48.0,
+   "r": [
+    55.0,
+    85.5
+   ],
+   "z": [
+    83.5,
+    159.5
+   ],
+   "vol_cm3": 111.26,
+   "Ah": 1.36,
+   "kg": 0.21,
+   "z_mid": 121.5
+  },
+  "sector135": {
+   "az": 135.0,
+   "w": 48.0,
+   "r": [
+    55.0,
+    85.5
+   ],
+   "z": [
+    83.5,
+    159.5
+   ],
+   "vol_cm3": 111.26,
+   "Ah": 1.36,
+   "kg": 0.21,
+   "z_mid": 121.5
+  },
+  "sector225": {
+   "az": 225.0,
+   "w": 55.0,
+   "r": [
+    65.0,
+    84.5
+   ],
+   "z": [
+    133.5,
+    159.5
+   ],
+   "vol_cm3": 27.89,
+   "Ah": 0.34,
+   "kg": 0.05,
+   "z_mid": 146.5
+  },
+  "sector315": {
+   "az": 315.0,
+   "w": 48.0,
+   "r": [
+    55.0,
+    85.5
+   ],
+   "z": [
+    126.5,
+    159.5
+   ],
+   "vol_cm3": 48.31,
+   "Ah": 0.59,
+   "kg": 0.09,
+   "z_mid": 143.0
+  },
+  "core": {
+   "square": 60.0,
+   "z": [
+    40.5,
+    191.5
+   ],
+   "box": [
+    -30.0,
+    30.0,
+    -30.0,
+    30.0,
+    40.5,
+    191.5
+   ],
+   "vol_cm3": 543.6,
+   "Ah": 6.62,
+   "kg": 1.01,
+   "z_mid": 116.0
+  },
+  "roof": {
+   "square": 116.0,
+   "z": [
+    219.5,
+    260.9
+   ],
+   "box": [
+    -58.0,
+    58.0,
+    -58.0,
+    58.0,
+    219.5,
+    260.9
+   ],
+   "vol_cm3": 557.08,
+   "Ah": 6.79,
+   "kg": 1.03,
+   "z_mid": 240.2
+  }
+ },
+ "fit": {
+  "sector45": "clear",
+  "sector135": "clear",
+  "sector225": "clear",
+  "sector315": "clear",
+  "core": "clear",
+  "roof": "clear"
+ },
+ "configs": {
+  "today: 2 x 6S 5000 bricks (z 50, packaging unsolved)": {
+   "packs_kg": 1.62,
+   "roof_shell_kg": 0.0,
+   "Ah": 10.0,
+   "Wh": 222.0,
+   "robot_kg": 14.81,
+   "pack_com_z_mm": 50.0,
+   "robot_com_up_mm": -0.0,
+   "tip_over_deg": 25.6,
+   "hover_min": 2.3,
+   "full": {
+    "V": 20.51,
+    "A": 494,
+    "tw": 1.385
+   },
+   "half": {
+    "V": 18.47,
+    "A": 481,
+    "tw": 1.184
+   },
+   "ideal_tw": 1.56,
+   "R_mohm": 9.5
+  },
+  "core only": {
+   "packs_kg": 1.007,
+   "roof_shell_kg": 0.0,
+   "Ah": 6.62,
+   "Wh": 147.0,
+   "robot_kg": 14.2,
+   "pack_com_z_mm": 116.0,
+   "robot_com_up_mm": 9.9,
+   "tip_over_deg": 25.0,
+   "hover_min": 1.5,
+   "full": {
+    "V": 18.32,
+    "A": 480,
+    "tw": 1.22
+   },
+   "half": {
+    "V": 16.33,
+    "A": 468,
+    "tw": 1.026
+   },
+   "ideal_tw": 1.627,
+   "R_mohm": 14.3
+  },
+  "core + 2 open sectors": {
+   "packs_kg": 1.419,
+   "roof_shell_kg": 0.0,
+   "Ah": 9.34,
+   "Wh": 207.0,
+   "robot_kg": 14.61,
+   "pack_com_z_mm": 117.6,
+   "robot_com_up_mm": 8.2,
+   "tip_over_deg": 25.1,
+   "hover_min": 2.2,
+   "full": {
+    "V": 20.2,
+    "A": 492,
+    "tw": 1.372
+   },
+   "half": {
+    "V": 18.17,
+    "A": 479,
+    "tw": 1.171
+   },
+   "ideal_tw": 1.581,
+   "R_mohm": 10.2
+  },
+  "core + all 4 sectors": {
+   "packs_kg": 1.56,
+   "roof_shell_kg": 0.0,
+   "Ah": 10.26,
+   "Wh": 228.0,
+   "robot_kg": 14.75,
+   "pack_com_z_mm": 120.0,
+   "robot_com_up_mm": 7.9,
+   "tip_over_deg": 25.1,
+   "hover_min": 2.4,
+   "full": {
+    "V": 20.62,
+    "A": 495,
+    "tw": 1.402
+   },
+   "half": {
+    "V": 18.58,
+    "A": 482,
+    "tw": 1.2
+   },
+   "ideal_tw": 1.566,
+   "R_mohm": 9.3
+  },
+  "core + 2 open sectors + roof (+40 mm)": {
+   "packs_kg": 2.451,
+   "roof_shell_kg": 0.066,
+   "Ah": 16.13,
+   "Wh": 358.0,
+   "robot_kg": 15.71,
+   "pack_com_z_mm": 169.2,
+   "robot_com_up_mm": 12.5,
+   "tip_over_deg": 24.9,
+   "hover_min": 3.7,
+   "full": {
+    "V": 22.22,
+    "A": 505,
+    "tw": 1.473
+   },
+   "half": {
+    "V": 20.14,
+    "A": 492,
+    "tw": 1.271
+   },
+   "ideal_tw": 1.471,
+   "R_mohm": 5.9
+  },
+  "core + all 4 sectors + roof (+40 mm)": {
+   "packs_kg": 2.592,
+   "roof_shell_kg": 0.066,
+   "Ah": 17.05,
+   "Wh": 379.0,
+   "robot_kg": 15.85,
+   "pack_com_z_mm": 167.9,
+   "robot_com_up_mm": 12.2,
+   "tip_over_deg": 24.9,
+   "hover_min": 4.0,
+   "full": {
+    "V": 22.38,
+    "A": 506,
+    "tw": 1.476
+   },
+   "half": {
+    "V": 20.3,
+    "A": 492,
+    "tw": 1.274
+   },
+   "ideal_tw": 1.458,
+   "R_mohm": 5.6
+  }
+ }
+}
