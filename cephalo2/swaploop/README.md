@@ -28,12 +28,30 @@ it is better. Log of record: the Notion page "Cephalo-2 part-swap loop (2026-12-
 |---|---|---|---|---|
 | baseline (main) | 14.810 | 1.385 / 1.162 | 2.27 | tips 68 deg |
 | `current_with_clutches.json`: harness, Ti arm screws, 100 A rotor ESC, PA6-CF links | 14.716 | 1.442 / 1.214 | 2.31 | flips (chaotic) |
-| `current.json`: + clutchless arms, MN705-S rotor motor, Ti hand screws | 13.278 | 1.673 / 1.402 | 2.71 | clean, 1.2 deg |
-| stack check: `current.json` + PR #9 packs (16.1 Ah) | 14.178 | 1.758 / 1.490 | 4.05 | clean, 1.0 deg |
+| **`current.json`** (after the hit test): the clutched build + Ti hand screws | 14.644 | 1.449 / 1.220 | 2.33 | clean, 7.1 deg |
+| `clutchless.json`: + clutchless arms, MN705-S rotor motor, Ti hand screws | 13.278 | 1.673 / 1.402 | 2.71 | clean, 1.2 deg |
+| stack check: `clutchless.json` + PR #9 packs (16.1 Ah) | 14.178 | 1.758 / 1.490 | 4.05 | clean, 1.0 deg |
 
 Reverted: STS3095 at j0 (+0.42 kg, thermal moved and rose), Micro-Fit servo leads (no net gain), MN705-S on the
 clutched build (half-charge landing flipped).
 
-Open: the clutchless arm removes all hit protection (no current program has a hit; walking loads are unchanged);
+## Hit test (program `hits` in c2fly.py, `hitcmp.py`)
+sim4's impactor (0.2 kg sphere) hits the hovering robot twice: side hit on the rim of arm 2's rotor, then a radial hit
+along arm 6 toward the body; 6 m/s (sim4's case) and 9 m/s. Peak ratios in the 0.5 s after each hit (monitor4: gear =
+gear-train load / strip limit 3 x stall est.; tip = spigot coupler bending / 5 N m target):
+
+| Build | gear side / radial, 6 m/s | tip side / radial, 6 m/s | gear, 9 m/s | tip, 9 m/s |
+|---|---|---|---|---|
+| baseline (all clutches) | 0.53 / 0.61 | 0.50 / 0.62 | 0.73 / 0.65 | 0.61 / 0.82 |
+| clutched build | 0.58 / 0.66 | 0.51 / 0.68 | 0.72 / 0.64 | 0.61 / 0.80 |
+| j5-j7 rigid | 0.74 / 0.62 | 0.99 / 1.13 | 0.82 / 1.01 | 1.51 / 2.02 |
+| only root clutch | 0.94 / 1.02 | 1.03 / 1.46 | 1.37 / 1.47 | 1.60 / 2.30 |
+| clutchless | 0.95 / 1.03 | 1.04 / 1.41 | 1.36 / 1.50 | 1.60 / 2.21 |
+
+Body tilt during the hits is the same for all (3.4-5.4 deg). The clutches halve the gear and tip-coupler peaks; without
+them a 6 m/s hit already reaches the (estimated) gear strip limit and passes the tip-coupler target. Decision: the
+clutches stay; `current.json` is the clutched build.
+
+Open: the clutch decision above (data in runs/hits/hitcmp.json);
 the MN705-S needs a wider motor well and adds ~27 % rotor torque that the sim does not model; a Cephalo-2 landing
 skill is needed before the short hop and day mission can be used as gates.
