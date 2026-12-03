@@ -1,0 +1,30 @@
+# Cephalo-2 part-swap loop (2026-12-03)
+
+A loop that flies Cephalo-2 in the full-robot sim, swaps one part at a time, flies it again and keeps the swap only if
+it is better. Log of record: the Notion page "Cephalo-2 part-swap loop (2026-12-03)" (database "Swap iterations").
+
+## Files
+- `c2fly.py`: flies **Cephalo-2** on `body4h.py`: hand3 (rev D, hub C) on all eight arms, the scabbard belly rotor in the
+  EDF slot (54.8 N ceiling at >= 22.2 V, (V/22.2)^1.5 below, 3.45 W/N^1.5), mass set to the 14.81 kg budget of
+  `cephalo2-baseline.md`, then each build's own deltas. Eight hand rotors alternate handedness.
+- `loop.py eval <build.json> <tag>`: flies liftoff (full charge), liftoff (50 %) and the 0.8 m short hop (full
+  charge) in parallel (~1 min on 4 cores) and writes `runs/<tag>/summary.json`. Static metrics: mass, full-throttle
+  T/W at full / half charge with pack sag (same model as `cephalo2_pack_sag.py` in the project files), hover time to
+  80 % from the sim's hover current. `loop.py cmp <a> <b>` compares two runs; `show.py <tags>` lists each flight.
+- `builds/*.json`: one file per candidate; `builds/current.json` is the build with every kept swap.
+- `mk.py <name> '<json patch>'`: makes a candidate from `current.json`.
+
+## Assumptions (all estimates unless noted)
+- Rotor reaction torque is not modelled, and the rotor spools while the robot stands (the real blade-leg take-off is
+  not ported). Take-off and landing are the EDF-era leg-pair skills of `body4h.py`.
+- **The 0.8 m short hop flips the robot on landing in every build**, and the liftoff at 50 % charge saturates hands 2
+  and 6 in the leg-pair waves and tips or flips. Both are the landing skill, not a part limit, and they are chaotic
+  (small changes move the tilt between 20 and 180 deg), so they are watched but not used to accept or reject swaps.
+  The gate is: liftoff at full charge clean (tilt < 25 deg) with no new monitor overloads, plus better static
+  metrics.
+
+## Result (see the Notion log for every row)
+| Build | kg | T/W full / half | hover min |
+|---|---|---|---|
+| baseline (main) | 14.810 | 1.385 / 1.162 | 2.27 |
+| with kept swaps | see `builds/current.json` and the last Notion row | | |
