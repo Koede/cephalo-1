@@ -2,6 +2,7 @@
 import os, sys, itertools, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 CASES = [(0.7, "STS3215 throughout", 9), (0.7, "STS3250 to 35 %, STS3215 beyond", 9), (0.8, "STS3215 throughout", 9), (0.8, "STS3250 to 35 %, STS3215 beyond", 7)]
 def run(a):
     (L, fit, n), hz = a
@@ -13,5 +14,5 @@ def run(a):
                 total_mass_kg=out["total_mass_kg"], tw=out["thrust_to_weight"], util_flight_max=out["util_flight_max"])
 if __name__ == "__main__":
     with Pool(4, maxtasksperchild=1) as p: rows = p.map(run, list(itertools.product(CASES, [1.0, 0.5])), chunksize=1)
-    df = pd.DataFrame(rows); df.to_csv(os.path.join(HERE, "results", "fluid_len.csv"), index=False)
+    df = pd.DataFrame(rows); df.to_csv(SP.res("fluid_len.csv"), index=False)
     pd.set_option("display.width", 250); print(df.round(3).to_string())

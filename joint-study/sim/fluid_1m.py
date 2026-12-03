@@ -3,6 +3,7 @@
 import os, sys, itertools, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 CASES = [("today", "STS3215 throughout", 7), ("today", "STS3250 to 35 %, STS3215 beyond", 7),
          ("more_thrust", "STS3215 throughout", 11), ("more_thrust", "STS3215 throughout", 13),
          ("more_thrust", "STS3250 throughout", 11), ("more_thrust", "STS3250 to 35 %, STS3215 beyond", 13)]
@@ -18,5 +19,5 @@ def run(a):
 if __name__ == "__main__":
     jobs = list(itertools.product(CASES, [0.25, 0.5]))
     with Pool(4, maxtasksperchild=1) as p: rows = p.map(run, jobs, chunksize=1)
-    df = pd.DataFrame(rows); df.to_csv(os.path.join(HERE, "results", "fluid_1m.csv"), index=False)
+    df = pd.DataFrame(rows); df.to_csv(SP.res("fluid_1m.csv"), index=False)
     pd.set_option("display.width", 250); print(df.round(3).to_string())

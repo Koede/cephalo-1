@@ -2,7 +2,8 @@
 """Compare the baseline sweep with the low-friction tendon scenario, per architecture.
   python3 compare_scenarios.py   (reads results/sweep.csv and results/sweep_tendon_optimistic.csv)"""
 import os, json, pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "results")
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
+HERE = os.path.dirname(os.path.abspath(__file__)); RES = SP.RESULTS
 ARCH = dict(local="servo in every node", graded="graded servo chain", tendon="base-box tendons",
             pushpull="push-pull rods", section="3-section tendons", hybrid="root servos + base-box tendons")
 out = {}

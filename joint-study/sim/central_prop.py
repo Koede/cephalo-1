@@ -21,7 +21,8 @@ Writes results/central_prop.json.   python3 central_prop.py
 import os, sys, math, json
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-RES = os.path.join(HERE, "results") if os.path.isdir(os.path.join(HERE, "results")) else os.path.join(HERE, "..", "results")
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
+RES = SP.RESULTS
 import numpy as np
 
 G, RHO = 9.81, 1.20

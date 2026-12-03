@@ -15,6 +15,7 @@ stub, the ears (in-plane bending where they meet the ring) and the ear bores. Wr
 import os, sys, math, json
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import config as C, bearing_loads as B
 
@@ -113,4 +114,4 @@ if __name__ == "__main__":
                   f" | stub {r['stub_bend_MPa']:5.1f} MPa  hornEar {r['horn_ear_MPa']:5.1f} idlerEar {r['idler_ear_MPa']:5.1f} bore {r['idler_bore_MPa']:4.1f}")
     json.dump(dict(loads=res, rated=rated, limits=dict(petg_along=PETG_ALONG, petg_across=PETG_ACROSS, sf=SF,
                                                       xm430_radial_ref=XM430_RADIAL, xm430_axial_ref=XM430_AXIAL)),
-              open(os.path.join(HERE, "..", "results", "joint_loads.json"), "w"), indent=1, default=float)
+              open(SP.res("joint_loads.json"), "w"), indent=1, default=float)

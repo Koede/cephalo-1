@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the self-contained preview page from results/ (python3 build_page.py OUT.html)."""
 import os, sys, json, base64, html
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "results") if os.path.isdir(os.path.join(HERE, "results")) else os.path.join(HERE, "..", "results")
+HERE = os.path.dirname(os.path.abspath(__file__)); RES = SP.RESULTS
 _vp = [os.path.join(HERE, "page", "viewer.js"), os.path.join(HERE, "..", "page", "viewer.js")]
 VIEWER = open(next(p for p in _vp if os.path.exists(p))).read()
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "cephalo-joint-study.html")
