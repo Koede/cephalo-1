@@ -1,7 +1,7 @@
 # Cephalo-3 rotor study: how the whole arm can spin as the blade, 2026-12-03
 
 Status: a comparison of four layouts, done after Forest said that in propeller mode "whole arm spins". Nothing here is
-decided. It needs two answers from Forest (end of this note) before any layout is drawn.
+decided in this study. Forest has since chosen "body stays still"; the layout drawn for it is in the last section.
 
 How it was done: four layouts were each worked out by one engineer and recomputed by an independent checker who tried
 to refute it. A final pass recomputed every disputed number on one basis, on the mockup now in `cephalo3_mockup.py`
@@ -64,3 +64,27 @@ flap actuator that works at 17 to 23 Hz; whether the arm servos survive the cent
 2. May a small propeller sit on each arm tip just to push the arm round? The arm still makes all the lift.
 3. Is about 2 minutes of hover in still indoor air enough for a first version?
 4. Is the arm the wide lens of your ball view (it can fly) or the narrow strip of the standing figure (it cannot)?
+
+## Decided after this study: the body stays still
+
+2026-12-03, Forest (decision card): in propeller mode the body stays still, so the eye does not spin and there are no
+push propellers on the arms. That rules out the layouts where the whole ball spins. The mockup now draws two rotors
+that turn against each other: the bottom cap carries arms 0 and 2 (rotor A), a band above it carries arms 1 and 3
+(rotor B), and the upper body with the eye stays still on a central mast. See `cephalo3-concept.md`.
+
+`rotor/coax_bands.py` sizes this layout from the mockup's geometry. It takes the blade as the 80 mm faired lens with
+18° fixed pitch, lets rotor B's wake reach rotor A contracted to between 0.5 and 1.0 of its area, and trims the two
+speeds so that the thrusts carry the weight and the two torques are equal. Output: `rotor/coax_bands_out.txt`.
+
+| Mass | rpm A / B | Shaft | From the pack | Hover on 60 Wh | Root pull A / B |
+|---|---|---|---|---|---|
+| 2.5 kg | 1123 / 1253 | 335 W | 465 W | 6.2 min | 1.06 / 0.89 kN |
+| 3.82 kg (bottom-up estimate) | 1388 / 1549 | 633 W | 878 W | 3.3 min | 1.62 / 1.35 kN |
+| 4.0 kg | 1420 / 1585 | 678 W | 941 W | 3.1 min | 1.70 / 1.42 kN |
+
+Rows at a wake area ratio of 0.7; from 0.5 to 1.0 the power does not change and the speeds move by up to 9 %. Tip
+speeds stay near 55 m/s. Rotor A carries about 42 % of the thrust because it works in rotor B's wake.
+
+What this changes from the findings above: the spinning-ball layouts' problem of a rotating eye is gone, and equal
+torques leave nothing to turn the body. What it does not change: the blade still has to become a lens with fixed
+pitch, hover is still about 3 minutes, take-off is still from the belly, and steering in moving air is still open.

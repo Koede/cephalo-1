@@ -14,13 +14,19 @@
    "ok": true
   },
   {
-   "check": "ball: arm against shell",
+   "check": "ball: arm against body parts",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
    "check": "ball: arm against eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "ball: body parts and eye against each other",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
@@ -38,13 +44,19 @@
    "ok": true
   },
   {
-   "check": "propeller: arm against shell",
+   "check": "propeller: arm against body parts",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
    "check": "propeller: arm against eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "propeller: body parts and eye against each other",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
@@ -62,7 +74,7 @@
    "ok": true
   },
   {
-   "check": "leg: arm against shell",
+   "check": "leg: arm against body parts",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
@@ -74,14 +86,20 @@
    "ok": true
   },
   {
+   "check": "leg: body parts and eye against each other",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
    "check": "ball: arms flush (largest arm radius - R)",
    "value": 0.0,
    "unit": "mm",
    "ok": true
   },
   {
-   "check": "ball: stowed arm to shell, smallest gap",
-   "value": 1.487,
+   "check": "ball: stowed arm to body, smallest gap",
+   "value": 1.486,
    "unit": "mm",
    "ok": true
   },
@@ -92,122 +110,272 @@
    "ok": true
   },
   {
-   "check": "body: number of pieces",
+   "check": "body: body_lower is one piece",
    "value": 1.0,
    "unit": "",
    "ok": true
   },
   {
-   "check": "body: genus (0 = no slot bridged over)",
+   "check": "body: body_lower genus (expected 0)",
    "value": 0.0,
    "unit": "",
    "ok": true
   },
   {
-   "check": "body: neighbouring slots overlap",
+   "check": "body: body_mid is one piece",
+   "value": 1.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "body: body_mid genus (expected 1)",
+   "value": 1.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "body: body_upper is one piece",
+   "value": 1.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "body: body_upper genus (expected 0)",
+   "value": 0.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "body: slots overlap each other",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, all joints together: arm against shell or eye",
+   "check": "rotor A: swept ring against the fixed body, the other rotor and its arms",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, all joints together: neighbouring segments",
+   "check": "rotor B: swept ring against the fixed body, the other rotor and its arms",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, root-end joint first: arm against shell or eye",
+   "check": "rotors: the two swept rings against each other",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, root-end joint first: neighbouring segments",
+   "check": "rotor A: root segments that stay in the slot lie within the part that carries them (share)",
+   "value": 1.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "rotor B: root segments that stay in the slot lie within the part that carries them (share)",
+   "value": 1.0,
+   "unit": "",
+   "ok": true
+  },
+  {
+   "check": "deploy A: ball -> propeller, all joints together: arm against body or eye",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, tip-end joint first: arm against shell or eye",
+   "check": "deploy A: ball -> propeller, all joints together: neighbouring segments",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> propeller, tip-end joint first: neighbouring segments",
+   "check": "deploy A: ball -> propeller, root-end joint first: arm against body or eye",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, all joints together: arm against shell or eye",
+   "check": "deploy A: ball -> propeller, root-end joint first: neighbouring segments",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, all joints together: neighbouring segments",
+   "check": "deploy A: ball -> propeller, tip-end joint first: arm against body or eye",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, root-end joint first: arm against shell or eye",
+   "check": "deploy A: ball -> propeller, tip-end joint first: neighbouring segments",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, root-end joint first: neighbouring segments",
+   "check": "deploy A: ball -> leg, all joints together: arm against body or eye",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, tip-end joint first: arm against shell or eye",
+   "check": "deploy A: ball -> leg, all joints together: neighbouring segments",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
-   "check": "deploy ball -> leg, tip-end joint first: neighbouring segments",
+   "check": "deploy A: ball -> leg, root-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy A: ball -> leg, root-end joint first: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy A: ball -> leg, tip-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy A: ball -> leg, tip-end joint first: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, all joints together: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, all joints together: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, root-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, root-end joint first: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, tip-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> propeller, tip-end joint first: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, all joints together: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, all joints together: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, root-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, root-end joint first: neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, tip-end joint first: arm against body or eye",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "deploy B: ball -> leg, tip-end joint first: neighbouring segments",
    "value": 0.0,
    "unit": "mm3",
    "ok": true
   },
   {
    "check": "leg: feet are the lowest point (lowest of all parts - lowest arm point)",
-   "value": 0.003,
+   "value": -0.005,
+   "unit": "mm",
+   "ok": true
+  },
+  {
+   "check": "leg: all feet at the same height (spread)",
+   "value": 0.0,
    "unit": "mm",
    "ok": true
   },
   {
    "check": "leg: render lift puts the feet on the ground",
-   "value": -0.01,
+   "value": 0.04,
    "unit": "mm",
    "ok": true
   },
   {
-   "check": "ball: no joint closes past the stowed curl (largest bend, deg)",
+   "check": "A ball: no joint closes past the stowed curl (largest bend, deg)",
    "value": 12.0,
    "unit": "deg",
    "ok": true
   },
   {
-   "check": "propeller: no joint closes past the stowed curl (largest bend, deg)",
+   "check": "A propeller: no joint closes past the stowed curl (largest bend, deg)",
    "value": 12.0,
    "unit": "deg",
    "ok": true
   },
   {
-   "check": "leg: no joint closes past the stowed curl (largest bend, deg)",
+   "check": "A leg: no joint closes past the stowed curl (largest bend, deg)",
    "value": 12.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B ball: no joint closes past the stowed curl (largest bend, deg)",
+   "value": 12.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B propeller: no joint closes past the stowed curl (largest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B leg: no joint closes past the stowed curl (largest bend, deg)",
+   "value": -8.0,
    "unit": "deg",
    "ok": true
   },

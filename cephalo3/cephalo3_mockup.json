@@ -10,10 +10,30 @@
   "arm_t_tip": 13.0,
   "slot_gap": 1.5,
   "wall": 2.0,
-  "prop_n_fixed": 4,
-  "leg_n_fixed": 2,
-  "leg_first_deg": 40.0,
-  "leg_turn_deg": 10.0,
+  "prop_n_fixed": 2,
+  "leg_n_fixed": 3,
+  "leg_first_deg": 55.0,
+  "leg_turn_deg": 8.0,
+  "groups": [
+   {},
+   {
+    "root_deg": 66.0,
+    "n_seg": 7,
+    "prop_n_fixed": 1,
+    "leg_n_fixed": 0
+   }
+  ],
+  "split": true,
+  "seam_margin_deg": 1.0,
+  "seam_gap_deg": 0.5,
+  "core_r": 40.0,
+  "mast_r": 10.0,
+  "mast_gap": 1.0,
+  "mast_z": [
+   -125.0,
+   45.0
+  ],
+  "prop_view_deg": 20.0,
   "eye_el": 13.0,
   "eye_w": 27.0,
   "eye_h": 50.0,
@@ -24,95 +44,171 @@
  "arm_length_mm": 313.6,
  "arm_length_over_R": 2.09,
  "ball_diameter_mm": 300.0,
- "root_ring_radius_mm": 75.0,
- "root_ring_z_mm": -129.9,
  "tip_from_top_pole_deg": 30.0,
  "ball_max_radius_minus_R_mm": 0.0,
- "propeller_exit_phi_deg": 78.0,
- "propeller_blade_root_radius_mm": 146.7,
- "propeller_blade_tip_radius_mm": 335.3,
- "propeller_diameter_mm": 670.6,
- "propeller_blade_length_mm": 188.2,
- "propeller_blade_z_range_mm": [
-  -32.0,
-  -11.1
+ "seam_phi_deg": [
+  64.2,
+  79.0
  ],
- "propeller_blade_root_z_over_R": -0.21,
- "leg_lowest_z_mm": -314.71,
- "leg_ground_clearance_mm": 164.7,
- "leg_ground_clearance_over_R": 1.1,
- "leg_foot_circle_radius_mm": 194.9,
- "leg_foot_circle_radius_over_R": 1.3,
- "leg_neighbour_foot_spacing_mm": 275.6,
- "leg_tip_margin_mm": 137.8,
- "leg_tip_angle_deg": 23.6,
- "leg_max_reach_radius_mm": 214.8,
- "joint_bend_deg": {
-  "ball": [
-   6.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0,
-   12.0
-  ],
-  "propeller": [
-   6.0,
-   12.0,
-   12.0,
-   12.0,
-   -72.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "leg": [
-   6.0,
-   12.0,
-   -88.0,
-   -10.0,
-   -10.0,
-   -10.0,
-   -10.0,
-   -10.0,
-   -10.0,
-   -10.0
-  ]
- },
- "joint_travel_from_stowed_deg": [
-  0.0,
-  0.0,
-  100.0,
-  22.0,
-  84.0,
-  22.0,
-  22.0,
-  22.0,
-  22.0,
-  22.0
+ "seam_z_mm": [
+  -65.3,
+  -28.6
  ],
- "joint_min_bend_deg": -88.0,
+ "rotors": [
+  {
+   "group": "A",
+   "arms": [
+    0,
+    2
+   ],
+   "carried_by": "body_lower",
+   "root_phi_deg": 30.0,
+   "n_seg": 10,
+   "arm_length_mm": 313.6,
+   "root_ring_radius_mm": 75.0,
+   "root_ring_z_mm": -129.9,
+   "exit_phi_deg": 54.0,
+   "blade_root_radius_mm": 121.4,
+   "blade_tip_radius_mm": 372.6,
+   "blade_length_mm": 250.9,
+   "blade_z_range_mm": [
+    -89.0,
+    -65.7
+   ],
+   "joint_bend_deg": {
+    "ball": [
+     6.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "propeller": [
+     6.0,
+     12.0,
+     -48.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "leg": [
+     6.0,
+     12.0,
+     12.0,
+     -115.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0
+    ]
+   }
+  },
+  {
+   "group": "B",
+   "arms": [
+    1,
+    3
+   ],
+   "carried_by": "body_mid",
+   "root_phi_deg": 66.0,
+   "n_seg": 7,
+   "arm_length_mm": 219.5,
+   "root_ring_radius_mm": 137.0,
+   "root_ring_z_mm": -61.0,
+   "exit_phi_deg": 78.0,
+   "blade_root_radius_mm": 146.7,
+   "blade_tip_radius_mm": 335.3,
+   "blade_length_mm": 188.2,
+   "blade_z_range_mm": [
+    -32.0,
+    -8.0
+   ],
+   "joint_bend_deg": {
+    "ball": [
+     6.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "propeller": [
+     6.0,
+     -72.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "leg": [
+     -121.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0,
+     -8.0
+    ]
+   }
+  }
+ ],
+ "propeller_diameter_mm": 745.2,
+ "propeller_blade_length_mm": 250.9,
+ "rotor_spacing_mm": 57.3,
+ "leg_lowest_z_mm": -269.76,
+ "leg_feet_level_spread_mm": 0.0,
+ "leg_ground_clearance_mm": 119.8,
+ "leg_ground_clearance_over_R": 0.8,
+ "leg_foot_circle_radius_mm": 190.2,
+ "leg_foot_circle_radius_over_R": 1.27,
+ "leg_foot_radius_by_arm_mm": [
+  190.2,
+  190.2,
+  190.2,
+  190.2
+ ],
+ "leg_tip_margin_mm": 134.5,
+ "leg_tip_angle_deg": 26.5,
+ "leg_max_reach_radius_mm": 204.5,
+ "joint_min_bend_deg": -121.0,
  "joint_max_bend_deg": 12.0,
- "slot_volume_share": 0.072,
- "slot_surface_share": 0.191,
+ "slot_volume_share": 0.061,
+ "slot_surface_share": 0.162,
  "slot_depth_mm": [
   26.5,
   14.5
  ],
  "interior_clear_sphere_radius_mm": 121.5,
  "interior_clear_sphere_volume_l": 7.51,
- "interior_cavity_volume_l": 12.46,
+ "interior_cavity_volume_l": 12.62,
  "parts": [
   {
-   "name": "shell.stl",
+   "name": "body_lower.stl",
    "count": 1,
-   "volume_mm3": 13102788.1
+   "volume_mm3": 3681346.6
+  },
+  {
+   "name": "body_mid.stl",
+   "count": 1,
+   "volume_mm3": 1499775.2
+  },
+  {
+   "name": "body_upper.stl",
+   "count": 1,
+   "volume_mm3": 7695112.1
   },
   {
    "name": "eye.stl",
@@ -120,54 +216,89 @@
    "volume_mm3": 4120.3
   },
   {
-   "name": "arm_segment_00_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_00_x2.stl",
+   "count": 2,
    "volume_mm3": 27540.4
   },
   {
-   "name": "arm_segment_01_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_01_x2.stl",
+   "count": 2,
    "volume_mm3": 26272.4
   },
   {
-   "name": "arm_segment_02_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_02_x2.stl",
+   "count": 2,
    "volume_mm3": 24990.4
   },
   {
-   "name": "arm_segment_03_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_03_x2.stl",
+   "count": 2,
    "volume_mm3": 23696.3
   },
   {
-   "name": "arm_segment_04_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_04_x2.stl",
+   "count": 2,
    "volume_mm3": 22393.1
   },
   {
-   "name": "arm_segment_05_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_05_x2.stl",
+   "count": 2,
    "volume_mm3": 21076.3
   },
   {
-   "name": "arm_segment_06_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_06_x2.stl",
+   "count": 2,
    "volume_mm3": 19745.9
   },
   {
-   "name": "arm_segment_07_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_07_x2.stl",
+   "count": 2,
    "volume_mm3": 18406.4
   },
   {
-   "name": "arm_segment_08_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_08_x2.stl",
+   "count": 2,
    "volume_mm3": 17054.8
   },
   {
-   "name": "arm_segment_09_x4.stl",
-   "count": 4,
+   "name": "arm_A_segment_09_x2.stl",
+   "count": 2,
    "volume_mm3": 15689.2
+  },
+  {
+   "name": "arm_B_segment_00_x2.stl",
+   "count": 2,
+   "volume_mm3": 27266.9
+  },
+  {
+   "name": "arm_B_segment_01_x2.stl",
+   "count": 2,
+   "volume_mm3": 25448.7
+  },
+  {
+   "name": "arm_B_segment_02_x2.stl",
+   "count": 2,
+   "volume_mm3": 23604.5
+  },
+  {
+   "name": "arm_B_segment_03_x2.stl",
+   "count": 2,
+   "volume_mm3": 21734.2
+  },
+  {
+   "name": "arm_B_segment_04_x2.stl",
+   "count": 2,
+   "volume_mm3": 19842.2
+  },
+  {
+   "name": "arm_B_segment_05_x2.stl",
+   "count": 2,
+   "volume_mm3": 17925.5
+  },
+  {
+   "name": "arm_B_segment_06_x2.stl",
+   "count": 2,
+   "volume_mm3": 15982.2
   }
  ]
 }

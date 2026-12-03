@@ -5,17 +5,21 @@ the bottom of the ball and runs up its slot; its free tip stops short of the top
 sits on the floor of the front arm's slot, above the equator, and is covered by that arm in ball mode.  Three modes, as on
 the sketch:
   ball       every arm in its slot: a ball that can roll
-  propeller  the upper part of each arm swings out of its slot a little below the equator and stands out level; the
-             root segments stay in the slot (Forest 2026-12-03: "whole arm spins", i.e. the arm is the rotor blade;
-             how it is spun is not drawn, see cephalo3-concept.md)
-  leg        the arms swing out of their slots from the root and curve out and down to feet below the ball
+  propeller  the upper part of each arm swings out of its slot below the equator and stands out level as a rotor blade.
+             Forest 2026-12-03: the whole arm spins, and the body with the eye stays still.  So the ball is split into
+             three parts by two conical seams: a bottom cap carrying arms 0 and 2 (rotor A), a band carrying arms 1
+             and 3 (rotor B, turning the other way), and the fixed upper body with the eye.  Each arm's root segments
+             stay in the slot of the part that carries it.  See cephalo3-rotor-study.md.
+  leg        the parts are locked with the slots lined up; every arm leaves its slot at the same height and curves
+             out and down to a foot below the ball
 
 Each segment is a slice of the spherical shell (so the stowed arm is flush with the sphere) and is posed rigidly.  Every
 hinge is on the outer skin at a segment boundary, with its axis normal to the arm's meridian plane, so a joint can open
 outward freely but cannot close tighter than the stowed curl.  No hinge hardware, drive, hub or battery is drawn.
 
 Frame (mm): origin at the sphere centre, +z up, arm k in the plane at azimuth 360 k / n_arms (arm 0 on +x, the front).
-Angles along an arm's meridian are polar angles measured from the BOTTOM pole ("phi").
+Angles along an arm's meridian are polar angles measured from the BOTTOM pole ("phi").  Arm k belongs to group
+k % len(groups); a group's entries in P["groups"] override the arm keys of P for its arms (see arm_p()).
 
 python3 cephalo3_mockup.py [--out DIR] [--assemblies] -> cephalo3_mockup.json, per-part STLs in cephalo3_stl/
 (checks: cephalo3_checks.py; pictures: cephalo3_render.py)
@@ -37,11 +41,19 @@ P = dict(
     arm_t_root=25.0, arm_t_tip=13.0,   # radial thickness at the root and at the tip (the sketch draws the arm thinning)
     slot_gap=1.5,               # clearance between arm and slot on every side
     wall=2.0,                   # body wall under the slot floor, for the interior-volume figures only
-    # propeller mode: segments that stay in the slot (sketch: four root segments stay, the rest stand out level)
-    prop_n_fixed=4,
+    # propeller mode: segments that stay in the slot of the part that carries the arm
+    prop_n_fixed=2,
     # leg mode: segments that stay in the slot, angle of the first free segment below the horizontal, and the extra
-    # downward turn at each following joint (chosen to match the standing inset: ball about 1 R up, feet about 1.3 R out)
-    leg_n_fixed=2, leg_first_deg=40.0, leg_turn_deg=10.0,
+    # downward turn at each following joint.  Group A leaves at the same height as group B (66 deg), so all four legs match
+    leg_n_fixed=3, leg_first_deg=55.0, leg_turn_deg=8.0,
+    # arm groups.  Group A (arms 0, 2) uses the keys above and rides on the bottom cap; group B (arms 1, 3) is rooted
+    # higher on the band above it, so it is shorter.  Its root (66 deg) sits just above the first seam
+    groups=[dict(), dict(root_deg=66.0, n_seg=7, prop_n_fixed=1, leg_n_fixed=0)],
+    split=True,                 # split the ball into cap / band / fixed upper body (False: one solid shell)
+    seam_margin_deg=1.0,        # seam this far above the highest point of the rotor's blade inside the sphere
+    seam_gap_deg=0.5,           # gap between neighbouring body parts (about 1.3 mm at the surface)
+    core_r=40.0, mast_r=10.0, mast_gap=1.0, mast_z=(-125.0, 45.0),   # hollow core and the fixed central mast
+    prop_view_deg=20.0,         # pictures only: rotor A drawn turned +20 deg and rotor B -20 deg in propeller mode
     # eye: an upright oval on the slot floor of arm 0, eye_el above the equator
     eye_el=13.0, eye_w=27.0, eye_h=50.0, eye_t=6.0, eye_proud=0.5,
 )
@@ -52,17 +64,42 @@ MODES = ("ball", "propeller", "leg")
 def validate(P):
     err = []
     if P["n_arms"] < 1: err.append("n_arms >= 1")
+    if P["n_arms"] % len(P["groups"]): err.append("n_arms must be a multiple of the number of groups")
+    if P["split"] and len(P["groups"]) != 2: err.append("split=True needs exactly two arm groups (one per rotor)")
+    for g in range(len(P["groups"])):
+        try:
+            validate_arm(arm_p(P, g), P)
+        except ValueError as e:
+            err.append(f"group {g}: {e}")
+    if P["eye_proud"] >= P["slot_gap"]: err.append("eye_proud < slot_gap (the stowed arm would hit the eye)")
+    a0 = arm_p(P, 0)
+    if not (a0["root_deg"] < 90 + P["eye_el"] < a0["root_deg"] + a0["n_seg"] * a0["seg_deg"]): err.append("the eye must lie on arm 0's slot floor")
+    if err:
+        raise ValueError("cephalo3 parameters: " + "; ".join(err))
+
+
+def arm_p(P, g):
+    """Parameters for an arm of group g: P with that group's overrides."""
+    return dict(P, **P["groups"][g])
+
+
+def group_of(P, k):
+    return k % len(P["groups"])
+
+
+def validate_arm(P, P0):
+    err = []
     if not (0 < P["root_deg"] < 90): err.append("0 < root_deg < 90")
     tip = P["root_deg"] + P["n_seg"] * P["seg_deg"]
-    if tip > 180 - P["root_deg"]: err.append("the tip must stop as far from the top pole as the root is from the bottom (root_deg + n_seg seg_deg <= 180 - root_deg)")
+    if tip > 180 - P0["root_deg"]: err.append("the tip must stop as far from the top pole as the root is from the bottom (root_deg + n_seg seg_deg <= 180 - root_deg)")
     if not (0 <= P["prop_n_fixed"] < P["n_seg"]): err.append("0 <= prop_n_fixed < n_seg")
     if not (0 <= P["leg_n_fixed"] < P["n_seg"]): err.append("0 <= leg_n_fixed < n_seg")
     if P["leg_turn_deg"] < 0: err.append("leg_turn_deg >= 0 (a joint cannot close tighter than the stowed curl)")
     if max(P["arm_t_root"], P["arm_t_tip"]) + P["slot_gap"] + P["wall"] >= P["R"]: err.append("arm_t + slot_gap + wall < R")
-    if not (P["root_deg"] < 90 + P["eye_el"] < tip): err.append("the eye must lie on arm 0's slot floor")
-    if P["eye_proud"] >= P["slot_gap"]: err.append("eye_proud < slot_gap (the stowed arm would hit the eye)")
+    tip0 = P0["root_deg"] + P0["n_seg"] * P0["seg_deg"]
+    if tip > tip0 + 1e-9: err.append("an arm may not run further toward the top than group A's")
     if err:
-        raise ValueError("cephalo3 parameters: " + "; ".join(err))
+        raise ValueError("; ".join(err))
 
 
 # ------------------------------------------------------------------ kinematics in one arm's meridian plane (x = radius, z)
@@ -177,103 +214,171 @@ def eye_solid(P):
     return lens - above, lens
 
 
-def body(P):
-    s = mf.Manifold.sphere(P["R"], SEG)
-    cut = slot_cutter(P)
-    for k in range(P["n_arms"]):
-        s -= place(cut, k, P)
-    eye, pocket = eye_solid(P)
-    return s - pocket, eye
-
-
-def assembly(mode, P, segs=None, shell=None):
-    """Dict of named posed parts.  Arm parts are named arm{k}_seg{i:02d}."""
-    validate(P)
-    if shell is None:
-        shell = body(P)
-    parts = {"shell": shell[0], "eye": shell[1]}
-    posed = arm(mode, P, segs)
-    for k in range(P["n_arms"]):
-        for i, g in enumerate(posed):
-            parts[f"arm{k}_seg{i:02d}"] = place(g, k, P)
-    return parts
-
-
-# ------------------------------------------------------------------ numbers from the geometry
 def verts(m):
     return np.asarray(m.to_mesh().vert_properties)[:, :3]
 
 
+def wedge(phi, L=1000.0):
+    """Solid of revolution holding every point whose polar angle from the bottom pole is below phi (deg)."""
+    a = math.radians(phi)
+    return mf.Manifold.revolve(mf.CrossSection([[(0, 0), (0, -L), (L * math.sin(a), -L * math.cos(a))]]), SEG)
+
+
+def blade_points(Pa):
+    """(r, z) of every vertex of one arm's free (blade) segments in propeller mode."""
+    V = np.concatenate([verts(m) for m in arm("propeller", Pa)[Pa["prop_n_fixed"]:]])
+    return np.stack([np.hypot(V[:, 0], V[:, 1]), V[:, 2]], 1)
+
+
+def blade_envelope(Pa, gap):
+    """The ring a rotor's blades sweep when it turns: the blade's (r, z) outline revolved about z, grown by gap."""
+    cs = mf.CrossSection.hull_points(blade_points(Pa).tolist()).offset(gap, mf.JoinType.Round, 2.0, 24)
+    return mf.Manifold.revolve(cs, SEG)
+
+
+def seam_phis(P):
+    """Polar angle of each seam: seam_margin_deg above the highest point of that rotor's blade that lies inside the sphere."""
+    out = []
+    for g in range(len(P["groups"])):
+        rz = blade_points(arm_p(P, g))
+        ins = np.hypot(rz[:, 0], rz[:, 1]) < P["R"]
+        out.append(float(np.degrees(np.arctan2(rz[ins, 0], -rz[ins, 1])).max()) + P["seam_margin_deg"])
+    return out
+
+
+ROTOR_PART = {0: "body_lower", 1: "body_mid"}
+
+
+def body(P):
+    """Body parts with the slots and the eye pocket cut.  Returns (dict name -> Manifold, eye).
+    split=False: one part, "shell".  split=True: "body_lower" (bottom cap, turns with group A), "body_mid" (band, turns
+    with group B the other way) and "body_upper" (fixed, with the eye and the central mast).  The fixed parts are cut
+    clear of the ring each rotor's blades sweep."""
+    s = mf.Manifold.sphere(P["R"], SEG)
+    for k in range(P["n_arms"]):
+        s -= place(slot_cutter(arm_p(P, group_of(P, k))), k, P)
+    eye, pocket = eye_solid(arm_p(P, 0))
+    s -= pocket
+    if not P["split"]:
+        return {"shell": s}, eye
+    ph = seam_phis(P); g = P["seam_gap_deg"] / 2
+    z0, z1 = P["mast_z"]
+    mast = mf.Manifold.cylinder(z1 - z0, P["mast_r"], P["mast_r"], 48).translate([0, 0, z0])
+    bore = mf.Manifold.cylinder(z1 - z0 + 2, P["mast_r"] + P["mast_gap"], P["mast_r"] + P["mast_gap"], 48).translate([0, 0, z0 - 1])
+    s = s - mf.Manifold.sphere(P["core_r"], 64)
+    env = [blade_envelope(arm_p(P, gi), P["slot_gap"]) for gi in range(2)]
+    lower = (s ^ wedge(ph[0] - g)) - bore                           # the mast runs in a bore in the bottom cap
+    mid = ((s ^ wedge(ph[1] - g)) - wedge(ph[0] + g)) - env[0]
+    upper = ((s - wedge(ph[1] + g)) - env[0] - env[1]) + mast       # the mast is part of the fixed body
+    return {"body_lower": lower, "body_mid": mid, "body_upper": upper}, eye
+
+
+def body_parts(A):
+    return [m for n, m in A.items() if n.startswith(("shell", "body_"))]
+
+
+def assembly(mode, P, segs=None, shell=None):
+    """Dict of named posed parts.  Arm parts are named arm{k}_seg{i:02d}.  segs: {group: stowed segments}."""
+    validate(P)
+    if shell is None:
+        shell = body(P)
+    parts = dict(shell[0]); parts["eye"] = shell[1]
+    turn = {}
+    if mode == "propeller" and P["split"]:
+        turn = {0: P["prop_view_deg"], 1: -P["prop_view_deg"]}
+        for gi, n in ROTOR_PART.items():
+            parts[n] = parts[n].rotate([0, 0, turn[gi]])
+    posed = {gi: arm(mode, arm_p(P, gi), (segs or {}).get(gi)) for gi in range(len(P["groups"]))}
+    for k in range(P["n_arms"]):
+        gi = group_of(P, k)
+        for i, m in enumerate(posed[gi]):
+            parts[f"arm{k}_seg{i:02d}"] = place(m, k, P).rotate([0, 0, turn.get(gi, 0.0)])
+    return parts
+
+
+def arm_parts(A, k):
+    return [m for n, m in sorted(A.items()) if n.startswith(f"arm{k}_")]
+
+
+# ------------------------------------------------------------------ numbers from the geometry
 def leg_metrics(P, A):
-    V = np.concatenate([verts(m) for n, m in A.items() if n.startswith("arm0_")])
-    zmin = float(V[:, 2].min())
-    near = V[V[:, 2] < zmin + 0.5]
-    rc = float(np.hypot(near[:, 0], near[:, 1]).mean())                 # centre of the contact patch, arm 0
-    n = P["n_arms"]
-    margin = rc * math.cos(math.pi / n) if n >= 3 else 0.0             # centre of mass over the centre of the ball
+    feet = []; zmins = []
+    for k in range(P["n_arms"]):
+        V = np.concatenate([verts(m) for m in arm_parts(A, k)])
+        zk = float(V[:, 2].min()); zmins.append(zk)
+        near = V[V[:, 2] < zk + 0.5]
+        feet.append(near[:, :2].mean(0))
+    feet = np.array(feet); zmin = min(zmins)
+    rc = np.hypot(feet[:, 0], feet[:, 1])
+    # tip-over margin: distance from the centre (centre of mass over the ball's centre) to the nearest edge of the feet polygon
+    ang = np.arctan2(feet[:, 1], feet[:, 0]); poly = feet[np.argsort(ang)]
+    margin = min(abs((b - a)[0] * (-a)[1] - (b - a)[1] * (-a)[0]) / np.linalg.norm(b - a) for a, b in zip(poly, np.roll(poly, -1, 0))) if len(poly) >= 3 else 0.0
     clear = -zmin - P["R"]
-    return dict(leg_lowest_z_mm=round(zmin, 2), leg_ground_clearance_mm=round(clear, 1),
-                leg_ground_clearance_over_R=round(clear / P["R"], 2),
-                leg_foot_circle_radius_mm=round(rc, 1), leg_foot_circle_radius_over_R=round(rc / P["R"], 2),
-                leg_neighbour_foot_spacing_mm=round(2 * rc * math.sin(math.pi / n), 1) if n >= 2 else None,
-                leg_tip_margin_mm=round(margin, 1),
+    Vall = np.concatenate([verts(m) for n, m in A.items() if n.startswith("arm")])
+    return dict(leg_lowest_z_mm=round(zmin, 2), leg_feet_level_spread_mm=round(max(zmins) - zmin, 1),
+                leg_ground_clearance_mm=round(clear, 1), leg_ground_clearance_over_R=round(clear / P["R"], 2),
+                leg_foot_circle_radius_mm=round(float(rc.mean()), 1), leg_foot_circle_radius_over_R=round(float(rc.mean()) / P["R"], 2),
+                leg_foot_radius_by_arm_mm=[round(float(x), 1) for x in rc],
+                leg_tip_margin_mm=round(float(margin), 1),
                 leg_tip_angle_deg=round(math.degrees(math.atan2(margin, P["R"] + clear)), 1),
-                leg_max_reach_radius_mm=round(float(np.hypot(V[:, 0], V[:, 1]).max()), 1))
+                leg_max_reach_radius_mm=round(float(np.hypot(Vall[:, 0], Vall[:, 1]).max()), 1))
 
 
 def numbers(P):
     validate(P)
-    segs = stowed_segments(P); shell = body(P)
+    G = range(len(P["groups"])); Pa = {g: arm_p(P, g) for g in G}
+    segs = {g: stowed_segments(Pa[g]) for g in G}; shell = body(P)
     A = {m: assembly(m, P, segs, shell) for m in MODES}
-    q, h, L = chain("ball", P)
     out = {"params": dict(P)}
+    q, h, L = chain("ball", Pa[0])
     out["segment_chord_mm"] = round(L, 1)
     out["arm_length_mm"] = round(L * P["n_seg"], 1)
     out["arm_length_over_R"] = round(L * P["n_seg"] / P["R"], 2)
     out["ball_diameter_mm"] = 2 * P["R"]
-    out["root_ring_radius_mm"] = round(float(q[0][0]), 1)
-    out["root_ring_z_mm"] = round(float(q[0][1]), 1)
-    out["tip_from_top_pole_deg"] = round(180 - joint_phis(P)[-1], 1)
-    # ball mode: how round is it
+    out["tip_from_top_pole_deg"] = round(180 - joint_phis(Pa[0])[-1], 1)
     Vb = np.concatenate([verts(m) for n, m in A["ball"].items()])
-    rb = np.linalg.norm(Vb, axis=1)
-    out["ball_max_radius_minus_R_mm"] = round(float(rb.max() - P["R"]), 3)
-    # propeller mode
-    qp, hp, _ = chain("propeller", P)
-    nP = P["prop_n_fixed"]
-    Vp = np.concatenate([verts(A["propeller"][f"arm0_seg{i:02d}"]) for i in range(nP, P["n_seg"])])
-    out["propeller_exit_phi_deg"] = round(joint_phis(P)[nP], 1)
-    out["propeller_blade_root_radius_mm"] = round(float(qp[nP][0]), 1)
-    out["propeller_blade_tip_radius_mm"] = round(float(np.hypot(Vp[:, 0], Vp[:, 1]).max()), 1)
-    out["propeller_diameter_mm"] = round(2 * out["propeller_blade_tip_radius_mm"], 1)
-    out["propeller_blade_length_mm"] = round(L * (P["n_seg"] - nP), 1)
-    out["propeller_blade_z_range_mm"] = [round(float(Vp[:, 2].min()), 1), round(float(Vp[:, 2].max()), 1)]
-    out["propeller_blade_root_z_over_R"] = round(float(qp[nP][1]) / P["R"], 2)
-    # leg mode
+    out["ball_max_radius_minus_R_mm"] = round(float(np.linalg.norm(Vb, axis=1).max() - P["R"]), 3)
+    if P["split"]:
+        out["seam_phi_deg"] = [round(x, 1) for x in seam_phis(P)]
+        out["seam_z_mm"] = [round(-P["R"] * math.cos(math.radians(x)), 1) for x in out["seam_phi_deg"]]
+    # each group (rotor)
+    rot = []
+    for g in G:
+        Pg = Pa[g]; nP = Pg["prop_n_fixed"]
+        qp, _, _ = chain("propeller", Pg); qb, _, _ = chain("ball", Pg)
+        rz = blade_points(Pg)
+        rot.append(dict(group="AB"[g], arms=[k for k in range(P["n_arms"]) if group_of(P, k) == g],
+                        carried_by=ROTOR_PART[g] if P["split"] else "shell",
+                        root_phi_deg=Pg["root_deg"], n_seg=Pg["n_seg"], arm_length_mm=round(L * Pg["n_seg"], 1),
+                        root_ring_radius_mm=round(float(qb[0][0]), 1), root_ring_z_mm=round(float(qb[0][1]), 1),
+                        exit_phi_deg=round(joint_phis(Pg)[nP], 1), blade_root_radius_mm=round(float(qp[nP][0]), 1),
+                        blade_tip_radius_mm=round(float(rz[:, 0].max()), 1), blade_length_mm=round(L * (Pg["n_seg"] - nP), 1),
+                        blade_z_range_mm=[round(float(rz[:, 1].min()), 1), round(float(rz[:, 1].max()), 1)],
+                        joint_bend_deg={m: [round(b, 1) for b in joint_bends(m, Pg)] for m in MODES}))
+    out["rotors"] = rot
+    out["propeller_diameter_mm"] = round(2 * max(r["blade_tip_radius_mm"] for r in rot), 1)
+    out["propeller_blade_length_mm"] = rot[0]["blade_length_mm"]
+    if len(rot) > 1:
+        out["rotor_spacing_mm"] = round(float(np.mean(rot[1]["blade_z_range_mm"]) - np.mean(rot[0]["blade_z_range_mm"])), 1)
     out.update(leg_metrics(P, A["leg"]))
-    # joints: bend in each mode and travel from stowed
-    jb = {m: [round(b, 1) for b in joint_bends(m, P)] for m in MODES}
-    out["joint_bend_deg"] = jb
-    trav = [max(abs(jb[m][j] - jb["ball"][j]) for m in MODES) for j in range(P["n_seg"])]
-    out["joint_travel_from_stowed_deg"] = [round(t, 1) for t in trav]
-    out["joint_min_bend_deg"] = min(min(v) for v in jb.values())
+    jb = [b for r in rot for v in r["joint_bend_deg"].values() for b in v]
+    out["joint_min_bend_deg"] = min(jb)
     out["joint_max_bend_deg"] = P["seg_deg"]
     # slots and interior
     sph = mf.Manifold.sphere(P["R"], SEG)
     slots = mf.Manifold()
     for k in range(P["n_arms"]):
-        slots += place(slot_cutter(P), k, P)
+        slots += place(slot_cutter(Pa[group_of(P, k)]), k, P)
     out["slot_volume_share"] = round((sph ^ slots).volume() / sph.volume(), 3)
-    out["slot_surface_share"] = round(P["n_arms"] * (P["arm_w"] + 2 * P["slot_gap"]) * math.radians(P["n_seg"] * P["seg_deg"]) * P["R"] / (4 * math.pi * P["R"] ** 2), 3)
+    out["slot_surface_share"] = round(sum((P["arm_w"] + 2 * P["slot_gap"]) * math.radians(Pa[group_of(P, k)]["n_seg"] * P["seg_deg"]) * P["R"] for k in range(P["n_arms"])) / (4 * math.pi * P["R"] ** 2), 3)
     out["slot_depth_mm"] = [P["arm_t_root"] + P["slot_gap"], P["arm_t_tip"] + P["slot_gap"]]
     core = P["R"] - max(P["arm_t_root"], P["arm_t_tip"]) - P["slot_gap"] - P["wall"]
     out["interior_clear_sphere_radius_mm"] = round(core, 1)
     out["interior_clear_sphere_volume_l"] = round(4 / 3 * math.pi * core ** 3 / 1e6, 2)
     cav = mf.Manifold.sphere(P["R"] - P["wall"], SEG)
     grown = mf.Manifold()
-    Pg = dict(P, slot_gap=P["slot_gap"] + P["wall"])
     for k in range(P["n_arms"]):
-        grown += place(slot_cutter(Pg), k, P)
+        grown += place(slot_cutter(dict(Pa[group_of(P, k)], slot_gap=P["slot_gap"] + P["wall"])), k, P)
     out["interior_cavity_volume_l"] = round((cav - grown).volume() / 1e6, 2)
     return out, A
 
@@ -291,21 +396,23 @@ def export(P, out_dir, A, assemblies=False):
     for f in os.listdir(d):
         if f.endswith(".stl"):
             os.remove(os.path.join(d, f))
-    mesh_of(A["ball"]["shell"]).export(os.path.join(d, "shell.stl"))
-    mesh_of(A["ball"]["eye"]).export(os.path.join(d, "eye.stl"))
     parts = []
-    q0, h0, _ = chain("ball", P)
-    for i, s in enumerate(stowed_segments(P)):
-        # each segment in its own frame: root joint at the origin, chord along +x
-        loc = s.transform(xz_transform(-h0[i], q0[i], (0.0, 0.0)))
-        name = f"arm_segment_{i:02d}_x{P['n_arms']}.stl"
-        mesh_of(loc).export(os.path.join(d, name))
-        parts.append(dict(name=name, count=P["n_arms"], volume_mm3=round(s.volume(), 1)))
+    for n, m in A["ball"].items():
+        if n.startswith(("shell", "body_")) or n == "eye":
+            mesh_of(m).export(os.path.join(d, f"{n}.stl"))
+            parts.append(dict(name=f"{n}.stl", count=1, volume_mm3=round(m.volume(), 1)))
+    for g in range(len(P["groups"])):
+        Pg = arm_p(P, g); cnt = sum(group_of(P, k) == g for k in range(P["n_arms"]))
+        q0, h0, _ = chain("ball", Pg)
+        for i, sgm in enumerate(stowed_segments(Pg)):
+            # each segment in its own frame: root joint at the origin, chord along +x
+            loc = sgm.transform(xz_transform(-h0[i], q0[i], (0.0, 0.0)))
+            name = f"arm_{'AB'[g]}_segment_{i:02d}_x{cnt}.stl"
+            mesh_of(loc).export(os.path.join(d, name))
+            parts.append(dict(name=name, count=cnt, volume_mm3=round(sgm.volume(), 1)))
     if assemblies:
         for mode in MODES:
             trimesh.util.concatenate([mesh_of(m) for m in A[mode].values()]).export(os.path.join(d, f"assembly_{mode}.stl"))
-    parts = [dict(name="shell.stl", count=1, volume_mm3=round(A["ball"]["shell"].volume(), 1)),
-             dict(name="eye.stl", count=1, volume_mm3=round(A["ball"]["eye"].volume(), 1))] + parts
     return parts
 
 
@@ -315,8 +422,10 @@ def main(P, out, assemblies=False):
     with open(os.path.join(out, "cephalo3_mockup.json"), "w") as f:
         json.dump(N, f, indent=1)
     for k, v in N.items():
-        if k not in ("params", "parts", "joint_bend_deg"):
+        if k not in ("params", "parts", "rotors"):
             print(f"{k:36s} {v}")
+    for r in N["rotors"]:
+        print({k: v for k, v in r.items() if k != "joint_bend_deg"})
     return N
 
 
