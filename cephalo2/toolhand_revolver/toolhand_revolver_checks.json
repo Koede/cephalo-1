@@ -1,0 +1,92 @@
+{
+ "1 static overlaps at park (mm3)": [],
+ "2 cylinder turn sweep -144..144 deg: hits": {},
+ "3 feed sweep 0..90 mm, each chamber: hits": {},
+ "4 barrel spin sweep, each tool in the barrel: hits (spin gear mesh excluded)": {},
+ "5 min gaps (mm)": {
+  "stored neck to C-rail (radial)": 0.49,
+  "stored flange to selector servo top": 1.25,
+  "cylinder to posts": 4.73,
+  "cylinder to carriage": 1.12,
+  "cylinder front face to bulkhead": 0.5,
+  "cylinder front pin in its bulkhead bore (radial)": 0.15,
+  "cylinder hub bottom to selector servo body": 0.25,
+  "deployed flange to bulkhead bore (radial)": 0.59,
+  "carriage to C-rail": 1.0,
+  "deployed finger to spindle rear face": 0.5,
+  "deployed finger to housing": 0.5,
+  "spindle gear to housing": 0.5,
+  "spin gear to housing": 0.5,
+  "belt to housing": 0.8,
+  "deployed tool to spin servo": 10.31,
+  "deployed tool to feed gear": 2.79,
+  "carriage at park to idler": 2.2
+ },
+ "mass (g)": 346.7,
+ "mass target / cap (g)": [
+  335,
+  350
+ ],
+ "centre of mass, parked (x, y, z mm)": [
+  -0.8,
+  -3.2,
+  97.1
+ ],
+ "centre of mass, tool 0 out (x, y, z mm)": [
+  -0.8,
+  -3.2,
+  106.1
+ ],
+ "off-axis distance of the centre of mass, parked / tool out (mm)": [
+  3.3,
+  3.3
+ ],
+ "tool tip from the hand base (mm), longest tool": 205.0,
+ "widest reach from the axis (mm)": 53.6,
+ "timing": {
+  "feed_speed_mm_s": 222.0,
+  "stroke_mm": 90.0,
+  "feed_one_way_s": 0.479,
+  "turn_72_s": 0.158,
+  "turn_144_s": 0.266,
+  "change_any_to_any_worst_s": 1.23,
+  "change_neighbour_s": 1.12,
+  "parked_to_tool_worst_s": 0.75
+ },
+ "loads": {
+  "barrel ribs: shear at 1.96 N m (MPa)": 2.45,
+  "barrel ribs: bearing on the cartridge groove at 1.96 N m (MPa)": 4.9,
+  "hex shank bearing in the cartridge at 1.96 N m (MPa)": 10.21,
+  "barrel gear m1.5 z20 b10, Lewis at 1.0 N m sustained (MPa)": 13.9,
+  "barrel gear m1.5 z20 b10, Lewis at 1.96 N m stall (MPa)": 27.2,
+  "study gear m2 z12 b6, Lewis at 1.96 N m stall (MPa), for comparison": 55.6,
+  "printed allowable used (MPa)": 30.0,
+  "feed: belt force at STS3032 stall (N)": 23.0,
+  "feed gear m1 z30/z15 b5, Lewis on z15 at stall (MPa)": 20.3,
+  "feed servo torque to hold the 8 N work push (N m)": 0.153,
+  "feed servo hold / STS3032 stall 0.44 N m": 0.35,
+  "feed servo hold / STS3032 rated 0.147 N m": 1.04,
+  "finger bending at 8 N push (MPa)": 6.4,
+  "finger bending at feed stall (MPa)": 18.4,
+  "finger on the spinning cartridge: friction torque at 8 N push (N m, mu 0.2 est.)": 0.0104,
+  "finger friction heat at 106 rpm (W)": 0.115,
+  "lip bearing at 15 N pull (MPa)": 0.33,
+  "barrel bearing loads from 5 N at the tool tip, rear / front (N)": [
+   11.9,
+   16.9
+  ],
+  "6704-2RS static rating C0r (N, catalogue range, est.)": "about 1,000 or more",
+  "coupler: moment, arm flat, hand weight (N m)": 0.358,
+  "coupler: moment from 5 N side load at the tip (N m)": 1.07,
+  "coupler: twist at spin stall (N m) / rev B design twist 1.9 N m": [
+   1.96,
+   1.03
+  ],
+  "coupler key bearing at 1.96 N m (MPa)": 10.2,
+  "12 V pin current, all three servos stalled (A) / 5.2 A": [
+   3.73,
+   5.2
+  ]
+ },
+ "all interference checks pass": true
+}
