@@ -20,8 +20,9 @@ front, where the eye is). Along an arm, angles are polar angles from the bottom 
 ## Decided so far
 
 - 2026-12-03, Forest: in propeller mode "whole arm spins". The arm itself is the rotor blade; there is no separate
-  rotor at the tip. The model does not draw how the arm is spun yet. Which part turns, and how its torque is cancelled,
-  is being worked out separately and will be added here.
+  rotor at the tip. The model does not draw how the arm is spun yet. Four layouts are compared in
+  `cephalo3-rotor-study.md`; the least far from working is the whole ball spinning with its arms, and it waits on
+  Forest's answers there.
 
 ## What the sketch shows, as read here
 
