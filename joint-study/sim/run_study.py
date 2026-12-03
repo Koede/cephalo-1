@@ -12,6 +12,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_
 import argparse, csv, sys, time, random
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import sweep as S
 
 def _init():
@@ -23,7 +24,7 @@ def _work(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=12)
-    ap.add_argument("--out", default=os.path.join(HERE, "results", "sweep.csv"))
+    ap.add_argument("--out", default=SP.res("sweep.csv"))
     ap.add_argument("--limit", type=int, default=0, help="only the first N geometries (smoke test)")
     a = ap.parse_args()
     jobs = S.kin_jobs()

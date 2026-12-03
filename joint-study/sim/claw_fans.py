@@ -12,7 +12,8 @@ on full thrust for 6S under load [A]. Writes results/claw_fans.json.   python3 c
 import os, sys, json, math
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-RES = os.path.join(HERE, "results") if os.path.isdir(os.path.join(HERE, "results")) else os.path.join(HERE, "..", "results")
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
+RES = SP.RESULTS
 import numpy as np
 import central_prop as CP
 

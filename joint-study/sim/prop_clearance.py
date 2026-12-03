@@ -15,6 +15,7 @@ A direction counts as clear when every gap is at least MARGIN. Writes results/pr
 import os, sys, math, json
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import config as C, chain as CH, metrics as M
 import bearing_loads as B
@@ -111,7 +112,7 @@ def main():
                       f"up30 {r['any_dir_within_30deg_of_up_clear_in_every_pose']}, steepest clear {r['highest_clear_dir_tilt_from_up_deg']} deg from up"
                       f"  | IK ok {sum(p['ik_ok'] for p in per_pose)}/{len(per_pose)}")
     out["rows"] = rows
-    json.dump(out, open(os.path.join(HERE, "..", "results", "prop_clearance.json"), "w"), indent=1)
+    json.dump(out, open(SP.res("prop_clearance.json"), "w"), indent=1)
 
 if __name__ == "__main__":
     main()

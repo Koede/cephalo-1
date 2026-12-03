@@ -1,6 +1,7 @@
 """Collect the arm-length options for the main design -> results/length_options.json"""
 import json, os, pandas as pd
-H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "results"); A = os.path.join(H, "..", "arm")
+import paths as SP
+R = SP.RESULTS; A = SP.ARM_PIN_HINGE
 fl = pd.read_csv(os.path.join(R, "fluid_1m.csv")); fn = pd.read_csv(os.path.join(R, "fluid_len.csv"))
 def fit(d): return json.load(open(os.path.join(A, d, "fit.json")))
 def w(df, **k):

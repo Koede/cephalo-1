@@ -93,7 +93,8 @@ def run(out_dir):
     return rows, lim
 
 if __name__ == "__main__":
-    os.makedirs("results", exist_ok=True)
-    rows, lim = run("results")
+    import paths as SP
+    os.makedirs(SP.RESULTS, exist_ok=True)
+    rows, lim = run(SP.RESULTS)
     print("max coverage by offset", lim)
     for r in rows: print(f'{r["id"]:32s} cov {r["coverage_sphere"]:.2f} smooth {r["coverage_smooth"]:.2f} disc-block {r["blocked_by_disc"]:.2f} dM {r["extra_root_moment_Nm"]:.2f} score {r["score"]:.3f}')
