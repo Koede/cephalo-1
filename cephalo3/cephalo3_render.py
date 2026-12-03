@@ -12,7 +12,8 @@ import render as RD
 import cephalo3_mockup as C
 
 S = 0.001
-COL = dict(shell=[0.80, 0.82, 0.85], eye=[0.08, 0.10, 0.14], arm=[0.92, 0.50, 0.16], arm2=[0.80, 0.40, 0.12])
+COL = dict(shell=[0.80, 0.82, 0.85], body_upper=[0.80, 0.82, 0.85], body_lower=[0.55, 0.68, 0.82], body_mid=[0.70, 0.80, 0.62],
+           eye=[0.08, 0.10, 0.14], arm=[0.92, 0.50, 0.16], arm2=[0.80, 0.40, 0.12])
 SKETCH = os.path.join(HERE, "cephalo3_sketch.jpg")
 # crop boxes in cephalo3_sketch.jpg (1532 x 2040, upright)
 CROPS = dict(ball=(425, 150, 1225, 850), propeller=(150, 750, 1150, 1425), leg=(425, 1425, 975, 2040), inset=(1050, 1575, 1375, 1925))
@@ -24,7 +25,8 @@ def lifts(P, N):
 
 def titles(P, N):
     return dict(ball="Ball mode: arms stowed flush in their slots",
-                propeller=f"Propeller mode: upper {P['n_seg'] - P['prop_n_fixed']} segments level, {N['propeller_diameter_mm']:.0f} mm across",
+                propeller=(f"Propeller: blue and green turn opposite ways, {N['propeller_diameter_mm']:.0f} mm"
+                           if P["split"] else f"Propeller mode: {N['propeller_diameter_mm']:.0f} mm across"),
                 leg=f"Leg mode: ball {N['leg_ground_clearance_mm']:.0f} mm off the ground")
 
 
@@ -33,7 +35,7 @@ def prims(A, lift):
     for n, m in A.items():
         me = m.to_mesh(); V = np.asarray(me.vert_properties)[:, :3].copy(); V[:, 2] += lift; V *= S
         F = np.asarray(me.tri_verts).astype(np.int64)
-        c = COL["shell"] if n == "shell" else COL["eye"] if n == "eye" else COL["arm" if int(n.split("seg")[1]) % 2 == 0 else "arm2"]
+        c = COL[n] if n in COL else COL["arm" if int(n.split("seg")[1]) % 2 == 0 else "arm2"]
         pid += 1; out.append((V, F, np.tile(np.asarray(c, float), (len(F), 1)), pid))
     return out
 
