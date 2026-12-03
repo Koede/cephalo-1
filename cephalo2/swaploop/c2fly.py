@@ -38,6 +38,8 @@ if b.get("servos"):
     C.STALL = C.STALL_S * C.N_DRIVE; C.RATED = C.RATED_S * C.N_DRIVE; C.GEAR_LIMIT = 3.0 * C.STALL
     if b.get("armature"): C.ARMATURE_S = np.array(b["armature"]); C.ARMATURE = C.ARMATURE_S * C.N_DRIVE ** 2
 C.LAM = b.get("lam", C.LAM)
+if b.get("clutch_frac"):
+    C.CLUTCH_FRAC[:] = b["clutch_frac"]
 C.M_ARM = sum(v for _, v in C.arm_mass_table()); C.M_ROBOT = C.M_BODY + 8 * (C.M_ARM + C.M_WINCH); C.W_ROBOT = C.M_ROBOT * C.G
 C.EDF_MAX = b["rotor_T"]
 import monitor4
