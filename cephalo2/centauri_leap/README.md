@@ -92,9 +92,10 @@ was searched over the baseline, both inertias and grip 0.5 at once.
 - RobStride 04 torque constant 2.4 N m/A and resistance 0.25 ohm are estimates (not in the act table).
 - Hard stops modelled stiff (MuJoCo solref 5 ms); a softer printed stop would see less peak load.
 - Dyneema break load about 8 kN per 3 mm line; floor friction 0.7.
-- **Not checked:** legs against the body shell, neck and octopus. The chassis code that draws them (`chassis_v3`,
-  which imports `sk3d` / `equo_v2`) is not in this repo or the project files, so the body is a plain box here.
-  Leg to leg and every non-hoof contact with the floor are checked.
+- **Body, neck and octopus clearance: see `clearance/README.md`.** The bound stays at least 24 mm from the
+  Cephalo-2 arms and 45 mm from the neck receiver in all nine cases. The rev C fore legs do not fit the v4 body,
+  though: they pass 5.5 mm into the old front hip pod, and the fixed fore pivot hardware overlaps the neck receiver
+  (22.5 mm) and the roots of arms 1 / 6 (10.7 mm). Leg to leg and every non-hoof contact with the floor are checked.
 - Octopus arms are not moved or changed; they ride as part of the body mass.
 
 ## Method
