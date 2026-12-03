@@ -1,0 +1,136 @@
+============================== 1. HEADLINE CHECKS, each designer's own geometry and polar ==============================
+  whole-ball (designer geom)         m 1.50 kg  T  15.2 N  vi  4.64 m/s  P_ideal    70 W  rpm    929  tip  32.9 m/s  M 0.097  Re75   185663  P_BE   113 W  FM_BE 0.62  Q  1.16 N m  CF_root   402 N
+  whole-ball (designer geom)         m 2.00 kg  T  20.2 N  vi  5.36 m/s  P_ideal   108 W  rpm   1073  tip  37.9 m/s  M 0.111  Re75   214385  P_BE   174 W  FM_BE 0.62  Q  1.55 N m  CF_root   536 N
+  whole-ball (designer geom)         m 2.50 kg  T  25.3 N  vi  5.99 m/s  P_ideal   151 W  rpm   1199  tip  42.4 m/s  M 0.125  Re75   239690  P_BE   243 W  FM_BE 0.62  Q  1.93 N m  CF_root   670 N
+  whole-ball (designer geom)         m 4.00 kg  T  40.4 N  vi  7.57 m/s  P_ideal   306 W  rpm   1517  tip  53.7 m/s  M 0.158  Re75   303186  P_BE   491 W  FM_BE 0.62  Q  3.09 N m  CF_root  1072 N
+  equator rings (one disc, no swirl) m 1.50 kg  T  15.5 N  vi  5.09 m/s  P_ideal    79 W  rpm   1071  tip  35.4 m/s  M 0.104  Re75   145675  P_BE   117 W  FM_BE 0.67  Q  1.04 N m  CF_root   360 N
+  equator rings (one disc, no swirl) m 2.50 kg  T  25.8 N  vi  6.58 m/s  P_ideal   169 W  rpm   1383  tip  45.8 m/s  M 0.134  Re75   188065  P_BE   252 W  FM_BE 0.67  Q  1.74 N m  CF_root   600 N
+  equator rings (one disc, no swirl) m 3.14 kg  T  32.3 N  vi  7.37 m/s  P_ideal   238 W  rpm   1550  tip  51.3 m/s  M 0.151  Re75   210767  P_BE   355 W  FM_BE 0.67  Q  2.19 N m  CF_root   753 N
+  equator rings (one disc, no swirl) m 3.65 kg  T  37.6 N  vi  7.95 m/s  P_ideal   299 W  rpm   1671  tip  55.3 m/s  M 0.162  Re75   227240  P_BE   445 W  FM_BE 0.67  Q  2.54 N m  CF_root   875 N
+  equator rings (one disc, no swirl) m 4.00 kg  T  41.2 N  vi  8.32 m/s  P_ideal   343 W  rpm   1749  tip  57.9 m/s  M 0.170  Re75   237886  P_BE   510 W  FM_BE 0.67  Q  2.78 N m  CF_root   959 N
+  top hub single (designer geom)     m 1.50 kg  vi(full disc) 3.29  P_ideal   49 W  rpm   825  P_BE  118 W (x1.10 on induced not applied)  Q 1.37 N m  CF_root   475 N
+  top hub single (designer geom)     m 2.50 kg  vi(full disc) 4.24  P_ideal  105 W  rpm  1065  P_BE  255 W (x1.10 on induced not applied)  Q 2.29 N m  CF_root   792 N
+  top hub single (designer geom)     m 4.00 kg  vi(full disc) 5.37  P_ideal  212 W  rpm  1347  P_BE  516 W (x1.10 on induced not applied)  Q 3.66 N m  CF_root  1267 N
+============================== 2. POLE CAPS: two rotors, wake contraction and residual torque ==============================
+  lower root pitch for equal torque at equal rpm, fully contracted wake: 18.57 deg (designer 18.5, skeptic 18.56)
+  m 1.50 kg: rpm   909  tip 38.6 m/s  vi 3.73  P_ideal(single disc)   56 W  shaft  107 W  FM 0.53  Q/cap 0.56 N m  upper share 0.57  CF root   721 N (blade 0.402 kg)  joint1   658 N
+  m 2.50 kg: rpm  1174  tip 49.8 m/s  vi 4.81  P_ideal(single disc)  122 W  shaft  231 W  FM 0.53  Q/cap 0.94 N m  upper share 0.57  CF root  1202 N (blade 0.402 kg)  joint1  1096 N
+  m 4.00 kg: rpm  1485  tip 63.0 m/s  vi 6.08  P_ideal(single disc)  246 W  shaft  467 W  FM 0.53  Q/cap 1.50 N m  upper share 0.57  CF root  1924 N (blade 0.402 kg)  joint1  1754 N
+  m 4.63 kg: rpm  1598  tip 67.8 m/s  vi 6.55  P_ideal(single disc)  306 W  shaft  581 W  FM 0.53  Q/cap 1.74 N m  upper share 0.57  CF root  2227 N (blade 0.402 kg)  joint1  2030 N
+  m 5.13 kg: rpm  1682  tip 71.4 m/s  vi 6.89  P_ideal(single disc)  357 W  shaft  678 W  FM 0.53  Q/cap 1.92 N m  upper share 0.57  CF root  2823 N (blade 0.460 kg)  joint1  2574 N
+  m 5.35 kg: rpm  1717  tip 72.9 m/s  vi 7.04  P_ideal(single disc)  380 W  shaft  722 W  FM 0.53  Q/cap 2.01 N m  upper share 0.57  CF root  2944 N (blade 0.460 kg)  joint1  2685 N
+  4.0 kg, wake area ratio 0.5: rpm  1485, residual torque on the shell at equal rpm +0.000 N m (0.0 % of one cap's torque)
+  4.0 kg, wake area ratio 0.7: rpm  1466, residual torque on the shell at equal rpm -0.146 N m (10.0 % of one cap's torque)
+  4.0 kg, wake area ratio 1.0: rpm  1443, residual torque on the shell at equal rpm -0.217 N m (15.3 % of one cap's torque)
+  lower blade seg 2: face centre line 12.97 mm above the pole plane, low edge at pitch 18.5 deg: 5.8 mm
+  lower blade seg 6: face centre line 12.97 mm above the pole plane, low edge at pitch 14.5 deg: 8.2 mm
+  root lug bearing area at 1.5 x thrust, 4.63 kg (3342 N): 149 mm2 at 22.5 MPa (45/2), 191 mm2 at 17.5 MPa (35/2, the repo's bearing figure)
+  top-hub cap edge: unpitched lowest point 128.7 mm -> 30.9 deg; pitched 12.6 deg 122.5 mm -> 35.3 deg
+============================== 3. HUB MOMENT PER m/s OF AIRSPEED (own flap simulation, linear aero) ==============================
+  whole-ball 2.0 kg (1 rotor)  uniform inflow                   per rotor: Mx +0.349  My +0.032 N m per m/s   (flap freq 1.47/rev, Lock 3.85)
+  whole-ball 2.0 kg (1 rotor)  with fore-aft inflow gradient    per rotor: Mx +0.329  My +0.338 N m per m/s   (flap freq 1.47/rev, Lock 3.85)
+  whole-ball 2.0 kg (1 rotor)  rigid, no flapping, uniform      per rotor: Mx +0.352  My -0.000 N m per m/s   (flap freq 1.47/rev, Lock 3.85)
+      -> |M| 0.351 N m per m/s; precession 3.2 deg/s per m/s; flaps (0.75 N m, assumed) trim 2.1 m/s
+      -> |M| 0.472 N m per m/s; precession 4.4 deg/s per m/s; flaps (0.75 N m, assumed) trim 1.6 m/s
+      -> |M| 0.352 N m per m/s; precession 3.2 deg/s per m/s; flaps (0.75 N m, assumed) trim 2.1 m/s
+      designer's T/omega = 0.180 N m per m/s; skeptic 0.354
+  equator rings 3.14 kg (1 ring) uniform inflow                   per rotor: Mx +0.200  My +0.018 N m per m/s   (flap freq 1.52/rev, Lock 4.13)
+  equator rings 3.14 kg (1 ring) with fore-aft inflow gradient    per rotor: Mx +0.187  My +0.211 N m per m/s   (flap freq 1.52/rev, Lock 4.13)
+  equator rings 3.14 kg (1 ring) rigid, no flapping, uniform      per rotor: Mx +0.201  My -0.000 N m per m/s   (flap freq 1.52/rev, Lock 4.13)
+      -> both rings: pitch moment 0.037 N m per m/s (roll 0.200 each, opposite); battery slide 0.113 N m is used up at 3.06 m/s
+      -> both rings: pitch moment 0.422 N m per m/s (roll 0.187 each, opposite); battery slide 0.113 N m is used up at 0.27 m/s
+      -> both rings: pitch moment 0.000 N m per m/s (roll 0.201 each, opposite); battery slide 0.113 N m is used up at 8473541133223.80 m/s
+  pole caps 4.0 kg (1 rotor)   uniform inflow                   per rotor: Mx +0.193  My +0.052 N m per m/s   (flap freq 1.14/rev, Lock 0.99)
+  pole caps 4.0 kg (1 rotor)   with fore-aft inflow gradient    per rotor: Mx +0.133  My +0.289 N m per m/s   (flap freq 1.14/rev, Lock 0.99)
+  pole caps 4.0 kg (1 rotor)   rigid, no flapping, uniform      per rotor: Mx +0.206  My -0.000 N m per m/s   (flap freq 1.14/rev, Lock 0.99)
+      -> both rotors: pitch moment 0.105 N m per m/s; tray 0.437 N m is used up at 4.2 m/s
+      -> both rotors: pitch moment 0.577 N m per m/s; tray 0.437 N m is used up at 0.8 m/s
+      -> both rotors: pitch moment 0.000 N m per m/s; tray 0.437 N m is used up at 26931210786754.1 m/s
+============================== 4. EQUATOR RINGS: canted root hinge, sweep on each ring ==============================
+  upper ring, cant +14.5: swing +109.7 deg, pitch 14.4 deg, must turn counter-clockwise (blade moves toward +y), span leans +18.9 deg toward +y -> swept FORWARD 18.9 deg
+  upper ring, cant -14.5: swing +109.7 deg, pitch 14.4 deg, must turn clockwise (blade moves toward -y), span leans -18.9 deg toward +y -> swept FORWARD 18.9 deg
+  lower ring, cant +14.5: swing -109.6 deg, pitch 14.4 deg, must turn counter-clockwise (blade moves toward +y), span leans -18.9 deg toward +y -> swept BACK 18.9 deg
+  lower ring, cant -14.5: swing -109.6 deg, pitch 14.4 deg, must turn clockwise (blade moves toward -y), span leans +18.9 deg toward +y -> swept BACK 18.9 deg
+============================== 5. BOTTOM-UP MASS, one set of unit masses for all (g) ==============================
+  shell: sphere area 0.2827 m2, 1.2 mm PETG 1.27 g/cm3, +25 %: 539 g (assumed wall)
+  pole-caps-coaxial (B)                    listed  4747 g, +8 % = 5.13 kg   (designer 4.63, )
+  equator-rings (3+3)                      listed  3330 g, +8 % = 3.60 kg   (designer 3.14, )
+  whole-ball-spins (designer geometry)     listed  2301 g, +5 % = 2.42 kg   (designer 2.01, )
+  top-hub 2+2 fallback                     listed  3134 g, +8 % = 3.38 kg   (designer 2.6, )
+  whole-ball on the mockup now on disk     listed  2707 g, +5 % = 2.84 kg   (designer None, )
+         1268  arms 4 x [2 leg segs (STS3032 + 14) + 6 blade segs: 5 x (STS3032 + 16) + 16 + thruster unit 45 + flap 8]
+          220  4 x STS3215 at the leg exit joint, in the shell
+          539  shell
+          150  blade-root fittings, cross ties, frame
+           60  avionics, eye
+           80  wiring
+          350  pack 48 Wh at 137 Wh/kg
+           40  free-turning foot
+============================== 6. WHOLE BALL SPINS ON THE MOCKUP NOW ON DISK ==============================
+  exit joint at phi 78 deg from the bottom pole: r 146.7 mm, z -31.2 mm; 6 blade segments of 31.4 mm; tip joint radius 334.9 mm
+  annulus outside the ball 0.2816 m2, full disc 0.3523 m2
+  crown of the sphere face across a 40 mm chord: 1.34 mm; camber of a lens of thickness t with the sphere face underneath = t/2 - crown: t=15 -> +6.2 mm (+15.4 % of chord)
+  crown of the sphere face across a 60 mm chord: 3.03 mm; camber of a lens of thickness t with the sphere face underneath = t/2 - crown: t=15 -> +4.5 mm (+7.4 % of chord)
+  crown of the sphere face across a 80 mm chord: 5.43 mm; camber of a lens of thickness t with the sphere face underneath = t/2 - crown: t=15 -> +2.1 mm (+2.6 % of chord)
+  crown of the sphere face across a 95 mm chord: 7.72 mm; camber of a lens of thickness t with the sphere face underneath = t/2 - crown: t=15 -> -0.2 mm (-0.2 % of chord)
+  crown of the sphere face across a 110 mm chord: 10.45 mm; camber of a lens of thickness t with the sphere face underneath = t/2 - crown: t=15 -> -2.9 mm (-2.7 % of chord)
+  camber is zero at chord = sqrt(4 R t) (shallow-arc form): t 13 -> 88 mm, t 15 -> 95 mm, t 20 -> 110 mm
+  slot width available per arm (4 arms) at phi 30: 118 mm
+  slot width available per arm (4 arms) at phi 78: 230 mm
+  slot width available per arm (4 arms) at phi 150: 118 mm
+  exit hinge canted  0.0 deg: blade pitch  0.00 deg, sweep -0.00 deg, exit joint swing  84.0 deg
+  exit hinge canted 12.0 deg: blade pitch 11.73 deg, sweep -2.53 deg, exit joint swing  83.7 deg
+  exit hinge canted 16.4 deg: blade pitch 16.03 deg, sweep -3.50 deg, exit joint swing  83.5 deg
+  exit hinge canted 18.4 deg: blade pitch 17.98 deg, sweep -3.96 deg, exit joint swing  83.4 deg
+  exit hinge canted 20.5 deg: blade pitch 20.03 deg, sweep -4.44 deg, exit joint swing  83.2 deg
+  stowed, cant 16.4: strips 80 mm tapering to 60 mm over the tip segment: smallest edge-to-edge gap between neighbours 75 mm; highest point at phi 150 deg
+  stowed, cant 18.4: strips 80 mm tapering to 60 mm over the tip segment: smallest edge-to-edge gap between neighbours 78 mm; highest point at phi 150 deg
+  stowed, cant 18.4: strips 90 mm tapering to 60 mm over the tip segment: smallest edge-to-edge gap between neighbours 73 mm; highest point at phi 150 deg
+  stowed, cant 18.4: strips 110 mm tapering to 60 mm over the tip segment: smallest edge-to-edge gap between neighbours 64 mm; highest point at phi 150 deg
+  stowed, cant 20.5: strips 80 mm tapering to 60 mm over the tip segment: smallest edge-to-edge gap between neighbours 80 mm; highest point at phi 149 deg
+  pitch and chord sweep at 2.5 kg (T = 1.03 m g), 4 blades, sphere face down:
+    chord  40 mm pitch 14.0: rpm  1893  P_BE  300 W  cl at 75 % R 0.61  largest cl 0.63
+    chord  40 mm pitch 16.0: rpm  1733  P_BE  279 W  cl at 75 % R 0.72  largest cl 0.74
+    chord  40 mm pitch 18.0: rpm  1605  P_BE  266 W  cl at 75 % R 0.84  largest cl 0.86
+    chord  40 mm pitch 20.0: rpm  1536  P_BE  260 W  cl at 75 % R 0.90  largest cl 0.90  (at the assumed stall)
+    chord  60 mm pitch 14.0: rpm  1677  P_BE  301 W  cl at 75 % R 0.52  largest cl 0.54
+    chord  60 mm pitch 16.0: rpm  1529  P_BE  277 W  cl at 75 % R 0.63  largest cl 0.64
+    chord  60 mm pitch 18.0: rpm  1411  P_BE  263 W  cl at 75 % R 0.74  largest cl 0.75
+    chord  60 mm pitch 20.0: rpm  1314  P_BE  253 W  cl at 75 % R 0.85  largest cl 0.86
+    chord  80 mm pitch 14.0: rpm  1563  P_BE  301 W  cl at 75 % R 0.46  largest cl 0.48
+    chord  80 mm pitch 16.0: rpm  1421  P_BE  276 W  cl at 75 % R 0.56  largest cl 0.57
+    chord  80 mm pitch 18.0: rpm  1308  P_BE  260 W  cl at 75 % R 0.66  largest cl 0.67
+    chord  80 mm pitch 20.0: rpm  1215  P_BE  249 W  cl at 75 % R 0.76  largest cl 0.78
+    chord  95 mm pitch 14.0: rpm  1502  P_BE  303 W  cl at 75 % R 0.43  largest cl 0.44
+    chord  95 mm pitch 16.0: rpm  1363  P_BE  277 W  cl at 75 % R 0.52  largest cl 0.53
+    chord  95 mm pitch 18.0: rpm  1253  P_BE  260 W  cl at 75 % R 0.61  largest cl 0.62
+    chord  95 mm pitch 20.0: rpm  1162  P_BE  248 W  cl at 75 % R 0.71  largest cl 0.72
+  blade mass 249 g, sum m r 0.0625 kg m
+  current mockup, 80->60 mm, 18 deg  m 1.50 kg  T  15.2 N  vi  4.69 m/s  P_ideal    71 W  rpm   1013  tip  35.5 m/s  M 0.104  Re75   146009  P_BE   121 W  FM_BE 0.59  Q  1.14 N m 
+      planning: shaft  158 W at FM 0.45 (assumed) -> drive torque 1.49 N m = 4 thrusters x 1.17 N at r 319 mm moving at 33.9 m/s; electrical  395 to  472 W; hover on 48 Wh x 0.8: 5.8 to 4.9 min
+      hinge loads root to tip [704, 638, 560, 468, 365, 248] N; coning 0.13 deg; flap freq 1.44/rev; accel at tip servo  348 g; spin  6079 deg/s; Izz about 0.0780 kg m2, H 8.28 N m s; torque on a non-spinning part 0 (nothing is despun)
+  current mockup, 80->60 mm, 18 deg  m 2.50 kg  T  25.3 N  vi  6.05 m/s  P_ideal   153 W  rpm   1308  tip  45.9 m/s  M 0.135  Re75   188497  P_BE   260 W  FM_BE 0.59  Q  1.90 N m 
+      planning: shaft  340 W at FM 0.45 (assumed) -> drive torque 2.48 N m = 4 thrusters x 1.94 N at r 319 mm moving at 43.7 m/s; electrical  838 to 1003 W; hover on 48 Wh x 0.8: 2.8 to 2.3 min
+      hinge loads root to tip [1173, 1064, 933, 781, 608, 413] N; coning 0.20 deg; flap freq 1.44/rev; accel at tip servo  580 g; spin  7848 deg/s; Izz about 0.0780 kg m2, H 10.69 N m s; torque on a non-spinning part 0 (nothing is despun)
+  current mockup, 80->60 mm, 18 deg  m 4.00 kg  T  40.4 N  vi  7.65 m/s  P_ideal   309 W  rpm   1654  tip  58.0 m/s  M 0.170  Re75   238432  P_BE   526 W  FM_BE 0.59  Q  3.03 N m 
+      planning: shaft  687 W at FM 0.45 (assumed) -> drive torque 3.97 N m = 4 thrusters x 3.11 N at r 319 mm moving at 55.3 m/s; electrical 1685 to 2020 W; hover on 48 Wh x 0.8: 1.4 to 1.1 min
+      hinge loads root to tip [1877, 1702, 1493, 1249, 972, 661] N; coning 0.24 deg; flap freq 1.44/rev; accel at tip servo  929 g; spin  9927 deg/s; Izz about 0.0780 kg m2, H 13.52 N m s; torque on a non-spinning part 0 (nothing is despun)
+  current mockup, 80->60 mm, 18 deg  m 2.84 kg  T  28.7 N  vi  6.45 m/s  P_ideal   185 W  rpm   1395  tip  48.9 m/s  M 0.144  Re75   200976  P_BE   315 W  FM_BE 0.59  Q  2.16 N m 
+      planning: shaft  412 W at FM 0.45 (assumed) -> drive torque 2.82 N m = 4 thrusters x 2.21 N at r 319 mm moving at 46.6 m/s; electrical 1013 to 1214 W; hover on 48 Wh x 0.8: 2.3 to 1.9 min
+      hinge loads root to tip [1334, 1209, 1060, 888, 691, 470] N; coning 0.21 deg; flap freq 1.44/rev; accel at tip servo  660 g; spin  8367 deg/s; Izz about 0.0780 kg m2, H 11.39 N m s; torque on a non-spinning part 0 (nothing is despun)
+  current mockup 2.84 kg       uniform inflow                   per rotor: Mx +0.356  My +0.017 N m per m/s   (flap freq 1.44/rev, Lock 1.72)
+  current mockup 2.84 kg       with fore-aft inflow gradient    per rotor: Mx +0.345  My +0.323 N m per m/s   (flap freq 1.44/rev, Lock 1.72)
+  current mockup 2.84 kg       rigid, no flapping, uniform      per rotor: Mx +0.356  My -0.000 N m per m/s   (flap freq 1.44/rev, Lock 1.72)
+      -> |M| 0.356 N m per m/s, precession 1.8 deg/s per m/s of airspeed
+      -> |M| 0.472 N m per m/s, precession 2.4 deg/s per m/s of airspeed
+      -> |M| 0.356 N m per m/s, precession 1.8 deg/s per m/s of airspeed
+  sensitivity at the own-estimate mass, FM 0.45, mass held:
+    as drawn (6 blade segments)              tip radius  335 mm, annulus 0.282 m2, ideal  185 W, shaft  412 W
+    8 blade segments free (exit at phi 54)   tip radius  372 mm, annulus 0.365 m2, ideal  163 W, shaft  362 W
+    ball radius 200 mm, same proportions     tip radius  446 mm, annulus 0.501 m2, ideal  139 W, shaft  309 W
+============================== 7. EQUAL BASIS: ideal power on the annulus, shaft at FM 0.45, each at its corrected mass ==============================
+  pole-caps-coaxial                  m 5.13 kg  annulus 0.446 m2  vi 6.89 m/s  ideal  323 W  shaft  718 W  drive chain 0.72 -> electrical  1010 W (197 W/kg)  111 Wh pack: 5.3 min
+  equator-rings                      m 3.60 kg  annulus 0.243 m2  vi 7.81 m/s  ideal  284 W  shaft  631 W  drive chain 0.72 -> electrical   888 W (247 W/kg)  60 Wh pack: 3.2 min
+  whole-ball-spins (designer geom)   m 2.42 kg  annulus 0.288 m2  vi 5.89 m/s  ideal  144 W  shaft  319 W  drive chain 0.39 -> electrical   831 W (344 W/kg)  48 Wh pack: 2.8 min
+  whole-ball, current mockup         m 2.84 kg  annulus 0.282 m2  vi 6.45 m/s  ideal  185 W  shaft  412 W  drive chain 0.39 -> electrical  1068 W (376 W/kg)  48 Wh pack: 2.2 min
+  download on the sphere, fraction of thrust = Cd k^2 pi Rs^2 / (4 A):  ['A 0.288: 2.5 to 12.3 %', 'A 0.446: 1.6 to 7.9 %']
