@@ -1,7 +1,7 @@
 # Cephalo-2 baseline (2026-11-15)
 
 Forest named the current design **Cephalo-2** and chose hand3 on all eight arms. Cephalo-1 (rev 4 and everything simulated and rendered so far) stays as it is: its videos and sims show the robot they were made for.
-3D model (rotatable, standing / flying, X-ray turret): artifact "Cephalo-2 3D model". Belly-rotor deployment video: `cephalo2_belly_rotor_deploy.mp4` (`rotor_video.py`, kinematic). Code: `claude/code/cephalo2_model.py` (GLBs from the CAD), `claude/code/cephalo2_viewer.py` (page).
+3D model (rotatable, standing / flying, belly-rotor modes, X-ray turret): artifact "Cephalo-2 3D model", https://claude.ai/artifact/SPqoBRrp9agsN8gzNMH6zB (2026-12-03: hand3 S3 on all arms, coupler rev B.7 on every tip, the four rotor modes now loaded; `C2_HANDS=s3 python3 cephalo2_model.py`, `python3 cephalo2_model.py rotor`, `python3 cephalo2_viewer.py`). Belly-rotor deployment video: `cephalo2_belly_rotor_deploy.mp4` (`rotor_video.py`, kinematic). Code: `claude/code/cephalo2_model.py` (GLBs from the CAD), `claude/code/cephalo2_viewer.py` (page).
 
 ## What it is
 | System | Cephalo-2 | Source |
