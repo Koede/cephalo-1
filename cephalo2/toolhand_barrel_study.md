@@ -34,4 +34,4 @@ Source: `toolhand_barrel_study.py` (numbers in `toolhand_barrel_study.json`, fig
 O1. It is the only new option that passes every kill check, it keeps all electronics stationary, and every tool takes the same straight path. It replaces the angling cam from the Nov 21 description with the cylinder turning the tool onto the centre line, which is what a revolver does.
 
 ## Decision
-Waiting on Forest (asked 2026-11-27). Rotatable 3D page: https://claude.ai/artifact/Hoxti5EzgHeK2ccrwHDQME
+Waiting on Forest (asked 2026-11-27). CAD of O1 built 2026-12-03 on the recommendation: `toolhand_revolver/toolhand-revolver-cad.md`. Rotatable 3D page: https://claude.ai/artifact/Hoxti5EzgHeK2ccrwHDQME
