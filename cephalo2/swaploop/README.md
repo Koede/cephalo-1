@@ -14,6 +14,10 @@ it is better. Log of record: the Notion page "Cephalo-2 part-swap loop (2026-12-
 - `builds/*.json`: one file per candidate; `builds/current.json` is the build with every kept swap.
 - `mk.py <name> '<json patch>'`: makes a candidate from `current.json`.
 
+## Fixed parts (not swap candidates)
+- The arm clutches, the winch, its line and series spring drive the fingers (Forest, 2026-12-03). They stay in every
+  build; `builds/clutchless.json` is kept only as the record of the rejected iterations 7, 8 and 11-13.
+
 ## Assumptions (all estimates unless noted)
 - Rotor reaction torque is not modelled, and the rotor spools while the robot stands (the real blade-leg take-off is
   not ported). Take-off and landing are the EDF-era leg-pair skills of `body4h.py`.
