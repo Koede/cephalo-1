@@ -10,13 +10,14 @@ script writes the opening as a cutter to subtract from it, plus flat templates:
   out_1m_13/mantle_port_cutter_joint0_frame.stl   one port: opening + notch + 8 x M3 clearance holes,
                                                   from the flange face 30 mm into the mantle (joint-0 frame)
   out_1m_13/mantle_port_cutters_x8_r<R>.stl       all eight ports in the robot frame, for a mantle whose
-                                                  arm joints sit on a circle of radius R (default 110 mm,
-                                                  the study's hub radius [A]); z up, arm 0 along +x
+                                                  arm joints sit on a circle of radius R (default 124.5 mm,
+                                                  the smallest at which the eight flanges clear; the spec
+                                                  sheet uses the same [A: mantle not drawn]); z up, arm 0 along +x
   out_1m_13/mantle_port_template.dxf / .svg       the port outline and hole centres, flange-face plane
   out_1m_13/mantle_ports.json                     sizes, notch, and the smallest hub radius at which the
                                                   eight flanges stay clear of each other
 
-  python3 mantle_notch.py --length 1000 --joints 13 [--hub-radius 110]
+  python3 mantle_notch.py --length 1000 --joints 13 [--hub-radius 124.5]
 Frames as pin_cad.py: alpha along the joint-0 hinge axis (world up on the robot), beta across, zeta along the arm.
 """
 import argparse, json, math, os, sys
@@ -31,6 +32,8 @@ from pin_cad import box, cyl_z, to_trimesh
 CLR = 0.5          # clearance round everything that passes through the mantle wall
 DEPTH = 30.0       # cutter length into the mantle, from the flange face
 HOLE_D = 3.4       # M3 clearance through the mantle wall
+HUB_R = 124.5      # mm: arm joints on this circle; smallest radius at which the eight root flanges clear (the
+                   # joint study's 110 mm overlapped them by 408 mm^3). Matches spec-sheet/spec_lib.py HUB_R.
 
 def port_outline(arm, length, joints):
     """2-D outline (alpha, beta) of everything inside the flange face, projected along the arm, + CLR; and the same
@@ -80,7 +83,7 @@ def write_dxf(path, polys, holes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--length", type=float, default=1000.0); ap.add_argument("--joints", type=int, default=13)
-    ap.add_argument("--hub-radius", type=float, default=110.0)
+    ap.add_argument("--hub-radius", type=float, default=HUB_R)
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_1m_13"))
     a = ap.parse_args()
     arm = RG.GearedRootArm(a.length, C.TWIST, a.joints)
@@ -95,7 +98,7 @@ def main():
     cut = cut.translate([0, 0, z0 - DEPTH + 0.01])          # flange face inward (toward the hub = -zeta)
     to_trimesh(cut).export(os.path.join(a.out, "mantle_port_cutter_joint0_frame.stl"))
     allc = [to_trimesh(to_robot(cut, k, a.hub_radius)) for k in range(8)]
-    trimesh.util.concatenate(allc).export(os.path.join(a.out, f"mantle_port_cutters_x8_r{a.hub_radius:.0f}.stl"))
+    trimesh.util.concatenate(allc).export(os.path.join(a.out, f"mantle_port_cutters_x8_r{a.hub_radius:g}.stl"))
 
     # flange-to-flange clearance between neighbouring arms, against the hub radius
     fl = Manifold.extrude(flange_cs(arm), 3.0).translate([0, 0, arm.flange_z0])

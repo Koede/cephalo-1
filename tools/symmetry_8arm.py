@@ -4,7 +4,7 @@
   python3 tools/symmetry_8arm.py [DIR]        # DIR defaults to the committed arm-pin-hinge/out_1m_13
 Reads mantle_port_cutters_x8_r<R>.stl (8 bodies) and mantle_ports.json: body count, equal volumes,
 centroid radius spread, 45 deg angular spacing, mutual overlap, and the recorded flange clearance
-(hub_radius_used vs min_hub_radius_flanges_clear). The flange overlap is a WARN: it is an open design item.
+(hub_radius_used vs min_hub_radius_flanges_clear). A flange overlap is a WARN (the committed ports use the 124.5 mm minimum).
 """
 import argparse, glob, math, os, sys, warnings
 warnings.filterwarnings("ignore")

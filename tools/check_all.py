@@ -6,7 +6,7 @@
   python3 tools/check_all.py --full        # also clearance_map, singularity scan, mujoco_sanity, study_report all
   python3 tools/check_all.py --keep-going  # (default) run every step even after a failure
 Each step runs as its own process, so a crash in one does not hide the others. Exit code 1 if any step FAILS;
-steps that only WARN (known open items: horn-bearing T/W, mantle flange overlap, bearing non-manifold edges) pass.
+steps that only WARN (known open item: horn-bearing T/W) pass.
 """
 import argparse, os, subprocess, sys, time, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

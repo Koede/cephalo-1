@@ -83,11 +83,16 @@ def main():
             C.add(f"random poses (n={a.samples}, seed {a.seed})", True, "none colliding")
     if "mantle" in levels:
         import trimesh
-        f = os.path.join(MAIN_OUT, "mantle_port_cutters_x8_r110.stl")
-        if os.path.exists(f):
+        import glob
+        fs = sorted(glob.glob(os.path.join(MAIN_OUT, "mantle_port_cutters_x8_r*.stl")))
+        f = fs[0] if fs else ""
+        if f:
             m = trimesh.load(f)
             parts = m.split(only_watertight=False)
-            C.add("mantle port cutters: count", len(parts) == 8, f"{len(parts)} bodies")
+            nb = len(parts)                    # openings plus the M3 hole bodies (the STL has no port grouping)
+            parts = sorted(parts, key=lambda p: -abs(p.volume))[:8]       # the 8 openings = the 8 largest bodies
+            C.add("mantle port cutters: count", nb >= 8 and min(abs(p.volume) for p in parts) > 100,
+                  f"{nb} bodies, 8 openings in {os.path.basename(f)}")
             from manifold3d import Manifold, Mesh
             def man(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
             ms = [man(p) for p in parts]; bad = []
