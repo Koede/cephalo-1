@@ -7,6 +7,7 @@ the pod's weight about the hinge, plus the parking post spring over the last 1.6
 """
 import os, sys, json, math, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import pod_gait as G, pod_stance as PS
 
@@ -14,7 +15,7 @@ THS = tuple(np.arange(0.0, 88.01, 8.0)) + (88.0,)
 
 def main():
     t0 = time.time()
-    st = json.load(open(os.path.join(HERE, "..", "results", "pod_stance.json")))
+    st = json.load(open(SP.res("pod_stance.json")))
     A = G.Gait(); caps = PS.caps_for(set()); q_nom = np.radians(st["cases"]["hub 250 mm above ground"]["q_deg"][0])
     nb = G.neighbours(A, q_nom); f0 = A.geom(q_nom)[2]; fw = A.fw
     up = np.array([0, 0, G.LIFT])
@@ -53,7 +54,7 @@ def main():
                                               finger_mm=[round(float(v) * 1e3) for v in A.geom(q_fold)[2]], tip_dir=[round(float(v), 2) for v in R[:, 2]]),
                move_to_fold_pose=move, fold=fold,
                max_joint_move_deg=round(float(np.degrees(np.abs(q_fold - q_lift).max())), 1))
-    json.dump(out, open(os.path.join(HERE, "..", "results", "pod_fold.json"), "w"), indent=1, default=float)
+    json.dump(out, open(SP.res("pod_fold.json"), "w"), indent=1, default=float)
     print("fold pose", out["fold_pose"], "max move", out["max_joint_move_deg"])
     print("move", [(r["s"], r["worst"], r["clear_mm"]) for r in move])
     print("fold", [(r["theta"], r["worst_joint"], r["pod_servo"], min(r["disc_clear_mm"].values())) for r in fold[::4]] + [(fold[-1]["theta"], fold[-1]["worst_joint"], fold[-1]["pod_servo"])])

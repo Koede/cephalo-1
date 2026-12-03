@@ -10,6 +10,7 @@ Run with the eval_main stand-in:  python3 <scratch>/stub/run.py pod_stance.py
 import os, sys, json, math, time
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 from scipy.optimize import minimize
 import config as C, chain as CH, bearing_loads as B, metrics as M, central_prop as CP
@@ -162,7 +163,7 @@ def main():
             q_deg=[[round(float(v), 1) for v in np.degrees(x["q"])] for x in rows])
         print(f"H {H}: nominal {r['worst']:.2f} foot {np.round(r['foot']*1e3)} | gait {[round(x['worst'],2) for x in g]} feas {[x['feasible'] for x in rows]}"
               f" | 2x load {np.round(two,2)}  t={time.time()-t0:.0f}s", flush=True)
-    json.dump(out, open(os.path.join(HERE, "..", "results", "pod_stance.json"), "w"), indent=1, default=float)
+    json.dump(out, open(SP.res("pod_stance.json"), "w"), indent=1, default=float)
 
 if __name__ == "__main__":
     main()

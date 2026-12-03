@@ -14,6 +14,7 @@ Writes results/bearing_loads.json.  Support positions along the hinge axis are p
 import os, sys, math, json, argparse
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import config as C, chain as CH, metrics as M, eval_main as E
 
@@ -117,10 +118,10 @@ def main():
                 print(f"  {k:36s} {d['gear_brg'][0]:>6s} {r['gear_brg_N']:5d} N s0 {r['gear_brg_s0']:4.2f} | {d['pin_brg'][0]} {r['pin_brg_N']:4d} N s0 {r['pin_brg_s0']:4.2f}"
                       f" | spline {r['servo_spline_N']:4d} N | idler {r['idler_N']:4d} N ear {r['ear_MPa']:4.1f} MPa bend {r['idler_bend_MPa']:4.1f} MPa")
         print("joints 1-4, rated thrust, worst out-of-plane N.m:", res["as drawn"]["joints_1_4_rated_oop_Nm"])
-        with open(os.path.join(HERE, "results", "bearing_loads.json"), "w") as f: json.dump(res, f, indent=1, default=float)
+        with open(SP.res("bearing_loads.json"), "w") as f: json.dump(res, f, indent=1, default=float)
         return
     o = run(a.a1, a.a2)
-    with open(os.path.join(HERE, "results", f"bearing_loads{a.tag}.json"), "w") as f: json.dump(o, f, indent=1, default=float)
+    with open(SP.res(f"bearing_loads{a.tag}.json"), "w") as f: json.dump(o, f, indent=1, default=float)
 
 def run(a1, a2):
     class A: pass

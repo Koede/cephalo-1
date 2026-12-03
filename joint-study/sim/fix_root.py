@@ -10,6 +10,7 @@ whole dynamics evaluation (hover sag, wave, step, lift).  Writes results/root_fi
 import os, sys, re, math
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np, pandas as pd, mujoco
 from multiprocessing import Pool
 import eval_main as E, rank as R, dynamics as DY, metrics as M, config as C
@@ -190,6 +191,6 @@ if __name__ == "__main__":
         vs = [VARIANTS[int(i)] for i in only.split(",")] if only else VARIANTS
         rows = p.map(run, vs)
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(HERE, "results", f"root_fix{os.environ.get('TAG', '')}.csv"), index=False)
+    df.to_csv(SP.res(f"root_fix{os.environ.get('TAG', '')}.csv"), index=False)
     pd.set_option("display.width", 250)
     print(df.drop(columns=["note"]).round(3).to_string())

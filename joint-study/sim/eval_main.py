@@ -7,6 +7,7 @@ Writes results/main_design_variants.csv and folds the rows into results/main_des
 import sys, json, os, argparse, numpy as np, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import sweep as S, rank as R, config as C
 
 FITS = {   # label -> actuation settings; STS3250 shares the STS3215 case, STS3032 needs a smaller tip cradle
@@ -49,8 +50,8 @@ if __name__ == "__main__":
     cols = [c for c in ["label", "arm_length_m", "joints_req", "N", "dof", "feasible", "fail", "miss_mean_mm", "total_mass_kg", "thrust_to_weight", "util_walk",
             "util_flight_max", "wave_tip_rms_mm", "wave_sat_frac", "lift_tip_rms_mm", "sag_mm", "touchdown_v_safe", "cost_usd", "score",
             "final_score"] if c in df]
-    df[cols].to_csv(os.path.join(HERE, "results", f"main_design_variants{a.tag}.csv"), index=False)
+    df[cols].to_csv(SP.res(f"main_design_variants{a.tag}.csv"), index=False)
     pd.set_option("display.width", 300); print(df[cols].round(3).to_string())
-    mp = os.path.join(HERE, "results", "main_design.json")
+    mp = SP.res("main_design.json")
     if os.path.exists(mp) and not a.static and not a.tag:
         md = json.load(open(mp)); md["variants"] = json.loads(df[cols].to_json(orient="records")); json.dump(md, open(mp, "w"), indent=1)

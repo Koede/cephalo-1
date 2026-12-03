@@ -7,13 +7,14 @@ Writes results/pod_fold_move.json.
 """
 import os, sys, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import pod_gait as G, pod_stance as PS
 
 def main():
     t0 = time.time(); np.random.seed(0)
-    st = json.load(open(os.path.join(HERE, "..", "results", "pod_stance.json")))
-    fo = json.load(open(os.path.join(HERE, "..", "results", "pod_fold.json")))
+    st = json.load(open(SP.res("pod_stance.json")))
+    fo = json.load(open(SP.res("pod_fold.json")))
     A = G.Gait(); caps = PS.caps_for(set()); q_nom = np.radians(st["cases"]["hub 250 mm above ground"]["q_deg"][0])
     nb = G.neighbours(A, q_nom)
     q_lift = np.radians(fo["lift_rows"][-1]["q_deg"]); q_fold = np.radians(fo["fold_pose"]["q_deg"])
@@ -34,7 +35,7 @@ def main():
                worst=round(max(max(r["worst"], r["between"]["worst"]) for r in rows), 3), worst_at=w["label"],
                least_clear_mm=min(min(r["clear_mm"], r["between"]["clear_mm"]) for r in rows),
                peak_need_by_joint=[round(max(r["need"][j] for r in rows), 3) for j in range(13)])
-    json.dump(out, open(os.path.join(HERE, "..", "results", "pod_fold_move" + os.environ.get("TAG", "") + ".json"), "w"), indent=1, default=float)
+    json.dump(out, open(SP.res("pod_fold_move" + os.environ.get("TAG", "") + ".json"), "w"), indent=1, default=float)
     print("planned move: worst", out["worst"], "at", out["worst_at"], "| least clear", out["least_clear_mm"], "mm | all ok",
           all(r["ok"] for r in rows), "| last move", out["last_move_to_fold_pose"], "| waypoints",
           [(r["label"], r["waypoints_added"]) for r in rows if r["waypoints_added"]], f"t={time.time()-t0:.0f}s", flush=True)

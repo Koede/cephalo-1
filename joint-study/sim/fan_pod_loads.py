@@ -1,7 +1,8 @@
 """Arm loads, walking and hover with the folding fan pod (arm-pin-hinge/fan_pod.py). Writes results/fan_pod_arm_loads.json."""
 import os, sys, json, math
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
-sys.path.insert(0, "/mnt/project-files/octopus-drone/joint-study/sim")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 import config as C, bearing_loads as B, joint_loads as JL, chain as CH, claw_fans as CF
 CAPS = [9.8] + [4.9] * 4 + [2.94] * 8
@@ -51,4 +52,4 @@ for tag, tip_g, arm_extra in [("pod, ESC at the tip", 247.6, 0.0), ("pod, ESC mo
     for k, v in worst.items(): print("  ", k, v)
     for k in ("walk_on_tip_need_over_stall", "walk_on_folded_finger_worst_roll", "walk_on_folded_finger_mean_roll", "straight_out_fans_off", "straight_out_4N_assist"):
         print("  ", k, out[tag][k])
-json.dump(out, open("/mnt/project-files/octopus-drone/joint-study/results/fan_pod_arm_loads.json", "w"), indent=1)
+json.dump(out, open(SP.res("fan_pod_arm_loads.json"), "w"), indent=1)

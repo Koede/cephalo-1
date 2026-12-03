@@ -15,6 +15,7 @@ dynamic allowance is applied in the summary [A]. Writes results/pod_gait.json.
 import os, sys, json, math, time
 os.environ.setdefault("JOINT_SCENARIO", "more_thrust")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np
 from scipy.optimize import minimize
 import config as C, chain as CH, metrics as M, central_prop as CP, pod_stance as PS
@@ -188,7 +189,7 @@ def path(A, q_start, caps, nb, steps, w=None):
 
 def main():
     t0 = time.time(); np.random.seed(0)
-    st = json.load(open(os.path.join(HERE, "..", "results", "pod_stance.json")))
+    st = json.load(open(SP.res("pod_stance.json")))
     case = st["cases"]["hub 250 mm above ground"]
     A = Gait(); caps = PS.caps_for(set()); q_nom = np.radians(case["q_deg"][0])
     nb = neighbours(A, q_nom); f0 = A.geom(q_nom)[2]; fw = A.fw
@@ -226,7 +227,7 @@ def main():
         bad = [(r["label"], r["worst"], r["clear_mm"]) for r in rows if not r["ok"] or r["worst"] > 1 / DYN]
         if bad: print("   flagged:", bad, flush=True)
     tag = ("" if not only else f"_{only}_{int(shift*1e3)}_{int(stroke*1e3)}") + os.environ.get("TAG", "")
-    json.dump(out, open(os.path.join(HERE, "..", "results", f"pod_gait{tag}.json"), "w"), indent=1, default=float)
+    json.dump(out, open(SP.res(f"pod_gait{tag}.json"), "w"), indent=1, default=float)
 
 if __name__ == "__main__":
     main()

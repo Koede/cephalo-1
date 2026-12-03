@@ -7,6 +7,7 @@ from the T-Motor 2807 1250KV / 7.5 in bench point (13.2 N at about 270 W, 21.4 N
   python3 battery.py
 """
 import os, json, math
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = 9.81
 ROBOT_KG = 15.08            # main design with the geared root, no battery added (the 3.45 kg body allowance came from the 8.63 kg robot)
@@ -50,7 +51,7 @@ def main():
     for gpw in (1.2, 1.45, 1.8, 4.5):
         h = hover(1.932, gpw); h["hover_min"] = round(16 * 22.2 * USABLE / h["total_W"] * 60, 1)
         out["sensitivity"][f"16 Ah pack, central lift at {gpw} g/W"] = h
-    json.dump(out, open(os.path.join(HERE, "..", "results", "battery.json"), "w"), indent=1)
+    json.dump(out, open(SP.res("battery.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 if __name__ == "__main__":
