@@ -8,11 +8,12 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_
 import sys, json, math, argparse
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import paths as SP  # noqa: E402  (results dir resolved from this file, not the cwd)
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import families as F, metrics as M, chain as CH, dynamics as DY, config as C
 
-RES = os.path.join(HERE, "results")
+RES = SP.RESULTS
 PRIOR = {  # earlier grid: label -> (controllable joints, mean shape miss mm), and how it maps here
     "base-box rolling vertebrae": (19, 6, dict(family="rolling_1d", actuation="tendon", n_nodes_req=19)),
     "current servo chain": (9, 12, dict(family="servo_chain_bracket", actuation="local", n_nodes_req=9)),

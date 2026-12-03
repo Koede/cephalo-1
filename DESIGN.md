@@ -578,7 +578,7 @@ joints check (within 30° of up) only applies in flight.
 
 Script: `arm-pin-hinge/mantle_notch.py`. The mantle CAD is not in this folder, so the ports are written as
 cutters to subtract from it: `out_1m_13/mantle_port_cutter_joint0_frame.stl` (one port, joint-0 frame),
-`mantle_port_cutters_x8_r110.stl` (all eight at the study's 110 mm hub radius [A]),
+`mantle_port_cutters_x8_r124.5.stl` (all eight on a 124.5 mm hub radius [A]),
 `mantle_port_template.dxf` and `.svg` (the outline in the flange-face plane; the notch is orange, the old
 opening blue), and `mantle_ports.json`. The opening is 61 x 42 mm, running from 35.9 mm on the notch side
 to 25.0 mm on the other along the hinge axis, and ±21.2 mm across. Every flange hole is at least 4.5 mm from
@@ -586,9 +586,11 @@ its edge.
 
 - The root flange's two ring holes at 30° and 330° sat 0.35 mm from the new opening; they moved to 45° and
   315° in `root_gear.py` (`FLANGE_HOLE_DEG`). Masses and checks are unchanged.
-- At a 110 mm hub radius the eight root flanges overlap their neighbours (408 mm³). They clear from a hub
-  radius of 124.5 mm (flange faces 83.8 mm from the centre). The real mantle's radius decides whether this
-  matters.
+- At the joint study's 110 mm hub radius the eight root flanges overlap their neighbours (408 mm³). They clear
+  from a hub radius of 124.5 mm (flange faces 83.8 mm from the centre, about 0.3 mm between neighbouring
+  flanges), so the port cutters are drawn on that circle, the same radius the spec sheet and the central-prop
+  study use. The joint-study sims still place the arm roots at 110 mm (`joint-study/sim/config.py`), which is
+  the conservative case for arm-to-arm clearance. The real mantle's radius has the final say.
 
 ## Claw pickup capacity (2026-11-09)
 
