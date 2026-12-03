@@ -23,8 +23,17 @@ it is better. Log of record: the Notion page "Cephalo-2 part-swap loop (2026-12-
   The gate is: liftoff at full charge clean (tilt < 25 deg) with no new monitor overloads, plus better static
   metrics.
 
-## Result (see the Notion log for every row)
-| Build | kg | T/W full / half | hover min |
-|---|---|---|---|
-| baseline (main) | 14.810 | 1.385 / 1.162 | 2.27 |
-| with kept swaps | see `builds/current.json` and the last Notion row | | |
+## Result (2026-12-03, every row in the Notion log)
+| Build | kg | T/W full / half (sag) | hover min | half-charge liftoff |
+|---|---|---|---|---|
+| baseline (main) | 14.810 | 1.385 / 1.162 | 2.27 | tips 68 deg |
+| `current_with_clutches.json`: harness, Ti arm screws, 100 A rotor ESC, PA6-CF links | 14.716 | 1.442 / 1.214 | 2.31 | flips (chaotic) |
+| `current.json`: + clutchless arms, MN705-S rotor motor, Ti hand screws | 13.278 | 1.673 / 1.402 | 2.71 | clean, 1.2 deg |
+| stack check: `current.json` + PR #9 packs (16.1 Ah) | 14.178 | 1.758 / 1.490 | 4.05 | clean, 1.0 deg |
+
+Reverted: STS3095 at j0 (+0.42 kg, thermal moved and rose), Micro-Fit servo leads (no net gain), MN705-S on the
+clutched build (half-charge landing flipped).
+
+Open: the clutchless arm removes all hit protection (no current program has a hit; walking loads are unchanged);
+the MN705-S needs a wider motor well and adds ~27 % rotor torque that the sim does not model; a Cephalo-2 landing
+skill is needed before the short hop and day mission can be used as gates.
