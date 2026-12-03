@@ -47,6 +47,13 @@ def cone_x(r0, r1, a0, a1):
     return Manifold.cylinder(a1 - a0, r0, r1, C.SEG).rotate([0, 90, 0]).translate([a0, 0, 0])
 
 
+def _pinched(m, tol=1e-6):
+    """True if the mesh has two vertices closer than tol (a pinch: the STL then has non-manifold edges)."""
+    from scipy.spatial import cKDTree
+    v = np.asarray(m.to_mesh().vert_properties)[:, :3]
+    return len(cKDTree(v).query_pairs(tol)) > 0
+
+
 class BearingArm(RG.GearedRootArm):
     def __init__(s, *a, **k):
         super().__init__(*a, **k)
@@ -106,7 +113,12 @@ def main():
         M = np.eye(4); M[:3, :] = joint_affine(j, tw, P); return m.transform(np.linalg.inv(M)[:3, :])
 
     lid_b, lid_0 = arm.bearing_lid(), arm.lid()
-    vb, v0 = arm.part(2), base.part(2)
+    # vertebrae 2 to 5 are the same part. Vertebra 2's boolean, done in the global frame, leaves one pinch vertex
+    # (two coincident vertices, so two non-manifold edges in the STL) from floating-point round-off; take the first
+    # of the four whose mesh has no coincident vertices and export that one in its own fork frame.
+    vi = next((i for i in (2, 3, 4, 5) if not _pinched(arm.part(i))), None)
+    assert vi is not None, "every bearing vertebra has a pinch vertex"
+    vb, v0 = arm.part(vi), base.part(vi)
     # radius check: every new feature against the arm's outer radius, about the arm axis (joint-local alpha, beta)
     def r_arm(m):
         v = np.asarray(m.to_mesh().vert_properties)[:, :3]; return float(np.hypot(v[:, 0], v[:, 1]).max())
@@ -137,7 +149,7 @@ def main():
 
     stl = os.path.join(out, "stl"); os.makedirs(stl, exist_ok=True)
     to_trimesh(lid_b).export(os.path.join(stl, "servo_lid_bearing_x4.stl"))
-    to_trimesh(local(vb, 1)).export(os.path.join(stl, "vertebra_bearing_x4.stl"))
+    to_trimesh(local(vb, vi - 1)).export(os.path.join(stl, "vertebra_bearing_x4.stl"))
     # one joint, assembled, joint-1 frame: cradle part (vertebra 1), lid, bearing, servo, horn, and the next vertebra's fork
     asm = [local(arm.part(1), 1), lid_b, arm.bearing_solid(), arm.servo_solid(), arm.horn_solid(), local(arm.part(2), 1)]
     trimesh.util.concatenate([to_trimesh(m) for m in asm]).export(os.path.join(out, "assembly_joint1_bearing.stl"))

@@ -8,8 +8,8 @@
 Gates: static interference ~0; joints swept are collision-free over +-range/2; joint pairs clear
 to +-60 deg; vertebra 2 == vertebra 1 turned (checked in fit_report.md); thrust-to-weight >= 1.15
 and added mass <= budget (root_gear.json); horn-bearing static clear and travel kept; fan pod
-interference; mantle ports flanges clear at the hub radius used (WARN: design records 124.5 mm
-minimum vs 110 mm used). Missing reports are skipped with a WARN. Exit 1 on any FAIL.
+interference; mantle ports flanges clear at the hub radius used (WARN if not; the committed ports use
+the 124.5 mm minimum). Missing reports are skipped with a WARN. Exit 1 on any FAIL.
 """
 import argparse, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

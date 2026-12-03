@@ -6,4 +6,4 @@ description: Check the 8-arm layout of cephalo-1 - even spacing of mantle ports,
 
 `python3 tools/symmetry_8arm.py [DIR]`
 
-From `mantle_port_cutters_x8_r110.stl`: 8 openings (largest bodies) of equal volume, equal radius, exactly 45 deg apart; from `mantle_ports.json`: 8 M3 holes, hole-edge distance, and the flange clearance at the hub radius used (WARN: overlap 408 mm^3 at R=110, clear from R=124.5). Test a new radius with `python3 arm-pin-hinge/mantle_notch.py --hub-radius 125 --out SCRATCH_DIR`.
+From `mantle_port_cutters_x8_r<R>.stl` (committed: `r124.5`): 8 openings (largest bodies) of equal volume, equal radius, exactly 45 deg apart; from `mantle_ports.json`: 8 M3 holes, hole-edge distance, and the flange clearance at the hub radius used (clear at the committed R=124.5, the minimum; a 110 mm hub overlaps 408 mm^3). Test a new radius with `python3 arm-pin-hinge/mantle_notch.py --hub-radius 125 --out SCRATCH_DIR`.

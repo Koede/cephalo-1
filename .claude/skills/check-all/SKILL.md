@@ -10,4 +10,4 @@ description: Run the full cephalo-1 verification chain (unit tests, regenerate m
 - `--quick` (about 8 s): tests, gates, static and pair collision, no regeneration.
 - `--full`: adds clearance map, singularity scan, MuJoCo cross-check, study results.
 
-Each step is its own process; the table shows PASS / WARN / FAIL with the step's last line. WARN lines are the known open items (horn-bearing T/W 1.045, mantle flange overlap 408 mm^3 at hub R=110, 2 non-manifold edges in `vertebra_bearing_x4.stl`): report them, and say if a number changed. A FAIL prints the step's last 12 lines.
+Each step is its own process; the table shows PASS / WARN / FAIL with the step's last line. WARN lines are the known open items (horn-bearing T/W 1.045): report them, and say if a number changed. A FAIL prints the step's last 12 lines.
