@@ -71,6 +71,33 @@ def arm_xml(i):
     return x.replace(old, f'fromto="{HP.BO_H - 0.002:.4f} 0 0 {HP.BO_H + 0.002:.4f} 0 0" size="{HP.R_H:.4f}"')
 S4.arm_xml = arm_xml
 B4.SPIN[:] = [1, -1, 1, -1, 1, -1, 1, -1]            # eight hand rotors, alternating hands (mirror-image pairs): sum 0
+# ---- hit test (program "hits"): sim4's impactor (0.2 kg sphere at 6 m/s) on hovering arms: a side hit on the rim of
+# arm 2's rotor disc, 2.0 s after the take-off ends, and a radial hit along arm 6 toward the body 1.8 s later.
+B4.PROGRAMS["hits"] = [("idle", 0.5), ("take_off", 0.80), ("idle", 5.0), ("land",), ("idle", 1.0)]
+HIT_V = float(b.get("hit_v", 6.0)); HITS_LOG = []
+_refl = B4.Body.reflexes
+def reflexes(self, dt):
+    _refl(self, dt)
+    if PROG != "hits": return
+    d = self.d; t = d.time
+    if getattr(self, "_t_air", None) is None:
+        if self.cur is not None and self.cur.name == "take off": self._seen_to = True
+        if getattr(self, "_seen_to", False) and self.cur is not None and self.cur.name == "idle": self._t_air = t
+        return
+    for k, (dt_h, arm, kind) in enumerate(((2.0, 2, "side"), (3.8, 6, "radial"))):
+        th = self._t_air + dt_h
+        if t >= th and not any(h[0] == k for h in HITS_LOG):
+            pc = d.geom(f"prop{arm}").xpos.copy(); ax = d.geom(f"prop{arm}").xmat.reshape(3, 3)
+            az = np.radians(22.5 + 45 * arm)
+            rad = np.array([np.cos(az), np.sin(az), 0]); tan = np.array([-np.sin(az), np.cos(az), 0])
+            u = tan if kind == "side" else -rad
+            start = pc - u * 0.18 + (rad * 0.6 * HP.R_H if kind == "side" else 0)
+            d.qpos[self.imp_q:self.imp_q + 3] = start; d.qpos[self.imp_q + 3:self.imp_q + 7] = [1, 0, 0, 0]
+            d.qvel[self.imp_d:self.imp_d + 3] = u * HIT_V; d.qvel[self.imp_d + 3:self.imp_d + 6] = 0
+            HITS_LOG.append((k, float(t), arm, kind))
+    if HITS_LOG and t > HITS_LOG[-1][1] + 0.25 and len(HITS_LOG) == 2:
+        d.qpos[self.imp_q:self.imp_q + 3] = [0, 0, -5]; d.qvel[self.imp_d:self.imp_d + 6] = 0
+B4.Body.reflexes = reflexes
 print(f"robot {C.M_ROBOT:.3f} kg  W {C.W_ROBOT:.1f} N  hand T {T_H:.2f} N  rotor {C.EDF_MAX} N  packs {b['packs']} soc {SOC}")
 P = B4.PROGRAMS[PROG]
 start = "lying" if P[0][0] in ("rest", "get_up") else "stand"
@@ -94,7 +121,7 @@ res = dict(prog=PROG, soc0=SOC, robot_kg=float(C.M_ROBOT), hand_T=T_H, load_frac
            tilt_max=float(tilt.max()), tilt_max_air=float(tilt[air].max()) if air.any() else None,
            servo_max=float(servo.max()), sat_max=int(max(f["sat"] for f in frames)), z_max=float(z.max()),
            air_s=float(air.sum() * np.median(np.diff(t))), soc_end=float(frames[-1]["soc"]), refused=bool(B.refused),
-           t_end=float(t[-1]), stats={k: {kk: (float(vv) if isinstance(vv, (int, float, np.floating)) else str(vv)) for kk, vv in s.items()} for k, s in stats.items()})
+           t_end=float(t[-1]), hits=HITS_LOG, stats={k: {kk: (float(vv) if isinstance(vv, (int, float, np.floating)) else str(vv)) for kk, vv in s.items()} for k, s in stats.items()})
 np.savez_compressed(OUT[:-5] + ".npz", t=t, fan=fan, V=V, I=I, edf=edf, tilt=tilt, servo=servo, z=z, air=air,
                     qpos=np.array([f["qpos"] for f in frames]))
 json.dump(res, open(OUT, "w"), indent=1)
