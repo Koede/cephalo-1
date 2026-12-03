@@ -1,0 +1,486 @@
+{
+ "runs": [
+  {
+   "script": "c2fly.py",
+   "argv": [
+    "/home/user/cephalo-1/cephalo2/swaploop/runs/i13_tihand/build.json",
+    "short",
+    "1.0",
+    "/home/user/cephalo-1/cephalo2/swaploop/runs/i13_tihand/short_100.json"
+   ],
+   "prop": "xl",
+   "belly": "scabbard",
+   "packs": 2,
+   "soc0": 1.0,
+   "hands": [],
+   "hand_arms": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sim_s": 17.568000000012407,
+   "min_V": 22.862374444890044,
+   "max_pack_A": 226.37625172712615,
+   "soc_end": 0.9369286032363208,
+   "channels": {
+    "pack_A": {
+     "peak": 113.18812586356307,
+     "ratio": 0.6467892906489319,
+     "t": 4.391999999999582,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "pack current per pack (35 C sustained, est.)"
+    },
+    "pack_conn_A": {
+     "peak": 113.18812586356307,
+     "ratio": 0.7545875057570871,
+     "t": 4.391999999999582,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "pack connector XT150 (per pack)"
+    },
+    "cell_low": {
+     "peak": 0.8660517763685515,
+     "ratio": 0.8660517763685515,
+     "t": 10.390000000004228,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "",
+     "label": "cell voltage under load (3.3 V/cell -> 1.0)"
+    },
+    "belly_A": {
+     "peak": 87.43488626400197,
+     "ratio": 0.8743488626400198,
+     "t": 10.390000000004228,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "rotor ESC T-Motor FLAME 100A 14S"
+    },
+    "belly_lead_A": {
+     "peak": 87.43488626400197,
+     "ratio": 0.5828992417600132,
+     "t": 10.390000000004228,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "belly lead XT150"
+    },
+    "belly_ceil": {
+     "peak": 0.9568722989684424,
+     "ratio": 0.9568722989684424,
+     "t": 10.390000000004228,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "",
+     "label": "rotor (MN605-S) thrust / its ceiling at the loaded pack voltage"
+    },
+    "esc_A": {
+     "peak": 36.28918664642826,
+     "ratio": 0.8064263699206281,
+     "t": 12.100000000007837,
+     "where": "arm1",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "claw-prop ESC (hand arms scaled to their 60 A controller)"
+    },
+    "prop_ceil": {
+     "peak": 0.9193522481581652,
+     "ratio": 0.9193522481581652,
+     "t": 12.100000000007837,
+     "where": "arm1",
+     "over_s": 0.0,
+     "unit": "",
+     "label": "claw-prop / hand-prop thrust / its ceiling at the loaded pack voltage"
+    },
+    "pigtail": {
+     "peak": 3.8071146722900497,
+     "ratio": 3.8071146722900497,
+     "t": 13.292000000010352,
+     "where": "arm1 j2",
+     "over_s": 1.808,
+     "unit": "",
+     "label": "servo lead current / rating (3 A Molex 5264 pigtail; STS3250 on its own 5 A lead)"
+    },
+    "tap_A": {
+     "peak": 16.765996654919906,
+     "ratio": 1.6765996654919906,
+     "t": 13.292000000010352,
+     "where": "arm1 j2+j3",
+     "over_s": 0.076,
+     "unit": "A",
+     "label": "2-servo power tap (JST VH)"
+    },
+    "trunk_A": {
+     "peak": 23.897889821005535,
+     "ratio": 1.1948944910502768,
+     "t": 13.292000000010352,
+     "where": "arm1",
+     "over_s": 0.068,
+     "unit": "A",
+     "label": "arm power trunk 18 AWG, short peaks (est.)"
+    },
+    "bus_A": {
+     "peak": 31.155195098268983,
+     "ratio": 2.0770130065512658,
+     "t": 13.37600000001053,
+     "where": "bus 1 (arms 2+3)",
+     "over_s": 4.37,
+     "unit": "A",
+     "label": "12 V buck, peak (one per arm pair, est.)"
+    },
+    "bus_V": {
+     "peak": 0.0,
+     "ratio": 0.0,
+     "t": 0.002,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "V",
+     "label": "12 V bus overvoltage above 12 V (regeneration; limit 12.6 V)"
+    },
+    "rail74_A": {
+     "peak": 1.28,
+     "ratio": 0.256,
+     "t": 0.002,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "7.4 V rail buck (est.)"
+    },
+    "hand_sw_A": {
+     "peak": 0.0,
+     "ratio": 0.0,
+     "t": 0.002,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "hand 12 V switch, continuous (Pololu #2811; 7.2 A max)"
+    },
+    "pogo_A": {
+     "peak": 0.0,
+     "ratio": 0.0,
+     "t": 0.002,
+     "where": "",
+     "over_s": 0.0,
+     "unit": "A",
+     "label": "hand connector spring pin (derated)"
+    },
+    "servo": {
+     "peak": 1.0,
+     "ratio": 1.0,
+     "t": 11.020000000005558,
+     "where": "arm3 j2",
+     "over_s": 0.0,
+     "unit": "",
+     "label": "servo torque / stall"
+    },
+    "gear": {
+     "peak": 1.4942584848566396,
+     "ratio": 1.4942584848566396,
+     "t": 13.138000000010027,
+     "where": "arm5 j6",
+     "over_s": 0.026000000000000002,
+     "unit": "",
+     "label": "gear-train load / strip limit (3 x stall, est.)"
+    },
+    "slip": {
+     "peak": 0.0,
+     "ratio": 0.0,
+     "t": 0.002,
+     "where": "arm0 j0",
+     "over_s": 0.0,
+     "unit": "",
+     "label": "clutch slip / travel (1 = hard stop)"
+    },
+    "joint_F": {
+     "peak": 425.9823439180042,
+     "ratio": 0.507121837997624,
+     "t": 12.198000000008044,
+     "where": "arm2 j7",
+     "over_s": 0.0,
+     "unit": "N",
+     "label": "joint radial force (6800 C0; 623 C0 is 220 N)"
+    },
+    "link_MPa": {
+     "peak": 7.658548778925215,
+     "ratio": 0.38292743894626075,
+     "t": 13.470000000010728,
+     "where": "arm1 j7",
+     "over_s": 0.0,
+     "unit": "MPa",
+     "label": "link cradle bending stress (printed PETG, est.)"
+    },
+    "tip_Nm": {
+     "peak": 17.555581634714088,
+     "ratio": 3.5111163269428176,
+     "t": 13.138000000010027,
+     "where": "arm5",
+     "over_s": 0.14400000000000002,
+     "unit": "N m",
+     "label": "spigot-pod coupler bending (5 N m design target for the undrawn tip bay, est.)"
+    },
+    "bus_1s_A": {
+     "peak": 22.783181435626336,
+     "ratio": 2.2783181435626334,
+     "t": 15.862000000015776,
+     "where": "",
+     "over_s": 5.618,
+     "unit": "A",
+     "label": "12 V buck, 1 s average (est.)"
+    },
+    "trunk_1s_A": {
+     "peak": 16.471054257435206,
+     "ratio": 1.6471054257435207,
+     "t": 15.852000000015755,
+     "where": "",
+     "over_s": 4.698,
+     "unit": "A",
+     "label": "arm power trunk 18 AWG, 1 s average (est.)"
+    },
+    "thermal": {
+     "peak": 2.306549495701221,
+     "ratio": 2.306549495701221,
+     "t": 17.570000000012406,
+     "where": "arm2 j2",
+     "over_s": 5.518,
+     "unit": "",
+     "label": "servo rms torque over 10 s / rated (heating)"
+    }
+   }
+  }
+ ],
+ "worst": {
+  "pack_A": {
+   "peak": 113.18812586356307,
+   "ratio": 0.6467892906489319,
+   "t": 4.391999999999582,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "pack current per pack (35 C sustained, est.)"
+  },
+  "pack_conn_A": {
+   "peak": 113.18812586356307,
+   "ratio": 0.7545875057570871,
+   "t": 4.391999999999582,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "pack connector XT150 (per pack)"
+  },
+  "cell_low": {
+   "peak": 0.8660517763685515,
+   "ratio": 0.8660517763685515,
+   "t": 10.390000000004228,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "",
+   "label": "cell voltage under load (3.3 V/cell -> 1.0)"
+  },
+  "belly_A": {
+   "peak": 87.43488626400197,
+   "ratio": 0.8743488626400198,
+   "t": 10.390000000004228,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "rotor ESC T-Motor FLAME 100A 14S"
+  },
+  "belly_lead_A": {
+   "peak": 87.43488626400197,
+   "ratio": 0.5828992417600132,
+   "t": 10.390000000004228,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "belly lead XT150"
+  },
+  "belly_ceil": {
+   "peak": 0.9568722989684424,
+   "ratio": 0.9568722989684424,
+   "t": 10.390000000004228,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "",
+   "label": "rotor (MN605-S) thrust / its ceiling at the loaded pack voltage"
+  },
+  "esc_A": {
+   "peak": 36.28918664642826,
+   "ratio": 0.8064263699206281,
+   "t": 12.100000000007837,
+   "where": "arm1",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "claw-prop ESC (hand arms scaled to their 60 A controller)"
+  },
+  "prop_ceil": {
+   "peak": 0.9193522481581652,
+   "ratio": 0.9193522481581652,
+   "t": 12.100000000007837,
+   "where": "arm1",
+   "over_s": 0.0,
+   "unit": "",
+   "label": "claw-prop / hand-prop thrust / its ceiling at the loaded pack voltage"
+  },
+  "pigtail": {
+   "peak": 3.8071146722900497,
+   "ratio": 3.8071146722900497,
+   "t": 13.292000000010352,
+   "where": "arm1 j2",
+   "over_s": 1.808,
+   "unit": "",
+   "label": "servo lead current / rating (3 A Molex 5264 pigtail; STS3250 on its own 5 A lead)"
+  },
+  "tap_A": {
+   "peak": 16.765996654919906,
+   "ratio": 1.6765996654919906,
+   "t": 13.292000000010352,
+   "where": "arm1 j2+j3",
+   "over_s": 0.076,
+   "unit": "A",
+   "label": "2-servo power tap (JST VH)"
+  },
+  "trunk_A": {
+   "peak": 23.897889821005535,
+   "ratio": 1.1948944910502768,
+   "t": 13.292000000010352,
+   "where": "arm1",
+   "over_s": 0.068,
+   "unit": "A",
+   "label": "arm power trunk 18 AWG, short peaks (est.)"
+  },
+  "bus_A": {
+   "peak": 31.155195098268983,
+   "ratio": 2.0770130065512658,
+   "t": 13.37600000001053,
+   "where": "bus 1 (arms 2+3)",
+   "over_s": 4.37,
+   "unit": "A",
+   "label": "12 V buck, peak (one per arm pair, est.)"
+  },
+  "bus_V": {
+   "peak": 0.0,
+   "ratio": 0.0,
+   "t": 0.002,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "V",
+   "label": "12 V bus overvoltage above 12 V (regeneration; limit 12.6 V)"
+  },
+  "rail74_A": {
+   "peak": 1.28,
+   "ratio": 0.256,
+   "t": 0.002,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "7.4 V rail buck (est.)"
+  },
+  "hand_sw_A": {
+   "peak": 0.0,
+   "ratio": 0.0,
+   "t": 0.002,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "hand 12 V switch, continuous (Pololu #2811; 7.2 A max)"
+  },
+  "pogo_A": {
+   "peak": 0.0,
+   "ratio": 0.0,
+   "t": 0.002,
+   "where": "",
+   "over_s": 0.0,
+   "unit": "A",
+   "label": "hand connector spring pin (derated)"
+  },
+  "servo": {
+   "peak": 1.0,
+   "ratio": 1.0,
+   "t": 11.020000000005558,
+   "where": "arm3 j2",
+   "over_s": 0.0,
+   "unit": "",
+   "label": "servo torque / stall"
+  },
+  "gear": {
+   "peak": 1.4942584848566396,
+   "ratio": 1.4942584848566396,
+   "t": 13.138000000010027,
+   "where": "arm5 j6",
+   "over_s": 0.026000000000000002,
+   "unit": "",
+   "label": "gear-train load / strip limit (3 x stall, est.)"
+  },
+  "slip": {
+   "peak": 0.0,
+   "ratio": 0.0,
+   "t": 0.002,
+   "where": "arm0 j0",
+   "over_s": 0.0,
+   "unit": "",
+   "label": "clutch slip / travel (1 = hard stop)"
+  },
+  "joint_F": {
+   "peak": 425.9823439180042,
+   "ratio": 0.507121837997624,
+   "t": 12.198000000008044,
+   "where": "arm2 j7",
+   "over_s": 0.0,
+   "unit": "N",
+   "label": "joint radial force (6800 C0; 623 C0 is 220 N)"
+  },
+  "link_MPa": {
+   "peak": 7.658548778925215,
+   "ratio": 0.38292743894626075,
+   "t": 13.470000000010728,
+   "where": "arm1 j7",
+   "over_s": 0.0,
+   "unit": "MPa",
+   "label": "link cradle bending stress (printed PETG, est.)"
+  },
+  "tip_Nm": {
+   "peak": 17.555581634714088,
+   "ratio": 3.5111163269428176,
+   "t": 13.138000000010027,
+   "where": "arm5",
+   "over_s": 0.14400000000000002,
+   "unit": "N m",
+   "label": "spigot-pod coupler bending (5 N m design target for the undrawn tip bay, est.)"
+  },
+  "bus_1s_A": {
+   "peak": 22.783181435626336,
+   "ratio": 2.2783181435626334,
+   "t": 15.862000000015776,
+   "where": "",
+   "over_s": 5.618,
+   "unit": "A",
+   "label": "12 V buck, 1 s average (est.)"
+  },
+  "trunk_1s_A": {
+   "peak": 16.471054257435206,
+   "ratio": 1.6471054257435207,
+   "t": 15.852000000015755,
+   "where": "",
+   "over_s": 4.698,
+   "unit": "A",
+   "label": "arm power trunk 18 AWG, 1 s average (est.)"
+  },
+  "thermal": {
+   "peak": 2.306549495701221,
+   "ratio": 2.306549495701221,
+   "t": 17.570000000012406,
+   "where": "arm2 j2",
+   "over_s": 5.518,
+   "unit": "",
+   "label": "servo rms torque over 10 s / rated (heating)"
+  }
+ }
+}
