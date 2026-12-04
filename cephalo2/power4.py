@@ -16,6 +16,7 @@ Data and estimates:
     2.62 kg body mass; each extra pack adds 0.81 kg.
   * Open-circuit voltage per cell vs state of charge: typical LiPo rest curve (est.).
 """
+import os
 import numpy as np
 
 SOC_PTS = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
@@ -27,10 +28,17 @@ R_PACK, CAP_AH, M_PACK = 0.019, 5.0, 0.81
 I_SERVO_IDLE, I_SERVO_STALL, BUS_EFF, P_AVIONICS = 0.05, 2.7, 0.90, 10.0
 
 
+# CEPH_PACK_AH: total capacity of a custom pack set built from the same cells (battery_bay.py, e.g. 16.1 for the
+# core + two sectors + roof bays); resistance scales as 1 / Ah.  Unset = CEPH_PACKS bricks of 5000 mAh as before.
+PACK_AH = float(os.environ["CEPH_PACK_AH"]) if os.environ.get("CEPH_PACK_AH") else None
+
+
 class Battery:
     def __init__(self, packs=1, soc=1.0):
         self.n = packs; self.soc = soc
         self.R = R_PACK / packs; self.cap = CAP_AH * packs
+        if PACK_AH:
+            self.R = R_PACK * CAP_AH / PACK_AH; self.cap = PACK_AH
         self.V = self.ocv(); self.I = 0.0; self.P = 0.0; self.brownout = False; self.ah = 0.0
 
     def ocv(self):

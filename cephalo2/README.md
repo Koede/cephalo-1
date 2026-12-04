@@ -12,6 +12,8 @@ PNG renders and caches are left out.
   STLs: `handmount_b_stl/`. Live viewer: https://claude.ai/artifact/Cp2PWLZZN2RphhcBBLhQCe
 - `wheelhand.md`: the wheel hand (`wheelhand.py`, `wheelhand_sizing.py`, STLs in `wheelhand_stl/`).
 - `scabbard-drive.md`: the belly rotor drives (`scabbard_drive.py`).
+- `battery-packs.md`: flight battery bays, capacity, CG and sag thrust-to-weight (`battery_bay.py`), with the pack
+  resistance bench test.
 - `turretcams.md`: the turret cameras (`turretcams.py`, STLs in `turretcams_stl/`).
 - `cephalo2-baseline.md`: the Cephalo-2 baseline and its 3D viewer (`cephalo2_model.py`, `cephalo2_viewer.py`).
 - `hand3/`, `hand3e/`: the hand3 design, CAD and checks (`hand3e/` is the newer copy).
