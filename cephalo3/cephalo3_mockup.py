@@ -37,15 +37,19 @@ P = dict(
     n_arms=4,                   # sketch: three arms visible from the front, two of them on the limbs -> four at 90 deg
     root_deg=30.0,              # arm root ring, polar angle from the bottom pole (sketch views: 16-56 deg)
     n_seg=10, seg_deg=12.0,     # segments per arm and the arc each covers: tip at 30 + 120 = 150 deg, 30 deg short of the top
-    arm_w=40.0,                 # arm width (parallel-sided strip)
+    arm_w=80.0,                 # arm width: the wide lens of the ball view (Forest, 2026-12-04; a flat plate here, the section is not drawn)
     arm_t_root=25.0, arm_t_tip=13.0,   # radial thickness at the root and at the tip (the sketch draws the arm thinning)
     slot_gap=1.5,               # clearance between arm and slot on every side
     wall=2.0,                   # body wall under the slot floor, for the interior-volume figures only
     # propeller mode: segments that stay in the slot of the part that carries the arm
     prop_n_fixed=2,
+    # joints are finger knuckles (Cephalo-2 hand3): a cord on the palm side curls them, they stop at the straight line
+    # (back stop, stop_deg below straight) and the palm side of every segment end is relieved by relief_deg so a joint
+    # curls up to fold_max = seg_deg + 2 relief_deg (hand3: 90, 90, 85; the slice shape limits this arm to less)
+    relief_deg=18.0, stop_deg=2.0,
     # leg mode: segments that stay in the slot, angle of the first free segment below the horizontal, and the extra
     # downward turn at each following joint.  Group A leaves at the same height as group B (66 deg), so all four legs match
-    leg_n_fixed=3, leg_first_deg=55.0, leg_turn_deg=8.0,
+    leg_n_fixed=3, leg_first_deg=85.0, leg_curl_deg=6.0,
     # arm groups.  Group A (arms 0, 2) uses the keys above and rides on the bottom cap; group B (arms 1, 3) is rooted
     # higher on the band above it, so it is shorter.  Its root (66 deg) sits just above the first seam
     groups=[dict(), dict(root_deg=66.0, n_seg=7, prop_n_fixed=1, leg_n_fixed=0)],
@@ -94,7 +98,7 @@ def validate_arm(P, P0):
     if tip > 180 - P0["root_deg"]: err.append("the tip must stop as far from the top pole as the root is from the bottom (root_deg + n_seg seg_deg <= 180 - root_deg)")
     if not (0 <= P["prop_n_fixed"] < P["n_seg"]): err.append("0 <= prop_n_fixed < n_seg")
     if not (0 <= P["leg_n_fixed"] < P["n_seg"]): err.append("0 <= leg_n_fixed < n_seg")
-    if P["leg_turn_deg"] < 0: err.append("leg_turn_deg >= 0 (a joint cannot close tighter than the stowed curl)")
+    if P["leg_curl_deg"] > P["relief_deg"] * 2 + P["seg_deg"]: err.append("leg_curl_deg <= fold_max")
     if max(P["arm_t_root"], P["arm_t_tip"]) + P["slot_gap"] + P["wall"] >= P["R"]: err.append("arm_t + slot_gap + wall < R")
     tip0 = P0["root_deg"] + P0["n_seg"] * P0["seg_deg"]
     if tip > tip0 + 1e-9: err.append("an arm may not run further toward the top than group A's")
@@ -127,7 +131,7 @@ def headings(mode, P):
         return h0[:n] + [0.0] * (P["n_seg"] - n)
     if mode == "leg":
         n = P["leg_n_fixed"]
-        return h0[:n] + [-(P["leg_first_deg"] + i * P["leg_turn_deg"]) for i in range(P["n_seg"] - n)]
+        return h0[:n] + [-P["leg_first_deg"] + i * P["leg_curl_deg"] for i in range(P["n_seg"] - n)]
     raise ValueError(mode)
 
 
@@ -139,6 +143,11 @@ def chain(mode, P):
     for a in h:
         q.append(q[-1] + L * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
     return np.array(q), h, L
+
+
+def exit_joint(mode, P):
+    """Index of the swing joint where the free part leaves the slot (it opens far past the finger knuckle's range)."""
+    return {"ball": -1, "propeller": P["prop_n_fixed"], "leg": P["leg_n_fixed"]}[mode]
 
 
 def joint_bends(mode, P):
@@ -177,10 +186,39 @@ def xz_transform(theta_deg, about, to):
     return np.hstack([Rm, (t - Rm @ a)[:, None]])
 
 
+def fold_max(P):
+    """Largest curl of one joint, deg: the stowed curl plus the palm-side relief on both segment ends."""
+    return P["seg_deg"] + 2 * P["relief_deg"]
+
+
+def relief_wedge(P, phi, side, depth=45.0):
+    """Palm-side relief of one joint at polar angle phi: the triangle with its apex on the hinge (outer skin) between the
+    radial end face and a line relief_deg beyond it, on the side (+1 the segment after the joint, -1 the one before)."""
+    b = math.radians(P["relief_deg"]); a = math.radians(phi)
+    H = np.array([P["R"] * math.sin(a), -P["R"] * math.cos(a)])
+    inward = np.array([-math.sin(a), math.cos(a)]); tang = np.array([math.cos(a), math.sin(a)])
+    e = math.radians(0.3)                                   # the cut starts 0.8 mm outside the skin and a hair beyond the end face,
+    d1 = math.cos(e) * inward - side * math.sin(e) * tang   # so it never shares a face with the segment (no sliver faces)
+    d2 = math.cos(b) * inward + side * math.sin(b) * tang
+    apex = H - 0.8 * inward
+    pts = [apex, apex + (depth + 1) * d1, apex + (depth + 1) * d2]
+    cs = mf.CrossSection([[tuple(p) for p in pts]])
+    if cs.area() <= 0:
+        cs = mf.CrossSection([[tuple(p) for p in pts[::-1]]])
+    return cs.extrude(2 * P["R"]).translate([0, 0, -P["R"]]).rotate([90, 0, 0])
+
+
 def stowed_segments(P):
     sph = mf.Manifold.sphere(P["R"], SEG)
     ph = joint_phis(P)
-    return [band(P, ph[i], ph[i + 1], P["R"] + 5.0, 0.0, P["arm_w"]) ^ sph for i in range(P["n_seg"])]
+    segs = []
+    for i in range(P["n_seg"]):
+        s = band(P, ph[i], ph[i + 1], P["R"] + 5.0, 0.0, P["arm_w"]) ^ sph
+        if P["relief_deg"] > 0:
+            if i > 0: s = s - relief_wedge(P, ph[i], +1)
+            if i < P["n_seg"] - 1: s = s - relief_wedge(P, ph[i + 1], -1)
+        segs.append(s)
+    return segs
 
 
 def arm(mode, P, segs=None):
@@ -240,9 +278,14 @@ def seam_phis(P):
     """Polar angle of each seam: seam_margin_deg above the highest point of that rotor's blade that lies inside the sphere."""
     out = []
     for g in range(len(P["groups"])):
-        rz = blade_points(arm_p(P, g))
-        ins = np.hypot(rz[:, 0], rz[:, 1]) < P["R"]
-        out.append(float(np.degrees(np.arctan2(rz[ins, 0], -rz[ins, 1])).max()) + P["seam_margin_deg"])
+        Pa = arm_p(P, g)
+        u = mf.Manifold()
+        for m in arm("propeller", Pa)[Pa["prop_n_fixed"]:]:
+            u += m
+        V = verts(u ^ mf.Manifold.sphere(P["R"], SEG))           # the part of the blade that is inside the sphere
+        top = Pa["root_deg"] + Pa["prop_n_fixed"] * Pa["seg_deg"]   # the exit hinge, where the blade leaves the skin
+        if len(V): top = max(top, float(np.degrees(np.arctan2(np.hypot(V[:, 0], V[:, 1]), -V[:, 2])).max()))
+        out.append(top + P["seam_margin_deg"])
     return out
 
 
@@ -363,7 +406,7 @@ def numbers(P):
     out.update(leg_metrics(P, A["leg"]))
     jb = [b for r in rot for v in r["joint_bend_deg"].values() for b in v]
     out["joint_min_bend_deg"] = min(jb)
-    out["joint_max_bend_deg"] = P["seg_deg"]
+    out["joint_max_bend_deg"] = fold_max(P)
     # slots and interior
     sph = mf.Manifold.sphere(P["R"], SEG)
     slots = mf.Manifold()

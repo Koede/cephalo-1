@@ -327,7 +327,7 @@
   },
   {
    "check": "leg: feet are the lowest point (lowest of all parts - lowest arm point)",
-   "value": -0.005,
+   "value": 0.002,
    "unit": "mm",
    "ok": true
   },
@@ -339,44 +339,92 @@
   },
   {
    "check": "leg: render lift puts the feet on the ground",
-   "value": 0.04,
+   "value": -0.04,
    "unit": "mm",
    "ok": true
   },
   {
-   "check": "A ball: no joint closes past the stowed curl (largest bend, deg)",
+   "check": "A ball: no knuckle curls past fold_max (largest bend, deg)",
    "value": 12.0,
    "unit": "deg",
    "ok": true
   },
   {
-   "check": "A propeller: no joint closes past the stowed curl (largest bend, deg)",
-   "value": 12.0,
-   "unit": "deg",
-   "ok": true
-  },
-  {
-   "check": "A leg: no joint closes past the stowed curl (largest bend, deg)",
-   "value": 12.0,
-   "unit": "deg",
-   "ok": true
-  },
-  {
-   "check": "B ball: no joint closes past the stowed curl (largest bend, deg)",
-   "value": 12.0,
-   "unit": "deg",
-   "ok": true
-  },
-  {
-   "check": "B propeller: no joint closes past the stowed curl (largest bend, deg)",
+   "check": "A ball: no knuckle bends back past the stop (smallest bend, deg)",
    "value": 6.0,
    "unit": "deg",
    "ok": true
   },
   {
-   "check": "B leg: no joint closes past the stowed curl (largest bend, deg)",
-   "value": -8.0,
+   "check": "A propeller: no knuckle curls past fold_max (largest bend, deg)",
+   "value": 12.0,
    "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "A propeller: no knuckle bends back past the stop (smallest bend, deg)",
+   "value": 0.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "A leg: no knuckle curls past fold_max (largest bend, deg)",
+   "value": 12.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "A leg: no knuckle bends back past the stop (smallest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B ball: no knuckle curls past fold_max (largest bend, deg)",
+   "value": 12.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B ball: no knuckle bends back past the stop (smallest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B propeller: no knuckle curls past fold_max (largest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B propeller: no knuckle bends back past the stop (smallest bend, deg)",
+   "value": 0.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B leg: no knuckle curls past fold_max (largest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "B leg: no knuckle bends back past the stop (smallest bend, deg)",
+   "value": 6.0,
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "check": "A: all joints curled to fold_max (48 deg), neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true
+  },
+  {
+   "check": "B: all joints curled to fold_max (48 deg), neighbouring segments",
+   "value": 0.0,
+   "unit": "mm3",
    "ok": true
   },
   {
