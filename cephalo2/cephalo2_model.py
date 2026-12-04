@@ -20,10 +20,16 @@ else:
 import scabbard as S
 import turretcams as TC
 import handmount as HM
+COUPLER = os.environ.get("C2_COUPLER", "b7")          # b7: hand/arm coupler rev B.7 (handmount_b.py, 2026-11-19); a: rev A bayonet
+if COUPLER == "b7":
+    import handmount_b as HB
 from geom import Scene
 
 MM = 1e-3
-LEN_BASE = (HM.LEN_HAND_BASE + HM.P["gap"]) * MM          # the hand / pod sits this far out from the socket mouth
+if COUPLER == "b7":                                   # rev B.2+: hands bolt flat on the hand base's bottom face (z_flange[0])
+    LEN_BASE = -HB.P["z_flange"][0] * MM
+else:
+    LEN_BASE = (HM.LEN_HAND_BASE + HM.P["gap"]) * MM          # the hand / pod sits this far out from the socket mouth
 _pod = xlpod4.draw
 def _pod_shift(S_, pt, Rt, *a, **k):
     return _pod(S_, pt + Rt[:, 0] * LEN_BASE, Rt, *a, **k)
@@ -105,9 +111,18 @@ def build_rotor(mode):
     print("rotor", mode, round(os.path.getsize(f"cephalo2_rotor_{mode}.glb") / 1e6, 2), "MB")
 
 
+def mf_union(ms):
+    import manifold3d as mf
+    return mf.Manifold.batch_boolean(ms, mf.OpType.Add)
+
+
 def bayonets(q):
     """Arm socket + hand base on every arm tip, at the rev 4 spigot (the pod now starts LEN_BASE further out)."""
-    sock, base = tm(HM.arm_socket()), tm(HM.hand_base())
+    if COUPLER == "b7":                               # arm side: socket + nose ring + collar (locked); hand side: hand base + male bullets
+        sock = tm(HB.arm_socket() + HB.nose_ring() + HB.collar(0.0))
+        base = tm(HB.hand_base() + mf_union(HB.male_bullets()))
+    else:
+        sock, base = tm(HM.arm_socket()), tm(HM.hand_base())
     socks, bases = [], []
     for i in range(8):
         segs, (Rt, pt) = C.arm_fk(i, q[i])
@@ -159,8 +174,9 @@ def build(pose):
         m = finish(m, COL[ck], budget=7000)
         gl.add_geometry(m, node_name=f"bayonet connectors|{name}", geom_name=f"bayonet connectors|{name}")
     ntri = sum(len(g.faces) for g in gl.geometry.values())
-    gl.export(f"cephalo2_{HANDS}_{pose}.glb")
-    print(HANDS, pose, "triangles", ntri, "MB", round(os.path.getsize(f"cephalo2_{HANDS}_{pose}.glb") / 1e6, 2))
+    tag = HANDS if COUPLER == "a" else f"{HANDS}_{COUPLER}"
+    gl.export(f"cephalo2_{tag}_{pose}.glb")
+    print(tag, pose, "triangles", ntri, "MB", round(os.path.getsize(f"cephalo2_{tag}_{pose}.glb") / 1e6, 2))
     return ntri
 
 
