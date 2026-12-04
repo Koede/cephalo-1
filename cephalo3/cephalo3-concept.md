@@ -25,6 +25,12 @@ front, where the eye is). Along an arm, angles are polar angles from the bottom 
   rotor at the tip.
 - 2026-12-03, Forest (decision card): in propeller mode the body stays still. The eye does not spin and there are no
   push propellers on the arms. So the arms ride on parts of the ball that turn against each other.
+- 2026-12-04, Forest ("make the best choice"), settled by Claude on the open questions:
+  - About 3 minutes of hover is fine for a first version.
+  - The arm is the wide lens of the ball view, not the narrow strip. The model still draws the 40 mm strip; the lens is
+    drawn together with the joint change below.
+  - One eye, on the fixed upper body (the model already has it there).
+  - The ball stays 300 mm. The rotor sizing closes at that size and the cavity (12.6 L) holds the pack and drives.
 
 ## How propeller mode works in the model
 
@@ -111,9 +117,10 @@ the shorter arms cannot reach further down, so the ball stands 120 mm up where t
 - Masses (the rotor script has a bottom-up estimate).
 - Steering. None of the rotor layouts has shown pitch and roll control in moving air (see the rotor study).
 
-## Open questions for Forest
+## Open
 
-1. Is about 3 minutes of hover in still indoor air enough for a first version?
-2. Is the arm the wide lens of your ball view (it can be a blade) or the narrow strip of the standing figure?
-3. Is there one eye, or one in every slot? The inset draws a small oval inside each side slot as well.
-4. How large is the ball, and what has to fit inside it?
+1. 2026-12-04, Forest: "Improve existing joints. Make it so the legs use the existing Cephalo-2 fingers." Which way
+   is asked on a decision card; the recommended reading is finger-style joints on every leg segment. One thing found
+   so far: a hand3 finger only curls one way (toward its palm, 90° at most), and the leg pose now bends the other way
+   at every joint. Curling the legs the finger's way with today's slice joints (12° at most) gives legs that cannot
+   lift the ball (at most 72 mm), so the segments need palm-side relief at each joint for a bigger curl.
