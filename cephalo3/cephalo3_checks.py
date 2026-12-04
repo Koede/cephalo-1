@@ -141,11 +141,26 @@ def run(P, out):
     lift = P["R"] + m["leg_ground_clearance_mm"]
     chk("leg: render lift puts the feet on the ground", m["leg_lowest_z_mm"] + lift, abs(m["leg_lowest_z_mm"] + lift) <= 0.1, "mm")
 
-    # 7. joint ranges
+    # 7. joint ranges: finger knuckles.  Every joint but the exit joint (the swing joint where the blade or leg leaves the
+    #    slot) curls at most fold_max and stops at the straight line (back stop)
+    fm = C.fold_max(P)
     for g in G:
         for mode in C.MODES:
-            mx = max(C.joint_bends(mode, Pa[g]))
-            chk(f"{'AB'[g]} {mode}: no joint closes past the stowed curl (largest bend, deg)", mx, mx <= P["seg_deg"] + 1e-9, "deg")
+            b = C.joint_bends(mode, Pa[g]); ex = C.exit_joint(mode, Pa[g])
+            rest = [x for i, x in enumerate(b) if i != ex]
+            chk(f"{'AB'[g]} {mode}: no knuckle curls past fold_max (largest bend, deg)", max(rest), max(rest) <= fm + 1e-9, "deg")
+            chk(f"{'AB'[g]} {mode}: no knuckle bends back past the stop (smallest bend, deg)", min(rest), min(rest) >= -P["stop_deg"] - 1e-9, "deg")
+    # a joint at fold_max must not make neighbouring segments touch
+    for g in G:
+        Pg = Pa[g]; h0 = C.stowed_headings(Pg); q0, _, _ = C.chain("ball", Pg)
+        L = 2 * P["R"] * math.sin(math.radians(P["seg_deg"]) / 2); k = [kk for kk in range(n) if C.group_of(P, kk) == g][0]
+        h = [h0[0]] + [h0[0] + i * fm for i in range(1, Pg["n_seg"])]
+        q = [q0[0]]
+        for x in h:
+            q.append(q[-1] + L * np.array([math.cos(math.radians(x)), math.sin(math.radians(x))]))
+        ps = [segs[g][i].transform(C.xz_transform(h[i] - h0[i], q0[i], q[i])) for i in range(Pg["n_seg"])]
+        ov = max((ps[i] ^ ps[i + 1]).volume() for i in range(len(ps) - 1))
+        chk(f"{'AB'[g]}: all joints curled to fold_max ({fm:.0f} deg), neighbouring segments", ov, ov <= TOL, "mm3")
 
     # 8. the note quotes the JSON
     note = os.path.join(HERE, "cephalo3-concept.md"); js = os.path.join(out, "cephalo3_mockup.json")
