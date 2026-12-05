@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/user/cephalo-1/cephalo0/electronics/examples/out/rotor_drive.kicad_sch</source>
+    <date>Sat Dec  5 22:59:53 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cephalo-0 rotor drive: 6S pack, switch + precharge, 3-phase stage, current sense</title>
+        <company>Cephalo-0</company>
+        <rev>A</rev>
+        <date/>
+        <source>rotor_drive.kicad_sch</source>
+        <comment number="1" value="One board per rotor (A and B). Generic parts; values are first estimates."/>
+        <comment number="2" value="generated from the Python circuit description (lib/circuit.py)"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100uF 35V</value>
+      <footprint>Capacitor_SMD:CP_Elec_8x10</footprint>
+      <fields>
+        <field name="Spec">aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Spec" value="aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1effcab0-5acb-55b9-a572-ae968f8f115e</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100uF 35V</value>
+      <footprint>Capacitor_SMD:CP_Elec_8x10</footprint>
+      <fields>
+        <field name="Spec">aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Spec" value="aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f72941aa-840e-54a7-8ced-837fe7f7fb64</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100uF 35V</value>
+      <footprint>Capacitor_SMD:CP_Elec_8x10</footprint>
+      <fields>
+        <field name="Spec">aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Spec" value="aluminium polymer or electrolytic, 35 V, &gt;= 100 uF, ESR &lt;= 30 mohm, ripple current &gt;= 4 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ebcdc6bf-b819-5e5a-b2d9-ebd300e3f819</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>4u7 50V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b861acc-1538-51e8-affc-0e2280aabd51</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>4u7 50V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1cb742f2-cb08-55ba-95d5-21eacca0a359</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>4u7 50V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c57b999c-6878-5156-9063-b96bc3b8efd4</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ecffa4ef-d496-57cf-b127-b9e43a5f8a3c</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>266027ca-69c5-5cdf-acac-9a4780167b18</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4175fe8-7347-5aca-acb0-17726b232015</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f569b0de-4ade-53cb-870c-5e1baaac0761</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61bc7d74-8a98-53d5-bac7-216da0650a55</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>10u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>106322da-b724-567e-b4a2-d2f55f81ddef</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>12V</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Spec">zener 12 V, gate clamp for Q1</field>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Spec" value="zener 12 V, gate clamp for Q1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Zener diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28b740f2-4dd3-55ec-9d6b-b926fbb9e856</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>bootstrap</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Spec">fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns</field>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Spec" value="fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>10484d01-7345-5e4b-bdad-8900ab252c97</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>bootstrap</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Spec">fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns</field>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Spec" value="fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b60b01a0-224f-5ed6-88da-a44059d5fa13</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>bootstrap</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Spec">fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns</field>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Spec" value="fast diode &gt;= 40 V, 1 A, trr &lt; 50 ns"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb3ab1d3-bb02-57cf-b935-57ae8517c8fe</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>40A</value>
+      <footprint>Fuse:Fuse_1812_4532Metric</footprint>
+      <fields>
+        <field name="Spec">fuse &gt;= 32 V DC, 40 A, fast acting</field>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="Spec" value="fuse &gt;= 32 V DC, 40 A, fast acting"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c245e317-a568-5d6b-b7da-fc5e0245b64f</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>BATT 6S</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">pack connector, 2 pole, &gt;= 40 A continuous (XT60 class)</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="pack connector, 2 pole, &gt;= 40 A continuous (XT60 class)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9f1c7f75-3101-5c16-8a2c-2e4c427f74d5</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>MOTOR</value>
+      <footprint>Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">3-phase motor connector, &gt;= 30 A per pin</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="3-phase motor connector, &gt;= 30 A per pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e9dd74a-55ab-51c5-8ce1-f33c4523099a</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>CONTROL</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical</footprint>
+      <libsource lib="Connector_Generic" part="Conn_01x12" description="Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>316b38b6-5bdd-56d5-a6a1-374eab70d580</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>+12V IN</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">12 V gate-drive and logic supply input, &gt;= 1 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="12 V gate-drive and logic supply input, &gt;= 1 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>121ccce1-23eb-5f4a-a0a0-45d78ce537bd</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>BEMF</value>
+      <footprint>Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</footprint>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34a8d0b6-3bd4-5f71-a309-10f19062d363</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>PMOS 40V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">P-MOSFET, Vds &gt;= 40 V, Rds(on) &lt;= 10 mohm at Vgs -10 V, 40 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_PMOS_GSD" description="P-MOSFET transistor, gate/source/drain"/>
+      <property name="Spec" value="P-MOSFET, Vds &gt;= 40 V, Rds(on) &lt;= 10 mohm at Vgs -10 V, 40 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="P-MOSFET transistor, gate/source/drain"/>
+      <property name="ki_keywords" value="transistor PMOS P-MOS P-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51e847d4-693c-5a2f-ac40-9905a126d346</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>NMOS SS</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Spec">small N-MOSFET, 60 V</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="small N-MOSFET, 60 V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>562174d1-b164-5d1e-8d4c-63e425eebc0d</tstamps>
+    </comp>
+    <comp ref="Q3">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>698fe8e4-6048-56dc-b01d-b6751b178316</tstamps>
+    </comp>
+    <comp ref="Q4">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0b718ff-7180-596b-8781-df6c6a05e92f</tstamps>
+    </comp>
+    <comp ref="Q5">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90956742-de63-5aff-a8ab-9640322b35e7</tstamps>
+    </comp>
+    <comp ref="Q6">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67d335fa-9fff-5338-8678-c88f0a80e9e5</tstamps>
+    </comp>
+    <comp ref="Q7">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9fb36c3-c746-569c-b302-540efd04ac56</tstamps>
+    </comp>
+    <comp ref="Q8">
+      <value>NMOS 60V</value>
+      <footprint>Package_TO_SOT_SMD:TDSON-8-1</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET, Vds &gt;= 60 V, Rds(on) &lt;= 3 mohm at Vgs 10 V, Qg &lt;= 80 nC, 60 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e9394ac-7c02-5af5-b5c4-1d45a4e0da32</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>10R 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">precharge resistor 10 ohm, pulse rated &gt;= 20 J, 2 W</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="precharge resistor 10 ohm, pulse rated &gt;= 20 J, 2 W"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f42cefd4-28e1-570b-994b-d0a567021486</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6bc9b78d-59df-5477-942d-979bcf384216</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3fc5cf5a-5a07-5dc4-b707-a1ef53e03541</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5e96ad8-df9a-5c91-a0fb-10665d7b1c42</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6c32586-59ae-50c5-b9c3-800f1eff3472</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>304804a1-a0d3-5290-9adf-dc3d58006797</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2a756e6-91e9-57a2-bca1-1d657fb06ed3</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>45a02fbb-1631-523f-9a3d-6c20b142c37b</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6793b74d-4f3d-5836-a93e-695c6a3e176c</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7542ce7c-1c87-5fd2-b57f-2252e4b85baf</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e17d114-75c9-54e0-ab48-8f8daa43548f</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>13k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba1798a9-b9e8-578f-82cc-a46683f8cfbe</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>75k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6433ecf-66fa-5ff7-be03-6c99d931bcaf</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c282dfd-cefe-5f7e-87c3-70d93607b80c</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>75k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2e3960a-e979-511e-9d3d-07c83c4d7519</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53c5153f-dc15-5554-89b8-f1f0665d1a84</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>75k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1982a4d0-be2f-5008-a760-30c6afcb0c4d</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4353046f-4c1b-5d65-a309-496889a3e621</tstamps>
+    </comp>
+    <comp ref="RSH1">
+      <value>1m 3W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">current-sense shunt 1 mohm, 3 W, 1 % or better, 4-terminal</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current-sense shunt 1 mohm, 3 W, 1 % or better, 4-terminal"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03570414-7683-585b-ba40-7b7a78131abf</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>HB driver</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <libsource lib="Cephalo0" part="HB_GATE_DRIVER" description="generic half-bridge gate driver with bootstrap high side"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="generic half-bridge gate driver with bootstrap high side"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>82606004-2c8c-5e90-b0f1-515849127d84</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>HB driver</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <libsource lib="Cephalo0" part="HB_GATE_DRIVER" description="generic half-bridge gate driver with bootstrap high side"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="generic half-bridge gate driver with bootstrap high side"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd817d7c-432b-52e9-827a-8e0ee149fae1</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>HB driver</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <libsource lib="Cephalo0" part="HB_GATE_DRIVER" description="generic half-bridge gate driver with bootstrap high side"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="generic half-bridge gate driver with bootstrap high side"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4e78d43-221b-5838-bcc5-10db45483398</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>CSA x20</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <libsource lib="Cephalo0" part="CURRENT_SENSE_AMP" description="generic current sense amplifier"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="generic current sense amplifier"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b95747f-f14f-54c0-96ce-48ed07691554</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>LDO 3V3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <libsource lib="Cephalo0" part="LDO" description="generic LDO regulator"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="rotor_drive.kicad_sch"/>
+      <property name="ki_description" value="generic LDO regulator"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b03ef50b-d504-5ae0-95ba-a13f32f83a6c</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Cephalo0" part="CURRENT_SENSE_AMP">
+      <description>generic current sense amplifier</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CURRENT_SENSE_AMP</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="input"/>
+        <pin num="2" name="IN-" type="input"/>
+        <pin num="3" name="OUT" type="output"/>
+        <pin num="4" name="VCC" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="HB_GATE_DRIVER">
+      <description>generic half-bridge gate driver with bootstrap high side</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">HB_GATE_DRIVER</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="HIN" type="input"/>
+        <pin num="2" name="LIN" type="input"/>
+        <pin num="3" name="VB" type="passive"/>
+        <pin num="4" name="HO" type="output"/>
+        <pin num="5" name="VS" type="passive"/>
+        <pin num="6" name="LO" type="output"/>
+        <pin num="7" name="VCC" type="power_in"/>
+        <pin num="8" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="LDO">
+      <description>generic LDO regulator</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LDO</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x12">
+      <description>Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x12</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Datasheet">~</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <description>Fuse</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_NMOS_GDS">
+      <description>N-MOSFET transistor, gate/drain/source</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS_GDS</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_PMOS_GSD">
+      <description>P-MOSFET transistor, gate/source/drain</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_PMOS_GSD</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Cephalo0">
+      <uri>/home/user/cephalo-1/cephalo0/electronics/examples/out/Cephalo0.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="J3" pin="10" pinfunction="Pin_10" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U5" pin="3" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="2" name="/+12V">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U2" pin="7" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U3" pin="7" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="3" name="/BEMF_A">
+      <node ref="J5" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/BEMF_B">
+      <node ref="J5" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/BEMF_C">
+      <node ref="J5" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/EN_PWR">
+      <node ref="J3" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/GH_A">
+      <node ref="Q3" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="/GH_B">
+      <node ref="Q5" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/GH_C">
+      <node ref="Q7" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="10" name="/GL_A">
+      <node ref="Q4" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/GL_B">
+      <node ref="Q6" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="12" name="/GL_C">
+      <node ref="Q8" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+    </net>
+    <net code="13" name="/HIN_A">
+      <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="HIN" pintype="input"/>
+    </net>
+    <net code="14" name="/HIN_B">
+      <node ref="J3" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="HIN" pintype="input"/>
+    </net>
+    <net code="15" name="/HIN_C">
+      <node ref="J3" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="HIN" pintype="input"/>
+    </net>
+    <net code="16" name="/HO_A">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="HO" pintype="output"/>
+    </net>
+    <net code="17" name="/HO_B">
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="HO" pintype="output"/>
+    </net>
+    <net code="18" name="/HO_C">
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="HO" pintype="output"/>
+    </net>
+    <net code="19" name="/ISENSE">
+      <node ref="J3" pin="8" pinfunction="Pin_8" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="20" name="/LIN_A">
+      <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="LIN" pintype="input"/>
+    </net>
+    <net code="21" name="/LIN_B">
+      <node ref="J3" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="LIN" pintype="input"/>
+    </net>
+    <net code="22" name="/LIN_C">
+      <node ref="J3" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="LIN" pintype="input"/>
+    </net>
+    <net code="23" name="/LO_A">
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="LO" pintype="output"/>
+    </net>
+    <net code="24" name="/LO_B">
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="LO" pintype="output"/>
+    </net>
+    <net code="25" name="/LO_C">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="LO" pintype="output"/>
+    </net>
+    <net code="26" name="/PH_A">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VS" pintype="passive"/>
+    </net>
+    <net code="27" name="/PH_B">
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="Q5" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q6" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="VS" pintype="passive"/>
+    </net>
+    <net code="28" name="/PH_C">
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="Q7" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q8" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="VS" pintype="passive"/>
+    </net>
+    <net code="29" name="/Q1G">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="/Q2D">
+      <node ref="Q2" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="/SRC_LS">
+      <node ref="Q4" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q6" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q8" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="RSH1" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="IN+" pintype="input"/>
+    </net>
+    <net code="32" name="/VBAT_F">
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/VBAT_IN">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="34" name="/VBUS">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="D" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q5" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q7" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="35" name="/VB_A">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VB" pintype="passive"/>
+    </net>
+    <net code="36" name="/VB_B">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="VB" pintype="passive"/>
+    </net>
+    <net code="37" name="/VB_C">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="VB" pintype="passive"/>
+    </net>
+    <net code="38" name="/VSENSE">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="J3" pin="9" pinfunction="Pin_9" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="39" name="GND">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J3" pin="11" pinfunction="Pin_11" pintype="passive"/>
+      <node ref="J3" pin="12" pinfunction="Pin_12" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J5" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="RSH1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="IN-" pintype="input"/>
+      <node ref="U4" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND" pintype="power_in"/>
+    </net>
+  </nets>
+</export>

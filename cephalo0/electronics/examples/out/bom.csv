@@ -1,0 +1,27 @@
+Reference,Qty,Value,Footprint,Symbol,Manufacturer,MPN,MPN verified,Spec the real part must meet,SPICE model
+"C1,C2,C3",3,100uF 35V,Capacitor_SMD:CP_Elec_8x10,Device:C_Polarized,,,no (generic part),"aluminium polymer or electrolytic, 35 V, >= 100 uF, ESR <= 30 mohm, ripple current >= 4 A",CAP_ESR
+C10,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,no (generic part),ceramic capacitor (ideal in SPICE),element C
+C12,1,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,no (generic part),ceramic capacitor (ideal in SPICE),element C
+"C4,C5,C6",3,4u7 50V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,no (generic part),ceramic capacitor (ideal in SPICE),element C
+"C7,C8,C9,C11",4,1u 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,no (generic part),ceramic capacitor (ideal in SPICE),element C
+D1,1,12V,Diode_SMD:D_SOD-123,Device:D_Zener,,,no (generic part),"zener 12 V, gate clamp for Q1",D_ZENER12
+"D2,D3,D4",3,bootstrap,Diode_SMD:D_SOD-123,Device:D,,,no (generic part),"fast diode >= 40 V, 1 A, trr < 50 ns",D_FAST
+F1,1,40A,Fuse:Fuse_1812_4532Metric,Device:Fuse,,,no (generic part),"fuse >= 32 V DC, 40 A, fast acting",FUSE
+J1,1,BATT 6S,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,no (generic part),"pack connector, 2 pole, >= 40 A continuous (XT60 class)",none (connector or test point)
+J2,1,MOTOR,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,no (generic part),"3-phase motor connector, >= 30 A per pin",none (connector or test point)
+J3,1,CONTROL,Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical,Connector_Generic:Conn_01x12,,,no (generic part),12-pin connector (generic; the real connector is chosen by the designer),none (connector or test point)
+J4,1,+12V IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,no (generic part),"12 V gate-drive and logic supply input, >= 1 A",none (connector or test point)
+J5,1,BEMF,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,no (generic part),4-pin connector (generic; the real connector is chosen by the designer),none (connector or test point)
+Q1,1,PMOS 40V,Package_TO_SOT_SMD:TDSON-8-1,Device:Q_PMOS_GSD,,,no (generic part),"P-MOSFET, Vds >= 40 V, Rds(on) <= 10 mohm at Vgs -10 V, 40 A",PMOS_40V10M
+Q2,1,NMOS SS,Package_TO_SOT_SMD:SOT-23,Device:Q_NMOS_GDS,,,no (generic part),"small N-MOSFET, 60 V",NMOS_SS
+"Q3,Q4,Q5,Q6,Q7,Q8",6,NMOS 60V,Package_TO_SOT_SMD:TDSON-8-1,Device:Q_NMOS_GDS,,,no (generic part),"N-MOSFET, Vds >= 60 V, Rds(on) <= 3 mohm at Vgs 10 V, Qg <= 80 nC, 60 A",NMOS_60V3M
+R1,1,10R 2W,Resistor_SMD:R_2512_6332Metric,Device:R,,,no (generic part),"precharge resistor 10 ohm, pulse rated >= 20 J, 2 W",element R
+R12,1,13k,Resistor_SMD:R_0603_1608Metric,Device:R,,,no (generic part),resistor,element R
+"R13,R15,R17",3,75k,Resistor_SMD:R_0603_1608Metric,Device:R,,,no (generic part),resistor,element R
+"R2,R4,R11",3,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,no (generic part),resistor,element R
+"R3,R14,R16,R18",4,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,no (generic part),resistor,element R
+"R5,R6,R7,R8,R9,R10",6,4R7,Resistor_SMD:R_0603_1608Metric,Device:R,,,no (generic part),resistor,element R
+RSH1,1,1m 3W,Resistor_SMD:R_2512_6332Metric,Device:R,,,no (generic part),"current-sense shunt 1 mohm, 3 W, 1 % or better, 4-terminal",element R
+"U1,U2,U3",3,HB driver,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:HB_GATE_DRIVER,,,no (generic part),"half-bridge gate driver: 2 logic inputs, bootstrap high side, VCC 10-15 V, source/sink >= 1 A, UVLO ~7 V, integrated dead time or external; max switch node voltage >= 60 V",HBDRV
+U4,1,CSA x20,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:CURRENT_SENSE_AMP,,,no (generic part),"bidirectional current-sense amplifier, gain 20 V/V, bandwidth >= 300 kHz, 3.3 V supply, output bias VCC/2",CSA
+U5,1,LDO 3V3,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:LDO,,,no (generic part),"LDO regulator 3.3 V, >= 300 mA, input to 15 V, dropout < 0.3 V",LDO

@@ -1,0 +1,38 @@
+BLADE AGAINST FLOOR (ball resting on its bottom pole, centre 150 mm above the floor) [CAD mockup json]
+  rotor A: blade centre line z -89 to -67 mm from the ball centre -> 61 to 83 mm above the floor; with the lens half-thickness (root 11 mm, tip 6.5 mm) the lowest surface is 50 mm (root end) above the floor
+  rotor B: blade centre line z -32 to -9 mm from the ball centre -> 118 to 141 mm above the floor; with the lens half-thickness (root 10 mm, tip 6.5 mm) the lowest surface is 108 mm (root end) above the floor
+  The blades clear the floor by 48 mm (rotor A) with the ball upright.  Tilt of the ball by e lowers the downhill tip: tip radius 0.363 m, so clearance is lost at 7.6 deg of tilt, which is 20 mm of rolling (a ball tilts 1 rad per radius rolled).
+  So the ball must not roll while the blades are out: the floor must be level to within the slope at which a free ball starts to roll, and landing speed must be near zero.
+  Slope at which a ball starts to roll: rolling resistance coefficient 0.005 to 0.02 on a hard floor [assumed] -> 0.29 to 1.15 deg.  Level the floor to 0.3 deg or use a shallow cradle (see the note).
+  Contact of the turning cap with the floor: the cap's pole is on the axis, so the contact is a point of 0.5 mm radius [Hertz estimate, assumed], friction torque on rotor A = mu N a = 0.5 x 47 N x 0.0005 m = 0.012 N m, against 2.51 N m aerodynamic torque: negligible (0.5 %).
+
+GROUND EFFECT AT LIFT-OFF (aero.py; k = max(1-(R/4z)^2, 0.55), R the mean radius 0.26 m of rotor A, z the plane height above the floor)
+  on the floor          : rotor A plane  0.07 m above floor, thrust at hover speed   51.0 N (1.10 x weight)
+  belly 50 mm up        : rotor A plane  0.12 m above floor, thrust at hover speed   49.6 N (1.07 x weight)
+  belly 0.2 m           : rotor A plane  0.27 m above floor, thrust at hover speed   47.8 N (1.03 x weight)
+  belly 0.5 m           : rotor A plane  0.57 m above floor, thrust at hover speed   47.0 N (1.01 x weight)
+  belly 1.0 m           : rotor A plane  1.07 m above floor, thrust at hover speed   46.7 N (1.00 x weight)
+  out of ground effect  : rotor A plane   far m above floor, thrust at hover speed   46.6 N (1.00 x weight)
+  speed fraction at which thrust equals weight, on the floor (ground effect): 0.955 of hover speed (1511 / 1723 rpm)
+  speed fraction at which thrust equals weight, far from the floor: 1.000 of hover speed (1582 / 1804 rpm)
+  (ground effect on an annular disc with a ball in its middle is unmeasured; the floor k_min = 0.55 stands in for it.  With k_min = 0.8 the gain is much smaller.)
+   k_min 0.55: thrust on the floor at hover speed 1.10 x weight
+   k_min 0.8: thrust on the floor at hover speed 1.10 x weight
+   k_min 1.0: thrust on the floor at hover speed 1.00 x weight
+
+SPOOL-UP (both rotors together, speed ratio held, motor torque limit 3.6 N m, quasi-steady aerodynamic torque)
+  rotor inertia about the mast: A 0.0465, B 0.0413 kg m2 [calc from the mass list]; kinetic energy at hover speed: A 638 J, B 736 J, total 1375 J = 0.38 Wh
+  with a spare torque of 1.6 N m per motor for acceleration the spool to hover speed takes 4.9 s (the controller ramps the set-point in 7 s to 88 %).
+  Start-up torque reaction on the body: the two motors push on the body with tau_B - tau_A.  With the speed ratio held at 1.141 and I_B/I_A = 0.886 (ballast makes I_A OmA = I_B OmB) the inertial parts cancel exactly; the aerodynamic parts cancel when Q_A = Q_B.
+  A mismatch of 5 % in the ratio during the ramp gives a torque of up to 0.055 N m on the body for 7 s: body yaw inertia 0.0069 kg m2 -> 7.9 rad/s2.  The yaw loop holds this; the floor friction at the contact point is 0.01 N m.
+
+BLADE DROOP AND CENTRIFUGAL STIFFNESS (blade of 8 segments, A)
+  blade mass 335 g, flap inertia about the exit hinge 0.0056 kg m2, gravity moment about the exit hinge 0.35 N m [calc from the repo mass list]
+      0 rpm: centrifugal flap stiffness    0.00 N m/rad -> droop under gravity     inf deg
+    100 rpm: centrifugal flap stiffness    0.61 N m/rad -> droop under gravity   32.96 deg
+    200 rpm: centrifugal flap stiffness    2.46 N m/rad -> droop under gravity    8.24 deg
+    300 rpm: centrifugal flap stiffness    5.53 N m/rad -> droop under gravity    3.66 deg
+    500 rpm: centrifugal flap stiffness   15.36 N m/rad -> droop under gravity    1.32 deg
+   1000 rpm: centrifugal flap stiffness   61.45 N m/rad -> droop under gravity    0.33 deg
+  Below about 100 rpm the blade hangs on its exit hinge and the exit servo or lock must hold it; above 300 rpm the centrifugal pull holds it within a degree.
+  A blade that is only partly deployed when the rotor spins is pulled to the level position by the centrifugal moment and slams into its stop with the whole 1.4 to 1.6 kN pull: do not spool until every exit hinge reports at its stop.

@@ -1,0 +1,33 @@
+  m 2.50 kappa 0.7: rpm A  1115 (repo 1115, -0.04 %)  B  1244 (repo 1244, -0.04 %)  Q 0.929 (repo 0.93, -0.09 %)  share 0.423 (repo 0.42)  BEMT power 229 W (repo 229, +0.19 %)
+PASS coax_bands row m=2.5 kappa=0.7
+  m 3.00 kappa 0.7: rpm A  1221 (repo 1221, -0.00 %)  B  1362 (repo 1362, +0.01 %)  Q 1.115 (repo 1.12, -0.45 %)  share 0.423 (repo 0.42)  BEMT power 302 W (repo 302, -0.13 %)
+PASS coax_bands row m=3.0 kappa=0.7
+  m 3.82 kappa 0.5: rpm A  1459 (repo 1477, -1.21 %)  B  1499 (repo 1496, +0.21 %)  Q 1.350 (repo 1.35, +0.03 %)  share 0.451 (repo 0.45)  BEMT power 418 W (repo 419, -0.16 %)
+PASS coax_bands row m=3.82 kappa=0.5
+  m 3.82 kappa 0.7: rpm A  1378 (repo 1378, -0.02 %)  B  1537 (repo 1537, +0.01 %)  Q 1.420 (repo 1.42, -0.02 %)  share 0.423 (repo 0.42)  BEMT power 433 W (repo 433, +0.09 %)
+PASS coax_bands row m=3.82 kappa=0.7
+  m 3.82 kappa 1.0: rpm A  1339 (repo 1340, -0.06 %)  B  1555 (repo 1555, -0.02 %)  Q 1.452 (repo 1.45, +0.15 %)  share 0.410 (repo 0.41)  BEMT power 440 W (repo 441, -0.21 %)
+PASS coax_bands row m=3.82 kappa=1.0
+  m 4.00 kappa 0.7: rpm A  1410 (repo 1410, -0.01 %)  B  1573 (repo 1573, -0.00 %)  Q 1.487 (repo 1.49, -0.23 %)  share 0.423 (repo 0.42)  BEMT power 464 W (repo 464, +0.08 %)
+PASS coax_bands row m=4.0 kappa=0.7
+  repo script rotor A thrust: 16.349 N at 120 stations, 16.065 N at 240 (-1.7 %).  aero.py at 60 strips per segment x 8: 16.064 N
+PASS converged rotor A thrust agrees with repo at 240 stations (0.5 %)
+  kappa 0.5 at the repo speeds: repo n=120 17.508 N, repo n=240 17.825 N, aero.py 17.824 N
+PASS kappa 0.5 rotor A thrust agrees with repo at 240 stations (0.5 %)
+PASS azimuth invariance of thrust and torque
+PASS hover H force and hub moment vanish (axisymmetric)
+PASS induced velocity plausible (hover, 5 to 12 m/s)  mean ring v = 5.58 m/s
+  3 m/s wind along x, azimuth-averaged hub moment (N m): rotor A [ 0.79   0.058 -1.802], rotor B [-0.628  0.049  1.431]; H force A [0.493 0.    0.   ] B [ 0.427 -0.     0.   ]
+PASS counter-rotating rotors: rolling moments of opposite sign
+PASS ground effect: thrust at fixed rpm falls as the height rises (0.2 m and up)  T = 29.8, 29.8, 28.8, 27.3, 26.8, 26.7
+  full polar, rotor A at    0 rpm: T   0.00 N  Q -0.000 N m
+  full polar, rotor A at   50 rpm: T   0.04 N  Q  0.002 N m
+  full polar, rotor A at  200 rpm: T   0.56 N  Q  0.038 N m
+  full polar, rotor A at  600 rpm: T   5.06 N  Q  0.341 N m
+PASS low-speed stalled rotor: finite, torque opposes rotation
+  rotor A, hub climbing at -2.0 m/s: T 28.97 N, mean v_i 6.87 m/s
+  rotor A, hub climbing at +0.0 m/s: T 26.70 N, mean v_i 5.58 m/s
+  rotor A, hub climbing at +2.0 m/s: T 23.44 N, mean v_i 4.34 m/s
+  one call, rotor A (2 blades x 8 segments x 3 strips): 0.32 ms
+PASS call time under 3 ms  0.32 ms
+all tests pass
