@@ -1,0 +1,411 @@
+{
+ "params": {
+  "clr": 0.3,
+  "centre_half": 8.0,
+  "lug_w": 8.0,
+  "cheek_w": 7.0,
+  "pin_y": [
+   5.0,
+   23.1
+  ],
+  "kinds": {
+   "knuckle": {
+    "e": 4.5,
+    "rb": 8.0,
+    "pin_d": 4.0,
+    "bush_od": 6.0
+   },
+   "swing": {
+    "e": 4.5,
+    "rb": 10.0,
+    "pin_d": 4.0,
+    "bush_od": 6.0
+   },
+   "leg_swing": {
+    "e": 3.5,
+    "rb": 15.0,
+    "pin_d": 3.0,
+    "bush_od": 4.5
+   },
+   "body": {
+    "e": 3.5,
+    "rb": 0.0,
+    "pin_d": 3.0,
+    "bush_od": 4.5
+   },
+   "fixed": {
+    "e": 0.0,
+    "rb": 0.0,
+    "pin_d": 0.0,
+    "bush_od": 0.0
+   }
+  },
+  "relief_deg": 18.0,
+  "stop_deg": 2.0,
+  "groove_depth": 1.5,
+  "pad_half": 10.0,
+  "pad_theta": 60.0,
+  "pad_gap": 0.3
+ },
+ "joints": [
+  {
+   "arm": "A",
+   "joint": 0,
+   "kind": "fixed",
+   "phi_deg": 30.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": 0.0,
+    "leg": 0.0
+   }
+  },
+  {
+   "arm": "A",
+   "joint": 1,
+   "kind": "fixed",
+   "phi_deg": 42.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": 0.0,
+    "leg": 0.0
+   }
+  },
+  {
+   "arm": "A",
+   "joint": 2,
+   "kind": "swing",
+   "phi_deg": 54.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -60.0,
+    "leg": 0.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 10.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 22.6,
+   "wall_under_barrel_mm": 8.1,
+   "tension_in_propeller_N": 1596,
+   "pin_shear_MPa": 31.8,
+   "bush_bearing_MPa": 24.9
+  },
+  {
+   "arm": "A",
+   "joint": 3,
+   "kind": "leg_swing",
+   "phi_deg": 66.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -157.0
+   },
+   "pin_axis_depth_mm": 3.5,
+   "barrel_radius_mm": 15.0,
+   "pin_dia_mm": 3.0,
+   "bush_od_mm": 4.5,
+   "arm_thickness_mm": 21.4,
+   "wall_under_barrel_mm": 2.9,
+   "tension_in_propeller_N": 1485,
+   "pin_shear_MPa": 52.5,
+   "bush_bearing_MPa": 30.9
+  },
+  {
+   "arm": "A",
+   "joint": 4,
+   "kind": "knuckle",
+   "phi_deg": 78.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 20.2,
+   "wall_under_barrel_mm": 7.7,
+   "tension_in_propeller_N": 1349,
+   "pin_shear_MPa": 26.8,
+   "bush_bearing_MPa": 21.1,
+   "cord_lever_mm": 15.7,
+   "cord_stroke_full_fold_mm": 9.9
+  },
+  {
+   "arm": "A",
+   "joint": 5,
+   "kind": "knuckle",
+   "phi_deg": 90.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 19.0,
+   "wall_under_barrel_mm": 6.5,
+   "tension_in_propeller_N": 1188,
+   "pin_shear_MPa": 23.6,
+   "bush_bearing_MPa": 18.6,
+   "cord_lever_mm": 14.5,
+   "cord_stroke_full_fold_mm": 9.1
+  },
+  {
+   "arm": "A",
+   "joint": 6,
+   "kind": "knuckle",
+   "phi_deg": 102.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 17.8,
+   "wall_under_barrel_mm": 5.3,
+   "tension_in_propeller_N": 1001,
+   "pin_shear_MPa": 19.9,
+   "bush_bearing_MPa": 15.6,
+   "cord_lever_mm": 13.3,
+   "cord_stroke_full_fold_mm": 8.4
+  },
+  {
+   "arm": "A",
+   "joint": 7,
+   "kind": "knuckle",
+   "phi_deg": 114.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 16.6,
+   "wall_under_barrel_mm": 4.1,
+   "tension_in_propeller_N": 789,
+   "pin_shear_MPa": 15.7,
+   "bush_bearing_MPa": 12.3,
+   "cord_lever_mm": 12.1,
+   "cord_stroke_full_fold_mm": 7.6
+  },
+  {
+   "arm": "A",
+   "joint": 8,
+   "kind": "knuckle",
+   "phi_deg": 126.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 15.4,
+   "wall_under_barrel_mm": 2.9,
+   "tension_in_propeller_N": 551,
+   "pin_shear_MPa": 11.0,
+   "bush_bearing_MPa": 8.6,
+   "cord_lever_mm": 10.9,
+   "cord_stroke_full_fold_mm": 6.8
+  },
+  {
+   "arm": "A",
+   "joint": 9,
+   "kind": "knuckle",
+   "phi_deg": 138.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 14.2,
+   "wall_under_barrel_mm": 1.7,
+   "tension_in_propeller_N": 288,
+   "pin_shear_MPa": 5.7,
+   "bush_bearing_MPa": 4.5,
+   "cord_lever_mm": 9.7,
+   "cord_stroke_full_fold_mm": 6.1
+  },
+  {
+   "arm": "B",
+   "joint": 0,
+   "kind": "body",
+   "phi_deg": 66.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": 0.0,
+    "leg": -157.0
+   }
+  },
+  {
+   "arm": "B",
+   "joint": 1,
+   "kind": "swing",
+   "phi_deg": 78.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -84.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 10.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 23.3,
+   "wall_under_barrel_mm": 8.8,
+   "tension_in_propeller_N": 1333,
+   "pin_shear_MPa": 26.5,
+   "bush_bearing_MPa": 20.8
+  },
+  {
+   "arm": "B",
+   "joint": 2,
+   "kind": "knuckle",
+   "phi_deg": 90.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 21.6,
+   "wall_under_barrel_mm": 9.1,
+   "tension_in_propeller_N": 1183,
+   "pin_shear_MPa": 23.5,
+   "bush_bearing_MPa": 18.5,
+   "cord_lever_mm": 17.1,
+   "cord_stroke_full_fold_mm": 10.7
+  },
+  {
+   "arm": "B",
+   "joint": 3,
+   "kind": "knuckle",
+   "phi_deg": 102.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 19.9,
+   "wall_under_barrel_mm": 7.4,
+   "tension_in_propeller_N": 1004,
+   "pin_shear_MPa": 20.0,
+   "bush_bearing_MPa": 15.7,
+   "cord_lever_mm": 15.4,
+   "cord_stroke_full_fold_mm": 9.6
+  },
+  {
+   "arm": "B",
+   "joint": 4,
+   "kind": "knuckle",
+   "phi_deg": 114.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 18.1,
+   "wall_under_barrel_mm": 5.6,
+   "tension_in_propeller_N": 797,
+   "pin_shear_MPa": 15.8,
+   "bush_bearing_MPa": 12.4,
+   "cord_lever_mm": 13.6,
+   "cord_stroke_full_fold_mm": 8.6
+  },
+  {
+   "arm": "B",
+   "joint": 5,
+   "kind": "knuckle",
+   "phi_deg": 126.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 16.4,
+   "wall_under_barrel_mm": 3.9,
+   "tension_in_propeller_N": 560,
+   "pin_shear_MPa": 11.1,
+   "bush_bearing_MPa": 8.8,
+   "cord_lever_mm": 11.9,
+   "cord_stroke_full_fold_mm": 7.5
+  },
+  {
+   "arm": "B",
+   "joint": 6,
+   "kind": "knuckle",
+   "phi_deg": 138.0,
+   "delta_deg": {
+    "ball": 0.0,
+    "propeller": -12.0,
+    "leg": -6.0
+   },
+   "pin_axis_depth_mm": 4.5,
+   "barrel_radius_mm": 8.0,
+   "pin_dia_mm": 4.0,
+   "bush_od_mm": 6.0,
+   "arm_thickness_mm": 14.7,
+   "wall_under_barrel_mm": 2.2,
+   "tension_in_propeller_N": 294,
+   "pin_shear_MPa": 5.9,
+   "bush_bearing_MPa": 4.6,
+   "cord_lever_mm": 10.2,
+   "cord_stroke_full_fold_mm": 6.4
+  }
+ ],
+ "leg_lowest_z_mm": -254.59,
+ "leg_feet_level_spread_mm": 0.0,
+ "leg_ground_clearance_mm": 104.6,
+ "leg_ground_clearance_over_R": 0.7,
+ "leg_foot_circle_radius_mm": 213.4,
+ "leg_foot_circle_radius_over_R": 1.42,
+ "leg_foot_radius_by_arm_mm": [
+  213.4,
+  213.4,
+  213.4,
+  213.4
+ ],
+ "leg_tip_margin_mm": 150.9,
+ "leg_tip_angle_deg": 30.6,
+ "leg_max_reach_radius_mm": 225.6,
+ "propeller_diameter_mm": 726.7,
+ "seam_phi_deg": [
+  63.8,
+  86.6
+ ],
+ "hardware_count": {
+  "pin": 56,
+  "bush": 56
+ }
+}
