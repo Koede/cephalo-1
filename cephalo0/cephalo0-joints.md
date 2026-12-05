@@ -10,7 +10,7 @@ The body, slots, rotors and segment slices are the ones in `../cephalo3/cephalo3
 | File | What it does | Output |
 |---|---|---|
 | `cephalo0_joints.py` | Builds the hardware-fitted segments, pins and bushes, and re-poses the arms about the real pin axes | `cephalo0_joints.json`, STLs in `cephalo0_stl/` |
-| `cephalo0_checks.py` | 118 checks on the solids: pieces, fits, joint range, every mode, flush ball, deployment, rotors | `cephalo0_checks.json`, `cephalo0_checks_out.txt` |
+| `cephalo0_checks.py` | 112 checks on the solids: pieces, fits, joint range, every mode, flush ball, deployment, rotors | `cephalo0_checks.json`, `cephalo0_checks_out.txt` |
 | `cephalo0_render.py` | The pictures below | `cephalo0_*.png` |
 
 Run from this folder (needs `bash ../cephalo2/setup_env.sh` once): `python3 cephalo0_joints.py`, `python3 cephalo0_checks.py` (about 90 s),
@@ -20,8 +20,9 @@ Run from this folder (needs `bash ../cephalo2/setup_env.sh` once): `python3 ceph
 
 ![The three modes with real hinges](cephalo0_modes.png)
 
-All joints that move now have hardware, except one family: the two band-mounted leg roots (arms 1 and 3), see Open.
-Of the 118 checks 114 pass and 4 are marked OPEN, all about that root. No other check fails.
+Every joint that moves has hardware. All 112 checks pass, none is open. The one place the ball is not flush is the
+root hinge of the two band-mounted legs (arms 1 and 3): two small ears stand 3.9 mm proud, as Forest chose on 2026-12-05
+(next section but one).
 
 ## The knuckle
 
@@ -60,10 +61,31 @@ The joint where an arm leaves its slot is the same barrel and socket with a bigg
 | propeller exit, arm A joint 2 | 60 deg | 10 mm radius | Ø4 | 133 deg |
 | propeller exit, arm B joint 1 | 84 deg | 10 mm radius | Ø4 | 133 deg |
 | leg exit, arm A joint 3 (the cap's arm) | 157 deg | 15 mm radius | Ø3 | 160.5 deg, 3.5 deg margin |
+| leg exit, arm B joint 0 (the band's arm, proud root hinge) | 156 deg | ear 3 mm radius, pin on the skin line | Ø3 | none: swings clear |
 
 Why the barrel has to be so big: a real pin cannot sit on the skin. It sits 3.5 to 4.5 mm below it, and when the downstream
 segment swings, the 3.5 mm of skin above the pin swings into the upstream segment. A 157 degree swing needs the upstream
 segment to keep that skin for 15 mm past the pin. At 169 degrees (a root at 78 degrees) no barrel fits in the arm.
+
+## The proud root hinge (arms 1 and 3)
+
+![Proud root hinge, sections](cephalo0_root_hinge_sections.png)
+
+The two legs carried by the band leave their slot at the band's own root, 66 degrees, 1 degree above the cap-band seam. A
+flush hinge there needs 15 mm of barrel behind the pin and the band has 2.6 mm, so the swing cut into the cap (713 mm3 in
+leg mode). Forest chose the pin hinge at the skin line (decision card, 2026-12-05): the pin sits on the skin and the hinge
+ears stand outside the ball, where nothing is in the way of the swing.
+
+- The ears are on the band: a centre ear and two cheek ears (3 mm radius, Ø3 dowel pins, 0.3 mm running clearance, brass
+  bushes in the root segment's lugs). They stand 3.9 mm off the sphere, only across the pinned 46 mm of the arm; the
+  rest of the root stays flush.
+- Arm B keeps no segment in the slot in leg mode, so the whole 7-segment arm turns about this pin, 156 degrees, to a leg
+  leaving at 84 degrees below the horizontal (the line model had 85). That angle puts all four feet at the same height:
+  arm B's feet land 223 mm from the axis, arm A's 213 mm.
+- Checks: zero overlap of the root segment with the body in ball, propeller and leg mode and through every deployment sweep,
+  0.3 mm running clearance to the band, ear height 3.9 mm (limit 2.5 to 6), ball flush everywhere else.
+
+![Proud root hinge from outside](cephalo0_root_hinge.png)
 
 ## What the real joints change in the numbers
 
@@ -73,8 +95,8 @@ The old model rotated segments about points on the skin. Rotating about pin axes
 |---|---|---|
 | propeller diameter | 748 mm | 727 mm |
 | leg ground clearance | 109 mm | 105 mm |
-| feet circle radius | 221 mm | 213 mm |
-| tip angle | 31.2 deg | 30.6 deg |
+| feet circle radius | 221 mm | 213 mm (arms 0, 2) and 223 mm (arms 1, 3) |
+| tip angle | 31.2 deg | 31.2 deg |
 | seams (polar angle) | 64.6 and 79.0 deg | 63.8 and 86.6 deg |
 
 The second seam moves up because the lug barrels of the band's arms reach into the shell under the blade. The rotor study
@@ -90,14 +112,13 @@ their limits. The tables are in `cephalo0_joints.json`.
 For the cord that curls the knuckles: lever arm from the pin axis to the palm face is 10 to 17 mm, so a full 36 degree fold
 takes 6 to 11 mm of cord at each knuckle, 66 mm if all nine fold at once. The cord path and servo are still not drawn.
 
-## Open
+## Not drawn yet
 
-1. **Band-mounted leg roots (arms 1 and 3).** These legs leave the slot at the band's own root (66 degrees), 1 degree above the
-   cap-band seam. A flush hinge needs 15 mm of barrel behind the pin, the band has 2.6 mm. The swing therefore cuts into the
-   cap. The four OPEN checks measure this: 713 mm3 in leg mode. These two arms keep their line joint until Forest chooses
-   (decision card in the thread): proud pin hinge, a recess across the seam, or roots 6 degrees higher.
-2. Joints that never move (arm A joints 0 and 1, the root segments that stay in the slot) are drawn plain, bolted in practice. The locks (the leg-exit hinge must be
+1. Joints that never move (arm A joints 0 and 1, the root segments that stay in the slot) are drawn plain, bolted in practice. The locks (the leg-exit hinge must be
    locked in ball and propeller mode, the propeller-exit hinge in leg mode) and the park locks are not drawn.
-3. The cord path through the segments and the servo stroke.
-4. Pin retention (staking), thread-free pins and the exact printed tolerances: clearances here are 0.3 mm.
-5. The faired lens section of the arm, as before.
+2. The cord path through the segments and the servo stroke.
+3. Pin retention (staking), thread-free pins and the exact printed tolerances: clearances here are 0.3 mm.
+4. The faired lens section of the arm, as before.
+
+Items 1 to 3 are the next job (Forest, 2026-12-05: "build it so it can actually work and motor control itself"), together with the drives,
+the controller and the firmware.

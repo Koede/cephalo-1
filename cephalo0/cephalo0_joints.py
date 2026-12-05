@@ -25,6 +25,9 @@ import numpy as np
 import manifold3d as mf
 import cephalo3_mockup as C
 
+# arms 1 and 3 hinge at the skin line, arms 0 and 2 about a pin 3.5 mm under it: a 1 degree steeper first leg segment on A
+# (84 instead of 85 deg) puts all four feet at the same height (the feet then stand on a 427 x 447 mm rectangle)
+C.P["groups"][1]["leg_first_deg"] = 84.0
 R = C.P["R"]
 SPH = mf.Manifold.sphere(R, C.SEG)
 
@@ -38,7 +41,8 @@ J = dict(
     centre_half=8.0, lug_w=8.0, cheek_w=7.0, pin_y=(5.0, 23.1),
     # kinds: pin axis depth below the skin e, barrel radius rb, pin and bush diameters
     kinds=dict(knuckle=dict(e=4.5, rb=8.0, pin_d=4.0, bush_od=6.0), swing=dict(e=4.5, rb=10.0, pin_d=4.0, bush_od=6.0),
-               leg_swing=dict(e=3.5, rb=15.0, pin_d=3.0, bush_od=4.5), body=dict(e=3.5, rb=0.0, pin_d=3.0, bush_od=4.5),
+               leg_swing=dict(e=3.5, rb=15.0, pin_d=3.0, bush_od=4.5), body=dict(e=0.0, rb=3.0, pin_d=3.0, bush_od=4.5, proud=True),   # arms 1 and 3 root: pin on the skin line, ears proud (Forest, 2026-12-05)
+               
                fixed=dict(e=0.0, rb=0.0, pin_d=0.0, bush_od=0.0)),
     relief_deg=18.0,               # palm-side relief each side of a knuckle (as cephalo3)
     stop_deg=2.0,                  # the back stop sits this far past the straight line (hand3: preload 2 deg)
@@ -121,9 +125,12 @@ def hinge(Pa, phi, kind):
     barrels; the downstream D carries the lug barrels.  Every barrel is clipped to the arm's envelope."""
     k = J["kinds"][kind]; e, rb = k["e"], k["rb"]; cl = J["clr"]
     p = pivot(phi, e); t, nrm = frame(phi); bd = bands(Pa)
-    env = C.band(Pa, phi - 16, phi + 16, R + 5.0, 0.0, Pa["arm_w"], n=57) ^ SPH
+    proud = k.get("proud", False)
+    env = C.band(Pa, phi - 16, phi + 16, R + rb + 8.0, 0.0, Pa["arm_w"], n=57)
+    if not proud: env = env ^ SPH                 # a proud hinge keeps its ears outside the sphere
     U_add = mf.Manifold(); D_cut = mf.Manifold(); D_add = mf.Manifold(); U_cut = mf.Manifold()
     for own, y0, y1, pinned in bd:
+        if proud and not pinned: continue          # outside the pinned zone the skin is 2 mm or more below the pin axis
         if own == "U":
             U_add += disc(p, rb, y0, y1) ^ env
             D_cut += disc(p, rb + cl, y0 - cl, y1 + cl)
@@ -170,7 +177,7 @@ def build_group(Pa):
     for j in range(n):
         kd = kind_of(Pa, j)
         info.append(dict(j=j, kind=kd, phi=ph[j]))
-        if kd in ("fixed", "body"):
+        if kd == "fixed":
             continue
         H[j] = hinge(Pa, ph[j], kd)
     # segment i is the downstream of joint i and the upstream of joint i+1
@@ -193,7 +200,7 @@ def build_group(Pa):
         s = s + h["D_add"]
         if kd == "knuckle": s = s + h["D_pad"]
         segs[D] = s - h["D_bore"]
-        hw += [dict(name=f"pin_j{j}_{'pm'[i]}", owner=U, solid=m, joint=j) for i, m in enumerate(h["pins"])] if U >= 0 else []
+        hw += [dict(name=f"pin_j{j}_{'pm'[i]}", owner=U, solid=m, joint=j) for i, m in enumerate(h["pins"])]
         hw += [dict(name=f"bush_j{j}_{i}", owner=D, solid=m, joint=j) for i, m in enumerate(h["bushes"])]
         info[j].update(e=h["e"], rb=h["rb"], p=[round(float(x), 2) for x in h["p"]])
     res = (segs, hw, info, H)
@@ -250,10 +257,24 @@ def install():
     C.arm = lambda mode, P, segs=None: arm_posed(mode, P, segs)
 
 
+def body(P):
+    """cephalo3's body parts plus the root hinge ears and sockets that belong to the body (arms hinged on the body)."""
+    install()
+    parts, eye = C.body(P)
+    for gi in range(len(P["groups"])):
+        Pa = C.arm_p(P, gi)
+        if kind_of(Pa, 0) != "body": continue
+        h = build_group(Pa)[3][0]; nm = C.ROTOR_PART[gi] if P["split"] else "shell"
+        for k in range(P["n_arms"]):
+            if C.group_of(P, k) != gi: continue
+            parts[nm] = (parts[nm] + C.place(h["U_add"], k, P)) - C.place(h["U_cut"], k, P) - C.place(h["U_bore"], k, P)
+    return parts, eye
+
+
 def assembly(mode, P, shell=None):
     """Named posed parts: body parts, eye, arm{k}_seg{i:02d} and arm{k}_j{j}_pin/bush hardware."""
     install()
-    if shell is None: shell = C.body(P)
+    if shell is None: shell = body(P)
     parts = dict(shell[0]); parts["eye"] = shell[1]
     turn = {}
     if mode == "propeller" and P["split"]:
@@ -267,8 +288,8 @@ def assembly(mode, P, shell=None):
             for i, s in enumerate(segs):
                 parts[f"arm{k}_seg{i:02d}"] = C.place(s.transform(M[i][:3]), k, P).rotate([0, 0, turn.get(gi, 0.0)])
             for h in hw:
-                if h["owner"] < 0: continue
-                parts[f"arm{k}_{h['name']}"] = C.place(h["solid"].transform(M[h["owner"]][:3]), k, P).rotate([0, 0, turn.get(gi, 0.0)])
+                Mo = M[h["owner"]][:3] if h["owner"] >= 0 else np.eye(4)[:3]       # owner -1: rides on the body part
+                parts[f"arm{k}_{h['name']}"] = C.place(h["solid"].transform(Mo), k, P).rotate([0, 0, turn.get(gi, 0.0)])
     return parts
 
 
@@ -297,11 +318,13 @@ def joint_table(P):
         for j, inf in enumerate(info):
             k = J["kinds"][inf["kind"]]; row = dict(arm="AB"[gi], joint=j, kind=inf["kind"], phi_deg=inf["phi"])
             row["delta_deg"] = {m: round(dm[m][j], 1) for m in C.MODES}
-            if inf["kind"] in ("fixed", "body"):
+            if inf["kind"] == "fixed":
                 rows.append(row); continue
             t = C.thickness(Pa, inf["phi"])
             row.update(pin_axis_depth_mm=k["e"], barrel_radius_mm=k["rb"], pin_dia_mm=k["pin_d"], bush_od_mm=k["bush_od"],
-                       arm_thickness_mm=round(t, 1), wall_under_barrel_mm=round(t - k["e"] - k["rb"], 1))
+                       arm_thickness_mm=round(t, 1))
+            if inf["kind"] != "body":              # the proud root hinge sits outside the skin: no wall under it
+                row["wall_under_barrel_mm"] = round(t - k["e"] - k["rb"], 1)
             rj = r0 + L * (j - npf) if j >= npf else r0
             f = pull["AB"[gi]] * (1 - (rj ** 2 - r0 ** 2) / (rt ** 2 - r0 ** 2)) if j >= npf else pull["AB"[gi]]
             row["tension_in_propeller_N"] = round(f)
@@ -347,7 +370,7 @@ def export_parts(P, out):
             loc = m.transform(C.xz_transform(-h0[i], q0[i], (0.0, 0.0)))
             C.mesh_of(loc).export(os.path.join(d, f"arm_{'AB'[gi]}_segment_{i:02d}_x{cnt}.stl"))
     for kd, k in J["kinds"].items():
-        if k["pin_d"] <= 0 or kd == "body": continue
+        if k["pin_d"] <= 0: continue
         ya, yb = J["pin_y"]
         pin = mf.Manifold.cylinder(yb - ya, k["pin_d"] / 2, k["pin_d"] / 2, 48).rotate([90, 0, 0]).translate([0, yb - ya, 0])
         C.mesh_of(pin).export(os.path.join(d, f"pin_{kd}_d{k['pin_d']:g}x{yb - ya:.1f}.stl"))

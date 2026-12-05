@@ -86,11 +86,12 @@ def run(P, out):
                 chk(f"{tag}: first contact at {hit:.1f} deg, margin past the swing (deg)", hit - need, hit - need >= 2.0, "deg")
 
     # 3. per mode overlaps
-    parts, eye = C.body(P)
+    parts, eye = J0.body(P)
     A = {m: J0.assembly(m, P, (parts, eye)) for m in C.MODES}
     # an arm whose first joint is a hinge on the body (B arms in leg mode) has no flush hinge yet: its segment 0 and that
     # hinge's hardware are measured separately as OPEN items, the rest of the arm is checked as usual
-    root_open = {k for k in range(n) if J0.kind_of(Pa[C.group_of(P, k)], 0) == "body"}
+    root_open = set() if J["kinds"]["body"].get("proud") else {k for k in range(n) if J0.kind_of(Pa[C.group_of(P, k)], 0) == "body"}
+    root_proud = [k for k in range(n) if J0.kind_of(Pa[C.group_of(P, k)], 0) == "body"]
     def arm_union(a, k, skip_root=True):
         ms = []
         for nme, m in sorted(a.items()):
@@ -121,11 +122,19 @@ def run(P, out):
         chk(f"{mode}: body parts and eye against each other", pp, pp <= TOL, "mm3")
 
     # 4. flush ball
-    rmax = max(float(np.linalg.norm(C.verts(m), axis=1).max()) for nme, m in A["ball"].items() if nme.startswith("arm"))
-    chk("ball: arms and hardware flush (largest radius - R)", rmax - P["R"], rmax - P["R"] <= 0.01, "mm")
+    is_root = lambda nme: any(nme.startswith(f"arm{k}_") and (nme.endswith("seg00") or "_j0_" in nme) for k in root_proud)
+    rmax = max(float(np.linalg.norm(C.verts(m), axis=1).max()) for nme, m in A["ball"].items() if nme.startswith("arm") and not is_root(nme))
+    chk("ball: arms and hardware flush (largest radius - R), except the proud root hinges", rmax - P["R"], rmax - P["R"] <= 0.01, "mm")
+    if root_proud:
+        pr = max(float(np.linalg.norm(C.verts(m), axis=1).max()) for nme, m in A["ball"].items() if is_root(nme)) - P["R"]
+        chk("ball: proud root hinge ears stand this far off the sphere (decided: about 3 to 5 mm)", pr, 2.5 <= pr <= 6.0, "mm")
     allb = union(parts.values())
-    gap = min(union(J0.arm_parts(A["ball"], k)).min_gap(allb, 5.0) for k in range(n))
-    chk("ball: stowed arm to body, smallest gap", gap, gap >= P["slot_gap"] - 0.1, "mm")
+    ball = A["ball"]
+    gap = min(union([m for nme, m in ball.items() if nme.startswith(f"arm{k}_") and not is_root(nme)]).min_gap(allb, 5.0) for k in range(n))
+    chk("ball: stowed arm to body, smallest gap (root hinge excluded)", gap, gap >= P["slot_gap"] - 0.1, "mm")
+    if root_proud:
+        g0 = min(union([m for nme, m in ball.items() if nme.startswith(f"arm{k}_seg00")]).min_gap(allb, 5.0) for k in root_proud)
+        chk("ball: root segment of a body-hinged arm to the body (running clearance of the root hinge)", g0, g0 >= J["clr"] - 0.05, "mm")
 
     # 5. deployment sweeps about the real pins
     for g in G:
@@ -144,7 +153,7 @@ def run(P, out):
                             d[j] = start[j] + t * (d1[j] - start[j])
                         M = J0.poses_from(list(d), Pg)
                         ps = [C.place(segs[i].transform(M[i][:3]), k, P) for i in range(Pg["n_seg"])]
-                        hs = [C.place(h["solid"].transform(M[h["owner"]][:3]), k, P) for h in hw]
+                        hs = [C.place(h["solid"].transform((M[h["owner"]] if h["owner"] >= 0 else np.eye(4))[:3]), k, P) for h in hw]
                         skip0 = k in root_open
                         u = union(ps[1:] + hs if skip0 else ps + hs)
                         if skip0: u_root = ps[0]; worst_root = max(worst_root, (u_root ^ allb).volume())
@@ -181,7 +190,7 @@ def run(P, out):
         for j, h in built[g][3].items():
             wall = C.thickness(Pa[g], built[g][2][j]["phi"]) - (h["e"] + h["rb"])
             chk(f"{'AB'[g]} joint {j}: wall between the barrel and the inner face of the arm", wall, wall >= 1.5, "mm")
-    hw_out = max(float(np.linalg.norm(C.verts(m), axis=1).max()) for nme, m in A["ball"].items() if "_pin_" in nme or "_bush_" in nme) - P["R"]
+    hw_out = max(float(np.linalg.norm(C.verts(m), axis=1).max()) for nme, m in A["ball"].items() if ("_pin_" in nme or "_bush_" in nme) and not is_root(nme)) - P["R"]
     chk("ball: pins and bushes inside the skin (largest radius - R)", hw_out, hw_out <= 0.0, "mm")
 
     ok = all(r["ok"] for r in res if not r["open"])

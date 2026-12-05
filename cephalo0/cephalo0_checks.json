@@ -331,13 +331,6 @@
    "open": false
   },
   {
-   "check": "ball: OPEN root hinge on the body: arm segment 0 against body parts",
-   "value": 0.0,
-   "unit": "mm3",
-   "ok": true,
-   "open": true
-  },
-  {
    "check": "ball: segments of one arm overlap",
    "value": 0.0,
    "unit": "mm3",
@@ -371,13 +364,6 @@
    "unit": "mm3",
    "ok": true,
    "open": false
-  },
-  {
-   "check": "propeller: OPEN root hinge on the body: arm segment 0 against body parts",
-   "value": 0.0,
-   "unit": "mm3",
-   "ok": true,
-   "open": true
   },
   {
    "check": "propeller: segments of one arm overlap",
@@ -415,13 +401,6 @@
    "open": false
   },
   {
-   "check": "leg: OPEN root hinge on the body: arm segment 0 against body parts",
-   "value": 713.229,
-   "unit": "mm3",
-   "ok": false,
-   "open": true
-  },
-  {
    "check": "leg: segments of one arm overlap",
    "value": 0.0,
    "unit": "mm3",
@@ -457,15 +436,29 @@
    "open": false
   },
   {
-   "check": "ball: arms and hardware flush (largest radius - R)",
+   "check": "ball: arms and hardware flush (largest radius - R), except the proud root hinges",
    "value": 0.0,
    "unit": "mm",
    "ok": true,
    "open": false
   },
   {
-   "check": "ball: stowed arm to body, smallest gap",
+   "check": "ball: proud root hinge ears stand this far off the sphere (decided: about 3 to 5 mm)",
+   "value": 3.865,
+   "unit": "mm",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "ball: stowed arm to body, smallest gap (root hinge excluded)",
    "value": 1.486,
+   "unit": "mm",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "ball: root segment of a body-hinged arm to the body (running clearance of the root hinge)",
+   "value": 0.3,
    "unit": "mm",
    "ok": true,
    "open": false
@@ -569,13 +562,6 @@
    "open": false
   },
   {
-   "check": "deploy B: ball -> propeller, all joints together: OPEN root hinge on the body: segment 0 against body",
-   "value": 0.0,
-   "unit": "mm3",
-   "ok": true,
-   "open": true
-  },
-  {
    "check": "deploy B: ball -> propeller, root-end joint first: arm and hardware against body or eye",
    "value": 0.0,
    "unit": "mm3",
@@ -588,13 +574,6 @@
    "unit": "mm3",
    "ok": true,
    "open": false
-  },
-  {
-   "check": "deploy B: ball -> propeller, root-end joint first: OPEN root hinge on the body: segment 0 against body",
-   "value": 0.0,
-   "unit": "mm3",
-   "ok": true,
-   "open": true
   },
   {
    "check": "deploy B: ball -> propeller, tip-end joint first: arm and hardware against body or eye",
@@ -611,13 +590,6 @@
    "open": false
   },
   {
-   "check": "deploy B: ball -> propeller, tip-end joint first: OPEN root hinge on the body: segment 0 against body",
-   "value": 0.0,
-   "unit": "mm3",
-   "ok": true,
-   "open": true
-  },
-  {
    "check": "deploy B: ball -> leg, all joints together: arm and hardware against body or eye",
    "value": 0.0,
    "unit": "mm3",
@@ -630,13 +602,6 @@
    "unit": "mm3",
    "ok": true,
    "open": false
-  },
-  {
-   "check": "deploy B: ball -> leg, all joints together: OPEN root hinge on the body: segment 0 against body",
-   "value": 1136.487,
-   "unit": "mm3",
-   "ok": false,
-   "open": true
   },
   {
    "check": "deploy B: ball -> leg, root-end joint first: arm and hardware against body or eye",
@@ -653,13 +618,6 @@
    "open": false
   },
   {
-   "check": "deploy B: ball -> leg, root-end joint first: OPEN root hinge on the body: segment 0 against body",
-   "value": 1136.487,
-   "unit": "mm3",
-   "ok": false,
-   "open": true
-  },
-  {
    "check": "deploy B: ball -> leg, tip-end joint first: arm and hardware against body or eye",
    "value": 0.0,
    "unit": "mm3",
@@ -672,13 +630,6 @@
    "unit": "mm3",
    "ok": true,
    "open": false
-  },
-  {
-   "check": "deploy B: ball -> leg, tip-end joint first: OPEN root hinge on the body: segment 0 against body",
-   "value": 1136.487,
-   "unit": "mm3",
-   "ok": false,
-   "open": true
   },
   {
    "check": "rotor A: swept ring against the fixed body, the other rotor and its arms",
@@ -779,6 +730,13 @@
    "open": false
   },
   {
+   "check": "B joint 0: wall between the barrel and the inner face of the arm",
+   "value": 22.0,
+   "unit": "mm",
+   "ok": true,
+   "open": false
+  },
+  {
    "check": "B joint 1: wall between the barrel and the inner face of the arm",
    "value": 8.786,
    "unit": "mm",
@@ -829,20 +787,20 @@
   }
  ],
  "leg": {
-  "leg_lowest_z_mm": -254.59,
+  "leg_lowest_z_mm": -254.6,
   "leg_feet_level_spread_mm": 0.0,
   "leg_ground_clearance_mm": 104.6,
   "leg_ground_clearance_over_R": 0.7,
-  "leg_foot_circle_radius_mm": 213.4,
-  "leg_foot_circle_radius_over_R": 1.42,
+  "leg_foot_circle_radius_mm": 218.4,
+  "leg_foot_circle_radius_over_R": 1.46,
   "leg_foot_radius_by_arm_mm": [
    213.4,
+   223.4,
    213.4,
-   213.4,
-   213.4
+   223.4
   ],
-  "leg_tip_margin_mm": 150.9,
-  "leg_tip_angle_deg": 30.6,
-  "leg_max_reach_radius_mm": 225.6
+  "leg_tip_margin_mm": 154.3,
+  "leg_tip_angle_deg": 31.2,
+  "leg_max_reach_radius_mm": 235.4
  }
 }

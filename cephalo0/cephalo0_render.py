@@ -7,6 +7,7 @@ python3 cephalo0_render.py [--out DIR]
   cephalo0_knuckle_exploded.png   one knuckle taken apart: upstream segment, downstream segment, pins, bushes
   cephalo0_modes.png              ball, propeller and leg mode with the real hinge hardware
   cephalo0_leg_joints.png         close-up of a leg: every knuckle and the swing hinge
+  cephalo0_root_hinge_sections.png, cephalo0_root_hinge.png   the proud pin hinge at the band-mounted leg roots (arms 1 and 3)
 """
 import os, sys, argparse, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -58,7 +59,8 @@ def section_row(Pa, j, deltas, ycuts, half, W=520, H=440, labels=None):
             parts = [(segs[j - 1].transform(M[j - 1][:3]), COL["U"]), (segs[j].transform(M[j][:3]), COL["D"])]
             for h in hw:
                 if h["joint"] == j:
-                    parts.append((h["solid"].transform(M[h["owner"]][:3]), COL["bush"] if "bush" in h["name"] else COL["pin"]))
+                    Mo = M[h["owner"]][:3] if h["owner"] >= 0 else np.eye(4)[:3]
+                    parts.append((h["solid"].transform(Mo), COL["bush"] if "bush" in h["name"] else COL["pin"]))
             for i, (m, c) in enumerate(parts):
                 prims.append(prim(keep_y_above(m, yc), c, 21 + i, (0, 0, LIFT)))
             eye = [p[0], yc - 900.0, p[1]]; tgt = [p[0], yc, p[1]]
@@ -138,7 +140,7 @@ def mode_prims(A, lift):
 
 def modes(out):
     P = C.P; J0.install()
-    parts = C.body(P)
+    parts = J0.body(P)
     A = {m: J0.assembly(m, P, parts) for m in C.MODES}
     leg = C.leg_metrics(P, A["leg"])
     dia = 2 * max(float(np.hypot(C.verts(m)[:, 0], C.verts(m)[:, 1]).max()) for nme, m in A["propeller"].items() if nme.startswith("arm"))
@@ -165,8 +167,55 @@ def modes(out):
     sheet([ims], "Cephalo-0 leg: swing hinge at the top, knuckles down the leg", os.path.join(out, "cephalo0_leg_joints.png"))
 
 
+def keep_x_below(m, x):
+    return m ^ mf.Manifold.cube((1200, 1200, 1200), center=True).translate([x - 600, 0, 0])
+
+
+def root_hinge(out):
+    """The proud pin hinge at the root of arms 1 and 3 (band-mounted legs): sections through lug and cheek, close-ups."""
+    P = C.P; J0.install()
+    parts, eye = J0.body(P); k = 1; gi = C.group_of(P, k); Pa = C.arm_p(P, gi)
+    segs, hw, info, H = J0.build_group(Pa)
+    p0 = np.array(J0.pivot(info[0]["phi"], info[0]["e"])).ravel()
+    def pose(d0):
+        dd = [0.0] * Pa["n_seg"]; dd[0] = d0
+        return J0.poses_from(dd, Pa)
+    def arm_solids(d0, nseg=3):
+        M = pose(d0); out_ = []
+        for i in range(nseg):
+            out_.append((C.place(segs[i].transform(M[i][:3]), k, P), COL["U" if i == 0 else "D"]))
+        for h in hw:
+            if h["joint"] != 0: continue
+            Mo = M[h["owner"]][:3] if h["owner"] >= 0 else np.eye(4)[:3]
+            out_.append((C.place(h["solid"].transform(Mo), k, P), COL["bush"] if "bush" in h["name"] else COL["pin"]))
+        return out_
+    shell = parts["body_mid"]; lower = parts["body_lower"]; upper = parts["body_upper"]
+    rows = []
+    for yc in (12.0, 19.5):
+        row = []
+        for d0, lab in ((0.0, "ball"), (-80.0, "80 deg out"), (-156.0, "leg")):
+            sol = [(shell, COL["body_mid"]), (lower, COL["body_lower"])] + arm_solids(d0)
+            prims = [prim(keep_x_below(m, -yc), c, 21 + i, (0, 0, LIFT)) for i, (m, c) in enumerate(sol)]
+            tgt = np.array([-yc, p0[0], p0[1]]); eye_ = tgt + np.array([900.0, 0, 0])
+            row.append(shot(prims, eye_, tgt, 34.0, 520, 440, f"{lab}, cut at y = {yc:.1f} mm", (0, 0, LIFT)))
+        rows.append(row)
+    sheet(rows, "Cephalo-0 proud root hinge (arm 1): section through the lug band (top) and the cheek ear (bottom)", os.path.join(out, "cephalo0_root_hinge_sections.png"),
+          "orange = root segment, teal = next segment, green = band (rotor B), blue = cap, brass = bush, dark = dowel pin.  The pin is on the skin line; the ears stand about 4 mm proud.  Skin is on the right.")
+    # outside views, ball and leg
+    ims = []
+    for d0, lab, ev in ((0.0, "ball: two ears stand 4 mm proud, everything else flush", [1.0, 0.9, 0.55]), (-156.0, "leg: the segment has swung down and out on the pin", [1.0, 0.9, 0.55])):
+        sol = [(shell, COL["body_mid"]), (lower, COL["body_lower"]), (upper, COL["body_upper"])] + arm_solids(d0, nseg=4)
+        prims = [prim(m, c, 21 + i, (0, 0, LIFT)) for i, (m, c) in enumerate(sol)]
+        pg = C.place(mf.Manifold.cube((1, 1, 1)), k, P)
+        ang = math.radians(90.0)
+        tgt = np.array([0.0, p0[0], p0[1]]); d = np.array([-0.35, 0.55, 0.75]) if d0 == 0 else np.array([-0.9, 0.35, 0.25])
+        d = d / np.linalg.norm(d)
+        ims.append(shot(prims, tgt + 600 * d, tgt, 70.0 if d0 == 0 else 120.0, 900, 800, lab, (0, 0, LIFT)))
+    sheet([ims], "Cephalo-0 proud root hinge, from outside (arm 1)", os.path.join(out, "cephalo0_root_hinge.png"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default=HERE)
     a = ap.parse_args()
     J0.install()
-    knuckle_sections(a.out); swing_sections(a.out); exploded(a.out); modes(a.out)
+    knuckle_sections(a.out); swing_sections(a.out); exploded(a.out); modes(a.out); root_hinge(a.out)
