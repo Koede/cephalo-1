@@ -1,0 +1,28 @@
+PASS  robot model loads  72 bodies, 55 joints, 20 actuators, 122 sensors, 4 tendons, 2 equalities, dt 0.0002 s
+PASS  joints named as documented (body, rotors, stage, locks; per arm winch, bolts, crank/coupler)  55 joints
+PASS  every arm has its segment hinges (A: exit hinge + knuckles, B: body hinge + knuckles)  {0: 8, 1: 7, 2: 8, 3: 7}
+PASS  actuators named as documented  20 actuators
+PASS  sensors named as documented  122 sensors
+PASS  total mass equals the CAD list (within 0.1 g)  MJCF 5009.60 g, CAD list 5009.56 g (248 parts + ballast 7.4 g)
+PASS  centre of mass equals the CAD list (within 0.05 mm)  MJCF [ -0.509  -0.205 -18.539] mm, CAD [ -0.509  -0.205 -18.549] mm
+PASS  arm 0 mass equals its CAD lumps (segments, servos, hardware, ballast), within 0.1 g  MJCF 411.17 g, CAD 411.16 g
+PASS  arm 1 mass equals its CAD lumps (segments, servos, hardware, ballast), within 0.1 g  MJCF 342.67 g, CAD 342.66 g
+PASS  arm 2 mass equals its CAD lumps (segments, servos, hardware, ballast), within 0.1 g  MJCF 411.17 g, CAD 411.16 g
+PASS  arm 3 mass equals its CAD lumps (segments, servos, hardware, ballast), within 0.1 g  MJCF 342.67 g, CAD 342.66 g
+PASS  all arm joints start at their stowed zero (ball mode); nothing is posed
+PASS  model is finite after 4 s at rest
+PASS  stable at rest: no hinge moves more than 0.2 deg in 4 s (the unpowered crank servos settle by the soft coupler pin, the knuckles by the tail springs)  max 0.1251 deg (a2_crank)
+PASS  stable at rest: no slide (winch, bolts, stage, pins) moves more than 0.1 mm in 4 s  max 0.0014 mm (slideY)
+PASS  stable at rest: the ball is nearly still in the last second (3 to 4 s): below 5 mm/s and 0.02 rad/s (it rocks about the 1.5 deg tilt of its 0.5 mm CG offset, rolling resistance 0.5 mm)  max linear 0.45 mm/s, angular 0.0034 rad/s
+PASS  stable at rest: every arm joint, winch and bolt (not the coupler links) below 0.05 rad/s or m/s in the last second (the unpowered crank loop chatters a little)  max 1.88e-02 (a2_j3)
+INFO  coupler link velocity (4.5 g link on a soft equality loop closure, crank servo unpowered): up to 1.020 rad/s in bursts; the coupler pose drift is part of the 0.2 deg hinge check above
+PASS  park lock pins A and B rest on their engaged stops (+0.5 / -0.5 mm)  A 0.500 mm, B -0.500 mm
+PASS  rests on the floor at the bottom pole: sinks less than 0.3 mm  sink 0.000 mm, centre height 150.000 mm
+PASS  flush: every stowed arm segment is inside the R = 150 mm sphere at the file's own pose (within 0.05 mm), except the rev 5 proud B root hinge ears  outermost point 150.000 mm over 30 segments of 4 arms
+PASS  flush: after 4 s of settling under gravity the outermost point is within 0.15 mm of the sphere (the soft joint stops of the model give; shell seam gap is 0.5 mm)  outermost point 150.107 mm
+PASS  the proud B root hinge ears stand out by the rev 5 amount only (below 4.0 mm; the shell carries matching ears and cutouts)  ear 3.865 mm proud of R = 150 (arms 1 and 3)
+PASS  flush: the arms do not move out by more than 0.15 mm when the model settles  largest radius change 0.1068 mm
+PASS  cords are at or below their stowed length + 0.02 mm (no cord load at rest)  cord lengths 206.695, 197.669, 206.696, 197.670 mm
+PASS  lock bolts are in their jaws without a command (position 0 within 0.1 mm)  a0_bolt_L2 0.000, a2_bolt_L2 0.000, a1_bolt_L0 0.000, a1_bolt_L0n -0.000, a1_bolt_L1 -0.000, a3_bolt_L0 -0.000, a3_bolt_L0n 0.000, a3_bolt_L1 0.000
+PASS  actuator a0_bolt_L2_act drives joint a0_bolt_L2 and the sensor a0_bolt_L2_x reads it  command 8.0 mm, sensor 8.00 mm after 0.4 s
+PASS  robot smoke test: 0 failed
