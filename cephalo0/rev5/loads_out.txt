@@ -1,0 +1,77 @@
+# Cephalo-0 arm loads (arms_loads.py)
+
+Segment masses (printed shell at 40 % fill of the solid, PETG 1.27 g/cm3, plus steel pins and brass bushes) [CAD, assumed fill]
+  arm A: 26.3, 26.5, 30.7, 27.2, 25.9, 24.6, 23.0, 21.7, 20.3, 15.5 g;  segments beyond the exit hinge: 189 g
+  arm B: 30.9, 28.6, 27.2, 25.3, 23.1, 21.2, 15.8 g;  segments beyond the exit hinge: 141 g
+
+## a1. Leg stance: torque at each joint for a vertical foot load
+  arm A, new (12 deg curl): foot at r=264.6 z=-209.9 mm
+    joint 2 (exit     ) lever  146.8 mm, torque at W/4 +1.58 N m (W/3 +2.11, W/2 +3.16)
+    joint 3 (knuckle  ) lever  138.5 mm, torque at W/4 +1.50 N m (W/3 +2.00, W/2 +3.00)
+    joint 4 (knuckle  ) lever  124.2 mm, torque at W/4 +1.36 N m (W/3 +1.81, W/2 +2.71)
+    joint 5 (knuckle  ) lever  104.6 mm, torque at W/4 +1.15 N m (W/3 +1.54, W/2 +2.30)
+    joint 6 (knuckle  ) lever   80.7 mm, torque at W/4 +0.90 N m (W/3 +1.19, W/2 +1.79)
+    joint 7 (knuckle  ) lever   53.3 mm, torque at W/4 +0.60 N m (W/3 +0.80, W/2 +1.19)
+    joint 8 (knuckle  ) lever   23.8 mm, torque at W/4 +0.27 N m (W/3 +0.36, W/2 +0.53)
+    joint 9 (knuckle  ) lever   -6.6 mm, torque at W/4 -0.08 N m (W/3 -0.10, W/2 -0.16)
+  arm B, new (12 deg curl): foot at r=271.4 z=-210.1 mm
+    joint 0 (body     ) lever  134.3 mm, torque at W/4 +1.48 N m (W/3 +1.98, W/2 +2.96)
+    joint 1 (swing    ) lever  126.6 mm, torque at W/4 +1.41 N m (W/3 +1.88, W/2 +2.81)
+    joint 2 (knuckle  ) lever  117.2 mm, torque at W/4 +1.31 N m (W/3 +1.75, W/2 +2.62)
+    joint 3 (knuckle  ) lever  102.0 mm, torque at W/4 +1.15 N m (W/3 +1.53, W/2 +2.30)
+    joint 4 (knuckle  ) lever   81.7 mm, torque at W/4 +0.93 N m (W/3 +1.24, W/2 +1.86)
+    joint 5 (knuckle  ) lever   57.1 mm, torque at W/4 +0.65 N m (W/3 +0.87, W/2 +1.31)
+    joint 6 (knuckle  ) lever   29.3 mm, torque at W/4 +0.34 N m (W/3 +0.45, W/2 +0.68)
+  Sign: + is CCW (x toward z) = the distal part turns back toward the stowed curl.  Every leg joint is loaded toward MORE curl.
+  (The rev 4 comparison row 'Stage 0, 6 deg curl' was dropped: it read the same deltas as the new row and so was a false comparison.)
+  With the relief removed the stowed end faces are a hard flexion stop and the leg posture equals the stowed curl, so the load presses the faces together.
+
+## a2. Stand-up from lying on the belly (ball on the ground, z = -150 at the bottom pole)
+  arm A, joint 2 swing, F = 11.6 N per foot:
+    the foot reaches the floor at swing -111 deg; torque at the hinge from there to the end: max 1.66 N m (lever 143 mm), at full swing 1.66 N m
+  arm B, joint 0 swing, F = 11.6 N per foot:
+    the foot reaches the floor at swing -135 deg; torque at the hinge from there to the end: max 1.71 N m (lever 147 mm), at full swing 1.56 N m
+
+## a3. Propeller mode: blade loads from the CAD CGs (blade carries no servos)
+  arm A at 1575 rpm (165 rad/s): blade mass 189 g (study: 335 g incl. servos)
+    joint 2 (exit     ): tension    1169 N | moments about the pin, CCW +: centrifugal offset   -4.23, lift  +1.59, gravity -0.20, net   -2.85 N m
+    joint 3 (knuckle  ): tension    1059 N | moments about the pin, CCW +: centrifugal offset   -3.61, lift  +1.31, gravity -0.15, net   -2.44 N m
+    joint 4 (knuckle  ): tension     937 N | moments about the pin, CCW +: centrifugal offset   -3.00, lift  +1.05, gravity -0.11, net   -2.06 N m
+    joint 5 (knuckle  ): tension     800 N | moments about the pin, CCW +: centrifugal offset   -2.39, lift  +0.79, gravity -0.07, net   -1.68 N m
+    joint 6 (knuckle  ): tension     649 N | moments about the pin, CCW +: centrifugal offset   -1.80, lift  +0.54, gravity -0.04, net   -1.30 N m
+    joint 7 (knuckle  ): tension     489 N | moments about the pin, CCW +: centrifugal offset   -1.25, lift  +0.31, gravity -0.02, net   -0.97 N m
+    joint 8 (knuckle  ): tension     320 N | moments about the pin, CCW +: centrifugal offset   -0.76, lift  +0.12, gravity -0.01, net   -0.64 N m
+    joint 9 (knuckle  ): tension     145 N | moments about the pin, CCW +: centrifugal offset   -0.33, lift  +0.02, gravity -0.00, net   -0.31 N m
+  arm A at 2060 rpm (216 rad/s): blade mass 189 g (study: 335 g incl. servos)
+    joint 2 (exit     ): tension    2000 N | moments about the pin, CCW +: centrifugal offset   -7.24, lift  +1.59, gravity -0.20, net   -5.86 N m
+    joint 3 (knuckle  ): tension    1812 N | moments about the pin, CCW +: centrifugal offset   -6.17, lift  +1.31, gravity -0.15, net   -5.01 N m
+    joint 4 (knuckle  ): tension    1604 N | moments about the pin, CCW +: centrifugal offset   -5.13, lift  +1.05, gravity -0.11, net   -4.20 N m
+    joint 5 (knuckle  ): tension    1368 N | moments about the pin, CCW +: centrifugal offset   -4.09, lift  +0.79, gravity -0.07, net   -3.38 N m
+    joint 6 (knuckle  ): tension    1110 N | moments about the pin, CCW +: centrifugal offset   -3.08, lift  +0.54, gravity -0.04, net   -2.59 N m
+    joint 7 (knuckle  ): tension     836 N | moments about the pin, CCW +: centrifugal offset   -2.14, lift  +0.31, gravity -0.02, net   -1.85 N m
+    joint 8 (knuckle  ): tension     548 N | moments about the pin, CCW +: centrifugal offset   -1.29, lift  +0.12, gravity -0.01, net   -1.18 N m
+    joint 9 (knuckle  ): tension     249 N | moments about the pin, CCW +: centrifugal offset   -0.57, lift  +0.02, gravity -0.00, net   -0.55 N m
+  arm A: hover root pull here 1169 N versus the study's 2081 N (heavier blade with a servo in every segment). Pin loads below use the study's value (conservative).
+  arm B at 1805 rpm (189 rad/s): blade mass 141 g (study: 260 g incl. servos)
+    joint 1 (swing    ): tension    1136 N | moments about the pin, CCW +: centrifugal offset   -4.37, lift  +1.36, gravity -0.11, net   -3.13 N m
+    joint 2 (knuckle  ): tension     974 N | moments about the pin, CCW +: centrifugal offset   -3.45, lift  +0.97, gravity -0.08, net   -2.56 N m
+    joint 3 (knuckle  ): tension     791 N | moments about the pin, CCW +: centrifugal offset   -2.55, lift  +0.62, gravity -0.05, net   -1.98 N m
+    joint 4 (knuckle  ): tension     593 N | moments about the pin, CCW +: centrifugal offset   -1.72, lift  +0.33, gravity -0.02, net   -1.42 N m
+    joint 5 (knuckle  ): tension     386 N | moments about the pin, CCW +: centrifugal offset   -1.00, lift  +0.13, gravity -0.01, net   -0.89 N m
+    joint 6 (knuckle  ): tension     174 N | moments about the pin, CCW +: centrifugal offset   -0.42, lift  +0.02, gravity -0.00, net   -0.40 N m
+  arm B at 2060 rpm (216 rad/s): blade mass 141 g (study: 260 g incl. servos)
+    joint 1 (swing    ): tension    1480 N | moments about the pin, CCW +: centrifugal offset   -5.70, lift  +1.36, gravity -0.11, net   -4.45 N m
+    joint 2 (knuckle  ): tension    1269 N | moments about the pin, CCW +: centrifugal offset   -4.49, lift  +0.97, gravity -0.08, net   -3.60 N m
+    joint 3 (knuckle  ): tension    1030 N | moments about the pin, CCW +: centrifugal offset   -3.32, lift  +0.62, gravity -0.05, net   -2.75 N m
+    joint 4 (knuckle  ): tension     772 N | moments about the pin, CCW +: centrifugal offset   -2.24, lift  +0.33, gravity -0.02, net   -1.94 N m
+    joint 5 (knuckle  ): tension     503 N | moments about the pin, CCW +: centrifugal offset   -1.31, lift  +0.13, gravity -0.01, net   -1.19 N m
+    joint 6 (knuckle  ): tension     227 N | moments about the pin, CCW +: centrifugal offset   -0.54, lift  +0.02, gravity -0.00, net   -0.53 N m
+  arm B: hover root pull here 1136 N versus the study's 1822 N (heavier blade with a servo in every segment). Pin loads below use the study's value (conservative).
+
+## a4. Spin loads in the pocket (a = w^2 x, x = distance from the mast axis)
+  arm A S_L     : x =  74.0 mm, a =   3444 m/s2 =  351 g at 2060 rpm; 74 g ->   257 N on its mount
+  arm A W       : x =  61.6 mm, a =   2865 m/s2 =  292 g at 2060 rpm; 55 g ->   158 N on its mount
+  arm A Lk      : x =  86.6 mm, a =   4028 m/s2 =  411 g at 2060 rpm; 14 g ->    56 N on its mount
+  arm B S_L     : x =  99.1 mm, a =   4612 m/s2 =  470 g at 2060 rpm; 74 g ->   344 N on its mount
+  arm B W       : x =  70.7 mm, a =   3291 m/s2 =  335 g at 2060 rpm; 55 g ->   181 N on its mount
+  arm B Lk      : x = 101.7 mm, a =   4734 m/s2 =  483 g at 2060 rpm; 14 g ->    66 N on its mount
