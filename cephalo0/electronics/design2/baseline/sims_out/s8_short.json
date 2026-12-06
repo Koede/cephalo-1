@@ -1,0 +1,84 @@
+{
+ "sim": "s8_short",
+ "question": "What does a short on a servo supply do to the rails, the MCU and the slip rings, and who clears it?",
+ "criteria": [
+  {
+   "text": "a_12V_connector: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "a_12V_connector: the eFuse latches within 25 ms",
+   "ok": true
+  },
+  {
+   "text": "a_12V_connector: current per ring <= 2 A after the latch",
+   "ok": true
+  },
+  {
+   "text": "b_6V_connector: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "b_6V_connector: the eFuse latches within 25 ms",
+   "ok": true
+  },
+  {
+   "text": "b_6V_connector: current per ring <= 2 A after the latch",
+   "ok": true
+  },
+  {
+   "text": "c_12V_rail: 3.3 V stays >= 3.0 V (short in front of the eFuses)",
+   "ok": false
+  },
+  {
+   "text": "c_12V_rail: current per ring <= 2 A",
+   "ok": true
+  }
+ ],
+ "results": {
+  "a_12V_connector": {
+   "v12_min_V": 11.29699589,
+   "v6_min_V": 5.991781302,
+   "v3v3_min_V": 3.299080718,
+   "vin_min_V": 29.42145222,
+   "i_source_peak_A": 2.547361675,
+   "i_source_end_A": 0.063681484712,
+   "i_per_ring_peak_A": 0.8491205583333333,
+   "i_per_ring_end_A": 0.021227161570666665,
+   "v12_end_V": 11.98900546,
+   "v3v3_end_V": 3.29909722,
+   "t_trip_flt_12a_ms": 19.72998888,
+   "t_trip_flt_6a_ms": null
+  },
+  "b_6V_connector": {
+   "v12_min_V": 11.87765704,
+   "v6_min_V": 5.708850104,
+   "v3v3_min_V": 3.299080718,
+   "vin_min_V": 29.56336544,
+   "i_source_peak_A": 0.5226861093,
+   "i_source_end_A": 0.10541737787999998,
+   "i_per_ring_peak_A": 0.17422870310000002,
+   "i_per_ring_end_A": 0.035139125959999996,
+   "v12_end_V": 11.98887972,
+   "v3v3_end_V": 3.29909722,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_6a_ms": 19.728552529999998
+  },
+  "c_12V_rail": {
+   "v12_min_V": -3.548296593,
+   "v6_min_V": -6.296988311,
+   "v3v3_min_V": -1.224221943,
+   "vin_min_V": 29.52036722,
+   "i_source_peak_A": 1.136052618,
+   "i_source_end_A": 0.0823194374,
+   "i_per_ring_peak_A": 0.37868420599999997,
+   "i_per_ring_end_A": 0.027439812466666668,
+   "v12_end_V": 0.06364649179,
+   "v3v3_end_V": -4.603240346e-18,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_6a_ms": null
+  }
+ },
+ "passed": false,
+ "notes": ""
+}

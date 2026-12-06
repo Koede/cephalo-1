@@ -1,0 +1,64 @@
+{
+ "t_lift_s": 8.19999999998089,
+ "z_end": 0.08569420419578799,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": null,
+ "tilt_max_lift_deg": 90.00047089508188,
+ "blade_zmin_after_lift_mm": 5.3034027705810995,
+ "drift_3s_m": 3.0719454903876575,
+ "z_reach_s": 12.911999999969908,
+ "hover_last8": {
+  "x_rms": 18.756747041471424,
+  "y_rms": 35.37949658104526,
+  "x_std": 2.0894142711430588,
+  "y_std": 18.009367286216566,
+  "x_mean": -18.64000825056928,
+  "y_mean": -30.45277439377808,
+  "xy_max": 55.27251619792121,
+  "xy_end": 55.27251619792121,
+  "tilt_max_deg": 90.00047089508188,
+  "tilt_rms_deg": 57.04859198944696,
+  "z_mean": 0.4428368604438756,
+  "z_err_rms": 0.6631008098370851,
+  "steer_max_deg": 47.4609375,
+  "steer_frac_max": 0.9570542858145926,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 3.570033551421078,
+  "torque_mean_B": 3.5582693989938443,
+  "ibus_max": 33.08612373266784,
+  "ibus_mean": 41.693945197082776,
+  "rpm_A": 1049.2353982988127,
+  "rpm_B": 1490.8081897472691,
+  "yaw_end_deg": -70.30621257383493,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 11810.218071849462,
+   "a0_j3": 3456.1752018198263,
+   "a1_j1": 2643.8691816354385,
+   "a1_j2": 1901.3813484777181,
+   "a1_j3": 1557.4871901244683
+  }
+ },
+ "rotor_A_rpm_mode": 1916.264332240235,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": true,
+   "detail": "lift at 8.19999999998089, 0.9 m at 12.911999999969908 s, z end 0.09 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 90.0 deg, blade tip height min 5.3034027705810995 mm, drift 3.0719454903876575"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 18.757/35.379 m, tilt 90.0 deg, stage 96 %, torque 3.60 N m, bus 33.1 A"
+  }
+ ],
+ "events": []
+}

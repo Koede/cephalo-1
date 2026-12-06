@@ -1,0 +1,12 @@
+P3  = P2 plus a limit on the open-loop climb.  P2 stops RANGE_LOSS and FLOW_LOSS from aborting the take-off on the ground (disagreement D4) but, with no range reading at all, the controller stays in LIFT, raises the thrust factor by 0.02 per s without limit and climbs away (cosim diagnostic traces/diag_climb.log: 15 m in 14 s, thrust factor 1.15 at 21 s, no fault).  P3 judges the loss once the controller is in height control, or when LIFT has lasted 10 s (thrust factor 1.08).  Includes P2.  Not tested against a range sensor that dies at hover height: that is a C4 case (range_dead).
+--- a/src/cx_flight.c
++++ b/src/cx_flight.c
+@@ -352,7 +352,7 @@
+   if (f->radio_seen && motors && (uint32_t)(now - f->radio.last_us) > (uint32_t)f->cfg.radio_timeout_ms * 1000u) m |= 1u << F_RADIO_LOSS;
+   if (f->imu_hot) m |= 1u << F_FC_TEMP;
+   for (int i = 0; i < 2; ++i) if (f->rstat_valid[i] && ((f->rstat[i][3] & (ROTOR_FL_BUSA_ERR | ROTOR_FL_BUSB_ERR)) || (f->rstat[i][1] & 0x0F))) { if (motors) m |= 1u << F_SERVO_FAULT; }
+-  if (fsm_is_air(s)) {
++  if (fsm_is_air(s) && (f->cs.mode >= CTRL_FLY || (f->cs.mode == CTRL_LIFT && f->cs.t_mode > 10.0f))) {            /* P3: the loss of range or flow is judged once the controller is in height control, or when the open-loop LIFT has lasted 10 s (thrust factor 0.88 + 0.02 x 10 = 1.08, past the hover value of 1.0): a range sensor that never turns valid must not let the climb run on */
+     const bool fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 200000u;
+     if (!fresh || !(f->sens.last.valid & SENS_V_RANGE)) m |= 1u << F_RANGE_LOSS;
+     if (!fresh || !(f->sens.last.valid & SENS_V_FLOW)) m |= 1u << F_FLOW_LOSS;

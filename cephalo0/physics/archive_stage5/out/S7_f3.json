@@ -1,0 +1,63 @@
+{
+ "A": {
+  "rotor": "A",
+  "z_min_m": 0.000389590518101085,
+  "tilt_max_deg": 19.45471454226348,
+  "xy_max_m": 3.1510512600550533,
+  "t_detect_s": 0.0999999999927752,
+  "t_recover_s": null,
+  "yaw_change_deg": 30.36588519746675,
+  "speed_drop_failed_rpm": 1211.2605649868533,
+  "other_rpm_change": 185.94375868466236,
+  "other_torque_peak_Nm": 3.5999999999999996,
+  "other_iq_peak_A": 45.70774397870228,
+  "failed_torque_peak_after_Nm": 3.5999999999999996,
+  "ibus_peak_A": 55.645062149660106,
+  "floor_contact": true,
+  "ended_flying": true,
+  "checks": [
+   {
+    "label": "F3a ESC A torque loss detected: rotor A more than 10 % below the command within 0.2 s",
+    "ok": true,
+    "detail": "detected after 0.0999999999927752 s"
+   },
+   {
+    "label": "F3b ESC A 1 s torque loss: tilt below 30 deg, belly height above 0.30 m, back within 8 s of the torque returning",
+    "ok": false,
+    "detail": "tilt max 19.5 deg, belly min 0.00 m, xy max 3.15 m, recovered None s after the torque returned, yaw 30 deg, rotor A speed drop 1211 rpm, other rotor torque peak 3.60 N m"
+   }
+  ],
+  "events": []
+ },
+ "B": {
+  "rotor": "B",
+  "z_min_m": 0.00031956908261449035,
+  "tilt_max_deg": 21.928839695336894,
+  "xy_max_m": 6.1963921839572125,
+  "t_detect_s": 0.08999999999279851,
+  "t_recover_s": null,
+  "yaw_change_deg": 30.880185036815266,
+  "speed_drop_failed_rpm": 1314.7921497382233,
+  "other_rpm_change": 175.1006086444784,
+  "other_torque_peak_Nm": 3.5999999999999996,
+  "other_iq_peak_A": 45.70774397870228,
+  "failed_torque_peak_after_Nm": 3.5999999999999996,
+  "ibus_peak_A": 56.61957793777824,
+  "floor_contact": true,
+  "ended_flying": true,
+  "checks": [
+   {
+    "label": "F3a ESC B torque loss detected: rotor B more than 10 % below the command within 0.2 s",
+    "ok": true,
+    "detail": "detected after 0.08999999999279851 s"
+   },
+   {
+    "label": "F3b ESC B 1 s torque loss: tilt below 30 deg, belly height above 0.30 m, back within 8 s of the torque returning",
+    "ok": false,
+    "detail": "tilt max 21.9 deg, belly min 0.00 m, xy max 6.20 m, recovered None s after the torque returned, yaw 31 deg, rotor B speed drop 1315 rpm, other rotor torque peak 3.60 N m"
+   }
+  ],
+  "events": []
+ },
+ "wall_s": 94.2833456993103
+}

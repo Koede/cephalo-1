@@ -1,0 +1,92 @@
+{
+ "ref": {
+  "n": 11,
+  "n_pass": 9,
+  "fails": [
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 7.1 deg, blade tip height min 50.51840684719313 mm, drift 2.2004738509714423"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+    "ok": false,
+    "detail": "rms 0.787/0.519 m, tilt 1.5 deg, stage 33 %, torque 3.00 N m, bus 25.2 A"
+   }
+  ]
+ },
+ "prop": {
+  "n": 11,
+  "n_pass": 8,
+  "fails": [
+   {
+    "file": "S4_cg_3.json",
+    "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+    "ok": false,
+    "detail": "tilt max 35.5 deg, stage max 94 %, xy rms 10.58/5.35 m, xy max 27.03 m"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 7.1 deg, blade tip height min 50.51840684719313 mm, drift 2.192013031402276"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+    "ok": false,
+    "detail": "rms 0.324/0.303 m, tilt 1.9 deg, stage 36 %, torque 2.98 N m, bus 25.0 A"
+   }
+  ]
+ },
+ "cmdnom": {
+  "n": 11,
+  "n_pass": 9,
+  "fails": [
+   {
+    "file": "S4_cg_3.json",
+    "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+    "ok": false,
+    "detail": "tilt max 16.1 deg, stage max 89 %, xy rms 15.28/3.19 m, xy max 26.21 m"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0800074891446507"
+   }
+  ]
+ },
+ "refcmd": {
+  "n": 11,
+  "n_pass": 9,
+  "fails": [
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0897172219656774"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+    "ok": false,
+    "detail": "rms 0.178/0.098 m, tilt 1.2 deg, stage 36 %, torque 2.99 N m, bus 25.1 A"
+   }
+  ]
+ },
+ "midcmd": {
+  "n": 11,
+  "n_pass": 10,
+  "fails": [
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0865880169800977"
+   }
+  ]
+ }
+}

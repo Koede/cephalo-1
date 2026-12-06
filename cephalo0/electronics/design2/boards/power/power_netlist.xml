@@ -1,0 +1,1948 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/user/cephalo-1/cephalo0/electronics/design2/boards/power/power.kicad_sch</source>
+    <date>Sun Dec  6 08:53:18 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cephalo-0 power board v2: 12 V, 5 V, 3.3 V rails, servo and park switches, ring feeds, under-voltage warning</title>
+        <company>Cephalo-0</company>
+        <rev>B</rev>
+        <date/>
+        <source>power.kicad_sch</source>
+        <comment number="1" value="design2. Candidate parts [recall]; no datasheet read in this session."/>
+        <comment number="2" value="generated from the Python circuit description (lib/circuit.py)"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>47u 50V</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.8</footprint>
+      <fields>
+        <field name="Spec">polymer or hybrid aluminium 50 V, 47 uF, ripple current &gt;= 2 A rms, can 6.3 mm x 5.8 mm or lower</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Spec" value="polymer or hybrid aluminium 50 V, 47 uF, ripple current &gt;= 2 A rms, can 6.3 mm x 5.8 mm or lower"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9a2a370-364a-5e83-a591-87ea1c9997ac</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>47u 50V</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.8</footprint>
+      <fields>
+        <field name="Spec">polymer or hybrid aluminium 50 V, 47 uF, ripple current &gt;= 2 A rms, can 6.3 mm x 5.8 mm or lower</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Spec" value="polymer or hybrid aluminium 50 V, 47 uF, ripple current &gt;= 2 A rms, can 6.3 mm x 5.8 mm or lower"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d78b45d-db8a-57bd-93e6-07c7f4d6b3e6</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>10u 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating])</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating])"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12093a6e-a20f-5854-9c1b-92cebd39afa4</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>10u 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating])</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating])"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a0ba3eb-23f1-5ce0-b18d-7485147cf173</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100n 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e59d3b4-d254-5819-b4c0-387cd7098c81</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>47u 25V X5R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 47 uF 25 V 1210, about 28 uF at 12 V bias [assumed derating]</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 47 uF 25 V 1210, about 28 uF at 12 V bias [assumed derating]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea316c0a-2c99-56b1-b9e7-d94c888cef9b</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>47u 25V X5R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 47 uF 25 V 1210, about 28 uF at 12 V bias [assumed derating]</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 47 uF 25 V 1210, about 28 uF at 12 V bias [assumed derating]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1dc468cf-54b6-522a-bdc7-8bf16d171519</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>10u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>865a4f40-dfc6-5892-84b8-28c8946173fa</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100n 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>695f0979-e942-55c9-82f1-35f1a8098b1c</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>22u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Spec">output capacitor 22 uF 10 V X5R/X7R</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="output capacitor 22 uF 10 V X5R/X7R"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fae63240-6d97-5cbf-b3a2-fc9267bda527</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>22u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Spec">output capacitor 22 uF 10 V X5R/X7R</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="output capacitor 22 uF 10 V X5R/X7R"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd105562-13dd-54c9-bd5b-abf2a0e7e4b4</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>1u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ff0d24f-eea6-50f0-b6e4-f8475f60a9e0</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>10u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>780d9f4d-a1a1-59e0-95a7-719d437a9f13</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78b05e78-f69a-5b36-969b-e86e19fa539d</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad1298ce-109e-5b07-b829-6bb6b92ad361</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>10u 25V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF 25 V on the servo supply</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF 25 V on the servo supply"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aac750ca-0321-5d8f-9efb-8852844f00e3</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>10u 25V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF 25 V on the servo supply</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF 25 V on the servo supply"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d033f7b-32b0-5393-becc-b6f2dd6468c3</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>2u2 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Spec">filter on the warning input: 4.7 kohm x 2.2 uF = about 10 ms, so that 1 ms current spikes do not raise the warning</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="filter on the warning input: 4.7 kohm x 2.2 uF = about 10 ms, so that 1 ms current spikes do not raise the warning"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>772c5cc5-11ef-5295-9b6f-39450b777bbd</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>100p</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e33d8619-c907-53ae-96ce-90c17792c41f</tstamps>
+    </comp>
+    <comp ref="C22">
+      <value>3u3 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Spec">pull-in boost: couples the EN_SOL edge to the reference, decay 32 ms [calc]</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="pull-in boost: couples the EN_SOL edge to the reference, decay 32 ms [calc]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e997c0dc-61fb-5777-8e1a-25f16f61ef84</tstamps>
+    </comp>
+    <comp ref="C23">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Spec">comparator bypass</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="comparator bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a901e1b8-6cdd-5a8f-a086-f5b5358fa3ce</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SMCJ36A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="Spec">TVS 36 V stand-off, 1.5 kW class</field>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Spec" value="TVS 36 V stand-off, 1.5 kW class"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Zener diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65c8f13e-89dd-5473-b940-45198c9865d7</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>flyback</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Spec">Schottky diode 40 V, 3 A, flyback for the park solenoid</field>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Spec" value="Schottky diode 40 V, 3 A, flyback for the park solenoid"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Schottky diode"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>484a2416-4aea-5819-aeba-9a1edb6ad158</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>ref clamp</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Spec">Schottky 30 V small signal: clamps the reference when EN_SOL falls</field>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Spec" value="Schottky 30 V small signal: clamps the reference when EN_SOL falls"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Schottky diode"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>733ddb35-efdb-5a49-bfee-ef8c0c7b0144</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>SMCJ36A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="Spec">TVS 36 V stand-off, 1.5 kW class, at the ring feed</field>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Spec" value="TVS 36 V stand-off, 1.5 kW class, at the ring feed"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Zener diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1a957f9-0ca4-5026-b8ce-a1ccab1f76e0</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>5A</value>
+      <footprint>Fuse:Fuse_1812_4532Metric</footprint>
+      <fields>
+        <field name="Spec">fuse 5 A, 58 V DC or more, fast acting, SMD (class value [assumed])</field>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="Spec" value="fuse 5 A, 58 V DC or more, fast acting, SMD (class value [assumed])"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd68a9ec-d646-5e74-9dc3-5268532cc05b</tstamps>
+    </comp>
+    <comp ref="F2">
+      <value>15A</value>
+      <footprint>Fuse:Fuse_1812_4532Metric</footprint>
+      <fields>
+        <field name="Spec">fuse 15 A, 58 V DC or more, fast acting, SMD or strap (class value [assumed]); feeds both ring switches, not behind F1</field>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="Spec" value="fuse 15 A, 58 V DC or more, fast acting, SMD or strap (class value [assumed]); feeds both ring switches, not behind F1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d822db9-5aac-5aa0-90c3-99916215a4c6</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>BUS IN</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">power pads or 2-pin power connector, 10 AWG, 20 A (v1: 12 AWG 10 A; the ring feeds add up to 2 x 8 A)</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="power pads or 2-pin power connector, 10 AWG, 20 A (v1: 12 AWG 10 A; the ring feeds add up to 2 x 8 A)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e8b50b8-44e8-5a30-a530-d031f196ee90</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>SERVO 1</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 22 AWG, 3 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 22 AWG, 3 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ed34c2d-af59-5e12-8713-1ae644681a0c</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>SERVO 2</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 22 AWG, 3 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 22 AWG, 3 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bde44ea6-8d31-5d44-b630-22a30eb85e30</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>SOLENOID</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 22 AWG, 3 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 22 AWG, 3 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f9b661f-09f7-5295-926a-5f25251a6217</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>PARK SERVO B</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 22 AWG, 2 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 22 AWG, 2 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8dad3b4-1fd8-5409-978b-316bb445e304</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>AVIONICS</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">to the avionics board: 5 V and 3.3 V out, enables in (J6.6 EN_SOL is now a LEVEL: high = pull-in then hold), faults out, input current and rail sense out</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x14" description="Generic connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="to the avionics board: 5 V and 3.3 V out, enables in (J6.6 EN_SOL is now a LEVEL: high = pull-in then hold), faults out, input current and rail sense out"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2eb19dbf-2b38-5a46-9f03-5d462dee4549</tstamps>
+    </comp>
+    <comp ref="J7">
+      <value>12V AUX</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">12 V auxiliary output, 22 AWG</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="12 V auxiliary output, 22 AWG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1b31d96-5177-5d0c-a4d5-90517d882ce4</tstamps>
+    </comp>
+    <comp ref="J8">
+      <value>RING CTRL</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">to the avionics board: ring feed enables in, ring feed faults out, under-voltage warning out (low = warning), ground</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="to the avionics board: ring feed enables in, ring feed faults out, under-voltage warning out (low = warning), ground"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88d6db3d-3bba-503b-b1fb-b867fa2dd803</tstamps>
+    </comp>
+    <comp ref="J9">
+      <value>RING A</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 18 AWG, 10 A: to the brush carrier of rotor A (three V+ rings in parallel) and its ground rings</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 18 AWG, 10 A: to the brush carrier of rotor A (three V+ rings in parallel) and its ground rings"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>609357ed-4d4e-5fad-95b3-cb370911519c</tstamps>
+    </comp>
+    <comp ref="J10">
+      <value>RING B</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">2-pin power, 18 AWG, 10 A: to the brush carrier of rotor B</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="2-pin power, 18 AWG, 10 A: to the brush carrier of rotor B"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d31fda1-e987-52c3-91ea-adede876b497</tstamps>
+    </comp>
+    <comp ref="L1">
+      <value>10u</value>
+      <footprint>Inductor_SMD:L_Bourns-SRN8040</footprint>
+      <fields>
+        <field name="Spec">inductor 10 uH, saturation &gt;= 9 A, DCR &lt;= 12 mohm</field>
+      </fields>
+      <libsource lib="Device" part="L" description="Inductor"/>
+      <property name="Spec" value="inductor 10 uH, saturation &gt;= 9 A, DCR &lt;= 12 mohm"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Inductor"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26c10121-d532-5a0c-83e6-c40ef534b2e5</tstamps>
+    </comp>
+    <comp ref="L2">
+      <value>4u7</value>
+      <footprint>Inductor_SMD:L_Bourns-SRN8040</footprint>
+      <fields>
+        <field name="Spec">inductor 4.7 uH, saturation &gt;= 4.5 A</field>
+      </fields>
+      <libsource lib="Device" part="L" description="Inductor"/>
+      <property name="Spec" value="inductor 4.7 uH, saturation &gt;= 4.5 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Inductor"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8bc70117-f904-59ee-86d9-b00430b2538a</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>solenoid FET</value>
+      <footprint>Package_TO_SOT_SMD:SOT-223</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 30 V or more, logic level, Rds(on) &lt;= 100 mohm at 4.5 V and about 150 mohm at 3.3 V, 3 A, SOT-223 (the small-signal NMOS_SS model of v1 passes only 0.14 A at 3.3 V gate: wrong class)</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 30 V or more, logic level, Rds(on) &lt;= 100 mohm at 4.5 V and about 150 mohm at 3.3 V, 3 A, SOT-223 (the small-signal NMOS_SS model of v1 passes only 0.14 A at 3.3 V gate: wrong class)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ad115d7-17c7-5f09-ac82-db09336726ea</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable divider top: turn-on at 21 V</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable divider top: turn-on at 21 V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8090f730-0ed5-5911-85c9-802da349c38c</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>6k04</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable divider bottom</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable divider bottom"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e6fdfbf-c733-54ac-9b8b-a9f78f85e0f7</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>133k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable hysteresis, turn-off at about 13 V (see ESC board note)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable hysteresis, turn-off at about 13 V (see ESC board note)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7516f5ad-1716-5f32-9e05-80e1cb4d5303</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">feedback top 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="feedback top 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b7cdfb92-757b-5ea5-90e1-89ec23227524</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>7k15</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">feedback bottom 1 % (gain 14.99 = DIV)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="feedback bottom 1 % (gain 14.99 = DIV)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c28dbf6-d76d-5831-894b-20f9895abb87</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>52k3</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">feedback top 1 % (gain 1 + 52.3k/10k = 6.23, close to DIV 6.25)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="feedback top 1 % (gain 1 + 52.3k/10k = 6.23, close to DIV 6.25)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a66691d-dcde-5e95-8174-377cab434ed3</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">feedback bottom 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="feedback bottom 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>37e5e3a1-6f6c-5805-9700-817ae304e8e2</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>30k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">12 V divider top 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="12 V divider top 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43c087cc-29af-55e6-9f60-3e633ee4add3</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">12 V divider bottom 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="12 V divider bottom 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9d82acb-dc8f-5a79-a5f4-013bb6cb9fe2</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">5 V divider top 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="5 V divider top 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56955848-ebf4-525e-a52a-f7a70910b785</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">5 V divider bottom 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="5 V divider bottom 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0dbc74ad-d072-51ba-9fdf-436db9c5c3df</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable pull-down, servo off by default</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable pull-down, servo off by default"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1621e012-e2ac-57c1-83bc-dc1c62ea01fd</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">fault pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="fault pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29c9eec0-13e9-5915-962e-8e14e2141d89</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable pull-down, servo off by default</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable pull-down, servo off by default"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1030588-287a-5763-8c85-c532f3f7495f</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">fault pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="fault pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a8dc46e-4570-501a-ad19-fa950ee6e06d</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable pull-down</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable pull-down"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2888e854-c245-5f82-8b3c-ce249a74dce4</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">fault pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="fault pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd8e4e2f-ec75-58ee-a774-564f8b545029</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable pull-down: ring off by default</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable pull-down: ring off by default"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44ff3c9b-64d4-51b3-a6b9-5c7f5d3239de</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">fault pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="fault pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>22cdd2c5-60b5-5366-8bb6-1807d9218ed8</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">enable pull-down: ring off by default</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="enable pull-down: ring off by default"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38cc5e7e-199c-5199-9945-fe7b11d9858c</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">fault pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="fault pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d9581d9-d4fa-5498-bf81-970718cc2f06</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">UV warning divider top (bus voltage seen at the connector, loaded)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="UV warning divider top (bus voltage seen at the connector, loaded)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb885322-1771-55ce-a840-50555a24debb</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">UV warning divider bottom 4.7 k (ideal 4.71 k): thresholds 28.04 V rising, 27.04 V falling [calc, comparator reference 1.242 V assumed]</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="UV warning divider bottom 4.7 k (ideal 4.71 k): thresholds 28.04 V rising, 27.04 V falling [calc, comparator reference 1.242 V assumed]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a6c8a409-6f9f-51e4-83ec-825c7db3ebc3</tstamps>
+    </comp>
+    <comp ref="R24">
+      <value>330k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">UV warning hysteresis 330 k (ideal 330.0 k)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="UV warning hysteresis 330 k (ideal 330.0 k)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8851d163-0ff2-5507-8ac3-64c7d4510a73</tstamps>
+    </comp>
+    <comp ref="R30">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c3a005c-c4cb-5243-ad6e-2747ca5ff421</tstamps>
+    </comp>
+    <comp ref="R31">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate pull-down</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate pull-down"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e452b2a-a429-5cbf-a69c-087fdbf69562</tstamps>
+    </comp>
+    <comp ref="R32">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">comparator output pull-up taken from EN_SOL: no EN_SOL, no gate drive</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="comparator output pull-up taken from EN_SOL: no EN_SOL, no gate drive"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c05eb6a6-1ced-5cfc-b8fc-7a4392d134cc</tstamps>
+    </comp>
+    <comp ref="R33">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">sense filter 1 k, 100 pF: 0.1 us</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="sense filter 1 k, 100 pF: 0.1 us"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c3653e2-1f3c-554d-83ea-47ad74302a73</tstamps>
+    </comp>
+    <comp ref="R34">
+      <value>255k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">hold reference divider top 255 k: reference 0.1245 V = 0.25 A x 0.5 ohm at EN_SOL = 3.3 V [calc]</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="hold reference divider top 255 k: reference 0.1245 V = 0.25 A x 0.5 ohm at EN_SOL = 3.3 V [calc]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb15cadf-ed03-5c0e-925e-2a89b7a2590d</tstamps>
+    </comp>
+    <comp ref="R35">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">hold reference divider bottom 10 k</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="hold reference divider bottom 10 k"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1612df1-9243-5d06-8651-5ae35da70d65</tstamps>
+    </comp>
+    <comp ref="R36">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">chopper hysteresis 1 M: about 31 mV on the reference = 0.06 A band</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="chopper hysteresis 1 M: about 31 mV on the reference = 0.06 A band"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69d79e87-0ed3-560a-b900-0159d3c93507</tstamps>
+    </comp>
+    <comp ref="RS1">
+      <value>5m 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">input current shunt 5 mohm 1 W 1 %, 2512</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="input current shunt 5 mohm 1 W 1 %, 2512"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9837db8-7443-5fe4-8da1-e99b50f8c207</tstamps>
+    </comp>
+    <comp ref="RS2">
+      <value>0R5 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">current sense resistor 0.5 ohm 1 W 1 %, 2512; 0.5 W at 1 A pull-in for about 100 ms, 0.03 W at the 0.25 A hold</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current sense resistor 0.5 ohm 1 W 1 %, 2512; 0.5 W at 1 A pull-in for about 100 ms, 0.03 W at the 0.25 A hold"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc3d7e34-1816-5c15-8565-739de3fcd16f</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>VBUS</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca0263fd-b832-5ac1-9a04-3d8bdac84f74</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>V12</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e0bf2885-98de-5634-89ac-6d7c18fde554</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>V5</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6f709ee-336f-55c6-b1a6-7b659142b286</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>V3V3</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd54b0cd-90cb-5448-b323-88a398e78a6b</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c027fa5f-4677-526d-91ea-6b68788c2022</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>CSA x20</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Spec">bidirectional current-sense amplifier gain 20 V/V, common-mode range &gt;= 36 V, 3.3 V supply, reference at Vcc/2</field>
+      </fields>
+      <libsource lib="Cephalo0" part="CURRENT_SENSE_AMP" description="generic current sense amplifier"/>
+      <property name="Spec" value="bidirectional current-sense amplifier gain 20 V/V, common-mode range &gt;= 36 V, 3.3 V supply, reference at Vcc/2"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="generic current sense amplifier"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a84c5c2-60ff-5672-9e99-fee930126d7f</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>12V buck</value>
+      <footprint>Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm</footprint>
+      <fields>
+        <field name="Spec">synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz</field>
+      </fields>
+      <libsource lib="Cephalo0" part="BUCK_IC" description="buck regulator IC"/>
+      <property name="Spec" value="synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="buck regulator IC"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66d12c24-8891-5ed9-81eb-80baa16d49a8</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>5V buck</value>
+      <footprint>Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm</footprint>
+      <fields>
+        <field name="Spec">synchronous or Schottky buck, 15 V input or more, 3 A or more, 5 V adjustable (a smaller part than this is allowed)</field>
+      </fields>
+      <libsource lib="Cephalo0" part="BUCK_IC" description="buck regulator IC"/>
+      <property name="Spec" value="synchronous or Schottky buck, 15 V input or more, 3 A or more, 5 V adjustable (a smaller part than this is allowed)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="buck regulator IC"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c05cce40-8dc6-58f2-9047-be9dd6ef67ab</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>LDO 3V3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Spec">LDO 3.3 V, 500 mA or more, input 5 V, dropout &lt; 0.3 V, SOT-223 (0.8 W worst case)</field>
+      </fields>
+      <libsource lib="Cephalo0" part="LDO" description="generic LDO regulator"/>
+      <property name="Spec" value="LDO 3.3 V, 500 mA or more, input 5 V, dropout &lt; 0.3 V, SOT-223 (0.8 W worst case)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="generic LDO regulator"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eec6951b-6c3f-5035-a1dc-dd5bc5fdae1b</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>eFuse servo 1</value>
+      <footprint>Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <fields>
+        <field name="Spec">eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V</field>
+      </fields>
+      <libsource lib="Cephalo0" part="EFUSE" description="eFuse"/>
+      <property name="Spec" value="eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="eFuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a7b05b3-1659-5f29-bfbd-8adbf15bc3ff</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>eFuse servo 2</value>
+      <footprint>Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <fields>
+        <field name="Spec">eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V</field>
+      </fields>
+      <libsource lib="Cephalo0" part="EFUSE" description="eFuse"/>
+      <property name="Spec" value="eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="eFuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>06351350-86e6-5b19-bc86-5ccc14016193</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>eFuse lock B</value>
+      <footprint>Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <fields>
+        <field name="Spec">eFuse 5 V, current limit 1.5 A, enable input, fault output</field>
+      </fields>
+      <libsource lib="Cephalo0" part="EFUSE" description="eFuse"/>
+      <property name="Spec" value="eFuse 5 V, current limit 1.5 A, enable input, fault output"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="eFuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b25af1ed-be64-5795-937b-2cc40f3d06bb</tstamps>
+    </comp>
+    <comp ref="U8">
+      <value>chopper</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Spec">dual comparator, open-drain outputs, 3.3 V (class only); the second half is tied off</field>
+      </fields>
+      <libsource lib="Cephalo0" part="COMP2" description="dual comparator, open-drain outputs, rail-to-rail inputs, 3.3 V, propagation delay 100 ns class (class of a fast 3.3 V dual comparator)"/>
+      <property name="Spec" value="dual comparator, open-drain outputs, 3.3 V (class only); the second half is tied off"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="dual comparator, open-drain outputs, rail-to-rail inputs, 3.3 V, propagation delay 100 ns class (class of a fast 3.3 V dual comparator)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69c145a3-1bdd-5135-be26-bf3097517890</tstamps>
+    </comp>
+    <comp ref="U9">
+      <value>UV warning</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Spec">nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): UV_WARN_N is low when the bus is below 27 V; low also if V3V3 is missing (fail-safe)</field>
+      </fields>
+      <libsource lib="Cephalo0" part="COMPREF" description="nano-power comparator with internal 1.2 V reference on the inverting input, push-pull output (class of a 1 uA comparator with reference)"/>
+      <property name="Spec" value="nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): UV_WARN_N is low when the bus is below 27 V; low also if V3V3 is missing (fail-safe)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="nano-power comparator with internal 1.2 V reference on the inverting input, push-pull output (class of a 1 uA comparator with reference)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>196db00a-9978-5b46-8cc1-3fb9e57d7a69</tstamps>
+    </comp>
+    <comp ref="U10">
+      <value>ring feed A</value>
+      <footprint>Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <fields>
+        <field name="Spec">hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part</field>
+      </fields>
+      <libsource lib="Cephalo0" part="EFUSE_DV" description="hot-swap eFuse for 40 V or more with adjustable current limit, output dV/dt control, reverse-current blocking, enable and fault output (class of a 4.5 to 60 V eFuse)"/>
+      <property name="Spec" value="hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="hot-swap eFuse for 40 V or more with adjustable current limit, output dV/dt control, reverse-current blocking, enable and fault output (class of a 4.5 to 60 V eFuse)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d086b9ff-18d9-5b9b-b3e9-b0448d944b8f</tstamps>
+    </comp>
+    <comp ref="U11">
+      <value>ring feed B</value>
+      <footprint>Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <fields>
+        <field name="Spec">hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part</field>
+      </fields>
+      <libsource lib="Cephalo0" part="EFUSE_DV" description="hot-swap eFuse for 40 V or more with adjustable current limit, output dV/dt control, reverse-current blocking, enable and fault output (class of a 4.5 to 60 V eFuse)"/>
+      <property name="Spec" value="hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="hot-swap eFuse for 40 V or more with adjustable current limit, output dV/dt control, reverse-current blocking, enable and fault output (class of a 4.5 to 60 V eFuse)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>983a3f6c-f946-5def-b78a-4063ea17721b</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Cephalo0" part="BUCK_IC">
+      <description>buck regulator IC</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BUCK_IC</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="BST" type="passive"/>
+        <pin num="4" name="SW" type="passive"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="COMP2">
+      <description>dual comparator, open-drain outputs, rail-to-rail inputs, 3.3 V, propagation delay 100 ns class (class of a fast 3.3 V dual comparator)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">COMP2</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="INP1" type="input"/>
+        <pin num="2" name="INN1" type="input"/>
+        <pin num="3" name="INP2" type="input"/>
+        <pin num="4" name="INN2" type="input"/>
+        <pin num="5" name="OUT1" type="open_collector"/>
+        <pin num="6" name="OUT2" type="open_collector"/>
+        <pin num="7" name="VCC" type="power_in"/>
+        <pin num="8" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="COMPREF">
+      <description>nano-power comparator with internal 1.2 V reference on the inverting input, push-pull output (class of a 1 uA comparator with reference)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">COMPREF</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="input"/>
+        <pin num="2" name="OUT" type="output"/>
+        <pin num="3" name="VCC" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="CURRENT_SENSE_AMP">
+      <description>generic current sense amplifier</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CURRENT_SENSE_AMP</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="input"/>
+        <pin num="2" name="IN-" type="input"/>
+        <pin num="3" name="OUT" type="output"/>
+        <pin num="4" name="VCC" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="EFUSE">
+      <description>eFuse</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">EFUSE</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="VOUT" type="power_out"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="FLT" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="EFUSE_DV">
+      <description>hot-swap eFuse for 40 V or more with adjustable current limit, output dV/dt control, reverse-current blocking, enable and fault output (class of a 4.5 to 60 V eFuse)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">EFUSE_DV</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="VOUT" type="power_out"/>
+        <pin num="4" name="FLT" type="output"/>
+        <pin num="5" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="LDO">
+      <description>generic LDO regulator</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LDO</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x14">
+      <description>Generic connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x14</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <description>Fuse</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="L">
+      <description>Inductor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_NMOS_GDS">
+      <description>N-MOSFET transistor, gate/drain/source</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS_GDS</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Cephalo0">
+      <uri>/home/user/cephalo-1/cephalo0/electronics/design2/boards/power/Cephalo0.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ADC_IIN">
+      <node ref="J6" pin="11" pinfunction="Pin_11" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="2" name="/BST5">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="BST" pintype="passive"/>
+    </net>
+    <net code="3" name="/BST12">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="BST" pintype="passive"/>
+    </net>
+    <net code="4" name="/EN12">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="5" name="/EN_LOCKB">
+      <node ref="J6" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U7" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="6" name="/EN_RING_A">
+      <node ref="J8" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U10" pin="2" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="7" name="/EN_RING_B">
+      <node ref="J8" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U11" pin="2" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="8" name="/EN_S1">
+      <node ref="J6" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="9" name="/EN_S2">
+      <node ref="J6" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="10" name="/EN_SOL">
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="J6" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/FB5">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="FB" pintype="input"/>
+    </net>
+    <net code="12" name="/FB12">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="FB" pintype="input"/>
+    </net>
+    <net code="13" name="/FLT_LOCKB">
+      <node ref="J6" pin="10" pinfunction="Pin_10" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="U7" pin="5" pinfunction="FLT" pintype="output"/>
+    </net>
+    <net code="14" name="/FLT_RING_A">
+      <node ref="J8" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="U10" pin="4" pinfunction="FLT" pintype="output"/>
+    </net>
+    <net code="15" name="/FLT_RING_B">
+      <node ref="J8" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="U11" pin="4" pinfunction="FLT" pintype="output"/>
+    </net>
+    <net code="16" name="/FLT_S1">
+      <node ref="J6" pin="8" pinfunction="Pin_8" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="FLT" pintype="output"/>
+    </net>
+    <net code="17" name="/FLT_S2">
+      <node ref="J6" pin="9" pinfunction="Pin_9" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="FLT" pintype="output"/>
+    </net>
+    <net code="18" name="/LOCKB_P">
+      <node ref="J5" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U7" pin="2" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="19" name="/RING_A">
+      <node ref="J9" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U10" pin="3" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="20" name="/RING_B">
+      <node ref="J10" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U11" pin="3" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="21" name="/RING_BUS">
+      <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="F2" pin="2" pintype="passive"/>
+      <node ref="U10" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U11" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="22" name="/SERVO1_P">
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="23" name="/SERVO2_P">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="24" name="/SOL_G">
+      <node ref="Q1" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/SOL_GD">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="R36" pin="1" pintype="passive"/>
+      <node ref="U8" pin="5" pinfunction="OUT1" pintype="open_collector"/>
+    </net>
+    <net code="26" name="/SOL_N">
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D" pintype="passive"/>
+    </net>
+    <net code="27" name="/SOL_REF">
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="U8" pin="1" pinfunction="INP1" pintype="input"/>
+    </net>
+    <net code="28" name="/SOL_S">
+      <node ref="Q1" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="RS2" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="/SOL_SNS">
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="U8" pin="2" pinfunction="INN1" pintype="input"/>
+    </net>
+    <net code="30" name="/SW5">
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="L2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="SW" pintype="passive"/>
+    </net>
+    <net code="31" name="/SW12">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="SW" pintype="passive"/>
+    </net>
+    <net code="32" name="/UV_N">
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="U9" pin="1" pinfunction="IN" pintype="input"/>
+    </net>
+    <net code="33" name="/UV_WARN_N">
+      <node ref="J8" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="U9" pin="2" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="34" name="/V3V3">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C23" pin="1" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U4" pin="3" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U8" pin="3" pinfunction="INP2" pintype="input"/>
+      <node ref="U8" pin="7" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U9" pin="3" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="35" name="/V5">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="L2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U7" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="36" name="/V5_S">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="J6" pin="13" pinfunction="Pin_13" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="/V12">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="EN" pintype="input"/>
+      <node ref="U5" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="38" name="/V12_S">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="J6" pin="12" pinfunction="Pin_12" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="39" name="/VBUS">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="40" name="/VIN_F">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="RS1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="IN+" pintype="input"/>
+    </net>
+    <net code="41" name="/VIN_P">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="RS1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="IN-" pintype="input"/>
+      <node ref="U2" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="42" name="GND">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J10" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J6" pin="14" pinfunction="Pin_14" pintype="passive"/>
+      <node ref="J6" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J8" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="J9" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="RS2" pin="2" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U10" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U11" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="6" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="6" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="4" pinfunction="INN2" pintype="input"/>
+      <node ref="U8" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U9" pin="4" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="43" name="unconnected-(U8-OUT2-Pad6)">
+      <node ref="U8" pin="6" pinfunction="OUT2" pintype="open_collector+no_connect"/>
+    </net>
+  </nets>
+</export>

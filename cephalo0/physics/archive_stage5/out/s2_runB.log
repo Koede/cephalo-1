@@ -1,0 +1,22 @@
+FAIL  [S2_B_lead2.0_mu0.6] [B_lead2.0] P1 belly height >= 50 mm  45.3 mm (max 45.3)
+FAIL  [S2_B_lead2.0_mu0.6] [B_lead2.0] P2 crank torque < 3.9 N m, winch force < 235 N  crank 4.34 N m, winch 25 N
+PASS  [S2_B_lead2.0_mu0.6] [B_lead2.0] P3 tilt < 8 deg  5.9 deg
+FAIL  [S2_B_lead2.0_mu0.6] [B_lead2.0] P4 foot slip < 30 mm (as written before the run)  84.2 mm
+PASS  [S2_B_lead2.0_mu0.6] [B_lead2.0] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)  84.2 mm
+FAIL  [S2_B_lead2.0_mu0.6] [B_lead2.0] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)  feet [24.6, 1.1, 24.8, 1.1] N
+PASS  [S2_B_lead2.0_mu0.6] [B_lead2.0] P5 unpowered sag < 2 mm in 3 s  -0.13 mm
+PASS  [S2_B_lead2.0_mu0.6] [B_lead2.0] P6 coupler pin < 2.1 kN  1455 N
+FAIL  [S2_B_lead2.0_mu0.6] [B_lead2.0] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s  max |q| 0.88 deg, bolts in True, touch-down -0.09 m/s
+PASS  [S2_B_lead2.0_mu0.6] [B_lead2.0] P8 sequence under 40 s  27.2 s
+  B_lead2.0: belly 45.3 mm, crank 4.34 N m, winch 25 N, tilt 5.9, slip 84.2 mm, first contact {0: {'t': 8.492000000006886, 'swing_deg': -117.39616861466877}, 1: {'t': 6.632000000005147, 'swing_deg': -132.11779753391806}, 2: {'t': 8.152000000007678, 'swing_deg': -105.61946959171138}, 3: {'t': 6.632000000005147, 'swing_deg': -130.96195272458453}}
+FAIL  [S2_A_first_mu0.6] [A_first] P1 belly height >= 50 mm  47.9 mm (max 48.2)
+PASS  [S2_A_first_mu0.6] [A_first] P2 crank torque < 3.9 N m, winch force < 235 N  crank 3.72 N m, winch 58 N
+FAIL  [S2_A_first_mu0.6] [A_first] P3 tilt < 8 deg  88.8 deg
+FAIL  [S2_A_first_mu0.6] [A_first] P4 foot slip < 30 mm (as written before the run)  397.9 mm
+FAIL  [S2_A_first_mu0.6] [A_first] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)  397.9 mm
+FAIL  [S2_A_first_mu0.6] [A_first] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)  feet [24.1, 1.6, 24.3, 1.5] N
+PASS  [S2_A_first_mu0.6] [A_first] P5 unpowered sag < 2 mm in 3 s  0.19 mm
+PASS  [S2_A_first_mu0.6] [A_first] P6 coupler pin < 2.1 kN  679 N
+FAIL  [S2_A_first_mu0.6] [A_first] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s  max |q| 0.87 deg, bolts in True, touch-down -0.08 m/s
+PASS  [S2_A_first_mu0.6] [A_first] P8 sequence under 40 s  23.1 s
+  A_first: belly 47.9 mm, crank 3.72 N m, winch 58 N, tilt 88.8, slip 397.9 mm, first contact {0: {'t': 6.202000000004239, 'swing_deg': -107.36860244331184}, 1: {'t': 12.781999999996888, 'swing_deg': -149.10646154308876}, 2: {'t': 6.102000000004028, 'swing_deg': -103.9602052347134}, 3: {'t': 8.672000000006467, 'swing_deg': -5.290628355254173}}

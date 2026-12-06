@@ -1,0 +1,20 @@
+* comms.lib : half duplex UART bus (single wire, as on the Feetech/Dynamixel style servo bus).
+* UART_NODE : one node on the bus.  txd/txen from its MCU, rxd to its MCU.  txen=1: the node drives the bus
+*             (push-pull through ROUT, or open-drain pull-down only if OD=1).  txen=0: high impedance, only CIN
+*             (pin + trace capacitance) and the receiver.  Receiver: threshold at VCC/2 with ~0.2 V transition width.
+.subckt UART_NODE bus vcc gnd txd rxd txen PARAMS: ROUT=100 CIN=10p OD=0
+.model SWU2 SW(Vt=0.5 Vh=0.05 Ron={ROUT} Roff=1e8)
+Bdh dh gnd V = V(txen)*V(txd)*(1-({OD}))
+Bdl dl gnd V = V(txen)*(1-V(txd))
+Sh vcc bus dh gnd SWU2
+Sl bus gnd dl gnd SWU2
+Cin bus gnd {CIN}
+Brx rxd gnd V = V(vcc,gnd)*max(0,min(1,(V(bus,gnd)-0.5*V(vcc,gnd))/0.2+0.5))
+.ends UART_NODE
+
+* BUS_SEG : lumped RC pi section of the bus wire (R series, C/2 at each end).  C = line capacitance of the segment.
+.subckt BUS_SEG a b gnd PARAMS: R=1 C=30p
+Cs1 a gnd {C/2}
+Rs a b {R}
+Cs2 b gnd {C/2}
+.ends BUS_SEG

@@ -1,0 +1,182 @@
+{
+ "loads": {
+  "A": {
+   "stand_up_peak_N": 375.0,
+   "hover_N": 10.0,
+   "max_rpm_N": 18.0
+  },
+  "B": {
+   "stand_up_peak_N": 1279.0,
+   "hover_N": 0.0,
+   "max_rpm_N": 0.0
+  }
+ },
+ "budget": {
+  "as printed (rev 5 assumption)": {
+   "worst_case_mm": 0.86,
+   "best_case_mm": 0.1,
+   "mean_mm": 0.48,
+   "p95_mm": 0.72,
+   "items": [
+    {
+     "name": "lever pin in cheek 1 (printed hole)",
+     "lo": 0.05,
+     "hi": 0.4
+    },
+    {
+     "name": "lever pin in cheek 2 (printed hole)",
+     "lo": 0.05,
+     "hi": 0.4
+    },
+    {
+     "name": "lever pin in coupler eye",
+     "lo": 0.0,
+     "hi": 0.03
+    },
+    {
+     "name": "crank pin in coupler eye",
+     "lo": 0.0,
+     "hi": 0.03
+    }
+   ]
+  },
+  "reamed H7 holes, h6 dowels": {
+   "worst_case_mm": 0.064,
+   "best_case_mm": 0.0,
+   "mean_mm": 0.032,
+   "p95_mm": 0.047,
+   "items": [
+    {
+     "name": "lever pin in cheek 1 (reamed in place)",
+     "lo": 0.0,
+     "hi": 0.016
+    },
+    {
+     "name": "lever pin in cheek 2",
+     "lo": 0.0,
+     "hi": 0.016
+    },
+    {
+     "name": "lever pin in coupler eye",
+     "lo": 0.0,
+     "hi": 0.016
+    },
+    {
+     "name": "crank pin in coupler eye",
+     "lo": 0.0,
+     "hi": 0.016
+    }
+   ]
+  },
+  "reamed + cone seats, Belleville preload (CHOSEN)": {
+   "worst_case_mm": 0.02,
+   "best_case_mm": 0.0,
+   "mean_mm": 0.01,
+   "p95_mm": 0.017,
+   "items": [
+    {
+     "name": "lever pin cheeks: pressed, reamed, pin fixed (no motion)",
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "name": "lever cone seat: run-out and non-roundness of two cones",
+     "lo": 0.0,
+     "hi": 0.01
+    },
+    {
+     "name": "crank cone seat",
+     "lo": 0.0,
+     "hi": 0.01
+    }
+   ]
+  },
+  "split-eye flexure clamp": {
+   "worst_case_mm": 0.032,
+   "best_case_mm": 0.0,
+   "mean_mm": 0.016,
+   "p95_mm": 0.025,
+   "items": [
+    {
+     "name": "lever pin cheeks reamed",
+     "lo": 0.0,
+     "hi": 0.016
+    },
+    {
+     "name": "lever pin in split eye (pinched)",
+     "lo": 0.0,
+     "hi": 0.008
+    },
+    {
+     "name": "crank pin in split eye (pinched)",
+     "lo": 0.0,
+     "hi": 0.008
+    }
+   ]
+  }
+ },
+ "cone": {
+  "half_angle_deg": 15.0,
+  "tan": 0.268,
+  "mu": 0.15,
+  "self_locking": false
+ },
+ "axial_travel_mm": 0.112,
+ "spring": {
+  "A": {
+   "preload_N": 30.0,
+   "stack": {
+    "n_par": 1,
+    "n_ser": 4,
+    "s_disc_mm": 0.061,
+    "s_stack_mm": 0.246,
+    "F_N": 30.2,
+    "k_N_per_mm": 92.4,
+    "dF_N": 10.3,
+    "height_mm": 2.2
+   },
+   "normal_force_N": 116.0,
+   "friction_torque_per_joint_Nm": 0.033,
+   "at_crank_two_joints_Nm": 0.066,
+   "share_of_crank_stall": 0.013,
+   "separation_load_N": 16.0,
+   "elastic_deflection_at_peak_mm": 0.0019
+  },
+  "B": {
+   "preload_N": 45.0,
+   "stack": {
+    "n_par": 1,
+    "n_ser": 4,
+    "s_disc_mm": 0.109,
+    "s_stack_mm": 0.436,
+    "F_N": 45.1,
+    "k_N_per_mm": 58.0,
+    "dF_N": 6.5,
+    "height_mm": 2.2
+   },
+   "normal_force_N": 174.0,
+   "friction_torque_per_joint_Nm": 0.05,
+   "at_crank_two_joints_Nm": 0.099,
+   "share_of_crank_stall": 0.02,
+   "separation_load_N": 24.0,
+   "elastic_deflection_at_peak_mm": 0.0064
+  }
+ },
+ "chosen": {
+  "remaining_play_mm_worst": 0.02,
+  "remaining_play_mm_p95": 0.017,
+  "mass_per_arm_g": 1.5,
+  "mass_four_arms_g": 6.0,
+  "cost_per_arm_usd": 5.2,
+  "cost_four_arms_usd": 20.8,
+  "extra_parts_per_arm": 6,
+  "assembly_note": "reaming the cheek holes in place with the arm assembled (one setup), seat-cone cut with a 30 deg countersink reamer, preload set by the nut to a stack height (go/no-go gauge)"
+ },
+ "leg_window_deg": {
+  "0.01": 0.09,
+  "0.02": 0.18,
+  "0.05": 0.44,
+  "0.1": 0.88,
+  "0.3": 2.63
+ }
+}

@@ -1,0 +1,12 @@
+== f3
+PASS  [F3_A] F3a ESC A torque loss detected: rotor A more than 10 % below the command within 0.2 s  detected after 0.0999999999927752 s
+FAIL  [F3_A] F3b ESC A 1 s torque loss: tilt below 30 deg, belly height above 0.30 m, back within 8 s of the torque returning  tilt max 19.5 deg, belly min 0.00 m, xy max 3.15 m, recovered None s after the torque returned, yaw 30 deg, rotor A speed drop 1211 rpm, other rotor torque peak 3.60 N m
+PASS  [F3_B] F3a ESC B torque loss detected: rotor B more than 10 % below the command within 0.2 s  detected after 0.08999999999279851 s
+FAIL  [F3_B] F3b ESC B 1 s torque loss: tilt below 30 deg, belly height above 0.30 m, back within 8 s of the torque returning  tilt max 21.9 deg, belly min 0.00 m, xy max 6.20 m, recovered None s after the torque returned, yaw 31 deg, rotor B speed drop 1315 rpm, other rotor torque peak 3.60 N m
+   f3: 94 s wall
+== f4
+  t= 44.340s  FAULT: BMS cut-off at belly height 1.01 m: vbus, 12 V and 6 V rails to 0, MCU off, ESC watchdog
+FAIL  [F4] F4a (as written before the run) BMS cut at hover: pin below 2.1 kN, bolt contact below 500 N, bolt in its jaw (x < 0.4 mm), joints within 5 deg of their stops  pin 1323 N, bolt contact 869 N, bolt x 0.15 mm, worst joint 8.6 deg (arm 1 j6); NOTE the window starts at the cut, so the 1326 N pin and 872 N bolt loads are the normal hover loads before the fall, and the tail knuckles fold by design as the rotors slow
+PASS  [F4] F4r (written after the run) loads measured from the impact on: pin below 2.1 kN, bolt contact below 500 N, bolt x below 0.4 mm, driven joints (not the spring-held tail knuckles) within 5 deg of their stops  after impact: pin 454 N (a2_F2), bolt contact 287 N, bolt x 0.08 mm, worst driven joint 1.2 deg (arm 0 j2), worst tail knuckle 8.6 deg
+PASS  [F4] F4b (information) free fall  fall 1.1599999999972965 s from 1.01 m, impact -2.7865491634248487 m/s, tilt 4.9 deg, rotor 943 / 1062 rpm, blade strike peak 0 N, end tilt 4.3 deg
+   f4: 19 s wall

@@ -1,0 +1,68 @@
+{
+ "sim": "s_a3_buses",
+ "question": "Do the ring link, the sensor-board link and the steering servo bus work at 1 Mbit/s with the flight board's own termination and bias?",
+ "criteria": [
+  {
+   "text": "ring link: 0 bit errors at 1 Mbit/s through the slip ring model (flight master end as on the board)",
+   "ok": true
+  },
+  {
+   "text": "ring link: eye at the rotor board at least 400 mV",
+   "ok": true
+  },
+  {
+   "text": "ring link: idle bus (no driver) above +200 mV differential: fail-safe bias works",
+   "ok": true
+  },
+  {
+   "text": "sensor link: 0 bit errors and eye >= 400 mV without noise",
+   "ok": true
+  },
+  {
+   "text": "sensor link with injected 20 kHz inverter noise (0.5 V common mode, 50 mV differential, 20 ns edges): 0 bit errors",
+   "ok": true
+  },
+  {
+   "text": "sensor link idle (no driver) above +200 mV: the flight-end bias works with the sensor end terminated and unbiased",
+   "ok": true
+  },
+  {
+   "text": "steering bus: high level at the far servo >= 0.7 Vcc (2.31 V)",
+   "ok": true
+  },
+  {
+   "text": "steering bus: low level <= 0.3 Vcc (0.99 V)",
+   "ok": true
+  },
+  {
+   "text": "steering bus: 10-90 % rise <= 400 ns",
+   "ok": true
+  },
+  {
+   "text": "steering bus: 0 bit errors",
+   "ok": true
+  }
+ ],
+ "results": {
+  "ring_clean_bit_errors": 0,
+  "ring_clean_eye_min_mV": 2009.6078284499997,
+  "ring_bounce_2us_bit_errors": 2,
+  "ring_master_end_parts": [
+   "Rm_R20",
+   "Rm_R21",
+   "Rm_R22"
+  ],
+  "ring_idle_differential_mV_both_ends_terminated_far_bias_1k": 318.7630300000002,
+  "mast_quiet_bit_errors": 0,
+  "mast_quiet_eye_mV": 2061.9991442,
+  "mast_noisy_bit_errors": 0,
+  "mast_noisy_eye_mV": 2062.027946,
+  "sensor_link_idle_differential_mV_one_far_termination": 235.7142860000001,
+  "ttl_far_high_min_V": 3.29999635,
+  "ttl_far_low_max_V": 0.01576795075,
+  "ttl_rise_10_90_ns": 9.926479999997484,
+  "ttl_bit_errors": 0
+ },
+ "passed": true,
+ "notes": "Noise amplitudes are assumed. A brush bounce causes counted errors; the protocol needs CRC and retry."
+}

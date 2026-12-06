@@ -1,0 +1,350 @@
+* Cephalo-0 rotor drive: 6S pack, switch + precharge, 3-phase stage, current sense
+* generated from circuit 'rotor_drive' by lib/circuit.py
+* --- circuit (one line per part, reference designators as in the KiCad schematic) ---
+XF1 VBAT_IN VBAT_F FUSE RF=0.002 IR=40 I2T=600
+R1 VBAT_F VBUS 10
+MQ1 VBUS Q1G VBAT_F PMOS_40V10M
+R2 VBAT_F Q1G 100k
+D1 Q1G VBAT_F D_ZENER12
+R3 Q1G Q2D 10k
+MQ2 Q2D EN_PWR 0 NMOS_SS
+R4 EN_PWR 0 100k
+XC1 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC2 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC3 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XU1 HIN_A LIN_A p12V 0 VB_A PH_A HO_A LO_A HBDRV TDEAD=1e-07
+R5 HO_A GH_A 4.7
+R6 LO_A GL_A 4.7
+MQ3 VBUS GH_A PH_A NMOS_60V3M
+MQ4 PH_A GL_A SRC_LS NMOS_60V3M
+D2 p12V VB_A D_FAST
+C7 VB_A PH_A 1u
+XU2 HIN_B LIN_B p12V 0 VB_B PH_B HO_B LO_B HBDRV TDEAD=1e-07
+R7 HO_B GH_B 4.7
+R8 LO_B GL_B 4.7
+MQ5 VBUS GH_B PH_B NMOS_60V3M
+MQ6 PH_B GL_B SRC_LS NMOS_60V3M
+D3 p12V VB_B D_FAST
+C8 VB_B PH_B 1u
+XU3 HIN_C LIN_C p12V 0 VB_C PH_C HO_C LO_C HBDRV TDEAD=1e-07
+R9 HO_C GH_C 4.7
+R10 LO_C GL_C 4.7
+MQ7 VBUS GH_C PH_C NMOS_60V3M
+MQ8 PH_C GL_C SRC_LS NMOS_60V3M
+D4 p12V VB_C D_FAST
+C9 VB_C PH_C 1u
+C4 VBUS 0 4.7u
+C5 VBUS 0 4.7u
+C6 VBUS 0 4.7u
+RSH1 SRC_LS 0 1m
+XU4 SRC_LS 0 ISENSE p3V3 0 CSA GAIN=20 BW=300000
+R11 VBUS VSENSE 100k
+R12 VSENSE 0 13k
+C10 VSENSE 0 100n
+R13 PH_A BEMF_A 75k
+R14 BEMF_A 0 10k
+R15 PH_B BEMF_B 75k
+R16 BEMF_B 0 10k
+R17 PH_C BEMF_C 75k
+R18 BEMF_C 0 10k
+XU5 p12V 0 p3V3 LDO VSET=3.3 DROP=0.3 ILIM=0.5
+C11 p12V 0 1u
+C12 p3V3 0 10u
+* --- models ---
+* ---- passives.lib ----
+* passives.lib : bulk capacitor with ESR/ESL, fuse with I2t melt, ferrite bead
+* CAP_ESR: C in series with ESR and ESL, leakage RP.  Step response check: jump = dI*ESR, then slope dI/C.
+.subckt CAP_ESR p n PARAMS: C=100u ESR=20m ESL=1n RP=1e9
+Cc p x {C}
+Resr x y {ESR}
+Lesl y n {ESL}
+Rp p n {RP}
+.ends CAP_ESR
+* FUSE: resistance RF; integrates S = int max(0, I^2 - IR^2) dt; opens (1e9 ohm) when S > I2T and stays open.
+*       Constant overload I>IR blows after t = I2T/(I^2-IR^2).
+.subckt FUSE p n PARAMS: RF=2m IR=30 I2T=300
+Vs p a 0
+Bs 0 s I = max(0, I(Vs)*I(Vs) - ({IR*IR}))
+Cs s 0 1
+Rs s 0 1e12
+* latch: set (1 us) when the integral passes I2T, never reset
+Bl 0 l I = 1e6*0.5*(1+tanh((V(s)-({I2T}))/({1e-4*I2T})))*(1-min(1,max(0,V(l))))
+Cl l 0 1
+Rl l 0 1e12
+Bres a n I = V(a,n) / ({RF} + 1e9*(0.5+0.5*tanh((V(l)-0.5)/0.02)))
+.ends FUSE
+* FERRITE: bead = L in parallel with R (damping)
+.subckt FERRITE p n PARAMS: L=1u R=600 RDC=10m
+Ls p x {L}
+Rdc x n {RDC}
+Rp p n {R}
+.ends FERRITE
+* ---- devices.lib ----
+* devices.lib : generic semiconductor and switch models.  Every number is [assumed] generic, chosen for a 6S (25 V) 30 A class stage.
+* NMOS_60V3M   : 60 V, 3 mOhm class power MOSFET.  VDMOS level (ngspice) with body diode and charge model.
+*                Closed-form check: Ron = Rd + Rs + 1/(Kp*(Vgs-Vto)) in the triode region (tests/test_devices.py).
+.model NMOS_60V3M VDMOS(Vto=3.0 Kp=60 Rd=0.8m Rs=0.5m Rg=2 Cgdmax=300p Cgdmin=60p Cgs=3.5n Cjo=1.5n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=1m Tt=30n Fc=0.5)
+* PMOS_40V10M  : 40 V, 10 mOhm P-channel, for a high-side pack switch
+.model PMOS_40V10M VDMOS(pchan Vto=-3.0 Kp=25 Rd=2m Rs=1m Rg=3 Cgdmax=500p Cgdmin=100p Cgs=4n Cjo=1.2n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=2m Tt=30n Fc=0.5)
+* NMOS_SS      : small signal 60 V N-channel (level shifter)
+.model NMOS_SS VDMOS(Vto=2.0 Kp=0.2 Rd=0.5 Rs=0.3 Rg=10 Cgdmax=8p Cgdmin=2p Cgs=30p Cjo=15p Vj=0.8 M=0.5 Is=1e-12 N=1.1 Rb=0.3)
+* diodes
+.model D_SCHOTTKY D(Is=1e-6 N=1.05 Rs=15m Cjo=300p Vj=0.4 M=0.5 Bv=60 Ibv=1e-4 Tt=1n)
+.model D_FAST D(Is=1e-9 N=1.8 Rs=0.15 Cjo=20p Vj=0.7 M=0.5 Bv=100 Ibv=1e-6 Tt=20n)
+.model D_ZENER12 D(Is=1e-12 N=1 Rs=5 Cjo=50p Bv=12 Ibv=5m Nbv=1)
+.model D_BODY D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Vj=0.7 M=0.5 Tt=20n)
+* ---- drivers.lib ----
+* drivers.lib : MCU timer (3 complementary channels), half-bridge gate driver with dead time, behavioral.
+* Logic helper used below:  step(x, w) = max(0, min(1, x/w + 0.5))  -- exactly 0 or 1 outside +-w/2 (no tails).
+
+* MCU_TIM3 : center-aligned PWM timer of the MCU, three channels.  da,db,dc = duty 0..1 (set by firmware);
+*            ea,eb,ec = 1 -> the channel drives high/low as a complementary pair, 0 -> both outputs low (gate driver off).
+*            Outputs are logic levels 0..VDD.  Edge width about 40 ns.  Dead band between the two outputs of a channel: max(TDMCU*FSW, 0.003)
+*            of the period (in duty units), so duty 0 and duty 1 give a clean constant output (no 1 ns glitch at the counter valley).
+.subckt MCU_TIM3 da db dc ea eb ec hia loa hib lob hic loc vdd gnd PARAMS: FSW=20k TDMCU=0
+Vtri tri 0 PULSE(0 1 0 ({0.5/FSW}) ({0.5/FSW}) 1n ({1/FSW}))
+Bhia hia 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(da)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloa loa 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(tri)-V(da)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhib hib 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(db)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Blob lob 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(tri)-V(db)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhic hic 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(dc)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloc loc 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(tri)-V(dc)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+.ends MCU_TIM3
+
+* HBDRV : half-bridge gate driver.  Interlock (HIN and LIN both high -> both off), turn-on delayed by TDEAD (dead
+*         time, turn-off immediate), under-voltage lockout on VCC and on the bootstrap supply VB-VS, push-pull output
+*         stages (Ron_up, Ron_down) drawing their current from VB (high side) and VCC (low side).
+*         Dead time = RC delay with a 0.5 threshold: delay = TDEAD (closed form: R*C*ln2).  Valid when the input
+*         pulses are longer than about 5*TDEAD.
+.subckt HBDRV hin lin vcc gnd vb vs ho lo PARAMS: TDEAD=100n VTH=1.65 UVLO=7 RUP=2 RDN=1.2
+.model SWU SW(Vt=0.5 Vh=0.05 Ron={RUP} Roff=1e7)
+.model SWD SW(Vt=0.5 Vh=0.05 Ron={RDN} Roff=1e7)
+Rhin hin gnd 200k
+Rlin lin gnd 200k
+Bhi hi 0 V = max(0,min(1,(V(hin,gnd)-({VTH}))/0.1+0.5))
+Bli li 0 V = max(0,min(1,(V(lin,gnd)-({VTH}))/0.1+0.5))
+Bhc hc 0 V = V(hi)*(1-V(li))
+Blc lc 0 V = V(li)*(1-V(hi))
+Rhd hc hf 1k
+Chd hf 0 {TDEAD/0.693147/1k}
+Rld lc lf 1k
+Cld lf 0 {TDEAD/0.693147/1k}
+Bhe he 0 V = V(hc)*max(0,min(1,(V(hf)-0.5)/0.05+0.5))*max(0,min(1,(V(vb,vs)-({UVLO}))/0.4+0.5))
+Ble le 0 V = V(lc)*max(0,min(1,(V(lf)-0.5)/0.05+0.5))*max(0,min(1,(V(vcc,gnd)-({UVLO}))/0.4+0.5))
+Bhn hn 0 V = 1-V(he)
+Bln ln 0 V = 1-V(le)
+Shu vb ho he 0 SWU
+Shd ho vs hn 0 SWD
+Slu vcc lo le 0 SWU
+Sld lo gnd ln 0 SWD
+.ends HBDRV
+* ---- sensing.lib ----
+* sensing.lib : current-sense amplifier (behavioral), ADC sampling model.
+
+* CSA : current-sense amplifier.  out = clamp(VBIAS + GAIN*(inp - inn + VOS), 0.05, vcc-0.05), then one pole at BW.
+*       Common-mode range and CMRR are not modeled.  Closed form: DC gain GAIN, time constant 1/(2*pi*BW).
+.subckt CSA inp inn out vcc gnd PARAMS: GAIN=20 BW=300k VOS=0 VBIAS=1.65
+Bid o1 gnd V = max(0.05,min(V(vcc,gnd)-0.05,({VBIAS})+({GAIN})*(V(inp,inn)+({VOS}))))
+Rbw o1 o2 1k
+Cbw o2 gnd {1/(6.2831853*BW*1k)}
+Bbuf out gnd V = V(o2,gnd)
+Rin1 inp gnd 1e8
+Rin2 inn gnd 1e8
+.ends CSA
+
+* ADC_SAR : sampling front end + quantizer.  samp > 0.5 -> sampling switch closed (RSW into CS), the code output
+*           follows the held voltage: code = floor(v(cs)/VREF*2^BITS) clamped to 0..2^BITS-1.  Conversion time is not
+*           modeled (code is valid whenever samp is low); read it with the firmware's own timing.
+.subckt ADC_SAR in samp code gnd PARAMS: VREF=3.3 BITS=12 RSW=1k CS=5p
+.model SWADC SW(Vt=0.5 Vh=0.05 Ron={RSW} Roff=1e10)
+Ssh in cs samp gnd SWADC
+Ccs cs gnd {CS}
+Rcs cs gnd 1e12
+Bcode code gnd V = max(0,min(pow(2,({BITS}))-1,floor(V(cs,gnd)/({VREF})*pow(2,({BITS})))))
+.ends ADC_SAR
+* ---- converters.lib ----
+* converters.lib : synchronous buck (switching + behavioral PWM controller, and averaged), LDO, MCU supply load.
+
+* BUCK_PWR : power stage and PWM modulator of a synchronous buck.  d = duty command node (0..1, a voltage).
+*            Switches are ideal with on resistance, body diodes carry the dead time, sawtooth modulator with dead time
+*            DEAD (s).  No gate charge, no switching loss, no core loss: conduction loss only.
+*            Closed form (CCM): Vout = D*Vin - I*(DCR + D*RDSH + (1-D)*RDSL);   ripple dI = (Vin-Vout)*D/(L*FSW);
+*            dV = dI/(8*FSW*C) (+ dI*ESR).
+.subckt BUCK_PWR vin gnd out d PARAMS: FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n
+.model SWH SW(Vt=0.5 Vh=0.05 Ron={RDSH} Roff=1e7)
+.model SWL SW(Vt=0.5 Vh=0.05 Ron={RDSL} Roff=1e7)
+.model DBK D(Is=1e-7 N=1.05 Rs=15m Cjo=100p)
+Vsaw saw 0 PULSE(0 1 0 ({1/FSW-1n}) 1n 0 ({1/FSW}))
+Bgh gh 0 V = u(time-1n)*max(0,min(1,(V(d)-V(saw))/0.002+0.5))
+Bgl gl 0 V = u(time-1n)*max(0,min(1,(V(saw)-V(d)-({DEAD*FSW}))/0.002+0.5))*max(0,min(1,(1-({DEAD*FSW})-V(saw))/0.002+0.5))
+Sh vin sw gh 0 SWH
+Sl sw gnd gl 0 SWL
+Dh gnd sw DBK
+Dl sw vin DBK
+Lbk sw x {L}
+Rdcr x y {DCR}
+Cout y z {C}
+Resr z gnd {ESR}
+Rsense y out 1u
+.ends BUCK_PWR
+
+* BUCK_AVG : averaged (continuous conduction) model of the same power stage.  Ideal duty-cycle transformer with
+*            the conduction drops, same L, C, ESR.  No ripple, no dead time, no discontinuous mode.
+.subckt BUCK_AVG vin gnd out d PARAMS: FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n
+Vsns sw1 x 0
+Bsw sw1 gnd V = max(0,min(1,V(d)))*V(vin) - I(Vsns)*(max(0,min(1,V(d)))*({RDSH})+(1-max(0,min(1,V(d))))*({RDSL}))
+Bin vin gnd I = max(0,min(1,V(d)))*I(Vsns)
+Lbk x y {L}
+Rdcr y yy {DCR}
+Cout yy z {C}
+Resr z gnd {ESR}
+Rsense yy out 1u
+.ends BUCK_AVG
+
+* BUCK_CTRL : behavioral voltage-mode controller: duty = VREF/Vin (feed-forward) + KI * integral(VREF - Vout) with a
+*             soft start ramp of TSS and an integrator clamp (anti-windup, +-0.9).  Output d is the duty command (0.02..0.98).  Not a specific IC.
+.subckt BUCK_CTRL vin gnd out d PARAMS: VREF=12 KI=300 TSS=1m
+Bref ref 0 V = ({VREF})*min(1,time/({TSS}))
+Bi 0 int I = u(time-1n)*({KI})*(V(ref)-V(out,gnd)) - 1e3*max(0,V(int)-0.9) + 1e3*max(0,-0.9-V(int))
+Cint int 0 1
+Rint int 0 1e12
+Bd d 0 V = max(0.02,min(0.98,V(ref)/max(V(vin,gnd),1)+V(int)))
+.ends BUCK_CTRL
+
+* LDO : behavioral linear regulator.  Vout = min(VSET, Vin-DROP) - Iout*RO, soft current limit (RLIM above ILIM), IQ from Vin.
+.subckt LDO vin gnd out PARAMS: VSET=3.3 DROP=0.3 RO=0.05 ILIM=0.5 IQ=60u
+Iq vin gnd DC ({IQ})
+Vso reg1 out 0
+Bo reg1 gnd V = min(({VSET}),V(vin,gnd)-({DROP})) - I(Vso)*({RO}) - 10*max(0,I(Vso)-({ILIM}))
+Rin vin gnd 1e8
+.ends LDO
+
+* BUCK_SW / BUCK_AVG_CL : complete converters (power stage + behavioral controller) with the same three ports.
+.subckt BUCK_SW vin gnd out PARAMS: VREF=12 FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n KI=300 TSS=1m
+Xp vin gnd out d BUCK_PWR FSW={FSW} L={L} C={C} ESR={ESR} RDSH={RDSH} RDSL={RDSL} DCR={DCR} DEAD={DEAD}
+Xc vin gnd out d BUCK_CTRL VREF={VREF} KI={KI} TSS={TSS}
+.ends BUCK_SW
+.subckt BUCK_AVG_CL vin gnd out PARAMS: VREF=12 FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n KI=300 TSS=1m
+Xp vin gnd out d BUCK_AVG FSW={FSW} L={L} C={C} ESR={ESR} RDSH={RDSH} RDSL={RDSL} DCR={DCR} DEAD={DEAD}
+Xc vin gnd out d BUCK_CTRL VREF={VREF} KI={KI} TSS={TSS}
+.ends BUCK_AVG_CL
+* ---- battery.lib ----
+* battery.lib : Li-ion cell/pack, equivalent circuit.
+* Ports: p (+), n (-), soc (node voltage = state of charge, 1 V = 100 %).
+* Elements: Coulomb counter (capacitor of CAPAH*NP*3600 F), OCV(SOC) table, series resistance R0*NS/NP with a soft
+* current limit (R rises by (|I|/Imax)^6, Imax = IMAXC*CAPAH*NP), one RC pair (R1, C1).
+* Cell constants are generic NMC/NCA values [assumed]; replace by the chosen cell's datasheet / measured values.
+* Closed forms used in tests: V = NS*OCV(SOC) - I*(R0+R1)*NS/NP at steady state; step: jump I*R0, tau = R1*C1.
+.subckt LIPACK p n soc PARAMS: NS=6 NP=1 CAPAH=3 SOC0=1 R0=0.02 R1=0.015 C1=2000 IMAXC=10
+Csoc soc 0 {CAPAH*NP*3600} IC={SOC0}
+Vsoc0 soc0 0 {SOC0}
+Rsoc0 soc soc0 1e7
+Vs p a 0
+Bsoc 0 soc I = I(Vs)*u(time-1n)
+Bdrop a b V = I(Vs) * ({R0*NS/NP}) * (1 + pow(abs(I(Vs))/({IMAXC*CAPAH*NP}), 6))
+Rrc b c {R1*NS/NP}
+Crc b c {C1*NP/NS}
+Bocv c n V = ({NS})*pwl(max(0,min(1,V(soc))), 0,3.00, 0.02,3.30, 0.10,3.52, 0.25,3.65, 0.50,3.80, 0.75,3.98, 0.90,4.10, 1.0,4.20)
+.ends LIPACK
+* ---- motors.lib ----
+* motors.lib : BLDC motor, brushed DC motor, H bridge, averaged 3-phase inverter.
+* Mechanical node w: voltage = rotor speed in rad/s.  Node th: voltage = rotor angle in rad (integral of w).
+* Rotor inertia J is a capacitor on w (J farad = J kg m^2); a load torque from Python is a current source on w
+* (Iload w 0 dc 0 external): positive value = torque that slows the rotor, in N m.
+* Torque produced is a current into w:  Te = KE * sum(f_k * i_k)   (power balance: e*i = Te*w).
+
+* BLDC : three phase, star, floating neutral.  R, L per phase.  KE = phase-to-neutral PEAK back-EMF per mechanical rad/s.
+*        P pole pairs.  SHAPE=0: trapezoidal (clipped sine, 120 deg flat top, f = limit(2 sin x, -1, 1)),
+*        SHAPE=1: sinusoidal.  Back-EMF of phase a = KE*w*f(P*th), b lags by 120 deg, c by 240 deg.
+*        B = viscous friction (N m s), TC = Coulomb friction (N m).  No cogging, no saturation, no iron loss.
+.subckt BLDC a b c w th PARAMS: R=0.05 L=50u KE=0.05 P=7 J=1e-3 B=1e-4 TC=0 SHAPE=0
+Vsa a a1 0
+Vsb b b1 0
+Vsc c c1 0
+Ra a1 a2 {R}
+Rb b1 b2 {R}
+Rc c1 c2 {R}
+La a2 a3 {L}
+Lb b2 b3 {L}
+Lc c2 c3 {L}
+Rn n 0 1e8
+Bfa fa 0 V = ({SHAPE})*sin(({P})*V(th)) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th))))
+Bfb fb 0 V = ({SHAPE})*sin(({P})*V(th)-2.0943951) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-2.0943951)))
+Bfc fc 0 V = ({SHAPE})*sin(({P})*V(th)-4.1887902) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-4.1887902)))
+Bea a3 n V = ({KE})*V(w)*V(fa)
+Beb b3 n V = ({KE})*V(w)*V(fb)
+Bec c3 n V = ({KE})*V(w)*V(fc)
+Bte 0 w I = ({KE})*(V(fa)*I(Vsa)+V(fb)*I(Vsb)+V(fc)*I(Vsc))
+Cj w 0 {J}
+Bfr w 0 I = ({B})*V(w) + ({TC})*tanh(V(w)/0.5)
+Rw w 0 1e12
+Cth th 0 1
+Bth 0 th I = V(w)
+Rth th 0 1e12
+.ends BLDC
+
+* DCM : brushed DC motor.  Ports p, n (armature), w, th as above.  KE in V per rad/s = N m per A.
+*       No-load speed V/KE (with B=TC=0), stall current V/R.  No commutation ripple, no brush drop.
+.subckt DCM p n w th PARAMS: R=1 L=100u KE=0.01 J=1e-6 B=1e-7 TC=0
+Vsa p a 0
+Ra a b {R}
+La b c {L}
+Be c n V = ({KE})*V(w)
+Bte 0 w I = ({KE})*I(Vsa)
+Cj w 0 {J}
+Bfr w 0 I = ({B})*V(w) + ({TC})*tanh(V(w)/0.5)
+Rw w 0 1e12
+Cth th 0 1
+Bth 0 th I = V(w)
+Rth th 0 1e12
+.ends DCM
+
+* HBRIDGE_DC : small H bridge as inside a bus servo.  ina/inb logic (threshold VTH).  ina high, inb low: oa=vcc, ob=gnd.
+*              Switches with RON, body diodes.  No dead time, no gate drive (the servo IC does that).
+.subckt HBRIDGE_DC vcc gnd oa ob ina inb PARAMS: RON=20m VTH=1.65
+.model SWHB SW(Vt=0.5 Vh=0.05 Ron={RON} Roff=1e7)
+.model DHB D(Is=1e-8 N=1.1 Rs=10m Cjo=50p)
+Bia ia 0 V = max(0,min(1,(V(ina,gnd)-({VTH}))/0.1+0.5))
+Bib ib 0 V = max(0,min(1,(V(inb,gnd)-({VTH}))/0.1+0.5))
+Bna na 0 V = 1-V(ia)
+Bnb nb 0 V = 1-V(ib)
+Sah vcc oa ia 0 SWHB
+Sal oa gnd na 0 SWHB
+Sbh vcc ob ib 0 SWHB
+Sbl ob gnd nb 0 SWHB
+Da1 gnd oa DHB
+Da2 oa vcc DHB
+Db1 gnd ob DHB
+Db2 ob vcc DHB
+.ends HBRIDGE_DC
+
+* INV3_AVG : averaged three phase inverter (continuous duty da, db, dc as voltages 0..1; 0.5 = zero volt).
+*            Phase voltage = d*Vbus minus the conduction drop; bus current = sum d*i (power conserving).  No ripple,
+*            no dead time, no phase-floating (six step) mode.
+.subckt INV3_AVG vbus gnd a b c da db dc PARAMS: RON=5m
+Vsa ai a 0
+Vsb bi b 0
+Vsc ci c 0
+Bpa ai gnd V = max(0,min(1,V(da)))*V(vbus,gnd) - I(Vsa)*({RON})
+Bpb bi gnd V = max(0,min(1,V(db)))*V(vbus,gnd) - I(Vsb)*({RON})
+Bpc ci gnd V = max(0,min(1,V(dc)))*V(vbus,gnd) - I(Vsc)*({RON})
+Bbus vbus gnd I = max(0,min(1,V(da)))*I(Vsa)+max(0,min(1,V(db)))*I(Vsb)+max(0,min(1,V(dc)))*I(Vsc)
+.ends INV3_AVG
+* --- testbench ---
+* ---- testbench: pack, 12 V supply, MCU timer, motor, load ----
+XPACK VBAT_IN 0 soc LIPACK NS=6 NP=1 CAPAH=3.0 SOC0=0.9 R0=0.012 R1=0.008 C1=1500.0 IMAXC=15.0
+V12 p12V 0 DC 12
+Vdd vdd 0 DC 3.3
+XTIM da db dc ea eb ec HIN_A LIN_A HIN_B LIN_B HIN_C LIN_C vdd 0 MCU_TIM3 FSW=20000.0 TDMCU=0.0
+Vda da 0 DC 0 external
+Vdb db 0 DC 0 external
+Vdc dc 0 DC 0 external
+Vea ea 0 DC 0 external
+Veb eb 0 DC 0 external
+Vec ec 0 DC 0 external
+Ven EN_PWR 0 DC 0 external
+Vpa PH_A pa 0
+Vpb PH_B pb 0
+Vpc PH_C pc 0
+XM pa pb pc w th BLDC R=0.03 L=6e-05 KE=0.064 P=7 J=0.02 B=0.002 TC=0.02 SHAPE=0
+Iload w 0 DC 0 external
