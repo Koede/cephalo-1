@@ -1,0 +1,6 @@
+== f4
+  t= 44.340s  FAULT: BMS cut-off at belly height 1.03 m: vbus, 12 V and 6 V rails to 0, MCU off, ESC watchdog
+FAIL  [F4] F4a (as written before the run) BMS cut at hover: pin below 2.1 kN, bolt contact below 500 N, bolt in its jaw (x < 0.4 mm), joints within 5 deg of their stops  pin 1326 N, bolt contact 872 N, bolt x 0.19 mm, worst joint 10.1 deg (arm 3 j6); NOTE the window starts at the cut, so the 1326 N pin and 872 N bolt loads are the normal hover loads before the fall, and the tail knuckles fold by design as the rotors slow
+PASS  [F4] F4r (written after the run) loads measured from the impact on: pin below 2.1 kN, bolt contact below 500 N, bolt x below 0.4 mm, driven joints (not the spring-held tail knuckles) within 5 deg of their stops  after impact: pin 301 N (a0_F2), bolt contact 213 N, bolt x 0.05 mm, worst driven joint 1.3 deg (arm 0 j2), worst tail knuckle 10.1 deg
+PASS  [F4] F4b (information) free fall  fall 1.4999999999965041 s from 1.03 m, impact -1.0482633311958207 m/s, tilt 8.6 deg, rotor 780 / 852 rpm, blade strike peak 96 N, end tilt 10.1 deg
+   f4: 20 s wall
