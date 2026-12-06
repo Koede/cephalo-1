@@ -1,0 +1,60 @@
+{
+ "t_lift_s": 8.059999999981216,
+ "z_end": 1.0434769004946405,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": 18.0,
+ "tilt_max_lift_deg": 13.018374055140631,
+ "blade_zmin_after_lift_mm": 46.80896404372244,
+ "drift_3s_m": 8.584986935435278,
+ "z_reach_s": 12.651999999970513,
+ "hover_last8": {
+  "x_rms": 2.4289978083442665,
+  "y_rms": 3.009486128131979,
+  "xy_max": 4.907556066983304,
+  "xy_end": 4.907556066983304,
+  "tilt_max_deg": 3.04533269908092,
+  "tilt_rms_deg": 1.8594557110292793,
+  "z_mean": 1.037774222969276,
+  "z_err_rms": 0.03805724555745492,
+  "steer_max_deg": 37.177734375,
+  "steer_frac_max": 0.7496925238880976,
+  "torque_max": 2.9168491199866677,
+  "torque_mean_A": 2.7441116778390886,
+  "torque_mean_B": 2.746899424636011,
+  "ibus_max": 22.53903308351733,
+  "ibus_mean": 39.7366516858543,
+  "rpm_A": 1625.1942644853102,
+  "rpm_B": 1862.5806394535005,
+  "yaw_end_deg": -2.5998965085673102,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 1336.6098023800253,
+   "a0_j3": 1197.88966821799,
+   "a1_j1": 1246.3507585859832,
+   "a1_j2": 1071.6333352150234,
+   "a1_j3": 874.0305165388181
+  }
+ },
+ "rotor_A_rpm_mode": 1655.6890373030762,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": true,
+   "detail": "lift at 8.059999999981216, 0.9 m at 12.651999999970513 s, z end 1.04 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 13.0 deg, blade tip height min 46.80896404372244 mm, drift 8.584986935435278"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 2.429/3.009 m, tilt 3.0 deg, stage 75 %, torque 2.92 N m, bus 22.5 A"
+  }
+ ],
+ "events": []
+}
