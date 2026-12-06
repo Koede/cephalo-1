@@ -1,0 +1,36 @@
+Reference,Qty,Value,Footprint,Symbol,Manufacturer,Candidate MPN,MPN tag,MPN verified,Spec the real part must meet,SPICE model
+C1,1,10u 10V,Capacitor_SMD:C_0603_1608Metric,Device:C,,,,no,MLCC 10 uF 10 V,element C
+C10,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,IMU VDDIO decoupling,element C
+C11,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,ToF decoupling,element C
+C12,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,flow decoupling,element C
+C13,1,1u,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,flow decoupling,element C
+"C2,C5,C14",3,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C3,1,10u 6.3V,Capacitor_SMD:C_0603_1608Metric,Device:C,,,,no,"LDO output capacitor, MLCC 10 uF",element C
+C4,1,10u 6.3V,Capacitor_SMD:C_0603_1608Metric,Device:C,,,,no,MLCC 10 uF,element C
+C6,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,decoupling at VDD,element C
+C7,1,4u7,Capacitor_SMD:C_0603_1608Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C8,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,reset capacitor,element C
+C9,1,100n,Capacitor_SMD:C_0402_1005Metric,Device:C,,,,no,IMU decoupling,element C
+D1,1,SMF5.0A,Diode_SMD:D_SOD-123F,Device:D_Zener,,SMF5.0A,[recall; KiCad library has the symbol],no,"TVS 5 V working, SOD-123F",D_TVS5
+FB1,1,BLM18,Inductor_SMD:L_0402_1005Metric,Device:FerriteBead,,,,no,"ferrite bead 600 ohm at 100 MHz, 1 A",element R
+J1,1,TO FLIGHT,Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"four wire pads for 28 AWG wires down the mast bore: twisted pair A and B, 5 V, ground",none (connector or test point)
+J2,1,SWD,Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical,Connector_Generic:Conn_01x05,,,,no,"five test pads at 1.27 mm for a pogo-pin programmer, no connector fitted in flight",none (connector or test point)
+R1,1,4R7,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,RC filter of the sensor rail: 4.7 ohm with 10 uF = 3.4 kHz corner,element R
+R2,1,10k,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,reset pull-up,element R
+R3,1,10k,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,chip-select pull-up while the MCU boots,element R
+"R4,R5",2,2k2,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,I2C pull-up,element R
+R6,1,10k,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,open-drain interrupt pull-up,element R
+R7,1,100k,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,sensor held in reset until the MCU drives XSHUT,element R
+R8,1,10k,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,chip-select pull-up,element R
+R9,1,120R,Resistor_SMD:R_0402_1005Metric,Device:R,,,,no,bus termination at the far end (the flight board has the other),element R
+TP1,1,3V3,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP2,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP3,1,LINK_TX,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP4,1,LINK_RX,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+U1,1,LDO 3V3,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:LDO,,,,no,"LDO 3.3 V, 300 mA or more, 5 V input, dropout under 0.3 V, SOT-23-5 or SC-70",LDO
+U2,1,STM32G031K8U6,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,Cephalo0:MCU_SENSOR,STMicroelectronics,STM32G031K8U6,[recall] (symbol and pin numbers from the KiCad library),no,"Cortex-M0+ 64 MHz, 64 KB flash, 8 KB RAM, UFQFPN32 5 x 5 mm [kicad-lib description]",STUB_MCU_SENSOR
+U3,1,IMU2,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,Cephalo0:IMU6,TDK InvenSense or ST,ICM-42688-P,[recall] alternative LSM6DSO [recall],no,"6-axis IMU, same class as IMU 1, SPI at 10 MHz, 3.3 V, LGA 2.5 x 3 mm",STUB_IMU6
+U4,1,ToF,Package_LGA:LGA-12_2x2mm_P0.5mm,Cephalo0:TOF,STMicroelectronics,VL53L1X,[recall],no,"time-of-flight ranging, 4 m class, I2C 400 kHz, 2.8 V supply or 3.3 V with its own regulator inside [recall]",STUB_TOF
+U5,1,flow,Package_LGA:LGA-16_3x3mm_P0.5mm,Cephalo0:FLOW,PixArt,PMW3901MB-TXQT,[recall],no,"optical flow sensor, SPI, 3.3 V, motion interrupt, with lens, looks down",STUB_FLOW
+U6,1,RS-485,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:RS485,Maxim or TI,MAX3485,[recall] alternative THVD1500 [recall],no,"3.3 V half-duplex RS-485 transceiver, 1 Mbit/s, fail-safe receiver, 15 kV ESD",RS485_XCVR
+U7,1,ESD LINK,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD array, 2 lines used",STUB_ESD4

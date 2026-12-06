@@ -1,0 +1,672 @@
+{
+ "T0 total mass of the MJCF equals the parts list (real rev 5 arm lumps) + ballast": {
+  "ok": true,
+  "detail": "MJCF 5009.6 g, list 5009.6 g"
+ },
+ "T0 centre of mass of the MJCF equals the CAD list": {
+  "ok": true,
+  "detail": "MJCF [ -0.51  -0.2  -30.64] mm, list [ -0.51  -0.2  -30.64] mm"
+ },
+ "T0 the four rev 5 arms are bodies of the rotors with the CAD lump masses (A 411.2 g incl. ballast half, B 342.7 g; the rev 5 definition 357.7 / 345.7 g includes the 3 g cam and housing placeholder that body2 draws as rotor parts)": {
+  "ok": true,
+  "detail": "arm masses [411.2 342.7 411.2 342.7] g"
+ },
+ "T0 rotor spin inertias from the CAD": {
+  "ok": true,
+  "detail": "I_A 0.00207, I_B 0.00450 kg m2 (rotor bodies only; the arm bodies add 0.00725 / 0.00394 about their own centres; totals about the mast in the mass loop: I_A 0.02779, I_B 0.02425)"
+ },
+ "T0": {
+  "mass_g": 5009.561301589999,
+  "cg_mm": [
+   -0.5089005024946077,
+   -0.2047799152572835,
+   -30.642958166172217
+  ],
+  "cg_cad_mm": [
+   -0.5089004995261521,
+   -0.20477204355886852,
+   -30.642958170300286
+  ]
+ },
+ "T1 rotor A reaches its hover speed (FOC loop, 8S)": {
+  "ok": true,
+  "detail": "173.7 rad/s vs 173.7 (0.00 % error); ramp 5 s"
+ },
+ "T1 rotor B reaches its hover speed": {
+  "ok": true,
+  "detail": "199.0 rad/s vs 199.0 (0.00 % error)"
+ },
+ "T1 motor torque at hover equals the aerodynamic torque (both rotors)": {
+  "ok": true,
+  "detail": "A 2.820, B 2.825 N m vs aero 2.782 N m; Iq 35.8 / -35.9 A pk (limit 50)"
+ },
+ "T1 the 8S bus has the voltage: duty below 0.9 at hover": {
+  "ok": true,
+  "detail": "needed Vq 10.6 / 11.9 V of 17.1 V"
+ },
+ "T1 current stays under the 50 A peak during the ramp": {
+  "ok": true,
+  "detail": "peak 48.6 A"
+ },
+ "T1 free fixed body: yaw rate stays small through the spin-up with the ballast (net spin momentum ~ 0)": {
+  "ok": true,
+  "detail": "max |yaw rate| 0.017 rad/s, at hover -0.0000 rad/s; I_F 0.00747 kg m2"
+ },
+ "T1 without the ballast the spin-up yaw transient of the free body is larger (shows what the ballast is for)": {
+  "ok": true,
+  "detail": "max yaw rate 0.762 rad/s without, 0.017 with the ballast (7.4 g on rotor A); at hover both end near zero because the air gives yaw damping (net aero torque is zero only at zero yaw rate)"
+ },
+ "T1 reaction on the free fixed body: yaw rate change over 0.8 s equals minus the motor torque impulse over I_F (within 10 %)": {
+  "ok": true,
+  "detail": "measured -2.598 rad/s, predicted -2.817 rad/s (motor torque impulse 0.0210 N m s after a 3 % speed step on rotor A)"
+ },
+ "T1 total angular momentum about z stays near zero (equal trimmed aero torques)": {
+  "ok": true,
+  "detail": "max |L_z| 0.000 N m s (rotor A alone 4.83 N m s)"
+ },
+ "T1": {
+  "yaw_rate_max": 0.017421362289904527,
+  "yaw_hover": -4.016561885427904e-05,
+  "yaw_max_noballast": 0.7619213358197784,
+  "QA": 2.819937745802469,
+  "QB": 2.8253362830157482,
+  "IqA": 35.80316869077315,
+  "reaction_meas": -2.5982095135045973,
+  "reaction_pred": -2.81661409204226
+ },
+ "T2 slide travel follows 40 mm sin(crank angle) through the yoke contacts at 9 corners (error below 0.3 mm)": {
+  "ok": true,
+  "detail": "worst error 0.100 mm; corners reach +-30.1 / 30.0 mm"
+ },
+ "T2 CG shift equals the CAD mass prediction (error below 0.05 mm)": {
+  "ok": true,
+  "detail": "worst error 0.0219 mm; shift at the corners up to 5.52 / 5.53 mm in world x / y"
+ },
+ "T2 yoke contact penetration stays below 0.1 mm": {
+  "ok": true,
+  "detail": "max 0.059 mm"
+ },
+ "T2 servo torque stays under the STS3215 stall torque (2.94 N m at 12 V)": {
+  "ok": true,
+  "detail": "peak 2.94 N m during corner moves"
+ },
+ "T2 full 60 mm traverse in under 0.6 s (servo speed 4.7 rad/s)": {
+  "ok": true,
+  "detail": "0.396 s for the slide to reach 95 % of +30 mm"
+ },
+ "T2 unpowered hold: with a 0.10 N m breakaway torque at each servo shaft the carriage holds at 20 deg tilt (0.34 g)": {
+  "ok": true,
+  "detail": "load torque on the crank at 20 deg tilt is 0.093 N m (X'); drift with 0.10 N m breakaway 0.15 mm; the STS3215 breakaway torque is NOT known: unproven"
+ },
+ "T2": {
+  "rows": [
+   {
+    "cx_deg": -48.59037789072867,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": -29.960804665353248,
+    "dy_mm": 29.934434944727528,
+    "dx_exp_mm": -29.999999999999776,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     -5.521013273836294,
+     -0.3795522471971072
+    ],
+    "cg_pred_mm": [
+     -5.499177515847762,
+     -0.3807618569151486
+    ]
+   },
+   {
+    "cx_deg": -48.569737995431446,
+    "cy_deg": 2.0414740128486622e-14,
+    "dx_mm": -29.890804602184065,
+    "dy_mm": 0.060646428491323665,
+    "dx_exp_mm": -29.990467154453746,
+    "dy_exp_mm": 1.4252177247244073e-14,
+    "cg_shift_mm": [
+     -2.947599030715116,
+     -2.931437918752793
+    ],
+    "cg_pred_mm": [
+     -2.938285668694148,
+     -2.927915884536822
+    ]
+   },
+   {
+    "cx_deg": -48.6101615121726,
+    "cy_deg": -48.59037789072867,
+    "dx_mm": -30.10822088715849,
+    "dy_mm": -29.90811223403145,
+    "dx_exp_mm": -30.009133708480142,
+    "dy_exp_mm": -29.999999999999776,
+    "cg_shift_mm": [
+     -0.40206834079411147,
+     -5.52743217301193
+    ],
+    "cg_pred_mm": [
+     -0.39747782497552664,
+     -5.5113926281257895
+    ]
+   },
+   {
+    "cx_deg": -0.020294844486644002,
+    "cy_deg": -48.59037789072867,
+    "dx_mm": 0.08520195284638891,
+    "dy_mm": -29.90811223403145,
+    "dx_exp_mm": -0.014168474002609191,
+    "dy_exp_mm": -29.999999999999776,
+    "cg_shift_mm": [
+     2.5700463593272507,
+     -2.5611178581491765
+    ],
+    "cg_pred_mm": [
+     2.5653180301158782,
+     -2.5485967730343853
+    ]
+   },
+   {
+    "cx_deg": 0.023267781708084648,
+    "cy_deg": -1.1147224346461903e-14,
+    "dx_mm": 0.11561883280181566,
+    "dy_mm": -0.06435028825623151,
+    "dx_exp_mm": 0.01624397557117161,
+    "dy_exp_mm": -7.782230692169333e-15,
+    "cg_shift_mm": [
+     0.016850378598161832,
+     0.005847281962786548
+    ],
+    "cg_pred_mm": [
+     0.016846900645513217,
+     0.005843802585513381
+    ]
+   },
+   {
+    "cx_deg": -0.023262575722523514,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": -0.11561519296202045,
+    "dy_mm": 29.951445375593966,
+    "dx_exp_mm": -0.016240341107917115,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     -2.5845286304982897,
+     2.554045017116309
+    ],
+    "cg_pred_mm": [
+     -2.572007109854355,
+     2.5493171209578587
+    ]
+   },
+   {
+    "cx_deg": 48.58347966161826,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": 29.897152380522552,
+    "dy_mm": 29.951445375593966,
+    "dx_exp_mm": 29.996814382383427,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     0.3640653630060275,
+     5.508433415767528
+    ],
+    "cg_pred_mm": [
+     0.37306155088472126,
+     5.494385781696935
+    ]
+   },
+   {
+    "cx_deg": 48.61015362309489,
+    "cy_deg": 1.3311027458419969e-14,
+    "dx_mm": 30.10821723992374,
+    "dy_mm": 0.06044533910836977,
+    "dx_exp_mm": 30.009130066961305,
+    "dy_exp_mm": 9.292850238912041e-15,
+    "cg_shift_mm": [
+     2.9527886713714895,
+     2.968924456300071
+    ],
+    "cg_pred_mm": [
+     2.9492671684694347,
+     2.959602568846059
+    ]
+   },
+   {
+    "cx_deg": 48.580026851556006,
+    "cy_deg": -48.59039107275057,
+    "dx_mm": 29.895557562198118,
+    "dy_mm": -29.899520281187982,
+    "dx_exp_mm": 29.995219703690104,
+    "dy_exp_mm": -30.000006087070677,
+    "cg_shift_mm": [
+     5.498043286917009,
+     0.374141814735176
+    ],
+    "cg_pred_mm": [
+     5.489790014340643,
+     0.37734432814735575
+    ]
+   }
+  ],
+  "cg_range_mm": [
+   5.521013273836294,
+   5.52743217301193
+  ],
+  "holds": [
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.0,
+    "drift_mm": 7.454037521293759
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.05,
+    "drift_mm": 0.12864700096735052
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.1,
+    "drift_mm": 0.1208589598349337
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.2,
+    "drift_mm": 0.1134339433029696
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.0,
+    "drift_mm": 15.019765214801527
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.05,
+    "drift_mm": 6.800957270893763
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.1,
+    "drift_mm": 0.14607339777148634
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.2,
+    "drift_mm": 0.13175653162980086
+   }
+  ],
+  "crank_load_Nm_20deg": 0.09330066851609851,
+  "peak_servo_Nm": 2.94,
+  "traverse_s": 0.39639999999907616
+ },
+ "T3 rotor A caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+  "ok": true,
+  "detail": "worst excursion 0.399 deg, worst final 0.228 deg (1.04 mm at R = 150; clearance 1.5 mm)"
+ },
+ "T3 rotor A pin is engaged at the end of every trial": {
+  "ok": true,
+  "detail": "pin position [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5] mm (0 = nominal engaged)"
+ },
+ "T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+  "ok": true,
+  "detail": "final [0.047, 0.066, 0.015, 0.221] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+ },
+ "T3 rotor B caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+  "ok": true,
+  "detail": "worst excursion 0.230 deg, worst final 0.050 deg (0.60 mm at R = 150; clearance 1.5 mm)"
+ },
+ "T3 rotor B pin is engaged at the end of every trial": {
+  "ok": true,
+  "detail": "pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = nominal engaged)"
+ },
+ "T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+  "ok": true,
+  "detail": "final [0.013, 0.133, 0.085, 0.141] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+ },
+ "T3": {
+  "A": {
+   "offsets": [
+    {
+     "offset": -5.0,
+     "exc": 0.3886838076799386,
+     "final": 0.22752585032188857
+    },
+    {
+     "offset": -3.0,
+     "exc": 0.388377841279953,
+     "final": 0.22676906601491473
+    },
+    {
+     "offset": -1.0,
+     "exc": 0.38139414392445115,
+     "final": 0.22652230663364376
+    },
+    {
+     "offset": -0.2,
+     "exc": 0.3941530918072455,
+     "final": 0.22699063975024777
+    },
+    {
+     "offset": 0.2,
+     "exc": 0.38587345539133133,
+     "final": 0.2259058342794374
+    },
+    {
+     "offset": 1.0,
+     "exc": 0.3989944998909126,
+     "final": 0.22646293034231121
+    },
+    {
+     "offset": 3.0,
+     "exc": 0.38815844013139755,
+     "final": 0.22739229643254394
+    },
+    {
+     "offset": 5.0,
+     "exc": 0.38850903050741714,
+     "final": 0.22764239539509773
+    }
+   ],
+   "coast": [
+    {
+     "w": 0.1,
+     "final": 0.04682618562271348
+    },
+    {
+     "w": 0.2,
+     "final": 0.06565060172661236
+    },
+    {
+     "w": 0.3,
+     "final": 0.015206059262344036
+    },
+    {
+     "w": 0.5,
+     "final": 0.22139365499334868
+    }
+   ]
+  },
+  "B": {
+   "offsets": [
+    {
+     "offset": -5.0,
+     "exc": 0.22780324594331233,
+     "final": 0.04714777653626217
+    },
+    {
+     "offset": -3.0,
+     "exc": 0.22663774102660977,
+     "final": 0.04717648027024999
+    },
+    {
+     "offset": -1.0,
+     "exc": 0.2278712564746888,
+     "final": 0.04714625453140855
+    },
+    {
+     "offset": -0.2,
+     "exc": 0.22886773514043274,
+     "final": 0.04730334838656769
+    },
+    {
+     "offset": 0.2,
+     "exc": 0.2280310924735528,
+     "final": 0.04714197917267193
+    },
+    {
+     "offset": 1.0,
+     "exc": 0.22879644204813476,
+     "final": 0.04999277905972177
+    },
+    {
+     "offset": 3.0,
+     "exc": 0.2301870570451958,
+     "final": 0.05010520202110013
+    },
+    {
+     "offset": 5.0,
+     "exc": 0.22888644683562076,
+     "final": 0.04706398369909268
+    }
+   ],
+   "coast": [
+    {
+     "w": 0.1,
+     "final": 0.013031297781180675
+    },
+    {
+     "w": 0.2,
+     "final": 0.13325783312672282
+    },
+    {
+     "w": 0.3,
+     "final": 0.08540870312384832
+    },
+    {
+     "w": 0.5,
+     "final": 0.14127830258083193
+    }
+   ]
+  }
+ },
+ "T4 rotor A: a rotor coasting with the motor released is caught by the pin only up to 4.0 rad/s (38 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 174 rad/s": {
+  "ok": true,
+  "detail": "caught at 4.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (1067 N) or the lead-in kicking the pin out"
+ },
+ "T4 rotor B: a rotor coasting with the motor released is caught by the pin only up to 2.0 rad/s (19 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 199 rad/s": {
+  "ok": true,
+  "detail": "caught at 2.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (628 N) or the lead-in kicking the pin out"
+ },
+ "T4": {
+  "A": {
+   "rows": [
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 0.3,
+     "final_deg": 0.041572227327606015,
+     "peak_N": 50.35781700526604,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 1.0,
+     "final_deg": -0.24761308753008393,
+     "peak_N": 153.10473399926818,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 2.0,
+     "final_deg": 0.23215969679407067,
+     "peak_N": 425.38128405749785,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 4.0,
+     "final_deg": -0.18215935772053626,
+     "peak_N": 852.7148966565064,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 8.0,
+     "final_deg": 0.23686685499097848,
+     "peak_N": 1701.2207305048562,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 16.0,
+     "final_deg": -0.21195912809051265,
+     "peak_N": 2707.627506077582,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 40.0,
+     "final_deg": 0.15223832166844886,
+     "peak_N": 5905.004069336299,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 0.3,
+     "final_deg": -7.893398937000455,
+     "peak_N": 1.6764346939713304,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 1.0,
+     "final_deg": 0.16718328445750785,
+     "peak_N": 52.71571425993555,
+     "caught": true
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 2.0,
+     "final_deg": -0.15198303064724428,
+     "peak_N": 215.46891117317637,
+     "caught": true
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 4.0,
+     "final_deg": 0.04509380338473079,
+     "peak_N": 774.1885307278297,
+     "caught": true
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 8.0,
+     "final_deg": 0.0691450378184868,
+     "peak_N": 1626.30421761168,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 16.0,
+     "final_deg": 0.01251691651486908,
+     "peak_N": 2604.1659237748972,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 40.0,
+     "final_deg": -0.02405294071073172,
+     "peak_N": 5757.087155949648,
+     "caught": false
+    }
+   ],
+   "w_catch_released": 4.0,
+   "coast_to_catchable_s": 45.12999999999959,
+   "coast_to_stop_s": 68.70999999999825,
+   "brake_time_s": 1.2254319827072968,
+   "brake_energy_J": 419.0691104337217
+  },
+  "B": {
+   "rows": [
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 0.3,
+     "final_deg": -8.982271055102785,
+     "peak_N": 5.392057370010114,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 1.0,
+     "final_deg": 0.16346207295239878,
+     "peak_N": 107.00559425473358,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 2.0,
+     "final_deg": -0.12212862821141357,
+     "peak_N": 537.3118018751242,
+     "caught": true
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 4.0,
+     "final_deg": 0.07862924823189132,
+     "peak_N": 1435.2036873472312,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 8.0,
+     "final_deg": -0.007941927416368344,
+     "peak_N": 2669.6740516031064,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 16.0,
+     "final_deg": -0.12213328704882542,
+     "peak_N": 5191.270753751521,
+     "caught": false
+    },
+    {
+     "mode": "released (ESC off, high impedance)",
+     "w0": 40.0,
+     "final_deg": 0.014595225563653003,
+     "peak_N": 10566.024143815725,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 0.3,
+     "final_deg": -9.233713261323174,
+     "peak_N": 5.393993391914526,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 1.0,
+     "final_deg": -3.3960161917440814,
+     "peak_N": 5.382666649892889,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 2.0,
+     "final_deg": -0.048166134032413765,
+     "peak_N": 154.34801796602434,
+     "caught": true
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 4.0,
+     "final_deg": -0.043352826999353056,
+     "peak_N": 1102.1677630530783,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 8.0,
+     "final_deg": -0.014846879535610924,
+     "peak_N": 2422.609254223332,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 16.0,
+     "final_deg": 0.0973415512869451,
+     "peak_N": 5040.944695244703,
+     "caught": false
+    },
+    {
+     "mode": "windings shorted (dynamic brake, ESC low side on)",
+     "w0": 40.0,
+     "final_deg": 0.0468282523080461,
+     "peak_N": 3772.8029550796555,
+     "caught": false
+    }
+   ],
+   "w_catch_released": 2.0,
+   "coast_to_catchable_s": 58.24999999999698,
+   "coast_to_stop_s": 68.88999999999834,
+   "brake_time_s": 1.2254319827072968,
+   "brake_energy_J": 480.106943489991
+  }
+ }
+}

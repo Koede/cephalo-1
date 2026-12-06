@@ -1,0 +1,10170 @@
+{
+ "file": "body_spec.json",
+ "version": 2,
+ "model": "Cephalo-0 body2, rev 2026-12-06 (rev 5 arms, power findings)",
+ "supersedes": "cephalo0/body/body_spec.json (version 1); see changes_since_v1.md",
+ "frame": "sphere centre at the origin, +z up, arm 0 on +x; mm, g, s; MJCF is in m, kg",
+ "tags": "[CAD] taken from the solids, [calc], [repo] repo file, [web] search-result text only, [recall] unverified memory, [assumed] chosen here, [sim] MuJoCo run",
+ "fidelity": "Rigid bodies from the CAD solids; ideal bearings; motors modelled as FOC voltage-limited drives with the constants below (no inductance dynamics, no thermal state); servo = torque and speed limited position loop, no backlash; lock and yoke contacts are soft contacts tuned stiff. No aero in the MJCF: aero torque is applied from outside by the caller (kQ below).",
+ "mass": {
+  "total_raw_g": {
+   "value": 5002.15,
+   "prov": "[CAD solids x density + bought masses + the real rev 5 arm lumps (arm_masses.py)]; the ballast is listed separately and is in the MJCF and the mass loop"
+  },
+  "margin": {
+   "value": 1.05,
+   "prov": "[assumed] 5 % for unmodelled wire, glue, fasteners; applied in the mass loop only"
+  },
+  "total_with_margin_g": 5252.3,
+  "total_mjcf_g": 5009.6,
+  "total_mjcf_prov": "raw + blade-tip ballast (side in ballast_side); this is the mass the propeller-mode MJCF carries",
+  "cg_mm": [
+   -0.51,
+   -0.205,
+   -30.571
+  ],
+  "cg_prov": "[CAD] slide at zero; v2 has no brass balance weights: the pack and BMS offset on the tray (clamped 1.5 mm), two steel ballast cups at the stage outrigger ends and the stage neutral trim the static CG",
+  "ballast": {
+   "value_g": 7.416832005691588,
+   "side": "A",
+   "at_radius_mm": 320.0,
+   "prov": "[calc] so that I_A w_A = I_B w_B at hover (net spin momentum zero)"
+  },
+  "groups": {
+   "F": {
+    "mass_g": 1556.286,
+    "com_mm": [
+     -2.556,
+     -1.321,
+     -12.185
+    ],
+    "I_com_g_mm2": [
+     [
+      11685835.5,
+      338875.1,
+      158908.9
+     ],
+     [
+      338875.1,
+      11576144.2,
+      -86833.4
+     ],
+     [
+      158908.9,
+      -86833.4,
+      7453406.1
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.011685835460887374,
+      0.0003388751037379871,
+      0.00015890888933771784
+     ],
+     [
+      0.0003388751037379871,
+      0.011576144239850558,
+      -8.683343982748543e-05
+     ],
+     [
+      0.00015890888933771784,
+      -8.683343982748543e-05,
+      0.00745340614805746
+     ]
+    ],
+    "members": "owner F and the lock pins excluded"
+   },
+   "rotorA": {
+    "mass_g": 569.215,
+    "com_mm": [
+     0.0,
+     -0.007,
+     -98.496
+    ],
+    "I_com_g_mm2": [
+     [
+      1180626.0,
+      -131267.6,
+      0.0
+     ],
+     [
+      -131267.6,
+      1355054.7,
+      -195.6
+     ],
+     [
+      0.0,
+      -195.6,
+      2073331.4
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.0011806260361024751,
+      -0.0001312675892660665,
+      1.7947083814533473e-12
+     ],
+     [
+      -0.0001312675892660665,
+      0.0013550546930934182,
+      -1.9559757982054793e-07
+     ],
+     [
+      1.7947083814533473e-12,
+      -1.9559757982054793e-07,
+      0.002073331443231038
+     ]
+    ],
+    "members": "owner A parts (arms are separate bodies arm0, arm2)"
+   },
+   "rotorB": {
+    "mass_g": 671.182,
+    "com_mm": [
+     -0.0,
+     -0.018,
+     -32.541
+    ],
+    "I_com_g_mm2": [
+     [
+      3166750.8,
+      77929.5,
+      0.0
+     ],
+     [
+      77929.5,
+      1663431.8,
+      433.9
+     ],
+     [
+      0.0,
+      433.9,
+      4500137.7
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.0031667507956725798,
+      7.792951827886856e-05,
+      1.4012559507392553e-13
+     ],
+     [
+      7.792951827886856e-05,
+      0.001663431823343531,
+      4.338933295130991e-07
+     ],
+     [
+      1.4012559507392553e-13,
+      4.338933295130991e-07,
+      0.004500137723955648
+     ]
+    ],
+    "members": "owner B parts (arms are separate bodies arm1, arm3)"
+   },
+   "carriage": {
+    "mass_g": 89.503,
+    "com_mm": [
+     -0.476,
+     2.934,
+     19.776
+    ],
+    "I_com_g_mm2": [
+     [
+      108966.0,
+      57439.5,
+      -97.1
+     ],
+     [
+      57439.5,
+      113636.2,
+      597.7
+     ],
+     [
+      -97.1,
+      597.7,
+      218430.6
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.00010896596735763899,
+      5.743945020281604e-05,
+      -9.705287736044543e-08
+     ],
+     [
+      5.743945020281604e-05,
+      0.00011363615819055988,
+      5.976855753294944e-07
+     ],
+     [
+      -9.705287736044543e-08,
+      5.976855753294944e-07,
+      0.00021843055950836047
+     ]
+    ],
+    "members": "owner MX"
+   },
+   "tray": {
+    "mass_g": 605.688,
+    "com_mm": [
+     2.834,
+     0.905,
+     52.199
+    ],
+    "I_com_g_mm2": [
+     [
+      644117.9,
+      -418022.1,
+      -16027.9
+     ],
+     [
+      -418022.1,
+      644417.0,
+      -13403.9
+     ],
+     [
+      -16027.9,
+      -13403.9,
+      1028961.2
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.0006441179039077052,
+      -0.00041802214306175655,
+      -1.60278617039942e-05
+     ],
+     [
+      -0.00041802214306175655,
+      0.0006444170374306462,
+      -1.3403870397828404e-05
+     ],
+     [
+      -1.60278617039942e-05,
+      -1.3403870397828404e-05,
+      0.001028961199506085
+     ]
+    ],
+    "members": "owner MY (pack)"
+   },
+   "crankX": {
+    "mass_g": 2.866,
+    "com_mm": [
+     -64.235,
+     64.235,
+     19.678
+    ],
+    "I_com_g_mm2": [
+     [
+      325.8,
+      301.3,
+      4.6
+     ],
+     [
+      301.3,
+      325.8,
+      -4.6
+     ],
+     [
+      4.6,
+      -4.6,
+      648.3
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      3.258098146218891e-07,
+      3.012836998835539e-07,
+      4.64539108487384e-09
+     ],
+     [
+      3.012836998835539e-07,
+      3.258098146218941e-07,
+      -4.645391084870068e-09
+     ],
+     [
+      4.64539108487384e-09,
+      -4.645391084870068e-09,
+      6.48306082107955e-07
+     ]
+    ],
+    "members": "owner CX"
+   },
+   "crankY": {
+    "mass_g": 3.387,
+    "com_mm": [
+     -18.345,
+     -18.345,
+     22.325
+    ],
+    "I_com_g_mm2": [
+     [
+      426.0,
+      -379.5,
+      -43.0
+     ],
+     [
+      -379.5,
+      426.0,
+      -43.0
+     ],
+     [
+      -43.0,
+      -43.0,
+      807.1
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      4.260362497367694e-07,
+      -3.7950409143093563e-07,
+      -4.297424667101827e-08
+     ],
+     [
+      -3.7950409143093563e-07,
+      4.260362497367685e-07,
+      -4.2974246671018426e-08
+     ],
+     [
+      -4.297424667101827e-08,
+      -4.2974246671018426e-08,
+      8.070636430756904e-07
+     ]
+    ],
+    "members": "owner CY"
+   },
+   "lockA": {
+    "mass_g": 1.382,
+    "com_mm": [
+     0.0,
+     16.5,
+     -144.0
+    ],
+    "I_com_g_mm2": [
+     [
+      15.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      15.8
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      1.577326666666423e-08,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.6842666666642296e-09,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.577326666666663e-08
+     ]
+    ],
+    "members": "lock_pin_A"
+   },
+   "lockB": {
+    "mass_g": 2.419,
+    "com_mm": [
+     -0.0,
+     37.4,
+     4.1
+    ],
+    "I_com_g_mm2": [
+     [
+      126.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      4.8,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      126.4
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      1.2635090400802666e-07,
+      -2.013571528187515e-24,
+      -4.248394228429207e-25
+     ],
+     [
+      -2.013571528187515e-24,
+      4.782200878891685e-09,
+      0.0
+     ],
+     [
+      -4.248394228429207e-25,
+      0.0,
+      1.2635090385210015e-07
+     ]
+    ],
+    "members": "lock_pin_B"
+   },
+   "arm0": {
+    "mass_g": 411.155,
+    "com_mm": [
+     149.807,
+     2.313,
+     -79.029
+    ],
+    "I_com_g_mm2": [
+     [
+      258838.8,
+      67877.7,
+      103919.5
+     ],
+     [
+      67877.7,
+      3514352.0,
+      -13022.2
+     ],
+     [
+      103919.5,
+      -13022.2,
+      3627055.7
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.0002588387750414581,
+      6.787771113298065e-05,
+      0.00010391945204938296
+     ],
+     [
+      6.787771113298065e-05,
+      0.003514351984635687,
+      -1.3022236092973618e-05
+     ],
+     [
+      0.00010391945204938296,
+      -1.3022236092973618e-05,
+      0.0036270556943835516
+     ]
+    ],
+    "members": "rev 5 arm 0 lump body (segments, servos, hardware as one body, propeller pose)"
+   },
+   "arm1": {
+    "mass_g": 342.661,
+    "com_mm": [
+     -0.583,
+     151.918,
+     -36.451
+    ],
+    "I_com_g_mm2": [
+     [
+      1901038.2,
+      10650.2,
+      25382.1
+     ],
+     [
+      10650.2,
+      244183.6,
+      -213618.3
+     ],
+     [
+      25382.1,
+      -213618.3,
+      1968317.6
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.00190103818847252,
+      1.0650220560910808e-05,
+      2.5382108406169246e-05
+     ],
+     [
+      1.0650220560910808e-05,
+      0.00024418355360543973,
+      -0.00021361830772384464
+     ],
+     [
+      2.5382108406169246e-05,
+      -0.00021361830772384464,
+      0.001968317645654436
+     ]
+    ],
+    "members": "rev 5 arm 1 lump body (segments, servos, hardware as one body, propeller pose)"
+   },
+   "arm2": {
+    "mass_g": 411.155,
+    "com_mm": [
+     -149.807,
+     -2.313,
+     -79.029
+    ],
+    "I_com_g_mm2": [
+     [
+      258838.8,
+      67877.7,
+      -103919.5
+     ],
+     [
+      67877.7,
+      3514352.0,
+      13022.2
+     ],
+     [
+      -103919.5,
+      13022.2,
+      3627055.7
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.00025883877504145805,
+      6.787771113298109e-05,
+      -0.00010391945204938296
+     ],
+     [
+      6.787771113298109e-05,
+      0.003514351984635687,
+      1.3022236092973634e-05
+     ],
+     [
+      -0.00010391945204938296,
+      1.3022236092973634e-05,
+      0.0036270556943835516
+     ]
+    ],
+    "members": "rev 5 arm 2 lump body (segments, servos, hardware as one body, propeller pose)"
+   },
+   "arm3": {
+    "mass_g": 342.661,
+    "com_mm": [
+     0.583,
+     -151.918,
+     -36.451
+    ],
+    "I_com_g_mm2": [
+     [
+      1901038.2,
+      10650.2,
+      -25382.1
+     ],
+     [
+      10650.2,
+      244183.6,
+      213618.3
+     ],
+     [
+      -25382.1,
+      213618.3,
+      1968317.6
+     ]
+    ],
+    "I_com_kg_m2": [
+     [
+      0.00190103818847252,
+      1.0650220560910559e-05,
+      -2.538210840616922e-05
+     ],
+     [
+      1.0650220560910559e-05,
+      0.0002441835536054398,
+      0.00021361830772384464
+     ],
+     [
+      -2.538210840616922e-05,
+      0.00021361830772384464,
+      0.0019683176456544364
+     ]
+    ],
+    "members": "rev 5 arm 3 lump body (segments, servos, hardware as one body, propeller pose)"
+   }
+  },
+  "parts": [
+   {
+    "name": "shell_cap",
+    "owner": "A",
+    "material": "PETG",
+    "mass_g": 128.954,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -105.157
+    ],
+    "I_com_g_mm2": [
+     [
+      688151.6,
+      1258.7,
+      0.0
+     ],
+     [
+      1258.7,
+      674479.6,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1212748.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "shell_cap.stl",
+    "prov": "[CAD] slots, 1.2 mm wall [task], PETG 1.27"
+   },
+   {
+    "name": "shell_band",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 94.413,
+    "com_mm": [
+     -0.0,
+     -0.0,
+     -37.631
+    ],
+    "I_com_g_mm2": [
+     [
+      962656.4,
+      -1201.9,
+      0.0
+     ],
+     [
+      -1201.9,
+      842481.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1755499.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "shell_band.stl",
+    "prov": "[CAD]"
+   },
+   {
+    "name": "shell_upper",
+    "owner": "F",
+    "material": "PETG",
+    "mass_g": 243.446,
+    "com_mm": [
+     -0.753,
+     -0.0,
+     69.291
+    ],
+    "I_com_g_mm2": [
+     [
+      2193353.0,
+      -0.0,
+      -7174.5
+     ],
+     [
+      -0.0,
+      2171565.7,
+      0.0
+     ],
+     [
+      -7174.5,
+      0.0,
+      3386503.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "shell_upper.stl",
+    "prov": "[CAD]"
+   },
+   {
+    "name": "eye_lens",
+    "owner": "F",
+    "material": "PC",
+    "mass_g": 4.944,
+    "com_mm": [
+     124.936,
+     -0.0,
+     30.461
+    ],
+    "I_com_g_mm2": [
+     [
+      665.5,
+      0.0,
+      94.7
+     ],
+     [
+      0.0,
+      507.4,
+      -0.0
+     ],
+     [
+      94.7,
+      -0.0,
+      219.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "eye_lens.stl",
+    "prov": "[CAD] oval lens 6x27x50, polycarbonate [recall]"
+   },
+   {
+    "name": "seam_cap_rim",
+    "owner": "A",
+    "material": "PETG",
+    "mass_g": 9.405,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -66.91
+    ],
+    "I_com_g_mm2": [
+     [
+      100933.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      60756.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      161674.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "seam_cap_rim.stl",
+    "prov": "[calc] 3.5x3 mm ring inside the seam edge, along the seam cone"
+   },
+   {
+    "name": "seam_band_lower_rim",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 9.14,
+    "com_mm": [
+     -0.0,
+     -0.0,
+     -63.11
+    ],
+    "I_com_g_mm2": [
+     [
+      97692.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      63950.8,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      161628.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "seam_band_lower_rim.stl",
+    "prov": "[calc] 3.5x3 mm ring inside the seam edge, along the seam cone"
+   },
+   {
+    "name": "seam_band_upper_rim",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 8.333,
+    "com_mm": [
+     0.0,
+     0.0,
+     -10.868
+    ],
+    "I_com_g_mm2": [
+     [
+      89785.7,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      89785.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      179558.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "seam_band_upper_rim.stl",
+    "prov": "[calc] 3.5x3 mm ring inside the seam edge, along the seam cone"
+   },
+   {
+    "name": "seam_upper_lower_rim",
+    "owner": "F",
+    "material": "PETG",
+    "mass_g": 8.356,
+    "com_mm": [
+     0.0,
+     0.0,
+     -6.591
+    ],
+    "I_com_g_mm2": [
+     [
+      90349.4,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      90349.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      180686.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "seam_upper_lower_rim.stl",
+    "prov": "[calc] 3.5x3 mm ring inside the seam edge, along the seam cone"
+   },
+   {
+    "name": "mast",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 102.426,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -67.182
+    ],
+    "I_com_g_mm2": [
+     [
+      206979.6,
+      0.0,
+      -457.0
+     ],
+     [
+      0.0,
+      206987.6,
+      -1144.9
+     ],
+     [
+      -457.0,
+      -1144.9,
+      18884.5
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "mast.stl",
+    "prov": "[CAD] solid, OD 30 ID 24 6061 [calc/assumed]; four wall slots for the phase leads and the brush leads (MAST_SLOTS)"
+   },
+   {
+    "name": "hub_plate_A",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 29.364,
+    "com_mm": [
+     -0.0,
+     -0.0,
+     -85.52
+    ],
+    "I_com_g_mm2": [
+     [
+      12632.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      13205.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      25759.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "hub_plate_A.stl",
+    "prov": "[CAD] solid, 6061 [recall], 4 mm, bearing-2 seat bore r 21"
+   },
+   {
+    "name": "motor_A_bell",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 147.84,
+    "com_mm": [
+     0.0,
+     0.0,
+     -102.106
+    ],
+    "I_com_g_mm2": [
+     [
+      114382.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      114382.1,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      195341.6
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "motor_A_bell.stl",
+    "prov": "[web] RO80 352 g total; bell share 0.42 [assumed]; OD 80 [assumed]; face bored r 21 for bearing 2"
+   },
+   {
+    "name": "motor_A_stator",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 204.16,
+    "com_mm": [
+     0.0,
+     0.0,
+     -109.77
+    ],
+    "I_com_g_mm2": [
+     [
+      77109.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      77109.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      141279.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "motor_A_stator.stl",
+    "prov": "[web] mass; stator OD/ID/height [assumed]"
+   },
+   {
+    "name": "stator_sleeve_A",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 30.816,
+    "com_mm": [
+     -0.461,
+     -0.0,
+     -107.863
+    ],
+    "I_com_g_mm2": [
+     [
+      6782.2,
+      -0.0,
+      -122.9
+     ],
+     [
+      -0.0,
+      6551.2,
+      -0.0
+     ],
+     [
+      -122.9,
+      -0.0,
+      9920.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "stator_sleeve_A.stl",
+    "prov": "[CAD] solid, 6061; notch 13 x 6 mm for the phase leads"
+   },
+   {
+    "name": "encoder_board_A",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 2.0,
+    "com_mm": [
+     27.0,
+     0.0,
+     -96.72
+    ],
+    "I_com_g_mm2": [
+     [
+      11.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      24.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      34.7
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "encoder_board_A.stl",
+    "prov": "[assumed] AS5047P-class chip [web: 14-bit SPI/ABI/UVW, parts_candidates.md]"
+   },
+   {
+    "name": "encoder_magnet_A",
+    "owner": "A",
+    "material": "NdFeB",
+    "mass_g": 29.752,
+    "com_mm": [
+     0.0,
+     0.0,
+     -92.47
+    ],
+    "I_com_g_mm2": [
+     [
+      11008.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      11008.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      21941.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "encoder_magnet_A.stl",
+    "prov": "[assumed] 28-pole ring magnet, OD 60, ID 48, 3.9 mm; one index pellet"
+   },
+   {
+    "name": "bearing_A1_inner",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.8,
+    "com_mm": [
+     0.0,
+     0.0,
+     -73.82
+    ],
+    "I_com_g_mm2": [
+     [
+      1196.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      1196.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      2320.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_A1_inner.stl",
+    "prov": "[recall] 61806-2RS class, mass [assumed] 22 g"
+   },
+   {
+    "name": "bearing_A1_outer",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 13.2,
+    "com_mm": [
+     0.0,
+     0.0,
+     -73.82
+    ],
+    "I_com_g_mm2": [
+     [
+      2529.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      2529.6,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      4951.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_A1_outer.stl",
+    "prov": "[recall] 61806-2RS class"
+   },
+   {
+    "name": "bearing_A2_inner",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.8,
+    "com_mm": [
+     0.0,
+     0.0,
+     -87.02
+    ],
+    "I_com_g_mm2": [
+     [
+      1196.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      1196.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      2320.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_A2_inner.stl",
+    "prov": "[recall] 61806-2RS class, mass [assumed] 22 g"
+   },
+   {
+    "name": "bearing_A2_outer",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 13.2,
+    "com_mm": [
+     0.0,
+     0.0,
+     -87.02
+    ],
+    "I_com_g_mm2": [
+     [
+      2529.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      2529.6,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      4951.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_A2_outer.stl",
+    "prov": "[recall] 61806-2RS class"
+   },
+   {
+    "name": "hub_boss_A",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 26.153,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -77.4
+    ],
+    "I_com_g_mm2": [
+     [
+      8098.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      8098.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      15156.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "hub_boss_A.stl",
+    "prov": "[CAD] solid, 6061; top lip r 19.6..21 holds the bearing 1 outer ring"
+   },
+   {
+    "name": "preload_wave_A",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 0.5,
+    "com_mm": [
+     0.0,
+     0.0,
+     -70.07
+    ],
+    "I_com_g_mm2": [
+     [
+      66.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      66.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      133.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "preload_wave_A.stl",
+    "prov": "[assumed] wave washer 0.5 mm high, about 60 N preload [assumed]"
+   },
+   {
+    "name": "preload_collar_A",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -69.22
+    ],
+    "I_com_g_mm2": [
+     [
+      263.9,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      263.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      527.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "preload_collar_A.stl",
+    "prov": "[assumed] set-screw clamp collar on the mast, 1.2 mm"
+   },
+   {
+    "name": "bearing_stop_A",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -91.62
+    ],
+    "I_com_g_mm2": [
+     [
+      264.5,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      264.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      527.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_stop_A.stl",
+    "prov": "[assumed] set-screw collar under bearing 2 (the preload reaction)"
+   },
+   {
+    "name": "rotor_board_A",
+    "owner": "A",
+    "material": "FR4",
+    "mass_g": 30.0,
+    "com_mm": [
+     -0.0,
+     0.0,
+     -79.52
+    ],
+    "I_com_g_mm2": [
+     [
+      14654.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      14654.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      29129.6
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "rotor_board_A.stl",
+    "prov": "[assumed from the BOM, board_mass.py] ring PCB OD 72, ID 52, 6 mm slot (5.6 needed)"
+   },
+   {
+    "name": "rotor_board_screws_A",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -79.27
+    ],
+    "I_com_g_mm2": [
+     [
+      907.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      907.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1801.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "rotor_board_screws_A.stl",
+    "prov": "[assumed] 4 x M2.5 screws into tapped holes in the boss flange (1 mm) and plate, at r 30"
+   },
+   {
+    "name": "hub_plate_B",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 38.89,
+    "com_mm": [
+     0.0,
+     0.0,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      40619.9,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      12800.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      53316.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "hub_plate_B.stl",
+    "prov": "[CAD] solid, 6061 [recall], 4 mm, bearing-2 seat bore r 21"
+   },
+   {
+    "name": "motor_B_bell",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 147.84,
+    "com_mm": [
+     0.0,
+     0.0,
+     -46.836
+    ],
+    "I_com_g_mm2": [
+     [
+      114382.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      114382.1,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      195341.6
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "motor_B_bell.stl",
+    "prov": "[web] RO80 352 g total; bell share 0.42 [assumed]; OD 80 [assumed]; face bored r 21 for bearing 2"
+   },
+   {
+    "name": "motor_B_stator",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 204.16,
+    "com_mm": [
+     0.0,
+     0.0,
+     -54.5
+    ],
+    "I_com_g_mm2": [
+     [
+      77109.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      77109.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      141279.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "motor_B_stator.stl",
+    "prov": "[web] mass; stator OD/ID/height [assumed]"
+   },
+   {
+    "name": "stator_sleeve_B",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 30.816,
+    "com_mm": [
+     0.461,
+     0.0,
+     -52.593
+    ],
+    "I_com_g_mm2": [
+     [
+      6782.2,
+      -0.0,
+      122.9
+     ],
+     [
+      -0.0,
+      6551.2,
+      0.0
+     ],
+     [
+      122.9,
+      0.0,
+      9920.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "stator_sleeve_B.stl",
+    "prov": "[CAD] solid, 6061; notch 13 x 6 mm for the phase leads"
+   },
+   {
+    "name": "encoder_board_B",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 2.0,
+    "com_mm": [
+     27.0,
+     0.0,
+     -41.45
+    ],
+    "I_com_g_mm2": [
+     [
+      11.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      24.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      34.7
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "encoder_board_B.stl",
+    "prov": "[assumed] AS5047P-class chip [web: 14-bit SPI/ABI/UVW, parts_candidates.md]"
+   },
+   {
+    "name": "encoder_magnet_B",
+    "owner": "B",
+    "material": "NdFeB",
+    "mass_g": 29.752,
+    "com_mm": [
+     0.0,
+     0.0,
+     -37.2
+    ],
+    "I_com_g_mm2": [
+     [
+      11008.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      11008.2,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      21941.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "encoder_magnet_B.stl",
+    "prov": "[assumed] 28-pole ring magnet, OD 60, ID 48, 3.9 mm; one index pellet"
+   },
+   {
+    "name": "bearing_B1_inner",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.8,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -18.55
+    ],
+    "I_com_g_mm2": [
+     [
+      1196.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      1196.2,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      2320.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_B1_inner.stl",
+    "prov": "[recall] 61806-2RS class, mass [assumed] 22 g"
+   },
+   {
+    "name": "bearing_B1_outer",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 13.2,
+    "com_mm": [
+     0.0,
+     0.0,
+     -18.55
+    ],
+    "I_com_g_mm2": [
+     [
+      2529.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2529.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      4951.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_B1_outer.stl",
+    "prov": "[recall] 61806-2RS class"
+   },
+   {
+    "name": "bearing_B2_inner",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.8,
+    "com_mm": [
+     0.0,
+     0.0,
+     -31.75
+    ],
+    "I_com_g_mm2": [
+     [
+      1196.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      1196.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      2320.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_B2_inner.stl",
+    "prov": "[recall] 61806-2RS class, mass [assumed] 22 g"
+   },
+   {
+    "name": "bearing_B2_outer",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 13.2,
+    "com_mm": [
+     0.0,
+     0.0,
+     -31.75
+    ],
+    "I_com_g_mm2": [
+     [
+      2529.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2529.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      4951.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_B2_outer.stl",
+    "prov": "[recall] 61806-2RS class"
+   },
+   {
+    "name": "hub_boss_B",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 26.153,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -22.13
+    ],
+    "I_com_g_mm2": [
+     [
+      8098.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      8098.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      15156.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "hub_boss_B.stl",
+    "prov": "[CAD] solid, 6061; top lip r 19.6..21 holds the bearing 1 outer ring"
+   },
+   {
+    "name": "preload_wave_B",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 0.5,
+    "com_mm": [
+     0.0,
+     0.0,
+     -14.8
+    ],
+    "I_com_g_mm2": [
+     [
+      66.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      66.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      133.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "preload_wave_B.stl",
+    "prov": "[assumed] wave washer 0.5 mm high, about 60 N preload [assumed]"
+   },
+   {
+    "name": "preload_collar_B",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -13.95
+    ],
+    "I_com_g_mm2": [
+     [
+      263.9,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      263.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      527.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "preload_collar_B.stl",
+    "prov": "[assumed] set-screw clamp collar on the mast, 1.2 mm"
+   },
+   {
+    "name": "bearing_stop_B",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     -0.0,
+     -36.35
+    ],
+    "I_com_g_mm2": [
+     [
+      264.5,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      264.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      527.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bearing_stop_B.stl",
+    "prov": "[assumed] set-screw collar under bearing 2 (the preload reaction)"
+   },
+   {
+    "name": "rotor_board_B",
+    "owner": "B",
+    "material": "FR4",
+    "mass_g": 30.0,
+    "com_mm": [
+     -0.0,
+     0.0,
+     -24.25
+    ],
+    "I_com_g_mm2": [
+     [
+      14654.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      14654.8,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      29129.6
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "rotor_board_B.stl",
+    "prov": "[assumed from the BOM, board_mass.py] ring PCB OD 72, ID 52, 6 mm slot (5.6 needed)"
+   },
+   {
+    "name": "rotor_board_screws_B",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 2.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -24.0
+    ],
+    "I_com_g_mm2": [
+     [
+      907.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      907.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1801.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "rotor_board_screws_B.stl",
+    "prov": "[assumed] 4 x M2.5 screws into tapped holes in the boss flange (1 mm) and plate, at r 30"
+   },
+   {
+    "name": "spoke_A0",
+    "owner": "A",
+    "material": "CFRP",
+    "mass_g": 2.193,
+    "com_mm": [
+     34.012,
+     34.012,
+     -110.76
+    ],
+    "I_com_g_mm2": [
+     [
+      465.0,
+      -34.1,
+      142.8
+     ],
+     [
+      -34.1,
+      465.0,
+      142.8
+     ],
+     [
+      142.8,
+      142.8,
+      139.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_A0.stl",
+    "prov": "[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)"
+   },
+   {
+    "name": "spoke_A1",
+    "owner": "A",
+    "material": "CFRP",
+    "mass_g": 2.193,
+    "com_mm": [
+     -34.012,
+     34.012,
+     -110.76
+    ],
+    "I_com_g_mm2": [
+     [
+      465.0,
+      34.1,
+      -142.8
+     ],
+     [
+      34.1,
+      465.0,
+      142.8
+     ],
+     [
+      -142.8,
+      142.8,
+      139.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_A1.stl",
+    "prov": "[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)"
+   },
+   {
+    "name": "spoke_A2",
+    "owner": "A",
+    "material": "CFRP",
+    "mass_g": 2.193,
+    "com_mm": [
+     -34.012,
+     -34.012,
+     -110.76
+    ],
+    "I_com_g_mm2": [
+     [
+      465.0,
+      -34.1,
+      -142.8
+     ],
+     [
+      -34.1,
+      465.0,
+      -142.8
+     ],
+     [
+      -142.8,
+      -142.8,
+      139.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_A2.stl",
+    "prov": "[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)"
+   },
+   {
+    "name": "spoke_A3",
+    "owner": "A",
+    "material": "CFRP",
+    "mass_g": 2.193,
+    "com_mm": [
+     34.012,
+     -34.012,
+     -110.76
+    ],
+    "I_com_g_mm2": [
+     [
+      465.0,
+      34.1,
+      142.8
+     ],
+     [
+      34.1,
+      465.0,
+      -142.8
+     ],
+     [
+      142.8,
+      -142.8,
+      139.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_A3.stl",
+    "prov": "[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)"
+   },
+   {
+    "name": "pole_disc_A",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 7.427,
+    "com_mm": [
+     0.0,
+     -0.566,
+     -145.0
+    ],
+    "I_com_g_mm2": [
+     [
+      1638.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1723.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      3356.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "pole_disc_A.stl",
+    "prov": "[CAD] 2 mm 6061"
+   },
+   {
+    "name": "drum_sleeve_A",
+    "owner": "A",
+    "material": "PETG",
+    "mass_g": 35.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -136.0
+    ],
+    "I_com_g_mm2": [
+     [
+      12638.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      12638.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      23783.0
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "drum_sleeve_A.stl",
+    "prov": "[assumed] 8 gold rings, ID 48, OD 56, 16 mm; 35 g"
+   },
+   {
+    "name": "brush_carrier_A",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 25.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -136.5
+    ],
+    "I_com_g_mm2": [
+     [
+      4511.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      4511.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      8319.1
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "brush_carrier_A.stl",
+    "prov": "[assumed] 8 brush pairs on a clamp ring, 25 g"
+   },
+   {
+    "name": "drum_sleeve_B",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 35.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -6.25
+    ],
+    "I_com_g_mm2": [
+     [
+      12638.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      12638.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      23783.0
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "drum_sleeve_B.stl",
+    "prov": "[assumed] same as A"
+   },
+   {
+    "name": "brush_carrier_B",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 25.0,
+    "com_mm": [
+     -0.0,
+     0.0,
+     -6.35
+    ],
+    "I_com_g_mm2": [
+     [
+      4511.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      4511.6,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      8319.1
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "brush_carrier_B.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "spoke_B0",
+    "owner": "B",
+    "material": "CFRP",
+    "mass_g": 5.886,
+    "com_mm": [
+     62.579,
+     62.579,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      2953.5,
+      -2878.5,
+      -0.0
+     ],
+     [
+      -2878.5,
+      2953.5,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      5898.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_B0.stl",
+    "prov": "[CAD] 12x3 CFRP bar on the diagonal, pocket-free"
+   },
+   {
+    "name": "spoke_B1",
+    "owner": "B",
+    "material": "CFRP",
+    "mass_g": 5.886,
+    "com_mm": [
+     -62.579,
+     62.579,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      2953.5,
+      2878.5,
+      0.0
+     ],
+     [
+      2878.5,
+      2953.5,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      5898.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_B1.stl",
+    "prov": "[CAD] 12x3 CFRP bar on the diagonal, pocket-free"
+   },
+   {
+    "name": "spoke_B2",
+    "owner": "B",
+    "material": "CFRP",
+    "mass_g": 5.886,
+    "com_mm": [
+     -62.579,
+     -62.579,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      2953.5,
+      -2878.5,
+      -0.0
+     ],
+     [
+      -2878.5,
+      2953.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      5898.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_B2.stl",
+    "prov": "[CAD] 12x3 CFRP bar on the diagonal, pocket-free"
+   },
+   {
+    "name": "spoke_B3",
+    "owner": "B",
+    "material": "CFRP",
+    "mass_g": 5.886,
+    "com_mm": [
+     62.579,
+     -62.579,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      2953.5,
+      2878.5,
+      -0.0
+     ],
+     [
+      2878.5,
+      2953.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      5898.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "spoke_B3.stl",
+    "prov": "[CAD] 12x3 CFRP bar on the diagonal, pocket-free"
+   },
+   {
+    "name": "band_ring_B",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 6.327,
+    "com_mm": [
+     -0.0,
+     -0.0,
+     -30.25
+    ],
+    "I_com_g_mm2": [
+     [
+      65013.5,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      65013.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      130017.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "band_ring_B.stl",
+    "prov": "[calc] 3x4 mm ring inside the band at the hub plane, broken at the four slots"
+   },
+   {
+    "name": "lock_nose_A",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 6.0,
+    "com_mm": [
+     0.0,
+     -0.707,
+     -145.5
+    ],
+    "I_com_g_mm2": [
+     [
+      445.5,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      500.5,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      937.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "lock_nose_A.stl",
+    "prov": "[CAD] ring r 10..15 under the mast end, holds the solenoid and the pin, slotted for the pin"
+   },
+   {
+    "name": "lock_pin_A",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 1.382,
+    "com_mm": [
+     0.0,
+     16.5,
+     -144.0
+    ],
+    "I_com_g_mm2": [
+     [
+      15.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      3.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      15.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "lock_pin_A.stl",
+    "prov": "[assumed] 4 x 4 mm steel pin, 11 mm long, radial; the tip reaches r 22 in the notch (5.5 mm of straight wall)"
+   },
+   {
+    "name": "lock_solenoid_A",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 6.0,
+    "com_mm": [
+     0.0,
+     -8.0,
+     -144.0
+    ],
+    "I_com_g_mm2": [
+     [
+      36.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      36.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      47.5
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "lock_solenoid_A.stl",
+    "prov": "[assumed] 8 mm push-pull solenoid, 6 g"
+   },
+   {
+    "name": "drum_flange_B",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 22.949,
+    "com_mm": [
+     0.0,
+     -0.516,
+     4.125
+    ],
+    "I_com_g_mm2": [
+     [
+      9790.4,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      10147.1,
+      -0.3
+     ],
+     [
+      0.0,
+      -0.3,
+      19850.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "drum_flange_B.stl",
+    "prov": "[CAD] 4.75 mm ring on top of sleeve B, carries the lock hole (radial, +y)"
+   },
+   {
+    "name": "lock_pin_B",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 2.419,
+    "com_mm": [
+     -0.0,
+     37.4,
+     4.1
+    ],
+    "I_com_g_mm2": [
+     [
+      126.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      4.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      126.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "lock_pin_B.stl",
+    "prov": "[assumed] 4 mm pin, radial, engaged 9 mm in the flange hole"
+   },
+   {
+    "name": "lock_servo_B",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 9.0,
+    "com_mm": [
+     0.0,
+     61.5,
+     -1.5
+    ],
+    "I_com_g_mm2": [
+     [
+      608.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      319.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      504.8
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "lock_servo_B.stl",
+    "prov": "[assumed] 9 g micro servo 23x12x17 under the deck, linear arm"
+   },
+   {
+    "name": "flow_tof_board",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 8.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -141.0
+    ],
+    "I_com_g_mm2": [
+     [
+      210.5,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      210.5,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      399.7
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "flow_tof_board.stl",
+    "prov": "[assumed] optical flow + ToF module, 20 mm, looks down through the pole hole"
+   },
+   {
+    "name": "deck",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 74.686,
+    "com_mm": [
+     1.579,
+     2.79,
+     8.0
+    ],
+    "I_com_g_mm2": [
+     [
+      223500.3,
+      5707.6,
+      -0.0
+     ],
+     [
+      5707.6,
+      230478.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      453928.5
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "deck.stl",
+    "prov": "[CAD] 2 mm 6061 disc r 68 with 6 lightening holes and 4 diagonal outriggers"
+   },
+   {
+    "name": "esc_plate_A",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 13.165,
+    "com_mm": [
+     -80.61,
+     -80.61,
+     10.0
+    ],
+    "I_com_g_mm2": [
+     [
+      2706.0,
+      380.1,
+      -0.0
+     ],
+     [
+      380.1,
+      2706.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      5403.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "esc_plate_A.stl",
+    "prov": "[assumed] 2 mm 6061 plate on the deck outrigger, heat spreader"
+   },
+   {
+    "name": "esc_A",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 35.0,
+    "com_mm": [
+     -80.61,
+     -80.61,
+     17.0
+    ],
+    "I_com_g_mm2": [
+     [
+      7111.2,
+      1044.5,
+      -0.0
+     ],
+     [
+      1044.5,
+      7111.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      13382.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "esc_A.stl",
+    "prov": "[repo power design] box 51.5 x 44 x 12 holds the 130-part board (long side tangential); mass [assumed] 35 g (v1 value kept, bottom-up 26 g)"
+   },
+   {
+    "name": "esc_plate_B",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 13.165,
+    "com_mm": [
+     80.61,
+     -80.61,
+     10.0
+    ],
+    "I_com_g_mm2": [
+     [
+      2706.0,
+      -380.1,
+      -0.0
+     ],
+     [
+      -380.1,
+      2706.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      5403.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "esc_plate_B.stl",
+    "prov": "[assumed] 2 mm 6061 plate on the deck outrigger, heat spreader"
+   },
+   {
+    "name": "esc_B",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 35.0,
+    "com_mm": [
+     80.61,
+     -80.61,
+     17.0
+    ],
+    "I_com_g_mm2": [
+     [
+      7111.2,
+      -1044.5,
+      -0.0
+     ],
+     [
+      -1044.5,
+      7111.2,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      13382.4
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "esc_B.stl",
+    "prov": "[repo power design] box 51.5 x 44 x 12 holds the 130-part board (long side tangential); mass [assumed] 35 g (v1 value kept, bottom-up 26 g)"
+   },
+   {
+    "name": "x_rod_0",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 12.19,
+    "com_mm": [
+     31.113,
+     -31.113,
+     12.0
+    ],
+    "I_com_g_mm2": [
+     [
+      7954.5,
+      -7930.4,
+      0.0
+     ],
+     [
+      -7930.4,
+      7954.5,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      15884.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_rod_0.stl",
+    "prov": "[assumed] 4 mm hardened rod, 125 mm"
+   },
+   {
+    "name": "x_post_0_a",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 0.706,
+    "com_mm": [
+     -10.96,
+     -73.186,
+     12.643
+    ],
+    "I_com_g_mm2": [
+     [
+      6.8,
+      1.3,
+      0.0
+     ],
+     [
+      1.3,
+      6.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      6.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_post_0_a.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "x_post_0_b",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 0.706,
+    "com_mm": [
+     73.186,
+     10.96,
+     12.643
+    ],
+    "I_com_g_mm2": [
+     [
+      6.8,
+      1.3,
+      0.0
+     ],
+     [
+      1.3,
+      6.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      6.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_post_0_b.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "x_rod_1",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 12.19,
+    "com_mm": [
+     -31.113,
+     31.113,
+     12.0
+    ],
+    "I_com_g_mm2": [
+     [
+      7954.5,
+      -7930.4,
+      0.0
+     ],
+     [
+      -7930.4,
+      7954.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      15884.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_rod_1.stl",
+    "prov": "[assumed] 4 mm hardened rod, 125 mm"
+   },
+   {
+    "name": "x_post_1_a",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 0.706,
+    "com_mm": [
+     -73.186,
+     -10.96,
+     12.643
+    ],
+    "I_com_g_mm2": [
+     [
+      6.8,
+      1.3,
+      -0.0
+     ],
+     [
+      1.3,
+      6.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      6.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_post_1_a.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "x_post_1_b",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 0.706,
+    "com_mm": [
+     10.96,
+     73.186,
+     12.643
+    ],
+    "I_com_g_mm2": [
+     [
+      6.8,
+      1.3,
+      -0.0
+     ],
+     [
+      1.3,
+      6.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      6.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_post_1_b.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "x_carriage_plate",
+    "owner": "MX",
+    "material": "Al",
+    "mass_g": 45.663,
+    "com_mm": [
+     -0.934,
+     5.751,
+     17.5
+    ],
+    "I_com_g_mm2": [
+     [
+      46752.3,
+      31596.9,
+      0.0
+     ],
+     [
+      31596.9,
+      52142.8,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      98864.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "x_carriage_plate.stl",
+    "prov": "[assumed] 2 mm 6061 plate 72 x 132 with a tab, the crank slot (6.2 x 20 mm) and a notch where servo Y' passes"
+   },
+   {
+    "name": "x_bush_-1_0",
+    "owner": "MX",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     16.971,
+     -45.255,
+     12.918
+    ],
+    "I_com_g_mm2": [
+     [
+      48.9,
+      -3.1,
+      -0.0
+     ],
+     [
+      -3.1,
+      48.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      65.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "x_bush_-1_0.stl",
+    "prov": "[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod"
+   },
+   {
+    "name": "x_bush_-1_1",
+    "owner": "MX",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     -45.255,
+     16.971,
+     12.918
+    ],
+    "I_com_g_mm2": [
+     [
+      48.9,
+      -3.1,
+      -0.0
+     ],
+     [
+      -3.1,
+      48.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      65.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "x_bush_-1_1.stl",
+    "prov": "[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod"
+   },
+   {
+    "name": "x_bush_1_0",
+    "owner": "MX",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     45.255,
+     -16.971,
+     12.918
+    ],
+    "I_com_g_mm2": [
+     [
+      48.9,
+      -3.1,
+      0.0
+     ],
+     [
+      -3.1,
+      48.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      65.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "x_bush_1_0.stl",
+    "prov": "[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod"
+   },
+   {
+    "name": "x_bush_1_1",
+    "owner": "MX",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     -16.971,
+     45.255,
+     12.918
+    ],
+    "I_com_g_mm2": [
+     [
+      48.9,
+      -3.1,
+      0.0
+     ],
+     [
+      -3.1,
+      48.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      65.9
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "x_bush_1_1.stl",
+    "prov": "[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod"
+   },
+   {
+    "name": "y_rod_0",
+    "owner": "MX",
+    "material": "steel",
+    "mass_g": 12.873,
+    "com_mm": [
+     -21.213,
+     -21.213,
+     26.0
+    ],
+    "I_com_g_mm2": [
+     [
+      9364.9,
+      9339.5,
+      -0.0
+     ],
+     [
+      9339.5,
+      9364.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      18704.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_rod_0.stl",
+    "prov": "[assumed] 4 mm rod, 132 mm"
+   },
+   {
+    "name": "y_post_0_-1",
+    "owner": "MX",
+    "material": "Al",
+    "mass_g": 1.523,
+    "com_mm": [
+     23.511,
+     -65.938,
+     24.038
+    ],
+    "I_com_g_mm2": [
+     [
+      26.9,
+      -5.1,
+      -0.0
+     ],
+     [
+      -5.1,
+      26.9,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      17.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_post_0_-1.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "y_post_0_1",
+    "owner": "MX",
+    "material": "Al",
+    "mass_g": 1.523,
+    "com_mm": [
+     -65.938,
+     23.511,
+     24.038
+    ],
+    "I_com_g_mm2": [
+     [
+      26.9,
+      -5.1,
+      0.0
+     ],
+     [
+      -5.1,
+      26.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      17.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_post_0_1.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "y_rod_1",
+    "owner": "MX",
+    "material": "steel",
+    "mass_g": 12.873,
+    "com_mm": [
+     21.213,
+     21.213,
+     26.0
+    ],
+    "I_com_g_mm2": [
+     [
+      9364.9,
+      9339.5,
+      -0.0
+     ],
+     [
+      9339.5,
+      9364.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      18704.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_rod_1.stl",
+    "prov": "[assumed] 4 mm rod, 132 mm"
+   },
+   {
+    "name": "y_post_1_-1",
+    "owner": "MX",
+    "material": "Al",
+    "mass_g": 1.523,
+    "com_mm": [
+     65.938,
+     -23.511,
+     24.038
+    ],
+    "I_com_g_mm2": [
+     [
+      26.9,
+      -5.1,
+      -0.0
+     ],
+     [
+      -5.1,
+      26.9,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      17.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_post_1_-1.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "y_post_1_1",
+    "owner": "MX",
+    "material": "Al",
+    "mass_g": 1.523,
+    "com_mm": [
+     -23.511,
+     65.938,
+     24.038
+    ],
+    "I_com_g_mm2": [
+     [
+      26.9,
+      -5.1,
+      0.0
+     ],
+     [
+      -5.1,
+      26.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      17.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "y_post_1_1.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "tray",
+    "owner": "MY",
+    "material": "Al",
+    "mass_g": 42.688,
+    "com_mm": [
+     0.743,
+     0.743,
+     30.5
+    ],
+    "I_com_g_mm2": [
+     [
+      47352.5,
+      -35492.7,
+      -0.0
+     ],
+     [
+      -35492.7,
+      47352.5,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      94676.5
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "tray.stl",
+    "prov": "[assumed] 2 mm 6061 plate 150 x 56 (v1 140 x 50, enlarged for the CG offset of the pack) with the 80 mm crank slot (6.2 mm wide)"
+   },
+   {
+    "name": "y_bush_0_-1",
+    "owner": "MY",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     -7.071,
+     -35.355,
+     26.309
+    ],
+    "I_com_g_mm2": [
+     [
+      45.4,
+      2.9,
+      0.0
+     ],
+     [
+      2.9,
+      45.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      66.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "y_bush_0_-1.stl",
+    "prov": "[assumed] 12 mm plain bushing"
+   },
+   {
+    "name": "y_bush_0_1",
+    "owner": "MY",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     -35.355,
+     -7.071,
+     26.309
+    ],
+    "I_com_g_mm2": [
+     [
+      45.4,
+      2.9,
+      -0.0
+     ],
+     [
+      2.9,
+      45.4,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      66.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "y_bush_0_1.stl",
+    "prov": "[assumed] 12 mm plain bushing"
+   },
+   {
+    "name": "y_bush_1_-1",
+    "owner": "MY",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     35.355,
+     7.071,
+     26.309
+    ],
+    "I_com_g_mm2": [
+     [
+      45.4,
+      2.9,
+      0.0
+     ],
+     [
+      2.9,
+      45.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      66.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "y_bush_1_-1.stl",
+    "prov": "[assumed] 12 mm plain bushing"
+   },
+   {
+    "name": "y_bush_1_1",
+    "owner": "MY",
+    "material": "PETG",
+    "mass_g": 3.0,
+    "com_mm": [
+     7.071,
+     35.355,
+     26.309
+    ],
+    "I_com_g_mm2": [
+     [
+      45.4,
+      2.9,
+      -0.0
+     ],
+     [
+      2.9,
+      45.4,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      66.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "y_bush_1_1.stl",
+    "prov": "[assumed] 12 mm plain bushing"
+   },
+   {
+    "name": "pack",
+    "owner": "MY",
+    "material": "PETG",
+    "mass_g": 531.0,
+    "com_mm": [
+     2.121,
+     0.0,
+     53.5
+    ],
+    "I_com_g_mm2": [
+     [
+      527924.6,
+      -364199.6,
+      -0.0
+     ],
+     [
+      -364199.6,
+      527924.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      884513.3
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "pack.stl",
+    "prov": "[calc] 80 Wh 8S1P LiPo scaled from HRB 6S 4000 mAh 590 g 135x42x49 [web]; shape [assumed]"
+   },
+   {
+    "name": "servo_X",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 55.0,
+    "com_mm": [
+     -70.286,
+     88.106,
+     39.0
+    ],
+    "I_com_g_mm2": [
+     [
+      11694.7,
+      -3283.8,
+      -0.0
+     ],
+     [
+      -3283.8,
+      11694.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      12160.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "servo_X.stl",
+    "prov": "[repo servos.py] STS3215 55 g 45.2x24.7x35; shaft 10 mm from one end [assumed]"
+   },
+   {
+    "name": "servo_X_riser",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 8.91,
+    "com_mm": [
+     -58.973,
+     99.419,
+     15.25
+    ],
+    "I_com_g_mm2": [
+     [
+      329.2,
+      83.8,
+      0.0
+     ],
+     [
+      83.8,
+      329.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      426.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "servo_X_riser.stl",
+    "prov": "[assumed] riser block under the servo far end"
+   },
+   {
+    "name": "servo_Y",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 55.0,
+    "com_mm": [
+     -26.446,
+     -44.265,
+     2.5
+    ],
+    "I_com_g_mm2": [
+     [
+      11694.7,
+      3283.8,
+      0.0
+     ],
+     [
+      3283.8,
+      11694.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12160.2
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "servo_Y.stl",
+    "prov": "[repo servos.py] STS3215 55 g 45.2x24.7x35; shaft 10 mm from one end, ear plane 9 mm below the top [assumed]"
+   },
+   {
+    "name": "servo_Y_plate",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 4.975,
+    "com_mm": [
+     -27.404,
+     -43.307,
+     10.0
+    ],
+    "I_com_g_mm2": [
+     [
+      1299.6,
+      134.1,
+      -0.0
+     ],
+     [
+      134.1,
+      1299.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      2595.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "servo_Y_plate.stl",
+    "prov": "[assumed] 2 mm 6061 ear plate on the deck"
+   },
+   {
+    "name": "crank_X",
+    "owner": "CX",
+    "material": "Al",
+    "mass_g": 2.866,
+    "com_mm": [
+     -64.235,
+     64.235,
+     19.678
+    ],
+    "I_com_g_mm2": [
+     [
+      325.8,
+      301.3,
+      4.6
+     ],
+     [
+      301.3,
+      325.8,
+      -4.6
+     ],
+     [
+      4.6,
+      -4.6,
+      648.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "crank_X.stl",
+    "prov": "[assumed] 10 x 2 mm Al bar, 40 mm radius, 6 mm pin"
+   },
+   {
+    "name": "crank_Y",
+    "owner": "CY",
+    "material": "Al",
+    "mass_g": 3.387,
+    "com_mm": [
+     -18.345,
+     -18.345,
+     22.325
+    ],
+    "I_com_g_mm2": [
+     [
+      426.0,
+      -379.5,
+      -43.0
+     ],
+     [
+      -379.5,
+      426.0,
+      -43.0
+     ],
+     [
+      -43.0,
+      -43.0,
+      807.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "crank_Y.stl",
+    "prov": "[assumed] 10 x 2 mm Al bar, 40 mm radius, 6 mm pin"
+   },
+   {
+    "name": "bms",
+    "owner": "MY",
+    "material": "FR4",
+    "mass_g": 20.0,
+    "com_mm": [
+     27.931,
+     25.809,
+     79.5
+    ],
+    "I_com_g_mm2": [
+     [
+      4060.0,
+      -2453.3,
+      -0.0
+     ],
+     [
+      -2453.3,
+      4060.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      7906.7
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "bms.stl",
+    "prov": "[repo power design S3] 62 x 30 x 8 box (need 1493 mm2 of area, 4.3 mm tall); mass [assumed] 20 g"
+   },
+   {
+    "name": "flight_controller",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 12.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     89.5
+    ],
+    "I_com_g_mm2": [
+     [
+      2564.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2564.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      5000.0
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "flight_controller.stl",
+    "prov": "[assumed] FC + IMU + barometer, 12 g"
+   },
+   {
+    "name": "radio_compute",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 25.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     100.5
+    ],
+    "I_com_g_mm2": [
+     [
+      5341.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      5341.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      10416.7
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "radio_compute.stl",
+    "prov": "[assumed] radio + camera compute board, 25 g"
+   },
+   {
+    "name": "power_board",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 45.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     111.5
+    ],
+    "I_com_g_mm2": [
+     [
+      9615.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9615.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      18750.0
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "power_board.stl",
+    "prov": "[repo power design] 50 x 50 x 8 holds the 62-part power board (7.4 mm needed); mass [assumed] 45 g"
+   },
+   {
+    "name": "av_rib_0",
+    "owner": "F",
+    "material": "CFRP",
+    "mass_g": 2.321,
+    "com_mm": [
+     58.009,
+     33.492,
+     98.0
+    ],
+    "I_com_g_mm2": [
+     [
+      364.3,
+      -616.0,
+      0.0
+     ],
+     [
+      -616.0,
+      1075.6,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1436.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "av_rib_0.stl",
+    "prov": "[assumed] 6x3 CFRP rib from the stack to the upper shell wall"
+   },
+   {
+    "name": "av_rib_1",
+    "owner": "F",
+    "material": "CFRP",
+    "mass_g": 2.321,
+    "com_mm": [
+     -58.009,
+     33.492,
+     98.0
+    ],
+    "I_com_g_mm2": [
+     [
+      364.3,
+      616.0,
+      -0.0
+     ],
+     [
+      616.0,
+      1075.6,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1436.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "av_rib_1.stl",
+    "prov": "[assumed] 6x3 CFRP rib from the stack to the upper shell wall"
+   },
+   {
+    "name": "av_rib_2",
+    "owner": "F",
+    "material": "CFRP",
+    "mass_g": 2.321,
+    "com_mm": [
+     0.0,
+     -66.983,
+     98.0
+    ],
+    "I_com_g_mm2": [
+     [
+      1431.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      8.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1436.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "av_rib_2.stl",
+    "prov": "[assumed] 6x3 CFRP rib from the stack to the upper shell wall"
+   },
+   {
+    "name": "eye_camera",
+    "owner": "F",
+    "material": "FR4",
+    "mass_g": 10.0,
+    "com_mm": [
+     117.0,
+     0.0,
+     33.0
+    ],
+    "I_com_g_mm2": [
+     [
+      540.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      353.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      353.3
+     ]
+    ],
+    "bought": true,
+    "drawn": true,
+    "stl": "eye_camera.stl",
+    "prov": "[assumed] 18x18x10 camera module behind the eye lens, above pocket phi 100 deg"
+   },
+   {
+    "name": "camera_bracket",
+    "owner": "F",
+    "material": "PETG",
+    "mass_g": 1.646,
+    "com_mm": [
+     106.0,
+     0.0,
+     39.0
+    ],
+    "I_com_g_mm2": [
+     [
+      49.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      24.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      64.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "camera_bracket.stl",
+    "prov": "[assumed]"
+   },
+   {
+    "name": "ballast_cup_0",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 1.938,
+    "com_mm": [
+     94.752,
+     94.752,
+     16.0
+    ],
+    "I_com_g_mm2": [
+     [
+      85.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      85.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      107.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "ballast_cup_0.stl",
+    "prov": "[assumed] 6061 cup OD 16 ID 13.8 on the outrigger end, 14 mm tall"
+   },
+   {
+    "name": "ballast_fill_0",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.185,
+    "com_mm": [
+     94.752,
+     94.752,
+     12.5
+    ],
+    "I_com_g_mm2": [
+     [
+      130.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      130.4,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      194.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "ballast_fill_0.stl",
+    "prov": "[calc] steel discs, depth set by the balance run (body_design.py BALLAST_FILL_MM); the build-time trim adds or removes discs"
+   },
+   {
+    "name": "ballast_cup_1",
+    "owner": "F",
+    "material": "Al",
+    "mass_g": 1.938,
+    "com_mm": [
+     -94.752,
+     94.752,
+     16.0
+    ],
+    "I_com_g_mm2": [
+     [
+      85.5,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      85.5,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      107.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "ballast_cup_1.stl",
+    "prov": "[assumed] 6061 cup OD 16 ID 13.8 on the outrigger end, 14 mm tall"
+   },
+   {
+    "name": "ballast_fill_1",
+    "owner": "F",
+    "material": "steel",
+    "mass_g": 8.185,
+    "com_mm": [
+     -94.752,
+     94.752,
+     12.5
+    ],
+    "I_com_g_mm2": [
+     [
+      130.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      130.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      194.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "ballast_fill_1.stl",
+    "prov": "[calc] steel discs, depth set by the balance run (body_design.py BALLAST_FILL_MM); the build-time trim adds or removes discs"
+   },
+   {
+    "name": "harness_and_connectors",
+    "owner": "F",
+    "material": "lumped",
+    "mass_g": 70.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     20.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed] wires, XT90, balance lead, phase leads (6 x 10 AWG), fasteners not drawn; v1 value kept"
+   },
+   {
+    "name": "fasteners_fixed",
+    "owner": "F",
+    "material": "lumped",
+    "mass_g": 25.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed] screws, standoffs"
+   },
+   {
+    "name": "fasteners_A",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 22.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -90.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed]"
+   },
+   {
+    "name": "fasteners_B",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 22.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -35.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed]"
+   },
+   {
+    "name": "ribs_and_pads_A",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 40.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -100.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed] slot-side ribs, mounting pads not drawn"
+   },
+   {
+    "name": "ribs_and_pads_B",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 40.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -35.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed]"
+   },
+   {
+    "name": "ribs_and_pads_F",
+    "owner": "F",
+    "material": "lumped",
+    "mass_g": 40.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     40.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed]"
+   },
+   {
+    "name": "pack_lock_and_cranks",
+    "owner": "F",
+    "material": "lumped",
+    "mass_g": 22.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     20.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[assumed] pack centring lock, 2 cranks, 2 rods"
+   },
+   {
+    "name": "tie_straps_B",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 10.0,
+    "com_mm": [
+     0.0,
+     0.0,
+     -35.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[calc] four UD CFRP straps 6 x 3 x 90 mm from the B lock doublers to the B plate bars (body_calcs.py section 7); not drawn"
+   },
+   {
+    "name": "arm0_bush_L2",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     109.217,
+     43.15,
+     -79.351
+    ],
+    "I_com_g_mm2": [
+     [
+      12.8,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      16.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_bush_L2.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm0_housing_L2",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 4.136,
+    "com_mm": [
+     108.495,
+     51.128,
+     -78.831
+    ],
+    "I_com_g_mm2": [
+     [
+      157.8,
+      15.8,
+      -4.8
+     ],
+     [
+      15.8,
+      77.3,
+      -11.5
+     ],
+     [
+      -4.8,
+      -11.5,
+      154.5
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_housing_L2.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm0_cam_sleeve_L2",
+    "owner": "A",
+    "material": "PETG",
+    "mass_g": 0.655,
+    "com_mm": [
+     106.484,
+     54.73,
+     -77.375
+    ],
+    "I_com_g_mm2": [
+     [
+      20.1,
+      0.8,
+      -6.0
+     ],
+     [
+      0.8,
+      25.5,
+      -0.6
+     ],
+     [
+      -6.0,
+      -0.6,
+      16.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_cam_sleeve_L2.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm0_cam_lever_L2",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     99.15,
+     55.5,
+     -76.367
+    ],
+    "I_com_g_mm2": [
+     [
+      0.9,
+      0.0,
+      0.4
+     ],
+     [
+      0.0,
+      2.4,
+      -0.0
+     ],
+     [
+      0.4,
+      -0.0,
+      2.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_cam_lever_L2.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm0_doubler_p",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 4.245,
+    "com_mm": [
+     106.551,
+     43.841,
+     -78.6
+    ],
+    "I_com_g_mm2": [
+     [
+      412.6,
+      0.3,
+      -221.0
+     ],
+     [
+      0.3,
+      683.9,
+      -0.2
+     ],
+     [
+      -221.0,
+      -0.2,
+      275.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_doubler_p.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm0_Lk_shaft_extension",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.765,
+    "com_mm": [
+     86.563,
+     49.575,
+     -72.635
+    ],
+    "I_com_g_mm2": [
+     [
+      12.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_Lk_shaft_extension.stl",
+    "prov": "[assumed] OD 3 shaft extension from the SCS0009 +y face (y 42.65) to y 56.5"
+   },
+   {
+    "name": "arm0_Lk_horn",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.989,
+    "com_mm": [
+     93.274,
+     55.5,
+     -74.625
+    ],
+    "I_com_g_mm2": [
+     [
+      2.7,
+      -0.0,
+      4.2
+     ],
+     [
+      -0.0,
+      16.9,
+      0.0
+     ],
+     [
+      4.2,
+      0.0,
+      15.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_Lk_horn.stl",
+    "prov": "[assumed] horn lever 14 mm on the extension shaft"
+   },
+   {
+    "name": "arm0_Lk_link",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.137,
+    "com_mm": [
+     97.89,
+     58.0,
+     -75.993
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.3,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm0_Lk_link.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm1_bush_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     -43.15,
+     126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      16.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      12.8,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_bush_L0.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm1_housing_L0",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.857,
+    "com_mm": [
+     -51.88,
+     126.23,
+     -39.353
+    ],
+    "I_com_g_mm2": [
+     [
+      95.1,
+      -9.8,
+      3.0
+     ],
+     [
+      -9.8,
+      192.3,
+      -1.4
+     ],
+     [
+      3.0,
+      -1.4,
+      188.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_housing_L0.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm1_cam_sleeve_L0",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.817,
+    "com_mm": [
+     -54.67,
+     124.702,
+     -38.876
+    ],
+    "I_com_g_mm2": [
+     [
+      38.0,
+      -1.8,
+      0.6
+     ],
+     [
+      -1.8,
+      29.9,
+      -2.9
+     ],
+     [
+      0.6,
+      -2.9,
+      21.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_sleeve_L0.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm1_cam_lever_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     -55.5,
+     122.637,
+     -29.68
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.2,
+      0.6
+     ],
+     [
+      0.0,
+      0.6,
+      1.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_lever_L0.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm1_bush_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     43.15,
+     126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      16.6,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      12.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_bush_L0n.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm1_housing_L0n",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.857,
+    "com_mm": [
+     51.88,
+     126.23,
+     -39.353
+    ],
+    "I_com_g_mm2": [
+     [
+      95.1,
+      9.8,
+      -3.0
+     ],
+     [
+      9.8,
+      192.3,
+      -1.4
+     ],
+     [
+      -3.0,
+      -1.4,
+      188.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_housing_L0n.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm1_cam_sleeve_L0n",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.817,
+    "com_mm": [
+     54.67,
+     124.702,
+     -38.876
+    ],
+    "I_com_g_mm2": [
+     [
+      38.0,
+      1.8,
+      -0.6
+     ],
+     [
+      1.8,
+      29.9,
+      -2.9
+     ],
+     [
+      -0.6,
+      -2.9,
+      21.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_sleeve_L0n.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm1_cam_lever_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     55.5,
+     122.637,
+     -29.68
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      2.2,
+      0.6
+     ],
+     [
+      0.0,
+      0.6,
+      1.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_lever_L0n.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm1_bush_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.355,
+    "com_mm": [
+     -42.99,
+     135.615,
+     -28.829
+    ],
+    "I_com_g_mm2": [
+     [
+      12.6,
+      -0.7,
+      0.1
+     ],
+     [
+      -0.7,
+      11.1,
+      -0.5
+     ],
+     [
+      0.1,
+      -0.5,
+      8.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_bush_L1.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm1_housing_L1",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 2.173,
+    "com_mm": [
+     -49.844,
+     133.599,
+     -28.406
+    ],
+    "I_com_g_mm2": [
+     [
+      28.4,
+      -8.9,
+      1.8
+     ],
+     [
+      -8.9,
+      71.8,
+      -2.6
+     ],
+     [
+      1.8,
+      -2.6,
+      59.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_housing_L1.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm1_cam_sleeve_L1",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.441,
+    "com_mm": [
+     -54.622,
+     131.202,
+     -27.873
+    ],
+    "I_com_g_mm2": [
+     [
+      10.5,
+      -0.5,
+      0.1
+     ],
+     [
+      -0.5,
+      12.3,
+      -1.6
+     ],
+     [
+      0.1,
+      -1.6,
+      5.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_sleeve_L1.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm1_cam_lever_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     -55.5,
+     127.254,
+     -23.557
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      1.2,
+      0.7
+     ],
+     [
+      -0.0,
+      0.7,
+      2.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_lever_L1.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm1_doubler_p",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.751,
+    "com_mm": [
+     -43.841,
+     127.78,
+     -33.781
+    ],
+    "I_com_g_mm2": [
+     [
+      960.0,
+      -0.3,
+      0.1
+     ],
+     [
+      -0.3,
+      795.4,
+      -173.0
+     ],
+     [
+      0.1,
+      -173.0,
+      168.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_doubler_p.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm1_doubler_n",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.011,
+    "com_mm": [
+     43.841,
+     127.094,
+     -37.483
+    ],
+    "I_com_g_mm2": [
+     [
+      590.9,
+      0.3,
+      -0.1
+     ],
+     [
+      0.3,
+      457.2,
+      -103.5
+     ],
+     [
+      -0.1,
+      -103.5,
+      137.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_doubler_n.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm1_cross_torque_tube",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 16.578,
+    "com_mm": [
+     0.0,
+     118.0,
+     -18.0
+    ],
+    "I_com_g_mm2": [
+     [
+      51.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      16139.8,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      16139.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cross_torque_tube.stl",
+    "prov": "[assumed] OD 5 steel tube/rod along y at (118, -18), y -54 to +54; free path by search against the rev 5 pocket parts"
+   },
+   {
+    "name": "arm1_Lk_horn",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.903,
+    "com_mm": [
+     6.15,
+     109.864,
+     -19.811
+    ],
+    "I_com_g_mm2": [
+     [
+      21.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2.0,
+      -4.3
+     ],
+     [
+      -0.0,
+      -4.3,
+      20.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_Lk_horn.stl",
+    "prov": "[assumed] horn lever 14 mm from the SCS0009 shaft to the torque tube lever (single link plane)"
+   },
+   {
+    "name": "arm1_tube_lever_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     -55.5,
+     120.214,
+     -23.577
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      9.5,
+      3.3
+     ],
+     [
+      -0.0,
+      3.3,
+      2.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_tube_lever_L0.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm1_cam_link_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.092,
+    "com_mm": [
+     -59.0,
+     121.886,
+     -27.79
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.1,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_link_L0.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm1_tube_lever_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     -55.5,
+     123.144,
+     -21.089
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      3.8,
+      4.2
+     ],
+     [
+      -0.0,
+      4.2,
+      8.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_tube_lever_L1.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm1_cam_link_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.148,
+    "com_mm": [
+     -59.0,
+     126.271,
+     -22.966
+    ],
+    "I_com_g_mm2": [
+     [
+      0.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.1
+     ],
+     [
+      0.0,
+      0.1,
+      0.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_link_L1.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm1_tube_lever_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     55.5,
+     120.214,
+     -23.577
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9.5,
+      3.3
+     ],
+     [
+      -0.0,
+      3.3,
+      2.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_tube_lever_L0n.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm1_cam_link_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.092,
+    "com_mm": [
+     59.0,
+     121.886,
+     -27.79
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.1,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm1_cam_link_L0n.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm2_bush_L2",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     -109.217,
+     -43.15,
+     -79.351
+    ],
+    "I_com_g_mm2": [
+     [
+      12.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      16.6,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_bush_L2.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm2_housing_L2",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 4.136,
+    "com_mm": [
+     -108.495,
+     -51.128,
+     -78.831
+    ],
+    "I_com_g_mm2": [
+     [
+      157.8,
+      15.8,
+      4.8
+     ],
+     [
+      15.8,
+      77.3,
+      11.5
+     ],
+     [
+      4.8,
+      11.5,
+      154.5
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_housing_L2.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm2_cam_sleeve_L2",
+    "owner": "A",
+    "material": "PETG",
+    "mass_g": 0.655,
+    "com_mm": [
+     -106.484,
+     -54.73,
+     -77.375
+    ],
+    "I_com_g_mm2": [
+     [
+      20.1,
+      0.8,
+      6.0
+     ],
+     [
+      0.8,
+      25.5,
+      0.6
+     ],
+     [
+      6.0,
+      0.6,
+      16.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_cam_sleeve_L2.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm2_cam_lever_L2",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     -99.15,
+     -55.5,
+     -76.367
+    ],
+    "I_com_g_mm2": [
+     [
+      0.9,
+      0.0,
+      -0.4
+     ],
+     [
+      0.0,
+      2.4,
+      0.0
+     ],
+     [
+      -0.4,
+      0.0,
+      2.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_cam_lever_L2.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm2_doubler_p",
+    "owner": "A",
+    "material": "Al",
+    "mass_g": 4.245,
+    "com_mm": [
+     -106.551,
+     -43.841,
+     -78.6
+    ],
+    "I_com_g_mm2": [
+     [
+      412.6,
+      0.3,
+      221.0
+     ],
+     [
+      0.3,
+      683.9,
+      0.2
+     ],
+     [
+      221.0,
+      0.2,
+      275.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_doubler_p.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm2_Lk_shaft_extension",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.765,
+    "com_mm": [
+     -86.563,
+     -49.575,
+     -72.635
+    ],
+    "I_com_g_mm2": [
+     [
+      12.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.9,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      12.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_Lk_shaft_extension.stl",
+    "prov": "[assumed] OD 3 shaft extension from the SCS0009 +y face (y 42.65) to y 56.5"
+   },
+   {
+    "name": "arm2_Lk_horn",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.989,
+    "com_mm": [
+     -93.274,
+     -55.5,
+     -74.625
+    ],
+    "I_com_g_mm2": [
+     [
+      2.7,
+      -0.0,
+      -4.2
+     ],
+     [
+      -0.0,
+      16.9,
+      -0.0
+     ],
+     [
+      -4.2,
+      -0.0,
+      15.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_Lk_horn.stl",
+    "prov": "[assumed] horn lever 14 mm on the extension shaft"
+   },
+   {
+    "name": "arm2_Lk_link",
+    "owner": "A",
+    "material": "steel",
+    "mass_g": 0.137,
+    "com_mm": [
+     -97.89,
+     -58.0,
+     -75.993
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm2_Lk_link.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm3_bush_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     43.15,
+     -126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      16.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      12.8,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_bush_L0.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm3_housing_L0",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.857,
+    "com_mm": [
+     51.88,
+     -126.23,
+     -39.353
+    ],
+    "I_com_g_mm2": [
+     [
+      95.1,
+      -9.8,
+      -3.0
+     ],
+     [
+      -9.8,
+      192.3,
+      1.4
+     ],
+     [
+      -3.0,
+      1.4,
+      188.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_housing_L0.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm3_cam_sleeve_L0",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.817,
+    "com_mm": [
+     54.67,
+     -124.702,
+     -38.876
+    ],
+    "I_com_g_mm2": [
+     [
+      38.0,
+      -1.8,
+      -0.6
+     ],
+     [
+      -1.8,
+      29.9,
+      2.9
+     ],
+     [
+      -0.6,
+      2.9,
+      21.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_sleeve_L0.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm3_cam_lever_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     55.5,
+     -122.637,
+     -29.68
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      2.2,
+      -0.6
+     ],
+     [
+      -0.0,
+      -0.6,
+      1.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_lever_L0.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm3_bush_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.652,
+    "com_mm": [
+     -43.15,
+     -126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      16.6,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      12.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_bush_L0n.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm3_housing_L0n",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.857,
+    "com_mm": [
+     -51.88,
+     -126.23,
+     -39.353
+    ],
+    "I_com_g_mm2": [
+     [
+      95.1,
+      9.8,
+      3.0
+     ],
+     [
+      9.8,
+      192.3,
+      1.4
+     ],
+     [
+      3.0,
+      1.4,
+      188.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_housing_L0n.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm3_cam_sleeve_L0n",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.817,
+    "com_mm": [
+     -54.67,
+     -124.702,
+     -38.876
+    ],
+    "I_com_g_mm2": [
+     [
+      38.0,
+      1.8,
+      0.6
+     ],
+     [
+      1.8,
+      29.9,
+      2.9
+     ],
+     [
+      0.6,
+      2.9,
+      21.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_sleeve_L0n.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm3_cam_lever_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     -55.5,
+     -122.637,
+     -29.68
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2.2,
+      -0.6
+     ],
+     [
+      -0.0,
+      -0.6,
+      1.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_lever_L0n.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm3_bush_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 1.355,
+    "com_mm": [
+     42.99,
+     -135.615,
+     -28.829
+    ],
+    "I_com_g_mm2": [
+     [
+      12.6,
+      -0.7,
+      -0.1
+     ],
+     [
+      -0.7,
+      11.1,
+      0.5
+     ],
+     [
+      -0.1,
+      0.5,
+      8.7
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_bush_L1.stl",
+    "prov": "[assumed] hardened steel sleeve OD 8, bore 4.1, y 40.3 to 46.0 (0.3 mm from the arm jaw face)"
+   },
+   {
+    "name": "arm3_housing_L1",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 2.173,
+    "com_mm": [
+     49.844,
+     -133.599,
+     -28.406
+    ],
+    "I_com_g_mm2": [
+     [
+      28.4,
+      -8.9,
+      -1.8
+     ],
+     [
+      -8.9,
+      71.8,
+      2.6
+     ],
+     [
+      -1.8,
+      2.6,
+      59.9
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_housing_L1.stl",
+    "prov": "[assumed] 6061 cylinder OD 12, bore 4.1, y 42.7 to 62"
+   },
+   {
+    "name": "arm3_cam_sleeve_L1",
+    "owner": "B",
+    "material": "PETG",
+    "mass_g": 0.441,
+    "com_mm": [
+     54.622,
+     -131.202,
+     -27.873
+    ],
+    "I_com_g_mm2": [
+     [
+      10.5,
+      -0.5,
+      -0.1
+     ],
+     [
+      -0.5,
+      12.3,
+      1.6
+     ],
+     [
+      -0.1,
+      1.6,
+      5.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_sleeve_L1.stl",
+    "prov": "[assumed] barrel cam sleeve OD 16 ID 12.2, y 50 to 60, PA-CF class (PETG density used)"
+   },
+   {
+    "name": "arm3_cam_lever_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.495,
+    "com_mm": [
+     55.5,
+     -127.254,
+     -23.557
+    ],
+    "I_com_g_mm2": [
+     [
+      2.4,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1.2,
+      -0.7
+     ],
+     [
+      0.0,
+      -0.7,
+      2.0
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_lever_L1.stl",
+    "prov": "[assumed] 3 x 3 mm lever, 14 mm from the sleeve axis, starts on the sleeve skin (r 7) so it does not cross the retracted bolt"
+   },
+   {
+    "name": "arm3_doubler_p",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.751,
+    "com_mm": [
+     43.841,
+     -127.78,
+     -33.781
+    ],
+    "I_com_g_mm2": [
+     [
+      960.0,
+      -0.3,
+      -0.1
+     ],
+     [
+      -0.3,
+      795.4,
+      173.0
+     ],
+     [
+      -0.1,
+      173.0,
+      168.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_doubler_p.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm3_doubler_n",
+    "owner": "B",
+    "material": "Al",
+    "mass_g": 4.011,
+    "com_mm": [
+     -43.841,
+     -127.094,
+     -37.483
+    ],
+    "I_com_g_mm2": [
+     [
+      590.9,
+      0.3,
+      0.1
+     ],
+     [
+      0.3,
+      457.2,
+      103.5
+     ],
+     [
+      0.1,
+      103.5,
+      137.2
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_doubler_n.stl",
+    "prov": "[assumed] 2.3 mm 6061 plate on the outer face of the slot wall: sector r 124 to 148.4, +-9 deg about each bolt, kept clear of the seam rims (PHI_LIM); one plate per slot side, bolt holes of all bolts on that side"
+   },
+   {
+    "name": "arm3_cross_torque_tube",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 16.578,
+    "com_mm": [
+     0.0,
+     -118.0,
+     -18.0
+    ],
+    "I_com_g_mm2": [
+     [
+      51.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      16139.8,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      16139.8
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cross_torque_tube.stl",
+    "prov": "[assumed] OD 5 steel tube/rod along y at (118, -18), y -54 to +54; free path by search against the rev 5 pocket parts"
+   },
+   {
+    "name": "arm3_Lk_horn",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.903,
+    "com_mm": [
+     -6.15,
+     -109.864,
+     -19.811
+    ],
+    "I_com_g_mm2": [
+     [
+      21.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      2.0,
+      4.3
+     ],
+     [
+      -0.0,
+      4.3,
+      20.4
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_Lk_horn.stl",
+    "prov": "[assumed] horn lever 14 mm from the SCS0009 shaft to the torque tube lever (single link plane)"
+   },
+   {
+    "name": "arm3_tube_lever_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     55.5,
+     -120.214,
+     -23.577
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      9.5,
+      -3.3
+     ],
+     [
+      0.0,
+      -3.3,
+      2.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_tube_lever_L0.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm3_cam_link_L0",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.092,
+    "com_mm": [
+     59.0,
+     -121.886,
+     -27.79
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.1,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_link_L0.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm3_tube_lever_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     55.5,
+     -123.144,
+     -21.089
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.8,
+      -4.2
+     ],
+     [
+      0.0,
+      -4.2,
+      8.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_tube_lever_L1.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm3_cam_link_L1",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.148,
+    "com_mm": [
+     59.0,
+     -126.271,
+     -22.966
+    ],
+    "I_com_g_mm2": [
+     [
+      0.3,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.2,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.1,
+      0.3
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_link_L1.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm3_tube_lever_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.848,
+    "com_mm": [
+     -55.5,
+     -120.214,
+     -23.577
+    ],
+    "I_com_g_mm2": [
+     [
+      10.8,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9.5,
+      -3.3
+     ],
+     [
+      -0.0,
+      -3.3,
+      2.6
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_tube_lever_L0n.stl",
+    "prov": "[assumed] lever on the torque tube"
+   },
+   {
+    "name": "arm3_cam_link_L0n",
+    "owner": "B",
+    "material": "steel",
+    "mass_g": 0.092,
+    "com_mm": [
+     -59.0,
+     -121.886,
+     -27.79
+    ],
+    "I_com_g_mm2": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.1,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ]
+    ],
+    "bought": false,
+    "drawn": true,
+    "stl": "arm3_cam_link_L0n.stl",
+    "prov": "[assumed] OD 2 link"
+   },
+   {
+    "name": "arm0_segment_0",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 26.272,
+    "com_mm": [
+     80.433,
+     0.0,
+     -110.889
+    ],
+    "I_com_g_mm2": [
+     [
+      14381.7,
+      0.0,
+      -305.5
+     ],
+     [
+      0.0,
+      2953.1,
+      0.0
+     ],
+     [
+      -305.5,
+      0.0,
+      14650.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_1",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 26.5,
+    "com_mm": [
+     104.76,
+     -0.018,
+     -90.296
+    ],
+    "I_com_g_mm2": [
+     [
+      12144.0,
+      -0.6,
+      -1238.1
+     ],
+     [
+      -0.6,
+      4565.5,
+      6.6
+     ],
+     [
+      -1238.1,
+      6.6,
+      12753.1
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_2",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 30.688,
+    "com_mm": [
+     131.391,
+     0.554,
+     -79.784
+    ],
+    "I_com_g_mm2": [
+     [
+      17154.3,
+      301.1,
+      283.8
+     ],
+     [
+      301.1,
+      6295.9,
+      -66.5
+     ],
+     [
+      283.8,
+      -66.5,
+      21397.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_3",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 27.25,
+    "com_mm": [
+     164.495,
+     -0.0,
+     -80.571
+    ],
+    "I_com_g_mm2": [
+     [
+      12666.9,
+      0.0,
+      181.4
+     ],
+     [
+      0.0,
+      4140.5,
+      0.0
+     ],
+     [
+      181.4,
+      0.0,
+      15126.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_4",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 25.928,
+    "com_mm": [
+     194.97,
+     -0.0,
+     -81.093
+    ],
+    "I_com_g_mm2": [
+     [
+      11818.4,
+      0.0,
+      162.0
+     ],
+     [
+      0.0,
+      3913.1,
+      -0.0
+     ],
+     [
+      162.0,
+      -0.0,
+      14340.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_5",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 24.59,
+    "com_mm": [
+     225.451,
+     -0.0,
+     -81.611
+    ],
+    "I_com_g_mm2": [
+     [
+      10975.8,
+      -0.0,
+      142.6
+     ],
+     [
+      -0.0,
+      3699.1,
+      -0.0
+     ],
+     [
+      142.6,
+      -0.0,
+      13540.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_6",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 23.028,
+    "com_mm": [
+     255.796,
+     -0.0,
+     -82.08
+    ],
+    "I_com_g_mm2": [
+     [
+      10136.8,
+      0.0,
+      112.3
+     ],
+     [
+      0.0,
+      3449.9,
+      -0.0
+     ],
+     [
+      112.3,
+      -0.0,
+      12681.2
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_7",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 21.664,
+    "com_mm": [
+     286.287,
+     -0.0,
+     -82.59
+    ],
+    "I_com_g_mm2": [
+     [
+      9312.4,
+      0.0,
+      94.9
+     ],
+     [
+      0.0,
+      3263.8,
+      0.0
+     ],
+     [
+      94.9,
+      0.0,
+      11862.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_8",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 20.289,
+    "com_mm": [
+     316.789,
+     0.0,
+     -83.093
+    ],
+    "I_com_g_mm2": [
+     [
+      8497.0,
+      0.0,
+      77.6
+     ],
+     [
+      0.0,
+      3089.5,
+      0.0
+     ],
+     [
+      77.6,
+      0.0,
+      11034.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_segment_9",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 15.538,
+    "com_mm": [
+     343.671,
+     -0.0,
+     -83.246
+    ],
+    "I_com_g_mm2": [
+     [
+      6793.1,
+      0.0,
+      -35.7
+     ],
+     [
+      0.0,
+      1787.7,
+      -0.0
+     ],
+     [
+      -35.7,
+      -0.0,
+      8197.9
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_servo_S_L",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 74.5,
+    "com_mm": [
+     67.091,
+     20.0,
+     -66.815
+    ],
+    "I_com_g_mm2": [
+     [
+      16903.7,
+      0.0,
+      -4319.3
+     ],
+     [
+      0.0,
+      16471.5,
+      0.0
+     ],
+     [
+      -4319.3,
+      0.0,
+      14778.2
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_servo_W",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 55.0,
+    "com_mm": [
+     70.392,
+     -18.0,
+     -71.906
+    ],
+    "I_com_g_mm2": [
+     [
+      10900.2,
+      0.0,
+      -3186.3
+     ],
+     [
+      0.0,
+      12160.2,
+      0.0
+     ],
+     [
+      -3186.3,
+      0.0,
+      12489.1
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_servo_Lk",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 14.0,
+    "com_mm": [
+     86.563,
+     30.0,
+     -72.635
+    ],
+    "I_com_g_mm2": [
+     [
+      1185.8,
+      0.0,
+      -225.1
+     ],
+     [
+      0.0,
+      798.8,
+      0.0
+     ],
+     [
+      -225.1,
+      0.0,
+      1106.5
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_lock_bolt_L2",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     109.217,
+     43.0,
+     -79.351
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_winch_spool_and_cord",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 6.4,
+    "com_mm": [
+     70.392,
+     -18.0,
+     -71.906
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_crank_and_coupler_links",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 9.0,
+    "com_mm": [
+     74.0,
+     0.0,
+     -58.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_stop_pad_and_lever_pin",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 1.0,
+    "com_mm": [
+     131.391,
+     0.554,
+     -79.784
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm0_torsion_springs_and_E_clips",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 2.8,
+    "com_mm": [
+     316.789,
+     0.0,
+     -83.093
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_0",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 30.91,
+    "com_mm": [
+     0.07,
+     132.313,
+     -41.248
+    ],
+    "I_com_g_mm2": [
+     [
+      4848.6,
+      -8.6,
+      -26.6
+     ],
+     [
+      -8.6,
+      17017.1,
+      -764.1
+     ],
+     [
+      -26.6,
+      -764.1,
+      15577.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_1",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 28.604,
+    "com_mm": [
+     0.119,
+     158.52,
+     -24.545
+    ],
+    "I_com_g_mm2": [
+     [
+      4611.0,
+      64.4,
+      6.6
+     ],
+     [
+      64.4,
+      13551.0,
+      222.0
+     ],
+     [
+      6.6,
+      222.0,
+      16047.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_2",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 27.159,
+    "com_mm": [
+     -0.0,
+     189.06,
+     -25.335
+    ],
+    "I_com_g_mm2": [
+     [
+      4128.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      12609.6,
+      194.0
+     ],
+     [
+      0.0,
+      194.0,
+      15076.3
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_3",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 25.256,
+    "com_mm": [
+     0.0,
+     219.557,
+     -26.077
+    ],
+    "I_com_g_mm2": [
+     [
+      3807.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      11393.0,
+      165.5
+     ],
+     [
+      0.0,
+      165.5,
+      13940.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_4",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 23.123,
+    "com_mm": [
+     0.0,
+     249.924,
+     -26.769
+    ],
+    "I_com_g_mm2": [
+     [
+      3467.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      10194.7,
+      125.7
+     ],
+     [
+      0.0,
+      125.7,
+      12739.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_5",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 21.174,
+    "com_mm": [
+     -0.0,
+     280.441,
+     -27.495
+    ],
+    "I_com_g_mm2": [
+     [
+      3204.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9020.5,
+      99.8
+     ],
+     [
+      -0.0,
+      99.8,
+      11569.9
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_segment_6",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 15.836,
+    "com_mm": [
+     0.0,
+     307.396,
+     -27.85
+    ],
+    "I_com_g_mm2": [
+     [
+      1816.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      6964.9,
+      -29.8
+     ],
+     [
+      -0.0,
+      -29.8,
+      8372.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_servo_S_L",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 74.5,
+    "com_mm": [
+     -20.0,
+     96.278,
+     -36.639
+    ],
+    "I_com_g_mm2": [
+     [
+      16471.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      19724.4,
+      -2169.1
+     ],
+     [
+      -0.0,
+      -2169.1,
+      11957.5
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_servo_W",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 55.0,
+    "com_mm": [
+     18.0,
+     78.63,
+     -62.791
+    ],
+    "I_com_g_mm2": [
+     [
+      12160.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      11694.7,
+      -3283.8
+     ],
+     [
+      -0.0,
+      -3283.8,
+      11694.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_servo_Lk",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 14.0,
+    "com_mm": [
+     20.0,
+     101.727,
+     -21.623
+    ],
+    "I_com_g_mm2": [
+     [
+      798.8,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      1355.0,
+      -93.0
+     ],
+     [
+      -0.0,
+      -93.0,
+      937.3
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_lock_bolt_L0",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     -39.0,
+     126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_lock_bolt_L0n",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     39.0,
+     126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_lock_bolt_L1",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     -33.5,
+     136.256,
+     -28.962
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_winch_spool_and_cord",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 6.4,
+    "com_mm": [
+     18.0,
+     78.63,
+     -62.791
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_crank_and_coupler_links",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 9.0,
+    "com_mm": [
+     0.0,
+     99.1,
+     -25.8
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_lever_pin",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 0.5,
+    "com_mm": [
+     0.07,
+     132.313,
+     -41.248
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm1_torsion_springs_and_E_clips",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 2.2,
+    "com_mm": [
+     -0.0,
+     280.441,
+     -27.495
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_0",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 26.272,
+    "com_mm": [
+     -80.433,
+     -0.0,
+     -110.889
+    ],
+    "I_com_g_mm2": [
+     [
+      14381.7,
+      0.0,
+      305.5
+     ],
+     [
+      0.0,
+      2953.1,
+      -0.0
+     ],
+     [
+      305.5,
+      -0.0,
+      14650.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_1",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 26.5,
+    "com_mm": [
+     -104.76,
+     0.018,
+     -90.296
+    ],
+    "I_com_g_mm2": [
+     [
+      12144.0,
+      -0.6,
+      1238.1
+     ],
+     [
+      -0.6,
+      4565.5,
+      -6.6
+     ],
+     [
+      1238.1,
+      -6.6,
+      12753.1
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_2",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 30.688,
+    "com_mm": [
+     -131.391,
+     -0.554,
+     -79.784
+    ],
+    "I_com_g_mm2": [
+     [
+      17154.3,
+      301.1,
+      -283.8
+     ],
+     [
+      301.1,
+      6295.9,
+      66.5
+     ],
+     [
+      -283.8,
+      66.5,
+      21397.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_3",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 27.25,
+    "com_mm": [
+     -164.495,
+     0.0,
+     -80.571
+    ],
+    "I_com_g_mm2": [
+     [
+      12666.9,
+      0.0,
+      -181.4
+     ],
+     [
+      0.0,
+      4140.5,
+      -0.0
+     ],
+     [
+      -181.4,
+      -0.0,
+      15126.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_4",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 25.928,
+    "com_mm": [
+     -194.97,
+     0.0,
+     -81.093
+    ],
+    "I_com_g_mm2": [
+     [
+      11818.4,
+      0.0,
+      -162.0
+     ],
+     [
+      0.0,
+      3913.1,
+      0.0
+     ],
+     [
+      -162.0,
+      0.0,
+      14340.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_5",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 24.59,
+    "com_mm": [
+     -225.451,
+     0.0,
+     -81.611
+    ],
+    "I_com_g_mm2": [
+     [
+      10975.8,
+      -0.0,
+      -142.6
+     ],
+     [
+      -0.0,
+      3699.1,
+      0.0
+     ],
+     [
+      -142.6,
+      0.0,
+      13540.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_6",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 23.028,
+    "com_mm": [
+     -255.796,
+     0.0,
+     -82.08
+    ],
+    "I_com_g_mm2": [
+     [
+      10136.8,
+      0.0,
+      -112.3
+     ],
+     [
+      0.0,
+      3449.9,
+      0.0
+     ],
+     [
+      -112.3,
+      0.0,
+      12681.2
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_7",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 21.664,
+    "com_mm": [
+     -286.287,
+     0.0,
+     -82.59
+    ],
+    "I_com_g_mm2": [
+     [
+      9312.4,
+      0.0,
+      -94.9
+     ],
+     [
+      0.0,
+      3263.8,
+      -0.0
+     ],
+     [
+      -94.9,
+      -0.0,
+      11862.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_8",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 20.289,
+    "com_mm": [
+     -316.789,
+     -0.0,
+     -83.093
+    ],
+    "I_com_g_mm2": [
+     [
+      8497.0,
+      0.0,
+      -77.6
+     ],
+     [
+      0.0,
+      3089.5,
+      -0.0
+     ],
+     [
+      -77.6,
+      -0.0,
+      11034.6
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_segment_9",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 15.538,
+    "com_mm": [
+     -343.671,
+     0.0,
+     -83.246
+    ],
+    "I_com_g_mm2": [
+     [
+      6793.1,
+      0.0,
+      35.7
+     ],
+     [
+      0.0,
+      1787.7,
+      0.0
+     ],
+     [
+      35.7,
+      0.0,
+      8197.9
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_servo_S_L",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 74.5,
+    "com_mm": [
+     -67.091,
+     -20.0,
+     -66.815
+    ],
+    "I_com_g_mm2": [
+     [
+      16903.7,
+      -0.0,
+      4319.3
+     ],
+     [
+      -0.0,
+      16471.5,
+      -0.0
+     ],
+     [
+      4319.3,
+      -0.0,
+      14778.2
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_servo_W",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 55.0,
+    "com_mm": [
+     -70.392,
+     18.0,
+     -71.906
+    ],
+    "I_com_g_mm2": [
+     [
+      10900.2,
+      0.0,
+      3186.3
+     ],
+     [
+      0.0,
+      12160.2,
+      -0.0
+     ],
+     [
+      3186.3,
+      -0.0,
+      12489.1
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_servo_Lk",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 14.0,
+    "com_mm": [
+     -86.563,
+     -30.0,
+     -72.635
+    ],
+    "I_com_g_mm2": [
+     [
+      1185.8,
+      -0.0,
+      225.1
+     ],
+     [
+      -0.0,
+      798.8,
+      -0.0
+     ],
+     [
+      225.1,
+      -0.0,
+      1106.5
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_lock_bolt_L2",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     -109.217,
+     -43.0,
+     -79.351
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_winch_spool_and_cord",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 6.4,
+    "com_mm": [
+     -70.392,
+     18.0,
+     -71.906
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_crank_and_coupler_links",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 9.0,
+    "com_mm": [
+     -74.0,
+     0.0,
+     -58.0
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_stop_pad_and_lever_pin",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 1.0,
+    "com_mm": [
+     -131.391,
+     -0.554,
+     -79.784
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm2_torsion_springs_and_E_clips",
+    "owner": "A",
+    "material": "lumped",
+    "mass_g": 2.8,
+    "com_mm": [
+     -316.789,
+     -0.0,
+     -83.093
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_0",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 30.91,
+    "com_mm": [
+     -0.07,
+     -132.313,
+     -41.248
+    ],
+    "I_com_g_mm2": [
+     [
+      4848.6,
+      -8.6,
+      26.6
+     ],
+     [
+      -8.6,
+      17017.1,
+      764.1
+     ],
+     [
+      26.6,
+      764.1,
+      15577.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_1",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 28.604,
+    "com_mm": [
+     -0.119,
+     -158.52,
+     -24.545
+    ],
+    "I_com_g_mm2": [
+     [
+      4611.0,
+      64.4,
+      -6.6
+     ],
+     [
+      64.4,
+      13551.0,
+      -222.0
+     ],
+     [
+      -6.6,
+      -222.0,
+      16047.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_2",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 27.159,
+    "com_mm": [
+     0.0,
+     -189.06,
+     -25.335
+    ],
+    "I_com_g_mm2": [
+     [
+      4128.7,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      12609.6,
+      -194.0
+     ],
+     [
+      -0.0,
+      -194.0,
+      15076.3
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_3",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 25.256,
+    "com_mm": [
+     -0.0,
+     -219.557,
+     -26.077
+    ],
+    "I_com_g_mm2": [
+     [
+      3807.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      11393.0,
+      -165.5
+     ],
+     [
+      -0.0,
+      -165.5,
+      13940.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_4",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 23.123,
+    "com_mm": [
+     -0.0,
+     -249.924,
+     -26.769
+    ],
+    "I_com_g_mm2": [
+     [
+      3467.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      10194.7,
+      -125.7
+     ],
+     [
+      -0.0,
+      -125.7,
+      12739.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_5",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 21.174,
+    "com_mm": [
+     0.0,
+     -280.441,
+     -27.495
+    ],
+    "I_com_g_mm2": [
+     [
+      3204.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      9020.5,
+      -99.8
+     ],
+     [
+      0.0,
+      -99.8,
+      11569.9
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_segment_6",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 15.836,
+    "com_mm": [
+     -0.0,
+     -307.396,
+     -27.85
+    ],
+    "I_com_g_mm2": [
+     [
+      1816.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      6964.9,
+      29.8
+     ],
+     [
+      0.0,
+      29.8,
+      8372.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_servo_S_L",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 74.5,
+    "com_mm": [
+     20.0,
+     -96.278,
+     -36.639
+    ],
+    "I_com_g_mm2": [
+     [
+      16471.5,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      19724.4,
+      2169.1
+     ],
+     [
+      0.0,
+      2169.1,
+      11957.5
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_servo_W",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 55.0,
+    "com_mm": [
+     -18.0,
+     -78.63,
+     -62.791
+    ],
+    "I_com_g_mm2": [
+     [
+      12160.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      11694.7,
+      3283.8
+     ],
+     [
+      0.0,
+      3283.8,
+      11694.7
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_servo_Lk",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 14.0,
+    "com_mm": [
+     -20.0,
+     -101.727,
+     -21.623
+    ],
+    "I_com_g_mm2": [
+     [
+      798.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1355.0,
+      93.0
+     ],
+     [
+      0.0,
+      93.0,
+      937.3
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_lock_bolt_L0",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     39.0,
+     -126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_lock_bolt_L0n",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     -39.0,
+     -126.511,
+     -39.439
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_lock_bolt_L1",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 3.0,
+    "com_mm": [
+     33.5,
+     -136.256,
+     -28.962
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_winch_spool_and_cord",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 6.4,
+    "com_mm": [
+     -18.0,
+     -78.63,
+     -62.791
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_crank_and_coupler_links",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 9.0,
+    "com_mm": [
+     -0.0,
+     -99.1,
+     -25.8
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_lever_pin",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 0.5,
+    "com_mm": [
+     -0.07,
+     -132.313,
+     -41.248
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   },
+   {
+    "name": "arm3_torsion_springs_and_E_clips",
+    "owner": "B",
+    "material": "lumped",
+    "mass_g": 2.2,
+    "com_mm": [
+     0.0,
+     -280.441,
+     -27.495
+    ],
+    "I_com_g_mm2": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "bought": false,
+    "drawn": false,
+    "stl": null,
+    "prov": "[CAD rev5] volume x PETG 1.27 x 40 % fill [assumed] or the repo servo table; see arm_masses.py"
+   }
+  ],
+  "arm_placeholders": [],
+  "flight_study_design_case_kg": 4.746,
+  "compare": {
+   "flight_study": {
+    "mass_kg": 4.746,
+    "rpmA": 1575,
+    "rpmB": 1805,
+    "Q": 2.51,
+    "hover_min": 2.33
+   },
+   "body_v1": {
+    "mass_kg": 5.224,
+    "hover_min": 2.99,
+    "Q": 2.763,
+    "P_el": 1284.7
+   },
+   "power_study": {
+    "hover_min": 3.1,
+    "P_bus_W": 1229.5,
+    "shaft_W": 1026.0
+   },
+   "body2": {
+    "mass_kg": 5.259668520617112,
+    "raw_kg": 5.002144465344209,
+    "hover_min": 3.063333333333231,
+    "Q": 2.781521916816413,
+    "P_el": 1254.9277628250823
+   }
+  },
+  "arm_masses_g": {
+   "A_rev5_definition": 357.7,
+   "B_rev5_definition": 345.7,
+   "A_lump_total": 407.44697498413194,
+   "B_lump_total": 342.6614688063989,
+   "note": "lump total = rev5 definition + fixed segments 0,1 of group A (52.8 g) - 3 g cam/housing placeholder (body2 draws and weighs those parts)"
+  }
+ },
+ "rotors": {
+  "A": {
+   "arms": [
+    0,
+    2
+   ],
+   "shell": "cap",
+   "polar_deg": [
+    0.0,
+    63.8
+   ],
+   "tie_plane_z_mm": -85.52,
+   "hover_rad_s": 173.6775627732277,
+   "hover_rpm": 1658.498557170728,
+   "spin_inertia_kg_m2": 0.02778613963273295,
+   "kQ_N_m_per_rad2_s2": 9.221361637962027e-05,
+   "blade_pull_N": 2081.0,
+   "thrust_N": 21.32011181534788
+  },
+  "B": {
+   "arms": [
+    1,
+    3
+   ],
+   "shell": "band",
+   "polar_deg": [
+    63.8,
+    86.6
+   ],
+   "tie_plane_z_mm": -30.25,
+   "hover_rad_s": 198.97387266159058,
+   "hover_rpm": 1900.0605228137688,
+   "spin_inertia_kg_m2": 0.024253581365917765,
+   "kQ_N_m_per_rad2_s2": 7.025712608965509e-05,
+   "blade_pull_N": 1822.0,
+   "thrust_N": 31.825183428859965
+  },
+  "aero_torque_law": "Q = kQ * omega^2 per rotor, applied against the rotation; kQ from flight/aero.py Pair.trim at the closed-loop mass [calc]; hover torque each",
+  "hover_torque_Nm": 2.781521916816413,
+  "closed_loop_mass_kg": 5.259668520617112,
+  "seams_deg": [
+   63.8,
+   86.6
+  ],
+  "seam_prov": "[CAD]"
+ },
+ "motor": {
+  "model": "CubeMars RO80 KV105 (with Hall), frameless outrunner",
+  "mass_g": 352.0,
+  "KV_rpm_per_V": 105.0,
+  "Ke_phase_sine_V_s_rad": 0.05250751384969449,
+  "KT_N_m_per_A_pk": 0.07876127077454173,
+  "R_phase_ohm": 0.0425,
+  "L_phase_H": 6e-05,
+  "pole_pairs": 14,
+  "rated_torque_Nm": 1.3,
+  "peak_torque_Nm": 4.0,
+  "peak_current_A": 50.0,
+  "rated_current_A": 15.0,
+  "prov": "mass, KV, rated and peak [web] store listing text, page not opened; R, L, pole pairs, geometry [assumed]; Ke and KT [calc from KV]",
+  "bus_V_nom": 29.6,
+  "Vq_limit_V": 17.089567968012926,
+  "mjcf_actuator": {
+   "gain_N_m_per_duty": 31.67049623879061,
+   "bias_N_m_s_per_rad": -0.0973072592003244,
+   "ctrl": "duty -1..1 (Vq / Vbus*sqrt3)",
+   "force_limit_Nm": 3.9
+  },
+  "hover": {
+   "Iq_pk_A": 35.31585879027607,
+   "Vq_A": 10.62030103128317,
+   "Vq_B": 11.948547373092548,
+   "copper_W_each": 79.50962998353837,
+   "drive_eta_A": 0.8363055474347392,
+   "drive_eta_B": 0.8538208305416406
+  },
+  "thermal": {
+   "rise_steady_K": 213.77407495884594,
+   "time_to_plus95K_s": 235.07862959952627,
+   "prov": "Rth 2.5 K/W, capacity 160 J/K [assumed]"
+  },
+  "where": "stator fixed on the mast (sleeve), bell on the rotor hub; no motor current crosses a slip ring"
+ },
+ "pack": {
+  "cells_S": 8,
+  "cap_Ah": 2.7,
+  "V_nom": 29.6,
+  "V_full": 33.6,
+  "V_cut": 26.4,
+  "Wh": 79.92000000000002,
+  "mass_g": 531.0,
+  "size": [
+   135.0,
+   42.0,
+   44.0
+  ],
+  "I_cont_A": 80.0,
+  "fuse_A": 100.0,
+  "usable_Wh": 63.936000000000014,
+  "hover_min": 3.063333333333231,
+  "hover_electrical_W": 1254.9277628250823,
+  "bus_A": 42.396208203550074,
+  "prov": "8S 2.7 Ah LiPo scaled from an HRB 6S 4000 mAh listing (590 g, 88.8 Wh) [web search text]; internal resistance, shape [assumed]; no cell chosen",
+  "position": "on the Y' tray (moving mass)"
+ },
+ "steering": {
+  "type": "two-axis scotch yoke, moving mass = the pack on a cross slide",
+  "az_X_deg": 45.0,
+  "az_Y_deg": 135.0,
+  "crank_r_mm": 40.0,
+  "travel_mm": 30.0,
+  "crank_theta_max_deg": 48.590377890729144,
+  "x_slides_mass_g": 695.2,
+  "y_slides_mass_g": 605.7,
+  "cg_shift_mm_per_30mm": {
+   "X": 4.169,
+   "Y": 3.633
+  },
+  "servo": {
+   "model": "STS3215-class bus servo",
+   "mass_g": 55.0,
+   "stall_Nm": 2.94,
+   "no_load_rad_s": 4.7,
+   "backlash_deg": 0.5,
+   "prov": "[repo joint-study/sim/servos.py]"
+  },
+  "mjcf": {
+   "joints": [
+    "hingeCX",
+    "hingeCY",
+    "slideX",
+    "slideY"
+   ],
+   "actuators": [
+    "servoX",
+    "servoY"
+   ],
+   "ctrl_range_rad": [
+    -0.8655153715014243,
+    0.8655153715014243
+   ],
+   "slide_per_rad": "40 mm * sin(theta)"
+  },
+  "cg_resolution": "one servo count of 4096 per turn [recall] is 0.088 deg = 0.06 mm of slide = about 8 um of CG; trim to 1.5 mm is not limited by the stage",
+  "unpowered_hold": "the load torque on the crank at 20 deg tilt is 0.09 N m; the servo gear train must hold that unpowered. STS3215 breakaway torque is not known: unproven",
+  "static_cg_trim": "two fixed brass balance weights (computed) put the static CG on the axis to 0.51 mm in the CAD; two M5 slugs give about +-0.1 g mm trim; the real vehicle needs a weighing and a re-set of the counterweights"
+ },
+ "park": {
+  "A": {
+   "kind": "radial 4 x 4 mm steel pin into a 4.2 mm notch in the pole disc (r 15 to 26), funnel 7.2 mm at the bore",
+   "pin_travel_mm": 9.0,
+   "fail_state": "locked (spring 1.5 N preload, 250 N/m)",
+   "puller": "8 mm push-pull solenoid, 6 g [assumed], 6 N pull in the model",
+   "axis_xy": "radial, +y at the pole",
+   "z_mm": -144.0,
+   "capture_deg": 6.278989535680255
+  },
+  "B": {
+   "kind": "radial 4 mm round pin into a 4.2 mm hole with a 1.5 mm countersink in the flange ring (r 24 to 34) on drum sleeve B",
+   "pin_travel_mm": 10.0,
+   "fail_state": "locked (spring 1.5 N)",
+   "puller": "9 g micro servo with linear arm [assumed], 6 N pull in the model",
+   "axis_xy": "radial, +y",
+   "z_mm": 4.1,
+   "capture_deg": 2.8647889756541165
+  },
+  "slot_clearance_deg": 0.5729577951308232,
+  "slot_clearance_mm": 1.5,
+  "sensing": {
+   "encoder": "14-bit magnetic angle chip, AS5047P class [web: parts_candidates.md], reading a 28-pole ring magnet (OD 60, ID 48, 3.9 mm) on each bell face, 1.5 mm gap, board at r 27 mm; one index pellet [assumed]",
+   "deg_per_count": 0.02197265625,
+   "note": "the index pellet gives the absolute angle; the lock funnel needs it within +-2.9 deg (B) and +-6.3 deg (A); the encoder is not what sets the park accuracy, the pin and notch are"
+  },
+  "sequence": [
+   "firmware spins down to 0.1 to 0.3 rad/s",
+   "pull ctrl released: pin spring-loaded out against the ring surface",
+   "creep to the index; torque cut 0.15 deg before it",
+   "the pin drops in the funnel; hold with the motor off (fail-locked)",
+   "to unlock: ctrl pullA/pullB = 1 before torque is applied"
+  ],
+  "chain": {
+   "unmatched (notch cut +-0.15 mm, pin nose +-0.10 mm [assumed machining])": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.26043536142310153,
+     "notch_pos_deg": 0.3906530421346522,
+     "pin_pos_deg": 0.26043536142310153,
+     "worst": 0.9115237649808553,
+     "rss": 0.5369012518966793
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.16851699856788918,
+     "notch_pos_deg": 0.2527754978518338,
+     "pin_pos_deg": 0.16851699856788918,
+     "worst": 0.5898094949876121,
+     "rss": 0.34740669240373356
+    },
+    "relative": {
+     "worst": 1.5013332599684674,
+     "rss": 0.639495398118801
+    }
+   },
+   "match-drilled flat pin (notch and pin nose set at assembly against the slot, +-0.05 mm [assumed])": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.26043536142310153,
+     "notch_pos_deg": 0.13021768071155077,
+     "pin_pos_deg": 0.13021768071155077,
+     "worst": 0.5208707228462031,
+     "rss": 0.3189668732319585
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.16851699856788918,
+     "notch_pos_deg": 0.08425849928394459,
+     "pin_pos_deg": 0.08425849928394459,
+     "worst": 0.33703399713577836,
+     "rss": 0.20639032973832602
+    },
+    "relative": {
+     "worst": 0.8579047199819814,
+     "rss": 0.37991687831533255
+    }
+   },
+   "match-drilled tapered-nose pin (60 deg cone seated by the spring: play 0 under load, +-0.05 mm positions) [v2 design]": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.0,
+     "notch_pos_deg": 0.13021768071155077,
+     "pin_pos_deg": 0.13021768071155077,
+     "worst": 0.26043536142310153,
+     "rss": 0.1841556101230445
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.0,
+     "notch_pos_deg": 0.08425849928394459,
+     "pin_pos_deg": 0.08425849928394459,
+     "worst": 0.16851699856788918,
+     "rss": 0.11915951243255817
+    },
+    "relative": {
+     "worst": 0.4289523599909907,
+     "rss": 0.21934511196503959
+    }
+   }
+  },
+  "sim": {
+   "A": {
+    "offsets": [
+     {
+      "offset": -5.0,
+      "exc": 0.3886838076799386,
+      "final": 0.22752585032188857
+     },
+     {
+      "offset": -3.0,
+      "exc": 0.388377841279953,
+      "final": 0.22676906601491473
+     },
+     {
+      "offset": -1.0,
+      "exc": 0.38139414392445115,
+      "final": 0.22652230663364376
+     },
+     {
+      "offset": -0.2,
+      "exc": 0.3941530918072455,
+      "final": 0.22699063975024777
+     },
+     {
+      "offset": 0.2,
+      "exc": 0.38587345539133133,
+      "final": 0.2259058342794374
+     },
+     {
+      "offset": 1.0,
+      "exc": 0.3989944998909126,
+      "final": 0.22646293034231121
+     },
+     {
+      "offset": 3.0,
+      "exc": 0.38815844013139755,
+      "final": 0.22739229643254394
+     },
+     {
+      "offset": 5.0,
+      "exc": 0.38850903050741714,
+      "final": 0.22764239539509773
+     }
+    ],
+    "coast": [
+     {
+      "w": 0.1,
+      "final": 0.04682618562271348
+     },
+     {
+      "w": 0.2,
+      "final": 0.06565060172661236
+     },
+     {
+      "w": 0.3,
+      "final": 0.015206059262344036
+     },
+     {
+      "w": 0.5,
+      "final": 0.22139365499334868
+     }
+    ]
+   },
+   "B": {
+    "offsets": [
+     {
+      "offset": -5.0,
+      "exc": 0.22780324594331233,
+      "final": 0.04714777653626217
+     },
+     {
+      "offset": -3.0,
+      "exc": 0.22663774102660977,
+      "final": 0.04717648027024999
+     },
+     {
+      "offset": -1.0,
+      "exc": 0.2278712564746888,
+      "final": 0.04714625453140855
+     },
+     {
+      "offset": -0.2,
+      "exc": 0.22886773514043274,
+      "final": 0.04730334838656769
+     },
+     {
+      "offset": 0.2,
+      "exc": 0.2280310924735528,
+      "final": 0.04714197917267193
+     },
+     {
+      "offset": 1.0,
+      "exc": 0.22879644204813476,
+      "final": 0.04999277905972177
+     },
+     {
+      "offset": 3.0,
+      "exc": 0.2301870570451958,
+      "final": 0.05010520202110013
+     },
+     {
+      "offset": 5.0,
+      "exc": 0.22888644683562076,
+      "final": 0.04706398369909268
+     }
+    ],
+    "coast": [
+     {
+      "w": 0.1,
+      "final": 0.013031297781180675
+     },
+     {
+      "w": 0.2,
+      "final": 0.13325783312672282
+     },
+     {
+      "w": 0.3,
+      "final": 0.08540870312384832
+     },
+     {
+      "w": 0.5,
+      "final": 0.14127830258083193
+     }
+    ]
+   }
+  }
+ },
+ "sweep_zones": {
+  "prov": "[CAD] from the solids; the zone a part carried by rotor A (B) may occupy while that rotor turns, at r 86 to 125 mm",
+  "A_carried_below": -32.75,
+  "A_blocker": "spoke_B0",
+  "B_carried_below": 6.0,
+  "B_blocker": "deck",
+  "annulus_r_mm": [
+   86.0,
+   125.0
+  ],
+  "clearance_mm": 1.0,
+  "pocket": "45 mm radially below the slot floor, |y| <= 45 mm, polar 25 to 100 deg, plus the slot; parked pockets are clear of every body part [check]"
+ },
+ "slipring": {
+  "rings": 8,
+  "plan": "V+ x3, GND x3, data x2",
+  "per_ring_A": 2.0,
+  "surface_speed_m_s": {
+   "A": 4.168261506557465,
+   "B": 4.775372943878174
+  },
+  "per_rotor": {
+   "A": {
+    "n_servos": 6,
+    "stall_all_A_12V": 14.8,
+    "stall_one_A_12V": 4.2,
+    "no_load_all_A_12V": 1.191111111111111,
+    "ring_A_all_stalled": 6.666666666666667,
+    "ring_A_one_stalled": 1.891891891891892,
+    "ring_A_idle": 0.5365365365365365,
+    "mass_servos_g": 287.0
+   },
+   "B": {
+    "n_servos": 6,
+    "stall_all_A_12V": 14.8,
+    "stall_one_A_12V": 4.2,
+    "no_load_all_A_12V": 1.191111111111111,
+    "ring_A_all_stalled": 6.666666666666667,
+    "ring_A_one_stalled": 1.891891891891892,
+    "ring_A_idle": 0.5365365365365365,
+    "mass_servos_g": 287.0
+   }
+  },
+  "drum_ring_radius_mm": 24.0,
+  "brush_carrier_outer_radius_mm": 21.0,
+  "rotor_board": {
+   "mass_g": 30.0,
+   "ring_pcb_od_mm": 72.0,
+   "id_mm": 52.0,
+   "thickness_mm": 4.0,
+   "z_A_mm": -81.52,
+   "z_B_mm": -26.25,
+   "content": "buck 29.6 V to 12 V and 6 V, MCU, RS-485 or half-duplex servo bus, lock driver [assumed]"
+  },
+  "crosses_ring": "servo power (V+ at 29.6 V, GND) and the two arm buses per rotor; nothing else",
+  "wiring": {
+   "area_mm2": 97.2390470528093,
+   "bore_mm2": 452.3893421169302,
+   "fill_frac": 0.34391277777777773,
+   "power_study_fill": 0.37,
+   "lead_len_mm": {
+    "A": 260.49799999999993,
+    "B": 196.93749999999997
+   }
+  }
+ },
+ "electronics_volumes": [
+  {
+   "name": "encoder_board_A",
+   "com_mm": [
+    27.0,
+    0.0,
+    -96.72
+   ],
+   "mass_g": 2.0,
+   "stl": "encoder_board_A.stl"
+  },
+  {
+   "name": "rotor_board_A",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -79.52
+   ],
+   "mass_g": 30.0,
+   "stl": "rotor_board_A.stl"
+  },
+  {
+   "name": "encoder_board_B",
+   "com_mm": [
+    27.0,
+    0.0,
+    -41.45
+   ],
+   "mass_g": 2.0,
+   "stl": "encoder_board_B.stl"
+  },
+  {
+   "name": "rotor_board_B",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -24.25
+   ],
+   "mass_g": 30.0,
+   "stl": "rotor_board_B.stl"
+  },
+  {
+   "name": "brush_carrier_A",
+   "com_mm": [
+    0.0,
+    0.0,
+    -136.5
+   ],
+   "mass_g": 25.0,
+   "stl": "brush_carrier_A.stl"
+  },
+  {
+   "name": "brush_carrier_B",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -6.35
+   ],
+   "mass_g": 25.0,
+   "stl": "brush_carrier_B.stl"
+  },
+  {
+   "name": "lock_solenoid_A",
+   "com_mm": [
+    0.0,
+    -8.0,
+    -144.0
+   ],
+   "mass_g": 6.0,
+   "stl": "lock_solenoid_A.stl"
+  },
+  {
+   "name": "lock_servo_B",
+   "com_mm": [
+    0.0,
+    61.5,
+    -1.5
+   ],
+   "mass_g": 9.0,
+   "stl": "lock_servo_B.stl"
+  },
+  {
+   "name": "flow_tof_board",
+   "com_mm": [
+    0.0,
+    0.0,
+    -141.0
+   ],
+   "mass_g": 8.0,
+   "stl": "flow_tof_board.stl"
+  },
+  {
+   "name": "esc_A",
+   "com_mm": [
+    -80.61,
+    -80.61,
+    17.0
+   ],
+   "mass_g": 35.0,
+   "stl": "esc_A.stl"
+  },
+  {
+   "name": "esc_B",
+   "com_mm": [
+    80.61,
+    -80.61,
+    17.0
+   ],
+   "mass_g": 35.0,
+   "stl": "esc_B.stl"
+  },
+  {
+   "name": "flight_controller",
+   "com_mm": [
+    0.0,
+    0.0,
+    89.5
+   ],
+   "mass_g": 12.0,
+   "stl": "flight_controller.stl"
+  },
+  {
+   "name": "radio_compute",
+   "com_mm": [
+    0.0,
+    0.0,
+    100.5
+   ],
+   "mass_g": 25.0,
+   "stl": "radio_compute.stl"
+  },
+  {
+   "name": "power_board",
+   "com_mm": [
+    0.0,
+    0.0,
+    111.5
+   ],
+   "mass_g": 45.0,
+   "stl": "power_board.stl"
+  },
+  {
+   "name": "eye_camera",
+   "com_mm": [
+    117.0,
+    0.0,
+    33.0
+   ],
+   "mass_g": 10.0,
+   "stl": "eye_camera.stl"
+  }
+ ],
+ "bearings": [
+  {
+   "rotor": "A",
+   "Iz": 0.02778613963273295,
+   "omega": 173.6775627732277,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 21.32011181534788,
+   "rpm": 1658.498557170728,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 96378.0005183297,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2611.645783917445,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 326.5435324893933,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 639747.8387099686,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 17496.213206594264,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 2189.1183848937408,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 104.05000000000001,
+   "L10_h_asym": 5715617.742742741
+  },
+  {
+   "rotor": "B",
+   "Iz": 0.024253581365917765,
+   "omega": 198.97387266159058,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 31.825183428859965,
+   "rpm": 1900.0605228137688,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 83716.10467471677,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2278.6136945226485,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 284.9974194051046,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 548922.8895879713,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 15247.982486771178,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 1910.059524023711,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 91.10000000000001,
+   "L10_h_asym": 6652137.561420635
+  }
+ ],
+ "mjcf": {
+  "file": "mjcf/cephalo0_body.xml",
+  "fixed_file": "mjcf/cephalo0_body_fixed.xml",
+  "free_body": "F (freejoint Ffree)",
+  "joints": [
+   "Ffree",
+   "hingeA",
+   "hingeB",
+   "slideX",
+   "slideY",
+   "hingeCX",
+   "hingeCY",
+   "slideLA",
+   "slideLB"
+  ],
+  "actuators": {
+   "motorA": "duty",
+   "motorB": "duty",
+   "servoX": "rad",
+   "servoY": "rad",
+   "pullA": "0..1 (1 = pin pulled)",
+   "pullB": "0..1"
+  },
+  "sensors": [
+   "encA",
+   "velA",
+   "encB",
+   "velB",
+   "posCX",
+   "posCY",
+   "posX",
+   "posY",
+   "posLA",
+   "posLB",
+   "tauA",
+   "tauB",
+   "cg",
+   "vcg",
+   "quatF",
+   "wF"
+  ],
+  "timestep_s": 0.0002,
+  "aero": "apply the air torque as xfrc_applied[rotor body, 5] = -kQ * w_abs * |w_abs| (about world z, w_abs = hinge speed + yaw rate of F), on the rotor body only. Do not use qfrc_applied on the hinge: that force also reacts on F. The motor reaction on F comes from the hinge itself.",
+  "units": "m, kg, rad"
+ },
+ "checks": {
+  "body": {
+   "body_pass": 60,
+   "body_fail": 0,
+   "armsif_pass": 8,
+   "armsif_fail": 2
+  },
+  "physics": {
+   "T0 total mass of the MJCF equals the parts list (real rev 5 arm lumps) + ballast": {
+    "ok": true,
+    "detail": "MJCF 5009.6 g, list 5009.6 g"
+   },
+   "T0 centre of mass of the MJCF equals the CAD list": {
+    "ok": true,
+    "detail": "MJCF [ -0.51  -0.2  -30.64] mm, list [ -0.51  -0.2  -30.64] mm"
+   },
+   "T0 the four rev 5 arms are bodies of the rotors with the CAD lump masses (A 411.2 g incl. ballast half, B 342.7 g; the rev 5 definition 357.7 / 345.7 g includes the 3 g cam and housing placeholder that body2 draws as rotor parts)": {
+    "ok": true,
+    "detail": "arm masses [411.2 342.7 411.2 342.7] g"
+   },
+   "T0 rotor spin inertias from the CAD": {
+    "ok": true,
+    "detail": "I_A 0.00207, I_B 0.00450 kg m2 (rotor bodies only; the arm bodies add 0.00725 / 0.00394 about their own centres; totals about the mast in the mass loop: I_A 0.02779, I_B 0.02425)"
+   },
+   "T1 rotor A reaches its hover speed (FOC loop, 8S)": {
+    "ok": true,
+    "detail": "173.7 rad/s vs 173.7 (0.00 % error); ramp 5 s"
+   },
+   "T1 rotor B reaches its hover speed": {
+    "ok": true,
+    "detail": "199.0 rad/s vs 199.0 (0.00 % error)"
+   },
+   "T1 motor torque at hover equals the aerodynamic torque (both rotors)": {
+    "ok": true,
+    "detail": "A 2.820, B 2.825 N m vs aero 2.782 N m; Iq 35.8 / -35.9 A pk (limit 50)"
+   },
+   "T1 the 8S bus has the voltage: duty below 0.9 at hover": {
+    "ok": true,
+    "detail": "needed Vq 10.6 / 11.9 V of 17.1 V"
+   },
+   "T1 current stays under the 50 A peak during the ramp": {
+    "ok": true,
+    "detail": "peak 48.6 A"
+   },
+   "T1 free fixed body: yaw rate stays small through the spin-up with the ballast (net spin momentum ~ 0)": {
+    "ok": true,
+    "detail": "max |yaw rate| 0.017 rad/s, at hover -0.0000 rad/s; I_F 0.00747 kg m2"
+   },
+   "T1 without the ballast the spin-up yaw transient of the free body is larger (shows what the ballast is for)": {
+    "ok": true,
+    "detail": "max yaw rate 0.762 rad/s without, 0.017 with the ballast (7.4 g on rotor A); at hover both end near zero because the air gives yaw damping (net aero torque is zero only at zero yaw rate)"
+   },
+   "T1 reaction on the free fixed body: yaw rate change over 0.8 s equals minus the motor torque impulse over I_F (within 10 %)": {
+    "ok": true,
+    "detail": "measured -2.598 rad/s, predicted -2.817 rad/s (motor torque impulse 0.0210 N m s after a 3 % speed step on rotor A)"
+   },
+   "T1 total angular momentum about z stays near zero (equal trimmed aero torques)": {
+    "ok": true,
+    "detail": "max |L_z| 0.000 N m s (rotor A alone 4.83 N m s)"
+   },
+   "T2 slide travel follows 40 mm sin(crank angle) through the yoke contacts at 9 corners (error below 0.3 mm)": {
+    "ok": true,
+    "detail": "worst error 0.100 mm; corners reach +-30.1 / 30.0 mm"
+   },
+   "T2 CG shift equals the CAD mass prediction (error below 0.05 mm)": {
+    "ok": true,
+    "detail": "worst error 0.0219 mm; shift at the corners up to 5.52 / 5.53 mm in world x / y"
+   },
+   "T2 yoke contact penetration stays below 0.1 mm": {
+    "ok": true,
+    "detail": "max 0.059 mm"
+   },
+   "T2 servo torque stays under the STS3215 stall torque (2.94 N m at 12 V)": {
+    "ok": true,
+    "detail": "peak 2.94 N m during corner moves"
+   },
+   "T2 full 60 mm traverse in under 0.6 s (servo speed 4.7 rad/s)": {
+    "ok": true,
+    "detail": "0.396 s for the slide to reach 95 % of +30 mm"
+   },
+   "T2 unpowered hold: with a 0.10 N m breakaway torque at each servo shaft the carriage holds at 20 deg tilt (0.34 g)": {
+    "ok": true,
+    "detail": "load torque on the crank at 20 deg tilt is 0.093 N m (X'); drift with 0.10 N m breakaway 0.15 mm; the STS3215 breakaway torque is NOT known: unproven"
+   },
+   "T3 rotor A caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+    "ok": true,
+    "detail": "worst excursion 0.399 deg, worst final 0.228 deg (1.04 mm at R = 150; clearance 1.5 mm)"
+   },
+   "T3 rotor A pin is engaged at the end of every trial": {
+    "ok": true,
+    "detail": "pin position [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5] mm (0 = nominal engaged)"
+   },
+   "T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+    "ok": true,
+    "detail": "final [0.047, 0.066, 0.015, 0.221] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+   },
+   "T3 rotor B caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+    "ok": true,
+    "detail": "worst excursion 0.230 deg, worst final 0.050 deg (0.60 mm at R = 150; clearance 1.5 mm)"
+   },
+   "T3 rotor B pin is engaged at the end of every trial": {
+    "ok": true,
+    "detail": "pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = nominal engaged)"
+   },
+   "T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+    "ok": true,
+    "detail": "final [0.013, 0.133, 0.085, 0.141] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+   },
+   "T4 rotor A: a rotor coasting with the motor released is caught by the pin only up to 4.0 rad/s (38 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 174 rad/s": {
+    "ok": true,
+    "detail": "caught at 4.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (1067 N) or the lead-in kicking the pin out"
+   },
+   "T4 rotor B: a rotor coasting with the motor released is caught by the pin only up to 2.0 rad/s (19 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 199 rad/s": {
+    "ok": true,
+    "detail": "caught at 2.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (628 N) or the lead-in kicking the pin out"
+   }
+  },
+  "smoke_test": "python3 mjcf/smoke_test.py"
+ },
+ "decisions_open": [],
+ "generated": "2026-12-06",
+ "rev5_interface": {
+  "parts_dir": "../rev5/stl/parts",
+  "actuators_file": "../rev5/arms_actuators.json",
+  "checks": {
+   "ARMS-IF the arm engineer's pocket parts (servos, crank, coupler, bolts) touch no body part, parked": {
+    "ok": true,
+    "detail": "28 part instances (4 arms) against 102 body solids"
+   },
+   "ARMS-IF the arm engineer's servos, crank and coupler lie inside the pocket zone (polar 20 to 105 deg, |y| <= 45)": {
+    "ok": true,
+    "detail": "all inside; the bolt tips reach y = 49 mm (4 mm past the pocket edge, where the arm's jaw lug is); nothing of the body is there"
+   },
+   "ARMS-IF rotor-carried parts stay in the free sweep zone: rotor A parts below z = -32.8 mm (spoke_B0), rotor B parts below z = 6.0 mm (deck), r 86 to 125 mm": {
+    "ok": true,
+    "detail": "all inside"
+   },
+   "ARMS-IF the arm engineer's pocket parts carried by rotor A (B), turned 360 deg, meet no fixed or other-rotor part": {
+    "ok": true,
+    "detail": "2376 candidate pairs, step 4 deg"
+   },
+   "ARMS-IF lock drive parts (levers, horn, torque tube) touch no rev 5 bolt, extended or retracted": {
+    "ok": true,
+    "detail": "296 pairs"
+   },
+   "ARMS-IF the lock housings, doublers, levers, horn and torque tube touch no rev 5 servo, crank or coupler (parked pose)": {
+    "ok": true,
+    "detail": "28 arm parts x the lock hardware of their own arm"
+   },
+   "ARMS-IF the B cross torque tube (with 0.2 mm clearance) meets no rev 5 B pocket part, no swept coupler plate and no swept crank": {
+    "ok": true,
+    "detail": "overlap volumes: pocket parts 0.00, coupler sweep 0.00, crank sweep 0.00 mm3 (crank swept in 40 steps)"
+   },
+   "ARMS-IF retracted bolt L2 tail stays inside the inner skin (r 148.8)": {
+    "ok": false,
+    "detail": "farthest point r 149.56 mm: +0.76 mm against the inner skin, -0.44 against the outer skin; the tail may reach y 58.1 (retracted tail at y 60.0)"
+   },
+   "ARMS-IF retracted bolt L0 tail stays inside the inner skin (r 148.8)": {
+    "ok": true,
+    "detail": "farthest point r 145.33 mm: -3.47 mm against the inner skin, -4.67 against the outer skin; the tail may reach y 63.6 (retracted tail at y 55.0)"
+   },
+   "ARMS-IF retracted bolt L1 tail stays inside the inner skin (r 148.8)": {
+    "ok": false,
+    "detail": "farthest point r 150.05 mm: +1.25 mm against the inner skin, +0.05 against the outer skin; the tail may reach y 46.6 (retracted tail at y 50.5)"
+   }
+  },
+  "summary": {
+   "body_pass": 60,
+   "body_fail": 0,
+   "armsif_pass": 8,
+   "armsif_fail": 2
+  },
+  "findings_for_arm_engineer": [
+   "retracted bolt L2 tail pokes 0.76 mm past the inner skin (r 148.8): move the bolt axis inward 0.7 mm or shorten the stroke / bolt",
+   "retracted bolt L1 tail pokes 1.25 mm past the inner skin and 0.05 mm past the outer skin: move inward 1.18 mm or shorten",
+   "bolt bending as drawn (bush inner face at y 40.3, 4.3 mm free length) is 937 MPa: the lug bore must start at y 38.5 (545 MPa) or the bolt must be O5 (279 MPa); steel insert in the arm lug",
+   "the park pin of the flat design leaves 0.86 deg A-to-B relative error in the worst case against 0.573 deg: a tapered-nose pin is proposed (calcs.json park_chain)"
+  ],
+  "sweep_zones": {
+   "A_carried_below": -32.75,
+   "A_blocker": "spoke_B0",
+   "B_carried_below": 6.0,
+   "B_blocker": "deck",
+   "annulus_r_mm": [
+    86.0,
+    125.0
+   ],
+   "clearance_mm": 1.0
+  }
+ },
+ "power": {
+  "esc": {
+   "box_mm": {
+    "L": 51.5,
+    "W": 44.0,
+    "H": 12.0
+   },
+   "count": 2,
+   "place": "on the deck top at azimuth 225 and 315 deg, z 11 to 23, each on a 2 mm Al plate; under the deck the box hit the B-carried pocket sweep",
+   "loss_W_each": 8.2,
+   "prov": "[repo power design]; mass 35 g [assumed v1 value kept]"
+  },
+  "bms": {
+   "box_mm": {
+    "L": 62.0,
+    "W": 30.0,
+    "H": 8.0
+   },
+   "place": "on the pack top, z 75.5 to 83.5, moves with the pack",
+   "mass_g": 20.0
+  },
+  "rotor_board": {
+   "od_mm": 71.2,
+   "id_mm": 52.0,
+   "slot_mm": 6.0,
+   "needed_mm": 5.6,
+   "retention": "4 x M2.5 into the boss flange; centrifugal 43 N at 147 g [calc]"
+  },
+  "power_board": {
+   "box_mm": {
+    "L": 50.0,
+    "W": 50.0,
+    "H": 8.0
+   }
+  },
+  "phase_leads": {
+   "spec": {
+    "awg": 10,
+    "od_mm": 3.5,
+    "n": 6,
+    "length_mm": 250.0
+   },
+   "bore_fill_power_study": {
+    "fill": 0.37,
+    "limit": 0.4
+   },
+   "bore_fill_body2": 0.34391277777777773,
+   "through": "mast bore; 4 wall slots (calcs.json mast_slot_13, mast_slot_14)"
+  },
+  "rotor_board_enable": "rotor board enable and the separate MCU supply ride the existing ring pair: no 9th ring (calcs.json slipring_plan)",
+  "pack": {
+   "R_total_ohm": 0.04,
+   "land_by_V": 27.0,
+   "prov": "[assumed] 40 mohm; land by 27 V because the BMS under-voltage cut kills the ESC logic"
+  },
+  "loop": {
+   "hover_min": 3.063333333333231,
+   "electrical_W": 1254.9277628250823,
+   "mass_kg": 5.259668520617112,
+   "Iq_A": 35.31585879027607
+  }
+ },
+ "locks": {
+  "housings": "per bolt: bush (O8), housing (O12 to y 62), cam sleeve (O16, y 50 to 60), cam lever; one Al doubler plate per slot side (2.3 mm, r 124 to 148.4, +-9 deg about each bolt) screwed to the shell",
+  "A_drive": "shaft extension + horn + link from the B-independent A servo",
+  "B_drive": "cross torque tube O5 at (x 118, z -18) across the pocket to L0, L0n and L1 through levers and cam links",
+  "load_path": {
+   "F_max_N": 1369.0,
+   "skin_stiffness_N_per_mm": 50.33319555755489,
+   "skin_deflection_mm": 24.478874952239448,
+   "bond_shear_MPa": 1.8732192042010536,
+   "strap_stress_MPa": 68.45,
+   "bolt": [
+    {
+     "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+     "e_mm": 4.299999999999997,
+     "sigma_MPa": 936.8974034990597,
+     "tau_MPa": 108.94155854640236
+    },
+    {
+     "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+     "e_mm": 2.5,
+     "sigma_MPa": 544.7077927320119,
+     "tau_MPa": 108.94155854640236
+    },
+    {
+     "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+     "e_mm": 2.5,
+     "sigma_MPa": 278.8903898787901,
+     "tau_MPa": 69.7225974696975
+    }
+   ]
+  },
+  "bolt_bending": [
+   {
+    "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+    "e_mm": 4.299999999999997,
+    "sigma_MPa": 936.8974034990597,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+    "e_mm": 2.5,
+    "sigma_MPa": 544.7077927320119,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+    "e_mm": 2.5,
+    "sigma_MPa": 278.8903898787901,
+    "tau_MPa": 69.7225974696975
+   }
+  ],
+  "verdict": "the skin cannot carry the 1369 N bolt load (50 N/mm point stiffness, 24 mm deflection): the doubler must be screwed (bond shear 1.87 MPa is too high to rely on) and tied to the B plate bars by a CFRP strap (68 MPa); the strap is not drawn"
+ },
+ "bearings_v2": [
+  {
+   "rotor": "A",
+   "Iz": 0.02778613963273295,
+   "omega": 173.6775627732277,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 21.32011181534788,
+   "rpm": 1658.498557170728,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 96378.0005183297,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2611.645783917445,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 326.5435324893933,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 639747.8387099686,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 17496.213206594264,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 2189.1183848937408,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 104.05000000000001,
+   "L10_h_asym": 5715617.742742741
+  },
+  {
+   "rotor": "B",
+   "Iz": 0.024253581365917765,
+   "omega": 198.97387266159058,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 31.825183428859965,
+   "rpm": 1900.0605228137688,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 83716.10467471677,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2278.6136945226485,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 284.9974194051046,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 548922.8895879713,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 15247.982486771178,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 1910.059524023711,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 91.10000000000001,
+   "L10_h_asym": 6652137.561420635
+  }
+ ],
+ "thermal_v2": {
+  "model": {
+   "P_cu_W": 79.50962998353837,
+   "C1": 85.74719999999999,
+   "C2": 105.9647106924121,
+   "R12": 0.25,
+   "R2a": 4.0,
+   "dT1_end_hover_K": 81.52156562289404,
+   "dT_adiabatic_K": 183.29076624045834,
+   "dT_v1_lump_K": 78.75450469345377,
+   "T_hover_s": 183.79999999999384,
+   "R12_sensitivity": [
+    [
+     0.25,
+     81.52156562289404
+    ],
+    [
+     0.5,
+     89.71368286275451
+    ],
+    [
+     1.0,
+     104.37499785784422
+    ],
+    [
+     2.0,
+     125.27186608082461
+    ],
+    [
+     4.0,
+     146.30217836661996
+    ]
+   ]
+  },
+  "options": [
+   {
+    "name": "as built (RO80 class, 20 mm stator)",
+    "P_cu_W": 79.50962998353837,
+    "dT1_K": 81.52156562289404,
+    "T_winding_C": 106.52156562289404,
+    "d_mass_g_per_motor": 0.0,
+    "note": "baseline"
+   },
+   {
+    "name": "longer stator on rotor A (+8 mm = 28 mm, the geometry limit)",
+    "P_cu_W": 56.792592845384554,
+    "dT1_K": 59.864023259861455,
+    "T_winding_C": 84.86402325986145,
+    "d_mass_g_per_motor": 56.32,
+    "note": "Km^2 ~ L: copper loss falls with L; limit +8 mm: bell skirt bottom meets rotor A's stator sleeve flange and the pole drum zone"
+   },
+   {
+    "name": "longer stator on rotor B (+4 mm = 24 mm, the geometry limit)",
+    "P_cu_W": 66.25802498628198,
+    "dT1_K": 68.88799924445836,
+    "T_winding_C": 93.88799924445836,
+    "d_mass_g_per_motor": 28.16,
+    "note": "limit +4 mm: B bell skirt bottom is 2.4 mm over rotor A's top collar; the B stator sleeve is already cut 2 mm"
+   },
+   {
+    "name": "same frame, winding KV 160 with a 2:1 second stage (not designed)",
+    "P_cu_W": 31.058449212319676,
+    "dT1_K": 35.33008855173853,
+    "T_winding_C": 60.33008855173853,
+    "d_mass_g_per_motor": 60.0,
+    "note": "R falls as 1/KV^2 at the same current at half the torque per turn; needs the 8S no-load speed 325 rad/s above the 2 x 199 rad/s = 398 rad/s motor speed: it does NOT; needs 12S or KV 105 with 1.5:1"
+   },
+   {
+    "name": "diameter +12 % (RO90 class, not a part number: scaling only)",
+    "P_cu_W": 40.28205298295395,
+    "dT1_K": 44.12351474492975,
+    "T_winding_C": 69.12351474492975,
+    "d_mass_g_per_motor": 90.0,
+    "note": "blocked: the bell skirt corner is 1.3 mm inside the pocket sphere r 78.5 already (checked); a bigger bell hits the arm pockets"
+   }
+  ]
+ },
+ "avionics": {
+  "rows": [
+   {
+    "z": 85.5,
+    "rho_inner_mm": 121.78337324938903,
+    "side_for_square_mm": 167.98505743371146
+   },
+   {
+    "z": 100.0,
+    "rho_inner_mm": 110.18820263530938,
+    "side_for_square_mm": 151.58700989325007
+   },
+   {
+    "z": 114.0,
+    "rho_inner_mm": 95.63179387630456,
+    "side_for_square_mm": 131.00113920681892
+   },
+   {
+    "z": 125.0,
+    "rho_inner_mm": 80.72446964830431,
+    "side_for_square_mm": 109.91899910488794
+   },
+   {
+    "z": 135.0,
+    "rho_inner_mm": 62.58146690514695,
+    "side_for_square_mm": 84.26091856334253
+   },
+   {
+    "z": 140.0,
+    "rho_inner_mm": 50.4126968134021,
+    "side_for_square_mm": 67.05167886219688
+   },
+   {
+    "z": 144.0,
+    "rho_inner_mm": 37.48919844435197,
+    "side_for_square_mm": 48.775092195379614
+   }
+  ],
+  "z_start": 85.5,
+  "n_boards_possible": 4,
+  "boards_now": 3
+ },
+ "park_v2": {
+  "chain": {
+   "unmatched (notch cut +-0.15 mm, pin nose +-0.10 mm [assumed machining])": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.26043536142310153,
+     "notch_pos_deg": 0.3906530421346522,
+     "pin_pos_deg": 0.26043536142310153,
+     "worst": 0.9115237649808553,
+     "rss": 0.5369012518966793
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.16851699856788918,
+     "notch_pos_deg": 0.2527754978518338,
+     "pin_pos_deg": 0.16851699856788918,
+     "worst": 0.5898094949876121,
+     "rss": 0.34740669240373356
+    },
+    "relative": {
+     "worst": 1.5013332599684674,
+     "rss": 0.639495398118801
+    }
+   },
+   "match-drilled flat pin (notch and pin nose set at assembly against the slot, +-0.05 mm [assumed])": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.26043536142310153,
+     "notch_pos_deg": 0.13021768071155077,
+     "pin_pos_deg": 0.13021768071155077,
+     "worst": 0.5208707228462031,
+     "rss": 0.3189668732319585
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.16851699856788918,
+     "notch_pos_deg": 0.08425849928394459,
+     "pin_pos_deg": 0.08425849928394459,
+     "worst": 0.33703399713577836,
+     "rss": 0.20639032973832602
+    },
+    "relative": {
+     "worst": 0.8579047199819814,
+     "rss": 0.37991687831533255
+    }
+   },
+   "match-drilled tapered-nose pin (60 deg cone seated by the spring: play 0 under load, +-0.05 mm positions) [v2 design]": {
+    "A": {
+     "name": "A",
+     "play_deg": 0.0,
+     "notch_pos_deg": 0.13021768071155077,
+     "pin_pos_deg": 0.13021768071155077,
+     "worst": 0.26043536142310153,
+     "rss": 0.1841556101230445
+    },
+    "B": {
+     "name": "B",
+     "play_deg": 0.0,
+     "notch_pos_deg": 0.08425849928394459,
+     "pin_pos_deg": 0.08425849928394459,
+     "worst": 0.16851699856788918,
+     "rss": 0.11915951243255817
+    },
+    "relative": {
+     "worst": 0.4289523599909907,
+     "rss": 0.21934511196503959
+    }
+   }
+  },
+  "T3": {
+   "A": {
+    "offsets": [
+     {
+      "offset": -5.0,
+      "exc": 0.3886838076799386,
+      "final": 0.22752585032188857
+     },
+     {
+      "offset": -3.0,
+      "exc": 0.388377841279953,
+      "final": 0.22676906601491473
+     },
+     {
+      "offset": -1.0,
+      "exc": 0.38139414392445115,
+      "final": 0.22652230663364376
+     },
+     {
+      "offset": -0.2,
+      "exc": 0.3941530918072455,
+      "final": 0.22699063975024777
+     },
+     {
+      "offset": 0.2,
+      "exc": 0.38587345539133133,
+      "final": 0.2259058342794374
+     },
+     {
+      "offset": 1.0,
+      "exc": 0.3989944998909126,
+      "final": 0.22646293034231121
+     },
+     {
+      "offset": 3.0,
+      "exc": 0.38815844013139755,
+      "final": 0.22739229643254394
+     },
+     {
+      "offset": 5.0,
+      "exc": 0.38850903050741714,
+      "final": 0.22764239539509773
+     }
+    ],
+    "coast": [
+     {
+      "w": 0.1,
+      "final": 0.04682618562271348
+     },
+     {
+      "w": 0.2,
+      "final": 0.06565060172661236
+     },
+     {
+      "w": 0.3,
+      "final": 0.015206059262344036
+     },
+     {
+      "w": 0.5,
+      "final": 0.22139365499334868
+     }
+    ]
+   },
+   "B": {
+    "offsets": [
+     {
+      "offset": -5.0,
+      "exc": 0.22780324594331233,
+      "final": 0.04714777653626217
+     },
+     {
+      "offset": -3.0,
+      "exc": 0.22663774102660977,
+      "final": 0.04717648027024999
+     },
+     {
+      "offset": -1.0,
+      "exc": 0.2278712564746888,
+      "final": 0.04714625453140855
+     },
+     {
+      "offset": -0.2,
+      "exc": 0.22886773514043274,
+      "final": 0.04730334838656769
+     },
+     {
+      "offset": 0.2,
+      "exc": 0.2280310924735528,
+      "final": 0.04714197917267193
+     },
+     {
+      "offset": 1.0,
+      "exc": 0.22879644204813476,
+      "final": 0.04999277905972177
+     },
+     {
+      "offset": 3.0,
+      "exc": 0.2301870570451958,
+      "final": 0.05010520202110013
+     },
+     {
+      "offset": 5.0,
+      "exc": 0.22888644683562076,
+      "final": 0.04706398369909268
+     }
+    ],
+    "coast": [
+     {
+      "w": 0.1,
+      "final": 0.013031297781180675
+     },
+     {
+      "w": 0.2,
+      "final": 0.13325783312672282
+     },
+     {
+      "w": 0.3,
+      "final": 0.08540870312384832
+     },
+     {
+      "w": 0.5,
+      "final": 0.14127830258083193
+     }
+    ]
+   }
+  },
+  "T4": {
+   "A": {
+    "rows": [
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 0.3,
+      "final_deg": 0.041572227327606015,
+      "peak_N": 50.35781700526604,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 1.0,
+      "final_deg": -0.24761308753008393,
+      "peak_N": 153.10473399926818,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 2.0,
+      "final_deg": 0.23215969679407067,
+      "peak_N": 425.38128405749785,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 4.0,
+      "final_deg": -0.18215935772053626,
+      "peak_N": 852.7148966565064,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 8.0,
+      "final_deg": 0.23686685499097848,
+      "peak_N": 1701.2207305048562,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 16.0,
+      "final_deg": -0.21195912809051265,
+      "peak_N": 2707.627506077582,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 40.0,
+      "final_deg": 0.15223832166844886,
+      "peak_N": 5905.004069336299,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 0.3,
+      "final_deg": -7.893398937000455,
+      "peak_N": 1.6764346939713304,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 1.0,
+      "final_deg": 0.16718328445750785,
+      "peak_N": 52.71571425993555,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 2.0,
+      "final_deg": -0.15198303064724428,
+      "peak_N": 215.46891117317637,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 4.0,
+      "final_deg": 0.04509380338473079,
+      "peak_N": 774.1885307278297,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 8.0,
+      "final_deg": 0.0691450378184868,
+      "peak_N": 1626.30421761168,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 16.0,
+      "final_deg": 0.01251691651486908,
+      "peak_N": 2604.1659237748972,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 40.0,
+      "final_deg": -0.02405294071073172,
+      "peak_N": 5757.087155949648,
+      "caught": false
+     }
+    ],
+    "w_catch_released": 4.0,
+    "coast_to_catchable_s": 45.12999999999959,
+    "coast_to_stop_s": 68.70999999999825,
+    "brake_time_s": 1.2254319827072968,
+    "brake_energy_J": 419.0691104337217
+   },
+   "B": {
+    "rows": [
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 0.3,
+      "final_deg": -8.982271055102785,
+      "peak_N": 5.392057370010114,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 1.0,
+      "final_deg": 0.16346207295239878,
+      "peak_N": 107.00559425473358,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 2.0,
+      "final_deg": -0.12212862821141357,
+      "peak_N": 537.3118018751242,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 4.0,
+      "final_deg": 0.07862924823189132,
+      "peak_N": 1435.2036873472312,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 8.0,
+      "final_deg": -0.007941927416368344,
+      "peak_N": 2669.6740516031064,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 16.0,
+      "final_deg": -0.12213328704882542,
+      "peak_N": 5191.270753751521,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 40.0,
+      "final_deg": 0.014595225563653003,
+      "peak_N": 10566.024143815725,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 0.3,
+      "final_deg": -9.233713261323174,
+      "peak_N": 5.393993391914526,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 1.0,
+      "final_deg": -3.3960161917440814,
+      "peak_N": 5.382666649892889,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 2.0,
+      "final_deg": -0.048166134032413765,
+      "peak_N": 154.34801796602434,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 4.0,
+      "final_deg": -0.043352826999353056,
+      "peak_N": 1102.1677630530783,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 8.0,
+      "final_deg": -0.014846879535610924,
+      "peak_N": 2422.609254223332,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 16.0,
+      "final_deg": 0.0973415512869451,
+      "peak_N": 5040.944695244703,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 40.0,
+      "final_deg": 0.0468282523080461,
+      "peak_N": 3772.8029550796555,
+      "caught": false
+     }
+    ],
+    "w_catch_released": 2.0,
+    "coast_to_catchable_s": 58.24999999999698,
+    "coast_to_stop_s": 68.88999999999834,
+    "brake_time_s": 1.2254319827072968,
+    "brake_energy_J": 480.106943489991
+   }
+  }
+ },
+ "mjcf_robot": {
+  "file": "mjcf/cephalo0_robot.xml",
+  "names": "mjcf/ROBOT_NAMES.md",
+  "smoke_test": "python3 mjcf/robot_smoke_test.py",
+  "cad_list": "mjcf/robot_cad_list.json",
+  "mode": "ball (all arm joints at q = 0)",
+  "joints": "Ffree, hingeA, hingeB, slideX, slideY, hingeCX, hingeCY, slideLA, slideLB + per arm a{k}_j*, a{k}_winch, a{k}_bolt_*, a{k}_crank, a{k}_coupler (A arms)",
+  "actuators": "motorA, motorB, servoX, servoY, pullA, pullB + a{k}_winch_motor, a{k}_crank_motor (arms 0, 2), a{k}_bolt_*_act",
+  "sensors": "encA velA encB velB ... + a{k}_cord_len, a{k}_winch_x, a{k}_bolt_*_x, a{k}_q*, a{k}_F*, a{k}_T*",
+  "not_modelled": "B leg-exit linkage (rev5 leg model), rolling over the seams (contact spheres), aero"
+ }
+}
