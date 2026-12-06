@@ -1,0 +1,952 @@
+* Cephalo-0 ESC v2 (FOC, 50 A phase peak, 12 x 80 V MOSFET, CAN FD)
+* generated from circuit 'esc' by lib/circuit.py
+* --- circuit (one line per part, reference designators as in the KiCad schematic) ---
+D1 0 VBUS D_TVS36
+XC1 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC2 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC3 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC4 VBUS 0 CAP_ESR C=0.0001 ESR=0.025 ESL=8e-09
+XC5 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC6 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC7 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC8 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC9 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC10 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC11 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XC12 VBUS 0 CAP_ESR C=1.21e-05 ESR=0.005 ESL=1.5e-09
+XU1 PWM_AH PWM_AL V12 0 VB_A PH_A HO_A LO_A HBDRV TDEAD=1e-07
+D2 V12 VB_A D_FAST
+C13 VB_A PH_A 2.2u
+C16 V12 0 1u
+R1 PWM_AH 0 10k
+R2 PWM_AL 0 10k
+R3 HO_A PH_A 100k
+R4 LO_A SN_A 100k
+R5 HO_A GHA1 4.7
+MQ1 VBUS GHA1 PH_A NMOS_80V3M
+R6 HO_A GHA2 4.7
+MQ2 VBUS GHA2 PH_A NMOS_80V3M
+R7 LO_A GLA1 4.7
+MQ3 PH_A GLA1 SN_A NMOS_80V3M
+R8 LO_A GLA2 4.7
+MQ4 PH_A GLA2 SN_A NMOS_80V3M
+XU2 PWM_BH PWM_BL V12 0 VB_B PH_B HO_B LO_B HBDRV TDEAD=1e-07
+D3 V12 VB_B D_FAST
+C14 VB_B PH_B 2.2u
+C17 V12 0 1u
+R9 PWM_BH 0 10k
+R10 PWM_BL 0 10k
+R11 HO_B PH_B 100k
+R12 LO_B SN_B 100k
+R13 HO_B GHB1 4.7
+MQ5 VBUS GHB1 PH_B NMOS_80V3M
+R14 HO_B GHB2 4.7
+MQ6 VBUS GHB2 PH_B NMOS_80V3M
+R15 LO_B GLB1 4.7
+MQ7 PH_B GLB1 SN_B NMOS_80V3M
+R16 LO_B GLB2 4.7
+MQ8 PH_B GLB2 SN_B NMOS_80V3M
+XU3 PWM_CH PWM_CL V12 0 VB_C PH_C HO_C LO_C HBDRV TDEAD=1e-07
+D4 V12 VB_C D_FAST
+C15 VB_C PH_C 2.2u
+C18 V12 0 1u
+R17 PWM_CH 0 10k
+R18 PWM_CL 0 10k
+R19 HO_C PH_C 100k
+R20 LO_C SN_C 100k
+R21 HO_C GHC1 4.7
+MQ9 VBUS GHC1 PH_C NMOS_80V3M
+R22 HO_C GHC2 4.7
+MQ10 VBUS GHC2 PH_C NMOS_80V3M
+R23 LO_C GLC1 4.7
+MQ11 PH_C GLC1 SN_C NMOS_80V3M
+R24 LO_C GLC2 4.7
+MQ12 PH_C GLC2 SN_C NMOS_80V3M
+RS1 SN_A 0 2m
+RS2 SN_A 0 2m
+XU4 0 SN_A ISNS_A V3V3 0 CSA GAIN=20 BW=300000
+R25 ISNS_A IA 47
+C19 IA 0 1n
+RS3 SN_B 0 2m
+RS4 SN_B 0 2m
+XU5 0 SN_B ISNS_B V3V3 0 CSA GAIN=20 BW=300000
+R26 ISNS_B IB 47
+C20 IB 0 1n
+RS5 SN_C 0 2m
+RS6 SN_C 0 2m
+XU6 0 SN_C ISNS_C V3V3 0 CSA GAIN=20 BW=300000
+R27 ISNS_C IC 47
+C21 IC 0 1n
+XU11 TH_HI ISNS_A OC_N ISNS_A TH_LO OC_N V3V3 0 COMP2_OD TPD=1e-07
+XU12 TH_HI ISNS_B OC_N ISNS_B TH_LO OC_N V3V3 0 COMP2_OD TPD=1e-07
+XU13 TH_HI ISNS_C OC_N ISNS_C TH_LO OC_N V3V3 0 COMP2_OD TPD=1e-07
+R28 V3V3 TH_HI 1.5k
+R29 TH_HI 0 9.53k
+R30 V3V3 TH_LO 9.53k
+R31 TH_LO 0 1.5k
+C36 TH_HI 0 100n
+C37 TH_LO 0 100n
+R32 V3V3 OC_N 10k
+XU14 FAULT_N OC_N BRK_N V3V3 0 GATE_AND
+C38 V3V3 0 100n
+R33 FAULT_N 0 10k
+R34 BRK_N 0 100k
+R35 VBUS VBUS_S 100k
+R36 VBUS_S 0 10k
+C22 VBUS_S 0 100n
+R37 V12 V12_S 30k
+R38 V12_S 0 10k
+C23 V12_S 0 100n
+R39 V3V3A NTC_S 10k
+RT1 NTC_S 0 10k
+C24 NTC_S 0 100n
+R40 V3V3A NTC_W 10k
+C39 NTC_W 0 100n
+R41 NTC_W NTC_WJ 1k
+XU7 VBUS EN12 BST12 SW12 FB12 0 BUCKIC_AVG VREF=0.8 DIV=15 ILIM=0.9 TSS=0.001
+R42 VBUS EN12 100k
+R43 EN12 0 6.04k
+R44 V12 EN12 133k
+C25 BST12 SW12 100n
+L1 SW12 V12 33u
+R45 V12 FB12 100k
+R46 FB12 0 7.15k
+C26 V12 0 22u
+C27 V12 0 10u
+XU8 V12 V12 BST33 SW33 FB33 0 BUCKIC_AVG VREF=0.8 DIV=4.125 ILIM=0.6 TSS=0.001 KD=1e-06
+C28 BST33 SW33 100n
+L2 SW33 V3V3 10u
+R47 V3V3 FB33 31.6k
+R48 FB33 0 10k
+C29 V3V3 0 22u
+C30 V3V3 0 10u
+RFB1 V3V3 V3V3A 0.1
+C40 V3V3A 0 1u
+C41 V3V3A 0 100n
+XU9 V3V3 IC NTC_S FAULT_N VBUS_S BRK_N PWM_AL PWM_BL PWM_CL V12_S 0 nc_U9_PC13 V3V3A V3V3A OC_N 0 V3V3 BMS_ALERT ENC_CS ENC_I NTC_W nc_U9_PB15 nc_U9_PC14 PWM_AH PWM_BH PWM_CH CMD_RX CMD_TX 0 V3V3 SWDIO SWCLK nc_U9_PA15 nc_U9_PC15 ENC_SCK ENC_MISO ENC_MOSI ENC_A ENC_B BOOT0 nc_U9_PB9 0 V3V3 nc_U9_PF0 nc_U9_PF1 NRST IA IB STUB_MCU_ESC2
+C31 V3V3 0 100n
+C32 V3V3 0 100n
+C33 V3V3 0 100n
+C34 V3V3 0 4.7u
+C35 V3V3 0 100n
+R49 V3V3 NRST 10k
+C42 NRST 0 100n
+R50 BOOT0 0 10k
+R51 ENC_SCK ENC_SCK_J 33
+R52 ENC_MOSI ENC_MOSI_J 33
+R53 ENC_CS ENC_CS_J 33
+R54 ENC_MISO_J ENC_MISO 33
+R55 ENC_A_J ENC_A 330
+C43 ENC_A 0 100p
+R56 ENC_B_J ENC_B 330
+C44 ENC_B 0 100p
+R57 ENC_I_J ENC_I 330
+C45 ENC_I 0 100p
+XU10 CMD_TX CMD_RX 0 V3V3 V3V3 0 CAN_H CAN_L STUB_CAN_XCVR
+C46 V3V3 0 100n
+R58 CAN_H CAN_L 120
+D5 0 CAN_H D_TVS15
+D6 0 CAN_L D_TVS15
+R59 V3V3 BMS_ALERT 10k
+* --- models ---
+* ---- power_ext.lib ----
+* power_ext.lib : models added by the power design (Cephalo-0, stage 2).  Built on the stage 1 library (same style, same checks).
+* Every number is [assumed] generic unless a comment says otherwise.  None of these is a vendor model.
+
+* ---- NMOS_80V3M : 80 V, about 2.6 mOhm typ at Vgs 10 V power MOSFET (class of a 5x6 mm PQFN part, Qg about 55 nC).  Rch = 1/(Kp (Vgs-Vto)) = 2.0 mOhm, Rd+Rs = 0.6 mOhm.
+.model NMOS_80V3M VDMOS(Vto=3.0 Kp=71.4 Rd=0.4m Rs=0.2m Rg=1.5 Cgdmax=300p Cgdmin=40p Cgs=3.6n Cjo=1.6n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=0.6m Tt=40n Fc=0.5)
+* ---- D_TVS36 : unidirectional TVS, 36 V stand-off class (breakdown 40 V at 1 mA, clamp about 58 V at 26 A, the 1.5 kW SMC class)
+.model D_TVS36 D(Is=1e-10 N=1.1 Rs=0.7 Cjo=1.5n Vj=0.7 M=0.5 Bv=40 Ibv=1m Nbv=1)
+* ---- D_TVS58 : unidirectional TVS, 58 V stand-off class (for 12 V and servo rails use D_TVS15)
+.model D_TVS15 D(Is=1e-10 N=1.1 Rs=0.12 Cjo=2n Vj=0.7 M=0.5 Bv=16.7 Ibv=1m Nbv=1)
+.model D_TVS33 D(Is=1e-10 N=1.1 Rs=0.35 Cjo=1n Vj=0.7 M=0.5 Bv=36.7 Ibv=1m Nbv=1)
+
+* ---- BLDC_EXT : three phase star motor with the mechanical state supplied from OUTSIDE.
+*      Nodes w (rad/s as volts) and th (mechanical angle in rad as volts) are driven by external sources in the testbench, so the
+*      mechanics (inertia, aero torque, friction, stops) live in Python, as on the real rotor.  te (volts) = electromagnetic torque in N m.
+*      Back-EMF of phase a = KE*w*f(P*th), f = sin (SHAPE=1) or clipped sine (SHAPE=0).  KE = phase PEAK back-EMF per mechanical rad/s.
+*      Torque Te = KE*sum(f_k*i_k): power balance e*i = Te*w (tested).  No cogging, saturation, iron loss, temperature.
+.subckt BLDC_EXT a b c w th te PARAMS: R=0.0425 L=60u KE=0.0525 P=14 SHAPE=1
+Vsa a a1 0
+Vsb b b1 0
+Vsc c c1 0
+Ra a1 a2 {R}
+Rb b1 b2 {R}
+Rc c1 c2 {R}
+La a2 a3 {L}
+Lb b2 b3 {L}
+Lc c2 c3 {L}
+Rn n 0 1e8
+Bfa fa 0 V = ({SHAPE})*sin(({P})*V(th)) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th))))
+Bfb fb 0 V = ({SHAPE})*sin(({P})*V(th)-2.0943951) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-2.0943951)))
+Bfc fc 0 V = ({SHAPE})*sin(({P})*V(th)-4.1887902) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-4.1887902)))
+Bea a3 n V = ({KE})*V(w)*V(fa)
+Beb b3 n V = ({KE})*V(w)*V(fb)
+Bec c3 n V = ({KE})*V(w)*V(fc)
+Bte te 0 V = ({KE})*(V(fa)*I(Vsa)+V(fb)*I(Vsb)+V(fc)*I(Vsc))
+Rte te 0 1e9
+.ends BLDC_EXT
+
+* ---- INV3_AVG2 : averaged three phase inverter with enable, body diodes, conduction drop and linear switching-loss model.
+*      da, db, dc = duty 0..1 (volts).  en = 1 -> legs active; en = 0 -> all FETs off, the six body diodes rectify (coast, regeneration into the bus).
+*      Phase voltage = d*Vbus - I*RON (RON = FET Rds(on) hot + shunt share).  Bus current = sum d*i + switching-loss current.
+*      Switching loss per phase per PWM period = ESW*(|i|/IREF)*(Vbus/VREF): the extra bus current is FSW*ESW/(VREF*IREF)*sum|i| (power = Vbus * that, linear in Vbus).
+*      (An earlier version had one more factor Vbus in that current: 30 W of false loss per ESC at 29 V, found by sims/s2_loss_audit.py and fixed.)  No ripple, no dead time, no phase-floating mode.
+.subckt INV3_AVG2 vbus gnd a b c da db dc en PARAMS: RON=3m FSW=20k ESW=25u VREF=30 IREF=30
+.model SWI SW(Vt=0.5 Vh=0.05 Ron={RON} Roff=1e8)
+.model DBD D(Is=1e-9 N=1.2 Rs=3m Cjo=1n Tt=20n Bv=60 Ibv=1m)
+Ben e1 0 V = max(0,min(1,(V(en,gnd)-0.5)/0.1+0.5))
+Bpa pa gnd V = max(0,min(1,V(da)))*V(vbus,gnd)
+Bpb pb gnd V = max(0,min(1,V(db)))*V(vbus,gnd)
+Bpc pc gnd V = max(0,min(1,V(dc)))*V(vbus,gnd)
+Spa pa ai e1 0 SWI
+Spb pb bi e1 0 SWI
+Spc pc ci e1 0 SWI
+Vsa ai a 0
+Vsb bi b 0
+Vsc ci c 0
+Bbus vbus gnd I = V(e1)*(max(0,min(1,V(da)))*I(Vsa)+max(0,min(1,V(db)))*I(Vsb)+max(0,min(1,V(dc)))*I(Vsc)+({FSW}*{ESW}/({VREF}*{IREF}))*(abs(I(Vsa))+abs(I(Vsb))+abs(I(Vsc))))
+Dap a vbus DBD
+Dan gnd a DBD
+Dbp b vbus DBD
+Dbn gnd b DBD
+Dcp c vbus DBD
+Dcn gnd c DBD
+Ren en gnd 1e8
+Rda da gnd 1e8
+Rdb db gnd 1e8
+Rdc dc gnd 1e8
+.ends INV3_AVG2
+
+* ---- EFUSE (pass resistance falls log-linearly from 1e9 to 1e9*exp(-30) = 90 uohm as the enable rises: a linear fall (1e9*(1-g)) crosses the decades in about 1 ns and the
+*      transient solver failed there when the enable came from a slow divider) : current-limited, latching high-side switch (class of an eFuse / hot-swap IC).  RON series drop, current limit ILIM (constant-current
+*      region modelled by a steep extra resistance KLIM), overload timer TTRIP (s) latches the switch open until EN is cycled.  flt = 3.3 V when latched.
+.subckt EFUSE vin vout en gnd flt PARAMS: RON=25m ILIM=3 KLIM=50 TTRIP=20m VEN=1.2
+Vs vin a 0
+Ben enb 0 V = max(0,min(1,(V(en,gnd)-({VEN}))/0.1+0.5))
+Bt 0 s I = u(I(Vs)-({ILIM*1.02}))/({TTRIP}) - 0.5*V(s) - 1e3*(1-V(enb))*V(s)
+Cs s 0 1
+Rs s 0 1e12
+Bl 0 l I = V(enb)*1e5*min(1,u(V(s)-0.98)+u(V(l)-1m)*u(time-2u))*(1-V(l)) - 1e5*(1-V(enb))*max(0,V(l))
+Cl l 0 1
+Rl l 0 1e12
+Bpass a vout V = I(Vs)*({RON}+({KLIM})*max(0,I(Vs)/({ILIM})-1)+1e9*exp(-30*V(enb)*(1-min(1,max(0,V(l))))))
+Bflt flt gnd V = 3.3*min(1,max(0,V(l)))
+Ren en gnd 1e8
+Rlk vout gnd 1e7
+.ends EFUSE
+
+* ---- BUCKIC_AVG : buck regulator IC (switch node SW, boot pin BST, feedback pin FB, enable EN), averaged power stage, external L and C.
+*      Controller: duty = feed-forward Vset/Vin + integral of (VREF-V(fb)) with soft start TSS, anti-windup, maximum duty DMAX (dropout), undervoltage
+*      lockout UVLO on VIN, cycle-by-cycle style current limit (duty reduced when the inductor current passes ILIM; constant-current collapse).
+*      DIV = (R1+R2)/R2 of the external feedback divider, VREF = internal reference.  Output set point = VREF*DIV.  Synchronous (FCCM).
+*      Not a vendor part: no hiccup, no thermal shutdown, no PGOOD.  Closed forms tested: Vout = VREF*DIV, Iin = Pout/(eta*Vin).
+.subckt BUCKIC_AVG vin en bst sw fb gnd PARAMS: VREF=0.8 DIV=15 ILIM=6.5 UVLO=4.2 DMAX=0.95 KI=100 KD=2.1u TSS=1m RHS=45m RLS=25m IQ=2m
+.model DBK2 D(Is=1e-8 N=1.05 Rs=15m Cjo=100p)
+Ben e1 0 V = max(0,min(1,(V(en,gnd)-1.2)/0.1+0.5))*max(0,min(1,(V(vin,gnd)-({UVLO}))/0.2+0.5))
+* soft start ramp 0..1 follows the enable
+Bss 0 ss I = V(e1)/({TSS}) - (1-V(e1))*V(ss)/1u - u(V(ss)-1)*(V(e1)/({TSS}))
+Css ss 0 1
+Rss ss 0 1e12
+Bvo vo 0 V = V(fb,gnd)*({DIV})
+Bxd xd 0 V = V(vo)
+Cdd xd yd 1
+Vsd yd 0 0
+Bi 0 int I = V(e1)*({KI})*(({VREF})*({DIV})*min(1,max(0,V(ss)))-V(vo)) - 1e3*max(0,V(int)-0.9) + 1e3*max(0,-0.9-V(int)) - (1-V(e1))*V(int)/1u
+Cint int 0 1
+Rint int 0 1e12
+Bil il 0 V = I(Vsns)
+Blim lim 0 V = max(0,min(1,1-(V(il)/({ILIM})-1)*10))
+Bd d 0 V = V(e1)*max(0,min({DMAX},({VREF})*({DIV})*min(1,max(0,V(ss)))/max(V(vin,gnd),1)+V(int)-({KD})*I(Vsd)*29.6/max(V(vin,gnd),1)*1e0))*V(lim)
+Vsns swi sw 0
+Ssw swi0 swi e1 0 SWE
+.model SWE SW(Vt=0.5 Vh=0.05 Ron=1u Roff=1e9)
+Bsw swi0 gnd V = V(d)*V(vin,gnd) - V(il)*(V(d)*({RHS})+(1-V(d))*({RLS}))
+Bin vin gnd I = V(d)*V(il) + ({IQ})*V(e1) + 50u
+Dls gnd sw DBK2
+Dhs sw vin DBK2
+Rbst bst gnd 1e9
+Rfb fb gnd 1e9
+.ends BUCKIC_AVG
+
+* ---- RS485_XCVR : 3.3 V half-duplex RS-485 transceiver, behavioral.  de=1: A/B driven (di high: A high, B low) through ROUT; receiver ro = A-B >= 0 (hysteresis 50 mV).
+*      Input resistance of A and B 96 kOhm to ground (unit-load class).  Not a vendor model.
+.subckt RS485_XCVR ro re_n de di a b vcc gnd PARAMS: ROUT=15 CIN=8p
+.model SWR SW(Vt=0.5 Vh=0.05 Ron={ROUT} Roff=1e8)
+Bde ded 0 V = max(0,min(1,(V(de,gnd)-0.5*V(vcc,gnd))/0.2+0.5))
+Bdi dih 0 V = max(0,min(1,(V(di,gnd)-0.5*V(vcc,gnd))/0.2+0.5))
+Bah ah 0 V = V(ded)*V(dih)
+Bal al 0 V = V(ded)*(1-V(dih))
+Bbh bh 0 V = V(ded)*(1-V(dih))
+Bbl bl 0 V = V(ded)*V(dih)
+Sah vcc a ah 0 SWR
+Sal a gnd al 0 SWR
+Sbh vcc b bh 0 SWR
+Sbl b gnd bl 0 SWR
+Rina a gnd 96k
+Rinb b gnd 96k
+Cina a gnd {CIN}
+Cinb b gnd {CIN}
+Bro ro gnd V = V(vcc,gnd)*max(0,min(1,(V(a,b)+0.0)/0.05+0.5))
+Rre re_n gnd 1e8
+Rde de gnd 1e8
+Rdi di gnd 1e8
+.ends RS485_XCVR
+
+* ---- CELL_MON : behavioral pack monitor and FET controller (class of a 3 to 16 series cell monitor with high-side NFET drivers and a pre-discharge driver).
+*      Sees the pack as NS equal cells (average cell voltage = (vc8-vc0)/NS), the shunt voltage between srp and srn (positive = discharge) and the bus side PACK pin.
+*      Trips, all latched (power cycle to reset, as a flight cutoff would be): under-voltage UVC after delay TUV, discharge over-current OCD after TOCD,
+*      short circuit SCD after 50 us.  dfetoff (host, logic high) opens the discharge FET without latching.  Pre-discharge: PDSG is on from t = TPRE0 until the bus (pack pin)
+*      is within VPRE of the cell stack; then the discharge FET (dsg) is turned on.  Gate drives are floating sources of VDRV referenced to cs (charge pump behavior).
+.subckt CELL_MON vc0 vc1 vc2 vc3 vc4 vc5 vc6 vc7 vc8 srp srn cs dsg chg pdsg pack dfetoff alert scl sda reg vss PARAMS: NS=8 RSNS=0.5m UVC=2.8 OVC=4.3 OCD=110 TUV=0.1 TOCD=0.05 SCD=300 OCC=70 TOCC=10m VDRV=10 VPRE=1.5 TPRE0=1m
+Bvcell vcell 0 V = (V(vc8,vss)-V(vc0,vss))/({NS})
+Bcur cur 0 V = (V(srp,vss)-V(srn,vss))/({RSNS})
+Btuv 0 tuv I = u(({UVC})-V(vcell))/({TUV}) - 0.2*V(tuv)
+Ctuv tuv 0 1
+Rtuv tuv 0 1e12
+Btoc 0 toc I = u(V(cur)-({OCD}))/({TOCD}) - 0.2*V(toc)
+Ctoc toc 0 1
+Rtoc toc 0 1e12
+Btsc 0 tsc I = u(V(cur)-({SCD}))/50u - 0.2*V(tsc)
+Ctsc tsc 0 1
+Rtsc tsc 0 1e12
+Blu 0 lu I = 1e5*min(1,u(V(tuv)-1+0.02)+u(V(lu)-1m)*u(time-2u))*(1-V(lu))
+Clu lu 0 1
+Rlu lu 0 1e12
+Blo 0 lo I = 1e5*min(1,u(V(toc)-1+0.02)+u(V(lo)-1m)*u(time-2u))*(1-V(lo))
+Clo lo 0 1
+Rlo lo 0 1e12
+Bls 0 ls I = 1e5*min(1,u(V(tsc)-1+0.02)+u(V(ls)-1m)*u(time-2u))*(1-V(ls))
+Cls ls 0 1
+Rls ls 0 1e12
+Blv 0 lv I = 1e5*u(V(vcell)-({OVC}))*(1-V(lv))
+Clv lv 0 1
+Rlv lv 0 1e12
+Bpd 0 pdn I = 1e5*u(V(pack,vss)-V(vc8,vss)+({VPRE}))*u(time-({TPRE0}))*(1-V(pdn))
+Cpdn pdn 0 1
+Rpdn pdn 0 1e12
+Bdo dfo 0 V = max(0,min(1,(V(dfetoff,vss)-1.65)/0.2+0.5))
+Ben en 0 V = min(1,max(0,V(pdn)))*(1-min(1,max(0,V(lu))))*(1-min(1,max(0,V(lo))))*(1-min(1,max(0,V(ls))))*(1-V(dfo))
+Ren_f en enf 1k
+Cenf enf 0 100n
+Bdsg dsg cs V = ({VDRV})*V(enf)
+Btcc 0 tcc I = u(-V(cur)-({OCC}))/({TOCC}) - 0.2*V(tcc)
+Ctcc tcc 0 1
+Rtcc tcc 0 1e12
+Blc 0 lc I = 1e5*min(1,u(V(tcc)-1+0.02)+u(V(lc)-1m)*u(time-2u))*(1-V(lc))
+Clc lc 0 1
+Rlc lc 0 1e12
+Bche che 0 V = (1-min(1,max(0,V(lv))))*(1-min(1,max(0,V(ls))))*(1-min(1,max(0,V(lc))))
+Rchf che chgf 1k
+Cchgf chgf 0 20n
+Bchg chg cs V = ({VDRV})*V(chgf)
+Bpds pdsg cs V = ({VDRV})*u(time-({TPRE0}))*(1-min(1,max(0,V(pdn))))*(1-min(1,max(0,V(lu))))*(1-min(1,max(0,V(ls))))*(1-V(dfo))
+Bal al 0 V = 3.3*(1-V(en))
+Ral al alert 100
+Rv1 vc1 vss 1e8
+Rv2 vc2 vss 1e8
+Rv3 vc3 vss 1e8
+Rv4 vc4 vss 1e8
+Rv5 vc5 vss 1e8
+Rv6 vc6 vss 1e8
+Rv7 vc7 vss 1e8
+Rv0 vc0 vss 1e8
+Rv8 vc8 vss 1e8
+Rsrp srp vss 1e8
+Rsrn srn vss 1e8
+Rcs cs vss 1e8
+Rpk pack vss 1e8
+Rdf dfetoff vss 1e8
+Rscl scl vss 1e8
+Rsda sda vss 1e8
+Rreg reg vss 1e5
+.ends CELL_MON
+
+* ---- MCU_STUB28 : the 28-pin motor-control MCU of the ESC as seen by the power stage: every pin high-impedance (1e8 to ground), supply pin a 3.3 V load.
+*      The timer outputs and the firmware are in the testbench (MCU_TIM3 plus Python), as in stage 1.
+.subckt MCU_STUB28 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 v3 gnd PARAMS: IDD=45m
+Rp1 p1 gnd 1e8
+Rp2 p2 gnd 1e8
+Rp3 p3 gnd 1e8
+Rp4 p4 gnd 1e8
+Rp5 p5 gnd 1e8
+Rp6 p6 gnd 1e8
+Rp7 p7 gnd 1e8
+Rp8 p8 gnd 1e8
+Rp9 p9 gnd 1e8
+Rp10 p10 gnd 1e8
+Rp11 p11 gnd 1e8
+Rp12 p12 gnd 1e8
+Rp13 p13 gnd 1e8
+Rp14 p14 gnd 1e8
+Rp15 p15 gnd 1e8
+Rp16 p16 gnd 1e8
+Rp17 p17 gnd 1e8
+Rp18 p18 gnd 1e8
+Rp19 p19 gnd 1e8
+Rp20 p20 gnd 1e8
+Rp21 p21 gnd 1e8
+Rp22 p22 gnd 1e8
+Rp23 p23 gnd 1e8
+Rp24 p24 gnd 1e8
+Rp25 p25 gnd 1e8
+Rp26 p26 gnd 1e8
+Rp27 p27 gnd 1e8
+Bidd v3 gnd I = ({IDD})*min(1,max(0,V(v3,gnd)/3.3))
+.ends MCU_STUB28
+
+* ---- MCU_STUB32 : the rotor-board MCU (32 pins used) likewise.
+.subckt MCU_STUB32 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 v3 gnd PARAMS: IDD=15m
+Rp1 p1 gnd 1e8
+Rp2 p2 gnd 1e8
+Rp3 p3 gnd 1e8
+Rp4 p4 gnd 1e8
+Rp5 p5 gnd 1e8
+Rp6 p6 gnd 1e8
+Rp7 p7 gnd 1e8
+Rp8 p8 gnd 1e8
+Rp9 p9 gnd 1e8
+Rp10 p10 gnd 1e8
+Rp11 p11 gnd 1e8
+Rp12 p12 gnd 1e8
+Rp13 p13 gnd 1e8
+Rp14 p14 gnd 1e8
+Rp15 p15 gnd 1e8
+Rp16 p16 gnd 1e8
+Rp17 p17 gnd 1e8
+Rp18 p18 gnd 1e8
+Rp19 p19 gnd 1e8
+Rp20 p20 gnd 1e8
+Rp21 p21 gnd 1e8
+Rp22 p22 gnd 1e8
+Rp23 p23 gnd 1e8
+Rp24 p24 gnd 1e8
+Rp25 p25 gnd 1e8
+Rp26 p26 gnd 1e8
+Rp27 p27 gnd 1e8
+Rp28 p28 gnd 1e8
+Rp29 p29 gnd 1e8
+Rp30 p30 gnd 1e8
+Bidd v3 gnd I = ({IDD})*min(1,max(0,V(v3,gnd)/3.3))
+.ends MCU_STUB32
+
+* ---- NTC : thermistor, constant value in SPICE (temperature is not simulated)
+* ---- passives.lib ----
+* passives.lib : bulk capacitor with ESR/ESL, fuse with I2t melt, ferrite bead
+* CAP_ESR: C in series with ESR and ESL, leakage RP.  Step response check: jump = dI*ESR, then slope dI/C.
+.subckt CAP_ESR p n PARAMS: C=100u ESR=20m ESL=1n RP=1e9
+Cc p x {C}
+Resr x y {ESR}
+Lesl y n {ESL}
+Rp p n {RP}
+.ends CAP_ESR
+* FUSE: resistance RF; integrates S = int max(0, I^2 - IR^2) dt; opens (1e9 ohm) when S > I2T and stays open.
+*       Constant overload I>IR blows after t = I2T/(I^2-IR^2).
+.subckt FUSE p n PARAMS: RF=2m IR=30 I2T=300
+Vs p a 0
+Bs 0 s I = max(0, I(Vs)*I(Vs) - ({IR*IR}))
+Cs s 0 1
+Rs s 0 1e12
+* latch: set (1 us) when the integral passes I2T, never reset
+Bl 0 l I = 1e6*0.5*(1+tanh((V(s)-({I2T}))/({1e-4*I2T})))*(1-min(1,max(0,V(l))))
+Cl l 0 1
+Rl l 0 1e12
+Bres a n I = V(a,n) / ({RF} + 1e9*(0.5+0.5*tanh((V(l)-0.5)/0.02)))
+.ends FUSE
+* FERRITE: bead = L in parallel with R (damping)
+.subckt FERRITE p n PARAMS: L=1u R=600 RDC=10m
+Ls p x {L}
+Rdc x n {RDC}
+Rp p n {R}
+.ends FERRITE
+* ---- drivers.lib ----
+* drivers.lib : MCU timer (3 complementary channels), half-bridge gate driver with dead time, behavioral.
+* Logic helper used below:  step(x, w) = max(0, min(1, x/w + 0.5))  -- exactly 0 or 1 outside +-w/2 (no tails).
+
+* MCU_TIM3 : center-aligned PWM timer of the MCU, three channels.  da,db,dc = duty 0..1 (set by firmware);
+*            ea,eb,ec = 1 -> the channel drives high/low as a complementary pair, 0 -> both outputs low (gate driver off).
+*            Outputs are logic levels 0..VDD.  Edge width about 40 ns.  Dead band between the two outputs of a channel: max(TDMCU*FSW, 0.003)
+*            of the period (in duty units), so duty 0 and duty 1 give a clean constant output (no 1 ns glitch at the counter valley).
+.subckt MCU_TIM3 da db dc ea eb ec hia loa hib lob hic loc vdd gnd PARAMS: FSW=20k TDMCU=0
+Vtri tri 0 PULSE(0 1 0 ({0.5/FSW}) ({0.5/FSW}) 1n ({1/FSW}))
+Bhia hia 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(da)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloa loa 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(tri)-V(da)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhib hib 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(db)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Blob lob 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(tri)-V(db)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhic hic 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(dc)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloc loc 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(tri)-V(dc)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+.ends MCU_TIM3
+
+* HBDRV : half-bridge gate driver.  Interlock (HIN and LIN both high -> both off), turn-on delayed by TDEAD (dead
+*         time, turn-off immediate), under-voltage lockout on VCC and on the bootstrap supply VB-VS, push-pull output
+*         stages (Ron_up, Ron_down) drawing their current from VB (high side) and VCC (low side).
+*         Dead time = RC delay with a 0.5 threshold: delay = TDEAD (closed form: R*C*ln2).  Valid when the input
+*         pulses are longer than about 5*TDEAD.
+.subckt HBDRV hin lin vcc gnd vb vs ho lo PARAMS: TDEAD=100n VTH=1.65 UVLO=7 RUP=2 RDN=1.2
+.model SWU SW(Vt=0.5 Vh=0.05 Ron={RUP} Roff=1e7)
+.model SWD SW(Vt=0.5 Vh=0.05 Ron={RDN} Roff=1e7)
+Rhin hin gnd 200k
+Rlin lin gnd 200k
+Bhi hi 0 V = max(0,min(1,(V(hin,gnd)-({VTH}))/0.1+0.5))
+Bli li 0 V = max(0,min(1,(V(lin,gnd)-({VTH}))/0.1+0.5))
+Bhc hc 0 V = V(hi)*(1-V(li))
+Blc lc 0 V = V(li)*(1-V(hi))
+Rhd hc hf 1k
+Chd hf 0 {TDEAD/0.693147/1k}
+Rld lc lf 1k
+Cld lf 0 {TDEAD/0.693147/1k}
+Bhe he 0 V = V(hc)*max(0,min(1,(V(hf)-0.5)/0.05+0.5))*max(0,min(1,(V(vb,vs)-({UVLO}))/0.4+0.5))
+Ble le 0 V = V(lc)*max(0,min(1,(V(lf)-0.5)/0.05+0.5))*max(0,min(1,(V(vcc,gnd)-({UVLO}))/0.4+0.5))
+Bhn hn 0 V = 1-V(he)
+Bln ln 0 V = 1-V(le)
+Shu vb ho he 0 SWU
+Shd ho vs hn 0 SWD
+Slu vcc lo le 0 SWU
+Sld lo gnd ln 0 SWD
+.ends HBDRV
+* ---- devices.lib ----
+* devices.lib : generic semiconductor and switch models.  Every number is [assumed] generic, chosen for a 6S (25 V) 30 A class stage.
+* NMOS_60V3M   : 60 V, 3 mOhm class power MOSFET.  VDMOS level (ngspice) with body diode and charge model.
+*                Closed-form check: Ron = Rd + Rs + 1/(Kp*(Vgs-Vto)) in the triode region (tests/test_devices.py).
+.model NMOS_60V3M VDMOS(Vto=3.0 Kp=60 Rd=0.8m Rs=0.5m Rg=2 Cgdmax=300p Cgdmin=60p Cgs=3.5n Cjo=1.5n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=1m Tt=30n Fc=0.5)
+* PMOS_40V10M  : 40 V, 10 mOhm P-channel, for a high-side pack switch
+.model PMOS_40V10M VDMOS(pchan Vto=-3.0 Kp=25 Rd=2m Rs=1m Rg=3 Cgdmax=500p Cgdmin=100p Cgs=4n Cjo=1.2n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=2m Tt=30n Fc=0.5)
+* NMOS_SS      : small signal 60 V N-channel (level shifter)
+.model NMOS_SS VDMOS(Vto=2.0 Kp=0.2 Rd=0.5 Rs=0.3 Rg=10 Cgdmax=8p Cgdmin=2p Cgs=30p Cjo=15p Vj=0.8 M=0.5 Is=1e-12 N=1.1 Rb=0.3)
+* diodes
+.model D_SCHOTTKY D(Is=1e-6 N=1.05 Rs=15m Cjo=300p Vj=0.4 M=0.5 Bv=60 Ibv=1e-4 Tt=1n)
+.model D_FAST D(Is=1e-9 N=1.8 Rs=0.15 Cjo=20p Vj=0.7 M=0.5 Bv=100 Ibv=1e-6 Tt=20n)
+.model D_ZENER12 D(Is=1e-12 N=1 Rs=5 Cjo=50p Bv=12 Ibv=5m Nbv=1)
+.model D_BODY D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Vj=0.7 M=0.5 Tt=20n)
+* ---- sensing.lib ----
+* sensing.lib : current-sense amplifier (behavioral), ADC sampling model.
+
+* CSA : current-sense amplifier.  out = clamp(VBIAS + GAIN*(inp - inn + VOS), 0.05, vcc-0.05), then one pole at BW.
+*       Common-mode range and CMRR are not modeled.  Closed form: DC gain GAIN, time constant 1/(2*pi*BW).
+.subckt CSA inp inn out vcc gnd PARAMS: GAIN=20 BW=300k VOS=0 VBIAS=1.65
+Bid o1 gnd V = max(0.05,min(V(vcc,gnd)-0.05,({VBIAS})+({GAIN})*(V(inp,inn)+({VOS}))))
+Rbw o1 o2 1k
+Cbw o2 gnd {1/(6.2831853*BW*1k)}
+Bbuf out gnd V = V(o2,gnd)
+Rin1 inp gnd 1e8
+Rin2 inn gnd 1e8
+.ends CSA
+
+* ADC_SAR : sampling front end + quantizer.  samp > 0.5 -> sampling switch closed (RSW into CS), the code output
+*           follows the held voltage: code = floor(v(cs)/VREF*2^BITS) clamped to 0..2^BITS-1.  Conversion time is not
+*           modeled (code is valid whenever samp is low); read it with the firmware's own timing.
+.subckt ADC_SAR in samp code gnd PARAMS: VREF=3.3 BITS=12 RSW=1k CS=5p
+.model SWADC SW(Vt=0.5 Vh=0.05 Ron={RSW} Roff=1e10)
+Ssh in cs samp gnd SWADC
+Ccs cs gnd {CS}
+Rcs cs gnd 1e12
+Bcode code gnd V = max(0,min(pow(2,({BITS}))-1,floor(V(cs,gnd)/({VREF})*pow(2,({BITS})))))
+.ends ADC_SAR
+* ---- power2.lib ----
+* power2.lib : behavioural models added by design2 (Cephalo-0 electronics reconciliation).  None is a vendor model.  Every number is [assumed] generic.
+* Style follows power_ext.lib and avionics.lib (smooth tanh switching, I-sources onto 1 F nodes as integrators, 1 V = 1 unit of the quantity).
+
+* ---- COMP2_OD : dual comparator, open-drain outputs, rail-to-rail inputs (class of a fast 3.3 V comparator).  An output pulls to ground (RON) while V(inp) < V(inn) (LM339 convention).
+*      GAIN = steepness of the transition in 1/V (100 = a 10 mV wide soft transition, the default of every board; a real comparator is 100 dB, i.e. tens of microvolts, so GAIN up to 1e4 is the better fidelity).
+*      Propagation delay TPD through an RC (the delay is a first-order lag, not a pure delay).  Supply current IQ for the pair.
+.subckt COMP2_OD inp1 inn1 out1 inp2 inn2 out2 vcc gnd PARAMS: RON=40 TPD=100n IQ=2m GAIN=100
+Bs1 s1 gnd V = 0.5-0.5*tanh((V(inp1,gnd)-V(inn1,gnd))*{GAIN})
+Rd1 s1 d1 1k
+Cd1 d1 gnd {TPD/1k}
+Bo1 out1 gnd I = V(d1,gnd)*V(out1,gnd)/({RON})
+Bs2 s2 gnd V = 0.5-0.5*tanh((V(inp2,gnd)-V(inn2,gnd))*{GAIN})
+Rd2 s2 d2 1k
+Cd2 d2 gnd {TPD/1k}
+Bo2 out2 gnd I = V(d2,gnd)*V(out2,gnd)/({RON})
+Ri1 inp1 gnd 1e9
+Ri2 inn1 gnd 1e9
+Ri3 inp2 gnd 1e9
+Ri4 inn2 gnd 1e9
+Rq vcc gnd {3.3/IQ}
+Co1 out1 gnd 3p
+Co2 out2 gnd 3p
+.ends COMP2_OD
+
+* ---- COMPREF_PP : nano-power comparator with an internal reference on the inverting input (class of a comparator with a 1.2 V reference), push-pull output.
+*      out = VCC when V(in) > VREF, else 0.  Output resistance 50 ohm.  Hysteresis is made outside with a resistor from OUT to IN.  TPD is a first-order lag.
+.subckt COMPREF_PP in out vcc gnd PARAMS: VREF=1.242 TPD=2u IQ=1u
+Bs s gnd V = 0.5+0.5*tanh((V(in,gnd)-({VREF}))*100)
+Rd s d 1k
+Cd d gnd {TPD/1k}
+Bo oi gnd V = V(vcc,gnd)*V(d,gnd)
+Ro oi out 50
+Ri in gnd 1e9
+Rq vcc gnd {3.3/IQ}
+Co out gnd 3p
+.ends COMPREF_PP
+
+* ---- SIM_ILOAD : constant supply-current load of the logic that the simulation variant leaves out (MCU, transceivers, comparators).  Falls to zero below 2.5 V (brown-out of the logic).
+.subckt SIM_ILOAD v gnd PARAMS: IDD=45m
+Bl v gnd I = ({IDD})*min(1,max(0,V(v,gnd))/2.5)
+.ends SIM_ILOAD
+
+* ---- EFUSE_DV : hot-swap eFuse with output dV/dt control (class of a 4.5 to 60 V eFuse with a dVdT pin and reverse-current blocking).
+*      Same latch and overload timer as EFUSE.  When enabled the output follows a ramp node rp that starts at the present output voltage and rises at DVDT (V/s) up to the input;
+*      the output is an ideal series source tracking the ramp, so the inrush is C * DVDT.  Reverse blocking: the switch is off while V(vin) < V(vout) - 0.3 V, and the ramp
+*      restarts from the present output voltage when the input returns (soft start after a ring dropout).  RON series drop, ILIM by the steep extra resistance KLIM as in EFUSE.
+.subckt EFUSE_DV vin vout en gnd flt PARAMS: RON=15m ILIM=10 KLIM=50 TTRIP=20m VEN=1.2 DVDT=3k
+Vs vin a 0
+Ben enb 0 V = max(0,min(1,(V(en,gnd)-({VEN}))/0.1+0.5))*max(0,min(1,(V(vin,gnd)-V(vout,gnd)+0.35)/0.1))
+Bt 0 s I = u(I(Vs)-({ILIM*1.02}))/({TTRIP}) - 0.5*V(s) - 1e3*(1-V(enb))*V(s)
+Cs s 0 1
+Rs s 0 1e12
+Bl 0 l I = V(enb)*1e5*min(1,u(V(s)-0.98)+u(V(l)-1m)*u(time-2u))*(1-V(l)) - 1e5*(1-V(enb))*max(0,V(l))
+Cl l 0 1
+Rl l 0 1e12
+Br 0 rp I = V(enb)*({DVDT})*(0.5+0.5*tanh((V(vin,gnd)-V(rp))*300)) - 1e3*(1-V(enb))*(V(rp)-V(vout,gnd))
+Cr rp 0 1
+Rr rp 0 1e12
+Bpass a vout V = I(Vs)*({RON}+({KLIM})*max(0,I(Vs)/({ILIM})-1)+1e9*exp(-30*V(enb)*(1-min(1,max(0,V(l)))))) + V(enb)*(1-min(1,max(0,V(l))))*max(0,V(a,gnd)-V(rp))
+Bflt flt gnd V = 3.3*min(1,max(0,V(l)))
+Ren en gnd 1e8
+Rlk vout gnd 1e7
+.ends EFUSE_DV
+
+* ---- NMOS_LL30 : generic logic-level 30 V N-MOSFET in a SOT-223 class package.  [assumed] Vto 1.6 V, Kp 5 A/V2: Rds(on) = 1/(Kp (Vgs-Vto)) + Rd + Rs = 94 mohm at Vgs 4.5 V and 143 mohm at 3.3 V.  Not a vendor model.
+.model NMOS_LL30 VDMOS(Vto=1.6 Kp=5 Rd=15m Rs=10m Rg=3 Cgdmax=150p Cgdmin=20p Cgs=500p Cjo=200p Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=10m Tt=30n Fc=0.5)
+* ---- avionics.lib ----
+* Behavioural models for the avionics boards of Cephalo-0 (not vendor models).  Logic gates are smooth tanh functions of the input voltages relative to half the supply.
+* u(x) = 0.5*(1+tanh((x-0.5*Vcc)/0.08)) is the logic level 0..1.
+
+.model D_TVS5 D(Is=1e-10 N=1.1 Rs=0.15 Cjo=500p Vj=0.7 M=0.5 Bv=6.4 Ibv=1m Nbv=1)
+.model D_ESC D(Is=1e-12 N=1.0 Rs=0.5 Cjo=2p Bv=6.0 Ibv=1m Nbv=1)
+
+.subckt GATE_AND a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08)))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_AND
+.subckt GATE_OR a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(1-0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08))))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_OR
+.subckt GATE_NOR a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(1-0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08)))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_NOR
+.subckt GATE_NAND a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-(0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08))))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_NAND
+* open-drain buffer: y is pulled to ground with 25 ohm when a is low, high impedance when a is high
+.subckt GATE_OD a y vcc gnd PARAMS: RON=25
+Bd y gnd I = V(y,gnd)*(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))/({RON})
+Cy y gnd 3p
+Ra a gnd 1e9
+Rv vcc gnd 1e7
+.ends GATE_OD
+* watchdog timer (behavioural, NOT a vendor model): wdo_n goes low (open drain, 50 ohm) when no edge has arrived on wdi for TWD.
+* An edge detector (wdi minus its 1 us low-pass, threshold 0.5 V) discharges a counter capacitor in about 100 ns; otherwise the capacitor charges at constant current to 1.65 V in TWD.
+.subckt WDOG_TIM wdi wdo_n set0 set1 vcc gnd PARAMS: TWD=10m
+Rd wdi lp 1k
+Cd lp gnd 1n
+Be e gnd V = V(wdi,gnd)-V(lp,gnd)
+Bs sw gnd V = 0.5*(1+tanh((abs(V(e,gnd))-0.5)/0.01))
+Cc cnt gnd 10n
+Bch gnd cnt I = (1.65e-8/({TWD}))*(1-0.5*(1+tanh((V(cnt,gnd)-1.9)/0.02))) - V(cnt,gnd)*V(sw)/10
+Rcl cnt gnd 1e9
+Bod wdo_n gnd I = V(wdo_n,gnd)*(0.5*(1+tanh((V(cnt,gnd)-1.65)/0.03)))/50
+Cw wdo_n gnd 3p
+Rs0 set0 gnd 1e8
+Rs1 set1 gnd 1e8
+Rv vcc gnd 1e7
+.ends WDOG_TIM
+* ---- av_stubs.lib ----
+* generated by lib/avparts.py: high-impedance stubs (every port 100 Mohm to ground).  Not vendor models.
+.subckt STUB_MCU_FC p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 p60 p61 p62 p63 p64 p65 p66 p67 p68 p69 p70 p71 p72 p73 p74 p75 p76 p77 p78 p79 p80 p81 p82 p83 p84 p85 p86 p87 p88 p89 p90 p91 p92 p93 p94 p95 p96 p97 p98 p99 p100
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+Rp10 p10 0 1e8
+Rp11 p11 0 1e8
+Rp12 p12 0 1e8
+Rp13 p13 0 1e8
+Rp14 p14 0 1e8
+Rp15 p15 0 1e8
+Rp16 p16 0 1e8
+Rp17 p17 0 1e8
+Rp18 p18 0 1e8
+Rp19 p19 0 1e8
+Rp20 p20 0 1e8
+Rp21 p21 0 1e8
+Rp22 p22 0 1e8
+Rp23 p23 0 1e8
+Rp24 p24 0 1e8
+Rp25 p25 0 1e8
+Rp26 p26 0 1e8
+Rp27 p27 0 1e8
+Rp28 p28 0 1e8
+Rp29 p29 0 1e8
+Rp30 p30 0 1e8
+Rp31 p31 0 1e8
+Rp32 p32 0 1e8
+Rp33 p33 0 1e8
+Rp34 p34 0 1e8
+Rp35 p35 0 1e8
+Rp36 p36 0 1e8
+Rp37 p37 0 1e8
+Rp38 p38 0 1e8
+Rp39 p39 0 1e8
+Rp40 p40 0 1e8
+Rp41 p41 0 1e8
+Rp42 p42 0 1e8
+Rp43 p43 0 1e8
+Rp44 p44 0 1e8
+Rp45 p45 0 1e8
+Rp46 p46 0 1e8
+Rp47 p47 0 1e8
+Rp48 p48 0 1e8
+Rp49 p49 0 1e8
+Rp50 p50 0 1e8
+Rp51 p51 0 1e8
+Rp52 p52 0 1e8
+Rp53 p53 0 1e8
+Rp54 p54 0 1e8
+Rp55 p55 0 1e8
+Rp56 p56 0 1e8
+Rp57 p57 0 1e8
+Rp58 p58 0 1e8
+Rp59 p59 0 1e8
+Rp60 p60 0 1e8
+Rp61 p61 0 1e8
+Rp62 p62 0 1e8
+Rp63 p63 0 1e8
+Rp64 p64 0 1e8
+Rp65 p65 0 1e8
+Rp66 p66 0 1e8
+Rp67 p67 0 1e8
+Rp68 p68 0 1e8
+Rp69 p69 0 1e8
+Rp70 p70 0 1e8
+Rp71 p71 0 1e8
+Rp72 p72 0 1e8
+Rp73 p73 0 1e8
+Rp74 p74 0 1e8
+Rp75 p75 0 1e8
+Rp76 p76 0 1e8
+Rp77 p77 0 1e8
+Rp78 p78 0 1e8
+Rp79 p79 0 1e8
+Rp80 p80 0 1e8
+Rp81 p81 0 1e8
+Rp82 p82 0 1e8
+Rp83 p83 0 1e8
+Rp84 p84 0 1e8
+Rp85 p85 0 1e8
+Rp86 p86 0 1e8
+Rp87 p87 0 1e8
+Rp88 p88 0 1e8
+Rp89 p89 0 1e8
+Rp90 p90 0 1e8
+Rp91 p91 0 1e8
+Rp92 p92 0 1e8
+Rp93 p93 0 1e8
+Rp94 p94 0 1e8
+Rp95 p95 0 1e8
+Rp96 p96 0 1e8
+Rp97 p97 0 1e8
+Rp98 p98 0 1e8
+Rp99 p99 0 1e8
+Rp100 p100 0 1e8
+.ends STUB_MCU_FC
+.subckt STUB_MCU_SENSOR p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+Rp10 p10 0 1e8
+Rp11 p11 0 1e8
+Rp12 p12 0 1e8
+Rp13 p13 0 1e8
+Rp14 p14 0 1e8
+Rp15 p15 0 1e8
+Rp16 p16 0 1e8
+Rp17 p17 0 1e8
+Rp18 p18 0 1e8
+Rp19 p19 0 1e8
+Rp20 p20 0 1e8
+Rp21 p21 0 1e8
+Rp22 p22 0 1e8
+Rp23 p23 0 1e8
+Rp24 p24 0 1e8
+Rp25 p25 0 1e8
+Rp26 p26 0 1e8
+Rp27 p27 0 1e8
+Rp28 p28 0 1e8
+Rp29 p29 0 1e8
+Rp30 p30 0 1e8
+Rp31 p31 0 1e8
+Rp32 p32 0 1e8
+Rp33 p33 0 1e8
+.ends STUB_MCU_SENSOR
+.subckt STUB_MCU_ESC2 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+Rp10 p10 0 1e8
+Rp11 p11 0 1e8
+Rp12 p12 0 1e8
+Rp13 p13 0 1e8
+Rp14 p14 0 1e8
+Rp15 p15 0 1e8
+Rp16 p16 0 1e8
+Rp17 p17 0 1e8
+Rp18 p18 0 1e8
+Rp19 p19 0 1e8
+Rp20 p20 0 1e8
+Rp21 p21 0 1e8
+Rp22 p22 0 1e8
+Rp23 p23 0 1e8
+Rp24 p24 0 1e8
+Rp25 p25 0 1e8
+Rp26 p26 0 1e8
+Rp27 p27 0 1e8
+Rp28 p28 0 1e8
+Rp29 p29 0 1e8
+Rp30 p30 0 1e8
+Rp31 p31 0 1e8
+Rp32 p32 0 1e8
+Rp33 p33 0 1e8
+Rp34 p34 0 1e8
+Rp35 p35 0 1e8
+Rp36 p36 0 1e8
+Rp37 p37 0 1e8
+Rp38 p38 0 1e8
+Rp39 p39 0 1e8
+Rp40 p40 0 1e8
+Rp41 p41 0 1e8
+Rp42 p42 0 1e8
+Rp43 p43 0 1e8
+Rp44 p44 0 1e8
+Rp45 p45 0 1e8
+Rp46 p46 0 1e8
+Rp47 p47 0 1e8
+Rp48 p48 0 1e8
+.ends STUB_MCU_ESC2
+.subckt STUB_MCU_ROTOR2 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+Rp10 p10 0 1e8
+Rp11 p11 0 1e8
+Rp12 p12 0 1e8
+Rp13 p13 0 1e8
+Rp14 p14 0 1e8
+Rp15 p15 0 1e8
+Rp16 p16 0 1e8
+Rp17 p17 0 1e8
+Rp18 p18 0 1e8
+Rp19 p19 0 1e8
+Rp20 p20 0 1e8
+Rp21 p21 0 1e8
+Rp22 p22 0 1e8
+Rp23 p23 0 1e8
+Rp24 p24 0 1e8
+Rp25 p25 0 1e8
+Rp26 p26 0 1e8
+Rp27 p27 0 1e8
+Rp28 p28 0 1e8
+Rp29 p29 0 1e8
+Rp30 p30 0 1e8
+Rp31 p31 0 1e8
+Rp32 p32 0 1e8
+Rp33 p33 0 1e8
+.ends STUB_MCU_ROTOR2
+.subckt STUB_IMU6 p1 p2 p3 p4 p5 p6 p7 p8 p9
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+.ends STUB_IMU6
+.subckt STUB_BARO p1 p2 p3 p4 p5 p6 p7
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+.ends STUB_BARO
+.subckt STUB_CAN_XCVR p1 p2 p3 p4 p5 p6 p7 p8
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+.ends STUB_CAN_XCVR
+.subckt STUB_LOADSW p1 p2 p3 p4
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+.ends STUB_LOADSW
+.subckt STUB_ESD4 p1 p2 p3 p4 p5
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+.ends STUB_ESD4
+.subckt STUB_TOF p1 p2 p3 p4 p5 p6
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+.ends STUB_TOF
+.subckt STUB_FLOW p1 p2 p3 p4 p5 p6 p7 p8 p9
+Rp1 p1 0 1e8
+Rp2 p2 0 1e8
+Rp3 p3 0 1e8
+Rp4 p4 0 1e8
+Rp5 p5 0 1e8
+Rp6 p6 0 1e8
+Rp7 p7 0 1e8
+Rp8 p8 0 1e8
+Rp9 p9 0 1e8
+.ends STUB_FLOW
+* --- testbench ---

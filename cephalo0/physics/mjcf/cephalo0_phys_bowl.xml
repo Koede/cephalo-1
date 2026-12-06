@@ -374,7 +374,7 @@
         <geom name="ringA_25" type="mesh" mesh="ringA_25" group="2" contype="2" conaffinity="1" />
         <geom name="ball_cap" type="sphere" size="0.15" contype="0" conaffinity="16" condim="6" friction="0.8 0.005 0.0005" solref="0.002 1" rgba="0.5 0.7 0.9 0.08" group="3" />
         <body name="a0_mount" pos="0 0 0" euler="0 0 0">
-          <inertial pos="0.0902415942 -0.00195495999 -0.0974499754" mass="0.0591715959" fullinertia="3.86734509e-05 2.84534561e-05 3.99082068e-05 -2.28032957e-06 -4.51388912e-06 2.95270765e-06" />
+          <inertial pos="0.0904066371 -5.26698654e-05 -0.0972320093" mass="0.059139689" fullinertia="3.93897865e-05 2.91206731e-05 4.0633294e-05 -4.1912878e-06 -4.86418047e-06 1.49824438e-06" />
           <geom type="mesh" mesh="arm_A_seg00" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
           <geom type="mesh" mesh="arm_A_seg01" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
           <body name="a0_servo_S_L" pos="0.06709093 0.02 -0.06681503" quat="0.8991334 0 -0.4376747 0">
@@ -395,43 +395,43 @@
             <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
             <site name="a0_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
           </body>
-          <body name="a0_bolt_L2" pos="0.1092173 0 -0.07935101">
-            <joint name="a0_bolt_L2" type="slide" axis="0 1 0" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
-            <inertial pos="0 0.043 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a0_boltg_L2" type="capsule" fromto="0 0.036000 0 0 0.050000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          <body name="a0_bolt_L2" pos="0.1088128 -1.064909e-18 -0.07905712">
+            <joint name="a0_bolt_L2" type="slide" axis="0.17047779 0.9570163 0.23464255" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.042 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a0_boltg_L2" type="capsule" fromto="0.0061372 0.03445259 0.008447132 0.008182934 0.04593678 0.01126284" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
-          <body name="a0_crank" pos="0.074 0 -0.058">
-            <joint name="a0_crank" type="hinge" axis="0 -1 0" ref="2.63247215" range="-0.485833341 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+          <body name="a0_crank" pos="0.07408658 0.0009939113 -0.05788083">
+            <joint name="a0_crank" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" ref="2.63247212" range="-0.487489659 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
             <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-            <geom type="capsule" fromto="0 0 0 -0.010566 0 0.005898" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
-            <body name="a0_coupler" pos="-0.01056586 0 0.005897912">
-              <joint name="a0_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
+            <geom type="capsule" fromto="0 0 0 -0.01055522 0.0004183625 0.005962476" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a0_coupler" pos="-0.01055522 0.0004183625 0.005962476">
+              <joint name="a0_coupler" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" damping="0.0005" />
               <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-              <geom type="capsule" fromto="0 0 0 0.044240 0 -0.024695" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
-              <body name="a0_cslot" pos="0.0442402 0 -0.02469508">
-                <joint name="a0_cslot" type="slide" axis="0.8731735 0 -0.4874095" range="-0.000150 0.000150" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
+              <geom type="capsule" fromto="0 0 0 0.04411369 -0.001748473 -0.02491912" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a0_cslot" pos="0.04411369 -0.001748473 -0.02491912">
+                <joint name="a0_cslot" type="slide" axis="0.8701691 -0.03448969 -0.4915447" range="-0.000150000 0.000150000" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
                 <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
                 <site name="a0_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
               </body>
             </body>
           </body>
           <site name="a0_su_2" pos="0.1048783 0 -0.07681659" size="0.0012" rgba="1 0.4 0 1" />
-          <geom name="a0_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <geom name="a0_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" zaxis="-0.17047779 -0.9570163 -0.23464255" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
           <body name="a0_seg2" pos="0.117712 0 -0.08552275">
-            <joint name="a0_j2" type="hinge" axis="0 -1 0" range="-2.34048653 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-            <inertial pos="0.00186975655 0.000554007671 0.0147151398" mass="0.0316884742" fullinertia="2.00946779e-05 6.29948803e-06 1.84644934e-05 2.08134649e-07 -1.97928677e-06 2.27458492e-07" />
+            <joint name="a0_j2" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" range="-2.34947497 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="0.00181870523 -0.00503606568 0.0139051469" mass="0.029866549" fullinertia="1.76964897e-05 6.64273877e-06 1.60983719e-05 -1.56287221e-06 -2.28714979e-06 -1.16933757e-06" />
             <geom type="mesh" mesh="arm_A_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_2" />
             <site name="a0_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
             <site name="a0_sd_2" pos="-0.01224587 0 0.00951518" size="0.0012" rgba="1 0.4 0 1" />
             <site name="a0_su_3" pos="0.005413296 0 0.03015653" size="0.0012" rgba="1 0.4 0 1" />
             <geom name="a0_drum_3" type="cylinder" size="0.010479 0.0015" pos="0.01520889 0 0.02634257" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
-            <site name="a0_lp" pos="-0.01003764 0 0.008725585" size="0.0015" rgba="0 1 0 1" />
-            <geom name="a0_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.01024968 0.037 0.002279059" quat="0.1091793 0 -0.9940221 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a0_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.01049954 0.037 -9.822828e-05" quat="-0.004677588 0 -0.9999891 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a0_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.007098562 0.037 -0.007736952" quat="-0.402459 0 -0.915438 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <site name="a0_lp" pos="-0.01006692 -0.0003361993 0.008685275" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a0_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.004277883 0.03662523 0.01141457" quat="-0.11714663 0.071517851 0.9822346 0.12797284" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a0_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.004471452 0.03749574 0.008004727" quat="0.041725962 0.091096069 0.98831528 0.11486234" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a0_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.0005401468 0.0385907 0.0006825311" quat="0.41515515 0.12798995 0.89786099 0.071487222" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
             <body name="a0_seg3" pos="0.01520889 0 0.02634257">
               <joint name="a0_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-              <inertial pos="0.000347632848 -4.82762003e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.59937719e-15 -8.69697262e-07 4.2440708e-14" />
+              <inertial pos="0.000347632848 -4.70500622e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.65522332e-15 -8.69697262e-07 4.19691523e-14" />
               <geom type="mesh" mesh="arm_A_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_3" />
               <site name="a0_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
               <site name="a0_sd_3" pos="-0.009388859 0 0.004727507" size="0.0012" rgba="1 0.4 0 1" />
@@ -439,7 +439,7 @@
               <geom name="a0_drum_4" type="cylinder" size="0.010479 0.0015" pos="0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
               <body name="a0_seg4" pos="0.009399612 0 0.02892903">
                 <joint name="a0_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                <inertial pos="-0.00268879578 -1.14598181e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184666e-14 -4.20719141e-07 4.23392344e-14" />
+                <inertial pos="-0.00268879578 -1.14598183e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184571e-14 -4.20719141e-07 4.23392346e-14" />
                 <geom type="mesh" mesh="arm_A_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_4" />
                 <site name="a0_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                 <site name="a0_sd_4" pos="-0.01016659 0 0.002672147" size="0.0012" rgba="1 0.4 0 1" />
@@ -447,7 +447,7 @@
                 <geom name="a0_drum_5" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                 <body name="a0_seg5" pos="0.003179524 0 0.03025115">
                   <joint name="a0_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                  <inertial pos="-0.00561373334 -3.95429661e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912565e-06 1.09741782e-05 1.07100289e-14 1.271573e-07 -1.02408998e-14" />
+                  <inertial pos="-0.00561373334 -3.94437783e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912566e-06 1.09741782e-05 1.09790301e-14 1.271573e-07 -9.96786764e-15" />
                   <geom type="mesh" mesh="arm_A_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_5" />
                   <site name="a0_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                   <site name="a0_sd_5" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
@@ -455,19 +455,19 @@
                   <geom name="a0_drum_6" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                   <body name="a0_seg6" pos="-0.003179524 0 0.03025115">
                     <joint name="a0_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                    <inertial pos="-0.00834643356 -2.72861549e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.63738214e-14 6.56905717e-07 4.85592463e-14" />
+                    <inertial pos="-0.00834643356 -2.72656844e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.64026606e-14 6.56905717e-07 4.84784837e-14" />
                     <geom type="mesh" mesh="arm_A_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_6" />
                     <site name="a0_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                     <site name="a0_sd_6" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
                     <site name="a0_tip_anchor" pos="-0.01214176 0 0.006620256" size="0.0015" rgba="1 0 0 1" />
                     <body name="a0_seg7" pos="-0.009399612 0 0.02892903">
                       <joint name="a0_j7" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40967875e-14 1.05653085e-06 1.95155114e-14" />
+                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40973129e-14 1.05653085e-06 1.95162974e-14" />
                       <geom type="mesh" mesh="arm_A_seg07" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_7" />
                       <site name="a0_pin7" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                       <body name="a0_seg8" pos="-0.01520889 0 0.02634257">
                         <joint name="a0_j8" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                        <inertial pos="-0.0128935455 6.87533969e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.5660539e-06 -1.1125199e-14 1.25377155e-06 3.05558285e-15" />
+                        <inertial pos="-0.0128935455 7.2142536e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.56605391e-06 -1.01697143e-14 1.25377155e-06 2.47703639e-15" />
                         <geom type="mesh" mesh="arm_A_seg08" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_8" />
                         <site name="a0_pin8" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                         <body name="a0_seg9" pos="-0.02035347 0 0.02260482">
@@ -485,7 +485,7 @@
           </body>
         </body>
         <body name="a2_mount" pos="0 0 0" euler="0 0 3.14159265">
-          <inertial pos="0.0902415942 -0.00195495999 -0.0974499754" mass="0.0591715959" fullinertia="3.86734509e-05 2.84534561e-05 3.99082068e-05 -2.28032957e-06 -4.51388912e-06 2.95270765e-06" />
+          <inertial pos="0.0904066371 -5.26698654e-05 -0.0972320093" mass="0.059139689" fullinertia="3.93897865e-05 2.91206731e-05 4.0633294e-05 -4.1912878e-06 -4.86418047e-06 1.49824438e-06" />
           <geom type="mesh" mesh="arm_A_seg00" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
           <geom type="mesh" mesh="arm_A_seg01" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
           <body name="a2_servo_S_L" pos="0.06709093 0.02 -0.06681503" quat="0.8991334 0 -0.4376747 0">
@@ -506,43 +506,43 @@
             <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
             <site name="a2_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
           </body>
-          <body name="a2_bolt_L2" pos="0.1092173 0 -0.07935101">
-            <joint name="a2_bolt_L2" type="slide" axis="0 1 0" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
-            <inertial pos="0 0.043 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a2_boltg_L2" type="capsule" fromto="0 0.036000 0 0 0.050000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          <body name="a2_bolt_L2" pos="0.1088128 -1.064909e-18 -0.07905712">
+            <joint name="a2_bolt_L2" type="slide" axis="0.17047779 0.9570163 0.23464255" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.042 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a2_boltg_L2" type="capsule" fromto="0.0061372 0.03445259 0.008447132 0.008182934 0.04593678 0.01126284" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
-          <body name="a2_crank" pos="0.074 0 -0.058">
-            <joint name="a2_crank" type="hinge" axis="0 -1 0" ref="2.63247215" range="-0.485833341 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+          <body name="a2_crank" pos="0.07408658 0.0009939113 -0.05788083">
+            <joint name="a2_crank" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" ref="2.63247212" range="-0.487489659 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
             <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-            <geom type="capsule" fromto="0 0 0 -0.010566 0 0.005898" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
-            <body name="a2_coupler" pos="-0.01056586 0 0.005897912">
-              <joint name="a2_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
+            <geom type="capsule" fromto="0 0 0 -0.01055522 0.0004183625 0.005962476" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a2_coupler" pos="-0.01055522 0.0004183625 0.005962476">
+              <joint name="a2_coupler" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" damping="0.0005" />
               <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-              <geom type="capsule" fromto="0 0 0 0.044240 0 -0.024695" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
-              <body name="a2_cslot" pos="0.0442402 0 -0.02469508">
-                <joint name="a2_cslot" type="slide" axis="0.8731735 0 -0.4874095" range="-0.000150 0.000150" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
+              <geom type="capsule" fromto="0 0 0 0.04411369 -0.001748473 -0.02491912" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a2_cslot" pos="0.04411369 -0.001748473 -0.02491912">
+                <joint name="a2_cslot" type="slide" axis="0.8701691 -0.03448969 -0.4915447" range="-0.000150000 0.000150000" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
                 <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
                 <site name="a2_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
               </body>
             </body>
           </body>
           <site name="a2_su_2" pos="0.1048783 0 -0.07681659" size="0.0012" rgba="1 0.4 0 1" />
-          <geom name="a2_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <geom name="a2_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" zaxis="-0.17047779 -0.9570163 -0.23464255" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
           <body name="a2_seg2" pos="0.117712 0 -0.08552275">
-            <joint name="a2_j2" type="hinge" axis="0 -1 0" range="-2.34048653 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-            <inertial pos="0.00186975655 0.000554007671 0.0147151398" mass="0.0316884742" fullinertia="2.00946779e-05 6.29948803e-06 1.84644934e-05 2.08134649e-07 -1.97928677e-06 2.27458492e-07" />
+            <joint name="a2_j2" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" range="-2.34947497 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="0.00181870523 -0.00503606568 0.0139051469" mass="0.029866549" fullinertia="1.76964897e-05 6.64273877e-06 1.60983719e-05 -1.56287221e-06 -2.28714979e-06 -1.16933757e-06" />
             <geom type="mesh" mesh="arm_A_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_2" />
             <site name="a2_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
             <site name="a2_sd_2" pos="-0.01224587 0 0.00951518" size="0.0012" rgba="1 0.4 0 1" />
             <site name="a2_su_3" pos="0.005413296 0 0.03015653" size="0.0012" rgba="1 0.4 0 1" />
             <geom name="a2_drum_3" type="cylinder" size="0.010479 0.0015" pos="0.01520889 0 0.02634257" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
-            <site name="a2_lp" pos="-0.01003764 0 0.008725585" size="0.0015" rgba="0 1 0 1" />
-            <geom name="a2_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.01024968 0.037 0.002279059" quat="0.1091793 0 -0.9940221 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a2_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.01049954 0.037 -9.822828e-05" quat="-0.004677588 0 -0.9999891 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a2_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.007098562 0.037 -0.007736952" quat="-0.402459 0 -0.915438 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <site name="a2_lp" pos="-0.01006692 -0.0003361993 0.008685275" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a2_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.004277883 0.03662523 0.01141457" quat="-0.11714663 0.071517851 0.9822346 0.12797284" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a2_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.004471452 0.03749574 0.008004727" quat="0.041725962 0.091096069 0.98831528 0.11486234" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a2_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.0005401468 0.0385907 0.0006825311" quat="0.41515515 0.12798995 0.89786099 0.071487222" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
             <body name="a2_seg3" pos="0.01520889 0 0.02634257">
               <joint name="a2_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-              <inertial pos="0.000347632848 -4.82762003e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.59937719e-15 -8.69697262e-07 4.2440708e-14" />
+              <inertial pos="0.000347632848 -4.70500622e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.65522332e-15 -8.69697262e-07 4.19691523e-14" />
               <geom type="mesh" mesh="arm_A_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_3" />
               <site name="a2_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
               <site name="a2_sd_3" pos="-0.009388859 0 0.004727507" size="0.0012" rgba="1 0.4 0 1" />
@@ -550,7 +550,7 @@
               <geom name="a2_drum_4" type="cylinder" size="0.010479 0.0015" pos="0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
               <body name="a2_seg4" pos="0.009399612 0 0.02892903">
                 <joint name="a2_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                <inertial pos="-0.00268879578 -1.14598181e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184666e-14 -4.20719141e-07 4.23392344e-14" />
+                <inertial pos="-0.00268879578 -1.14598183e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184571e-14 -4.20719141e-07 4.23392346e-14" />
                 <geom type="mesh" mesh="arm_A_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_4" />
                 <site name="a2_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                 <site name="a2_sd_4" pos="-0.01016659 0 0.002672147" size="0.0012" rgba="1 0.4 0 1" />
@@ -558,7 +558,7 @@
                 <geom name="a2_drum_5" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                 <body name="a2_seg5" pos="0.003179524 0 0.03025115">
                   <joint name="a2_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                  <inertial pos="-0.00561373334 -3.95429661e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912565e-06 1.09741782e-05 1.07100289e-14 1.271573e-07 -1.02408998e-14" />
+                  <inertial pos="-0.00561373334 -3.94437783e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912566e-06 1.09741782e-05 1.09790301e-14 1.271573e-07 -9.96786764e-15" />
                   <geom type="mesh" mesh="arm_A_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_5" />
                   <site name="a2_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                   <site name="a2_sd_5" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
@@ -566,19 +566,19 @@
                   <geom name="a2_drum_6" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                   <body name="a2_seg6" pos="-0.003179524 0 0.03025115">
                     <joint name="a2_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                    <inertial pos="-0.00834643356 -2.72861549e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.63738214e-14 6.56905717e-07 4.85592463e-14" />
+                    <inertial pos="-0.00834643356 -2.72656844e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.64026606e-14 6.56905717e-07 4.84784837e-14" />
                     <geom type="mesh" mesh="arm_A_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_6" />
                     <site name="a2_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                     <site name="a2_sd_6" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
                     <site name="a2_tip_anchor" pos="-0.01214176 0 0.006620256" size="0.0015" rgba="1 0 0 1" />
                     <body name="a2_seg7" pos="-0.009399612 0 0.02892903">
                       <joint name="a2_j7" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40967875e-14 1.05653085e-06 1.95155114e-14" />
+                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40973129e-14 1.05653085e-06 1.95162974e-14" />
                       <geom type="mesh" mesh="arm_A_seg07" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_7" />
                       <site name="a2_pin7" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                       <body name="a2_seg8" pos="-0.01520889 0 0.02634257">
                         <joint name="a2_j8" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                        <inertial pos="-0.0128935455 6.87533969e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.5660539e-06 -1.1125199e-14 1.25377155e-06 3.05558285e-15" />
+                        <inertial pos="-0.0128935455 7.2142536e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.56605391e-06 -1.01697143e-14 1.25377155e-06 2.47703639e-15" />
                         <geom type="mesh" mesh="arm_A_seg08" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_8" />
                         <site name="a2_pin8" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                         <body name="a2_seg9" pos="-0.02035347 0 0.02260482">
@@ -713,28 +713,28 @@
           <body name="a1_bolt_L0" pos="0.1265109 0 -0.03943944">
             <joint name="a1_bolt_L0" type="slide" axis="0 1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
             <inertial pos="0 0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a1_boltg_L0" type="capsule" fromto="0 0.034000 0 0 0.044000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+            <geom name="a1_boltg_L0" type="capsule" fromto="0 0.0345 0 0 0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
           <body name="a1_bolt_L0n" pos="0.1265109 0 -0.03943944">
             <joint name="a1_bolt_L0n" type="slide" axis="0 -1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
             <inertial pos="0 -0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a1_boltg_L0n" type="capsule" fromto="0 -0.034000 0 0 -0.044000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+            <geom name="a1_boltg_L0n" type="capsule" fromto="0 -0.0345 0 0 -0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
-          <body name="a1_bolt_L1" pos="0.136256 0 -0.0289621">
-            <joint name="a1_bolt_L1" type="slide" axis="0 1 0" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
-            <inertial pos="0 0.0335 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a1_boltg_L1" type="capsule" fromto="0 0.026500 0 0 0.040500 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          <body name="a1_bolt_L1" pos="0.1356789 -8.667038e-19 -0.02883943">
+            <joint name="a1_bolt_L1" type="slide" axis="0.051477044 -0.96886467 0.24218045" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.032 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a1_boltg_L1" type="capsule" fromto="0.001364142 -0.02567491 0.006417782 0.001930389 -0.03633243 0.009081767" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
           <body name="a1_crank" pos="0.0991 0 -0.0258">
             <joint name="a1_crank" type="hinge" axis="0 -1 0" ref="2.43937681" range="-0.764372182 2.49173676" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
             <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-            <geom type="capsule" fromto="0 0 0 -0.007465 0 0.006316" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <geom type="capsule" fromto="0 0 0 -0.007464885 0 0.006315914" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
             <body name="a1_coupler" pos="-0.007464885 0 0.006315914">
               <joint name="a1_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
               <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-              <geom type="capsule" fromto="0 0 0 0.039519 0 -0.033436" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <geom type="capsule" fromto="0 0 0 0.03951885 0 -0.03343624" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
               <body name="a1_cslot" pos="0.03951885 0 -0.03343624">
-                <joint name="a1_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000150 0.000150" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
+                <joint name="a1_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000150000 0.000150000" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
                 <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
                 <site name="a1_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
               </body>
@@ -744,29 +744,29 @@
           <geom name="a1_drum_0" type="cylinder" size="0.003892 0.0015" pos="0.1370318 0 -0.0610105" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
           <body name="a1_seg0" pos="0.1370318 0 -0.0610105">
             <joint name="a1_j0" type="hinge" axis="0 -1 0" range="-2.72445896 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-            <inertial pos="-0.0047192165 -7.01647547e-05 0.0197629002" mass="0.0314102021" fullinertia="1.70189126e-05 4.85044011e-06 1.55794974e-05 8.55233339e-09 -7.64114774e-07 2.66447088e-08" />
+            <inertial pos="-0.0050999725 -0.00307845813 0.0202660355" mass="0.0340898554" fullinertia="2.03626741e-05 5.34397024e-06 1.86441694e-05 1.97062465e-07 -8.05488249e-07 1.49615407e-06" />
             <geom type="mesh" mesh="arm_B_seg00" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_0" />
             <site name="a1_pin0" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
             <site name="a1_sd_0" pos="-0.003359459 0 0.002043046" size="0.0012" rgba="1 0.4 0 1" />
             <site name="a1_su_1" pos="-0.005477107 0 0.03253651" size="0.0012" rgba="1 0.4 0 1" />
-            <geom name="a1_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <geom name="a1_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" zaxis="0.051477044 -0.96886467 0.24218045" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
             <site name="a1_lp" pos="-0.005877853 0 0.00809017" size="0.0015" rgba="0 1 0 1" />
-            <geom name="a1_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01419666 0.036 0.01935083" quat="0.4519249 0 -0.892056 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a1_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01419666 -0.036 0.01935083" quat="0.4519249 0 -0.892056 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a1_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.0145967 0.036 0.01905089" quat="-0.44260834 0 0.89671504 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a1_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.0145967 -0.036 0.01905089" quat="-0.44260834 0 0.89671504 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
             <body name="a1_seg1" pos="0.005288657 0 0.03075935">
-              <joint name="a1_j1" type="hinge" axis="0 -1 0" range="-1.4678219 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-              <inertial pos="-0.00398173346 -0.000119199283 0.0167070481" mass="0.0286043798" fullinertia="1.59735497e-05 4.61103201e-06 1.36244057e-05 -1.41770917e-10 -4.76634675e-07 -6.47037196e-08" />
+              <joint name="a1_j1" type="hinge" axis="0.051477044 -0.96886467 0.24218045" range="-1.52809336 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="-0.00405797996 0.00395769983 0.0162253504" mass="0.0285034041" fullinertia="1.59023643e-05 5.03382852e-06 1.31720173e-05 5.31337456e-07 -5.81620835e-07 1.54040943e-06" />
               <geom type="mesh" mesh="arm_B_seg01" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_1" />
               <site name="a1_pin1" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
               <site name="a1_sd_1" pos="-0.01055785 0 0.002755311" size="0.0012" rgba="1 0.4 0 1" />
               <site name="a1_su_2" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
               <geom name="a1_drum_2" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
-              <geom name="a1_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.005487558 0.0279 -0.002885603" quat="-0.2396977 0 -0.9708476 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-              <geom name="a1_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.005242785 0.0279 -0.003309563" quat="-0.2778395 0 -0.9606275 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-              <geom name="a1_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.002296189 0.0279 -0.005759125" quat="-0.8277539 0 -0.5610913 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a1_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.004726962 -0.02802622 0.004086702" quat="0.20869598 -0.051031563 0.96998883 -0.11385713" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a1_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.003793761 -0.02834093 0.002629312" quat="0.33257552 -0.065348999 0.93478653 -0.10628817" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a1_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.003987504 -0.02842934 0.0006216455" quat="0.82128753 -0.1155779 0.55670381 -0.047004411" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
               <body name="a1_seg2" pos="0.003179524 0 0.03025115">
                 <joint name="a1_j2" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                <inertial pos="-0.00659518739 3.02795163e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.62543682e-15 6.66755337e-08 -3.40965478e-14" />
+                <inertial pos="-0.00659518739 2.7740348e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.34181302e-15 6.66755336e-08 -3.29553521e-14" />
                 <geom type="mesh" mesh="arm_B_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_2" />
                 <site name="a1_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                 <site name="a1_sd_2" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
@@ -774,7 +774,7 @@
                 <geom name="a1_drum_3" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                 <body name="a1_seg3" pos="-0.003179524 0 0.03025115">
                   <joint name="a1_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                  <inertial pos="-0.00903796625 -1.80649966e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.74778011e-14 6.14683858e-07 1.07545719e-14" />
+                  <inertial pos="-0.00903796625 -1.78474212e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.80469103e-14 6.14683858e-07 1.01721351e-14" />
                   <geom type="mesh" mesh="arm_B_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_3" />
                   <site name="a1_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                   <site name="a1_sd_3" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
@@ -782,14 +782,14 @@
                   <geom name="a1_drum_4" type="cylinder" size="0.010479 0.0015" pos="-0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                   <body name="a1_seg4" pos="-0.009399612 0 0.02892903">
                     <joint name="a1_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61767974e-15 1.03917671e-06 3.95368573e-15" />
+                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61715385e-15 1.03917671e-06 3.95447154e-15" />
                     <geom type="mesh" mesh="arm_B_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_4" />
                     <site name="a1_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                     <site name="a1_sd_4" pos="-0.009795596 0 -0.003813962" size="0.0012" rgba="1 0.4 0 1" />
                     <site name="a1_tip_anchor" pos="-0.01325286 0 0.003951174" size="0.0015" rgba="1 0 0 1" />
                     <body name="a1_seg5" pos="-0.01520889 0 0.02634257">
                       <joint name="a1_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                      <inertial pos="-0.0130549882 1.25580198e-10 0.0103806487" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.76482403e-14 1.25729354e-06 2.55868781e-15" />
+                      <inertial pos="-0.0130549882 1.28827743e-10 0.0103806488" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.67038561e-14 1.25729354e-06 1.95901958e-15" />
                       <geom type="mesh" mesh="arm_B_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_5" />
                       <site name="a1_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                       <body name="a1_seg6" pos="-0.02035347 0 0.02260482">
@@ -828,28 +828,28 @@
           <body name="a3_bolt_L0" pos="0.1265109 0 -0.03943944">
             <joint name="a3_bolt_L0" type="slide" axis="0 1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
             <inertial pos="0 0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a3_boltg_L0" type="capsule" fromto="0 0.034000 0 0 0.044000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+            <geom name="a3_boltg_L0" type="capsule" fromto="0 0.0345 0 0 0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
           <body name="a3_bolt_L0n" pos="0.1265109 0 -0.03943944">
             <joint name="a3_bolt_L0n" type="slide" axis="0 -1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
             <inertial pos="0 -0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a3_boltg_L0n" type="capsule" fromto="0 -0.034000 0 0 -0.044000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+            <geom name="a3_boltg_L0n" type="capsule" fromto="0 -0.0345 0 0 -0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
-          <body name="a3_bolt_L1" pos="0.136256 0 -0.0289621">
-            <joint name="a3_bolt_L1" type="slide" axis="0 1 0" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
-            <inertial pos="0 0.0335 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
-            <geom name="a3_boltg_L1" type="capsule" fromto="0 0.026500 0 0 0.040500 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          <body name="a3_bolt_L1" pos="0.1356789 -8.667038e-19 -0.02883943">
+            <joint name="a3_bolt_L1" type="slide" axis="0.051477044 -0.96886467 0.24218045" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.032 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a3_boltg_L1" type="capsule" fromto="0.001364142 -0.02567491 0.006417782 0.001930389 -0.03633243 0.009081767" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
           </body>
           <body name="a3_crank" pos="0.0991 0 -0.0258">
             <joint name="a3_crank" type="hinge" axis="0 -1 0" ref="2.43937681" range="-0.764372182 2.49173676" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
             <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-            <geom type="capsule" fromto="0 0 0 -0.007465 0 0.006316" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <geom type="capsule" fromto="0 0 0 -0.007464885 0 0.006315914" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
             <body name="a3_coupler" pos="-0.007464885 0 0.006315914">
               <joint name="a3_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
               <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
-              <geom type="capsule" fromto="0 0 0 0.039519 0 -0.033436" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <geom type="capsule" fromto="0 0 0 0.03951885 0 -0.03343624" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
               <body name="a3_cslot" pos="0.03951885 0 -0.03343624">
-                <joint name="a3_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000150 0.000150" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
+                <joint name="a3_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000150000 0.000150000" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="0.3" frictionloss="0.3" />
                 <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
                 <site name="a3_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
               </body>
@@ -859,29 +859,29 @@
           <geom name="a3_drum_0" type="cylinder" size="0.003892 0.0015" pos="0.1370318 0 -0.0610105" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
           <body name="a3_seg0" pos="0.1370318 0 -0.0610105">
             <joint name="a3_j0" type="hinge" axis="0 -1 0" range="-2.72445896 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-            <inertial pos="-0.0047192165 -7.01647547e-05 0.0197629002" mass="0.0314102021" fullinertia="1.70189126e-05 4.85044011e-06 1.55794974e-05 8.55233339e-09 -7.64114774e-07 2.66447088e-08" />
+            <inertial pos="-0.0050999725 -0.00307845813 0.0202660355" mass="0.0340898554" fullinertia="2.03626741e-05 5.34397024e-06 1.86441694e-05 1.97062465e-07 -8.05488249e-07 1.49615407e-06" />
             <geom type="mesh" mesh="arm_B_seg00" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_0" />
             <site name="a3_pin0" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
             <site name="a3_sd_0" pos="-0.003359459 0 0.002043046" size="0.0012" rgba="1 0.4 0 1" />
             <site name="a3_su_1" pos="-0.005477107 0 0.03253651" size="0.0012" rgba="1 0.4 0 1" />
-            <geom name="a3_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <geom name="a3_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" zaxis="0.051477044 -0.96886467 0.24218045" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
             <site name="a3_lp" pos="-0.005877853 0 0.00809017" size="0.0015" rgba="0 1 0 1" />
-            <geom name="a3_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01419666 0.036 0.01935083" quat="0.4519249 0 -0.892056 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-            <geom name="a3_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01419666 -0.036 0.01935083" quat="0.4519249 0 -0.892056 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a3_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.0145967 0.036 0.01905089" quat="-0.44260834 0 0.89671504 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a3_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.0145967 -0.036 0.01905089" quat="-0.44260834 0 0.89671504 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
             <body name="a3_seg1" pos="0.005288657 0 0.03075935">
-              <joint name="a3_j1" type="hinge" axis="0 -1 0" range="-1.4678219 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-              <inertial pos="-0.00398173346 -0.000119199283 0.0167070481" mass="0.0286043798" fullinertia="1.59735497e-05 4.61103201e-06 1.36244057e-05 -1.41770917e-10 -4.76634675e-07 -6.47037196e-08" />
+              <joint name="a3_j1" type="hinge" axis="0.051477044 -0.96886467 0.24218045" range="-1.52809336 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="-0.00405797996 0.00395769983 0.0162253504" mass="0.0285034041" fullinertia="1.59023643e-05 5.03382852e-06 1.31720173e-05 5.31337456e-07 -5.81620835e-07 1.54040943e-06" />
               <geom type="mesh" mesh="arm_B_seg01" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_1" />
               <site name="a3_pin1" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
               <site name="a3_sd_1" pos="-0.01055785 0 0.002755311" size="0.0012" rgba="1 0.4 0 1" />
               <site name="a3_su_2" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
               <geom name="a3_drum_2" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
-              <geom name="a3_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.005487558 0.0279 -0.002885603" quat="-0.2396977 0 -0.9708476 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-              <geom name="a3_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.005242785 0.0279 -0.003309563" quat="-0.2778395 0 -0.9606275 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
-              <geom name="a3_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.002296189 0.0279 -0.005759125" quat="-0.8277539 0 -0.5610913 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a3_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.004726962 -0.02802622 0.004086702" quat="0.20869598 -0.051031563 0.96998883 -0.11385713" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a3_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.003793761 -0.02834093 0.002629312" quat="0.33257552 -0.065348999 0.93478653 -0.10628817" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a3_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.003987504 -0.02842934 0.0006216455" quat="0.82128753 -0.1155779 0.55670381 -0.047004411" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
               <body name="a3_seg2" pos="0.003179524 0 0.03025115">
                 <joint name="a3_j2" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                <inertial pos="-0.00659518739 3.02795163e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.62543682e-15 6.66755337e-08 -3.40965478e-14" />
+                <inertial pos="-0.00659518739 2.7740348e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.34181302e-15 6.66755336e-08 -3.29553521e-14" />
                 <geom type="mesh" mesh="arm_B_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_2" />
                 <site name="a3_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                 <site name="a3_sd_2" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
@@ -889,7 +889,7 @@
                 <geom name="a3_drum_3" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                 <body name="a3_seg3" pos="-0.003179524 0 0.03025115">
                   <joint name="a3_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                  <inertial pos="-0.00903796625 -1.80649966e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.74778011e-14 6.14683858e-07 1.07545719e-14" />
+                  <inertial pos="-0.00903796625 -1.78474212e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.80469103e-14 6.14683858e-07 1.01721351e-14" />
                   <geom type="mesh" mesh="arm_B_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_3" />
                   <site name="a3_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                   <site name="a3_sd_3" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
@@ -897,14 +897,14 @@
                   <geom name="a3_drum_4" type="cylinder" size="0.010479 0.0015" pos="-0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
                   <body name="a3_seg4" pos="-0.009399612 0 0.02892903">
                     <joint name="a3_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
-                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61767974e-15 1.03917671e-06 3.95368573e-15" />
+                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61715385e-15 1.03917671e-06 3.95447154e-15" />
                     <geom type="mesh" mesh="arm_B_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_4" />
                     <site name="a3_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                     <site name="a3_sd_4" pos="-0.009795596 0 -0.003813962" size="0.0012" rgba="1 0.4 0 1" />
                     <site name="a3_tip_anchor" pos="-0.01325286 0 0.003951174" size="0.0015" rgba="1 0 0 1" />
                     <body name="a3_seg5" pos="-0.01520889 0 0.02634257">
                       <joint name="a3_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
-                      <inertial pos="-0.0130549882 1.25580198e-10 0.0103806487" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.76482403e-14 1.25729354e-06 2.55868781e-15" />
+                      <inertial pos="-0.0130549882 1.28827743e-10 0.0103806488" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.67038561e-14 1.25729354e-06 1.95901958e-15" />
                       <geom type="mesh" mesh="arm_B_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_5" />
                       <site name="a3_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
                       <body name="a3_seg6" pos="-0.02035347 0 0.02260482">

@@ -67,6 +67,13 @@ static void test_fault_matrix(void) {
   for (int f = 0; f < F_COUNT; ++f) CHECK(fsm_fault_action((fsm_fault)f, (fsm_state)(S_COUNT - 1)) != ACT_KILL || f == F_KILL_LINE || f == F_WDG_RESET || fsm_fault_action((fsm_fault)f, S_KILLED) == ACT_KILL);
   CHECK(fsm_fault_action((fsm_fault)99, S_BALL) == ACT_KILL);
   CHECK(fsm_check_tables() == 0);                                              /* each row has exactly 16 state characters */
+  /* D4: the ESC link lost policy.  Default KILL in the air; the LAND row lands instead; an unknown row falls back to KILL; nothing else in the matrix moves. */
+  CHECK(fsm_esc_loss_policy() == FSM_ESC_LOSS_KILL);
+  CHECK(fsm_fault_action(F_ESC_LINK, S_PROP_SPOOL) == ACT_KILL && fsm_fault_action(F_ESC_LINK, S_PROP_FLY) == ACT_KILL && fsm_fault_action(F_ESC_LINK, S_PROP_LAND) == ACT_KILL);
+  fsm_set_esc_loss_policy(FSM_ESC_LOSS_LAND);
+  CHECK(fsm_fault_action(F_ESC_LINK, S_PROP_SPOOL) == ACT_LAND && fsm_fault_action(F_ESC_LINK, S_PROP_FLY) == ACT_LAND && fsm_fault_action(F_ESC_LINK, S_PROP_LAND) == ACT_NONE);
+  CHECK(fsm_fault_action(F_ESC_LINK, S_PROP_READY) == ACT_HOLD && fsm_fault_action(F_ESC_FAULT, S_PROP_FLY) == ACT_KILL && fsm_check_tables() == 0);
+  fsm_set_esc_loss_policy(77); CHECK(fsm_esc_loss_policy() == FSM_ESC_LOSS_KILL && fsm_fault_action(F_ESC_LINK, S_PROP_FLY) == ACT_KILL);
 }
 static void test_guards_and_walk(void) {
   fsm_t f; fsm_init(&f); fsm_guard_in g = good();
@@ -83,6 +90,15 @@ static void test_guards_and_walk(void) {
   CHECK(fsm_feed(&f, E_STEP_DONE, &g, 6) == S_PROP_READY);
   g.pack_v = 29.0f; CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 7) == S_PROP_READY && f.last_guard == GR_BATT_LOW);   /* 29 V is enough to deploy (28) and not enough to take off (30) */
   g.pack_v = 33.0f; g.esc_stopped[0] = false; CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 7) == S_PROP_READY && f.last_guard == GR_NOT_STOPPED); g.esc_stopped[0] = true;
+  {                                                                      /* firmware 0.2: the deploy sequence leaves the rotors at 200 rpm; take-off and stow accept 'stopped OR at deploy speed' */
+    fsm_t f2 = f; fsm_guard_in g2 = g; g2.esc_stopped[0] = g2.esc_stopped[1] = false;
+    CHECK(fsm_feed(&f2, E_CMD_TAKEOFF, &g2, 7) == S_PROP_READY && f2.last_guard == GR_NOT_STOPPED);                       /* turning at some other speed: refused */
+    g2.esc_at_deploy_speed[0] = true; CHECK(fsm_feed(&f2, E_CMD_TAKEOFF, &g2, 7) == S_PROP_READY && f2.last_guard == GR_NOT_STOPPED);   /* one rotor is not enough */
+    g2.esc_at_deploy_speed[1] = true; CHECK(fsm_feed(&f2, E_CMD_TAKEOFF, &g2, 7) == S_PROP_SPOOL);
+    fsm_t f3 = f; g2.esc_at_deploy_speed[0] = false; CHECK(fsm_feed(&f3, E_CMD_STOW, &g2, 7) == S_PROP_READY && f3.last_guard == GR_NOT_STOPPED);
+    g2.esc_at_deploy_speed[0] = true; CHECK(fsm_feed(&f3, E_CMD_STOW, &g2, 7) == S_STOW_PROP);
+    g2.esc_at_deploy_speed[0] = false; g2.esc_stopped[0] = g2.esc_stopped[1] = true; g2.esc_at_deploy_speed[1] = false; { fsm_t f4 = f; CHECK(fsm_feed(&f4, E_CMD_TAKEOFF, &g2, 7) == S_PROP_SPOOL); }   /* stopped is still accepted */
+  }
   CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 8) == S_PROP_SPOOL);
   CHECK(fsm_feed(&f, E_SPOOL_READY, &g, 9) == S_PROP_FLY);
   CHECK(fsm_feed(&f, E_CMD_STOW, &g, 10) == S_PROP_FLY);                  /* a stow in flight is refused */

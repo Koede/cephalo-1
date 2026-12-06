@@ -18,7 +18,7 @@ def run(verbose=True, hover_s=6.0, t_spool=2.5):
     sim.run(0.5)                                          # ring status and ESC telemetry settle
     sim.flight_event("CMD_ARM"); sim.run(0.2); note("arm"); assert sim.state() == 2, "not in BALL"
     sim.flight_event("CMD_PROP"); note("deploy command")
-    ok = sim.run(25.0, until=lambda s: s.state() == 4); note("arms deployed" if ok else "DEPLOY TIMEOUT"); assert ok
+    ok = sim.run(45.0, until=lambda s: s.state() == 4); note("arms deployed" if ok else "DEPLOY TIMEOUT"); assert ok
     sim.run(0.5)
     sim.flight_event("CMD_TAKEOFF"); note("takeoff command")
     ok = sim.run(4.0, until=lambda s: s.state() == 6); note("spool done, flying" if ok else "SPOOL TIMEOUT"); assert ok

@@ -1,0 +1,27 @@
+A. Retracted bolt tails against the inner skin (r 148.8 mm) [CAD, measured on the solids]
+   A L2: rho 11.0 mm, length 16 mm, stroke 8 mm -> retracted tail r 148.31 mm, margin +0.49 mm; extended tail at y 50.0, retracted tip at y 42.0
+   B L1: rho 6.8 mm, length 15 mm, stroke 8 mm -> retracted tail r 148.51 mm, margin +0.29 mm; extended tail at y 39.5, retracted tip at y 32.5
+   B L0: rho 24.0 mm, length 14 mm, stroke 9 mm -> retracted tail r 145.79 mm, margin +3.01 mm; extended tail at y 46.0, retracted tip at y 41.0
+   rev 5 values for comparison [repo body2]: L2 -0.76 mm, L1 -1.25 mm (they stood that far past the inner skin)
+   L1 note: the extended tail now ends at y 39.5, 0.5 mm inside the lateral face of the arm.  The body drive must pull the bolt from its retracted position and push it back from the arm side (changes_for_others.md, body2).
+
+B. Load path
+B body-hinge lock load path (bolts L0 and L0n, one per side of the arm, lever 24 mm about the hinge pin)
+  task moment 41 to 53 N m on two bolts at 24 mm -> 854 to 1104 N per bolt [calc]; rev 5 MuJoCo hover 877 N per bolt = 42.1 N m [sim]; hand 1047 / 807 N at 1805 rpm, 1369 / 1050 N at 2060 rpm [repo]
+  bolt Ø5 17-4 PH H1025 [recall, yield 1000 MPa], insert y 32.0 to 38.5, bush nose face at y 38.5: bending lever e = 3.25 mm (load at the insert mid-length) [calc]
+    hover, MuJoCo (877 N)          F   877 N  bending  232 MPa  shear  45  von Mises  245  SF to yield 4.08
+    task upper moment (53 N m)     F  1104 N  bending  292 MPa  shear  56  von Mises  308  SF to yield 3.24
+    hand 1805 rpm, loaded bolt     F  1047 N  bending  277 MPa  shear  53  von Mises  292  SF to yield 3.42
+    2060 rpm, loaded bolt          F  1369 N  bending  363 MPa  shear  70  von Mises  382  SF to yield 2.62
+  the same bolt as drawn in rev 5 (Ø4, free length 4.3 mm): 937 MPa at 1369 N [repo body2 calc]; Ø4 with the bore from y 38.5: 545 MPa; Ø5 with the bore from y 38.5 (this rev): 363 MPa at 1369 N [calc]
+    hover, MuJoCo (877 N)          bolt on insert bore  27 MPa (steel on steel, OK)   insert OD 8 on printed lug  16.9 MPa (SF 2.67 on 45 MPa [assumed])   bush on the Al doubler  48 MPa (SF 8.4)   bush on 1.2 mm PETG alone 91 MPa (cannot carry it)
+    task upper moment (53 N m)     bolt on insert bore  34 MPa (steel on steel, OK)   insert OD 8 on printed lug  21.2 MPa (SF 2.12 on 45 MPa [assumed])   bush on the Al doubler  60 MPa (SF 6.7)   bush on 1.2 mm PETG alone 115 MPa (cannot carry it)
+    hand 1805 rpm, loaded bolt     bolt on insert bore  32 MPa (steel on steel, OK)   insert OD 8 on printed lug  20.1 MPa (SF 2.23 on 45 MPa [assumed])   bush on the Al doubler  57 MPa (SF 7.0)   bush on 1.2 mm PETG alone 109 MPa (cannot carry it)
+    2060 rpm, loaded bolt          bolt on insert bore  42 MPa (steel on steel, OK)   insert OD 8 on printed lug  26.3 MPa (SF 1.71 on 45 MPa [assumed])   bush on the Al doubler  74 MPa (SF 5.4)   bush on 1.2 mm PETG alone 143 MPa (cannot carry it)
+  the skin as the path: spherical-shell point stiffness 50 N/mm [calc, formula from recall, E_PETG 2100 MPa recall]: 1232 N moves it 24 mm.  It cannot be the path.
+  Al doubler 2.3 mm (r 124 to 148.4, +-9 deg about the bolt [repo body2]): bond shear 1.87 MPa at 1369 N on 731 mm2 (adhesive lap shear 2 to 4 MPa [recall]: bond is secondary, not the path)
+    4 x M2 A2-70 screws through doubler and wall: 342 N each, shear 165 MPa (A2-70 shear ~0.6 x 450 = 270 MPa [recall]: SF 1.6); the doubler takes the bush bearing, the screws only clamp it
+  CFRP UD strap 6 x 3 mm from each doubler to the hub bar (4 straps): tension 68 MPa at 1369 N (UD CFRP tension > 1000 MPa [recall]: SF 15); epoxy lap 40 mm x 6 mm: shear 5.1 MPa (15 MPa [recall]: SF 2.9); screwed end 2 x M2 bearing on 3 mm CFRP: 103 MPa (300 MPa [recall])
+  net force on the band wall: 2 x F = 1754 N (hover), 2738 N (2060 rpm); moment about the hinge pin 42.1 to 65.7 N m (task 41 to 53 N m)
+  what is drawn in the rev 6 CAD: Ø5 bolts L0 / L0n, steel inserts Ø8 x 6.5 (y 32 to 38.5) in the root segment with a Ø8.6 counterbore for the bush nose (y 38.5 to the face), body bore Ø8 + clearance from y 38.5.
+  NOT drawn (body2 owns them, numbers above): the Al doubler 2.3 mm, the CFRP straps and the lock housing; no FEA of the wall, no wall test.

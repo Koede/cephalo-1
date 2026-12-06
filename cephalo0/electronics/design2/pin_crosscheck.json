@@ -1,0 +1,1592 @@
+{
+ "n_checks": 221,
+ "n_ok": 214,
+ "n_change": 7,
+ "n_fail": 0,
+ "rows": [
+  {
+   "mcu": "FC",
+   "signal": "IMU1_SCK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA5 SPI1_SCK"
+  },
+  {
+   "mcu": "FC",
+   "signal": "IMU1_MISO",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA6 SPI1_MISO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "IMU1_MOSI",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA7 SPI1_MOSI"
+  },
+  {
+   "mcu": "FC",
+   "signal": "IMU1_CS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE6 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "IMU1_INT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD3 TIM2_CH1"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BARO_SCL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA15 I2C1_SCL"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BARO_SDA",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB7 I2C1_SDA"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BMS_SCL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC4 I2C2_SCL"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BMS_SDA",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA8 I2C2_SDA"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BMS_ALERT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD0 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCA_CAN_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA12 FDCAN1_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCA_CAN_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA11 FDCAN1_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCB_CAN_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB13 FDCAN2_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCB_CAN_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB12 FDCAN2_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCA_FLT_RD",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC6 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESCB_FLT_RD",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC7 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "WD_KICK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB5 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "WD_ARM",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD11 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "KILL_REQ",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD14 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "MOTOR_EN_REQ",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE11 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "KILL_RD",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA4 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ESTOP_RD",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD15 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ARMSW_RD",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD5 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGA_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA2 USART2_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGA_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA3 USART2_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGA_DE",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PF9 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGB_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB10 USART3_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGB_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE15 USART3_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RINGB_DE",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE10 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_RING_A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD6 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_RING_B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE0 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_RING_A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE4 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_RING_B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE5 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "STEER_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC1 LPUART1_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "STEER_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC0 LPUART1_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "STEER_DIR",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB0 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_S1",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE13 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_S2",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE7 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_S1",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD8 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_S2",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE12 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_SOL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PF2 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_LOCKB",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD13 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_LOCKB",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE14 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "LOCKB_PWM",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE2 TIM3_CH1"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_A_IN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE9 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_A_OUT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PF10 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_B_IN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD10 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_B_OUT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD9 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ROT_IDX_A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA0 TIM5_CH1"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ROT_IDX_B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA1 TIM5_CH2"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RADIO_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC10 UART4_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "RADIO_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC11 UART4_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "COMP_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA9 USART1_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "COMP_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC5 USART1_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "COMP_EN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD4 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "CAM_EN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE1 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "COMP_PG",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC8 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "CAM_PG",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD1 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "COMP_HB",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD7 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "SENS_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC12 UART5_TX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "SENS_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD2 UART5_RX"
+  },
+  {
+   "mcu": "FC",
+   "signal": "SENS_DE",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB4 UART5_DE"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_IIN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB14 ADC1_IN5"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_V12S",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC2 ADC1_IN8"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_V5S",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC3 ADC1_IN9"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_VBUS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB1 ADC1_IN12"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_BMS_TEMP",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB2 ADC2_IN12"
+  },
+  {
+   "mcu": "FC",
+   "signal": "ADC_NTC_FC",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB11 ADC2_IN14"
+  },
+  {
+   "mcu": "FC",
+   "signal": "LED_STATUS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC9 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "LED_ARM",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE3 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "LED_ERR",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PE8 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "BUZZER",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PD12 TIM4_CH1"
+  },
+  {
+   "mcu": "FC",
+   "signal": "SB_PWR_EN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB6 GPIO"
+  },
+  {
+   "mcu": "FC",
+   "signal": "UV_WARN_N",
+   "check": "PM2 vs FW",
+   "status": "CHANGE",
+   "detail": "v2 pin PB15 GPIO is not in the firmware table: v2 new: under-voltage warning from the power board J8.5 (low = warning), GPIO input"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_AH",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA8 TIM1_CH1"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_AL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA7 TIM1_CH1N"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_BH",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA9 TIM1_CH2"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_BL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB0 TIM1_CH2N"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_CH",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA10 TIM1_CH3"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_CL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB1 TIM1_CH3N"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "FAULT_N",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA4 GPIO"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "FAULT_BRK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA6 TIM1_BKIN"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "BMS_ALERT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB11 GPIO"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "CAN_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA12 FDCAN1_TX"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "CAN_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA11 FDCAN1_RX"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_SCK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB3 SPI3_SCK"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_MISO",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB4 SPI3_MISO"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_MOSI",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB5 SPI3_MOSI"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_CS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB12 GPIO"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB6 TIM4_CH1"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB7 TIM4_CH2"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_I",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB13 GPIO"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IA",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA0 ADC1_IN1"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IB",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA1 ADC2_IN2"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IC",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA2 ADC1_IN3"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_VBUS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA5 ADC2_IN13"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_V12",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB2 ADC2_IN12"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTC",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA3 ADC1_IN4"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "OC_N",
+   "check": "PM2 vs FW",
+   "status": "CHANGE",
+   "detail": "v2 pin PB10 GPIO is not in the firmware table: v2 new: over-current window comparator output (open drain, low = over-current), read by firmware as a flag; also an input of the BRK_N AND gate"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTCW",
+   "check": "PM2 vs FW",
+   "status": "CHANGE",
+   "detail": "v2 pin PB14 ADC1_IN5 is not in the firmware table: v2 new: winding NTC on an ADC pin (firmware adds a channel)"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_AH",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA8 -> net PWM_AH -> U1, R1"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_AL",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA7 -> net PWM_AL -> U1, R2"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_BH",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA9 -> net PWM_BH -> U2, R9"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_BL",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB0 -> net PWM_BL -> U2, R10"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_CH",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA10 -> net PWM_CH -> U3, R17"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "PWM_CL",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB1 -> net PWM_CL -> U3, R18"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "FAULT_N",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA4 -> net FAULT_N -> U14, R33, J5"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "FAULT_BRK",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA6 -> net BRK_N -> U14, R34"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "BMS_ALERT",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB11 -> net BMS_ALERT -> J5, R59"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "CAN_TX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA12 -> net CMD_TX -> U10"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "CAN_RX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA11 -> net CMD_RX -> U10"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_SCK",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB3 -> net ENC_SCK -> R51"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_MISO",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB4 -> net ENC_MISO -> R54"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_MOSI",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB5 -> net ENC_MOSI -> R52"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_CS",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB12 -> net ENC_CS -> R53"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_A",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB6 -> net ENC_A -> R55, C43"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_B",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB7 -> net ENC_B -> R56, C44"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ENC_I",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB13 -> net ENC_I -> R57, C45"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IA",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA0 -> net IA -> R25, C19"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IB",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA1 -> net IB -> R26, C20"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_IC",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA2 -> net IC -> R27, C21"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_VBUS",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA5 -> net VBUS_S -> R35, R36, C22"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_V12",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB2 -> net V12_S -> R37, R38, C23"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTC",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA3 -> net NTC_S -> R39, RT1, C24"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "SWDIO",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA13 -> net SWDIO -> J4"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "SWCLK",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA14 -> net SWCLK -> J4"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "NRST",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PG10 -> net NRST -> R49, C42, J4"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "OC_N",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB10 -> net OC_N -> U11, U12, U13, R32, U14"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTCW",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB14 -> net NTC_W -> R40, C39, R41"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA9 USART1_TX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA10 USART1_RX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_DE",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA0 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA2 USART2_TX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA3 USART2_RX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_DIR",
+   "check": "FW vs PM2",
+   "status": "CHANGE",
+   "detail": "in the firmware table, not in v2: v2 removed: the servo bus is single wire open drain, no direction pin; the HAL already has no DE pin for these buses (UDE = 0xFF)"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA5 USART3_TX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB9 USART3_RX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_DIR",
+   "check": "FW vs PM2",
+   "status": "CHANGE",
+   "detail": "in the firmware table, not in v2: v2 removed: as BUSA_DIR"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_12A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC6 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_12B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA8 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_6A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB2 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_6B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB8 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_12A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB4 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_12B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB6 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_6A",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB3 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_6B",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB5 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_I12",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA1 ADC1_IN1"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_VIN",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA7 ADC1_IN7"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_V12",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA6 ADC1_IN6"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_NTC",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA4 ADC1_IN4"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK1",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA11 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK2",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA12 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK3",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB7 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK4",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB0 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK5",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA15 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK6",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB1 GPIO"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ROT_EN",
+   "check": "PM2 vs FW",
+   "status": "CHANGE",
+   "detail": "v2 pin PC14 GPIO is not in the firmware table: v2 new: rotor-enable GPIO (no 9th slip ring); must be raised by firmware before the 12 V and 6 V enables"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "I12_HI",
+   "check": "PM2 vs FW",
+   "status": "CHANGE",
+   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 5.8 A), GPIO input"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_TX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA9 -> net RS485_TX -> U13"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_RX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA10 -> net RS485_RX -> U13"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_DE",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA0 -> net RS485_DE -> U13, R37"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_TX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA2 -> net BUSA_TX -> U10"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_RX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA3 -> net BUSA_RX -> R33"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_TX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA5 -> net BUSB_TX -> U11"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_RX",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB9 -> net BUSB_RX -> R35"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_12A",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PC6 -> net EN_12A -> U18, R22"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_12B",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA8 -> net EN_12B -> U19, R24"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_6A",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB2 -> net EN_6A -> U8, R26"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "EN_6B",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB8 -> net EN_6B -> U9, R28"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_12A",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB4 -> net FLT_12A -> U6, R23"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_12B",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB6 -> net FLT_12B -> U7, R25"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_6A",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB3 -> net FLT_6A -> U8, R27"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "FLT_6B",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB5 -> net FLT_6B -> U9, R29"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_I12",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA1 -> net ADC_I12 -> U3, R12"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_VIN",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA7 -> net VIN_S -> R53, R54, C42"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_V12",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA6 -> net V12_S -> R55, R56, C43"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ADC_NTC",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA4 -> net NTC_S -> R57, RT1, C44"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK1",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA11 -> net LOCK1 -> R42, C36"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK2",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA12 -> net LOCK2 -> R44, C37"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK3",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB7 -> net LOCK3 -> R46, C38"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK4",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB0 -> net LOCK4 -> R48, C39"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK5",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA15 -> net LOCK5 -> R50, C40"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "LOCK6",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PB1 -> net LOCK6 -> R52, C41"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "SWDIO",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA13 -> net SWDIO -> J4"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "SWCLK",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PA14 -> net SWCLK -> J4"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "NRST",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PF2 -> net NRST -> R36, J4"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ROT_EN",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PC14 -> net ROT_EN -> U15, R11"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "I12_HI",
+   "check": "PM2 vs SCH",
+   "status": "OK",
+   "detail": "PC15 -> net I12_HI -> R14, U16"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "IMU2_SCK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA5 SPI1_SCK"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "IMU2_MISO",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA6 SPI1_MISO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "IMU2_MOSI",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA7 SPI1_MOSI"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "IMU2_CS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC15 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "IMU2_INT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA8 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_SCK",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB8 SPI2_SCK"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_MISO",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA3 SPI2_MISO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_MOSI",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA4 SPI2_MOSI"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_CS",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC6 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_MOTION",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB2 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "FLOW_RST",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PC14 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "TOF_SCL",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB6 I2C1_SCL"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "TOF_SDA",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB9 I2C1_SDA"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "TOF_INT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA15 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "TOF_XSHUT",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PB0 GPIO"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "LINK_TX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA9 USART1_TX"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "LINK_RX",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA10 USART1_RX"
+  },
+  {
+   "mcu": "SENSOR",
+   "signal": "LINK_DE",
+   "check": "FW vs PM2",
+   "status": "OK",
+   "detail": "PA12 USART1_DE"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "FAULT_N",
+   "check": "structure",
+   "status": "OK",
+   "detail": "pull-down resistor(s) ['R33'], pull-up resistors [] (must be none), push-pull drivers on the ESC [] (must be none), parts on the net ['J5', 'R33', 'U14', 'U9']"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "BRK_N",
+   "check": "structure",
+   "status": "OK",
+   "detail": "BRK_N driven by ['U14']: inputs ['FAULT_N'] ['OC_N'] (must be FAULT_N and OC_N)"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "TIM1_BKIN",
+   "check": "structure",
+   "status": "OK",
+   "detail": "MCU pins on BRK_N: ['FAULT_BRK']; function ['TIM1_BKIN']"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTCW",
+   "check": "structure",
+   "status": "OK",
+   "detail": "PB14 ADC1_IN5"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "CAN FD",
+   "check": "structure",
+   "status": "OK",
+   "detail": "transceiver part(s) ['U10']; CAN_TX net CMD_TX, CAN_RX net CMD_RX"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "RS485_DE",
+   "check": "structure",
+   "status": "OK",
+   "detail": "RS-485 transceiver ['U13'] DE and RE tied to RS485_DE"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ROT_EN",
+   "check": "structure",
+   "status": "OK",
+   "detail": "parts on ROT_EN: ['R11', 'U12', 'U15'] (MCU, NOR, pull-down expected)"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_RING_A",
+   "check": "power board J8 vs FC plan",
+   "status": "OK",
+   "detail": "J8.1 EN_RING_A: FC plan has it: True"
+  },
+  {
+   "mcu": "FC",
+   "signal": "EN_RING_B",
+   "check": "power board J8 vs FC plan",
+   "status": "OK",
+   "detail": "J8.2 EN_RING_B: FC plan has it: True"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_RING_A",
+   "check": "power board J8 vs FC plan",
+   "status": "OK",
+   "detail": "J8.3 FLT_RING_A: FC plan has it: True"
+  },
+  {
+   "mcu": "FC",
+   "signal": "FLT_RING_B",
+   "check": "power board J8 vs FC plan",
+   "status": "OK",
+   "detail": "J8.4 FLT_RING_B: FC plan has it: True"
+  },
+  {
+   "mcu": "FC",
+   "signal": "UV_WARN_N",
+   "check": "power board J8 vs FC plan",
+   "status": "OK",
+   "detail": "J8.5 UV_WARN_N: FC plan has it: True"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUS DE table",
+   "check": "HAL",
+   "status": "OK",
+   "detail": "UDE = ['CXP_RO_RS485_DE', '0xFF', '0xFF']: servo buses without a DE pin, as the v2 board (no BUSx_DIR)"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_DIR",
+   "check": "HAL use of a removed pin",
+   "status": "OK",
+   "detail": "not referenced by hal_stm32.c"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_DIR",
+   "check": "HAL use of a removed pin",
+   "status": "OK",
+   "detail": "not referenced by hal_stm32.c"
+  }
+ ],
+ "firmware_work_items": [
+  {
+   "mcu": "FC",
+   "signal": "UV_WARN_N",
+   "detail": "v2 pin PB15 GPIO is not in the firmware table: v2 new: under-voltage warning from the power board J8.5 (low = warning), GPIO input"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "OC_N",
+   "detail": "v2 pin PB10 GPIO is not in the firmware table: v2 new: over-current window comparator output (open drain, low = over-current), read by firmware as a flag; also an input of the BRK_N AND gate"
+  },
+  {
+   "mcu": "ESC",
+   "signal": "ADC_NTCW",
+   "detail": "v2 pin PB14 ADC1_IN5 is not in the firmware table: v2 new: winding NTC on an ADC pin (firmware adds a channel)"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSA_DIR",
+   "detail": "in the firmware table, not in v2: v2 removed: the servo bus is single wire open drain, no direction pin; the HAL already has no DE pin for these buses (UDE = 0xFF)"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "BUSB_DIR",
+   "detail": "in the firmware table, not in v2: v2 removed: as BUSA_DIR"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "ROT_EN",
+   "detail": "v2 pin PC14 GPIO is not in the firmware table: v2 new: rotor-enable GPIO (no 9th slip ring); must be raised by firmware before the 12 V and 6 V enables"
+  },
+  {
+   "mcu": "ROTOR",
+   "signal": "I12_HI",
+   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 5.8 A), GPIO input"
+  }
+ ]
+}

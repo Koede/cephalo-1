@@ -27,11 +27,12 @@ void cx_imu_set(void *mem, const float acc[3], const float gyr[3], float temp_c)
 void cx_bms_set(void *mem, float pack_v, float current_a);
 void cx_esc_set_raw(void *mem, int ia, int ib, int ic, int vbus, int angle14, int index_edge, int enc_error);
 int cx_pwm_get(void *mem, uint16_t ccr[3]);        /* returns the effective output enable (after the hardware break) */
+#define CX_TELEM_MAX 32                              /* telemetry slots: 24 in firmware 0.1, 32 from 0.2 (slots 24 to 31 are new, see API_CHANGES.md) */
 int cx_telemetry(void *mem, float *out, int n);
 void cx_flight_event(void *mem, int event);        /* flight role: operator command (fsm_event) */
 int cx_log_read(void *mem, int idx, uint32_t *t_ms, uint16_t *code, uint16_t *arg);   /* flight: entry idx (0 = oldest) of the event log, 0 when out of range */
-void cx_set_param(void *mem, int key, float value); /* flight: key 0 = controller t_spool (s), key 1 = hover height (m).  Used by the demo to shorten the spool, and documented as such */
-int cx_aq_final(int rotor_b, int target, int bus, int id);   /* flight role: final servo counts of the sequence, used to build the stub plant's lock sensors */
+void cx_set_param(void *mem, int key, float value); /* flight: key 0 = controller t_spool (s), key 1 = hover height (m), key 2 = integral gain row (0 reference, 1 integral), key 3 = CG trim estimator 0/1, key 4 = ESC link lost policy row.  Keys 2 to 4 are additive (firmware 0.2).  Key 0 is used by the demo to shorten the spool */
+int cx_aq_final(int rotor_b, int target, int bus, int id);   /* flight role: last servo counts that a sequence commands (target 1 return, 2 deploy prop, 3 stand up, 4 sit down; -1 = never moved), used to build the stub plant's lock sensors */
 #ifdef __cplusplus
 }
 #endif

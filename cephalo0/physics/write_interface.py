@@ -14,8 +14,10 @@ def speed(aero, n=1500):
     return n * 0.002 / (time.time() - t0)
 
 I = dict(
-    name="RobotPlant", file="physics/plant.py", model="physics/mjcf/cephalo0_phys.xml (built by physics/build_phys.py from body2 and rev5; variants *_noslot, *_slot0p05, *_cup, *_bowl)",
-    constructor="RobotPlant(xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=18.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None)",
+    name="RobotPlant", file="physics/plant.py", version=2, interface_changes_from_v1="backward compatible: every v1 call works.  New (v2): constructor kwargs aero_opts and sensor_opts, attribute plant.sopt (sensor options at run time), sensors range.valid now goes False on dropouts (v1: always True), default incidence_deg is -1.0 (CAD frames of rev 6, 16.0 deg; v1: 18.0 fixed pitch on a horizontal chord; pass incidence_deg=18.0 to get the v1 aero), default detent set is DETENTS_DA (stow detents on the exit hinges, B body hinge and knuckles).  Model is built from rev 6 (v1: rev 5).",
+    name_note="same class and file as v1",
+    model="physics/mjcf/cephalo0_phys.xml (built by physics/build_phys.py from body2 and rev6; variants *_noslot, *_slot*, *_cup, *_bowl)",
+    constructor="RobotPlant(xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=-1.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None, aero_opts=None, sensor_opts=None)",
     reset="reset(seed=0, mu=None): resets MuJoCo, servos, ESCs, supply, noise generator (numpy default_rng(seed)); returns nothing.  Same seed and same commands give bit-identical sensors (tests/test_plant.py).",
     step="step(dt, commands=None) -> sensors dict.  dt is the control period (the scenario scripts use 0.002 s, the 500 Hz controller tick); the plant runs round(dt / 0.2 ms) physics steps.  Commands are applied once at the start of the call and stay latched (servo goals, selector goals, pin, supply, wind, faults) except the ESC CMD frame, which must be re-sent at least every 20 ms (watchdog).",
     other_methods=dict(snapshot="snapshot() -> dict (state, servos, ESCs, faults); restore(snap, seed) -> sensors.  Used to start a scenario from a state that the simulation itself produced.", hold="hold(True/False): weld the fixed body to the world (test stand, the load cell is stand_force())",
@@ -35,7 +37,7 @@ I = dict(
         t="s, plant time",
         imu="gyro (rad/s, body axes, bias 0.006/-0.008/0.004 rad/s + random walk, noise 0.004 rad/s per sample, rotor vibration), accel (specific force m/s2, noise 0.15, bias 0.03, rotor imbalance 0.25 m/s2 at the rotor frequencies), rate_Hz 2000.  The value is refreshed every 0.5 ms of plant time.",
         flow="v_body (vx, vy) m/s in the yaw-aligned body frame, valid (false below 0.10 m belly or when the quality drops), rate_Hz 50, delay_s 0.04",
-        range="m: belly height (corrected for tilt), valid, rate_Hz 30, delay_s 0.03",
+        range="m: belly height (corrected for tilt), valid (False during a dropout, see sensor_opts), rate_Hz 30, delay_s 0.03",
         baro="Pa, rate_Hz 50",
         rotor="per rotor 'A' and 'B': the ESC telemetry frame: angle_raw (14 bit), angle_rad, omega (rad/s), iq_A, vbus_V, ibus_A, temp_C (winding), state, fault_bits (bit0 watchdog, bit1 over-current), seq_echo; the park pin: pin_pos_mm, pin_in, index",
         servo="per servo: pos_deg, goal_deg, load_permille (of stall torque), temp_C, current_A, moving, enable",
@@ -43,6 +45,9 @@ I = dict(
         power="ibus_esc_A, ibus_esc_B, iservo_12V, iservo_6V, vbus, pack_I (A)",
         aero="per rotor: T (N), Mz (N m), k_ground, v_mean (induced velocity, m/s); only when aero=True",
         truth="pos, quat, R, v_world, w_body, rotor angles and speeds.  NOT available to a controller: for the scenario scripts."),
+    options=dict(aero_opts="dict for AeroMJ: kappa (coaxial wake factor on rotor A from rotor B, default 0.7), enable_ground (True), inc_offset_deg (extra blade incidence about the span, both rotors), inc_offset_rotor ({'A': deg, 'B': deg}), inflow ('dynamic' | 'static' | 'none'), kmin (ground effect floor, 0.55), n_sub.  polar= replaces the plan polar (a, cd0, clmax, k).",
+                 sensor_opts="dict, also plant.sopt[...] at run time: gyro_noise, accel_noise (scale of 0.004 rad/s and 0.15 m/s2 per sample), flow_delay_n (flow samples of 20 ms, default 2 = 40 ms), flow_noise, flow_scale (1.03), range_drop (probability per 30 Hz sample that the range sample is invalid), range_burst ((period s, duration s): invalid for duration at the start of every period)",
+                 note="defaults reproduce the nominal plant"),
     time_step=dict(physics_dt_s=2.0e-4, control_chunk_s=2.0e-3, aero_every_steps=5, servo_every_steps=5,
                    stiffest="the bolt-in-jaw and joint-stop contacts (solref 2 ms with light bodies: sliders carry 0.3 kg armature) and the 1 ms ESC speed filter.  Contact solref 2 ms needs dt below 1 ms; 0.2 ms gives 10 steps per contact time constant.  Not tested at 0.1 ms.  Do not raise dt above 0.5 ms (the S2 coupler chatter and the winch cord return at 1 ms) [sim, not systematically tested]",
                    integrator="implicitfast, elliptic friction cones, solver Newton (the MJCF option block)"),

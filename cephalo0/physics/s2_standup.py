@@ -22,7 +22,8 @@ import seq
 import fwtables as FW
 from s3_deploy import extras, max_radius_mm
 
-LEG = {"A": -134.0, "B": -156.0}
+import rev6_joints as _J6
+LEG = {"A": float(_J6.EXIT_ANGLE["A"]["leg"]) if "A" in _J6.EXIT_ANGLE else -134.0, "B": -156.0}
 STALL = {"crank": 4.90, "winch": 2.94 / 0.010}
 
 
@@ -174,7 +175,7 @@ def main(variants=("sync", "B_lead1.0", "B_lead2.0", "A_first")):
         verdict(R, A, f"[{v}]"); res[v] = A; allc += R.checks
         print(f"  {v}: belly {A['belly_height_mm']:.1f} mm, crank {max(A['crank_torque_peak_Nm'].values()):.2f} N m, winch {max(A['winch_force_peak_N'].values()):.0f} N, tilt {A['tilt_peak_deg']:.1f}, slip {max(A['foot_slip_mm'].values()):.1f} mm, first contact {A['first_contact']}", flush=True)
     res["checks"] = allc; res["wall_s"] = time.time() - t0
-    write_json("S2_standup.json", res)
+    write_json("S2_standup%s.json" % os.environ.get("REV6_TAG", ""), res)
     return res
 
 

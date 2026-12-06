@@ -1,8 +1,11 @@
 {
  "name": "RobotPlant",
  "file": "physics/plant.py",
- "model": "physics/mjcf/cephalo0_phys.xml (built by physics/build_phys.py from body2 and rev5; variants *_noslot, *_slot0p05, *_cup, *_bowl)",
- "constructor": "RobotPlant(xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=18.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None)",
+ "version": 2,
+ "interface_changes_from_v1": "backward compatible: every v1 call works.  New (v2): constructor kwargs aero_opts and sensor_opts, attribute plant.sopt (sensor options at run time), sensors range.valid now goes False on dropouts (v1: always True), default incidence_deg is -1.0 (CAD frames of rev 6, 16.0 deg; v1: 18.0 fixed pitch on a horizontal chord; pass incidence_deg=18.0 to get the v1 aero), default detent set is DETENTS_DA (stow detents on the exit hinges, B body hinge and knuckles).  Model is built from rev 6 (v1: rev 5).",
+ "name_note": "same class and file as v1",
+ "model": "physics/mjcf/cephalo0_phys.xml (built by physics/build_phys.py from body2 and rev6; variants *_noslot, *_slot*, *_cup, *_bowl)",
+ "constructor": "RobotPlant(xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=-1.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None, aero_opts=None, sensor_opts=None)",
  "reset": "reset(seed=0, mu=None): resets MuJoCo, servos, ESCs, supply, noise generator (numpy default_rng(seed)); returns nothing.  Same seed and same commands give bit-identical sensors (tests/test_plant.py).",
  "step": "step(dt, commands=None) -> sensors dict.  dt is the control period (the scenario scripts use 0.002 s, the 500 Hz controller tick); the plant runs round(dt / 0.2 ms) physics steps.  Commands are applied once at the start of the call and stay latched (servo goals, selector goals, pin, supply, wind, faults) except the ESC CMD frame, which must be re-sent at least every 20 ms (watchdog).",
  "other_methods": {
@@ -29,7 +32,7 @@
   "t": "s, plant time",
   "imu": "gyro (rad/s, body axes, bias 0.006/-0.008/0.004 rad/s + random walk, noise 0.004 rad/s per sample, rotor vibration), accel (specific force m/s2, noise 0.15, bias 0.03, rotor imbalance 0.25 m/s2 at the rotor frequencies), rate_Hz 2000.  The value is refreshed every 0.5 ms of plant time.",
   "flow": "v_body (vx, vy) m/s in the yaw-aligned body frame, valid (false below 0.10 m belly or when the quality drops), rate_Hz 50, delay_s 0.04",
-  "range": "m: belly height (corrected for tilt), valid, rate_Hz 30, delay_s 0.03",
+  "range": "m: belly height (corrected for tilt), valid (False during a dropout, see sensor_opts), rate_Hz 30, delay_s 0.03",
   "baro": "Pa, rate_Hz 50",
   "rotor": "per rotor 'A' and 'B': the ESC telemetry frame: angle_raw (14 bit), angle_rad, omega (rad/s), iq_A, vbus_V, ibus_A, temp_C (winding), state, fault_bits (bit0 watchdog, bit1 over-current), seq_echo; the park pin: pin_pos_mm, pin_in, index",
   "servo": "per servo: pos_deg, goal_deg, load_permille (of stall torque), temp_C, current_A, moving, enable",
@@ -37,6 +40,11 @@
   "power": "ibus_esc_A, ibus_esc_B, iservo_12V, iservo_6V, vbus, pack_I (A)",
   "aero": "per rotor: T (N), Mz (N m), k_ground, v_mean (induced velocity, m/s); only when aero=True",
   "truth": "pos, quat, R, v_world, w_body, rotor angles and speeds.  NOT available to a controller: for the scenario scripts."
+ },
+ "options": {
+  "aero_opts": "dict for AeroMJ: kappa (coaxial wake factor on rotor A from rotor B, default 0.7), enable_ground (True), inc_offset_deg (extra blade incidence about the span, both rotors), inc_offset_rotor ({'A': deg, 'B': deg}), inflow ('dynamic' | 'static' | 'none'), kmin (ground effect floor, 0.55), n_sub.  polar= replaces the plan polar (a, cd0, clmax, k).",
+  "sensor_opts": "dict, also plant.sopt[...] at run time: gyro_noise, accel_noise (scale of 0.004 rad/s and 0.15 m/s2 per sample), flow_delay_n (flow samples of 20 ms, default 2 = 40 ms), flow_noise, flow_scale (1.03), range_drop (probability per 30 Hz sample that the range sample is invalid), range_burst ((period s, duration s): invalid for duration at the start of every period)",
+  "note": "defaults reproduce the nominal plant"
  },
  "time_step": {
   "physics_dt_s": 0.0002,
@@ -47,8 +55,8 @@
   "integrator": "implicitfast, elliptic friction cones, solver Newton (the MJCF option block)"
  },
  "speed": {
-  "ball_mode_no_aero_sim_s_per_wall_s": 1.48,
-  "deployed_with_aero_sim_s_per_wall_s": 0.36,
+  "ball_mode_no_aero_sim_s_per_wall_s": 1.32,
+  "deployed_with_aero_sim_s_per_wall_s": 0.37,
   "note": "measured on 4 shared cores while other jobs ran, python 3.13, MuJoCo 4.1.0"
  },
  "determinism": "all randomness comes from the default_rng(seed) of reset()/restore(); no wall-clock use.  The aero uses numba kernels with fixed order sums.",

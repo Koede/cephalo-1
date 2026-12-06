@@ -22,6 +22,7 @@ void esc_default_cfg(esc_cfg *c, bool rotor_b) {
 
 static void set_state(esc_t *e, uint8_t s) { if (e->state != s) { e->state = s; e->state_us = hal_time_us(&e->hal); } }
 
+static void esc_task_idle(void *ctx);
 void esc_init(esc_t *e, const esc_cfg *c) {
   const esc_cfg cfg = *c;
   memset(((uint8_t *)e) + sizeof(hal_t), 0, sizeof *e - sizeof(hal_t));
@@ -33,6 +34,7 @@ void esc_init(esc_t *e, const esc_cfg *c) {
   e->dt_i = 1.0f / cfg.loop_hz; e->dt_w = 1.0f / 2000.0f;
   e->state = ESC_ST_INIT; e->derate = 1.0f; e->t_fet = 25.0f; e->t_wind = 25.0f; e->tq_limit_cmd = cfg.tq_pos_max;
   e->tasks[0] = (cx_task){"foc", (uint32_t)(1.0e6f / cfg.loop_hz + 0.5f), 0, esc_task_fast, 0, 0};
+  if (cfg.fast_in_isr) e->tasks[0].fn = esc_task_idle;                  /* the interrupt calls esc_task_fast */
   e->tasks[1] = (cx_task){"speed", 500, 0, esc_task_speed, 0, 0};
   e->tasks[2] = (cx_task){"comm_rx", 100, 0, esc_task_comm, 0, 0};
   e->tasks[3] = (cx_task){"telem", 2000, 0, esc_task_telem, 0, 0};
@@ -42,6 +44,7 @@ void esc_init(esc_t *e, const esc_cfg *c) {
   e->state_us = hal_time_us(&e->hal);
 }
 
+static void esc_task_idle(void *ctx) { (void)ctx; }
 void esc_step(esc_t *e, uint32_t dt_us) {
 #ifdef CX_HOST_BUILD
   hal_host_advance(&e->hal, dt_us);
@@ -253,7 +256,7 @@ void esc_task_slow(void *ctx) {
   esc_t *e = (esc_t *)ctx; const esc_cfg *c = &e->cfg;
   e->v12 = (float)hal_adc_read(&e->hal, CXP_ESC_ADC_V12) * V12_PER_LSB;
   e->t_fet = cx_ntc_celsius(hal_adc_read(&e->hal, CXP_ESC_ADC_NTC), c->ntc_beta);
-  const uint16_t cw = hal_adc_read(&e->hal, CX_ADC_ESC_NTC_WINDING);
+  const uint16_t cw = c->winding_ntc ? hal_adc_read(&e->hal, CX_ADC_ESC_NTC_WINDING) : 0u;   /* D1: not read unless the board has the sensor */
   e->t_wind = cw ? cx_ntc_celsius(cw, c->ntc_beta) : 25.0f;                  /* code 0 = channel absent */
   float d = 1.0f;
   if (e->t_fet > c->t_fet_derate) d = cx_clampf(1.0f - 0.5f * (e->t_fet - c->t_fet_derate) / 20.0f, 0.5f, 1.0f);

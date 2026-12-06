@@ -22,7 +22,7 @@ def depth(f):
         d = depth(g)
         if d[0] > best[0] or not best[1]: best = d
     stack.pop(); r = (frame.get(f, 0) + best[0], [f + "(%d)" % frame.get(f, 0)] + best[1]); memo[f] = r; return r
-step = {"cx_flight": "flight_step", "cx_esc": "esc_step", "cx_rotor": "rotor_step"}[image]
+step = {"cx_flight": "flight_step", "cx_esc": "esc_step", "cx_rotor": "rotor_step", "cx_sensor": "sb_step"}[image]
 base = frame.get("main", 0) + frame.get(step, 0) + frame.get("cx_sched_run", 0)
 print("image %s: main %d + %s %d + cx_sched_run %d = %d bytes below the tasks" % (image, frame.get("main", 0), step, frame.get(step, 0), frame.get("cx_sched_run", 0), base))
 worst = 0

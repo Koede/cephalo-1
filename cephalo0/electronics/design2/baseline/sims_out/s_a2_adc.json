@@ -1,0 +1,65 @@
+{
+ "sim": "s_a2_adc",
+ "question": "Do the analog front ends of the flight board meet 12 bit accuracy, and how fast do they see a collapse?",
+ "criteria": [
+  {
+   "text": "static charge-sharing error of the multiplexed sampling capacitor under 0.5 LSB on every channel (worst order: low and high alternating)",
+   "ok": true
+  },
+  {
+   "text": "pack voltage channel reaches 1.5 LSB within 10 ms of a full-scale step (time constant 0.43 ms)",
+   "ok": true
+  },
+  {
+   "text": "current, 12 V, 5 V, temperature channels within 1.5 LSB in 2 scans or less (2 ms)",
+   "ok": true
+  },
+  {
+   "text": "bus collapse (33 V to 8 V in 0.5 ms) is seen at the ADC pin below 20 V within 2 ms, so the worst-case detection with a 1 kHz scan is under 3 ms",
+   "ok": true
+  },
+  {
+   "text": "100 mV pk-pk of 20 kHz ripple on the current sense is attenuated by the 1.6 kHz low-pass to under 20 mV pk-pk at the pin",
+   "ok": true
+  }
+ ],
+ "results": {
+  "static_error_LSB_by_channel": {
+   "TEMP_FET": 0.12216183466665771,
+   "VBUS_S": 0.34268253090913553,
+   "ADC_IIN": 0.06423645090928239,
+   "V12_S": 0.11896397575776174,
+   "V5_S": 0.0008651248484084411
+  },
+  "static_error_worst_LSB": 0.34268253090913553,
+  "step_to_within_1p5_LSB_s": {
+   "ADC_IIN": 0.00101,
+   "V12_S": 0.0012100000000000001,
+   "V5_S": 0.0014100000000000002,
+   "TEMP_FET": 0.0006100000000000003,
+   "VBUS_S": 0.00381
+  },
+  "analytic_tau_s": {
+   "ADC_IIN": 9.999999999999999e-05,
+   "V12_S": 9.999999999999999e-05,
+   "V5_S": 9.999999999999999e-05,
+   "TEMP_FET": 9.999999999999999e-05,
+   "VBUS_S": 0.00042727272727272726
+  },
+  "analytic_time_to_0p5LSB_ms": {
+   "ADC_IIN": 0.8317766166719343,
+   "V12_S": 0.8915603167474964,
+   "V5_S": 0.8733281610681008,
+   "TEMP_FET": 0.6900700146932699,
+   "VBUS_S": 3.816456600573002
+  },
+  "vbus_pin_crosses_20V_after_collapse_start_ms": 0.5876674194443577,
+  "vbus_detect_worst_ms_with_1kHz_scan": 1.5876674194443576,
+  "ripple_at_pin_pkpk_mV": 7.81456700000005,
+  "alias_pkpk_in_1kHz_scan_LSB": 9.49876673939357,
+  "ripple_attenuation_by_RC": 0.0781456700000005,
+  "alias_note": "the alias is NOT a pass or fail item: the firmware must oversample (hardware oversampler, 16 samples) or the current is only good as an average over 20 ms"
+ },
+ "passed": true,
+ "notes": "ADC_SAR is the repo behavioural model; sampling capacitor 5 pF and switch 1 k are [assumed] values of that model, not read from the STM32G4 datasheet."
+}

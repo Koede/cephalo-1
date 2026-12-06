@@ -17,15 +17,30 @@ import numpy as np
 import mujoco
 PHYS = os.path.dirname(os.path.abspath(__file__))
 FLIGHT = os.path.abspath(os.path.join(PHYS, "..", "flight"))
+REV6DIR = os.path.abspath(os.path.join(PHYS, "..", "rev6"))
 if FLIGHT not in sys.path: sys.path.insert(0, FLIGHT)
 import aero
+_SOLVE_ORIG = aero._solve_rings          # kept so that inflow="none" can be switched on and off in one process
 
-# nominal deployed joint angles (deg, relative to stowed): the stops of the CAD [repo rev5/arms_common deltas_mine(g, "propeller")]
-NOMINAL = {"A": {2: -60.0, **{j: -12.0 for j in range(3, 10)}}, "B": {0: 0.0, 1: -84.0, **{j: -12.0 for j in range(2, 7)}}}
+# nominal deployed joint angles (deg, relative to stowed): the stops of the CAD.  rev 6: the exit hinge swing is the swing about its canted axis (rev6_joints.deltas)
+sys.path.insert(0, REV6DIR)
+import rev6_joints as _J6, rev6_features as _F6
+_C6 = _J6.C
+NOMINAL = {"A": {2: float(_J6.deltas("propeller", _C6.arm_p(_C6.P, 0))[2]), **{j: -12.0 for j in range(3, 10)}},
+           "B": {0: 0.0, 1: float(_J6.deltas("propeller", _C6.arm_p(_C6.P, 1))[1]), **{j: -12.0 for j in range(2, 7)}}}
 BLADE = {"A": list(range(2, 10)), "B": list(range(1, 7))}              # segment indices that form the blade
 ARMS = {"A": (0, 2), "B": (1, 3)}
 # CAD blade radii and rotor planes [repo rev5/changes_for_others.md F1]
-RADII = {"A": (0.1027, 0.3615, -0.07915), "B": (0.1323, 0.3253, -0.02355)}     # r0, R, mean z of the blade (m)
+def _radii():
+    """blade inner / outer radius from the mast axis and mean z of the blade [CAD rev 6, posed solids, hypot(x, y) so that the sweep of the canted blade counts]"""
+    import numpy as _np
+    out = {}
+    for gi, g in enumerate("AB"):
+        Pa = _C6.arm_p(_C6.P, gi); segs = _J6.build_group(Pa)[0]; Ms = _J6.poses("propeller", Pa); npf = _J6.EXIT_J[g]
+        V = _np.concatenate([_C6.verts(segs[i].transform(Ms[i][:3])) for i in range(npf, Pa["n_seg"])])
+        rr = _np.hypot(V[:, 0], V[:, 1]); out[g] = (float(rr.min()) / 1e3, float(rr.max()) / 1e3, 0.5 * float(V[:, 2].min() + V[:, 2].max()) / 1e3)
+    return out
+RADII = _radii()      # r0, R, mean z of the blade (m)
 
 
 def plan_polar():
@@ -35,7 +50,16 @@ def plan_polar():
 
 
 class AeroMJ:
-    def __init__(self, m, incidence_deg=18.0, kappa=0.7, n_sub=2, polar=None, kmin=0.55, enable_ground=True):
+    def __init__(self, m, incidence_deg=-1.0, kappa=0.7, n_sub=2, polar=None, kmin=0.55, enable_ground=True, true_frames=None, inc_offset_deg=0.0, inflow="dynamic", inc_offset_rotor=None):
+        # stage 6 (physics campaign on rev 6): incidence_deg < 0 (the default now) = CAD frames of rev 6 (16.0 deg from the canted exit hinges); 0..30 = flight-study fixed pitch on a horizontal chord.
+        # inc_offset_deg: extra incidence about the span on top of either (aero sensitivity runs).  inflow: "dynamic" (annular momentum with first-order lag, default), "static" (no lag), "none" (no induced velocity at all: an upper bound on thrust, not a physical model).
+        self.true_frames = (incidence_deg is None or incidence_deg < 0) if true_frames is None else true_frames      # rev 6: incidence_deg < 0 (or None) = use the CAD frames
+        if incidence_deg is None or incidence_deg < 0: incidence_deg = 0.0
+        incidence_deg = incidence_deg + inc_offset_deg
+        self.inflow = inflow
+        self.inc_rot = {g: math.radians((inc_offset_rotor or {}).get(g, 0.0)) for g in "AB"}      # extra incidence per rotor (design study: balance the spin momentum of the two rotors)
+        def _zero(*a): a[-1][:] = 0.0                                     # aero._solve_rings(..., v_out): v_out[:] = 0.  The module function is replaced in this process only.
+        aero._solve_rings = _zero if inflow == "none" else _SOLVE_ORIG
         self.m = m; self.kappa = kappa; self.kmin = kmin; self.incidence = math.radians(incidence_deg); self.ground = enable_ground
         polar = polar or plan_polar()
         self.rot = {}
@@ -75,7 +99,11 @@ class AeroMJ:
                     prv = d.xpos[bodies[si - 1]] if si > 0 else None
                     span = (nxt - p) if nxt is not None else (p - prv)
                     span = span / np.linalg.norm(span)
-                    chord = np.cross([0, 0, 1.0], span); chord /= np.linalg.norm(chord)
+                    Rb0 = d.xmat[b].reshape(3, 3)
+                    if self.true_frames:        # rev 6: the chord is the segment's own lateral axis (it carries the canted-hinge incidence); no incidence is added
+                        chord = Rb0[:, 1] - (Rb0[:, 1] @ span) * span; chord /= np.linalg.norm(chord)
+                    else:
+                        chord = np.cross([0, 0, 1.0], span); chord /= np.linalg.norm(chord)
                     nrm = np.cross(span, chord)
                     Rw = np.stack([span, chord, nrm], axis=1)
                     Rb = d.xmat[b].reshape(3, 3)
@@ -86,7 +114,7 @@ class AeroMJ:
 
     def frames(self, d, g):
         pos = []; Rm = []; vel = []; om = []
-        inc = self.incidence; le = self.rot[g].le_sign
+        inc = self.incidence + self.inc_rot[g]; le = self.rot[g].le_sign
         c, s = math.cos(inc * le), math.sin(inc * le)
         Rx = np.array([[1.0, 0, 0], [0, c, -s], [0, s, c]])
         v6 = np.zeros(6)
@@ -114,7 +142,7 @@ class AeroMJ:
             hub_vel = v6[3:] + np.cross(v6[:3], hub - d.xipos[self.bF])
             pos, Rm, vel, om = self.frames(d, g)
             zg = (hub[2] - z_floor) if self.ground else None
-            o = aero.segment_forces(rot, pos, Rm, vel, om, hub, a_hat, hub_vel, wind, w_ring if g == "A" else None, v_state=self.v_state[g], dt=dt,
+            o = aero.segment_forces(rot, pos, Rm, vel, om, hub, a_hat, hub_vel, wind, w_ring if g == "A" else None, v_state=self.v_state[g], dt=(dt if self.inflow == "dynamic" else None),
                                     z_ground=zg, kmin=self.kmin)
             self.v_state[g] = o["v_ring"]
             if g == "B": w_ring = aero.coax_wake(self.rot["B"], o["v_ring"], self.rot["A"], self.kappa)

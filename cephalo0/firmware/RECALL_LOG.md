@@ -1,14 +1,38 @@
 # RECALL_LOG.md
 
-Every place where Cephalo-0 firmware relies on something I remembered instead of reading it from the repo or a datasheet.
-No datasheet, reference manual, SDK header or web page was read in this session. Everything here is [recall].
+Every place where Cephalo-0 firmware relies on something remembered instead of read from the repo or a datasheet.
+
+Firmware 0.1 (stage 5) was written with no datasheet, reference manual, SDK header or web page: everything below was [recall]. Firmware 0.2 (2026-12-06) read public files that were reachable from the build
+environment: the ST CMSIS device headers, ST HAL and LL driver sources, ST's `STM32_open_pin_data`, and a few web pages and open-source drivers found by search (all through `raw.githubusercontent.com` or search results;
+`st.com` and other documentation hosts were blocked, so NO datasheet or reference manual PDF was read). Those facts are tagged [web]. A [web] fact is a public file or page, still not the part on the bench.
+The ST files are fetched by `tools/fetch_vendor.sh` into `vendor/` (not committed except `SHA256SUMS`); the register headers under `targets/stm32/regs/` are generated from them by `tools/gen_regs.py` and
+`gen_regs.py --check` proves that the committed headers are what the generator makes from those files.
 A recall item is not a fact. Each one has a status:
 
 - CHECKED BY TEST: a test would fail if the recalled value were self-inconsistent. This does NOT prove it matches the real part.
 - SELF-ONLY: the test uses a model I wrote from the same memory, so it proves the code agrees with itself and nothing more.
 - OPEN: nothing in this folder checks it. It is the first thing to confirm on the bench or in the datasheet.
+- WEB: read in a public file or page (the source is named). Never a bench measurement.
 
 Paths are relative to `/home/user/cephalo-1/cephalo0/firmware`.
+
+## 0. What firmware 0.2 moved out of [recall] (and what it did not)
+
+| Item | Was | Now | Source and what stays open |
+|---|---|---|---|
+| A7 SCS0009 position scale | recall: 1024 over about 300 deg, conflicts with the repo (4096 per turn) | WEB for the 1024 / 300 deg / big-endian figures; the conflict with `rev5/arms_actuators.json` stays | public Feetech SCS documentation found by web search (no file kept). Default of the firmware: `CX_SCS0009_RES_WEB`. OPEN: read the servo (decision D3) |
+| B1 ICM-42688-P registers | recall | WEB: `WHO_AM_I` 0x75 = 0x47, `DEVICE_CONFIG` 0x11 (soft reset 0x01), `PWR_MGMT0` 0x4E, `GYRO_CONFIG0` 0x4F, `ACCEL_CONFIG0` 0x50 (reset value 0x06 = 1 kHz), `TEMP_DATA1` 0x1D | open-source driver and a vendor-partner driver guide found by search. Still recall: the ODR table above the reset value, the LSB scales (B2), the start-up delays after reset |
+| B3 IMU never configured | open defect | FIXED in code: `imu_init` resets the chip and turns gyro and accel on. SELF-ONLY (the mock keeps a register file; zeros are returned until `PWR_MGMT0` is written) | |
+| PMW3901 flow sensor registers (new) | n/a | WEB: `Product_ID` 0x00 = 0x49, `Inverse_Product_ID` 0x5F = 0xB6, `Power_Up_Reset` 0x3A (write 0x5A), `Motion_Burst` 0x16, `Delta_X_L` 0x03, write = address OR 0x80 | open-source drivers. NOT included: the vendor start-up register table (about 60 writes) and the inter-read delays. The flow axes, the field of view constant and the quality threshold are [assumed] |
+| VL53L1X range sensor (new) | n/a | RECALL: address 0x29, 16-bit register index, ready flag in `GPIO__TIO_HV_STATUS`, polarity [assumed] | no web source was reached. NOT included: the vendor default-configuration block (about 90 registers) |
+| C1 flash and RAM sizes | recall | WEB: G474 SRAM1 up to 80 KB + SRAM2 16 KB (+ 32 KB CCM), G031 8 KB, G071 `SRAM_SIZE_MAX` 32 KB in the CMSIS header | CMSIS device headers. DISCREPANCY: the linker script of the G071 uses 36 KB (recall); the header names 32 KB (the 36 KB part probably has a 4 KB region without parity). Used RAM is 2.9 KB: no consequence today |
+| C2 flash page size | recall 2 KB | WEB: `FLASH_PAGE_SIZE` 0x800 (2 KB) for G0 and for the G4 in dual-bank mode; `FLASH_PAGE_SIZE_128_BITS` 0x1000 (4 KB) for the G4 parts in single-bank mode (DBANK = 0) | HAL headers. OPEN: which mode the G474VET6 on the board runs in (option byte) |
+| C3 peripheral bases, offsets, bit positions | recall | WEB (generated): every register header is generated from the CMSIS device header; the generator checks the 154 pin functions of `hw_interface.json` against the pin data | `targets/stm32/regs/*.h`, `tools/gen_regs.py --check` |
+| C4 clock tree | recall, not written | WEB: PLL limits, flash wait states (170 MHz: 4 wait states), boost mode above 150 MHz, HPRE /2 intermediate step above 80 MHz (ST LL utils) | the register model enforces them; the driver follows ST's own sequence |
+| C7 ESC loop from the injected ADC interrupt | not written | written (`main_esc.c`: injected end of conversion, TIM1 TRGO2) | UNTESTED ON SILICON. The trigger point inside the PWM period and the sample time are [assumed] |
+| AF numbers (pin to peripheral) | recall | WEB: ST open pin data `af_*.xml` | every pin function of `hw_interface.json` exists on the named pin (154 of 154) |
+| FDCAN message RAM layout, ADC and FDCAN init sequences, TIM1 dead-time encoding, flash programming rules, the ADEN quirk (ADEN set within 4 ADC clocks after ADCAL is dropped: keep setting it, `hal_g4_adc.c` line 3483) | recall | WEB: ST HAL sources | the register model models each as a rule and counts violations |
+| NOT moved | | still [recall] or [assumed] | AS5047P SPI protocol and the 14 bit angle (`angle14` per electrical turn), I2C timing equations, FDCAN transmitter delay compensation (TDCO) rule, ESC ADC trigger point and sample time, dead time 500 ns, HSE 8 MHz, USART driver-enable timing, pin electrical items (pulls, polarity of FAULT_N, PARK_x), servo pulse widths for the park lock, BQ76952 map (B5), barometer compensation (B4), PA11/PA12 remap default of the G031 |
 
 ## A. Feetech STS / SCS servo protocol
 
@@ -73,3 +97,19 @@ Paths are relative to `/home/user/cephalo-1/cephalo0/firmware`.
 |---|---|---|
 | F1 | "Motor-off park catch below 4 rad/s (A) and 2 rad/s (B)" is read from the repo (`body_spec.json`), not recalled. | tagged [repo] in `cx_sys.c` |
 | F2 | Flight FSM thresholds, ESC torque limits, R and L of the motor, friction, lock patterns and servo ids are tagged [assumed], not recall. They are listed in the document, section 13, because an assumed number is a different kind of risk. | |
+
+## G. Added by firmware 0.2
+
+| # | What | Where | Status |
+|---|---|---|---|
+| G1 | Feetech STS ACC write: one 7-byte write at register 41 (acc, goal, time, speed), like `WritePosEx` of the vendor SDK | `ft_build_goal_acc`, `src/cx_rotor.c` | RECALL, SELF-ONLY (the stub servo accepts it). The SCS series has no ACC register: the firmware uses the 6-byte goal write for it |
+| G2 | Feetech register scaling used by the generator: speed in counts/s, ACC in 100 counts/s2, torque in permille | `tools/gen_sequences.py` | RECALL. OPEN |
+| G3 | Servo ids (winch 1, crank 2, selector 3 per arm bus) and homes (crank 2400, winch 300, selector 256 counts) | `seq_tables_gen.h` | [assumed]: the real homes come from assembly and a bench calibration |
+| G4 | Servo load units (8 permille per count in the status block), temperature limit 70 C | `src/cx_rotor.c`, `SQ_LIM_SERVO_TEMP_C` | RECALL / [assumed] |
+| G5 | Hobby servo pulses for park lock B: 2000 us retract, 1000 us extend, 50 Hz; `EN_LOCKB` off one second after an extend | `src/cx_flight.c` | [assumed] |
+| G6 | Park solenoid held continuously (`EN_SOL`) | `src/cx_flight.c` | [assumed]; hold current unknown (hw_interface_changes.json D2) |
+| G7 | The CG-trim estimator (rate and limit) | `ctrl_params.trim_rate`, `trim_max` | [assumed]; off by default |
+| G8 | ESC park defaults: torque 0.47 N m, cut 0.15 deg, creep 0.3 rad/s | `esc_default_cfg`, `cx_sys.c` | cut and creep equal the plant's `seq.park`; the torque is [assumed] (the plant caps at 1.0 N m) |
+| G9 | I2C TIMINGR is computed (`hw_i2c_timing`, `hw_calc.c`) from the I2C specification minimum times (100 kHz, 400 kHz) with the prescaler, SCLDEL, SDADEL, SCLH, SCLL equations of the reference manual and of ST's timing tool, from memory; kernel clock = PCLK1 (selection value read in the HAL header, [web]) | `targets/stm32/hw/hw_calc.c`, `hw_i2c.c` | RECALL (the equations and the spec times). The model only checks that TIMINGR is written with PE = 0. OPEN: scope the bus |
+| G10 | FDCAN bit timing: 85 MHz kernel clock, 1 Mbit/s nominal exact, data phase 21 time quanta = 4.048 Mbit/s (+1.19 percent), 5 Mbit/s exact | `hw_fdcan.c` | [calc] from ST's clock tree; HSE 8 MHz [assumed] |
+| G11 | The G071 and G031 boards run from HSI16 through the PLL at 64 MHz (no crystal is named for them in `hw_interface.json`); the USART baud rates (ring 1 Mbit/s, servo buses) inherit the HSI accuracy, about 1 percent [recall], which a 1 Mbit/s asynchronous link tolerates only with little margin | `hw_clock.c`, `hw_usart.c` | RECALL. OPEN: measure the baud error; if it is too large, use a crystal or the HSI trim |

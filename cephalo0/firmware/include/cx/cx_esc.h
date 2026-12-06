@@ -19,8 +19,10 @@ typedef struct {
   float park_cut_deg, park_torque, park_offset_deg;
   float omega_slew, brake_decel;                   /* rad/s^2 */
   float loop_hz;                                   /* 10000 or 20000 */
+  bool fast_in_isr;                                /* target: esc_task_fast is called from the injected-ADC interrupt (main_esc.c), so the cooperative table skips it; false on the host */
   uint32_t cmd_timeout_us;                         /* 20 ms [repo hw_interface.json esc_can_frames watchdog] */
   uint8_t node;
+  bool winding_ntc;                                /* D1: a winding NTC is wired to the ADC channel CX_ADC_ESC_NTC_WINDING.  false (default): the channel is never read and the winding temperature is reported as unknown (25 C, no derate, no abort).  hw_interface.json has no pin for it: see hw_interface_changes.json */
 } esc_cfg;
 
 typedef struct {

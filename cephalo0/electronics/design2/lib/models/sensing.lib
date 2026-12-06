@@ -1,0 +1,23 @@
+* sensing.lib : current-sense amplifier (behavioral), ADC sampling model.
+
+* CSA : current-sense amplifier.  out = clamp(VBIAS + GAIN*(inp - inn + VOS), 0.05, vcc-0.05), then one pole at BW.
+*       Common-mode range and CMRR are not modeled.  Closed form: DC gain GAIN, time constant 1/(2*pi*BW).
+.subckt CSA inp inn out vcc gnd PARAMS: GAIN=20 BW=300k VOS=0 VBIAS=1.65
+Bid o1 gnd V = max(0.05,min(V(vcc,gnd)-0.05,({VBIAS})+({GAIN})*(V(inp,inn)+({VOS}))))
+Rbw o1 o2 1k
+Cbw o2 gnd {1/(6.2831853*BW*1k)}
+Bbuf out gnd V = V(o2,gnd)
+Rin1 inp gnd 1e8
+Rin2 inn gnd 1e8
+.ends CSA
+
+* ADC_SAR : sampling front end + quantizer.  samp > 0.5 -> sampling switch closed (RSW into CS), the code output
+*           follows the held voltage: code = floor(v(cs)/VREF*2^BITS) clamped to 0..2^BITS-1.  Conversion time is not
+*           modeled (code is valid whenever samp is low); read it with the firmware's own timing.
+.subckt ADC_SAR in samp code gnd PARAMS: VREF=3.3 BITS=12 RSW=1k CS=5p
+.model SWADC SW(Vt=0.5 Vh=0.05 Ron={RSW} Roff=1e10)
+Ssh in cs samp gnd SWADC
+Ccs cs gnd {CS}
+Rcs cs gnd 1e12
+Bcode code gnd V = max(0,min(pow(2,({BITS}))-1,floor(V(cs,gnd)/({VREF})*pow(2,({BITS})))))
+.ends ADC_SAR

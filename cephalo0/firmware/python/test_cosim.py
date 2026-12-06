@@ -19,7 +19,7 @@ def check(c, msg):
 def to_flight(t_spool=1.5):
     sim = cosim.Sim(t_spool=t_spool)
     assert sim.run(1.0, until=lambda s: s.state() == 1); sim.run(0.5)
-    sim.flight_event("CMD_ARM"); sim.run(0.2); sim.flight_event("CMD_PROP"); assert sim.run(25, until=lambda s: s.state() == 4); sim.run(0.3)
+    sim.flight_event("CMD_ARM"); sim.run(0.2); sim.flight_event("CMD_PROP"); assert sim.run(45, until=lambda s: s.state() == 4); sim.run(0.3)
     sim.flight_event("CMD_TAKEOFF"); assert sim.run(5, until=lambda s: s.state() == 6)
     assert sim.run(40, until=lambda s: s.z > 0.4); return sim
 

@@ -4,6 +4,14 @@
 #pragma once
 #include "cx_hal.h"
 
+/* D3: position scale of the SCS0009 (the small selector servo).  The repo file rev5/arms_actuators.json gives 0.0879 deg per count (4096 per turn, like the STS series); the public Feetech SCS0009
+   documentation found by web search gives 1024 steps over about 300 deg (0.293 deg per step) and big-endian words [web, see RECALL_LOG.md].  Both values sit behind this ONE constant.  The sequences and the model table
+   use CX_SCS0009_RES.  Default WEB: it is the number of the manufacturer's documentation; switch to _REPO with -DCX_SCS0009_RES=0 if the bench shows the repo value. */
+#define CX_SCS0009_RES_REPO 0
+#define CX_SCS0009_RES_WEB 1
+#ifndef CX_SCS0009_RES
+#define CX_SCS0009_RES CX_SCS0009_RES_WEB
+#endif
 #define FT_MAX_PARAMS 32
 enum { FT_INSTR_PING = 0x01, FT_INSTR_READ = 0x02, FT_INSTR_WRITE = 0x03, FT_INSTR_REG_WRITE = 0x04, FT_INSTR_ACTION = 0x05, FT_INSTR_SYNC_READ = 0x82, FT_INSTR_SYNC_WRITE = 0x83 };
 /* status packet error flags [recall] */
@@ -28,6 +36,7 @@ size_t ft_build(uint8_t *out, size_t cap, uint8_t id, uint8_t instr, const uint8
 size_t ft_build_read(uint8_t *out, size_t cap, uint8_t id, uint8_t addr, uint8_t n);
 size_t ft_build_write(uint8_t *out, size_t cap, uint8_t id, uint8_t addr, const uint8_t *data, uint8_t n);
 size_t ft_build_goal(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint16_t pos, uint16_t time_ms, uint16_t speed);   /* write 6 bytes at GOAL_POS */
+size_t ft_build_goal_acc(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint8_t acc, uint16_t pos, uint16_t time_ms, uint16_t speed);   /* write 7 bytes at ACC: acc, pos, time, speed (STS series; one packet like WritePosEx of the vendor SDK [recall]) */
 size_t ft_build_torque_enable(uint8_t *out, size_t cap, uint8_t id, bool on);
 size_t ft_build_torque_limit(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint16_t limit_permille);
 /* sync write of the same register block to several servos: ids[k] gets data + k*datalen */

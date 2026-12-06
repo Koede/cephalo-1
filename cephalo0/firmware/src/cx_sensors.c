@@ -2,14 +2,25 @@
 #include "cx/cx_sensors.h"
 #include "cx/cx_crc.h"
 
-bool imu_init(hal_t *h) {
-  uint8_t tx[2] = { 0x80u | 0x75u, 0 }, rx[2];
-  if (!hal_spi_xfer(h, CX_SPI_FC_IMU1, tx, rx, 2)) return false;
-  return rx[1] == 0x47u;                                                  /* WHO_AM_I of the ICM-42688-P [recall] */
+static bool imu_wr(hal_t *h, uint8_t dev, uint8_t reg, uint8_t v) { uint8_t tx[2] = { (uint8_t)(reg & 0x7Fu), v }, rx[2]; return hal_spi_xfer(h, dev, tx, rx, 2); }
+static bool imu_rd(hal_t *h, uint8_t dev, uint8_t reg, uint8_t *v) { uint8_t tx[2] = { (uint8_t)(0x80u | reg), 0 }, rx[2]; if (!hal_spi_xfer(h, dev, tx, rx, 2)) return false; *v = rx[1]; return true; }
+bool imu_init_dev(hal_t *h, uint8_t dev, uint8_t odr_code) {
+  uint8_t id = 0, v = 0;
+  if (!imu_rd(h, dev, IMU_REG_WHO_AM_I, &id) || id != 0x47u) return false;                       /* WHO_AM_I of the ICM-42688-P [web] */
+  if (!imu_wr(h, dev, IMU_REG_DEVICE_CONFIG, 0x01u)) return false;                               /* soft reset [web: ARK driver guide] */
+  hal_delay_us(h, 1000u);                                                                       /* [recall] 1 ms after the reset */
+  if (!imu_wr(h, dev, IMU_REG_PWR_MGMT0, 0x0Fu)) return false;                                  /* gyro and accel low noise [recall: bits 3:2 and 1:0 = 11] */
+  hal_delay_us(h, 300u);                                                                        /* [recall] no register write within 200 us of PWR_MGMT0 */
+  if (!imu_wr(h, dev, IMU_REG_GYRO_CONFIG0, (uint8_t)(odr_code & 0x0Fu))) return false;         /* FS_SEL 0 = +-2000 dps [recall], ODR code in bits 3:0 */
+  if (!imu_wr(h, dev, IMU_REG_ACCEL_CONFIG0, (uint8_t)(odr_code & 0x0Fu))) return false;        /* FS_SEL 0 = +-16 g [recall] */
+  if (!imu_rd(h, dev, IMU_REG_PWR_MGMT0, &v) || (v & 0x0Fu) != 0x0Fu) return false;             /* read back */
+  if (!imu_rd(h, dev, IMU_REG_GYRO_CONFIG0, &v) || (v & 0xEFu) != (odr_code & 0x0Fu)) return false;
+  return true;
 }
-bool imu_read(hal_t *h, imu_sample *s) {
-  uint8_t tx[15] = {0}, rx[15]; tx[0] = 0x80u | 0x1Du;
-  if (!hal_spi_xfer(h, CX_SPI_FC_IMU1, tx, rx, 15)) return false;
+bool imu_init(hal_t *h) { return imu_init_dev(h, CX_SPI_FC_IMU1, 4u); }
+bool imu_read_dev(hal_t *h, uint8_t dev, imu_sample *s) {
+  uint8_t tx[15] = {0}, rx[15]; tx[0] = 0x80u | IMU_REG_TEMP_DATA1;
+  if (!hal_spi_xfer(h, dev, tx, rx, 15)) return false;
   s->temp_c = 25.0f + (float)(int16_t)(((uint16_t)rx[1] << 8) | rx[2]) / 132.48f;
   for (int i = 0; i < 3; ++i) {
     s->acc[i] = (float)(int16_t)(((uint16_t)rx[3 + 2 * i] << 8) | rx[4 + 2 * i]) / 2048.0f * 9.80665f;
@@ -17,6 +28,7 @@ bool imu_read(hal_t *h, imu_sample *s) {
   }
   return true;
 }
+bool imu_read(hal_t *h, imu_sample *s) { return imu_read_dev(h, CX_SPI_FC_IMU1, s); }
 bool baro_init(hal_t *h) { uint8_t id = 0; return hal_i2c_read(h, CX_I2C_FC_BARO, 0x76u, 0x00u, &id, 1) && id == 0x50u; }
 bool baro_read(hal_t *h, uint32_t *p, uint32_t *t) {
   uint8_t d[6]; if (!hal_i2c_read(h, CX_I2C_FC_BARO, 0x76u, 0x04u, d, 6)) return false;
@@ -33,14 +45,15 @@ bool bms_read(hal_t *h, float *v, float *a) {
 float fc_vbus(hal_t *h) { return (float)hal_adc_read(h, CXP_FC_ADC_VBUS) * 0.0088623046875f; }
 float fc_iin(hal_t *h) { return ((float)hal_adc_read(h, CXP_FC_ADC_IIN) - 2048.0f) * 0.008056640625f; }
 
-size_t sens_pack(uint8_t *out, size_t cap, const sens_pkt *p) {
-  uint8_t pl[1 + 42]; pl[0] = 0; size_t k = 1;
+size_t sens_payload(uint8_t *pl, uint8_t seq, const sens_pkt *p) {
+  pl[0] = seq; size_t k = 1;
   for (int i = 0; i < 3; ++i) { cx_put_f32(pl + k, p->gyro[i]); k += 4; }
   for (int i = 0; i < 3; ++i) { cx_put_f32(pl + k, p->acc[i]); k += 4; }
   cx_put_f32(pl + k, p->flow[0]); k += 4; cx_put_f32(pl + k, p->flow[1]); k += 4;
   pl[k++] = p->quality; cx_put_f32(pl + k, p->range); k += 4; pl[k++] = p->valid; cx_put_u32(pl + k, p->t_us); k += 4;
-  return ring_encode(out, cap, RING_ADDR_SENSOR, RING_CMD_SENSOR_STREAM, pl, (uint8_t)k);
+  return k;
 }
+size_t sens_pack(uint8_t *out, size_t cap, const sens_pkt *p) { uint8_t pl[SENS_PAYLOAD_LEN]; const size_t k = sens_payload(pl, 0, p); return ring_encode(out, cap, RING_ADDR_SENSOR, RING_CMD_SENSOR_STREAM, pl, (uint8_t)k); }
 void sens_rx_init(sens_rx *s, hal_t *h, uint8_t uart) { memset(s, 0, sizeof *s); s->h = h; s->uart = uart; ring_parser_init(&s->p); hal_uart_open(h, uart, 1000000u, CX_UART_DE_SOFT); }
 void sens_rx_poll(sens_rx *s) {
   uint8_t b; const uint32_t now = hal_time_us(s->h);

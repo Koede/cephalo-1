@@ -2,23 +2,52 @@
 #include "cx/cx_math.h"
 #include <string.h>
 
-void ctrl_params_v1(ctrl_params *p) {
-  memset(p, 0, sizeof *p);
-  p->g = 9.81f; p->m_slide = 0.44f; p->d_max = 0.030f; p->om_a0 = 165.63f; p->om_b0 = 188.91f; p->om_max = 215.0f; p->om_min = 0.0f;
-  p->mix01 = -10.590f; p->mix11 = 17.8004f;
-  p->obs_l[0] = 11.3399f; p->obs_l[1] = 18.2824f; p->obs_l[2] = -22.5466f; p->kd = 0.109f; p->obs_z_l[0] = 6.0f; p->obs_z_l[1] = 9.0f;
-  p->kp_pos = 0.822f; p->v_pos_max = 0.4f; p->kv = 0.763f; p->kiv = 0.219f;
-  p->tilt_max = 6.0f * (CX_PI_F / 180.0f); p->iv_max = 3.0f * (CX_PI_F / 180.0f);
-  p->kth = 0.931f; p->kith = 0.198f; p->tilt_int_fast = 1.2f; p->kq = 0.153f; p->int_th_max = 0.06f;
-  p->kz = 1.8f; p->kvz = 2.6f; p->kiz = 1.2f; p->az_max = 3.0f; p->iz_max = 0.30f * 9.81f; p->vz_max = 1.0f;
-  p->kpsi = 2.0f; p->r_max = 1.0f; p->kr = 0.12f; p->kir = 0.25f; p->nz_max = 0.35f; p->int_r_max = 0.1f;
-  p->cal_t = 1.0f; p->t_spool = 7.0f; p->sc_spool = 0.88f; p->lift_rate = 0.02f; p->lift_detect = 0.03f; p->z_ramp = 0.25f; p->land_rate = 0.30f;
-  p->land_target = -0.15f; p->z_min_cmd = 0.20f; p->near_enter = 0.12f; p->near_exit = 0.15f; p->land_cut_range = 0.08f; p->land_cut_time = 0.15f; p->dt = 0.002f;
+const ctrl_gain_row CTRL_GAINS[CTRL_GAINS_COUNT] = {
+  { "ref", 0.25f, 0.10f },            /* flight2/controller.py GAINS: kith 0.25 N m/(rad s), kiv 0.1 1/s^2 */
+  { "integ", 0.50f, 0.20f },          /* S4 gain sweep out/S4_cg_gain_sweep.json: 2 mm CG error 1.03 / 0.47 m rms -> 0.59 / 0.36 m rms; not run through take-off, tap, draught, landing */
+};
+
+void ctrl_params_set_masses(ctrl_params *p, float m_total, float m_slide_x, float m_slide_y) {
+  p->m_total = m_total; p->m_slide_x = m_slide_x; p->m_slide_y = m_slide_y;
+  p->kcg_x = m_slide_x / m_total; p->kcg_y = m_slide_y / m_total;      /* the stage mass over the vehicle mass: CG shift per metre of slide */
 }
-void ctrl_params_flight(ctrl_params *p) {
-  ctrl_params_v1(p);
-  p->om_a0 = 173.68f; p->om_b0 = 198.97f;       /* [repo body2/body_spec.json rotors.A/B hover_rad_s] */
-  p->az_max = 1.8f;                              /* [repo power note: climb limit at the 2060 rpm limit] */
+void ctrl_params_ref(ctrl_params *p) {
+  memset(p, 0, sizeof *p);
+  p->g = 9.81f; p->cg_max = 0.0045f; p->slide_arm = 0.040f; p->servo_max = 0.86552f;
+  /* [repo body2/body_spec.json steering x_slides_mass_g 695.2, y_slides_mass_g 605.7; flight2/identified.json stageX/Y_mass_kg 0.69519 / 0.60569; mass 5.26 kg].
+     The reference file rounds the quotients to 0.13217 and 0.11515; the quotient of the masses is used here and tests/test_ctrl.c checks the difference. */
+  ctrl_params_set_masses(p, 5.26f, 0.69519f, 0.60569f);
+  p->om_a0 = 170.18f; p->om_b0 = 196.63f; p->om_max = 215.0f; p->om_min = 0.0f;
+  p->mix01 = -10.3745f; p->mix11 = 17.4483f;
+  p->obs_l[0] = 11.3399f; p->obs_l[1] = 18.2824f; p->obs_l[2] = -22.5466f; p->kd = 0.109f; p->obs_z_l[0] = 6.0f; p->obs_z_l[1] = 9.0f;
+  p->kp_pos = 0.4f; p->v_pos_max = 0.4f; p->kv = 0.4f; p->kiv = CTRL_GAINS[CTRL_GAINS_REF].kiv;
+  p->tilt_max = 6.0f * (CX_PI_F / 180.0f); p->iv_max = 3.0f * (CX_PI_F / 180.0f);
+  p->kth = 0.8f; p->kith = CTRL_GAINS[CTRL_GAINS_REF].kith; p->tilt_int_fast = 1.06f; p->kq = 0.12f; p->int_th_max = 0.06f;
+  p->kz = 1.8f; p->kvz = 2.6f; p->kiz = 1.2f; p->az_max = 3.0f; p->iz_max = 0.30f * 9.81f; p->vz_max = 1.0f;
+  p->kpsi = 1.0f; p->r_max = 1.0f; p->kr = 0.05f; p->kir = 0.10f; p->nz_max = 0.50f; p->int_r_max = 0.14f;
+  p->cal_t = 1.0f; p->t_spool = 7.0f; p->sc_spool = 0.88f; p->sc_start = 0.12f; p->lift_rate = 0.02f; p->lift_detect = 0.03f; p->z_ramp = 0.25f; p->land_rate = 0.30f;
+  p->land_target = -0.15f; p->z_min_cmd = 0.20f; p->near_enter = 0.12f; p->near_exit = 0.15f; p->land_cut_range = 0.08f; p->land_cut_time = 0.15f; p->dt = 0.002f;
+  p->trim_rate = 0.0f; p->trim_max = 0.003f;
+}
+void ctrl_params_set(ctrl_params *p, int row) {
+  ctrl_params_ref(p);
+  if (row < 0 || row >= CTRL_GAINS_COUNT) row = CTRL_GAINS_REF;
+  p->kith = CTRL_GAINS[row].kith; p->kiv = CTRL_GAINS[row].kiv;
+}
+void ctrl_params_flight(ctrl_params *p) { ctrl_params_set(p, CTRL_GAINS_REF); }
+
+static float floorf_i(float x) { const int32_t i = (int32_t)x; return (float)(((float)i > x) ? i - 1 : i); }
+
+void ctrl_calibrate(ctrl_state *s, const float gm[3], const float am[3], float g) {
+  s->b[0] = gm[1]; s->b[1] = -gm[0]; s->gyro_bias_r = gm[2];
+  s->th[0] = -am[0] / g; s->th[1] = -am[1] / g; s->cal_done = 1;
+}
+void ctrl_set_trim(ctrl_state *s, float tx, float ty) { s->trim[0] = tx; s->trim[1] = ty; }
+void ctrl_stage_angles(const ctrl_params *p, float cg_x, float cg_y, float *ax, float *ay) {
+  const float r2 = 1.41421356f;
+  const float sx = (cg_x + cg_y) / (r2 * p->kcg_x), sy = (-cg_x + cg_y) / (r2 * p->kcg_y);      /* slide of stage X and Y, m */
+  *ax = cx_clampf(cx_asinf(cx_clampf(sx / p->slide_arm, -0.7f, 0.7f)), -p->servo_max, p->servo_max);
+  *ay = cx_clampf(cx_asinf(cx_clampf(sy / p->slide_arm, -0.7f, 0.7f)), -p->servo_max, p->servo_max);
 }
 
 void ctrl_init(ctrl_state *s) {
@@ -32,7 +61,7 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
   if (s->n_mode == 0 && s->t_mode > 0.0f) s->n_mode = (uint32_t)(s->t_mode / dt + 0.5f);
   const float pr = in->gyro[0], qr = in->gyro[1], rr = in->gyro[2];
   /* 0. floor calibration */
-  if (s->mode == CTRL_SPOOL && s->t_mode < p->cal_t) {
+  if (s->mode == CTRL_SPOOL && s->t_mode < p->cal_t && !s->cal_done) {
     s->cal_n++;
     s->cal_g[0] += pr; s->cal_g[1] += qr; s->cal_g[2] += rr;
     s->cal_a[0] += in->accel[0]; s->cal_a[1] += in->accel[1];
@@ -78,14 +107,22 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
     } else { th_cmd = 0.0f; s->iv[i] = 0.0f; }
     const float eth = th_cmd - s->th[i];
     const float n_cmd = p->kth * eth + s->ith[i] - p->kq * rates[i];
-    const float d = n_cmd / (p->m_slide * G);
-    const float d_sat = cx_clampf(d, -p->d_max, p->d_max);
+    /* CG shift (m) that gives that gravity moment: the thrust line is fixed to the body, torque = weight x shift.  trim: learned static CG compensation (0 unless enabled) */
+    const float d = n_cmd / (p->m_total * G) + s->trim[i];
+    const float d_sat = cx_clampf(d, -p->cg_max, p->cg_max);
     if (d == d_sat || (d - d_sat) * eth < 0.0f) {
       const float ki = !flying ? p->tilt_int_fast : p->kith;
       s->ith[i] = cx_clampf(s->ith[i] + ki * eth * dt, -p->int_th_max, p->int_th_max);
     } else s->sat_flag = 1;
     float dsat = d_sat;
     if (s->mode == CTRL_LANDED) { dsat = 0.0f; s->ith[i] = 0.0f; }
+    else if (p->trim_rate > 0.0f && s->mode == CTRL_FLY && flying && d == d_sat) {
+      /* CG-trim estimator: move the content of the attitude integrator into the static trim at trim_rate (1/s).  The command d does not change in this step
+         (trim gains what ith loses), so there is no transient; the trim keeps the learned CG error when the integrator is reset and can be stored for the next flight. */
+      const float mv = p->trim_rate * dt * s->ith[i] / (p->m_total * G);
+      const float nt = cx_clampf(s->trim[i] + mv, -p->trim_max, p->trim_max);
+      s->ith[i] -= (nt - s->trim[i]) * (p->m_total * G); s->trim[i] = nt;
+    }
     d_out[i] = dsat;
   }
   /* 3. height */
@@ -96,7 +133,7 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
   s->n_mode++; s->t_mode = (float)s->n_mode * dt;
   float sc = 0.0f, a_cmd = 0.0f;
   if (s->mode == CTRL_SPOOL) {
-    sc = p->sc_spool * cx_clampf((s->t_mode - p->cal_t) / p->t_spool, 0.0f, 1.0f);
+    sc = p->sc_start + (p->sc_spool - p->sc_start) * cx_clampf((s->t_mode - p->cal_t) / p->t_spool, 0.0f, 1.0f);
     if (s->t_mode >= p->cal_t + p->t_spool - 0.25f * dt) { s->mode = CTRL_LIFT; s->t_mode = 0.0f; s->n_mode = 0; s->sc = p->sc_spool; }
     a_cmd = 0.0f;
   } else if (s->mode == CTRL_LIFT) {
@@ -125,7 +162,9 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
   if (s->mode == CTRL_LANDED) sc = 0.0f;
   /* 4. yaw */
   s->psi += (rr - s->gyro_bias_r) * dt;
-  const float r_cmd = cx_clampf(p->kpsi * (in->cmd_psi - s->psi), -p->r_max, p->r_max);
+  float e_psi = in->cmd_psi - s->psi;
+  e_psi -= CX_TWO_PI_F * floorf_i((e_psi + CX_PI_F) / CX_TWO_PI_F);        /* wrap to [-pi, pi): S7 F3 found the unwrapped error took 7 s to unwind two turns */
+  const float r_cmd = cx_clampf(p->kpsi * e_psi, -p->r_max, p->r_max);
   const float er = r_cmd - (rr - s->gyro_bias_r);
   s->ir = cx_clampf(s->ir + p->kir * er * dt, -p->int_r_max, p->int_r_max);
   float n_z = cx_clampf(p->kr * er + s->ir, -p->nz_max, p->nz_max);

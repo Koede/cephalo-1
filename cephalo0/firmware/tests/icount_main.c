@@ -65,6 +65,20 @@ int main(void) {
   report("flight_task_comm (idle poll)", flight_task_comm, &g_f, 500, base);
   cxt_exit(0); return 0;
 }
+#elif defined(ICOUNT_SENSOR)
+#include "cx/cx_sboard.h"
+static sboard_t g_sb;
+int main(void) {
+  cxt_qemu_uart_init(); st_start(); cxt_begin("icount_sensor");
+  hal_host_init(&g_sb.hal); g_sb.hal.imu_present = true; g_sb.hal.flow_present = true; g_sb.hal.tof_present = true; g_sb.hal.tof_range_mm = 1000; g_sb.hal.flow_squal = 80; g_sb.hal.imu_acc[2] = 9.80665f;
+  sb_cfg c; sb_default_cfg(&c); sb_init(&g_sb, &c);
+  const uint32_t base = measure(nop_fn, 0, 2000);
+  report("sb_task_link (idle poll)", sb_task_link, &g_sb, 2000, base);
+  report("sb_task_imu (spi read + stream packet)", sb_task_imu, &g_sb, 2000, base);
+  report("sb_task_flow (spi burst read)", sb_task_flow, &g_sb, 2000, base);
+  report("sb_task_range (i2c read)", sb_task_range, &g_sb, 2000, base);
+  cxt_exit(0); return 0;
+}
 #else
 #include "cx/cx_rotor.h"
 static rotor_t g_r;

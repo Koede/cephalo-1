@@ -1,0 +1,14 @@
+P1  take-off from the ground: RANGE_LOSS and FLOW_LOSS must not act in PROP_SPOOL.  On the ground the belly range reads below the 20 mm minimum of the sensor board (r > 0.02 m) and the flow is then invalid too, so the matrix lands the machine 10 ms after CMD_TAKEOFF in every run (cosim C3, traces/diag_takeoff.log).  The rows stay L in PROP_FLY.
+--- a/src/cx_fsm.c	2026-12-06 09:56:18.079284458 +0000
++++ b/src/cx_fsm.c	2026-12-06 09:56:18.094139479 +0000
+@@ -47,8 +47,8 @@
+ /* COMPUTE_LOSS          */ "N    N      N    N     N     N     N   N    N     N    N     N     N    N     N    N",
+ /* FC_TEMP               */ "N    N      H    H     H     L     L   N    N     N    H     H     H    H     N    N",
+ /* SERVO_FAULT           */ "N    N      N    H     N     N     N   N    N     N    H     H     H    H     N    N",
+-/* RANGE_LOSS            */ "N    N      N    N     N     L     L   N    N     N    N     N     N    N     N    N",
+-/* FLOW_LOSS             */ "N    N      N    N     N     L     L   N    N     N    N     N     N    N     N    N",
++/* RANGE_LOSS            */ "N    N      N    N     N     N     L   N    N     N    N     N     N    N     N    N",
++/* FLOW_LOSS             */ "N    N      N    N     N     N     L   N    N     N    N     N     N    N     N    N",
+ /* BARO_FAIL             */ "N    N      N    N     N     N     N   N    N     N    N     N     N    N     N    N",
+ /* KILL_LINE             */ "K    K      K    K     K     K     K   K    K     K    K     K     K    K     K    N",
+ /* WDG_RESET             */ "K    K      K    K     K     K     K   K    K     K    K     K     K    K     K    N",

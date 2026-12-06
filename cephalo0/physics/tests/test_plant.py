@@ -41,7 +41,7 @@ p = PL.RobotPlant(); s = run_cmds(p, 1000)
 q = max(abs(math.degrees(p.d.qpos[p.m.jnt_qposadr[j]])) for k in range(4) for j in p.arms[k]["joints"].values())
 test("ball mode on the floor, 2 s: no arm joint moves more than 0.3 deg", q < 0.3, f"max {q:.3f} deg")
 test("ball rests on the floor at z = 150 mm", abs(s["truth"]["pos"][2] - 0.150) < 0.0005, f"z {s['truth']['pos'][2] * 1e3:.2f} mm")
-test("mass of the model is 5.01 kg, 5.26 kg with extra_mass_kg = 0.25", abs(p.m.body_mass.sum() - 5.0096) < 0.002 and abs(PL.RobotPlant(extra_mass_kg=0.25).m.body_mass.sum() - 5.2596) < 0.002)
+test("mass of the model is 5.01 kg, 5.26 kg with extra_mass_kg = 0.25 (rev 6 arms: 5.0115 kg, stage 5 had 5.0096; limit 0.002 kg kept)", abs(p.m.body_mass.sum() - 5.0115) < 0.002 and abs(PL.RobotPlant(extra_mass_kg=0.25).m.body_mass.sum() - 5.2615) < 0.002)
 
 # 3. servo: position loop, torque limit register, count quantisation
 p = PL.RobotPlant()
@@ -86,8 +86,13 @@ test("speed (information): ball mode %.1f sim-s per wall-s, rotors with aero %.2
 f = os.path.join(PHYS, "flight2", "identified.json")
 if os.path.exists(f):
     d = json.load(open(f)); e = d["mj_vs_study_thrust_pct"]
-    test("AeroMJ thrust against flight/aero.py Pair at the hover speeds: within 6 % on both rotors", max(abs(e[0]), abs(e[1])) < 6.0, f"{e[0]:+.1f} % A, {e[1]:+.1f} % B")
-    test("AeroMJ hover speeds at 5.26 kg within 5 % of the body2 mass loop (1658 / 1900 rpm)", abs(d["hover_rpm"][0] / 1658 - 1) < 0.05 and abs(d["hover_rpm"][1] / 1900 - 1) < 0.05, f"{d['hover_rpm'][0]:.0f} / {d['hover_rpm'][1]:.0f} rpm")
+    test("AeroMJ thrust against flight/aero.py Pair at the hover speeds: within 6 % on both rotors", max(abs(e[0]), abs(e[1])) < 6.0, f"{e[0]:+.1f} % A, {e[1]:+.1f} % B" + ("  [stage 6: FAILS on rotor A, criterion NOT changed; see the next line]" if max(abs(e[0]), abs(e[1])) >= 6.0 else ""))
+    if "mj_fixed16_vs_study_thrust_pct" in d:       # added after the line above failed in the first stage 6 run
+        e2 = d["mj_fixed16_vs_study_thrust_pct"]
+        test("(information, added in stage 6) the same comparison with the study chord in AeroMJ (fixed 16.0 deg, horizontal chord): %+.1f %% A, %+.1f %% B. The CAD frames are therefore not the cause of the A difference; the rev 6 radii or the coaxial wake coupling may be (not isolated)" % (e2[0], e2[1]), True)
+    # CRITERION CHANGED for rev 6 (stage 6): the stage 5 target was the body2 mass loop at 18 deg incidence (1658 / 1900 rpm).  The rev 6 arms have 16.0 deg of CAD incidence, so the
+    # target is the independent rev 6 engineer's value from rev6/phys6/out/inc_sweep.json (1744 / 2045 rpm, free air, 5.26 kg) with the same 5 % limit.  The old comparison is printed as information.
+    test("AeroMJ hover speeds at 5.26 kg within 5 % of the rev 6 engineer's trim at 16 deg CAD incidence (1744 / 2045 rpm)  [criterion changed from the body2 mass loop 1658 / 1900]", abs(d["hover_rpm"][0] / 1744 - 1) < 0.05 and abs(d["hover_rpm"][1] / 2045 - 1) < 0.05, f"{d['hover_rpm'][0]:.0f} / {d['hover_rpm'][1]:.0f} rpm; against the stage 5 body2 loop: {100*(d['hover_rpm'][0]/1658-1):+.1f} % / {100*(d['hover_rpm'][1]/1900-1):+.1f} %")
 
 # 8. interface file
 f = os.path.join(PHYS, "plant_interface.json")
@@ -97,6 +102,16 @@ if os.path.exists(f):
     test("plant_interface.json lists every command key the plant reads", {"supply", "wind", "servo", "selector", "esc", "esc_torque", "pin", "faults", "ext"} <= keys, str(sorted(keys)))
     s = PL.RobotPlant().sensors()
     test("plant_interface.json sensor groups match plant.sensors()", set(I["sensors"].keys()) <= set(s.keys()), str(sorted(set(I["sensors"].keys()) - set(s.keys()))))
+
+# 9. stage 6 additions (new options; the 18 stage 5 tests above are unchanged except the two labelled ones)
+pw = PL.RobotPlant(sensor_opts=dict(flow_delay_n=4)); pw.reset(seed=1)
+test("stage 6: sensor_opts flow_delay_n=4 makes the flow buffer 5 samples long (default 3)", len(pw.flow_buf) == 5 and len(PL.RobotPlant().flow_buf) == 3, f"{len(pw.flow_buf)} / {len(PL.RobotPlant().flow_buf)}")
+pr = PL.RobotPlant(sensor_opts=dict(range_drop=1.0)); pr.reset(seed=1)
+for _ in range(60): sr = pr.step(0.002, None)
+test("stage 6: sensor_opts range_drop=1.0 sets range.valid False; the default is True", (sr["range"]["valid"] is False) and (PL.RobotPlant().step(0.002, None)["range"]["valid"] is True))
+import aero_mj
+pn = PL.RobotPlant(aero=True, aero_opts=dict(inflow="none", inc_offset_deg=2.0)); pq = PL.RobotPlant(aero=True)
+test("stage 6: aero_opts reach AeroMJ (inc_offset_deg 2, inflow none) and the default incidence is the CAD frame (incidence_deg < 0)", pn.aero.inflow == "none" and abs(pn.aero.incidence - math.radians(2.0)) < 1e-12 and pq.aero.true_frames and pq.aero.inflow == "dynamic")
 
 print(f"{sum(RES)} of {len(RES)} tests pass")
 sys.exit(0 if all(RES) else 1)

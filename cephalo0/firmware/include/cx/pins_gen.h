@@ -157,3 +157,31 @@ static const cx_pin_def CX_PINS_RO[CXP_RO_COUNT] = {
   { 'F', 2, CXK_OTHER, "NRST", "NRST" },
 };
 #endif
+
+/* ---- SENSOR: STM32G031K8Ux ---- */
+enum { CXP_SB_IMU2_SCK = 0, CXP_SB_IMU2_MISO = 1, CXP_SB_IMU2_MOSI = 2, CXP_SB_IMU2_CS = 3, CXP_SB_IMU2_INT = 4, CXP_SB_FLOW_SCK = 5, CXP_SB_FLOW_MISO = 6, CXP_SB_FLOW_MOSI = 7, CXP_SB_FLOW_CS = 8, CXP_SB_FLOW_MOTION = 9, CXP_SB_FLOW_RST = 10, CXP_SB_TOF_SCL = 11, CXP_SB_TOF_SDA = 12, CXP_SB_TOF_INT = 13, CXP_SB_TOF_XSHUT = 14, CXP_SB_LINK_TX = 15, CXP_SB_LINK_RX = 16, CXP_SB_LINK_DE = 17, CXP_SB_SWDIO = 18, CXP_SB_SWCLK = 19, CXP_SB_NRST = 20, CXP_SB_COUNT = 21 };
+#ifdef CX_WANT_PIN_TABLES
+static const cx_pin_def CX_PINS_SB[CXP_SB_COUNT] = {
+  { 'A', 5, CXK_SPI, "IMU2_SCK", "SPI1_SCK" },
+  { 'A', 6, CXK_SPI, "IMU2_MISO", "SPI1_MISO" },
+  { 'A', 7, CXK_SPI, "IMU2_MOSI", "SPI1_MOSI" },
+  { 'C', 15, CXK_GPIO_OUT, "IMU2_CS", "GPIO" },
+  { 'A', 8, CXK_GPIO_IN, "IMU2_INT", "GPIO" },
+  { 'B', 8, CXK_SPI, "FLOW_SCK", "SPI2_SCK" },
+  { 'A', 3, CXK_SPI, "FLOW_MISO", "SPI2_MISO" },
+  { 'A', 4, CXK_SPI, "FLOW_MOSI", "SPI2_MOSI" },
+  { 'C', 6, CXK_GPIO_OUT, "FLOW_CS", "GPIO" },
+  { 'B', 2, CXK_GPIO_IN, "FLOW_MOTION", "GPIO" },
+  { 'C', 14, CXK_GPIO_OUT, "FLOW_RST", "GPIO" },
+  { 'B', 6, CXK_I2C, "TOF_SCL", "I2C1_SCL" },
+  { 'B', 9, CXK_I2C, "TOF_SDA", "I2C1_SDA" },
+  { 'A', 15, CXK_GPIO_IN, "TOF_INT", "GPIO" },
+  { 'B', 0, CXK_GPIO_OUT, "TOF_XSHUT", "GPIO" },
+  { 'A', 9, CXK_UART, "LINK_TX", "USART1_TX" },
+  { 'A', 10, CXK_UART, "LINK_RX", "USART1_RX" },
+  { 'A', 12, CXK_GPIO_OUT, "LINK_DE", "USART1_DE" },
+  { 'A', 13, CXK_OTHER, "SWDIO", "GPIO" },
+  { 'A', 14, CXK_OTHER, "SWCLK", "GPIO" },
+  { 'F', 2, CXK_OTHER, "NRST", "NRST" },
+};
+#endif

@@ -1,7 +1,20 @@
 #include "cx/cx_math.h"
 #include "cx/cx_sintab.h"
 
+/* software square root for cores without an FPU (Cortex-M0+: the builtin would call libm, which the images do not link): exponent halving start value, then three Newton steps.  Compiled everywhere so that the host tests can check it. */
+float cx_sqrtf_soft(float x) {
+  if (!(x > 0.0f)) return 0.0f;                                  /* zero, negative and NaN give 0 like the host version */
+  if (x > 3.4028234e38f) return x;                               /* infinity stays infinity (Newton's step would give NaN) */
+  union { float f; uint32_t u; } v; v.f = x; v.u = 0x1FBD1DF5u + (v.u >> 1);
+  float y = v.f;
+  y = 0.5f * (y + x / y); y = 0.5f * (y + x / y); y = 0.5f * (y + x / y);
+  return y;
+}
+#ifdef CX_CORTEX_M0P
+float cx_sqrtf(float x) { return cx_sqrtf_soft(x); }
+#else
 float cx_sqrtf(float x) { return x > 0.0f ? __builtin_sqrtf(x) : 0.0f; }
+#endif
 
 void cx_sincos_turns16(uint16_t ph, float *s, float *c) {
   const uint32_t i = (uint32_t)(ph >> 8), f = (uint32_t)(ph & 0xFFu);

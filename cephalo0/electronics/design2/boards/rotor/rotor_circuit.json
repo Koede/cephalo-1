@@ -1,0 +1,2187 @@
+{
+ "name": "rotor",
+ "title": "Cephalo-0 rotor board v2: ring input, own MCU buck, 12 V and 6 V servo rails, servo buses, rotor MCU",
+ "parts": {
+  "J1": {
+   "type": "CONN8",
+   "value": "RINGS",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+   "nets": {
+    "1": "VRING",
+    "2": "VRING",
+    "3": "VRING",
+    "4": "GND",
+    "5": "GND",
+    "6": "GND",
+    "7": "RS_A",
+    "8": "RS_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "brush block: 3 V+ rings, 3 GND rings, 2 data rings (RS-485 A, B); 2 A per power ring",
+   "dnp": false
+  },
+  "D1": {
+   "type": "D_TVS36",
+   "value": "SMCJ36A",
+   "footprint": "Diode_SMD:D_SMC",
+   "nets": {
+    "K": "VRING",
+    "A": "GND"
+   },
+   "params": {},
+   "mpn": "SMCJ36A",
+   "tag": "[recall]",
+   "spec": "TVS 36 V stand-off, 1.5 kW class",
+   "dnp": false
+  },
+  "U1": {
+   "type": "EFUSE_DV",
+   "value": "hot-swap 10A",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "nets": {
+    "VIN": "VRING",
+    "VOUT": "VIN_P",
+    "EN": "EN_IN",
+    "GND": "GND",
+    "FLT": "FLT_IN"
+   },
+   "params": {
+    "ILIM": 10.0,
+    "RON": 0.015,
+    "DVDT": 3000.0
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "hot-swap eFuse rated 40 V or more (ring 29.6 to 33.6 V plus TVS clamp), current limit set to 10 A, OUTPUT dV/dt CONTROL set to about 3 kV/s (v1 model had none: the 242 uF bank charged at the 10 A limit as soon as the ring passed the 6.7 V enable, 3.4 A per ring), reverse-current blocking or ideal-diode behaviour (the bank must not feed the ring), Ron <= 20 mohm; a part class such as TPS2663 [recall] is the kind of device meant. NOT the 23 V class part of v1. If the real part cannot block reverse current the ride-through bank must be behind a diode",
+   "dnp": false
+  },
+  "R1": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VRING",
+    "2": "EN_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider top",
+   "dnp": false
+  },
+  "R2": {
+   "type": "R",
+   "value": "22k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_IN",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider bottom (enable at about 6.7 V on the ring)",
+   "dnp": false
+  },
+  "R3": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FLT_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fault pull-up",
+   "dnp": false
+  },
+  "C1": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C2": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C3": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C4": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C5": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C6": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C7": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C8": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C9": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C10": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C11": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C12": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C13": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C14": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C15": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C16": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C17": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C18": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C19": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "C20": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.21e-05,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",
+   "dnp": false
+  },
+  "U5": {
+   "type": "BUCK_IC",
+   "value": "MCU buck",
+   "footprint": "Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm",
+   "nets": {
+    "VIN": "VIN_P",
+    "EN": "EN33",
+    "BST": "BST33",
+    "SW": "SW33",
+    "FB": "FB33",
+    "GND": "GND"
+   },
+   "params": {
+    "VREF": 0.8,
+    "DIV": 4.125,
+    "ILIM": 0.6,
+    "TSS": 0.001,
+    "KD": 1e-06
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "small synchronous buck, input 36 V class or more (40 V), 0.5 A or more, 3.3 V adjustable, enable pin, hysteresis on the enable; class only, no part chosen",
+   "dnp": false
+  },
+  "R4": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "EN33"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider top: turn-on at about 6.7 V on VIN_P (MCU lives to a low input voltage)",
+   "dnp": false
+  },
+  "R5": {
+   "type": "R",
+   "value": "22k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN33",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider bottom",
+   "dnp": false
+  },
+  "C21": {
+   "type": "C",
+   "value": "100n 25V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "BST33",
+    "2": "SW33"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "L3": {
+   "type": "L",
+   "value": "22u",
+   "footprint": "Inductor_SMD:L_Bourns-SRN8040",
+   "nets": {
+    "1": "SW33",
+    "2": "V3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "inductor 22 uH, saturation >= 0.8 A, height <= 2 mm",
+   "dnp": false
+  },
+  "R6": {
+   "type": "R",
+   "value": "31k6",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FB33"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback top 1 % (gain 4.16, DIV 4.125 within the reference tolerance)",
+   "dnp": false
+  },
+  "R7": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB33",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback bottom 1 %",
+   "dnp": false
+  },
+  "C22": {
+   "type": "C",
+   "value": "22u 10V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "output capacitor 22 uF 10 V",
+   "dnp": false
+  },
+  "C23": {
+   "type": "C",
+   "value": "10u 10V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "output capacitor 10 uF 10 V",
+   "dnp": false
+  },
+  "U2": {
+   "type": "BUCK_IC",
+   "value": "12V buck",
+   "footprint": "Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm",
+   "nets": {
+    "VIN": "VIN_P",
+    "EN": "EN12",
+    "BST": "BST12",
+    "SW": "SW12",
+    "FB": "FB12",
+    "GND": "GND"
+   },
+   "params": {
+    "VREF": 0.8,
+    "DIV": 15.0,
+    "ILIM": 6.5,
+    "TSS": 0.001
+   },
+   "mpn": "LT8640S",
+   "tag": "[recall]",
+   "spec": "synchronous buck, 42 V input or more, 6 A or more, 12 V adjustable, enable pin, 400 to 500 kHz",
+   "dnp": false
+  },
+  "R8": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "EN12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider top: turn-on at 21 V",
+   "dnp": false
+  },
+  "R9": {
+   "type": "R",
+   "value": "6k04",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN12",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable divider bottom",
+   "dnp": false
+  },
+  "R10": {
+   "type": "R",
+   "value": "133k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V12",
+    "2": "EN12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable hysteresis, turn-off at about 13 V (see ESC board note)",
+   "dnp": false
+  },
+  "Q1": {
+   "type": "NMOS_SS",
+   "value": "enable pull-down",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "G": "ROT_OFF",
+    "D": "EN12",
+    "S": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "small N-MOSFET 30 V, holds the 12 V buck enable low while ROT_EN is low or the MCU is not powered up to the point of driving it",
+   "dnp": false
+  },
+  "U15": {
+   "type": "GATE_NOR",
+   "value": "NOR as inverter",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "A": "ROT_EN",
+    "B": "GND",
+    "Y": "ROT_OFF",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "single 2-input NOR gate used as an inverter, 3.3 V (class of 74LVC1G02)",
+   "dnp": false
+  },
+  "R11": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "ROT_EN",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "ROT_EN pull-down: the 12 V servo buck is off while the MCU is in reset",
+   "dnp": false
+  },
+  "C24": {
+   "type": "C",
+   "value": "100n 25V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "BST12",
+    "2": "SW12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "L1": {
+   "type": "L",
+   "value": "10u",
+   "footprint": "Inductor_SMD:L_Bourns-SRN8040",
+   "nets": {
+    "1": "SW12",
+    "2": "V12_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "inductor 10 uH, saturation >= 9 A, DCR <= 12 mohm, height <= 5 mm",
+   "dnp": false
+  },
+  "C25": {
+   "type": "CMLCC",
+   "value": "47u 25V",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "V12_B",
+    "2": "GND"
+   },
+   "params": {
+    "C": 2.8e-05,
+    "ESR": 0.003,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 47 uF 25 V 1210, 28 uF at 12 V bias [assumed]",
+   "dnp": false
+  },
+  "RS1": {
+   "type": "R_PWR",
+   "value": "5m 1W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "V12_B",
+    "2": "V12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "rail current shunt 5 mohm 1 W 1 %, 2512",
+   "dnp": false
+  },
+  "U3": {
+   "type": "CURRENT_SENSE_AMP",
+   "value": "CSA x20",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "INP": "V12_B",
+    "INN": "V12",
+    "OUT": "ADC_I12",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {
+    "GAIN": 20.0,
+    "BW": 300000.0
+   },
+   "mpn": "INA240A1",
+   "tag": "[recall]",
+   "spec": "bidirectional current-sense amplifier gain 20 V/V, common-mode range >= 18 V, 3.3 V supply, reference at Vcc/2",
+   "dnp": false
+  },
+  "R12": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "ADC_I12",
+    "2": "I12_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "flag divider top",
+   "dnp": false
+  },
+  "R13": {
+   "type": "R",
+   "value": "12k7",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "I12_N",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "flag divider bottom 12.7 k E96 (ideal 12.57 k): flag level 2.230 V on ADC_I12 = 5.8 A [calc]",
+   "dnp": false
+  },
+  "R14": {
+   "type": "R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "I12_HI",
+    "2": "I12_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "flag hysteresis",
+   "dnp": false
+  },
+  "C26": {
+   "type": "C",
+   "value": "1n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "I12_N",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "noise filter on the flag input (7 kohm x 1 nF = 7 us)",
+   "dnp": false
+  },
+  "U16": {
+   "type": "COMPREF",
+   "value": "I12 flag",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "IN": "I12_N",
+    "OUT": "I12_HI",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {
+    "VREF": 1.242,
+    "TPD": 2e-06
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "nano-power comparator with internal reference about 1.2 V on the inverting input, push-pull output, 3.3 V (class only, no part chosen)",
+   "dnp": false
+  },
+  "R15": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V12",
+    "2": "FB12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback top 1 %",
+   "dnp": false
+  },
+  "R16": {
+   "type": "R",
+   "value": "7k15",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB12",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback bottom 1 % (gain 14.99 = DIV)",
+   "dnp": false
+  },
+  "C27": {
+   "type": "CMLCC",
+   "value": "47u 25V",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "V12",
+    "2": "GND"
+   },
+   "params": {
+    "C": 2.8e-05,
+    "ESR": 0.003,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 47 uF 25 V 1210",
+   "dnp": false
+  },
+  "U4": {
+   "type": "BUCK_IC",
+   "value": "6V buck",
+   "footprint": "Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm",
+   "nets": {
+    "VIN": "V12",
+    "EN": "V12",
+    "BST": "BST6",
+    "SW": "SW6",
+    "FB": "FB6",
+    "GND": "GND"
+   },
+   "params": {
+    "VREF": 0.8,
+    "DIV": 7.5,
+    "ILIM": 2.5,
+    "TSS": 0.001,
+    "KD": 1e-06
+   },
+   "mpn": "TPS54560B",
+   "tag": "[recall]",
+   "spec": "buck 15 V input or more, 2.5 A or more, 6 V adjustable (a smaller part than this is allowed), height <= 2 mm",
+   "dnp": false
+  },
+  "C28": {
+   "type": "C",
+   "value": "100n 25V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "BST6",
+    "2": "SW6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "L2": {
+   "type": "L",
+   "value": "6u8",
+   "footprint": "Inductor_SMD:L_Bourns-SRN8040",
+   "nets": {
+    "1": "SW6",
+    "2": "V6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "inductor 6.8 uH, saturation >= 3.5 A, height <= 4 mm",
+   "dnp": false
+  },
+  "R17": {
+   "type": "R",
+   "value": "64k9",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V6",
+    "2": "FB6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback top 1 % (gain 1 + 64.9k/10k = 7.49, DIV 7.5)",
+   "dnp": false
+  },
+  "R18": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB6",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "feedback bottom 1 %",
+   "dnp": false
+  },
+  "C29": {
+   "type": "CMLCC",
+   "value": "22u 10V",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "V6",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.4e-05,
+    "ESR": 0.004,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 10 V",
+   "dnp": false
+  },
+  "C30": {
+   "type": "CMLCC",
+   "value": "22u 10V",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "V6",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.4e-05,
+    "ESR": 0.004,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 10 V",
+   "dnp": false
+  },
+  "R19": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "VIN_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "shed comparator divider top",
+   "dnp": false
+  },
+  "R20": {
+   "type": "R",
+   "value": "6k19",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_N",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "shed comparator divider bottom 6.19 k E96 (ideal 6.21 k)",
+   "dnp": false
+  },
+  "R21": {
+   "type": "R",
+   "value": "165k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_OK",
+    "2": "VIN_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "shed hysteresis 165 k E96 (ideal 165.0 k)",
+   "dnp": false
+  },
+  "C31": {
+   "type": "C",
+   "value": "1n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VIN_N",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "noise filter, 6 kohm x 1 nF = 6 us",
+   "dnp": false
+  },
+  "U17": {
+   "type": "COMPREF",
+   "value": "shed comparator",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "IN": "VIN_N",
+    "OUT": "VIN_OK",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {
+    "VREF": 1.242,
+    "TPD": 2e-06
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): VIN_OK is high above 22 V (rising) and low below 20 V (falling) on VIN_P",
+   "dnp": false
+  },
+  "U18": {
+   "type": "GATE_AND",
+   "value": "shed AND A",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "A": "EN_12A",
+    "B": "VIN_OK",
+    "Y": "EN_12A_G",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "single 2-input AND gate, 3.3 V (class of 74LVC1G08): the 12 V eFuse enable is the MCU enable AND VIN_OK",
+   "dnp": false
+  },
+  "U19": {
+   "type": "GATE_AND",
+   "value": "shed AND B",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "A": "EN_12B",
+    "B": "VIN_OK",
+    "Y": "EN_12B_G",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "single 2-input AND gate, 3.3 V (class of 74LVC1G08): the 12 V eFuse enable is the MCU enable AND VIN_OK",
+   "dnp": false
+  },
+  "U6": {
+   "type": "EFUSE",
+   "value": "eFuse 12V A",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "nets": {
+    "VIN": "V12",
+    "VOUT": "S12A",
+    "EN": "EN_12A_G",
+    "GND": "GND",
+    "FLT": "FLT_12A"
+   },
+   "params": {
+    "ILIM": 5.0,
+    "RON": 0.025
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",
+   "dnp": false
+  },
+  "U7": {
+   "type": "EFUSE",
+   "value": "eFuse 12V B",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "nets": {
+    "VIN": "V12",
+    "VOUT": "S12B",
+    "EN": "EN_12B_G",
+    "GND": "GND",
+    "FLT": "FLT_12B"
+   },
+   "params": {
+    "ILIM": 5.0,
+    "RON": 0.025
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",
+   "dnp": false
+  },
+  "U8": {
+   "type": "EFUSE",
+   "value": "eFuse 6V A",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "nets": {
+    "VIN": "V6",
+    "VOUT": "S6A",
+    "EN": "EN_6A",
+    "GND": "GND",
+    "FLT": "FLT_6A"
+   },
+   "params": {
+    "ILIM": 1.5,
+    "RON": 0.04
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",
+   "dnp": false
+  },
+  "U9": {
+   "type": "EFUSE",
+   "value": "eFuse 6V B",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "nets": {
+    "VIN": "V6",
+    "VOUT": "S6B",
+    "EN": "EN_6B",
+    "GND": "GND",
+    "FLT": "FLT_6B"
+   },
+   "params": {
+    "ILIM": 1.5,
+    "RON": 0.04
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",
+   "dnp": false
+  },
+  "R22": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_12A",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down: servos off by default",
+   "dnp": false
+  },
+  "R23": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FLT_12A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fault pull-up",
+   "dnp": false
+  },
+  "R24": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_12B",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down: servos off by default",
+   "dnp": false
+  },
+  "R25": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FLT_12B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fault pull-up",
+   "dnp": false
+  },
+  "R26": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_6A",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down: servos off by default",
+   "dnp": false
+  },
+  "R27": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FLT_6A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fault pull-up",
+   "dnp": false
+  },
+  "R28": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_6B",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down: servos off by default",
+   "dnp": false
+  },
+  "R29": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "FLT_6B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fault pull-up",
+   "dnp": false
+  },
+  "R30": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_12A_G",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down on the gated enable",
+   "dnp": false
+  },
+  "R31": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN_12B_G",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "enable pull-down on the gated enable",
+   "dnp": false
+  },
+  "U10": {
+   "type": "GATE_OD",
+   "value": "servo bus A TX",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "A": "BUSA_TX",
+    "Y": "BUS_A",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "single open-drain buffer, 3.3 V (class of 74LVC1G07): the bus wire is pulled low when TX is low",
+   "dnp": false
+  },
+  "R32": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "BUS_A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "servo bus A pull-up 1 k [sim: sims/s7b_servo_bus_od.py; 4.7 k (first design) gave a rise time of 1 us and a 2.21 V high level at 1 Mbit/s; the servo's own input pull-up is not in the repo]",
+   "dnp": false
+  },
+  "R33": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BUS_A",
+    "2": "BUSA_RX"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "servo bus A RX series resistor 1 k (ESD, current limit); RX hears the bytes TX sends: the firmware drops the echo",
+   "dnp": false
+  },
+  "U11": {
+   "type": "GATE_OD",
+   "value": "servo bus B TX",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "A": "BUSB_TX",
+    "Y": "BUS_B",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "single open-drain buffer, 3.3 V (class of 74LVC1G07): the bus wire is pulled low when TX is low",
+   "dnp": false
+  },
+  "R34": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "BUS_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "servo bus B pull-up 1 k [sim: sims/s7b_servo_bus_od.py; 4.7 k (first design) gave a rise time of 1 us and a 2.21 V high level at 1 Mbit/s; the servo's own input pull-up is not in the repo]",
+   "dnp": false
+  },
+  "R35": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BUS_B",
+    "2": "BUSB_RX"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "servo bus B RX series resistor 1 k (ESD, current limit); RX hears the bytes TX sends: the firmware drops the echo",
+   "dnp": false
+  },
+  "U12": {
+   "type": "MCU_ROTOR2",
+   "value": "STM32G071KBU6",
+   "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+   "nets": {
+    "RS485_TX": "RS485_TX",
+    "RS485_RX": "RS485_RX",
+    "RS485_DE": "RS485_DE",
+    "BUSA_TX": "BUSA_TX",
+    "BUSA_RX": "BUSA_RX",
+    "BUSB_TX": "BUSB_TX",
+    "BUSB_RX": "BUSB_RX",
+    "EN_12A": "EN_12A",
+    "EN_12B": "EN_12B",
+    "EN_6A": "EN_6A",
+    "EN_6B": "EN_6B",
+    "FLT_12A": "FLT_12A",
+    "FLT_12B": "FLT_12B",
+    "FLT_6A": "FLT_6A",
+    "FLT_6B": "FLT_6B",
+    "ADC_I12": "ADC_I12",
+    "ADC_VIN": "VIN_S",
+    "ADC_V12": "V12_S",
+    "ADC_NTC": "NTC_S",
+    "LOCK1": "LOCK1",
+    "LOCK2": "LOCK2",
+    "LOCK3": "LOCK3",
+    "LOCK4": "LOCK4",
+    "LOCK5": "LOCK5",
+    "LOCK6": "LOCK6",
+    "SWDIO": "SWDIO",
+    "SWCLK": "SWCLK",
+    "NRST": "NRST",
+    "ROT_EN": "ROT_EN",
+    "I12_HI": "I12_HI",
+    "VSS@33": "GND",
+    "VDD@4": "V3V3",
+    "VSS@5": "GND"
+   },
+   "params": {},
+   "mpn": "STM32G071KBU6",
+   "tag": "[recall] (symbol and pin numbers from the KiCad library)",
+   "spec": "Cortex-M0+ 64 MHz, 128 KB flash, 36 KB RAM, 4 USART, QFN32 5 x 5 [kicad-lib description]; all 30 pins are in use",
+   "dnp": false
+  },
+  "C32": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MCU supply decoupling",
+   "dnp": false
+  },
+  "C33": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MCU supply decoupling",
+   "dnp": false
+  },
+  "C34": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MCU supply decoupling",
+   "dnp": false
+  },
+  "C35": {
+   "type": "C",
+   "value": "4u7 10V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R36": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "NRST"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "reset pull-up",
+   "dnp": false
+  },
+  "J4": {
+   "type": "CONN5",
+   "value": "SWD",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+   "nets": {
+    "1": "V3V3",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "NRST",
+    "5": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "SWD pads, 5 pin",
+   "dnp": false
+  },
+  "U13": {
+   "type": "RS485",
+   "value": "RS-485",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "RO": "RS485_RX",
+    "RE_N": "RS485_DE",
+    "DE": "RS485_DE",
+    "DI": "RS485_TX",
+    "A": "RS_A",
+    "B": "RS_B",
+    "VCC": "V3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "SN65HVD72",
+   "tag": "[recall]",
+   "spec": "3.3 V half-duplex RS-485 transceiver, 1 Mbit/s or more, +-12 V common mode, ESD +-8 kV or more; DE and RE_N tied: the MCU drives DE (PA0)",
+   "dnp": false
+  },
+  "R37": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "RS485_DE",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "DE pull-down: the transceiver listens while the MCU is in reset",
+   "dnp": false
+  },
+  "R38": {
+   "type": "R",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "RS_A",
+    "2": "RS_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "line termination (the rotor board is one end of the line)",
+   "dnp": false
+  },
+  "R39": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "RS_A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fail-safe bias A high (fit on one end only)",
+   "dnp": false
+  },
+  "R40": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "RS_B",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "fail-safe bias B low",
+   "dnp": false
+  },
+  "D2": {
+   "type": "D_TVS15",
+   "value": "TVS 15V",
+   "footprint": "Diode_SMD:D_SMC",
+   "nets": {
+    "K": "RS_A",
+    "A": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "TVS 15 V stand-off, 400 W class",
+   "dnp": false
+  },
+  "D3": {
+   "type": "D_TVS15",
+   "value": "TVS 15V",
+   "footprint": "Diode_SMD:D_SMC",
+   "nets": {
+    "K": "RS_B",
+    "A": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "TVS 15 V stand-off, 400 W class",
+   "dnp": false
+  },
+  "R41": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK1_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 1: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R42": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK1_IN",
+    "2": "LOCK1"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C36": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK1",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "R43": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK2_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 2: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R44": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK2_IN",
+    "2": "LOCK2"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C37": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK2",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "R45": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK3_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 3: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R46": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK3_IN",
+    "2": "LOCK3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C38": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "R47": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK4_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 4: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R48": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK4_IN",
+    "2": "LOCK4"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C39": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK4",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "R49": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK5_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 5: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R50": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK5_IN",
+    "2": "LOCK5"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C40": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK5",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "R51": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "LOCK6_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input 6: pull-up (contact closes to ground)",
+   "dnp": false
+  },
+  "R52": {
+   "type": "R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOCK6_IN",
+    "2": "LOCK6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "lock input series resistor (ESD, current limit)",
+   "dnp": false
+  },
+  "C41": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "LOCK6",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "dnp": false
+  },
+  "J5": {
+   "type": "CONN7",
+   "value": "LOCKS",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+   "nets": {
+    "1": "LOCK1_IN",
+    "2": "LOCK2_IN",
+    "3": "LOCK3_IN",
+    "4": "LOCK4_IN",
+    "5": "LOCK5_IN",
+    "6": "LOCK6_IN",
+    "7": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "six lock-sense contacts (to ground when locked) and ground",
+   "dnp": false
+  },
+  "R53": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_P",
+    "2": "VIN_S"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "input divider top 1 %",
+   "dnp": false
+  },
+  "R54": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VIN_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "input divider bottom 1 %",
+   "dnp": false
+  },
+  "C42": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VIN_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R55": {
+   "type": "R",
+   "value": "30k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V12",
+    "2": "V12_S"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "12 V divider top 1 %",
+   "dnp": false
+  },
+  "R56": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V12_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "12 V divider bottom 1 %",
+   "dnp": false
+  },
+  "C43": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V12_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R57": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "NTC_S"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "NTC pull-up 1 %",
+   "dnp": false
+  },
+  "RT1": {
+   "type": "NTC",
+   "value": "10k NTC",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "NTC_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "NCP18XH103F03RB",
+   "tag": "[recall]",
+   "spec": "NTC 10k 0603, B 3380",
+   "dnp": false
+  },
+  "C44": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "NTC_S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "J2": {
+   "type": "CONN4",
+   "value": "ARM A",
+   "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "nets": {
+    "1": "S12A",
+    "2": "S6A",
+    "3": "GND",
+    "4": "BUS_A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "arm 0 (rotor A) or arm 1 (rotor B): 12 V, 6 V, ground, servo data",
+   "dnp": false
+  },
+  "J3": {
+   "type": "CONN4",
+   "value": "ARM B",
+   "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "nets": {
+    "1": "S12B",
+    "2": "S6B",
+    "3": "GND",
+    "4": "BUS_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "arm 2 harness (rotor A) or arm 3 (rotor B): 12 V, 6 V, ground, servo data",
+   "dnp": false
+  },
+  "TP1": {
+   "type": "TESTPOINT",
+   "value": "VRING",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "VRING"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP2": {
+   "type": "TESTPOINT",
+   "value": "VIN_P",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "VIN_P"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP3": {
+   "type": "TESTPOINT",
+   "value": "V12",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "V12"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP4": {
+   "type": "TESTPOINT",
+   "value": "V6",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "V6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP5": {
+   "type": "TESTPOINT",
+   "value": "V3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "V3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP6": {
+   "type": "TESTPOINT",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  }
+ }
+}

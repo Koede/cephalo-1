@@ -1,10 +1,10 @@
-"""Figures (PNG) from the traces.   python3 plots.py   (about 40 s).  Missing traces are skipped.  Colours: the four-slot categorical order blue, orange, aqua, yellow (validated, light surface); every line is labelled at its end and in a legend."""
+"""Figures (PNG) from the traces.  Stage 6: PLOT_TR=ctl/cmdnom (a sub-folder of traces/) reads the S4 and S5 traces of a controller set; the figures of missing traces are skipped.   python3 plots.py   (about 40 s).  Missing traces are skipped.  Colours: the four-slot categorical order blue, orange, aqua, yellow (validated, light surface); every line is labelled at its end and in a legend."""
 import os, math, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-PHYS = os.path.dirname(os.path.abspath(__file__)); TR = os.path.join(PHYS, "traces"); FIG = os.path.join(PHYS, "figs"); os.makedirs(FIG, exist_ok=True)
+PHYS = os.path.dirname(os.path.abspath(__file__)); TR = os.path.join(PHYS, "traces", os.environ.get("PLOT_TR", "")); FIG = os.path.join(PHYS, "figs"); os.makedirs(FIG, exist_ok=True)
 COL = ["#257de0", "#f47230", "#00b894", "#f2a600"]; INK = "#191919"; INK2 = "#666666"; GRID = "#e7e7e7"; AX = "#c2c2c2"
 RPM = 30.0 / math.pi
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": AX, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "axes.titlecolor": INK, "axes.titlesize": 10, "axes.titlelocation": "left", "legend.frameon": False, "figure.facecolor": "white", "axes.facecolor": "white"})
@@ -109,7 +109,7 @@ def s5_s7():
             a.set_ylabel(yl); a.grid(True, color=GRID, lw=0.6); a.legend(fontsize=8)
             for s_ in ("top", "right"): a.spines[s_].set_visible(False)
         ax[0].set_title("S5 landing from hover with the controller's land mode, mu 0.6"); ax[2].set_xlabel("time, s"); save(fig, "S5_landing.png")
-    cg = [(n, t) for n, t in (("S4_cg_0.001", "CG error 1 mm"), ("S4_cg_0.002", "CG error 2 mm"), ("S4_cg_hi_0.003", "CG error 3 mm"), ("S4_cg_hi_0.004", "CG error 4 mm")) if load(n) is not None]
+    cg = [(n, t) for n, t in (("S4_cg_0.001", "CG error 1 mm"), ("S4_cg_0.002", "CG error 2 mm"), ("S4_cg_3_0.003", "CG error 3 mm"), ("S4_cg_hi_0.003", "CG error 3 mm"), ("S4_cg_hi_0.004", "CG error 4 mm")) if load(n) is not None]
     if cg:
         fig, ax = plt.subplots(3, 1, figsize=(8, 8))
         for i, (n, t) in enumerate(cg):

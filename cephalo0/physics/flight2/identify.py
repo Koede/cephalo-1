@@ -4,7 +4,7 @@ What is computed (nothing here moves the robot; a scratch MjData at the deployed
   1. mass, centre of gravity, transverse inertia about the CG, spin inertia of rotor A and B about the mast, yaw inertia of the fixed body, and the stage masses (steering authority),
   2. the aero Jacobian J = d[thrust, yaw moment on the body] / d[OmA, OmB] and the hover speeds at the real mass, from AeroMJ (the MuJoCo blade-segment aero) with the blades at the deployed pose,
   3. the same two numbers from flight/aero.py Pair (the flight study model) for the same speeds: the validation of AeroMJ.
-Result: flight2/identified.json.
+Result: flight2/identified.json.   Stage 6: blade frames from the rev 6 CAD (incidence 16.0 deg from the canted exit hinges, rev6/cephalo0-rev6.md), not the 18 deg of the flight study.
 """
 import os, sys, json, math
 import numpy as np
@@ -56,7 +56,7 @@ def inertia_about(m, d, bodies, point, axis=None):
 def main(extra_mass=0.25, which="plan"):
     import aero as AERO
     pol = aero_mj.plan_polar() if which == "plan" else AERO.POLAR_STUDY
-    p = PL.RobotPlant(aero=True, incidence_deg=18.0, extra_mass_kg=extra_mass, polar=pol)
+    p = PL.RobotPlant(aero=True, incidence_deg=-1.0, extra_mass_kg=extra_mass, polar=pol)      # stage 6: CAD frames of rev 6 (16.0 deg)
     m = p.m; d = deployed_data(m)
     out = {"extra_mass_kg": extra_mass}
     allb = list(range(1, m.nbody))
@@ -108,11 +108,18 @@ def main(extra_mass=0.25, which="plan"):
     # ---- validation against the flight-study aero model for the same speeds
     sys.path.insert(0, FLIGHT)
     import aero
-    P = aero.Pair(n_sub=2, kappa=0.7, pitch_deg=18.0, tip_scale=aero.HINGE_SCALE, polar=pol)
+    P = aero.Pair(n_sub=2, kappa=0.7, pitch_deg=16.0, tip_scale=aero.HINGE_SCALE, polar=pol)
     oA, oB = P.hover(x[0], x[1])
     out["study_aero"] = dict(T_A=float(oA["T"]), T_B=float(oB["T"]), Q_A=float(oA["Q"]), Q_B=float(oB["Q"]))
     out["mj_vs_study_thrust_pct"] = [100 * (o["A"]["T"] / oA["T"] - 1), 100 * (o["B"]["T"] / oB["T"] - 1)]
-    out["note"] = "AeroMJ evaluated statically at the deployed pose (blade joints at the CAD stops, rotor speeds as set), 40 inflow iterations, no ground; Pair.hover from flight/aero.py with 18 deg incidence"
+    # added after the first stage 6 test run (the line above came out +7.4 % on A, limit 6 %): the same comparison with the study chord in AeroMJ
+    # (fixed 16.0 deg on a horizontal chord, incidence_deg = 16.0).  It separates the implementation from the rev 6 CAD frame geometry.
+    p16 = PL.RobotPlant(aero=True, incidence_deg=16.0, extra_mass_kg=extra_mass, polar=pol); m16 = p16.m
+    dd = deployed_data(m16); dd.qvel[p16.d_adr("hingeA")] = x[0]; dd.qvel[p16.d_adr("hingeB")] = -x[1]; mujoco.mj_fwdVelocity(m16, dd)
+    p16.aero.v_state = {"A": None, "B": None}
+    for it in range(40): o16 = p16.aero.apply(dd, dd.qvel[p16.d_adr("hingeA")], dd.qvel[p16.d_adr("hingeB")], dt=0.05, z_floor=-50.0)
+    out["mj_fixed16_vs_study_thrust_pct"] = [100 * (o16["A"]["T"] / oA["T"] - 1), 100 * (o16["B"]["T"] / oB["T"] - 1)]
+    out["note"] = "AeroMJ evaluated statically at the deployed pose (blade joints at the CAD stops, rotor speeds as set), 40 inflow iterations, no ground; Pair.hover from flight/aero.py with 16 deg incidence (rev 6 CAD frames in the plant; the study Pair uses its own radii, so a few percent of difference is geometry)"
     out["polar"] = which
     json.dump(out, open(os.path.join(HERE, "identified.json" if which == "plan" else "identified_study_polar.json"), "w"), indent=1)
     for k, v in out.items():

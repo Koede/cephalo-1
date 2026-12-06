@@ -3,8 +3,113 @@
 Date: 2026-12-06. Folder: `/home/user/cephalo-1/cephalo0/firmware`. Run commands: `README.md`. Every recalled fact: `RECALL_LOG.md`.
 
 Tags used for every number: [CAD], [calc], [repo file], [datasheet], [web], [recall], [assumed], [sim].
-No datasheet and no web page was read, so there is no [datasheet] or [web] number in this document.
+No datasheet was read, so there is no [datasheet] number in this document. [web] numbers (v2) come from public ST files and pages and are listed in `RECALL_LOG.md`.
 [sim] means a number measured on a model that I wrote. It is not a measurement of Cephalo-0 hardware.
+
+## 0. Firmware v2 (0.2.0-sim, 2026-12-06)
+
+This section is the current state. Sections 1 to 15 below are the stage 5 text (firmware 0.1); where they disagree with this section, this section wins. The table in 0.8 says which old problem and decision is changed. Provenance tags as before; [web] now exists: public files of ST (CMSIS device headers, HAL and LL sources, pin data) and a few public pages and open-source drivers, listed in `RECALL_LOG.md`. No datasheet or reference manual PDF was read (the documentation hosts were blocked). Every change of a header, a wire format or the stored configuration is in `API_CHANGES.md`; what the firmware needs from the electronics side is in `hw_interface_changes.json`.
+
+### 0.1 What v2 is
+
+| Part | State |
+|---|---|
+| Controller v2 | float32 C port of `physics/flight2/controller.py` (spec version 2): 28 vectors and 7 stage-angle cases agree (worst speed error 0.00004 rad/s, worst stage angle error 0.00007 rad, tolerance 2e-4). Integral gains are rows of a table (`CTRL_GAINS`: REF 0.25 / 0.1, INTEG 0.5 / 0.2). Per-axis slide masses 695 g (X) and 606 g (Y) over 5.26 kg give kcg 0.13217 / 0.11515, equal to the reference file. The steering output is a centre-of-gravity shift; `ctrl_stage_angles` turns it into the two stage-servo angles |
+| Sequences | generated from the plant, not written by hand: `tools/gen_sequences.py` reads `physics/seq.py`, `s3_deploy.py`, `s2_standup.py`, `s7_faults.py`, `plant.py`, `fwtables.py` and `rev5/arms_actuators.json` and writes `seq_tables_gen.[ch]` (four sequences, 19 / 21 / 19 / 19 steps, limits, linkage tables, fault rows). Engine `src/cx_seq.c`: groups of steps run together while the rotor board's current budget allows; every guard and monitor of the tables is exercised (145 checks, stub plant) |
+| Current budget | replaces the one-big-servo-at-a-time rule: servos that move together hold their STALL current; the sum per rotor board may not exceed 11,000 mA [calc: ring side 4.8 A / 0.436 A per A = 11.0 A, see `ROTOR_BUDGET_MA`]. Deploy peak in the test: 6.9 A (A) and 5.4 A (B). Deploy 12.0 s against 13.4 s serialised; stand-up 12.1 s at 11 A, 7.5 s at 14 A [sim] |
+| Defects | D1 winding NTC flag and pin request; D2 park solenoid held for the whole propeller flight, park lock B servo, `PARK_x` read as inputs; D3 SCS0009 scale behind one constant (default the web value 1024 per 300 deg); D4 ESC-link-lost policy table (KILL default, LAND selectable); D5 ring seq byte, SERVO_TORQUE, cached SERVO_READ (listed in `hw_interface_changes.json`); D6 per-axis slide masses |
+| Sensor board | new fourth MCU firmware (STM32G031K8, ring address 0x31): second IMU, optical flow, range sensor, SENSOR_STREAM every millisecond (43 byte payload with a seq byte, 49 byte frame = 49 percent of the 1 Mbit/s link); 53 checks |
+| Steering | read-back of one slide servo per 10 ms tick; tracking error above 5 deg for 0.3 s sets `steer_track_bad`; no fault action (decision) |
+| CG trim | estimator behind a flag (`cg_trim_on`, off by default): with a 2 mm CG error the idealised stub plant drifts 2.74 m with the reference gains, 1.58 m with the INTEG row, and after the learned trim (1.5 mm, -1.1 mm) the second flight drifts 0.157 m [sim, idealised plant] |
+| STM32 hardware layer | register level for clocks, USART with RS-485 driver enable, FDCAN, SPI, I2C, ADC (injected, TIM1 triggered), TIM1 complementary PWM with dead time and break, GPIO, flash, IWDG and the vector tables of the four devices. Register headers are generated from ST's CMSIS headers with a source comment per field (`targets/stm32/regs/`, `tools/gen_regs.py --check`); fields without a public source are left out. UNTESTED ON SILICON |
+
+### 0.2 Lift ramp that v2 uses
+
+The ramp of `controller_spec.md` version 2, not the v1 ramp: `CAL_T` 1 s at rest, then the spool ramps the speed command from `SC_START` 0.12 (200 rpm) to `SC_SPOOL` 0.88 of hover speed over `T_SPOOL` 7 s, then LIFT raises it by `LIFT_RATE` 0.02 per second until the range sensor reads more than `LIFT_DETECT` 0.03 m, then the height command ramps at `Z_RAMP` 0.25 m/s. Arithmetic [calc]: SPOOL to LIFT at 8 s, sc reaches 1.0 six seconds later, lift-off about 14 s and 0.5 m about 16 s after the takeoff command. The co-simulation demo (T_SPOOL shortened to 2.5 s, as `demo_hover.py` says) needs 11.2 s from the end of the spool to 0.5 m because the stub plant's hover speed is 2 percent above the controller's reference (1658 against 1625 rpm for A); with the real 7 s spool that is about 19 s after the takeoff command [calc from sim]. The v1 text (P8 below) said about 18 s.
+
+### 0.3 Sequences against the plant
+
+`tests/test_seq_consistency.py` (ctest `seq_consistency`, 11 s, 206 checks) runs the real functions of `physics/seq.py` (`swing_coordinated`, `swing_multi`, `spool`, `park`) and of `s2_standup.py` (`prepare`, `stand_up`, `sit_down`) against a recording fake of the scenario runner and compares what they command with the table rows: crank goals (counts), crank and winch speeds, winch slack, hold times, arrival tolerance, spool ramp rate, torque limit, tolerance and time-out, park creep and fast speeds, release and cut angles, brake torque and stop level, the order of the operations of `deploy()` and `ret()` (read with ast), and the selector goals. It loads the firmware's own conversion functions from the shared library and compares them with `fwtables.py`. Six deliberately damaged copies of the generator (slack, crank speed, park cut angle, selector goal, over-centre angle, a missing step) each fail it.
+
+A regenerated rev 6 table drops in: `gen_sequences.py --physics rev6/phys6 --actuators rev6/arms_actuators.json` writes a table in which the A propeller swing moves from -60.0 to -63.2 deg and the A leg swing from -134.0 to -134.5 deg (canted exit hinge). The test copies the firmware tree, puts that table in, builds it with warnings as errors, and runs every host test: 14 of 14 pass. Two things had to change to make that possible: the generator takes the leg swing from `fwtables.py` when `s2_standup.py` computes it (rev 6 imports it from `rev6_joints`), and `tests/test_seq.c` derives its final positions from the table constants instead of the rev 5 numbers.
+
+### 0.4 Findings of the new tests
+
+1. `hal_stm32.c` `inst_from_fn` parsed `USARTn` one character off, so every USART open failed (`g_hal_init_fail` bit 2). Nothing before the register model could have shown it. Fixed.
+2. The flash was never locked again after an erase or a write. Fixed (relock added; the model checks key, PG and double-programming rules).
+3. `SQ_MM_PER_COUNT` was 0.0153 (rounded in `rev5/arms_actuators.json`); the exact value is the spool radius times 2 pi / 4096 = 0.01533981. The rounded value put the winch 6 counts (0.5 deg, 0.09 mm of cord) off at the end of the A leg swing, a third of the 0.2 mm slack. Found by comparing the C function with the plant formula. Fixed.
+4. The IMU was never switched on in 0.1 (a real ICM-42688 returns zeros until `PWR_MGMT0` is written). Fixed; SELF-ONLY (the mock keeps a register file).
+5. 0.1 wrote to `PARK_x_OUT`, which the interface file lists as inputs. The firmware now drives `EN_SOL` and `EN_LOCKB` and reads the four `PARK_x` inputs.
+6. The soft square root returned NaN for infinity. Fixed (19 checks).
+7. Under AddressSanitizer and UBSan `cx_seq.c` and the new hardware tests failed `-Wconversion -Werror` (a shift of a promoted `uint8_t`, a dead-time macro result): found by the final regression, fixed.
+8. The QEMU test images used the generic start-up file that the device-specific vector table replaced: they have their own `targets/qemu/startup.c` again.
+
+Not a bug but a difference from the plant that the consistency test made visible: `seq.park` approaches the index at 1.0 rad/s, creeps at 0.3 rad/s inside 25 deg, keeps the pin pulled until the rotor is within 8 deg of the index, and cuts the torque 0.15 deg before it. The firmware keeps only the creep speed (0.3 rad/s) and the cut angle (0.15 deg, equal to the plant, checked): the ESC creeps from wherever it is, and the flight board lets the pin go when the PARK step starts. The flight board cannot do better today because `angle14` in the ESC telemetry is the angle per ELECTRICAL turn (14 pole pairs), not the mechanical angle, so it cannot tell "within 8 deg of the index". The table row still carries fast speed and release angle. A mechanical-angle field in the ESC telemetry would close this (decision). The park torque limit is 0.47 N m [assumed] against the plant's cap of 1.0 N m.
+
+### 0.5 Hardware layer and what its tests prove
+
+`tests/regmodel.c` is a register-level model of the peripherals (RCC with clock gates and PLL ordering, flash with 2 KB pages and its programming rules, GPIO, USART with 8-deep FIFOs and overrun, SPI, I2C slaves with register files, ADC for the G4 and G0 with the ADEN quirk, TIM with MOE and break, FDCAN with message RAM, NVIC, SysTick, IWDG). The drivers compile UNCHANGED against it (`CX_REGMODEL` redirects `RD32` and `WR32`); every rule the driver breaks is counted in `cxm.violations`. `tests/test_hw.c` runs on all four devices: G474 1,208, G431 986, G071 953, G031 904 checks, 0 violations, 0 wrong pin configurations. The tests were mutation-checked (damaged drivers fail them) and the PLL, flash-latency, boost-mode, dead-time and message-RAM constants come from ST's own LL and HAL sources. Everything tested is the sequence, the arithmetic and the ordering. Not modelled: SPI, I2C and CAN timing on the wire, electrical behaviour, errata, and the software-loop delays (regulator start-up, the 1 us wait before the last HPRE step: `delay_cycles` does not advance model time). The model is not silicon.
+
+Clock and CAN numbers [calc]: G474 and G431 at 170 MHz from an 8 MHz crystal [assumed] (M 2, N 85, R 2); G071 and G031 at 64 MHz from HSI16. FDCAN kernel clock = PLLQ = 85 MHz: 1 Mbit/s nominal is exact, 4 Mbit/s data cannot be (21 time quanta = 4.0476 Mbit/s, +1.19 percent), 5 Mbit/s is exact; 160 MHz would make 1 and 4 Mbit/s exact. Dead time DTG 85 = 500 ns [assumed]. ESC current samples: IA and IC on ADC1, IB and VBUS on ADC2, injected, triggered by TIM1 TRGO2; the winding NTC (when the board has one) on PB14 = ADC1_IN5.
+
+### 0.6 Regression, 2026-12-06
+
+| Check | Result |
+|---|---|
+| Host ctest | 16 of 16: ten suites (math 19, proto 300,589, ctrl 147, esc 67, rotor 126, att 13, fsm 1,249, flight 93, seq 145, sboard 53 = 302,501 checks), four hardware-model tests (4,051 checks), `gen_regs_check`, `seq_consistency` (206 checks) |
+| AddressSanitizer + UBSan, no recovery | 15 of 15 (the consistency test needs python to load the shared library and is not registered under the sanitizers) |
+| Aborting malloc linked | 16 of 16: the sources never allocate |
+| QEMU, firmware compiled for Cortex-M4F and for Cortex-M0+ | 10 of 10 suites on each, 302,501 checks each, 0 failed |
+| Cross images, `-Wall -Wextra -Wconversion -Wshadow -Werror` | flight 44,076 B flash (8.4 percent), ESC 14,188 B (10.8), rotor 14,664 B (11.2), sensor 14,164 B (21.6, 27.0 percent of its 8 KB RAM); no warnings |
+| Worst stack per task | flight 728 B (`flight_task_fsm` through the log dump), ESC 412 B, rotor 376 B, sensor 288 B; with the interrupt frame 832 / 516 / 408 / 320 B. Library helpers (`__aeabi_ldivmod`, the soft float routines) are not in the call-graph numbers |
+| clang-tidy | 0 warnings: `src/` on the host configuration, and the STM32 layer once per device and core (all four) |
+| Generators | `gen_pins`, `gen_golden`, `gen_sintab`, `gen_vectors`, `gen_sequences`, `gen_regs` leave every generated file byte-identical |
+| Co-simulation (`python/test_cosim.py`) | 6 scenarios, 0 failed: determinism, low battery lands, e-stop kills in 3.35 ms, radio loss lands after 0.493 s, ESC A silent kills after 23.4 ms (bound 35 ms), slow boot is not a kill. Demo: hovers about 6 s at 0.97 m and lands |
+| Instruction counts (QEMU, host HAL, instructions only) | flight: control task 1,212 per call (14.3 us at CPI 2.0, 170 MHz), whole periodic load 3.9 percent; ESC fast task 485 (5.7 percent of a 10 kHz period); rotor 20.4 percent of the M0+ at 64 MHz; sensor board 17.4 percent (the IMU task, 4,883 instructions per millisecond). Real register access, wait states, interrupt entry and wire time are not in these numbers |
+
+### 0.7 Decisions for Forest (recommended option is built)
+
+| ID | Question | Built as | Alternative |
+|---|---|---|---|
+| D1 | Which ESC pin carries the winding NTC | flag off; PB14 (ADC1_IN5) requested, PB15 (ADC2_IN15) as the alternative; both free on the G431 per ST pin data | drop winding protection |
+| D2 | Park solenoid hold: how long, what current | held continuously from pins-out to park | pull-in pulse and PWM hold: needs the coil data and a timer pin |
+| D3 | SCS0009 scale | 1024 over 300 deg (manufacturer documentation found on the web) | 4096 per turn (repo file): `-DCX_SCS0009_RES=0` |
+| D4 | ESC link lost in flight | KILL | LAND (`esc_loss_row` 1) |
+| D5 | Ring protocol additions into `hw_interface.json` | listed in `hw_interface_changes.json` | drop the seq byte and lose duplicate protection |
+| D6 | Slide masses | per-axis 695 / 606 g | |
+| D9 | Current budget instead of one big servo at a time | 11.0 A | the old rule is the budget 4.2 A; a higher budget needs the ring rating |
+| D10 | Which gain row | REF (the reference file) | INTEG (better on the 2 mm case only) |
+| D11 | Brake in HOLD_FAULT, including F2 | brake | coast |
+| D12 | Steering read-back error: log only | log only | abort when a slide is stuck |
+| D13 | CAN FD data rate and clock | 170 MHz, 4.048 Mbit/s data | 5 Mbit/s exact at 170 MHz, or 160 MHz with 1 and 4 Mbit/s exact |
+| D14 | Mechanical angle in the ESC telemetry (park pin release near the index) | not present | add a field |
+
+### 0.8 What changed in the stage 5 problem and decision lists below
+
+P1 (images do not run on a chip): the register-level layer is written and model-tested, still not on silicon. P2 (sensors): the IMU is configured; the barometer raw counts and the BMS register map (B4, B5) are unchanged. P3 and D1: flag and pin request, see 0.7. P4 and D4: policy table. P8: 0.2. P9 and D6: per-axis masses. P10: the sensor board firmware exists; the compute link does not. P11, P12 and D5: seq byte kept, listed for the interface file. P14: the read-back is implemented, with no fault action. D2: held continuously, hold current unknown. D3: web value default. D7 (third arm servo role): it is the selector of the bolts and is driven by the sequences. D8: see 0.2.
+
+### 0.9 Untested hardware / unproven
+
+Only a bench or a real chip can show these. Ranked, highest consequence first.
+
+1. Nothing has run on silicon. The register model checks that the sequences, arithmetic and ordering follow ST's public sources; it is not the chip, and the model's own rules are my reading of those sources.
+2. The ESC current loop on a real inverter: the ADC trigger point inside the PWM period and the sample time [assumed], dead time 500 ns [assumed], shunt offsets, encoder alignment (`enc_offset_counts` 0, no alignment routine), real R and L, whether the 500 Hz current-loop bandwidth is right. The AS5047P frame and `angle14` per electrical turn are [recall].
+3. FAULT_N and the TIM1 hardware break: real break behaviour, the 10 k pull-down, the polarity (the model proves the firmware's handling of break, not the board).
+4. Servo side: homes (crank 2400, winch 300, selector 256 counts), servo ids, lock-bit mapping, the register scaling (speed counts per second, ACC in 100 counts per second squared, torque permille) are [assumed] or [recall]; the SCS0009 scale is a conflict between the repo and the web (D3). The arm tables, the winch follow rate (50 Hz here against 100 Hz in the plant) and the joint-at-stop checks of the plant (not sensed by the firmware) were not tested against the mechanism.
+5. The park mechanism: solenoid hold current and heating, the lock servo pulse widths [assumed], `PARK_x` polarity, the missing mechanical-angle telemetry (0.4), coast against brake in the HOLD states, the 0.47 N m park torque.
+6. Plant fidelity: the controller, the sequences, the CG trim and the steering were tested only against stub plants (vertical motion, an idealised CG error plant). At a 3 mm CG error the idealised stub is more pessimistic than the full model reported by the physics engineer; the trim result (0.157 m) is not a flight prediction.
+7. Sensor board: the vendor start-up tables of the flow sensor (about 60 writes) and the range sensor (about 90) are not in the firmware and the flow sensor's inter-read delays are not in the HAL, so flow and range values mean nothing on a real part; flow axes and constants are [assumed]; the range-ready polarity is [assumed]; the barometer and the battery monitor (B4, B5) are still raw or guessed.
+8. Flash: the G474 page size is 2 KB in dual-bank mode and 4 KB in single-bank mode (option byte; ST HAL), double-word programming, the new relock, the config and log page placement, a write during a bus collapse.
+9. Clocks: the 8 MHz crystal is [assumed]; HSI16 accuracy on the G0 boards (about 1 percent) against the 1 Mbit/s ring; FDCAN data rate error 1.19 percent at 85 MHz; the regulator start-up and PLL lock waits are software loops that the model does not time.
+10. Buses: USART driver-enable timing [assumed] (hardware DE only on the `_DE` pins: flight SENS UART5, sensor board LINK USART1; software DE elsewhere), the ring through the slip rings (reply within 200 us, bit errors), I2C timing equations [recall], the FDCAN transmitter delay compensation rule [assumed], SPI, I2C and CAN are polled and interrupt-free apart from the ESC loop and the USART ring buffers, no DMA is used, the TIM4 encoder mode is unused.
+11. Interrupt vectors: the vector table is generated from ST's IRQ list; the slots are not host-tested; the independent watchdog is off by default (`CX_IWDG_START`, set only for the ESC), so a hung firmware is caught only by the external watchdog; BOR and POR are indistinguishable in `hal_reset_cause`.
+12. The G031K8 pin 23 is 'PA12 [PA10]': the firmware never writes the SYSCFG remap bits and assumes their reset value (hw_interface_changes.json SB2); the G071 RAM is 36 KB in the linker script and 32 KB in the CMSIS header; LPUART exists only on the G4.
+13. Timing: CPI, flash wait states, interrupt latency; the instruction counts exclude register access and wire time.
+
+
+---
+
+The sections below are the stage 5 text (firmware 0.1). Section 0 supersedes them where they differ (0.8 lists the changes).
 
 ## 1. Status in one page
 

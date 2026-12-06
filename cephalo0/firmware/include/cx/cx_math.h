@@ -3,6 +3,7 @@
 #pragma once
 #include "cx_types.h"
 float cx_sqrtf(float x);
+float cx_sqrtf_soft(float x);                        /* the software version the Cortex-M0+ images use; exposed for the tests */
 void cx_sincos_turns16(uint16_t phase, float *s, float *c);   /* phase 65536 = 2 pi */
 float cx_sinf(float rad);
 float cx_cosf(float rad);
