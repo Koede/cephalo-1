@@ -1,0 +1,165 @@
+<mujoco model="cephalo0_arm_B_tendon_check">
+  <compiler angle="degree" meshdir="meshes" autolimits="true" inertiafromgeom="false"/>
+  <option timestep="0.0005" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="5"/>
+  <default>
+    <joint damping="0.002" armature="0"/>
+    <geom contype="0" conaffinity="0" density="0" rgba="0.82 0.78 0.55 1"/>
+  </default>
+  <asset>
+    <mesh name="arm_B_seg00" file="arm_B_seg00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg01" file="arm_B_seg01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg02" file="arm_B_seg02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg03" file="arm_B_seg03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg04" file="arm_B_seg04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg05" file="arm_B_seg05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_B_seg06" file="arm_B_seg06.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="mount" pos="0 0 0">
+      <inertial pos="0 0 0" mass="0.50000" diaginertia="0.004 0.004 0.006"/>
+      <body name="servo_S_L" pos="0.09627822 0.02 -0.03663871" quat="0.7911842 0 -0.6115779 0">
+        <inertial pos="0 0 0" mass="0.07450" diaginertia="1e-6 1e-6 1e-6"/>
+        <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5"/>
+      </body>
+      <body name="servo_W" pos="0.07863027 -0.018 -0.06279108" quat="0.9238795 0 -0.3826834 0">
+        <inertial pos="0 0 0" mass="0.05500" diaginertia="1e-6 1e-6 1e-6"/>
+        <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5"/>
+      </body>
+      <body name="servo_Lk" pos="0.1059839 0 0.001849955" quat="0.7009093 0 -0.7132504 0">
+        <inertial pos="0 0 0" mass="0.01400" diaginertia="1e-6 1e-6 1e-6"/>
+        <geom type="box" size="0.01160 0.01265 0.00605" rgba="0.2 0.2 0.25 0.5"/>
+      </body>
+      <site name="guide" pos="0.1235039 0 -0.08180609" size="0.0015" rgba="1 0 0 1"/>
+      <body name="winch" pos="0.09909975 0 -0.1366188">
+        <joint name="winch" type="slide" axis="-0.4067366 0 -0.9135455" range="-0.05400 0.01200" limited="true" damping="0" armature="119.0250" solreflimit="0.002 1"/>
+        <inertial pos="0 0 0" mass="0.01" diaginertia="1e-6 1e-6 1e-6"/>
+        <site name="anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1"/>
+      </body>
+      <body name="bolt_L0" pos="0.1467935 0 -0.03908541">
+        <joint name="bolt_L0" type="slide" axis="0 1 0" range="0 0.01200" limited="true" damping="2" solreflimit="0.002 1"/>
+        <inertial pos="0 0 0" mass="0.02" diaginertia="1e-7 1e-7 1e-7"/>
+        <geom name="boltg_L0" type="capsule" fromto="0 0.025000 0 0 0.049000 0" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.002 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1"/>
+      </body>
+      <body name="bolt_L1" pos="0.1286264 0 -0.02734039">
+        <joint name="bolt_L1" type="slide" axis="0 1 0" range="0 0.01200" limited="true" damping="2" solreflimit="0.002 1"/>
+        <inertial pos="0 0 0" mass="0.02" diaginertia="1e-7 1e-7 1e-7"/>
+        <geom name="boltg_L1" type="capsule" fromto="0 0.025000 0 0 0.049000 0" size="0.001500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.002 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1"/>
+      </body>
+      <site name="su_0" pos="0.1332656 0 -0.059881" size="0.0012" rgba="1 0.4 0 1"/>
+      <geom name="drum_0" type="cylinder" size="0.003892 0.0015" pos="0.1370318 0 -0.0610105" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>
+      <body name="seg0" pos="0.1370318 0 -0.0610105">
+        <joint name="j0" type="hinge" axis="0 -1 0" range="-156.9000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002"/>
+        <inertial pos="-0.004847134 -4.392825e-10 0.01992828" mass="0.031009" fullinertia="1.723706e-05 4.882102e-06 1.589075e-05 -8.369333e-14 -7.959348e-07 -2.017459e-13"/>
+        <geom type="mesh" mesh="arm_B_seg00"/>
+        <site name="pin0" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+        <site name="sd_0" pos="-0.003359459 0 0.002043046" size="0.0012" rgba="1 0.4 0 1"/>
+        <site name="su_1" pos="-0.005477107 0 0.03253651" size="0.0012" rgba="1 0.4 0 1"/>
+        <geom name="drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>
+        <geom name="jaw_L0_0" type="box" size="0.004000 0.004000 0.003000" pos="0.004722086 0.028 0.02353087" quat="0.7735482 0 -0.6337375 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.002 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1"/>
+        <body name="seg1" pos="0.005288657 0 0.03075935">
+          <joint name="j1" type="hinge" axis="0 -1 0" range="-84.1000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002"/>
+          <inertial pos="-0.003974529 -1.310636e-10 0.01664822" mass="0.028803" fullinertia="1.614806e-05 4.671267e-06 1.374674e-05 2.640689e-14 -4.809135e-07 1.413624e-14"/>
+          <geom type="mesh" mesh="arm_B_seg01"/>
+          <site name="pin1" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+          <site name="sd_1" pos="-0.01055785 0 0.002755311" size="0.0012" rgba="1 0.4 0 1"/>
+          <site name="su_2" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1"/>
+          <geom name="drum_2" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>
+          <geom name="jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01397311 0.028 -0.0008672912" quat="-0.03098957 0 -0.9995197 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.002 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1"/>
+          <geom name="jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.007737651 0.028 -0.01166742" quat="-0.4729221 0 -0.8811042 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.002 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1"/>
+          <body name="seg2" pos="0.003179524 0 0.03025115">
+            <joint name="j2" type="hinge" axis="0 -1 0" range="-12.5000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002"/>
+            <inertial pos="-0.006594314 -1.017677e-11 0.01574232" mass="0.027235" fullinertia="1.512386e-05 4.142194e-06 1.261994e-05 3.967247e-15 6.403379e-08 -1.818988e-14"/>
+            <geom type="mesh" mesh="arm_B_seg02"/>
+            <site name="pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+            <site name="sd_2" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1"/>
+            <site name="su_3" pos="-0.01334612 0 0.027579" size="0.0012" rgba="1 0.4 0 1"/>
+            <geom name="drum_3" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>
+            <body name="seg3" pos="-0.003179524 0 0.03025115">
+              <joint name="j3" type="hinge" axis="0 -1 0" range="-12.5000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002"/>
+              <inertial pos="-0.009044356 -2.155068e-10 0.01433294" mass="0.025332" fullinertia="1.382851e-05 3.821034e-06 1.156223e-05 1.944034e-14 6.147919e-07 2.987539e-14"/>
+              <geom type="mesh" mesh="arm_B_seg03"/>
+              <site name="pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+              <site name="sd_3" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1"/>
+              <site name="su_4" pos="-0.01878847 0 0.02420152" size="0.0012" rgba="1 0.4 0 1"/>
+              <geom name="drum_4" type="cylinder" size="0.010479 0.0015" pos="-0.009399612 0 0.02892903" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>
+              <body name="seg4" pos="-0.009399612 0 0.02892903">
+                <joint name="j4" type="hinge" axis="0 -1 0" range="-12.5000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002"/>
+                <inertial pos="-0.01123952 -1.05517e-10 0.01258793" mass="0.023407" fullinertia="1.229188e-05 3.529546e-06 1.075109e-05 -1.568823e-15 1.055098e-06 1.907486e-14"/>
+                <geom type="mesh" mesh="arm_B_seg04"/>
+                <site name="pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+                <site name="sd_4" pos="-0.009795596 0 -0.003813962" size="0.0012" rgba="1 0.4 0 1"/>
+                <site name="tip_anchor" pos="-0.01325286 0 0.003951174" size="0.0015" rgba="1 0 0 1"/>
+                <body name="seg5" pos="-0.01520889 0 0.02634257">
+                  <joint name="j5" type="hinge" axis="0 -1 0" range="-12.5000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0"/>
+                  <inertial pos="-0.01315156 9.711556e-11 0.01054334" mass="0.021458" fullinertia="1.059462e-05 3.264357e-06 1.010222e-05 -2.208376e-14 1.282662e-06 1.057835e-14"/>
+                  <geom type="mesh" mesh="arm_B_seg05"/>
+                  <site name="pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+                  <body name="seg6" pos="-0.02035347 0 0.02260482">
+                    <joint name="j6" type="hinge" axis="0 -1 0" range="-12.5000 0.0000" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0"/>
+                    <inertial pos="-0.01191777 -2.03498e-10 0.005690415" mass="0.015836" fullinertia="7.422690e-06 1.815958e-06 7.914185e-06 -7.004725e-14 6.598801e-07 4.859734e-14"/>
+                    <geom type="mesh" mesh="arm_B_seg06"/>
+                    <site name="pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="cord" width="0.001" stiffness="60000.0" damping="1.0" springlength="0 0.209712" rgba="1 0.2 0.2 1">
+      <site site="anchor"/>
+      <site site="guide"/>
+      <site site="su_0"/>
+      <geom geom="drum_0"/>
+      <site site="sd_0"/>
+      <site site="su_1"/>
+      <geom geom="drum_1"/>
+      <site site="sd_1"/>
+      <site site="su_2"/>
+      <geom geom="drum_2"/>
+      <site site="sd_2"/>
+      <site site="su_3"/>
+      <geom geom="drum_3"/>
+      <site site="sd_3"/>
+      <site site="su_4"/>
+      <geom geom="drum_4"/>
+      <site site="sd_4"/>
+      <site site="tip_anchor"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <general name="winch_motor" joint="winch" gainprm="24.50000" biastype="affine" biasprm="0 0 -6228.8136" ctrlrange="-12 12" ctrllimited="true" forcerange="-294.000 294.000"/>
+    <position name="bolt_L0_act" joint="bolt_L0" kp="30000" kv="60" ctrlrange="0 0.01200" forcerange="-400 400"/>
+    <position name="bolt_L1_act" joint="bolt_L1" kp="30000" kv="60" ctrlrange="0 0.01200" forcerange="-400 400"/>
+  </actuator>
+  <sensor>
+    <tendonpos name="cord_len" tendon="cord"/>
+    <jointpos name="q0" joint="j0"/>
+    <force name="F0" site="pin0"/>
+    <torque name="T0" site="pin0"/>
+    <jointpos name="q1" joint="j1"/>
+    <force name="F1" site="pin1"/>
+    <torque name="T1" site="pin1"/>
+    <jointpos name="q2" joint="j2"/>
+    <force name="F2" site="pin2"/>
+    <torque name="T2" site="pin2"/>
+    <jointpos name="q3" joint="j3"/>
+    <force name="F3" site="pin3"/>
+    <torque name="T3" site="pin3"/>
+    <jointpos name="q4" joint="j4"/>
+    <force name="F4" site="pin4"/>
+    <torque name="T4" site="pin4"/>
+    <jointpos name="q5" joint="j5"/>
+    <force name="F5" site="pin5"/>
+    <torque name="T5" site="pin5"/>
+    <jointpos name="q6" joint="j6"/>
+    <force name="F6" site="pin6"/>
+    <torque name="T6" site="pin6"/>
+    <jointpos name="winch_x" joint="winch"/>
+    <jointpos name="bolt_L0_x" joint="bolt_L0"/>
+    <jointpos name="bolt_L1_x" joint="bolt_L1"/>
+  </sensor>
+</mujoco>
