@@ -55,7 +55,7 @@ EVENTS = {n: i for i, n in enumerate(["CMD_ARM", "CMD_DISARM", "CMD_PROP", "CMD_
 class Inst:
     def __init__(self, lib, variant=0):
         self.lib = lib; self.mem = C.create_string_buffer(lib.cx_size() + 64); self.p = C.cast(self.mem, C.c_void_p)
-        lib.cx_init(self.p, variant); self.buf = C.create_string_buffer(2048); self.tel = (C.c_float * 24)()
+        lib.cx_init(self.p, variant); self.buf = C.create_string_buffer(2048); self.tel = (C.c_float * 32)()
     def step(self, dt): self.lib.cx_step(self.p, dt)
     def gpio_in(self, pin, v): self.lib.cx_gpio_in(self.p, PIN[pin] if isinstance(pin, str) else pin, int(v))
     def gpio_out(self, pin): return self.lib.cx_gpio_out(self.p, PIN[pin] if isinstance(pin, str) else pin)
@@ -73,7 +73,7 @@ class Inst:
         out = []; t = C.c_uint32(); c = C.c_uint16(); a = C.c_uint16(); i = 0
         while self.lib.cx_log_read(self.p, i, C.byref(t), C.byref(c), C.byref(a)): out.append((t.value, c.value, a.value)); i += 1
         return out
-    def telemetry(self): n = self.lib.cx_telemetry(self.p, self.tel, 24); return list(self.tel[:n])
+    def telemetry(self): n = self.lib.cx_telemetry(self.p, self.tel, 32); return list(self.tel[:n])
     def t_us(self): return self.lib.cx_time_us(self.p)
 
 # ---------------------------------------------------------------- stub plants
@@ -114,8 +114,11 @@ class EscPlant:
         ccr = (C.c_uint16 * 3)(); self.en = bool(self.e.lib.cx_pwm_get(self.e.p, ccr)); self.ccr = tuple(ccr)
 
 class PyServo:
-    def __init__(self, sid, big_endian):
-        self.id = sid; self.be = big_endian; self.pos = 2048.0; self.goal = 2048; self.speed = 2000.0; self.st = 0; self.buf = []; self.reply = None; self.reply_at = 0; self.torque = True; self.moves = 0
+    """Feetech servo stub on one bus: register writes of the firmware (goal block at 42 or the 7 byte block at ACC 41, torque limit 48, torque enable 40), the 8 byte state read, a position that moves at the
+    commanded speed.  Firmware 0.2: the servos start at the homes of the sequence tables (crank, winch, selector) and report a load of 15 percent while moving, 1 percent at rest."""
+    def __init__(self, sid, big_endian, home=2048):
+        self.id = sid; self.be = big_endian; self.pos = float(home); self.goal = int(home); self.speed = 2000.0; self.st = 0; self.buf = []; self.reply = None; self.reply_at = 0; self.torque = True; self.moves = 0
+        self.acc_reg = 0; self.tlim = 1000; self.writes = []
     def word(self, a, b): return (a << 8 | b) if self.be else (b << 8 | a)
     def put(self, v): return bytes([(v >> 8) & 255, v & 255]) if self.be else bytes([v & 255, (v >> 8) & 255])
     def feed(self, byte, now_us):
@@ -131,9 +134,12 @@ class PyServo:
                 ins = body[2]; pr = body[3:-1]
                 if ins == 2 and pr[0] == 56 and pr[1] == 8:
                     mv = int(self.pos) != self.goal
-                    d = self.put(int(self.pos)) + self.put(0x0100 if mv else 0) + self.put(300 if mv else 20) + bytes([120, 35]); self.reply = self.pack(d); self.reply_at = now_us + 150
+                    d = self.put(int(self.pos)) + self.put(0x0100 if mv else 0) + self.put(150 if mv else 10) + bytes([120, 35]); self.reply = self.pack(d); self.reply_at = now_us + 150
                 elif ins == 3 and pr[0] == 42 and len(pr) >= 7:
                     self.goal = self.word(pr[1], pr[2]); sp = self.word(pr[5], pr[6]); self.speed = float(sp) if sp else self.speed; self.moves += 1
+                elif ins == 3 and pr[0] == 41 and len(pr) >= 8:                                      # ACC, goal, time, speed in one write (STS series)
+                    self.acc_reg = pr[1]; self.goal = self.word(pr[2], pr[3]); sp = self.word(pr[6], pr[7]); self.speed = float(sp) if sp else self.speed; self.moves += 1
+                elif ins == 3 and pr[0] == 48 and len(pr) >= 3: self.tlim = self.word(pr[1], pr[2])
                 elif ins == 3 and pr[0] == 40: self.torque = pr[1] != 0
     def pack(self, d):
         body = bytes([self.id, len(d) + 2, 0]) + d; return b"\xff\xff" + body + bytes([~sum(body) & 255])
@@ -144,21 +150,29 @@ class PyServo:
 class RotorBoard:
     def __init__(self, lib, flight_lib, variant, bits):
         self.inst = Inst(lib, variant); self.b = variant; self.flight_lib = flight_lib
-        self.servos = [[PyServo(1, False), PyServo(2, False), PyServo(3, True)] for _ in range(2)]
+        # homes: the final positions of the return sequence (stowed pose) and the defaults of the table [assumed homes, see seq_tables_gen.h]
+        fin = lambda t, bus, sid: flight_lib.cx_aq_final(variant, t, bus, sid)
+        self.home = {1: 300, 2: 2400, 3: fin(1, 0, 3)}
+        self.servos = [[PyServo(1, False, self.home[1]), PyServo(2, False, self.home[2]), PyServo(3, True, self.home[3])] for _ in range(2)]
         self.inst.adc("RO_ADC_VIN", 25.0 / 0.008862)
         for n in ("RO_FLT_12A", "RO_FLT_12B", "RO_FLT_6A", "RO_FLT_6B"): self.inst.gpio_in(n, 1)
-        self.fin = {(t, bus, sid): flight_lib.cx_aq_final(variant, t, bus, sid) for t in (2, 3) for bus in (0, 1) for sid in (1, 2)}
+        self.fin = {(t, bus, sid): fin(t, bus, sid) for t in (1, 2, 3) for bus in (0, 1) for sid in (1, 2, 3)}
     def powered(self, bus, sid):
         return self.inst.gpio_out(("RO_EN_12A", "RO_EN_12B")[bus] if sid < 3 else ("RO_EN_6A", "RO_EN_6B")[bus])
+    def pose_ok(self, bus, t):
+        """The lock sense bit of an arm slot: set when the arm stands where the last move of sequence t leaves it.  The arm angle is the crank where the sequence moves it, else the winch payout;
+        the selector must stand where the sequence leaves it.  (Same model as the stub plant of tests/test_seq.c.)"""
+        wn, cr, sel = self.servos[bus]
+        fs, fw, fsel = self.fin[(t, bus, 2)], self.fin[(t, bus, 1)], self.fin[(t, bus, 3)]
+        if fsel < 0: fsel = self.home[3]
+        if abs(sel.pos - fsel) > 4: return False
+        if fs >= 0: return abs(cr.pos - fs) <= 25
+        return abs(wn.pos - (fw if fw >= 0 else self.home[1])) <= 25
     def locks(self):
         m = 0
         for bus in (0, 1):
-            sw, wn = self.servos[bus][1].pos, self.servos[bus][0].pos
-            near = lambda a, b: abs(a - b) < 40
-            if near(sw, 2048) and near(wn, 2048): m |= 1 << (3 * bus + 0)
-            for t, bit in ((2, 1), (3, 2)):
-                fs = self.fin[(t, bus, 2)]; fw = self.fin[(t, bus, 1)]
-                if (fs < 0 or near(sw, fs) or (fs < 0 and near(sw, 2048))) and near(wn, fw): m |= 1 << (3 * bus + bit)
+            for t in (1, 2, 3):
+                if self.pose_ok(bus, t): m |= 1 << (3 * bus + t - 1)
         return m
     def step(self, dt, now):
         i = self.inst; i.step(dt)

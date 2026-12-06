@@ -1,0 +1,170 @@
+{
+ "sim": "s6_ring_dropout",
+ "question": "Do the 12 V rail and the rotor MCU survive a 1 ms and a 10 ms slip ring dropout, with and without load shedding, and how big is the recharge inrush?",
+ "criteria": [
+  {
+   "text": "1ms_idle_noshed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_idle_noshed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "1ms_idle_noshed: 12 V stays >= 11.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_idle_shed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_idle_shed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "1ms_idle_shed: 12 V stays >= 11.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_noshed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_noshed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_noshed: 12 V stays >= 11.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_shed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_shed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "1ms_one_shed: 12 V stays >= 11.0 V",
+   "ok": true
+  },
+  {
+   "text": "10ms_idle_noshed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "10ms_idle_noshed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "10ms_idle_shed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "10ms_idle_shed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "10ms_one_noshed: 3.3 V stays >= 3.0 V",
+   "ok": false
+  },
+  {
+   "text": "10ms_one_noshed: inrush after the contact returns <= 11 A",
+   "ok": true
+  },
+  {
+   "text": "10ms_one_shed: 3.3 V stays >= 3.0 V",
+   "ok": true
+  },
+  {
+   "text": "10ms_one_shed: inrush after the contact returns <= 11 A",
+   "ok": true
+  }
+ ],
+ "results": {
+  "1ms_idle_noshed": {
+   "vin_min_V": 29.13732929,
+   "v12_min_V": 11.98888567,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992051907,
+   "inrush_peak_A": 6.448273644,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.98587993
+  },
+  "1ms_idle_shed": {
+   "vin_min_V": 29.13732917,
+   "v12_min_V": 11.98888567,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992051907,
+   "inrush_peak_A": 6.448275234,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.98587993
+  },
+  "1ms_one_noshed": {
+   "vin_min_V": 20.61297462,
+   "v12_min_V": 11.95915322,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992028103,
+   "inrush_peak_A": 10.17016006,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.88156362
+  },
+  "1ms_one_shed": {
+   "vin_min_V": 20.61297462,
+   "v12_min_V": 11.95915322,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992028103,
+   "inrush_peak_A": 10.17016006,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.88156362
+  },
+  "10ms_idle_noshed": {
+   "vin_min_V": 24.67919568,
+   "v12_min_V": 11.98887551,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992051817,
+   "inrush_peak_A": 10.08607949,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.98587993
+  },
+  "10ms_idle_shed": {
+   "vin_min_V": 24.67919559,
+   "v12_min_V": 11.98887551,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.992051817,
+   "inrush_peak_A": 10.08607949,
+   "v12_end_V": 11.98889119,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.98587993
+  },
+  "10ms_one_noshed": {
+   "vin_min_V": 13.77450256,
+   "v12_min_V": -0.8278334928,
+   "v3v3_min_V": -0.01163759888,
+   "v6_min_V": -0.6715930527,
+   "inrush_peak_A": 10.30251292,
+   "v12_end_V": 11.98889116,
+   "v3v3_end_V": 3.299080721,
+   "s12a_end_V": 11.88156359
+  },
+  "10ms_one_shed": {
+   "vin_min_V": 18.31656009,
+   "v12_min_V": 11.80556253,
+   "v3v3_min_V": 3.299080725,
+   "v6_min_V": 5.991827781,
+   "inrush_peak_A": 10.2146029,
+   "v12_end_V": 11.98890135,
+   "v3v3_end_V": 3.299080725,
+   "s12a_end_V": 11.88157378
+  }
+ },
+ "passed": false,
+ "notes": ""
+}

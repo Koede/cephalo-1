@@ -3,9 +3,9 @@ These are numbers the real firmware would carry in flash.  They come from the re
 exactly as rev5/arms_sim.py used them.  They are calibration data, not poses: the plant never reads them."""
 import os, sys, math, json
 import numpy as np
-PHYS = os.path.dirname(os.path.abspath(__file__)); REV5 = os.path.join(PHYS, "..", "rev5")
-if REV5 not in sys.path: sys.path.insert(0, REV5)
-import rev5_features as RF
+PHYS = os.path.dirname(os.path.abspath(__file__)); REV6 = os.path.abspath(os.path.join(PHYS, "..", "rev6"))
+if REV6 not in sys.path: sys.path.insert(0, REV6)
+import rev6_features as RF
 import arms_cad as CD
 import arm_gen as MG
 import arms_common as AC

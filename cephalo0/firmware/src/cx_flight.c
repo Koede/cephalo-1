@@ -7,6 +7,7 @@
 #define LOCK_PROP 0x12u
 #define LOCK_LEGS 0x24u
 #define ST_STATUS_LEN 33
+#define CX_TRIM_RATE 0.05f      /* CG-trim transfer rate, 1/s of the integrator content [assumed, tuned on the idealised plant in tests/test_ctrl.c] */
 
 static uint32_t now_ms(flight_t *f) { return hal_time_us(&f->hal) / 1000u; }
 static void lg(flight_t *f, uint16_t code, uint16_t arg) { log_put(&f->log, now_ms(f), code, arg); }
@@ -19,13 +20,16 @@ void flight_init(flight_t *f) {
   log_init(&f->log); lg(f, LOG_BOOT, hal_reset_cause(h)); lg(f, LOG_VERSION, (uint16_t)((CX_FW_VERSION_MAJOR << 8) | CX_FW_VERSION_MINOR));
   cfg_load(h, &f->cfg);
   att_init(&f->att, 1000.0f);
-  ctrl_params_flight(&f->cp); ctrl_init(&f->cs);
+  ctrl_params_set(&f->cp, f->cfg.gain_row); ctrl_init(&f->cs);               /* the integral gain row comes from the configuration (default 0, the reference row) */
+  if (f->cfg.cg_trim_on) f->cp.trim_rate = CX_TRIM_RATE;
+  fsm_set_esc_loss_policy(f->cfg.esc_loss_row);                                  /* D4 */
   fsm_init(&f->fsm);
   ring_master_init(&f->rm[0], h, CX_UART_FC_RING_A, CXP_FC_RINGA_DE); ring_master_init(&f->rm[1], h, CX_UART_FC_RING_B, CXP_FC_RINGB_DE);
   hal_uart_open(h, CX_UART_FC_RING_A, 1000000u, CX_UART_DE_SOFT); hal_uart_open(h, CX_UART_FC_RING_B, 1000000u, CX_UART_DE_SOFT);
   sens_rx_init(&f->sens, h, CX_UART_FC_SENSOR); radio_init(&f->radio, h, CX_UART_FC_RADIO);
   hal_uart_open(h, CX_UART_FC_STEER, 1000000u, CX_UART_DE_SOFT | CX_UART_ECHO);
-  f->arms_at = AQ_STOWED; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_STOWED;
+  ft_bus_init(&f->steer_bus, h, CX_UART_FC_STEER, CXP_FC_STEER_DIR, true);
+  f->arms_at = SQ_AT_STOWED; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_STOWED;
   f->boot_us = hal_time_us(h);
   hal_gpio_write(h, CXP_FC_MOTOR_EN_REQ, false); hal_gpio_write(h, CXP_FC_KILL_REQ, false); hal_gpio_write(h, CXP_FC_WD_ARM, true);
   f->tasks[0] = (cx_task){ "comm", 250u, 0, flight_task_comm, 0, 0 };
@@ -69,30 +73,98 @@ void flight_task_att(void *ctx) {
   f->wd_level = !f->wd_level; hal_gpio_write(&f->hal, CXP_FC_WD_KICK, f->wd_level);   /* external watchdog: toggle every ms */
 }
 
+static void steer_readback(flight_t *f);
+static void pick_imu(flight_t *f, float gyro[3], float accel[3], uint32_t now);
+static void cal_collect(flight_t *f, const float g[3], const float a[3]);
+static void cal_reset(flight_t *f, bool invalidate);
+
+/* IMU data for the controller and the calibration: the sensor board when its packet is fresh, else the on-board IMU */
+static void pick_imu(flight_t *f, float gyro[3], float accel[3], uint32_t now) {
+  const bool fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 5000u;
+  for (int i = 0; i < 3; ++i) { gyro[i] = fresh && (f->sens.last.valid & SENS_V_GYRO) ? f->sens.last.gyro[i] : f->imu.gyr[i]; accel[i] = fresh && (f->sens.last.valid & SENS_V_ACC) ? f->sens.last.acc[i] : f->imu.acc[i]; }
+}
+/* power-on calibration at rest: 500 samples (1 s at 500 Hz) of a still body make a block; one motion sample (gyro above 0.1 rad/s or |a| off 9.81 by 0.4) restarts the block and invalidates
+   the stored one, so a block that exists was taken at rest and nothing has moved since [assumed thresholds].  ctrl_calibrate takes the block when the spool starts. */
+#define CAL_N 500u
+static void cal_reset(flight_t *f, bool invalidate) { f->cal_n = 0; for (int i = 0; i < 3; ++i) f->cal_sg[i] = f->cal_sa[i] = 0.0f; if (invalidate) f->cal_valid = false; }
+static void cal_collect(flight_t *f, const float g[3], const float a[3]) {
+  const float gm2 = g[0] * g[0] + g[1] * g[1] + g[2] * g[2], am = cx_sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
+  if (!(gm2 < 0.01f) || !(cx_absf(am - f->cp.g) < 0.4f)) { cal_reset(f, true); return; }
+  for (int i = 0; i < 3; ++i) { f->cal_sg[i] += g[i]; f->cal_sa[i] += a[i]; }
+  if (++f->cal_n >= CAL_N) { const float k = 1.0f / (float)CAL_N; for (int i = 0; i < 3; ++i) { f->cal_g[i] = f->cal_sg[i] * k; f->cal_a[i] = f->cal_sa[i] * k; } f->cal_valid = true; f->n_cal_blocks++; cal_reset(f, false); }
+}
+
 /* ---------------- CAN, ring masters, sensor board, radio ---------------- */
 static void ring_results(flight_t *f, int i) {
   ring_result r;
   while (ring_master_take(&f->rm[i], &r)) {
     const uint32_t now = hal_time_us(&f->hal);
-    if (r.cmd == RING_CMD_STATUS && r.ok && r.len >= ST_STATUS_LEN) { memcpy(f->rstat[i], r.data, ST_STATUS_LEN); f->rstat_valid[i] = true; f->rstat_us[i] = now; aq_status(&f->aq[i], f->rstat[i], now); }
-    else if (r.cmd == RING_CMD_SERVO_MOVE) aq_ack(&f->aq[i], r.ok ? r.status : 0xFFu, f->rm[i].link_ok, now);
+    if (r.cmd == RING_CMD_STATUS && r.ok && r.len >= ST_STATUS_LEN) { memcpy(f->rstat[i], r.data, ST_STATUS_LEN); f->rstat_valid[i] = true; f->rstat_us[i] = now; f->rstat_n[i]++; }
+    else if (r.cmd == RING_CMD_SERVO_MOVE || r.cmd == RING_CMD_SERVO_TORQUE) seq_ack(&f->sq, (uint8_t)i, r.ok ? r.status : 0xFFu, f->rm[i].link_ok);
     else if (r.cmd == RING_CMD_EFUSE_ENABLE && r.ok && r.status == RING_ST_OK) f->efuse_cmd_sent[i] = true;
   }
 }
+static void seq_inputs(flight_t *f) {
+  seq_in *s = &f->sin; const uint32_t now = hal_time_us(&f->hal); s->now_us = now;
+  for (int i = 0; i < 2; ++i) {
+    s->rstat[i] = f->rstat[i]; s->rvalid[i] = f->rstat_valid[i] && (uint32_t)(now - f->rstat_us[i]) < 300000u; s->rlink[i] = f->rm[i].link_ok; s->rstat_n[i] = f->rstat_n[i];
+    s->omega[i] = f->tel[i].omega; s->esc_ok[i] = esc_speed_ok(f, i); s->esc_state[i] = f->tel[i].state;
+    s->winding_c[i] = f->tel[i].temp_c;
+  }
+  s->pack_v = f->pack_v_f; s->volt_min = f->cfg.batt_crit_v; s->winding_valid = (f->cfg.flags & CFG_F_WINDING_NTC) != 0; s->winding_max = f->cfg.winding_abort_c;
+}
+/* Park pins (D2).  hw_interface.json: pin A is a solenoid behind EN_SOL ("pulse only" in the interface file), pin B is a servo behind EN_LOCKB with a 50 Hz pulse on LOCKB_PWM (TIM3_CH1);
+   PARK_A_IN/OUT and PARK_B_IN/OUT are inputs.  Firmware 0.1 wrote to the PARK_x_OUT inputs: wrong.  Retracted = the rotor may turn; the solenoid must be held ON for as long as that is so (deploy, ready, flight).
+   Pulse widths of the servo and the polarity of the sense inputs are [assumed], see hw_interface_changes.json (park_solenoid_hold, park_lock_b). */
+#define PARKB_RETRACT_US 2000u
+#define PARKB_EXTEND_US 1000u
+static void park_pins(flight_t *f, bool retract) {
+  hal_t *h = &f->hal; f->park_pin_retracted = retract; f->park_cmd_us = hal_time_us(h) | 1u;
+  hal_gpio_write(h, CXP_FC_EN_SOL, retract);                                   /* held for the whole time the pin must stay out of the way */
+  hal_gpio_write(h, CXP_FC_EN_LOCKB, true);                                    /* the servo supply is on while it moves; it is switched off one second after an extend */
+  hal_servo_pulse_us(h, 0, retract ? PARKB_RETRACT_US : PARKB_EXTEND_US);
+}
+/* system steps of the sequences: the flight MCU does them itself (ESC commands, park pins) */
+static void exec_sys(flight_t *f, const seq_act *a) {
+  hal_t *h = &f->hal; f->sys_us = hal_time_us(h);
+  switch (a->sys) {
+    case SQ_SYS_PINS_OUT: park_pins(f, true); break;      /* pull both park pins [sim s3_deploy.py] */
+    case SQ_SYS_PINS_IN: park_pins(f, false); break;
+    case SQ_SYS_SPOOL: f->sys_mode = SYS_MODE_SPOOL; f->sys_rpm[0] = (float)a->a0; f->sys_rpm[1] = (float)a->a2; f->sys_rate = (float)a->a1; f->sys_omega_cmd[0] = cx_absf(f->tel[0].omega); f->sys_omega_cmd[1] = cx_absf(f->tel[1].omega); break;
+    case SQ_SYS_BRAKE: f->sys_mode = SYS_MODE_BRAKE; f->sys_stop_level = (uint8_t)a->a0; break;
+    case SQ_SYS_PARK: f->sys_mode = SYS_MODE_PARK; park_pins(f, false); break;   /* the pin extends (spring) as the rotor creeps to the index */
+    case SQ_SYS_ESC_OFF: f->sys_mode = SYS_MODE_IDLE; break;
+    default: break;
+  }
+}
+static uint8_t seq_for_state(fsm_state s) { return s == S_DEPLOY_PROP ? SQ_SEQ_DEPLOY_PROP : s == S_STOW_PROP ? SQ_SEQ_RETURN : s == S_DEPLOY_LEGS ? SQ_SEQ_STAND_UP : SQ_SEQ_SIT_DOWN; }
 void flight_task_comm(void *ctx) {
   flight_t *f = (flight_t *)ctx; cx_can_frame fr;
   for (uint8_t i = 0; i < 2u; ++i) {                                    /* bus i carries ESC i only */
     while (hal_can_recv(&f->hal, i, &fr)) { esc_telem t; if (can_unpack_telem(&fr, i ? CAN_NODE_ESC_B : CAN_NODE_ESC_A, &t)) { f->tel[i] = t; f->tel_us[i] = hal_time_us(&f->hal); f->tel_seen[i] = true; f->n_tel_rx++; } }
   }
+  for (int i = 0; i < 2; ++i) { ring_master_poll(&f->rm[i]); ring_results(f, i); }
+  /* the status poll goes first when it is due (50 Hz), then the sequence */
+  uint8_t idle = 0;
   for (int i = 0; i < 2; ++i) {
-    ring_master_poll(&f->rm[i]); ring_results(f, i);
-    aq_step st; const uint32_t now = hal_time_us(&f->hal);
-    if (f->aq[i].state == AQ_SEND && ring_master_idle(&f->rm[i]) && aq_next(&f->aq[i], &st, now)) {
-      const uint8_t a[6] = { st.bus, st.id, (uint8_t)st.pos, (uint8_t)(st.pos >> 8), (uint8_t)st.speed, (uint8_t)(st.speed >> 8) };
-      if (ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_SERVO_MOVE, a, 6)) aq_sent(&f->aq[i], now);
+    if (!ring_master_idle(&f->rm[i])) continue;
+    if (f->poll_due[i]) { if (ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_STATUS, 0, 0)) f->poll_due[i] = false; continue; }
+    idle = (uint8_t)(idle | (1u << i));
+  }
+  if (f->sq.state == SQS_RUN) {
+    seq_inputs(f); seq_update(&f->sq, &f->sin);
+    seq_act a;
+    while (f->sq.state == SQS_RUN && seq_next(&f->sq, &f->sin, idle, &a)) {
+      if (a.kind == SA_SYS) { exec_sys(f, &a); continue; }
+      uint8_t args[9]; uint8_t n;
+      if (a.kind == SA_MOVE) { args[0] = a.bus; args[1] = a.id; cx_put_u16(args + 2, a.pos); cx_put_u16(args + 4, a.speed); args[6] = a.acc; cx_put_u16(args + 7, a.torque); n = 9; }   /* the 9 byte form: acc and torque limit after the 6 bytes of the old form */
+      else { args[0] = a.bus; args[1] = a.id; args[2] = a.on ? 1u : 0u; n = 3; }
+      if (ring_master_send(&f->rm[a.board], a.board ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, a.kind == SA_MOVE ? RING_CMD_SERVO_MOVE : RING_CMD_SERVO_TORQUE, args, n)) { seq_sent(&f->sq, &a); idle = (uint8_t)(idle & ~(1u << a.board)); }
+      else { seq_ack(&f->sq, a.board, RING_ST_BUSY, true); break; }                       /* the queue did not take it: the sequencer retries in 20 ms */
     }
   }
   sens_rx_poll(&f->sens); radio_poll(&f->radio);
+  steer_readback(f);
 }
 
 /* ---------------- ESC commands ---------------- */
@@ -107,7 +179,7 @@ void flight_task_ctrl(void *ctx) {
   f->ctrl_active = (s == S_PROP_SPOOL || s == S_PROP_FLY || s == S_PROP_LAND);
   if (f->ctrl_active) {
     ctrl_in *in = &f->cin; const bool sens_fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 5000u;
-    for (int i = 0; i < 3; ++i) { in->gyro[i] = sens_fresh && (f->sens.last.valid & SENS_V_GYRO) ? f->sens.last.gyro[i] : f->imu.gyr[i]; in->accel[i] = sens_fresh && (f->sens.last.valid & SENS_V_ACC) ? f->sens.last.acc[i] : f->imu.acc[i]; }
+    pick_imu(f, in->gyro, in->accel, now);
     in->flow_valid = sens_fresh && (f->sens.last.valid & SENS_V_FLOW); in->rng_valid = sens_fresh && (f->sens.last.valid & SENS_V_RANGE);
     in->flow[0] = f->sens.last.flow[0]; in->flow[1] = f->sens.last.flow[1]; in->rng = f->sens.last.range;
     in->cmd_pos[0] = in->cmd_pos[1] = 0.0f; in->cmd_z = f->cfg.hover_z_m; in->cmd_psi = 0.0f; in->cmd_land = (s == S_PROP_LAND);
@@ -115,7 +187,10 @@ void flight_task_ctrl(void *ctx) {
     wa = f->cout.om_a; wb = f->cout.om_b; f->d_cmd[0] = f->cout.d_x; f->d_cmd[1] = f->cout.d_y;
     f->th_tilt_deg = cx_sqrtf(f->cout.diag[0] * f->cout.diag[0] + f->cout.diag[1] * f->cout.diag[1]) * 57.29578f;
     sens_rx_poll(&f->sens);
-  } else f->th_tilt_deg = f->att.tilt_rad * 57.29578f;
+  } else {
+    f->th_tilt_deg = f->att.tilt_rad * 57.29578f;
+    if (s == S_BALL || s == S_DEPLOY_PROP || s == S_PROP_READY) { float g[3], a[3]; pick_imu(f, g, a, now); cal_collect(f, g, a); } else cal_reset(f, false);
+  }
   const bool unparking = (int32_t)(f->unpark_until_us - now) > 0;
   for (int i = 0; i < 2; ++i) {
     const float tqmax = 3.6f;
@@ -127,9 +202,15 @@ void flight_task_ctrl(void *ctx) {
       case S_SPINDOWN: send_esc(f, i, ESC_MODE_BRAKE, 0.0f, 3.0f, ESC_FLAG_ARM); break;
       case S_PARK: send_esc(f, i, ESC_MODE_PARK_CREEP, f->cfg.park_creep, 0.47f, ESC_FLAG_ARM); break;
       case S_BALL: case S_DEPLOY_PROP: case S_PROP_READY: case S_STOW_PROP: case S_DEPLOY_LEGS: case S_LEGS: case S_STOW_LEGS:
-        if (s == S_PROP_READY && f->tel[i].state == ESC_ST_PARKED) send_esc(f, i, ESC_MODE_PARK_CREEP, f->cfg.park_creep, 0.47f, ESC_FLAG_ARM);   /* keep the parked state; the ESC ignores creep while PARKED */
+        if ((s == S_DEPLOY_PROP || s == S_PROP_READY || s == S_STOW_PROP) && f->sys_mode == SYS_MODE_SPOOL) {          /* SYS step spool: ramp the set-point to the rpm of the table, then hold it (PROP_READY keeps the rotors at 200 rpm) */
+          const float tgt = (i ? f->sys_rpm[1] : f->sys_rpm[0]) * (CX_PI_F / 30.0f), step = f->sys_rate * 0.002f; float *c = &f->sys_omega_cmd[i];
+          *c += cx_clampf(tgt - *c, -step, step); send_esc(f, i, ESC_MODE_SPEED, *c, 3.6f, ESC_FLAG_ARM);
+        } else if ((s == S_DEPLOY_PROP || s == S_PROP_READY || s == S_STOW_PROP) && f->sys_mode == SYS_MODE_BRAKE) send_esc(f, i, ESC_MODE_BRAKE, 0.0f, 3.6f, ESC_FLAG_ARM);
+        else if (((s == S_DEPLOY_PROP || s == S_PROP_READY || s == S_STOW_PROP) && f->sys_mode == SYS_MODE_PARK) || (s == S_PROP_READY && f->tel[i].state == ESC_ST_PARKED))   /* the second case keeps the parked state; the ESC ignores creep while PARKED */
+          send_esc(f, i, ESC_MODE_PARK_CREEP, f->cfg.park_creep, 0.47f, ESC_FLAG_ARM);
         else send_esc(f, i, ESC_MODE_ARM, 0.0f, 0.0f, ESC_FLAG_ARM);
         break;
+      case S_HOLD_FAULT: if (f->brake_hold) send_esc(f, i, ESC_MODE_BRAKE, 0.0f, 3.6f, ESC_FLAG_ARM); else send_esc(f, i, ESC_MODE_COAST, 0.0f, 0.0f, 0); break;   /* after a sequence failure with spinning rotors: brake first, then drop the motor power */
       case S_KILLED: { cx_can_frame fr; can_pack_stop(&fr); hal_can_send(h, 0, &fr); hal_can_send(h, 1, &fr); }   /* the broadcast stop goes out on both buses */
       /* fall through */
       default: send_esc(f, i, ESC_MODE_COAST, 0.0f, 0.0f, 0); break;
@@ -143,44 +224,90 @@ uint16_t steer_pos_counts(float d_m) {
   const float x = cx_clampf(cx_clampf(d_m, -0.030f, 0.030f) / 0.040f, -1.0f, 1.0f);
   return (uint16_t)(2048.5f + cx_asinf(x) * (4096.0f / CX_TWO_PI_F));      /* round to the nearest count: truncation left the two directions one count apart */
 }
+uint16_t steer_angle_counts(float angle_rad) {
+  const float c = 2048.5f + angle_rad * (4096.0f / CX_TWO_PI_F);
+  return (uint16_t)cx_clampf(c, 0.0f, 4095.0f);
+}
+/* In the air the controller commands a CG shift (m, body axes); ctrl_stage_angles turns it into the two stage servo angles with the real stage geometry (slides at 45 and 135 deg).
+   On the ground in ball mode the sticks ask for a slide each (+-30 mm) and the crank law of steer_pos_counts is used. */
 void flight_task_steer(void *ctx) {
-  flight_t *f = (flight_t *)ctx; float d[2] = { 0.0f, 0.0f };
-  if (f->ctrl_active) { d[0] = f->d_cmd[0]; d[1] = f->d_cmd[1]; }
-  else if (f->fsm.state == S_BALL && f->radio_seen) { d[0] = ((float)f->radio.ch[1] - 992.0f) / 820.0f * 0.030f; d[1] = ((float)f->radio.ch[0] - 992.0f) / 820.0f * 0.030f; }   /* sticks: full travel +-30 mm of slide (it was +-35 mm, past the crank limit, found in review) */
+  flight_t *f = (flight_t *)ctx; uint16_t goal[2] = { 2048, 2048 };
+  if (f->ctrl_active) {
+    ctrl_stage_angles(&f->cp, f->d_cmd[0], f->d_cmd[1], &f->stage_ang[0], &f->stage_ang[1]);
+    goal[0] = steer_angle_counts(f->stage_ang[0]); goal[1] = steer_angle_counts(f->stage_ang[1]);
+  } else if (f->fsm.state == S_BALL && f->radio_seen) {
+    goal[0] = steer_pos_counts(((float)f->radio.ch[1] - 992.0f) / 820.0f * 0.030f); goal[1] = steer_pos_counts(((float)f->radio.ch[0] - 992.0f) / 820.0f * 0.030f);   /* sticks: full travel +-30 mm of slide (it was +-35 mm, past the crank limit, found in review) */
+    f->stage_ang[0] = f->stage_ang[1] = 0.0f;
+  }
+  f->steer_goal[0] = goal[0]; f->steer_goal[1] = goal[1];
+  if (!ft_bus_idle(&f->steer_bus)) return;                                   /* a read-back transaction is still on the wire: the 10 ms period has room, skip this write */
   uint8_t data[12], ids[2] = { 1, 2 }; uint8_t pkt[24];
   for (size_t i = 0; i < 2u; ++i) {
-    const uint16_t pos = steer_pos_counts(d[i]);
-    ft_put_word(FT_MODEL_STS3215, data + 6u * i, pos); ft_put_word(FT_MODEL_STS3215, data + 6u * i + 2u, 0); ft_put_word(FT_MODEL_STS3215, data + 6u * i + 4u, 0);
+    ft_put_word(FT_MODEL_STS3215, data + 6u * i, goal[i]); ft_put_word(FT_MODEL_STS3215, data + 6u * i + 2u, 0); ft_put_word(FT_MODEL_STS3215, data + 6u * i + 4u, 0);
   }
   const size_t n = ft_build_sync_write(pkt, sizeof pkt, FT_REG_GOAL_POS, 6, ids, data, 2);
-  if (n) { hal_gpio_write(&f->hal, CXP_FC_STEER_DIR, true); hal_uart_set_dir(&f->hal, CX_UART_FC_STEER, true); hal_uart_write(&f->hal, CX_UART_FC_STEER, pkt, (uint16_t)n); f->steer_tx++; }
+  if (n && ft_bus_submit(&f->steer_bus, pkt, n, false, 0)) { f->steer_tx++; f->steer_rd_pending = true; }
+}
+/* read-back: after each write one servo is asked for its 8-byte state block (position, speed, load, voltage, temperature), alternating, so each servo is read at 50 Hz.
+   A position more than STEER_TRACK_ERR_COUNTS from the goal for 0.3 s sets steer_track_bad (monitoring only: no fault action is attached, see API_CHANGES.md). */
+static void steer_readback(flight_t *f) {
+  ft_bus_poll(&f->steer_bus);
+  const uint32_t now = hal_time_us(&f->hal);
+  if (f->steer_bus.reply_ready) {
+    f->steer_bus.reply_ready = false; const int k = f->steer_bus.reply.id == 2 ? 1 : 0; ft_state st;
+    f->steer_err[k] = f->steer_bus.reply.err;
+    if (ft_decode_state(FT_MODEL_STS3215, f->steer_bus.reply.params, f->steer_bus.reply.nparam, &st)) {
+      f->steer_fb[k] = st.pos; f->steer_fb_ok[k] = true; f->steer_load[k] = st.load_permille; f->steer_temp[k] = st.temp_c; f->steer_fb_us[k] = now; f->n_steer_fb++;
+      const int32_t e = (int32_t)st.pos - (int32_t)f->steer_goal[k];
+      if (e > STEER_TRACK_ERR_COUNTS || -e > STEER_TRACK_ERR_COUNTS) { if (!f->steer_err_since_us[k]) f->steer_err_since_us[k] = now ? now : 1u; if ((uint32_t)(now - f->steer_err_since_us[k]) > 300000u) f->steer_track_bad[k] = true; }
+      else { f->steer_err_since_us[k] = 0; f->steer_track_bad[k] = false; }
+    }
+  }
+  if (f->steer_bus.timed_out) { f->steer_bus.timed_out = false; const int k = (f->steer_rd_idx ^ 1) & 1; f->steer_fb_ok[k] = false; }
+  if (f->steer_rd_pending && ft_bus_idle(&f->steer_bus)) {
+    uint8_t pkt[16]; const uint8_t id = (uint8_t)(1u + f->steer_rd_idx);
+    const size_t n = ft_build_read(pkt, sizeof pkt, id, FT_REG_PRESENT_POS, 8);
+    if (n && ft_bus_submit(&f->steer_bus, pkt, n, true, id)) { f->steer_rd_idx ^= 1u; f->steer_rd_pending = false; }
+  }
 }
 
 /* ---------------- state machine task ---------------- */
 static void enter_state(flight_t *f, fsm_state from, fsm_state to) {
   hal_t *h = &f->hal; (void)from;
   lg(f, LOG_STATE, (uint16_t)((unsigned)from << 8 | (unsigned)to));
-  hal_gpio_write(h, CXP_FC_MOTOR_EN_REQ, fsm_motors_allowed(to));
+  if (to == S_HOLD_FAULT) f->brake_hold = f->seq_fail_code != 0 && f->sq.state == SQS_FAIL && (cx_absf(f->tel[0].omega) > 4.0f || cx_absf(f->tel[1].omega) > 4.0f) && esc_speed_ok(f, 0) && esc_speed_ok(f, 1);   /* a failed sequence with spinning rotors: brake before the power goes */
+  if (to == S_HOLD_FAULT) f->brake_hold_us = hal_time_us(h);
+  hal_gpio_write(h, CXP_FC_MOTOR_EN_REQ, fsm_motors_allowed(to) || (to == S_HOLD_FAULT && f->brake_hold));
   switch (to) {
-    case S_DISARMED: f->efuse_cmd_sent[0] = f->efuse_cmd_sent[1] = false; { const uint8_t m = 0; for (int i = 0; i < 2; ++i) ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_EFUSE_ENABLE, &m, 1); } break;
+    case S_SPINDOWN:                                      /* the flight is over: keep the CG trim the estimator learned (saved on the next disarm, the flash erase stalls the bus) */
+      if (f->cfg.cg_trim_on && f->cp.trim_rate > 0.0f && (cx_absf(f->cs.trim[0] - f->cfg.cg_trim_x) > 1e-4f || cx_absf(f->cs.trim[1] - f->cfg.cg_trim_y) > 1e-4f)) {
+        f->cfg.cg_trim_x = f->cs.trim[0]; f->cfg.cg_trim_y = f->cs.trim[1]; f->trim_dirty = true; lg(f, LOG_TRIM, (uint16_t)(int16_t)(f->cs.trim[0] * 1.0e5f)); }
+      break;
+    case S_DISARMED: if (f->trim_dirty) { if (cfg_save(h, &f->cfg)) f->trim_dirty = false; }
+      f->efuse_cmd_sent[0] = f->efuse_cmd_sent[1] = false; { const uint8_t m = 0; for (int i = 0; i < 2; ++i) ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_EFUSE_ENABLE, &m, 1); } break;
     case S_BALL: { const uint8_t m = 0x0F; for (int i = 0; i < 2; ++i) ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_EFUSE_ENABLE, &m, 1); } break;
-    case S_DEPLOY_PROP: case S_DEPLOY_LEGS: case S_STOW_PROP: case S_STOW_LEGS: {
-      const uint8_t t = (to == S_DEPLOY_PROP) ? AQ_PROP : (to == S_DEPLOY_LEGS) ? AQ_LEGS : AQ_STOWED, from_a = (to == S_DEPLOY_PROP || to == S_DEPLOY_LEGS) ? AQ_STOWED : f->arms_at;
-      for (int i = 0; i < 2; ++i) { aq_build(&f->aq[i], i != 0, from_a, t); aq_start(&f->aq[i]); }
+    case S_DEPLOY_PROP: case S_DEPLOY_LEGS: case S_STOW_PROP: case S_STOW_LEGS:
+      if (to == S_DEPLOY_PROP || to == S_DEPLOY_LEGS) f->sys_mode = SYS_MODE_IDLE;                  /* the rotors are parked at the start of a deploy */
+      f->seq_fail_code = 0; f->brake_hold = false; seq_start(&f->sq, seq_for_state(to), hal_time_us(h));
       f->lock_expect[0] = f->lock_expect[1] = 0xFF;                      /* locks are released while moving: no lock check */
       break;
-    }
-    case S_PROP_SPOOL: ctrl_init(&f->cs); f->unpark_until_us = hal_time_us(h) + 40000u; f->park_pin_retracted = true; hal_gpio_write(h, CXP_FC_PARK_A_OUT, true); hal_gpio_write(h, CXP_FC_PARK_B_OUT, true);
+    case S_PROP_SPOOL: f->sys_mode = SYS_MODE_IDLE; ctrl_init(&f->cs);
+      if (f->cal_valid) { ctrl_calibrate(&f->cs, f->cal_g, f->cal_a, f->cp.g); f->cal_used = true; lg(f, LOG_CAL, 1); } else { f->cal_used = false; lg(f, LOG_CAL, 0); }   /* 0: the controller falls back to its in-line 1 s average in the spool */
+      if (f->cfg.cg_trim_on) ctrl_set_trim(&f->cs, f->cfg.cg_trim_x, f->cfg.cg_trim_y);
+      f->unpark_until_us = hal_time_us(h) + 40000u; park_pins(f, true);
       hal_gpio_write(h, CXP_FC_COMP_EN, true); break;
-    case S_PARK: f->park_pin_retracted = false; hal_gpio_write(h, CXP_FC_PARK_A_OUT, false); hal_gpio_write(h, CXP_FC_PARK_B_OUT, false); break;   /* pin extends (spring) as the rotor creeps to the index [assumed polarity] */
-    case S_HOLD_FAULT: for (int i = 0; i < 2; ++i) aq_abort(&f->aq[i]); break;
+    case S_PARK: park_pins(f, false); break;   /* pin extends (spring) as the rotor creeps to the index [assumed polarity] */
+    case S_HOLD_FAULT: seq_abort(&f->sq); f->sys_mode = SYS_MODE_IDLE; break;
     case S_KILLED: hal_gpio_write(h, CXP_FC_KILL_REQ, true); hal_gpio_write(h, CXP_FC_MOTOR_EN_REQ, false); log_dump_flash(&f->log, h); break;
     default: break;
   }
-  if (to == S_PROP_READY) { f->arms_at = AQ_PROP; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_PROP; }
-  if (to == S_LEGS) { f->arms_at = AQ_LEGS; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_LEGS; }
-  if (to == S_BALL && (from == S_STOW_PROP || from == S_STOW_LEGS)) { f->arms_at = AQ_STOWED; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_STOWED; }
+  if (to == S_PROP_READY) { f->arms_at = SQ_AT_PROP; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_PROP; }
+  if (to == S_LEGS) { f->arms_at = SQ_AT_LEGS; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_LEGS; }
+  if (to == S_BALL && (from == S_STOW_PROP || from == S_STOW_LEGS)) { f->arms_at = SQ_AT_STOWED; f->lock_expect[0] = f->lock_expect[1] = (uint8_t)LOCK_STOWED; }
 }
+#ifdef CX_HOST_BUILD
+void flight_test_enter(flight_t *f, fsm_state to) { const fsm_state from = f->fsm.state; f->fsm.state = to; enter_state(f, from, to); }
+#endif
 static void feed(flight_t *f, fsm_event e) {
   const fsm_state before = f->fsm.state;
   fsm_feed(&f->fsm, e, &f->gi, now_ms(f));
@@ -194,7 +321,8 @@ static void fill_guard(flight_t *f) {
   g->armsw_ok = hal_gpio_read(&f->hal, CXP_FC_ARMSW_RD); g->estop_ok = hal_gpio_read(&f->hal, CXP_FC_ESTOP_RD);
   g->pack_v = f->pack_v_f; g->tilt_deg = f->att.tilt_rad * 57.29578f;
   for (int i = 0; i < 2; ++i) { g->esc_link[i] = esc_speed_ok(f, i); g->ring_link[i] = f->rm[i].link_ok && f->rstat_valid[i] && (uint32_t)(now - f->rstat_us[i]) < 200000u;
-    g->esc_stopped[i] = esc_speed_ok(f, i) && cx_absf(f->tel[i].omega) < 1.0f && f->tel[i].state != ESC_ST_RUN && f->tel[i].state != ESC_ST_BRAKE; }
+    g->esc_stopped[i] = esc_speed_ok(f, i) && cx_absf(f->tel[i].omega) < 1.0f && f->tel[i].state != ESC_ST_RUN && f->tel[i].state != ESC_ST_BRAKE;
+    g->esc_at_deploy_speed[i] = esc_speed_ok(f, i) && f->sys_mode == SYS_MODE_SPOOL && f->tel[i].state == ESC_ST_RUN && cx_absf(cx_absf(f->tel[i].omega) - f->sys_rpm[i] * (CX_PI_F / 30.0f)) <= (float)SQ_LIM_RPM_TOL * (CX_PI_F / 30.0f); }
   const uint32_t severe = f->fault_active & ~((1u << F_COMPUTE_LOSS) | (1u << F_BARO_FAIL) | (1u << F_BATT_WARN) | (1u << F_RADIO_LOSS));
   g->fault_latched = severe != 0;
   g->batt_takeoff_min_v = f->cfg.takeoff_min_v; g->batt_deploy_min_v = f->cfg.deploy_min_v; g->tilt_max_deg = f->cfg.tilt_ground_max_deg;
@@ -234,6 +362,18 @@ static uint32_t detect_faults(flight_t *f) {
   if (hal_reset_cause(&f->hal) == 1 && s == S_BOOT) m |= 1u << F_WDG_RESET;
   return m;
 }
+/* F3 (s7_faults): a rotor speed more than 10 percent below the command for 0.2 s is logged once per event; the controller recovers it by itself.  Only steady commands are judged:
+   the hover (PROP_FLY) and the 200 rpm hold of the deploy (PROP_READY with the spool step done). */
+static void esc_speed_monitor(flight_t *f, uint32_t now) {
+  const fsm_state s = f->fsm.state;
+  for (int i = 0; i < 2; ++i) {
+    const bool judged = (s == S_PROP_FLY || (s == S_PROP_READY && f->sys_mode == SYS_MODE_SPOOL)) && esc_speed_ok(f, i) && f->tel[i].state == ESC_ST_RUN && f->cmd[i].mode == ESC_MODE_SPEED && cx_absf(f->cmd[i].omega_cmd) > 20.0f;
+    const bool low = judged && cx_absf(f->tel[i].omega) < (1.0f - (float)SQ_LIM_ESC_SPEED_LOSS_PCT * 0.01f) * cx_absf(f->cmd[i].omega_cmd);
+    if (!low) { f->esc_low_since[i] = 0; f->esc_low_logged[i] = false; continue; }
+    if (!f->esc_low_since[i]) f->esc_low_since[i] = now | 1u;
+    else if (!f->esc_low_logged[i] && (uint32_t)(now - f->esc_low_since[i]) >= (uint32_t)SQ_LIM_ESC_SPEED_LOSS_MS * 1000u) { f->esc_low_logged[i] = true; f->n_esc_loss++; lg(f, LOG_ESC_SPEED, (uint16_t)i); }
+  }
+}
 void flight_task_fsm(void *ctx) {
   flight_t *f = (flight_t *)ctx; const uint32_t now = hal_time_us(&f->hal); const fsm_state s = f->fsm.state; f->n_fsm++;
   if (!f->selftest_done && (uint32_t)(now - f->boot_us) > 300000u && (uint32_t)(now - f->st_last_us) >= 100000u) {
@@ -243,7 +383,7 @@ void flight_task_fsm(void *ctx) {
     else if ((uint32_t)(now - f->boot_us) > 3000000u) feed(f, E_SELFTEST_FAIL);
     else f->selftest_done = false;
   }
-  fill_guard(f);
+  fill_guard(f); esc_speed_monitor(f, now);
   /* faults: level triggered, the matrix gives the action per state */
   const uint32_t m = detect_faults(f); const uint32_t newly = m & ~f->fault_active; f->fault_active = m; f->fault_latched_mask |= m;
   for (unsigned i = 0; i < F_COUNT; ++i) {
@@ -255,9 +395,15 @@ void flight_task_fsm(void *ctx) {
   /* progress events */
   const fsm_state c = f->fsm.state;
   if (c == S_DEPLOY_PROP || c == S_DEPLOY_LEGS || c == S_STOW_PROP || c == S_STOW_LEGS) {
-    bool done = true, fail = false; for (int i = 0; i < 2; ++i) { done = done && (f->aq[i].state == AQ_DONE); fail = fail || (f->aq[i].state == AQ_FAIL); }
-    if (fail) { lg(f, LOG_ARMSEQ, 0xFFFF); feed(f, E_FAULT_HOLD); }
-    else if (done) { feed(f, (c == S_STOW_PROP || c == S_STOW_LEGS) ? E_STOWED : E_STEP_DONE); }
+    if (f->sq.state == SQS_FAIL) {
+      f->seq_fail_code = f->sq.fail; f->seq_fail_step = f->sq.fail_step; f->seq_action = seq_fault_action(f->sq.fail);
+      lg(f, LOG_ARMSEQ, (uint16_t)((unsigned)f->sq.fail << 8 | (f->sq.fail_step & 0xFFu))); feed(f, E_FAULT_HOLD);
+    } else if (f->sq.state == SQS_DONE) { feed(f, (c == S_STOW_PROP || c == S_STOW_LEGS) ? E_STOWED : E_STEP_DONE); }
+  }
+  if (c == S_HOLD_FAULT && f->brake_hold) {                                      /* brake until both rotors are below 5 rpm (0.52 rad/s) or 20 s have passed [sim s7_faults F1c], then cut the motor power */
+    const float stop_w = (float)SQ_LIM_ABORT_STOP_RAD_S_X10 * 0.1f;
+    const bool slow = esc_speed_ok(f, 0) && esc_speed_ok(f, 1) && cx_absf(f->tel[0].omega) < stop_w && cx_absf(f->tel[1].omega) < stop_w;
+    if (slow || (uint32_t)(now - f->brake_hold_us) > (uint32_t)SQ_LIM_ABORT_STOP_MS * 1000u) { f->brake_hold = false; hal_gpio_write(&f->hal, CXP_FC_MOTOR_EN_REQ, false); lg(f, LOG_BRAKE_HOLD, slow ? 1u : 0u); }
   }
   if (c == S_PROP_SPOOL && f->cs.mode >= CTRL_LIFT) feed(f, E_SPOOL_READY);
   if (c == S_PROP_LAND && f->cs.mode == CTRL_LANDED) feed(f, E_TOUCHDOWN);
@@ -288,7 +434,9 @@ void flight_task_slow(void *ctx) {
   if (f->bms_ok) { f->pack_v = v; f->pack_a = a; f->pack_v_f = f->pack_v_f > 1.0f ? f->pack_v_f + 0.1f * (v - f->pack_v_f) : v; }
   f->vbus_adc = fc_vbus(h);
   f->baro_ok = baro_read(h, &f->baro_raw_p, &f->baro_raw_t) && f->baro_raw_p != 0;
-  for (int i = 0; i < 2; ++i) if (ring_master_idle(&f->rm[i]) && f->aq[i].state != AQ_SEND) ring_master_send(&f->rm[i], i ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A, RING_CMD_STATUS, 0, 0);   /* 50 Hz status poll */
+  f->poll_due[0] = f->poll_due[1] = true;                                  /* 50 Hz status poll: the comm task sends it before the next sequence action */
+  if (!f->park_pin_retracted && f->park_cmd_us && (uint32_t)(hal_time_us(h) - f->park_cmd_us) > 1000000u) { hal_gpio_write(h, CXP_FC_EN_LOCKB, false); hal_servo_pulse_us(h, 0, 0); f->park_cmd_us = 0; }   /* the park lock B servo has finished its extend: power and pulses off */
+  f->park_sense = (uint8_t)((hal_gpio_read(h, CXP_FC_PARK_A_IN) ? 1u : 0u) | (hal_gpio_read(h, CXP_FC_PARK_A_OUT) ? 2u : 0u) | (hal_gpio_read(h, CXP_FC_PARK_B_IN) ? 4u : 0u) | (hal_gpio_read(h, CXP_FC_PARK_B_OUT) ? 8u : 0u));   /* position sense of the pins, polarity [assumed]: telemetry only */
 }
 void flight_selftest(flight_t *f) {
   hal_t *h = &f->hal; uint32_t b = 0; const uint32_t now = hal_time_us(h);

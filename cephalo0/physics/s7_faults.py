@@ -24,6 +24,8 @@ from scen_common import *
 import seq
 from s3_deploy import deploy, spool_hover, extras, RPM, HOVER_RPM, TAIL
 import s4_hover as H
+import aero_mj
+import campaign_cfg as CCFG
 
 
 def servo_status(R, name):
@@ -32,7 +34,7 @@ def servo_status(R, name):
 
 
 def f1():
-    pl = PL.RobotPlant(aero=True, incidence_deg=18.0, extra_mass_kg=0.25)
+    pl = CCFG.plant(PL)
     R = Run(pl, "S7_F1", rec_every=0.01); extras(R); pl.hold(True)
     st = dict(fired=False, t_fire=None, pos=[], seen=None)
     imu = []
@@ -85,7 +87,7 @@ def f1():
 
 
 def f2():
-    pl = PL.RobotPlant(aero=True, incidence_deg=18.0, extra_mass_kg=0.25)
+    pl = CCFG.plant(PL)
     R = Run(pl, "S7_F2", rec_every=0.01); extras(R); pl.hold(True)
     seen = {}
     def hook(name, r, arg):
@@ -104,26 +106,27 @@ def f2():
                bolt_N_a0=h["bolt_N"].get("a0_L2"), bolt_N_a2=h["bolt_N"].get("a2_L2"), limit_N={n: v for n, v in h["limit"].items() if n.startswith("a0_") or n.startswith("a2_")}, rpm=(h["rpm_A"], h["rpm_B"]),
                max_speed=dict(rpm_A=sp["max"]["rpm_A"], pin=sp["max"]["pin_N"]))
     R.check("F2a lock sense shows the failure: x > 2 mm and in_jaw False with the selector at 0 deg", seen["x_mm"] > 2.0 and not seen["in_jaw"] and abs(seen["sel_deg"]) < 1.0, f"x {seen['x_mm']:.2f} mm, in_jaw {seen['in_jaw']}, selector {seen['sel_deg']:.1f} deg")
-    R.check("F2b (information) exit hinge of arm 0 at hover speed against arm 2 with its bolt in", True, f"a0 j2 {q_h:.2f} deg, a2 j2 {q_h2:.2f} deg (stop at -60), 200 rpm: {q200:.2f} deg, a0 pin j2 {h['pin_N'].get('a0_j2', 0):.0f} N vs a2 {h['pin_N'].get('a2_j2', 0):.0f} N, limit load a0 {h['limit'].get('a0_limit_j2', 0):.0f} N vs a2 {h['limit'].get('a2_limit_j2', 0):.0f} N")
+    R.check("F2b (information) exit hinge of arm 0 at hover speed against arm 2 with its bolt in", True, f"a0 j2 {q_h:.2f} deg, a2 j2 {q_h2:.2f} deg (stop at -63.2), 200 rpm: {q200:.2f} deg, a0 pin j2 {h['pin_N'].get('a0_j2', 0):.0f} N vs a2 {h['pin_N'].get('a2_j2', 0):.0f} N, limit load a0 {h['limit'].get('a0_limit_j2', 0):.0f} N vs a2 {h['limit'].get('a2_limit_j2', 0):.0f} N")
     R.save("S7_F2")
     out["checks"] = R.checks; out["events"] = R.events
     return out
 
 
-def hover_run(tag, fn_events, T, mu=0.6):
-    p, R, ap = H.load_hover(tag, mu=mu)
+def hover_run(tag, fn_events, T, mu=0.6, seed=1):
+    p, R, ap = H.load_hover(tag, mu=mu, seed=seed)
     R.advance(0.0)
     H.fly(R, ap, T, events=fn_events)
     return p, R, ap
 
 
-def f3():
+def f3(seed=1):
+    sfx = "" if seed == 1 else f"_s{seed}"
     out = {}
     for g in "AB":
         other = "B" if g == "A" else "A"
         t_loss = 3.0; t_back = 4.0
         ev = [(t_loss, lambda r, a, g=g: r.p._apply_commands(dict(faults=dict(esc_gain={g: 0.0})))), (t_back, lambda r, a, g=g: r.p._apply_commands(dict(faults=dict(esc_gain={g: 1.0}))))]
-        p, R, ap = hover_run(f"F3_{g}", ev, 16.0)
+        p, R, ap = hover_run(f"F3_{g}", ev, 16.0, seed=seed)
         t = R.arr("t"); t0 = t[0] + t_loss; t1 = t[0] + t_back
         m1 = (t >= t0) & (t <= t1 + 0.0); m2 = t >= t1
         z = R.arr("z") - H.R_BALL; tilt = R.arr("tilt_deg"); xy = np.hypot(R.arr("x"), R.arr("y"))
@@ -147,13 +150,13 @@ def f3():
         R.check(f"F3b ESC {g} 1 s torque loss: tilt below 30 deg, belly height above 0.30 m, back within 8 s of the torque returning",
                 res["tilt_max_deg"] < 30.0 and res["z_min_m"] > 0.30 and t_rec is not None and t_rec < 8.0,
                 f"tilt max {res['tilt_max_deg']:.1f} deg, belly min {res['z_min_m']:.2f} m, xy max {res['xy_max_m']:.2f} m, recovered {t_rec} s after the torque returned, yaw {res['yaw_change_deg']:.0f} deg, rotor {g} speed drop {res['speed_drop_failed_rpm']:.0f} rpm, other rotor torque peak {res['other_torque_peak_Nm']:.2f} N m")
-        R.save(f"S7_F3_{g}"); res["checks"] = R.checks; res["events"] = R.events
+        R.save(f"S7_F3_{g}{sfx}"); res["checks"] = R.checks; res["events"] = R.events
         out[g] = res
     return out
 
 
-def f4():
-    p, R, ap = H.load_hover("F4")
+def f4(seed=1):
+    p, R, ap = H.load_hover("F4", seed=seed)
     R.advance(0.0)
     H.fly(R, ap, 2.0)
     z_cut = float(R.arr("z")[-1] - H.R_BALL); t_cut = p.t
@@ -181,7 +184,7 @@ def f4():
     xb = max(float(np.max(R.arr(n)[sl])) for n in R.rec if "_bolt_" in n and "_boltF_" not in n)
     blade = max(float(np.max(R.arr(f"a{k}_foot_F")[sl])) for k in range(4))
     q_end = {k: {jj: float(R.arr(f"a{k}_q{jj}")[-1]) for jj in p.arms[k]["joints"]} for k in range(4)}
-    nominal = {"A": {2: -60.0, **{jj: -12.0 for jj in range(3, 10)}}, "B": {0: 0.0, 1: -84.0, **{jj: -12.0 for jj in range(2, 7)}}}
+    nominal = aero_mj.NOMINAL
     dev = max((abs(q_end[k][jj] - nominal[p.group[k]][jj]), k, jj) for k in range(4) for jj in q_end[k] if jj in nominal[p.group[k]])
     wp = max(pin.values())
     tfall = (th - t_cut) if th else None
@@ -199,11 +202,40 @@ def f4():
     R.check("F4r (written after the run) loads measured from the impact on: pin below 2.1 kN, bolt contact below 500 N, bolt x below 0.4 mm, driven joints (not the spring-held tail knuckles) within 5 deg of their stops", wp_h < 2100.0 and bolt_h < 500.0 and xb_h < 0.4 and dev_nt[0] < 5.0,
             f"after impact: pin {wp_h:.0f} N ({out['pin_worst_after_impact']}), bolt contact {bolt_h:.0f} N, bolt x {xb_h:.2f} mm, worst driven joint {dev_nt[0]:.1f} deg (arm {dev_nt[1]} j{dev_nt[2]}), worst tail knuckle {tail_dev[0]:.1f} deg")
     R.check("F4b (information) free fall", True, f"fall {tfall} s from {z_cut:.2f} m, impact {v_imp} m/s, tilt {tilt_imp:.1f} deg, rotor {wA:.0f} / {wB:.0f} rpm, blade strike peak {blade:.0f} N, end tilt {out['tilt_end_deg']:.1f} deg")
-    R.save("S7_F4"); out["checks"] = R.checks; out["events"] = R.events
+    R.save("S7_F4" + ("" if seed == 1 else f"_s{seed}")); out["checks"] = R.checks; out["events"] = R.events
     return out
 
 
 CASES = dict(f1=f1, f2=f2, f3=f3, f4=f4)
+
+def _seeds(fn, name, pick, seeds=(1, 2, 3, 4, 5)):
+    """stage 6: the scenario for several noise seeds; pick(result) -> dict of the numbers to compare"""
+    rows = []
+    for sd in seeds:
+        t0 = time.time(); r = fn(seed=sd); rows.append(dict(seed=sd, **pick(r))); print(f"   {name} seed {sd}: {rows[-1]}  ({time.time() - t0:.0f} s)", flush=True)
+    spread = {}
+    for k in rows[0]:
+        if k == "seed": continue
+        v = [r[k] for r in rows if isinstance(r.get(k), (int, float)) and r.get(k) is not None]
+        if v: spread[k] = dict(mean=float(np.mean(v)), std=float(np.std(v)), min=float(np.min(v)), max=float(np.max(v)), n=len(v))
+    return dict(rows=rows, spread=spread)
+
+
+def f3_seeds():
+    out = {}
+    for sd in (1, 2, 3, 4, 5):
+        out[sd] = f3(seed=sd)
+    rows = {g: [dict(seed=sd, **{k: out[sd][g][k] for k in ("z_min_m", "tilt_max_deg", "xy_max_m", "t_detect_s", "t_recover_s", "yaw_change_deg", "other_torque_peak_Nm")}) for sd in out] for g in "AB"}
+    spread = {g: {k: dict(mean=float(np.mean([r[k] for r in rows[g] if r[k] is not None])), std=float(np.std([r[k] for r in rows[g] if r[k] is not None])), min=float(np.min([r[k] for r in rows[g] if r[k] is not None])), max=float(np.max([r[k] for r in rows[g] if r[k] is not None]))) for k in rows[g][0] if k != "seed" and any(r[k] is not None for r in rows[g])} for g in "AB"}
+    return dict(rows=rows, spread=spread)
+
+
+def f4_seeds():
+    return _seeds(f4, "F4", lambda r: {k: r[k] for k in ("fall_time_s", "impact_speed_m_s", "tilt_at_impact_deg", "pin_peak_after_impact_N", "bolt_contact_peak_after_impact_N", "blade_strike_peak_N", "worst_joint_not_tail_deg", "tilt_end_deg") if k in r})
+
+
+CASES.update(f3_seeds=f3_seeds, f4_seeds=f4_seeds)
+
 if __name__ == "__main__":
     which = sys.argv[1].split(",") if len(sys.argv) > 1 else list(CASES)
     for w in which:

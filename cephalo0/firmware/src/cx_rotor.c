@@ -4,7 +4,7 @@
 static const uint8_t EF_PIN[4] = { CXP_RO_EN_12A, CXP_RO_EN_12B, CXP_RO_EN_6A, CXP_RO_EN_6B };
 static const uint8_t EF_FLT[4] = { CXP_RO_FLT_12A, CXP_RO_FLT_12B, CXP_RO_FLT_6A, CXP_RO_FLT_6B };
 static const uint8_t LOCK_PIN[ROTOR_NLOCK] = { CXP_RO_LOCK1, CXP_RO_LOCK2, CXP_RO_LOCK3, CXP_RO_LOCK4, CXP_RO_LOCK5, CXP_RO_LOCK6 };
-enum { PEND_MOVE = 1, PEND_TORQUE = 2 };
+enum { PEND_MOVE = 1, PEND_TORQUE = 2, PEND_TLIM = 4 };
 enum { K_NONE = 0, K_WRITE = 1, K_POLL = 2, K_RELAY = 3 };
 
 void rotor_default_cfg(rotor_cfg *c, bool b) {
@@ -14,11 +14,11 @@ void rotor_default_cfg(rotor_cfg *c, bool b) {
   for (uint8_t i = 0; i < 6; ++i) { c->servo[i].bus = (uint8_t)(i / 3u); c->servo[i].id = (uint8_t)(1u + i % 3u); c->servo[i].model = m[i % 3u]; c->servo[i].efuse = (uint8_t)(i % 3u == 2u ? (i < 3u ? EF_6A : EF_6B) : (i < 3u ? EF_12A : EF_12B)); }
   c->addr = b ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A;
   c->vin_shed_x10mV = 2000; c->vin_resume_x10mV = 2200; c->resume_hold_us = 100000u; c->stagger_us = 50000u;
-  c->ring_hold_us = 500000u; c->ring_loss_us = 2000000u; c->efuse_fault_us = 2000u; c->big_move_min_us = 30000u; c->big_move_max_us = 3000000u;
+  c->budget_mA = ROTOR_BUDGET_MA; c->ring_hold_us = 500000u; c->ring_loss_us = 2000000u; c->efuse_fault_us = 2000u; c->big_move_min_us = 30000u; c->big_move_max_us = 3000000u;
   c->flt_active_low = true; c->en_active_high = true; c->lock_active_high = true; c->vin_mV_per_lsb_x1000 = 8862;
 }
 
-static bool is_big(const rotor_t *r, uint8_t s) { return ft_model((ft_model_t)r->cfg.servo[s].model)->big; }
+static uint16_t stall_mA(const rotor_t *r, uint8_t s) { return (uint16_t)(ft_model((ft_model_t)r->cfg.servo[s].model)->stall_current_a * 1000.0f + 0.5f); }
 static int8_t find_servo(const rotor_t *r, uint8_t bus, uint8_t id) {
   for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].bus == bus && r->cfg.servo[i].id == id) return (int8_t)i;
   return -1;
@@ -29,23 +29,29 @@ static void ef_apply(rotor_t *r) {
   r->ef_eff = eff;
   for (uint8_t i = 0; i < 4; ++i) { const bool on = ((uint32_t)eff >> i) & 1u; hal_gpio_write(&r->hal, EF_PIN[i], r->cfg.en_active_high ? on : !on); }
 }
-static void heavy_release(rotor_t *r) { r->heavy_owner = -1; }
+static void budget_sum(rotor_t *r) {
+  uint16_t sum = 0; uint8_t mask = 0;
+  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->move_mA[i]) { sum = (uint16_t)(sum + r->move_mA[i]); mask = (uint8_t)(mask | (1u << i)); }
+  r->move_mA_sum = sum; r->move_mask = mask; if (sum > r->move_mA_peak) r->move_mA_peak = sum;
+}
+static void move_release(rotor_t *r, uint8_t s) { r->move_mA[s] = 0; budget_sum(r); }
+static void move_release_fuse(rotor_t *r, uint8_t fuse_mask) { for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].efuse & fuse_mask) r->move_mA[i] = 0; budget_sum(r); }
 static void shed_now(rotor_t *r) {
   if (!r->shed) { r->shed = true; r->shed_events++; r->shed_since_us = hal_time_us(&r->hal); r->stagger_idx = 0; r->vin_ok_timing = false; r->flags |= ROTOR_FL_SHED; }
   ef_apply(r);                                   /* the pins go low in this call: this is the fast path */
-  heavy_release(r);
+  move_release_fuse(r, EF_12V_MASK);
   for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].efuse & EF_12V_MASK) { r->pend[i] = 0; r->st_valid[i] = false; }
 }
 
 uint8_t rotor_status_block(const rotor_t *r, uint8_t *o) {
   uint8_t n = 0;
   o[n++] = r->ef_eff; o[n++] = r->ef_fault; o[n++] = r->lock_db;
-  uint8_t fl = r->flags; if (r->heavy_owner >= 0) fl |= ROTOR_FL_HEAVY_BUSY; else fl = (uint8_t)(fl & ~ROTOR_FL_HEAVY_BUSY);
+  uint8_t fl = r->flags; if (r->move_mask) fl |= ROTOR_FL_MOVING; else fl = (uint8_t)(fl & ~ROTOR_FL_MOVING);
   o[n++] = fl;
   const uint32_t vin = ((uint32_t)r->vin_code * r->cfg.vin_mV_per_lsb_x1000) / 10000u;     /* x 10 mV */
   cx_put_u16(o + n, (uint16_t)vin); n += 2;
   cx_put_u16(o + n, (uint16_t)(r->shed_events > 0xFFFFu ? 0xFFFFu : r->shed_events)); n += 2;
-  o[n++] = (uint8_t)(r->heavy_owner < 0 ? 0xFFu : (uint8_t)r->heavy_owner);
+  o[n++] = r->move_mask;                                              /* bit s: servo slot s holds a share of the current budget (0.1 sent the heavy owner here, 0xFF = none) */
   for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) {
     cx_put_u16(o + n, r->st[i].pos); n += 2;
     o[n++] = (uint8_t)(r->st[i].load_permille / 8);                   /* signed, 8 permille per count */
@@ -53,24 +59,31 @@ uint8_t rotor_status_block(const rotor_t *r, uint8_t *o) {
   }
   return n;
 }
+/* SERVO_MOVE: [bus, id, pos(2), speed(2)] (the 6 byte form of firmware 0.1) or [bus, id, pos(2), speed(2), acc, torque(2)] (0.2).  acc goes to the ACC register of the STS servos
+   (100 counts/s2 [recall]), torque is the torque limit in permille written to the torque limit register when it differs from the last value written; 0 leaves both as they are. */
 static uint8_t servo_move(rotor_t *r, const uint8_t *a, uint8_t n) {
   if (n < 6) return RING_ST_BAD_ARG;
   const int8_t s = find_servo(r, a[0], a[1]); if (s < 0) return RING_ST_BAD_ARG;
   const uint16_t pos = cx_get_u16(a + 2), speed = cx_get_u16(a + 4);
+  const uint8_t acc = n >= 9u ? a[6] : 0u; const uint16_t tq = n >= 9u ? cx_get_u16(a + 7) : 0u;
+  if (tq > 1000u) return RING_ST_BAD_ARG;
   if (r->cfg.servo[s].efuse & r->ef_eff) { /* powered */ } else return (r->shed && (r->cfg.servo[s].efuse & EF_12V_MASK)) ? RING_ST_SHED : RING_ST_BAD_ARG;   /* unpowered servo */
-  if (is_big(r, (uint8_t)s)) {
-    const uint32_t now = hal_time_us(&r->hal);
-    if (r->heavy_owner >= 0 && r->heavy_owner != s) { r->heavy_denied++; return RING_ST_BUSY; }        /* the serialisation rule, enforced here as well as in the flight board */
-    /* time the move: distance / speed, bounded.  speed is in counts per second [recall: Feetech speed unit is steps/s], 0 means the servo's maximum */
-    const int32_t dist = (int32_t)pos - (int32_t)(r->st_valid[s] ? r->st[s].pos : r->goal[s]);
-    const uint32_t d = (uint32_t)(dist < 0 ? -dist : dist);
-    uint32_t t_us = speed ? (d * 1000u / (speed ? speed : 1u)) * 1000u : r->cfg.big_move_max_us;
-    if (t_us < r->cfg.big_move_min_us) t_us = r->cfg.big_move_min_us;
-    if (t_us > r->cfg.big_move_max_us) t_us = r->cfg.big_move_max_us;
-    r->heavy_owner = s; r->heavy_since_us = now; r->heavy_until_us = now + t_us + 100000u; r->heavy_grants++;
-  }
+  const uint32_t now = hal_time_us(&r->hal);
+  const uint32_t budget = r->cfg.budget_mA ? r->cfg.budget_mA : ROTOR_BUDGET_MA; const uint16_t mine = stall_mA(r, (uint8_t)s);
+  uint32_t others = 0; for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (i != (uint8_t)s) others += r->move_mA[i];
+  if (others && others + mine > budget) { r->move_denied++; return RING_ST_BUSY; }              /* over the budget (a single servo is always allowed) */
+  /* time the move: distance / speed, bounded.  speed is in counts per second [recall: Feetech speed unit is steps/s], 0 means the servo's maximum */
+  const int32_t dist = (int32_t)pos - (int32_t)(r->st_valid[s] ? r->st[s].pos : r->goal[s]);
+  const uint32_t d = (uint32_t)(dist < 0 ? -dist : dist);
+  uint32_t t_us = speed ? (d * 1000u / (speed ? speed : 1u)) * 1000u : r->cfg.big_move_max_us;
+  if (t_us < r->cfg.big_move_min_us) t_us = r->cfg.big_move_min_us;
+  if (t_us > r->cfg.big_move_max_us) t_us = r->cfg.big_move_max_us;
+  if (!r->move_mA[s]) { r->move_grants++; r->move_since_us[s] = now; }
+  r->move_mA[s] = mine; r->move_until_us[s] = now + t_us + 100000u; budget_sum(r);
   r->goal[s] = pos; r->pend[s] = (uint8_t)(r->pend[s] | PEND_MOVE);
-  r->cmd_speed[s] = speed;
+  r->cmd_speed[s] = speed; r->cmd_acc[s] = acc;
+  if (!r->torque_on[s]) { r->torque_on[s] = true; r->pend[s] = (uint8_t)(r->pend[s] | PEND_TORQUE); }       /* a move drives the servo: the torque is switched on after the goal is written (HOLD_MOVE of the sit-down takes over a servo that was off) */
+  if (tq && tq != r->torque_written[s]) { r->torque_limit[s] = tq; r->pend[s] = (uint8_t)(r->pend[s] | PEND_TLIM); }
   return RING_ST_OK;
 }
 static uint8_t ring_cb(void *u, uint8_t cmd, const uint8_t *a, uint8_t n, uint8_t *out, uint8_t *nout) {
@@ -91,7 +104,7 @@ static uint8_t ring_cb(void *u, uint8_t cmd, const uint8_t *a, uint8_t n, uint8_
       const int8_t s = find_servo(r, a[0], a[1]); if (s < 0) return RING_ST_BAD_ARG;
       if (!(r->cfg.servo[s].efuse & r->ef_eff)) return RING_ST_SHED;
       r->torque_on[s] = a[2] != 0; r->pend[s] = (uint8_t)(r->pend[s] | PEND_TORQUE);
-      if (!r->torque_on[s] && r->heavy_owner == s) heavy_release(r);
+      if (!r->torque_on[s]) move_release(r, (uint8_t)s);
       return RING_ST_OK;
     }
     case RING_CMD_EFUSE_ENABLE: {
@@ -102,7 +115,7 @@ static uint8_t ring_cb(void *u, uint8_t cmd, const uint8_t *a, uint8_t n, uint8_
       return (r->shed && (r->ef_req & EF_12V_MASK)) ? RING_ST_SHED : RING_ST_OK;
     }
     case RING_CMD_LOCK_STATE: out[0] = r->lock_db; *nout = 1; return RING_ST_OK;
-    case RING_CMD_SHED_LOAD: { const uint8_t mask = n ? (uint8_t)(a[0] & EF_12V_MASK) : EF_12V_MASK; r->ef_req = (uint8_t)(r->ef_req & ~mask); ef_apply(r); if (mask & EF_12V_MASK) heavy_release(r); out[0] = r->ef_eff; *nout = 1; return RING_ST_OK; }
+    case RING_CMD_SHED_LOAD: { const uint8_t mask = n ? (uint8_t)(a[0] & EF_12V_MASK) : EF_12V_MASK; r->ef_req = (uint8_t)(r->ef_req & ~mask); ef_apply(r); if (mask & EF_12V_MASK) move_release_fuse(r, EF_12V_MASK); out[0] = r->ef_eff; *nout = 1; return RING_ST_OK; }
     case RING_CMD_RELAY: {
       if (n < 6) return RING_ST_BAD_ARG;
       const uint8_t b = a[0]; if (b > 1) return RING_ST_BAD_ARG;
@@ -120,7 +133,7 @@ static uint8_t ring_cb(void *u, uint8_t cmd, const uint8_t *a, uint8_t n, uint8_
 void rotor_init(rotor_t *r, const rotor_cfg *c) {
   const rotor_cfg cfg = *c;
   memset(((uint8_t *)r) + sizeof(hal_t), 0, sizeof *r - sizeof(hal_t));
-  r->cfg = cfg; r->heavy_owner = -1; r->bus_cur[0] = r->bus_cur[1] = -1; r->vin_min_code = 0xFFFFu;
+  r->cfg = cfg; r->bus_cur[0] = r->bus_cur[1] = -1; r->vin_min_code = 0xFFFFu;
   hal_t *h = &r->hal;
   ring_slave_init(&r->ring, h, CX_UART_RO_RING, CXP_RO_RS485_DE, cfg.addr, ring_cb, r);
   hal_uart_open(h, CX_UART_RO_BUS_A, 1000000u, CX_UART_DE_SOFT | CX_UART_ECHO);
@@ -184,13 +197,17 @@ void rotor_task_fast(void *ctx) {
     if (!(((uint32_t)r->ef_eff >> i) & 1u)) { r->ef_flt_seen[i] = false; continue; }
     if (!fault) { r->ef_flt_seen[i] = false; continue; }
     if (!r->ef_flt_seen[i]) { r->ef_flt_seen[i] = true; r->ef_flt_since[i] = now; }
-    else if ((uint32_t)(now - r->ef_flt_since[i]) >= c->efuse_fault_us) { r->ef_fault = (uint8_t)(r->ef_fault | (1u << i)); ef_apply(r); if (i < 2) heavy_release(r); }
+    else if ((uint32_t)(now - r->ef_flt_since[i]) >= c->efuse_fault_us) { r->ef_fault = (uint8_t)(r->ef_fault | (1u << i)); ef_apply(r); if (i < 2) move_release_fuse(r, (uint8_t)(1u << i)); }
   }
 }
 static void queue_write_packet(rotor_t *r, uint8_t s, uint8_t b) {
   uint8_t pkt[32]; size_t n = 0;
   const rotor_servo_cfg *sc = &r->cfg.servo[s]; const ft_model_t m = (ft_model_t)sc->model;
-  if (r->pend[s] & PEND_TORQUE) { n = ft_build_torque_enable(pkt, sizeof pkt, sc->id, r->torque_on[s]); r->pend[s] = (uint8_t)(r->pend[s] & ~PEND_TORQUE); }
+  const bool tq_first = (r->pend[s] & PEND_TORQUE) && !(r->torque_on[s] && (r->pend[s] & PEND_MOVE));      /* torque off goes first; torque on follows the goal, so the servo holds the new goal and not the old one */
+  const bool tq_only = !(r->pend[s] & (PEND_TLIM | PEND_MOVE));                                                       /* nothing else pending: the torque switch is what is left */
+  if (tq_first || tq_only) { n = ft_build_torque_enable(pkt, sizeof pkt, sc->id, r->torque_on[s]); r->pend[s] = (uint8_t)(r->pend[s] & ~PEND_TORQUE); }
+  else if (r->pend[s] & PEND_TLIM) { n = ft_build_torque_limit(pkt, sizeof pkt, sc->id, m, r->torque_limit[s]); r->torque_written[s] = r->torque_limit[s]; r->pend[s] = (uint8_t)(r->pend[s] & ~PEND_TLIM); }
+  else if ((r->pend[s] & PEND_MOVE) && r->cmd_acc[s] && m != FT_MODEL_SCS0009) { n = ft_build_goal_acc(pkt, sizeof pkt, sc->id, m, r->cmd_acc[s], r->goal[s], 0, r->cmd_speed[s]); r->pend[s] = (uint8_t)(r->pend[s] & ~PEND_MOVE); }   /* the SCS series has no ACC register [recall] */
   else { n = ft_build_goal(pkt, sizeof pkt, sc->id, m, r->goal[s], 0, r->cmd_speed[s]); r->pend[s] = (uint8_t)(r->pend[s] & ~PEND_MOVE); }
   if (ft_bus_submit(&r->bus[b], pkt, n, false, 0)) { r->bus_cur_kind[b] = K_WRITE; r->bus_cur[b] = (int8_t)s; r->n_servo_tx++; }
 }
@@ -224,12 +241,13 @@ void rotor_task_slow(void *ctx) {
       }
     }
   }
-  /* heavy token release: the move is finished (the servo reports standing at the goal) or the time is up */
-  if (r->heavy_owner >= 0) {
-    const uint8_t s = (uint8_t)r->heavy_owner; const uint32_t held = now - r->heavy_since_us;
+  /* budget release: a servo that reports standing at its goal gives its share back, or the time of the move is up */
+  for (uint8_t s = 0; s < ROTOR_NSERVO; ++s) {
+    if (!r->move_mA[s]) continue;
+    const uint32_t held = now - r->move_since_us[s];
     const int32_t err = (int32_t)r->st[s].pos - (int32_t)r->goal[s];
     const bool arrived = r->st_valid[s] && held >= c->big_move_min_us + 20000u && (err < 24 && err > -24) && r->st[s].speed >= -4 && r->st[s].speed <= 4 && !r->pend[s];
-    if (arrived || (int32_t)(now - r->heavy_until_us) >= 0) heavy_release(r);
+    if (arrived || (int32_t)(now - r->move_until_us[s]) >= 0) move_release(r, s);
   }
 }
 void rotor_task_wd(void *ctx) {
@@ -237,5 +255,5 @@ void rotor_task_wd(void *ctx) {
   hal_wdg_kick(&r->hal);
   const uint32_t quiet = now - r->last_ring_us;
   if (quiet > c->ring_hold_us) r->flags |= ROTOR_FL_RING_LOSS;
-  if (quiet > c->ring_loss_us && (r->ef_req & EF_12V_MASK)) { r->ef_req = (uint8_t)(r->ef_req & ~EF_12V_MASK); ef_apply(r); heavy_release(r); }   /* ring lost for 2 s: the 12 V servo power is dropped, the flight board must re-enable */
+  if (quiet > c->ring_loss_us && (r->ef_req & EF_12V_MASK)) { r->ef_req = (uint8_t)(r->ef_req & ~EF_12V_MASK); ef_apply(r); move_release_fuse(r, EF_12V_MASK); }   /* ring lost for 2 s: the 12 V servo power is dropped, the flight board must re-enable */
 }

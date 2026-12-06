@@ -1,0 +1,17 @@
+1. S1 (unlock and stow, 15 checks) with the detent sets, rev 6 geometry [sim, phys6/s1_stow.py]
+   none             A exit 0.00  B body hinge 0.00  B swing 0.00  knuckles 0.00 N m: 12 of 15 pass   FAIL: U1 stowed hold: every joint within 0.3 deg, max radius <= 15 [max |q| 0.199 deg, radius 153.87 mm, 150.44 mm without the ears]; S1a drop 20 mm, y90, bolts in [end |q| 1.08 deg, peak |q| 11.32 deg (arm 0 j7), end joint arm 0 j3, pin 116 N, cord 25 N, bolt contact 27 N, ]; S1b drop 20 mm, x90, lock failure (B L0 + L0n out) [end |q| 3.75 deg, peak |q| 8.90 deg (arm 3 j5), end joint arm 3 j0, pin 209 N, cord 28 N, bolt contact 64 N, b]
+   dD exits only    A exit 0.30  B body hinge 0.60  B swing 0.30  knuckles 0.00 N m: 14 of 15 pass   FAIL: S1a drop 20 mm, y90, bolts in [end |q| 1.12 deg, peak |q| 11.42 deg (arm 0 j7), end joint arm 0 j3, pin 120 N, cord 25 N, bolt contact 51 N, ]
+   dC half          A exit 0.15  B body hinge 0.30  B swing 0.15  knuckles 0.02 N m: 14 of 15 pass   FAIL: U1 stowed hold: every joint within 0.3 deg, max radius <= 15 [max |q| 0.117 deg, radius 153.86 mm, 150.22 mm without the ears]
+   dA CHOSEN        A exit 0.30  B body hinge 0.60  B swing 0.30  knuckles 0.05 N m: 15 of 15 pass
+   dB strong        A exit 0.80  B body hinge 1.50  B swing 0.80  knuckles 0.10 N m: 15 of 15 pass
+
+2. Hardware for the chosen set (ball plunger Ø3 ball, M5 body; conical dimple in a hardened pad; flank 45 deg, mu 0.15 [assumed]; release at 3 deg) [calc]
+   A exit hinge (canted pin, j2)                Th 0.30 N m at r 11 mm, 2 plunger(s): tangential 13.6 N each, spring 10.1 N each, dimple depth 0.58 mm, restoring torque on the ramp 0.164 N m
+   B body hinge (j0)                            Th 0.60 N m at r 20 mm, 2 plunger(s): tangential 15.0 N each, spring 11.1 N each, dimple depth 1.05 mm, restoring torque on the ramp 0.328 N m
+   B swing hinge (canted pin, j1)               Th 0.30 N m at r 8 mm, 2 plunger(s): tangential 18.8 N each, spring 13.9 N each, dimple depth 0.42 mm, restoring torque on the ramp 0.164 N m
+   knuckle seat (A j3, B j2): one Ø2 plunger    Th 0.05 N m at r 7 mm, 1 plunger(s): tangential 7.1 N each, spring 5.3 N each, dimple depth 0.37 mm, restoring torque on the ramp 0.027 N m
+   standard spring plungers: Ø3 ball (M5) 10 to 20 N end force, Ø2 ball (M3) 3 to 6 N [recall].  The knuckle seat at 5 N is at the top of what a Ø2 plunger gives: proposed alternative is a 0.5 mm printed ramp with the tail torsion spring (rev 5) taking the load.
+
+3. What the detent costs the servos (rev 6 sims with the chosen set) [sim]
+   A exit swing, crank torque peak: 0.37 N m without, 0.66 N m with the 0.30 N m detent (stall 4.90 N m: 13 %): the crank takes the detent 1 : 1 at the start of the swing
+   release energy: Th x qe = 0.30 N m x 0.052 rad = 0.016 J per A exit hinge; 0.60 x 0.052 = 0.031 J per B body hinge [calc]

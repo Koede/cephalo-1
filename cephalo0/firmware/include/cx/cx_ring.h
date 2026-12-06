@@ -48,3 +48,4 @@ typedef struct {
 } ring_slave;
 void ring_slave_init(ring_slave *s, hal_t *h, uint8_t uart, uint8_t de_pin, uint8_t addr, ring_handler handler, void *user);
 void ring_slave_poll(ring_slave *s);
+bool ring_slave_stream(ring_slave *s, uint8_t cmd, const uint8_t *payload, uint8_t len);   /* unsolicited frame (the sensor board stream, firmware 0.2); false while a reply is leaving or a request is half received */

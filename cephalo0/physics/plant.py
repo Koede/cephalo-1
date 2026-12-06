@@ -39,7 +39,8 @@ def smooth(x):
 def cam_fraction(group, bolt, th):
     """fraction of the stroke (0 = in the jaw, 1 = retracted) that the cam gives at selector angle th (deg).  A: one bolt.  B: L1 out near 90, L0 and L0n out near 170."""
     if group == "A": return smooth((th - 20.0) / 25.0)
-    if bolt == "L1": return smooth((th - 45.0) / 25.0) * (1.0 - smooth((th - 110.0) / 25.0))
+    if bolt == "L1":                          # rev 6: L1 stays retracted from 70 deg up to 180 deg (rev 5: back in the jaw at 170).  The canted L1 bolt of B (cant -14.3 deg) has its tail 10 mm nearer to the root segment,
+        return smooth((th - 45.0) / 25.0)     # whose L0 jaw sweeps into it at -20 deg of body-hinge swing (S2 first run: stuck at -19.6 deg).  The cam of body2 needs the same profile.
     return smooth((th - 135.0) / 25.0)
 
 
@@ -79,8 +80,27 @@ class Servo:
         return self.v_out
 
 
+# ---------------------------------------------------------------------------------------------------- rev 6: passive stow detent
+# A detent is a passive joint torque that holds a joint at its stowed angle without servo power: a spring-loaded ball or ramp pawl in a seat.  Torque profile about the stowed angle q (deg):
+#   |q| <= qs : T = -Th * q / qs                      (ramps up to the hold torque over the seat half width)
+#   qs < |q| < qe : T = -Th * sign(q) * (qe - |q|) / (qe - qs)    (falls to zero on the exit ramp, so the servo and cord only have to beat Th)
+#   |q| >= qe : 0
+# DETENTS: list of (arm group "A" or "B" or "*", joint index, Th N m, qs deg, qe deg).  Set from the environment REV6_DETENT="A:2:0.8:0.3:3,B:0:2.0:0.3:3" or from code (PL.DETENTS = [...]).
+def _env_detents():
+    v = os.environ.get("REV6_DETENT", "").strip()
+    out = []
+    for item in [x for x in v.split(",") if x]:
+        g, j, th, qs, qe = item.split(":"); out.append((g, int(j), float(th), float(qs), float(qe)))
+    return out
+
+
+# Stage 6: the rev 6 stow detent set "dA" (the weakest set that passes S1, rev6/cephalo0-rev6.md section 4) is the default.  REV6_DETENT="" in the environment would leave it at the default;  REV6_DETENT="none" switches the detents off.
+DETENTS_DA = [("A", 2, 0.30, 0.3, 3.0), ("B", 0, 0.60, 0.3, 3.0), ("B", 1, 0.30, 0.3, 3.0), ("A", 3, 0.05, 0.3, 3.0), ("B", 2, 0.05, 0.3, 3.0)]
+DETENTS = [] if os.environ.get("REV6_DETENT", "").strip().lower() == "none" else (_env_detents() or list(DETENTS_DA))
+
+
 class RobotPlant:
-    def __init__(self, xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=18.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None):
+    def __init__(self, xml=None, dt=2.0e-4, mu=0.6, aero=False, incidence_deg=-1.0, imbalance=True, aero_every=5, gyro_bias=(0.006, -0.008, 0.004), extra_mass_kg=0.0, polar=None, aero_opts=None, sensor_opts=None):
         self.xml = xml or os.path.join(PHYS, "mjcf", "cephalo0_phys.xml")
         self.m = mujoco.MjModel.from_xml_path(self.xml); self.m.opt.timestep = dt; self.dt = dt
         self.mu = mu; self.use_aero = aero; self.incidence_deg = incidence_deg; self.aero_every = aero_every
@@ -92,7 +112,22 @@ class RobotPlant:
             self.m.body_mass[self.bF] *= f; self.m.body_inertia[self.bF] *= f
             self.m.body_subtreemass[0] += extra_mass_kg; self.m.body_subtreemass[self.bF] += extra_mass_kg
         self.extra_mass_kg = extra_mass_kg
-        self.aero = aero_mj.AeroMJ(self.m, incidence_deg=incidence_deg, polar=polar) if aero else None
+        self.detent_dofs = []
+        if os.environ.get("REV6_L1OFF"):          # experiment (rev 6 S2 diagnosis): switch the B L1 bolt contacts off to see whether the canted L1 bolt is what stops the body-hinge swing
+            for gi_ in range(self.m.ngeom):
+                if (mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_GEOM, gi_) or "").endswith("boltg_L1"): self.m.geom_contype[gi_] = 0; self.m.geom_conaffinity[gi_] = 0
+        for (g_, j_, Th_, qs_, qe_) in DETENTS:
+            for k_ in range(4):
+                if g_ not in ("*", self.group[k_]) or j_ not in self.arms[k_]["joints"]: continue
+                jid = self.arms[k_]["joints"][j_]
+                self.detent_dofs.append((int(self.m.jnt_dofadr[jid]), int(self.m.jnt_qposadr[jid]), Th_, math.radians(qs_), math.radians(qe_), k_, j_))
+        # stage 6 additions (backward compatible: defaults reproduce the stage 5 sensor model).
+        #   aero_opts   dict for AeroMJ: kappa (coax wake factor, 0.7), enable_ground (True), inc_offset_deg (0), inflow ("dynamic" | "static" | "none"), kmin
+        #   sensor_opts dict, also settable at run time as plant.sopt[...]: gyro_noise / accel_noise (scale, 1.0 = 0.004 rad/s and 0.15 m/s2 per sample), flow_delay_n (flow samples of delay, 2 = 40 ms),
+        #               flow_noise (scale), flow_scale (1.03), range_drop (probability that a 30 Hz range sample is reported invalid), range_burst (None or (period s, duration s) of range outages)
+        self.sopt = dict(gyro_noise=1.0, accel_noise=1.0, flow_delay_n=2, flow_noise=1.0, flow_scale=1.03, range_drop=0.0, range_burst=None)
+        if sensor_opts: self.sopt.update(sensor_opts)
+        self.aero = aero_mj.AeroMJ(self.m, incidence_deg=incidence_deg, polar=polar, **(aero_opts or {})) if aero else None
         self.reset(0)
 
     # ------------------------------------------------------------------ names
@@ -158,7 +193,7 @@ class RobotPlant:
         # sensor state
         self.imu_t = -1.0; self.imu = dict(gyro=np.zeros(3), acc=np.array([0, 0, G]))
         self.gbias = self.gyro_bias0 * 1.0; self.abias = self.rng.normal(0, 0.03, 3)
-        self.flow_buf = [(0.0, 0.0)] * 3; self.rng_buf = [0.0] * 2; self.flow_hold = (0.0, 0.0); self.range_hold = 0.0
+        self.flow_buf = [(0.0, 0.0)] * (int(self.sopt["flow_delay_n"]) + 1); self.rng_buf = [0.0] * 2; self.flow_hold = (0.0, 0.0); self.range_hold = 0.0; self.range_ok = True
         self.baro_hold = 101325.0; self.vib_phase = 0.0
         self.last_tau = {"A": 0.0, "B": 0.0}
         self.aero_out = {}
@@ -339,6 +374,9 @@ class RobotPlant:
                 else: tau = self.esc[g].step(self.t, self.dt, self.omega_f[g], self.supply["vbus"]) * self.faults["esc_gain"][g]
                 d.ctrl[r["act"]] = tau; self.last_tau[g] = tau
             d.xfrc_applied[self.bF, :3] = self.ext_force; d.xfrc_applied[self.bF, 3:] = self.ext_torque
+            for (da_, qa_, Th_, qs_, qe_, k_, j_) in self.detent_dofs:
+                q_ = float(d.qpos[qa_]); aq = abs(q_)
+                d.qfrc_applied[da_] = -Th_ * q_ / qs_ if aq <= qs_ else (-Th_ * math.copysign(1.0, q_) * (qe_ - aq) / (qe_ - qs_) if aq < qe_ else 0.0)
             if self.aero is not None:
                 if self.nstep % self.aero_every == 0:
                     self.aero_out = self.aero.apply(d, d.qvel[self.d_adr("hingeA")], d.qvel[self.d_adr("hingeB")], self.wind, dt=self.aero_every * self.dt, z_floor=0.0)
@@ -367,8 +405,8 @@ class RobotPlant:
             self.vib_phase += 0.5e-3
             vA = 0.25 * np.array([math.cos(wA * t), math.sin(wA * t), 0.3 * math.cos(2 * wA * t)]) if abs(wA) > 5 else np.zeros(3)     # rotor imbalance, 0.25 m/s2 [assumed]
             vB = 0.25 * np.array([math.cos(wB * t + 1.0), math.sin(wB * t + 1.0), 0.3 * math.cos(2 * wB * t)]) if abs(wB) > 5 else np.zeros(3)
-            gyro = d.sensordata[self.s_gyro:self.s_gyro + 3] + self.gbias + self.rng.normal(0, 0.004, 3) + 0.002 * (vA + vB)
-            acc = d.sensordata[self.s_acc:self.s_acc + 3] + self.abias + self.rng.normal(0, 0.15, 3) + vA + vB
+            gyro = d.sensordata[self.s_gyro:self.s_gyro + 3] + self.gbias + self.rng.normal(0, 0.004 * self.sopt["gyro_noise"], 3) + 0.002 * (vA + vB)
+            acc = d.sensordata[self.s_acc:self.s_acc + 3] + self.abias + self.rng.normal(0, 0.15 * self.sopt["accel_noise"], 3) + vA + vB
             self.imu = dict(gyro=gyro.copy(), acc=acc.copy())
             self.gbias += self.rng.normal(0, 2e-6, 3)                                   # random walk 2e-6 rad/s per sample [assumed]
         out["imu"] = dict(gyro=self.imu["gyro"].copy(), accel=self.imu["acc"].copy(), rate_Hz=2000)
@@ -379,17 +417,24 @@ class RobotPlant:
             self._t_flow = t
             psi = math.atan2(R[1, 0], R[0, 0]); vw = tr["v_world"]
             vyaw = np.array([math.cos(psi) * vw[0] + math.sin(psi) * vw[1], -math.sin(psi) * vw[0] + math.cos(psi) * vw[1]])
-            self.flow_buf.append(tuple(1.03 * vyaw + self.rng.normal(0, 0.03, 2))); self.flow_buf.pop(0)      # scale 1.03, 0.03 m/s [repo flight/sim.py], delay 40 ms = 2 samples
+            self.flow_buf.append(tuple(self.sopt["flow_scale"] * vyaw + self.rng.normal(0, 0.03 * self.sopt["flow_noise"], 2)))      # scale 1.03, 0.03 m/s [repo flight/sim.py], delay 40 ms = 2 samples
+            nb = int(self.sopt["flow_delay_n"]) + 1
+            while len(self.flow_buf) > nb: self.flow_buf.pop(0)
+            while len(self.flow_buf) < nb: self.flow_buf.insert(0, self.flow_buf[0])
             self.flow_hold = self.flow_buf[0]
         if not hasattr(self, "_t_rng") or t - self._t_rng >= 1 / 30.0 - 1e-12:
             self._t_rng = t
             self.rng_buf.append(belly + self.rng.normal(0, 0.004)); self.rng_buf.pop(0)                         # 4 mm, delay 30 ms about 1 sample
             self.range_hold = max(self.rng_buf[0], 0.0)
+            drop = self.rng.random() < self.sopt["range_drop"] if self.sopt["range_drop"] > 0 else False
+            rb = self.sopt["range_burst"]
+            if rb is not None and (t % rb[0]) < rb[1]: drop = True
+            self.range_ok = not drop
         if not hasattr(self, "_t_baro") or t - self._t_baro >= 0.02 - 1e-12:
             self._t_baro = t
             self.baro_hold = 101325.0 * (1 - 2.2557e-5 * zc) ** 5.2559 + self.rng.normal(0, 1.0)             # 1 Pa [assumed BMP388 class, recall]
         out["flow"] = dict(v_body=self.flow_hold, valid=bool(0.10 < belly < 4.0), rate_Hz=50, delay_s=0.04)
-        out["range"] = dict(m=self.range_hold, valid=True, rate_Hz=30, delay_s=0.03)
+        out["range"] = dict(m=self.range_hold, valid=getattr(self, "range_ok", True), rate_Hz=30, delay_s=0.03)
         out["baro"] = dict(Pa=self.baro_hold, rate_Hz=50)
         # ---- rotor encoders (14 bit, index at hinge angle 0 = park notch), ESC telemetry
         out["rotor"] = {}
@@ -443,7 +488,7 @@ class RobotPlant:
         if self.aero is not None: self.aero.v_state = py["v_state"]
         self.m.dof_frictionloss[:] = snap["fr"]; self.m.actuator_forcerange[:] = snap["frange"]
         self.rng = np.random.default_rng(seed); self.esc_torque_override = {"A": None, "B": None}
-        self.flow_buf = [(0.0, 0.0)] * 3; self.rng_buf = [0.0] * 2
+        self.flow_buf = [(0.0, 0.0)] * (int(self.sopt["flow_delay_n"]) + 1); self.rng_buf = [0.0] * 2
         mujoco.mj_forward(self.m, self.d)
         for key in ("_t_flow", "_t_rng", "_t_baro"):
             if hasattr(self, key): delattr(self, key)

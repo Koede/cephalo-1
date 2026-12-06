@@ -1,0 +1,24 @@
+* SLIPRING4: 4 circuits.  PARAMS RC contact resistance per brush (ohm), NB brushes per ring in parallel,
+*   SIGR rms contact-resistance noise per brush (ohm), DTN noise sample time (s), CX ring-ring and CG ring-ground capacitance (F).
+*   Contact noise is white resistance noise: v = i * (RC + n(t)) / NB.  No wear, no temperature, no bounce.
+.subckt SLIPRING4 in1 in2 in3 in4 out1 out2 out3 out4 gnd PARAMS: RC=0.03 NB=2 SIGR=0.01 DTN=2u CX=20p CG=30p
+Vs1 in1 m1 0
+Vn1 nr1 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc1 m1 out1 V = I(Vs1)*((({RC})+V(nr1))/({NB}))
+Cg1 out1 gnd {CG}
+Cx1 out1 out2 {CX}
+Vs2 in2 m2 0
+Vn2 nr2 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc2 m2 out2 V = I(Vs2)*((({RC})+V(nr2))/({NB}))
+Cg2 out2 gnd {CG}
+Cx2 out2 out3 {CX}
+Vs3 in3 m3 0
+Vn3 nr3 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc3 m3 out3 V = I(Vs3)*((({RC})+V(nr3))/({NB}))
+Cg3 out3 gnd {CG}
+Cx3 out3 out4 {CX}
+Vs4 in4 m4 0
+Vn4 nr4 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc4 m4 out4 V = I(Vs4)*((({RC})+V(nr4))/({NB}))
+Cg4 out4 gnd {CG}
+.ends SLIPRING4

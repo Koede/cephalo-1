@@ -16,6 +16,12 @@ enum { GR_OK = 0, GR_NOT_SELFTEST, GR_BATT_LOW, GR_TILT, GR_LINK, GR_LOCK, GR_FA
 
 uint8_t fsm_next(fsm_state s, fsm_event e);                       /* the transition table: a state, X_IGN or X_REJ */
 fsm_action fsm_fault_action(fsm_fault f, fsm_state s);            /* the fault matrix */
+/* D4: what the machine does when the ESC link is lost.  The ESC_LINK row of the fault matrix is a table entry chosen by policy row (cx_cfg.esc_loss_row):
+   0 FSM_ESC_LOSS_KILL (default): in the air and in landing a lost ESC link cuts the motor power.  1 FSM_ESC_LOSS_LAND: the machine lands on the commands it can still send.
+   Which one is right depends on how the ESC behaves with no commands (its own 20 ms watchdog coasts the rotor, so LAND may be a fall): a question for the physics engineer, see API_CHANGES.md.  An unknown row selects KILL. */
+enum { FSM_ESC_LOSS_KILL = 0, FSM_ESC_LOSS_LAND = 1, FSM_ESC_LOSS_COUNT = 2 };
+void fsm_set_esc_loss_policy(uint8_t row);
+uint8_t fsm_esc_loss_policy(void);
 fsm_event fsm_action_event(fsm_action a);                         /* ACT_NONE has no event: returns E_COUNT */
 const char *fsm_state_name(fsm_state s);
 const char *fsm_event_name(fsm_event e);
@@ -24,8 +30,9 @@ bool fsm_is_air(fsm_state s);                                     /* rotors load
 bool fsm_motors_allowed(fsm_state s);                             /* MOTOR_EN may be high */
 
 /* guard inputs, evaluated by the caller each tick */
+/* esc_at_deploy_speed: the rotor turns at the speed that the deploy sequence left it at (200 rpm, inside the rpm window of the table).  TAKEOFF and STOW accept stopped OR at deploy speed (firmware 0.2). */
 typedef struct {
-  bool selftest_ok, armsw_ok, estop_ok; float pack_v, tilt_deg; bool esc_link[2], ring_link[2]; bool esc_stopped[2]; bool locks_ok_for_target; bool fault_latched;
+  bool selftest_ok, armsw_ok, estop_ok; float pack_v, tilt_deg; bool esc_link[2], ring_link[2]; bool esc_stopped[2]; bool esc_at_deploy_speed[2]; bool locks_ok_for_target; bool fault_latched;
   float batt_takeoff_min_v, batt_deploy_min_v, tilt_max_deg; uint8_t seq_target;      /* seq_target: 1 stowed, 2 prop, 3 legs: the lock pattern the guard checked */
 } fsm_guard_in;
 uint8_t fsm_guard(const fsm_guard_in *g, fsm_state s, fsm_event e);   /* GR_OK, or the reason the command is refused */

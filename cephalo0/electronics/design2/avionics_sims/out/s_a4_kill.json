@@ -1,0 +1,81 @@
+{
+ "sim": "s_a4_kill",
+ "question": "Does the hardware alone disable the motors and open the pack when the MCU hangs, and is the chain safe at power-up?",
+ "criteria": [
+  {
+   "text": "power-up, MCU not booted: FAULT_N (ESC A) is low (motors disabled) at 20 ms [push-pull output, the 10 k pull-down of the ESC side is in the testbench]",
+   "ok": true
+  },
+  {
+   "text": "power-up: BMS DFETOFF stays low (pack stays closed) before the firmware runs",
+   "ok": true
+  },
+  {
+   "text": "design2: ESC BRK_N (TIM1_BKIN input) is low at 20 ms while FAULT_N is low (real ESC AND gate and pull-downs on the net)",
+   "ok": true
+  },
+  {
+   "text": "MOTOR_EN with e-stop and arm closed releases FAULT_N within 1 ms",
+   "ok": true
+  },
+  {
+   "text": "e-stop loop opened: FAULT_N low within 1 ms, no MCU involved",
+   "ok": true
+  },
+  {
+   "text": "MCU hang: FAULT_N low within 15 ms of the last kick (10 ms watchdog + chain)",
+   "ok": true
+  },
+  {
+   "text": "MCU hang: DFETOFF high (pack opened) within 50 ms of the last kick",
+   "ok": true
+  },
+  {
+   "text": "after the MCU kicks again at 200 ms the kill stays latched: FAULT_N still low at 240 ms",
+   "ok": true
+  },
+  {
+   "text": "... and DFETOFF still high at 240 ms",
+   "ok": true
+  },
+  {
+   "text": "software KILL_REQ: FAULT_N low within 1 ms and DFETOFF within 50 ms, latched",
+   "ok": true
+  },
+  {
+   "text": "MCU never boots: FAULT_N stays low (motors off) and DFETOFF stays low (the pack is NOT killed by a dead MCU: the watchdog is armed by firmware)",
+   "ok": true
+  },
+  {
+   "text": "flight 3.3 V lost with the motors running: FAULT_N goes low within 1 ms with no firmware (dead flight board = fault)",
+   "ok": true
+  },
+  {
+   "text": "... and the pack is NOT opened by that (DFETOFF stays below 0.3 V; the 100 k pull-down holds it)",
+   "ok": true
+  }
+ ],
+ "results": {
+  "por_ok_rises_ms": 7.445583480621721,
+  "fault_n_A_at_20ms_V_mcu_in_reset": 0.0,
+  "dfetoff_max_before_boot_V": 0.006077708847,
+  "brk_n_A_at_20ms_V": 0.0,
+  "fault_n_released_after_motor_en_ms": 0.00045108896074702587,
+  "estop_open_to_fault_low_us": 52.189884923628526,
+  "estop_closed_to_fault_released_us": 12.993816939393943,
+  "estop_is_latched": false,
+  "hang_to_wdo_low_ms": 9.525252353494162,
+  "hang_to_fault_n_low_ms": 9.517418065994516,
+  "hang_to_dfetoff_high_ms": 25.25308228360365,
+  "fault_n_A_at_240ms_after_mcu_recovered_V": 0.0,
+  "dfetoff_at_240ms_V": 3.265499072,
+  "killreq_to_fault_low_us": 0.002050180955559533,
+  "killreq_to_dfetoff_high_ms": 15.737532461721104,
+  "never_booted_fault_n_V": 0.0,
+  "never_booted_dfetoff_V": 0.0,
+  "supply_lost_to_fault_low_us": 56.24643720042455,
+  "supply_lost_dfetoff_max_V": 0.006041451467
+ },
+ "passed": true,
+ "notes": "Fidelity: behavioural gates and watchdog (see the module docstring). TWD 10 ms is assumed. ESC-side 10 k pull-down is a requested change to the ESC board."
+}

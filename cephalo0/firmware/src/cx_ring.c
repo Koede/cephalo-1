@@ -152,3 +152,8 @@ void ring_slave_poll(ring_slave *s) {
     }
   }
 }
+bool ring_slave_stream(ring_slave *s, uint8_t cmd, const uint8_t *payload, uint8_t len) {
+  if (s->tx_busy || s->parser.n != 0) return false;                    /* half-duplex bus: never talk over a request that is arriving */
+  uint8_t f[RING_MAX_FRAME]; const size_t n = ring_encode(f, sizeof f, s->addr, cmd, payload, len); if (!n) return false;
+  slave_send(s, f, (uint8_t)n); return true;
+}

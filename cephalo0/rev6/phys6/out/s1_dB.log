@@ -1,0 +1,15 @@
+PASS  [S1] U1 stowed hold: every joint within 0.3 deg, max radius <= 150.15 mm (the B root hinge ears stand 3.865 mm proud by design, excluded)  max |q| 0.044 deg, radius 153.86 mm, 150.06 mm without the ears
+PASS  [S1] U2 selector 90 deg: A L2 out, B L1 out and L0 / L0n in, each within 0.6 s  {'a0.A90': {'t': 0.35, 'L2': 8.0}, 'a2.A90': {'t': 0.35, 'L2': 8.0}, 'a1.B90': {'t': 0.35, 'L0': 0.0, 'L0n': -0.0, 'L1': 8.0}, 'a3.B90': {'t': 0.35, 'L0': -0.0, 'L0n': 0.0, 'L1': 8.0}}
+PASS  [S1] U3 bolts out (A L2, B L1), servos holding, 3 s: joints within 1.0 deg  max |q| 0.015 deg during the 3 s
+PASS  [S1] U2b selector 170 deg on B: L0 and L0n out, L1 in  {'a1': {'L0': 9.000013721249847, 'L0n': 8.999975112678483, 'L1': 0.025364861349939257}, 'a3': {'L0': 8.99997490511062, 'L0n': 9.000000273541787, 'L1': 0.062439763272101434}}
+PASS  [S1] U3b B body-hinge bolts out, servos holding, 3 s: joints within 1.0 deg  max |q| 0.045 deg
+PASS  [S1] U4 bolts out and arm servos switched off, 3 s: joints within 1.0 deg  max |q| 0.045 deg, cord tension max 0.0 N
+PASS  [S1] S1a drop 20 mm, belly, bolts in  end |q| 0.04 deg, peak |q| 1.50 deg (arm 0 j8), end joint arm 3 j0, pin 124 N, cord 5 N, bolt contact 36 N, bolt x 0.00 mm, bounce 0.4 mm
+PASS  [S1] S1a drop 20 mm, x90, bolts in  end |q| 0.12 deg, peak |q| 3.08 deg (arm 3 j2), end joint arm 3 j2, pin 177 N, cord 35 N, bolt contact 64 N, bolt x 0.02 mm, bounce 3.4 mm
+PASS  [S1] S1a drop 20 mm, y90, bolts in  end |q| 0.23 deg, peak |q| 10.56 deg (arm 0 j7), end joint arm 0 j3, pin 121 N, cord 20 N, bolt contact 55 N, bolt x 0.02 mm, bounce 0.4 mm
+PASS  [S1] S1b drop 20 mm, belly, lock failure (L2 / L1 out)  end |q| 0.01 deg, peak |q| 2.19 deg (arm 0 j8), end joint arm 0 j5, pin 99 N, cord 7 N, bolt contact 0 N, bolt x 8.00 mm, bounce 0.4 mm
+PASS  [S1] S1b drop 20 mm, belly, lock failure (B L0 + L0n out)  end |q| 0.04 deg, peak |q| 2.18 deg (arm 0 j8), end joint arm 3 j0, pin 123 N, cord 7 N, bolt contact 39 N, bolt x 9.00 mm, bounce 0.4 mm
+PASS  [S1] S1b drop 20 mm, x90, lock failure (L2 / L1 out)  end |q| 0.12 deg, peak |q| 4.16 deg (arm 3 j5), end joint arm 3 j2, pin 193 N, cord 35 N, bolt contact 0 N, bolt x 8.02 mm, bounce 3.4 mm
+PASS  [S1] S1b drop 20 mm, x90, lock failure (B L0 + L0n out)  end |q| 0.13 deg, peak |q| 3.09 deg (arm 3 j2), end joint arm 3 j2, pin 162 N, cord 35 N, bolt contact 64 N, bolt x 9.00 mm, bounce 3.4 mm
+PASS  [S1] S1c roll shock 3 rad/s + drop 20 mm, belly  end |q| 0.19 deg, peak |q| 6.46 deg (arm 0 j7), end joint arm 2 j3, pin 144 N, cord 16 N, bolt contact 39 N, bolt x 0.01 mm, bounce 0.4 mm
+PASS  [S1] S1c roll shock 3 rad/s + drop 20 mm, x90  end |q| 0.05 deg, peak |q| 8.63 deg (arm 3 j5), end joint arm 3 j0, pin 303 N, cord 33 N, bolt contact 76 N, bolt x 0.01 mm, bounce 3.4 mm

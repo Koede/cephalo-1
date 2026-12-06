@@ -1,0 +1,64 @@
+{
+ "t_lift_s": 8.019999999981309,
+ "z_end": -0.15149069420800482,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": null,
+ "tilt_max_lift_deg": 179.88228260152894,
+ "blade_zmin_after_lift_mm": 10.997205461411196,
+ "drift_3s_m": 1.1416802119731098,
+ "z_reach_s": null,
+ "hover_last8": {
+  "x_rms": 22.89073882344735,
+  "y_rms": 3.0083606262010942,
+  "x_std": 8.9088186718946,
+  "y_std": 2.9640305111727803,
+  "x_mean": 21.08598761629585,
+  "y_mean": -0.5145452226130037,
+  "xy_max": 27.712379750964956,
+  "xy_end": 27.709968182239017,
+  "tilt_max_deg": 179.88228260152894,
+  "tilt_rms_deg": 148.2673452890253,
+  "z_mean": -0.0027271309433553603,
+  "z_err_rms": 1.0246445548599286,
+  "steer_max_deg": 45.52734375,
+  "steer_frac_max": 0.9180631852814055,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 3.600000000000001,
+  "torque_mean_B": 3.5891642098678562,
+  "ibus_max": 34.77556514279481,
+  "ibus_mean": 26.685130831649474,
+  "rpm_A": 874.4638475521143,
+  "rpm_B": 474.1910727867324,
+  "yaw_end_deg": 82.1892097463335,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 5039.555176354801,
+   "a0_j3": 1417.9794179253486,
+   "a1_j1": 14955.864153568436,
+   "a1_j2": 16024.594470845857,
+   "a1_j3": 17216.260159768568
+  }
+ },
+ "rotor_A_rpm_mode": 1815.834121824248,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": false,
+   "detail": "lift at 8.019999999981309, 0.9 m at None s, z end -0.15 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 179.9 deg, blade tip height min 10.997205461411196 mm, drift 1.1416802119731098"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 22.891/3.008 m, tilt 179.9 deg, stage 92 %, torque 3.60 N m, bus 34.8 A"
+  }
+ ],
+ "events": []
+}

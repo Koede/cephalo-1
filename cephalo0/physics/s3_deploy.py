@@ -6,7 +6,7 @@ PASS CRITERIA, written before the first run (2026-12-06):
  D3  spool to 200 rpm with the cord taut: no blade joint leaves its stowed pose by more than 15 deg (rev 5 sim: 11.9 deg on A j3).
  D4  cord payout (A 29.0 mm, B 26.6 mm at 20 mm/s): all blade joints reach their stops within 1 deg, no joint-limit hit above 2.1 kN (design load of the pin).
  D5  B bolts L1 re-enter their propeller bore (< 0.4 mm) at 200 rpm; A bolts stay in.
- D6  spool to hover speed (A 1625, B 1878 rpm, flight2/identified.json at 5.26 kg) within 12 s with the ESC torque limit 3.6 N m, bus current below 80 A (pack continuous rating), winding below 130 C.
+ D6  spool to hover speed (stage 5: A 1625, B 1878 rpm; stage 6: A 1744, B 2045 rpm at the rev 6 CAD incidence, flight2/identified.json at 5.26 kg; the check text 'hover speed' is the same) within 12 s with the ESC torque limit 3.6 N m, bus current below 80 A (pack continuous rating), winding below 130 C.
  D7  pin loads at hover within 25 % of the hand numbers (rev5/loads.json), B body-hinge bolt loads within 30 % of 1047 / 807 N (rev 5 sim 8 to 10 % above hand).
  D8  the stand load cell reads thrust - weight (about zero at hover speed with the study incidence).
  R1  (S6) spin down with ESC brake to 0.5 rad/s, creep with the pin out, pin in (pin x < 0.2 mm... within the notch), both rotors within 0.6 deg of the index.
@@ -19,9 +19,14 @@ from scen_common import *
 import seq
 import fwtables as FW
 RPM = math.pi / 30.0
-LOADS = json.load(open(os.path.join(PHYS, "..", "rev5", "loads.json")))
+import aero_mj
+NOM_A2 = aero_mj.NOMINAL["A"][2]      # rev 6: swing of the canted A exit hinge at the propeller stop
+INC = float(os.environ.get("INC", "-1"))       # rev 6: -1 = blade frames from the CAD (canted hinge); 0..30 = flight-study fixed pitch on a horizontal chord
+LOADS = json.load(open(os.path.join(PHYS, "..", "rev6", "loads.json")))
 HAND_HOVER = {"A": {r["joint"]: r["tension_N"] for r in LOADS["propeller"]["A_hover"]["rows"]}, "B": {r["joint"]: r["tension_N"] for r in LOADS["propeller"]["B_hover"]["rows"]}}
-HOVER_RPM = (1625.1, 1877.7)                      # hover speeds at 5.26 kg, free air, plan polar [sim, flight2/identified.json]; body2 mass loop: 1658 / 1900 [calc]
+_ID = json.load(open(os.path.join(PHYS, "flight2", "identified.json")))
+HOVER_RPM = tuple(_ID["hover_rpm"])               # stage 6: hover speeds at 5.26 kg, free air, plan polar, rev 6 CAD blade frames (16 deg) [sim, flight2/identified.json]: 1744 / 2045 rpm.  Stage 5 (18 deg assumed): 1625 / 1878.  Body2 mass loop 1658 / 1900 [calc]
+MAX_CMD_RPM = 2400.0                              # stage 6: command for the torque-limit test (stage 5 used 2060, which is now hover speed of rotor B)
 PAY = {"A": 29.0, "B": 26.6}
 TAIL = {"A": (7, 8, 9), "B": (5, 6)}              # undriven tail knuckles: torsion spring 0.5 N m/rad toward the flexion stop (arm_gen TAIL_K)
 BOLT_HELD = {"A": (2,), "B": (0, 1)}
@@ -55,7 +60,7 @@ def deploy(R, verbose=True, hook=None):
         ok, t = R.selector(k, 90.0)
         R.ev(f"arm {k}: L2 retracted ({ok}) in {t:.2f} s, x = {R.sens['lock'][f'a{k}.L2']['x_mm']:.2f} mm")
         i0 = len(R.rec["t"])
-        ok, t = seq.swing_coordinated(R, k, -60.0, crank_speed=40.0)
+        ok, t = seq.swing_coordinated(R, k, NOM_A2, crank_speed=40.0)
         q2 = R.arr(f"a{k}_q2")[-1]
         crank_peak = float(np.max(np.abs(R.arr(f"a{k}_crank_load")[i0:])) / 1000 * 4.9); winch_peak = float(np.max(np.abs(R.arr(f"a{k}_winch_load")[i0:])) / 1000 * 2.94 / 0.010)
         R.ev(f"arm {k}: crank swing done ({ok}) in {t:.2f} s, q2 {q2:.2f} deg, crank torque peak {crank_peak:.2f} N m, winch force peak {winch_peak:.0f} N")
@@ -77,7 +82,7 @@ def deploy(R, verbose=True, hook=None):
     ok, t = seq.spool(R, 200.0, 200.0, rate_rad_s2=60.0, timeout=8.0)
     R.advance(1.0)
     q_taut = {k: {j: R.arr(f"a{k}_q{j}")[-1] for j in p.arms[k]["joints"]} for k in range(4)}
-    expect = lambda k, j: (-60.0 if (p.group[k] == "A" and j == 2) else 0.0)          # A exit hinge was deployed by the crank before the spin; everything else is stowed
+    expect = lambda k, j: (NOM_A2 if (p.group[k] == "A" and j == 2) else 0.0)          # A exit hinge was deployed by the crank before the spin; everything else is stowed
     maxdev = max(abs(v - expect(k, j)) for k in q_taut for j, v in q_taut[k].items())
     worst = max(((abs(v - expect(k, j)), k, j) for k in q_taut for j, v in q_taut[k].items()))
     res["spool200"] = dict(ok=ok, t_s=t, max_joint_dev_deg=maxdev, worst=worst, cord_T_N={k: float(R.arr(f"a{k}_cord_T")[-1]) for k in range(4)}, q_deg=q_taut)
@@ -85,7 +90,7 @@ def deploy(R, verbose=True, hook=None):
     # ---------------- payout
     payG = {k: PAY[p.group[k]] * MM_DEG for k in range(4)}
     cmd = dict(servo={f"a{k}.winch": dict(goal_deg=payG[k], speed_dps=115.0, enable=True) for k in range(4)})
-    nominal = {"A": {2: -60.0, **{j: -12.0 for j in range(3, 10)}}, "B": {0: 0.0, 1: -84.0, **{j: -12.0 for j in range(2, 7)}}}
+    nominal = aero_mj.NOMINAL
     def at_stops(r, tail=False):
         for k in range(4):
             g = p.group[k]
@@ -130,12 +135,12 @@ def spool_hover(R):
     h = res["hover"]
     R.ev(f"hover speed: A {h['rpm_A']:.0f} rpm B {h['rpm_B']:.0f} rpm, torque {h['tau_A']:.2f} / {h['tau_B']:.2f} N m, iq {h['iq_A']:.1f} / {h['iq_B']:.1f} A, bus {h['ibus_A']:.1f} / {h['ibus_B']:.1f} A, thrust {h['TA_N']:.1f} + {h['TB_N']:.1f} N, stand Fz {h['stand_Fz']:.1f} N")
     # higher speed: as far as the ESC torque limit allows
-    ok2, t2 = seq.spool(R, 2060.0, 2060.0, rate_rad_s2=60.0, timeout=8.0, tol_rpm=15.0)
+    ok2, t2 = seq.spool(R, MAX_CMD_RPM, MAX_CMD_RPM, rate_rad_s2=60.0, timeout=10.0, tol_rpm=15.0)
     R.advance(1.5)
     res["max"] = dict(rpm_A=mean("wA") / RPM, rpm_B=-mean("wB") / RPM, tau_A=mean("tauA"), tau_B=mean("tauB"), iq_A=mean("iqA"), iq_B=mean("iqB"),
                       pin_N={f"a{k}_j{j}": mean(f"a{k}_F{j}") for k in range(4) for j in p.arms[k]["joints"] if f"a{k}_F{j}" in R.rec},
-                      bolt_N={f"a{k}_{b}": mean(f"a{k}_boltF_{b}") for k in range(4) for b in p.arms[k]["bolts"]}, reached_2060=ok2)
-    R.ev(f"max speed: A {res['max']['rpm_A']:.0f} rpm B {res['max']['rpm_B']:.0f} rpm, torque {res['max']['tau_A']:.2f} / {res['max']['tau_B']:.2f} N m (ESC limit 3.6, reached 2060: {ok2})")
+                      bolt_N={f"a{k}_{b}": mean(f"a{k}_boltF_{b}") for k in range(4) for b in p.arms[k]["bolts"]}, reached_2060=ok2, ibus_A=mean("ibusA"), ibus_B=mean("ibusB"))
+    R.ev(f"max speed: A {res['max']['rpm_A']:.0f} rpm B {res['max']['rpm_B']:.0f} rpm, torque {res['max']['tau_A']:.2f} / {res['max']['tau_B']:.2f} N m, bus {res['max']['ibus_A']:.1f} / {res['max']['ibus_B']:.1f} A (ESC limit 3.6, reached {MAX_CMD_RPM:.0f}: {ok2})")
     return res
 
 
@@ -231,21 +236,21 @@ def hand_checks(R, res):
 
 
 def main_return():
-    pl = PL.RobotPlant(aero=True, incidence_deg=18.0, extra_mass_kg=0.25)
+    pl = PL.RobotPlant(aero=True, incidence_deg=INC, extra_mass_kg=0.25)
     pl.restore(pickle.load(open(os.path.join(TRACE, "snap_hover_speed_on_stand.pkl"), "rb")))
     pl.hold(True)
-    R = Run(pl, "S6", rec_every=0.01); extras(R); R.esc_cmd = {g: dict(mode=1, omega_cmd=2060.0 * RPM, torque_limit=3.6, arm=True) for g in "AB"}
+    R = Run(pl, "S6", rec_every=0.01); extras(R); R.esc_cmd = {g: dict(mode=1, omega_cmd=MAX_CMD_RPM * RPM, torque_limit=3.6, arm=True) for g in "AB"}
     R.advance(0.3)
     t0 = time.time()
     res = ret(R); check_return(R, res)
-    R.save("S6_return"); res["checks"] = R.checks; res["events"] = R.events; res["wall_s"] = time.time() - t0
-    write_json("S6_return.json", res)
+    R.save("S6_return" + os.environ.get("REV6_TAG", "")); res["checks"] = R.checks; res["events"] = R.events; res["wall_s"] = time.time() - t0
+    write_json("S6_return%s.json" % os.environ.get("REV6_TAG", ""), res)
     return R, res
 
 
 def main(which="all"):
     if which == "return": return main_return()
-    pl = PL.RobotPlant(aero=True, incidence_deg=18.0, extra_mass_kg=0.25)
+    pl = PL.RobotPlant(aero=True, incidence_deg=INC, extra_mass_kg=0.25)
     R = Run(pl, "S3", rec_every=0.01); extras(R)
     pl.hold(True)
     t0 = time.time()
@@ -254,7 +259,7 @@ def main(which="all"):
     # ---- verdicts D1..D5
     for k in (0, 2):
         a = res["A_swing"][k]
-        R.check(f"D1 arm {k} exit hinge at -60.0 deg by crank, bolt L2 back in jaw", abs(a["q2_deg"] + 60.0) < 0.5 and a["bolt_x_mm"] < 0.4, f"q2 {a['q2_deg']:.2f} deg, bolt {a['bolt_x_mm']:.3f} mm")
+        R.check(f"D1 arm {k} exit hinge at the propeller stop (rev 6: {NOM_A2:.3f} deg, rev 5 -60.0) +-0.5 by the crank, bolt L2 back in jaw", abs(a["q2_deg"] - NOM_A2) < 0.5 and a["bolt_x_mm"] < 0.4, f"q2 {a['q2_deg']:.2f} deg, bolt {a['bolt_x_mm']:.3f} mm")
         R.check(f"D2 arm {k} crank torque below 40 % of stall and winch force below 80 N during the swing", a["crank_torque_peak_Nm"] < 0.4 * 4.9 and a["winch_force_peak_N"] < 80, f"crank {a['crank_torque_peak_Nm']:.2f} N m, winch {a['winch_force_peak_N']:.0f} N")
     R.check("D3 200 rpm, cord taut: no blade joint more than 15 deg from stowed", res["spool200"]["max_joint_dev_deg"] < 15.0, f"max {res['spool200']['max_joint_dev_deg']:.1f} deg, worst {res['spool200']['worst']}")
     R.check("D4 payout at 200 rpm: all joints at their stops within 1 deg (as written before the run)", res["payout"]["all_at_stops"] and res["payout"]["tail_at_stops"], f"driven joints {res['payout']['all_at_stops']}, tail knuckles {res['payout']['tail_at_stops']} after {res['payout']['t_s']:.1f} s")
@@ -273,13 +278,13 @@ def main(which="all"):
         for b, hand in (("L0", 1047.0), ("L0n", 807.0)):
             v = h["bolt_N"].get(f"a{k}_{b}", None); hs = hand * (h["rpm_B"] / 1805.0) ** 2
             if v is not None: R.check(f"D7 arm {k} body-hinge bolt {b} load within 30 % of {hs:.0f} N (rev 5 hand number scaled by rpm^2)", abs(v - hs) < 0.3 * hs, f"sim {v:.0f} N")
-    qh = h["q_deg"]; nominal_h = {"A": {2: -60.0, **{j: -12.0 for j in range(3, 10)}}, "B": {0: 0.0, 1: -84.0, **{j: -12.0 for j in range(2, 7)}}}
+    qh = h["q_deg"]; nominal_h = aero_mj.NOMINAL
     dev = max((abs(qh[k][j] - nominal_h[pl.group[k]][j]) - (2.5 if j in BOLT_HELD[pl.group[k]] else 1.0), k, j) for k in range(4) for j in qh[k] if j in nominal_h[pl.group[k]])
     R.check("D4t at hover speed every blade joint within 1 deg of its stop (2.5 deg for the three bolt-held hinges)", dev[0] <= 0.0, f"worst excess {dev[0]:.2f} deg at arm {dev[1]} j{dev[2]}")
     R.check("D8 stand load cell at hover speed: thrust minus weight within +-25 N", abs(h["stand_Fz"] + 0) < 60.0, f"stand Fz {h['stand_Fz']:.1f} N (thrust {h['TA_N'] + h['TB_N']:.1f} N, weight {pl.m.body_mass.sum() * 9.81:.1f} N)")
-    R.save("S3_deploy")
+    R.save("S3_deploy" + os.environ.get("REV6_TAG", ""))
     res["checks"] = R.checks; res["events"] = R.events; res["wall_s"] = time.time() - t0
-    write_json("S3_deploy.json", res)
+    write_json("S3_deploy%s.json" % os.environ.get("REV6_TAG", ""), res)
     pl_snap = pl.snapshot()
     import pickle; pickle.dump(pl_snap, open(os.path.join(TRACE, "snap_hover_speed_on_stand.pkl"), "wb"))
     return R, res

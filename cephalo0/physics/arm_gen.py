@@ -13,7 +13,10 @@ Everything the model lacks is in the note (cephalo0-arms.md section 'Model fidel
 """
 import os, sys, math, json
 PHYS = os.path.dirname(os.path.abspath(__file__))
-HERE = os.path.join(PHYS, "..", "rev5"); sys.path.insert(0, HERE)   # copy of rev5/mjcf_gen.py; reads rev5 data, writes only into physics/
+HERE = os.path.abspath(os.path.join(PHYS, "..", "rev6"))                       # rev6 folder: CAD of record (rev6_joints, rev6_features, arms_common ...)
+sys.path.insert(0, HERE)
+import rev6_joints as _J6; sys.modules["rev5_joints"] = _J6        # body2 and physics modules import the rev 5 names: they get rev 6 (see INTERFACE.md)
+import rev6_features as _F6; sys.modules["rev5_features"] = _F6
 import numpy as np
 import trimesh
 import arms_common as AC
@@ -39,11 +42,12 @@ DRUM_FAC = 0.998
 JAW_SOLREF = 0.0006      # s, contact time constant of bolt against jaw.  rev 5 used 0.002 (0.5 mm of give under 27 N); a steel pin in a steel insert is far stiffer.  dt 0.2 ms allows >= 0.0004.
 SECOND_JAW = True       # propeller bore = two jaw faces (physics change)
 SLOT_HALF = 0.15
+SLOT_SOLREF = 0.0006    # s, time constant of the slot limit
 SLOT_ARM = 0.3         # kg, armature of the slot slide: the constraint stiffness of MuJoCo scales with the effective mass of the DOF, a 0.1 g slider would yield at 280 N/m (S2 first run, crank ran 50 deg past a blocked hinge)        # mm, half of the lost motion of the coupler pin in its slot (physics change, see cephalo0-physics.md)
 
-import rev5_features as RF
+import rev6_features as RF
 RF_LOCK_Y = {"L2": (34.0, 40.0), "L0": (32.0, 40.0), "L1": (23.9, 31.9)}       # y extent of the bore in the swinging segment (rev5_features.LOCK; B L1 bore is in the 8 mm D lug)
-DESIGN = {g: dict(RF.DESIGN[g], prop_j3=0.0) for g in "AB"}       # rev 5: A has ONE exit hinge (joint 2) for the propeller swing and the leg swing; B as before
+DESIGN = {g: dict(RF.DESIGN[g], prop_j3=0.0, prop_swing=RF.prop_swing(g)) for g in "AB"}      # rev 6: the propeller swing is the swing about the canted axis       # rev 5: A has ONE exit hinge (joint 2) for the propeller swing and the leg swing; B as before
 
 
 def leg_swing(g):
@@ -51,6 +55,21 @@ def leg_swing(g):
 
 
 def p3(x, z, y=0.0): return f"{x * M:.7g} {y * M:.7g} {z * M:.7g}"
+
+
+def v3(v): return f"{v[0] * M:.7g} {v[1] * M:.7g} {v[2] * M:.7g}"
+
+
+def quat_of(Rm):
+    from scipy.spatial.transform import Rotation as Rot
+    x, y, z, w = Rot.from_matrix(np.asarray(Rm)).as_quat()
+    return f"{w:.8g} {x:.8g} {y:.8g} {z:.8g}"
+
+
+def Ry(th_deg):
+    """rotation matrix by th about +y (same as quat_y)"""
+    c, s_ = math.cos(math.radians(th_deg)), math.sin(math.radians(th_deg))
+    return np.array([[c, 0, s_], [0, 1, 0], [-s_, 0, c]])
 def g6(I):
     I = np.asarray(I) * 1e-9
     return f"{I[0, 0]:.6e} {I[1, 1]:.6e} {I[2, 2]:.6e} {I[0, 1]:.6e} {I[0, 2]:.6e} {I[1, 2]:.6e}"
@@ -102,7 +121,10 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
     prop: prop-exit swing free (-60 / -84), leg-exit: A joint 3 limited at -12 (retractable stop, j3_stop=True) / B joint 0 held at 0 by its bolt.
     leg : prop-exit at the stowed pose held by its bolt, leg-exit driven by the crank-rocker (S_L).
     spin: rotor on a vertical hinge (mast).  stance: floor plane + belly sphere + rotor on a vertical slide (stand-up test)."""
-    d = DESIGN[g]; Pa = AC.arm_params(g); n = Pa["n_seg"]; fm = d["fm"]; jp = d["jp"]; jl = d["jl"]
+    d = dict(DESIGN[g], prop_swing=RF.prop_swing(g)); Pa = AC.arm_params(g); n = Pa["n_seg"]; fm = d["fm"]; jp = d["jp"]; jl = d["jl"]
+    RTj = lambda j: (J0.cant_T(Pa, j)[:3, :3] if J0.cant_T(Pa, j) is not None else np.eye(3))      # rev 6: rotation that turns the straight hinge cluster of joint j into the canted one
+    kax = lambda j: " ".join(f"{x:.8g}" for x in J0.axis_dir(Pa, j))
+    orient = lambda j: ('euler="90 0 0"' if J0.cant_T(Pa, j) is None else 'zaxis="' + kax(j) + '"')                # cord drum cylinder: axis along the (canted) pin                               # hinge axis of joint j in the stowed frame ("0 -1 0" when not canted)
     segs, hw, info, H = AC.group(g)
     pins = AC.pins(g); tab = AC.segment_table(g)
     ph = C.joint_phis(Pa)
@@ -141,7 +163,7 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
             jaws.append((d["prop_swing"], "ccw"))
             if SECOND_JAW: jaws.append((d["prop_swing"], "cw"))          # physics: the propeller bore holds the bolt on BOTH sides (rev 5 had one jaw and a joint-limit pad for the other side)
         y0, y1 = [x for x in RF_LOCK_Y[lt["name"]]]
-        return dict(j=j, th_b=th_b, bolt=bolt, jaws=jaws, name=nm, base=lt["name"], rho=rho, bolt_r=RF.BOLT_D / 2, jaw_half=(3.0, 0.5 * (y1 - y0), 2.0),
+        return dict(j=j, RT=RTj(j), th_b=th_b, bolt=bolt, jaws=jaws, name=nm, base=lt["name"], rho=rho, bolt_r=RF.LOCK_DIA[lt["name"]][0] / 2, jaw_half=(3.0, 0.5 * (y1 - y0), 2.0),
                     side=side, jaw_y=0.5 * (y0 + y1) * side, tip=RF.BOLT_TIP_Y[lt["name"]], stroke=RF.BOLT_STROKE[lt["name"]], blen=RF.BOLT_LEN[lt["name"]])
     for lt in finfo["locks"]:
         if lt["name"] == "L1" and mode == "leg": continue       # B joint 1 is welded in leg mode; its bolt does not matter there
@@ -210,12 +232,14 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
     w('      </body>')
 
     for lt in latches:
-        bx, bz = lt["bolt"]; sg = lt["side"]; tip = lt["tip"]
-        w(f'      <body name="bolt_{lt["name"]}" pos="{p3(bx, bz)}">')
-        w(f'        <joint name="bolt_{lt["name"]}" type="slide" axis="0 {sg} 0" range="0 {lt["stroke"] * M:.5f}" limited="true" damping="2" solreflimit="0.002 1"/>')
+        bx, bz = lt["bolt"]; sg = lt["side"]; tip = lt["tip"]; RT = lt["RT"]
+        w(f'      <body name="bolt_{lt["name"]}" pos="{v3(RT @ np.array([bx, 0.0, bz]))}">')
+        ba = RT @ np.array([0.0, sg, 0.0])
+        w(f'        <joint name="bolt_{lt["name"]}" type="slide" axis="{ba[0]:.8g} {ba[1]:.8g} {ba[2]:.8g}" range="0 {lt["stroke"] * M:.5f}" limited="true" damping="2" solreflimit="0.002 1"/>')
         w('        <inertial pos="0 0 0" mass="0.02" diaginertia="1e-7 1e-7 1e-7"/>')
         # physics: rev 5 put the capsule axis start at the CAD tip, so the rounded end stuck out 2 mm past the CAD bolt (a flat Ø4 end at the tip).  Start the axis one radius in.
-        w(f'        <geom name="boltg_{lt["name"]}" type="capsule" fromto="0 {sg * (tip + lt["bolt_r"]) * M:.6f} 0 0 {sg * (tip + lt["blen"] - lt["bolt_r"]) * M:.6f} 0" size="{lt["bolt_r"] * M:.6f}" '
+        e0 = RT @ np.array([0.0, sg * (tip + lt["bolt_r"]), 0.0]); e1 = RT @ np.array([0.0, sg * (tip + lt["blen"] - lt["bolt_r"]), 0.0])
+        w(f'        <geom name="boltg_{lt["name"]}" type="capsule" fromto="{v3(e0)} {v3(e1)}" size="{lt["bolt_r"] * M:.6f}" '
           f'contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="{JAW_SOLREF} 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1"/>')
         w('      </body>')
 
@@ -225,26 +249,29 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
         sgn = np.sign(lk["phi_end"] - lk["phi0"])
         lo_ = min(lk["phi0"] - sgn * CRANK_OVER_DEG, lk["phi_end"] + sgn * CRANK_OVER_DEG)
         hi_ = max(lk["phi0"] - sgn * CRANK_OVER_DEG, lk["phi_end"] + sgn * CRANK_OVER_DEG)
-        w(f'      <body name="crank" pos="{p3(Ox, Oz)}">')
-        w(f'        <joint name="crank" type="hinge" axis="0 -1 0" ref="{lk["phi0"]:.6f}" range="{lo_:.4f} {hi_:.4f}" limited="true" '
+        RTl = RTj(jl); kl = kax(jl)
+        w(f'      <body name="crank" pos="{v3(RTl @ np.array([Ox, 0.0, Oz]))}">')
+        w(f'        <joint name="crank" type="hinge" axis="{kl}" ref="{lk["phi0"]:.6f}" range="{lo_:.4f} {hi_:.4f}" limited="true" '
           f'damping="0.0" armature="{AC.J_ROTOR * AC.SERVO["STS3250"]["ratio"] ** 2:.5f}" solreflimit="0.002 1"/>')
         w('        <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6"/>')
         qx, qz = (Q0 - lk["O"])
-        w(f'        <geom type="capsule" fromto="0 0 0 {qx * M:.6f} 0 {qz * M:.6f}" size="0.0025" rgba="0.2 0.5 0.9 1"/>')
-        w(f'        <body name="coupler" pos="{p3(qx, qz)}">')
-        w('          <joint name="coupler" type="hinge" axis="0 -1 0" damping="0.0005"/>')
+        q3 = RTl @ np.array([qx, 0.0, qz])
+        w(f'        <geom type="capsule" fromto="0 0 0 {v3(q3)}" size="0.0025" rgba="0.2 0.5 0.9 1"/>')
+        w(f'        <body name="coupler" pos="{v3(q3)}">')
+        w(f'          <joint name="coupler" type="hinge" axis="{kl}" damping="0.0005"/>')
         w('          <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6"/>')
         dx, dz = (P0 - Q0)
-        w(f'          <geom type="capsule" fromto="0 0 0 {dx * M:.6f} 0 {dz * M:.6f}" size="0.0025" rgba="0.2 0.7 0.5 1"/>')
+        d3 = RTl @ np.array([dx, 0.0, dz])
+        w(f'          <geom type="capsule" fromto="0 0 0 {v3(d3)}" size="0.0025" rgba="0.2 0.7 0.5 1"/>')
         if slot:
-            ln = math.hypot(dx, dz); ux, uz = dx / ln, dz / ln
-            w(f'          <body name="cslot" pos="{p3(dx, dz)}">')
-            w(f'            <joint name="cslot" type="slide" axis="{ux:.7g} 0 {uz:.7g}" range="{-SLOT_HALF * M:.6f} {SLOT_HALF * M:.6f}" limited="true" solreflimit="0.0006 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="{SLOT_ARM}" frictionloss="0.3"/>')
+            ln = math.hypot(dx, dz); ua = RTl @ np.array([dx / ln, 0.0, dz / ln])
+            w(f'          <body name="cslot" pos="{v3(d3)}">')
+            w(f'            <joint name="cslot" type="slide" axis="{ua[0]:.7g} {ua[1]:.7g} {ua[2]:.7g}" range="{-SLOT_HALF * M:.9f} {SLOT_HALF * M:.9f}" limited="true" solreflimit="{SLOT_SOLREF} 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="{SLOT_ARM}" frictionloss="0.3"/>')
             w('            <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9"/>')
             w('            <site name="cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1"/>')
             w('          </body>')
         else:
-            w(f'          <site name="cp" pos="{p3(dx, dz)}" size="0.0015" rgba="0 1 0 1"/>')
+            w(f'          <site name="cp" pos="{v3(d3)}" size="0.0015" rgba="0 1 0 1"/>')
         w('        </body>')
         w('      </body>')
 
@@ -258,7 +285,7 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
         r = jr.get(i)
         if r is not None:
             lo, hi = r
-            w(f'{pad}  <joint name="j{i}" type="hinge" axis="0 -1 0" range="{lo:.4f} {hi:.4f}" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" '
+            w(f'{pad}  <joint name="j{i}" type="hinge" axis="{kax(i)}" range="{lo:.4f} {hi:.4f}" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" '
               f'damping="{JOINT_DAMP}"' + (f' stiffness="{TAIL_K}" springref="0"' if i in tail else '') + '/>')
         m = tab[i]
         com = m["com"] - np.array([pins[i][0], 0.0, pins[i][1]])
@@ -269,7 +296,7 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
 
     parent_pin = np.array([0.0, 0.0])
     w(f'      <site name="su_{first}" pos="{p3(*(c0["P"] - SITE_OFF * t0))}" size="0.0012" rgba="1 0.4 0 1"/>')
-    w(f'      <geom name="drum_{first}" type="cylinder" size="{c0["lever"] * DRUM_FAC * M:.6f} 0.0015" pos="{p3(*pins[first])}" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>')
+    w(f'      <geom name="drum_{first}" type="cylinder" size="{c0["lever"] * DRUM_FAC * M:.6f} 0.0015" pos="{p3(*pins[first])}" {orient(first)} rgba="0.3 0.3 1 0.4"/>')
     for i in range(fm, n):
         pad = open_body(i, parent_pin)
         opened.append(pad); indent[0] += 2
@@ -281,13 +308,13 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
         if (i + 1) in cps:
             c1 = cps[i + 1]
             w(f'{pad}  <site name="su_{i + 1}" pos="{p3(*(c1["P"] - SITE_OFF * c1["t"] - pins[i]))}" size="0.0012" rgba="1 0.4 0 1"/>')
-            w(f'{pad}  <geom name="drum_{i + 1}" type="cylinder" size="{c1["lever"] * DRUM_FAC * M:.6f} 0.0015" pos="{p3(*(pins[i + 1] - pins[i]))}" euler="90 0 0" rgba="0.3 0.3 1 0.4"/>')
+            w(f'{pad}  <geom name="drum_{i + 1}" type="cylinder" size="{c1["lever"] * DRUM_FAC * M:.6f} 0.0015" pos="{p3(*(pins[i + 1] - pins[i]))}" {orient(i + 1)} rgba="0.3 0.3 1 0.4"/>')
         if i == cord_last:
             c = cps[i]
             w(f'{pad}  <site name="tip_anchor" pos="{p3(*(c["P"] + 9.0 * c["t"] - pins[i]))}" size="0.0015" rgba="1 0 0 1"/>')
         if use_lk and i == jl:
             P0 = linkage["P0"]
-            w(f'{pad}  <site name="lp" pos="{p3(*(P0 - pins[i]))}" size="0.0015" rgba="0 1 0 1"/>')
+            w(f'{pad}  <site name="lp" pos="{v3(RTj(i) @ np.array([(P0 - pins[i])[0], 0.0, (P0 - pins[i])[1]]))}" size="0.0015" rgba="0 1 0 1"/>')
         for lt in latches:
             if lt["j"] == i:
                 rho = lt["rho"]; jh = lt["jaw_half"]; delta = math.degrees((jh[2] + lt["bolt_r"] + BOLT_GAP) / rho)
@@ -295,7 +322,7 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
                     th_j0 = lt["th_b"] - (delta if side == "ccw" else -delta) - ql
                     cx, cz = rho * math.cos(math.radians(th_j0)), rho * math.sin(math.radians(th_j0))
                     w(f'{pad}  <geom name="jaw_{lt["name"]}_{k}" type="box" size="{jh[0] * M:.6f} {jh[1] * M:.6f} {jh[2] * M:.6f}" '
-                      f'pos="{p3(cx, cz, lt["jaw_y"])}" quat="{quat_y(-th_j0)}" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" '
+                      f'pos="{v3(lt["RT"] @ np.array([cx, lt["jaw_y"], cz]))}" quat="{quat_of(lt["RT"] @ Ry(-th_j0))}" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" '
                       f'solref="{JAW_SOLREF} 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1"/>')
         if stance and i == n - 1:
             w(f'{pad}  <geom name="foot" type="mesh" mesh="{meshes[i]}" contype="1" conaffinity="1" friction="0.6 0.005 0.0001" solref="0.002 1" rgba="0.9 0.5 0.5 1"/>')

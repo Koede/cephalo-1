@@ -50,36 +50,81 @@ static void test_status_and_locks(void) {
 static uint8_t move(rrig *g, uint8_t bus, uint8_t id, uint16_t pos, uint16_t speed) {
   uint8_t a[6] = { bus, id, (uint8_t)pos, (uint8_t)(pos >> 8), (uint8_t)speed, (uint8_t)(speed >> 8) }; ring_result res; return xact(g, RING_CMD_SERVO_MOVE, a, 6, &res, 0);
 }
-static void test_heavy_rule(void) {
+static uint8_t move9(rrig *g, uint8_t bus, uint8_t id, uint16_t pos, uint16_t speed, uint8_t acc, uint16_t tq) {
+  uint8_t a[9] = { bus, id, (uint8_t)pos, (uint8_t)(pos >> 8), (uint8_t)speed, (uint8_t)(speed >> 8), acc, (uint8_t)tq, (uint8_t)(tq >> 8) }; ring_result res; return xact(g, RING_CMD_SERVO_MOVE, a, 9, &res, 0);
+}
+static uint32_t wait_free(rrig *g, uint32_t max_ms) { const uint32_t t0 = hal_time_us(&g->mh); for (uint32_t k = 0; k < max_ms / 2u && g->r.move_mask; ++k) rig_pump(g, 2000); return hal_time_us(&g->mh) - t0; }
+/* the current budget (firmware 0.2): replaces the one-big-servo rule.  Stall currents [repo arms_actuators.json]: winch STS3215 2.7 A, crank STS3250 4.2 A, selector SCS0009 0.9 A; budget 11.0 A. */
+static void test_budget(void) {
   rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64];
-  /* moving an unpowered servo is refused */
-  CHECK(move(&g, 0, 1, 2400, 2000) != RING_ST_OK);
+  CHECK(g.r.cfg.budget_mA == ROTOR_BUDGET_MA && ROTOR_BUDGET_MA == 11000);
+  CHECK(move(&g, 0, 1, 2400, 2000) != RING_ST_OK);                         /* moving an unpowered servo is refused */
   const uint8_t all = 0x0F; CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &all, 1, &res, d) == RING_ST_OK && d[0] == 0x0F);
   rig_pump(&g, 20000);                                                   /* servo polling starts */
   CHECK(g.r.st_valid[0] && g.r.st_valid[3]);
   const uint32_t t0 = hal_time_us(&g.mh);
-  CHECK(move(&g, 0, 1, 2400, 2000) == RING_ST_OK);                         /* STS3215 winch: 352 counts at 2000 counts/s = 176 ms */
-  CHECK(move(&g, 0, 2, 2600, 2000) == RING_ST_BUSY);                       /* STS3250 on the same bus: refused */
-  CHECK(move(&g, 1, 1, 2600, 2000) == RING_ST_BUSY);                       /* STS3215 on the other bus of the same rotor: refused */
-  CHECK(move(&g, 0, 3, 2200, 1000) == RING_ST_OK);                         /* the small SCS0009 may move while a big one does */
-  CHECK(move(&g, 0, 1, 2450, 2000) == RING_ST_OK);                         /* the owner may re-target */
-  uint32_t t_free = 0;
-  for (int k = 0; k < 400 && !t_free; ++k) { rig_pump(&g, 2000); if (g.r.heavy_owner < 0) t_free = hal_time_us(&g.mh) - t0; }
-  cxt_puts("  heavy token: STS3215 move of 402 counts at 2000 counts/s released after "); cxt_puti((long)(t_free / 1000)); cxt_puts(" ms (ideal 201 ms)\n");
-  CHECK(t_free > 150000u && t_free < 450000u);
-  CHECK(g.sv[0].pos == 2450 || (g.sv[0].pos > 2440 && g.sv[0].pos < 2460));
-  CHECK(move(&g, 0, 2, 2600, 2000) == RING_ST_OK);                         /* now the second one is allowed */
-  CHECK(g.r.heavy_denied == 3 - 0 || g.r.heavy_denied >= 2);
-  /* a simulated stuck servo that never arrives: the token times out */
+  CHECK(move(&g, 0, 1, 2400, 2000) == RING_ST_OK);                         /* winch STS3215: 352 counts at 2000 counts/s = 176 ms; 2.7 A */
+  CHECK(g.r.move_mA_sum == 2700 && g.r.move_mask == 0x01);
+  CHECK(move(&g, 0, 2, 2600, 2000) == RING_ST_OK);                         /* crank on the same bus: 6.9 A, allowed now (the 0.1 rule refused it) */
+  CHECK(move(&g, 1, 1, 2600, 2000) == RING_ST_OK);                         /* winch of the other arm: 9.6 A */
+  CHECK(g.r.move_mA_sum == 9600);
+  CHECK(move(&g, 1, 2, 2600, 2000) == RING_ST_BUSY);                       /* second crank: 13.8 A, over the 11.0 A budget */
+  CHECK(g.r.move_denied == 1 && g.r.move_mask == 0x0B);
+  CHECK(move(&g, 0, 3, 2200, 1000) == RING_ST_OK);                         /* selector SCS0009: 10.5 A */
+  CHECK(move(&g, 1, 3, 2200, 1000) == RING_ST_BUSY);                       /* 11.4 A: refused */
+  CHECK(move(&g, 0, 1, 2450, 2000) == RING_ST_OK && g.r.move_mA_sum == 10500);   /* re-targeting a moving servo does not count its current twice */
+  CHECK(xact(&g, RING_CMD_STATUS, 0, 0, &res, d) == RING_ST_OK && d[8] == g.r.move_mask && (d[3] & ROTOR_FL_MOVING));
+  const uint32_t t_free = wait_free(&g, 800);
+  cxt_puts("  budget: three moves of up to 402 counts at 2000 counts/s released after "); cxt_puti((long)(t_free / 1000)); cxt_puts(" ms (ideal 201 ms), peak "); cxt_puti((long)g.r.move_mA_peak); cxt_puts(" mA\n");
+  CHECK(g.r.move_mask == 0 && t_free > 150000u && t_free < 600000u);
+  CHECK(g.r.move_mA_peak <= ROTOR_BUDGET_MA);                              /* the budget was never exceeded */
+  CHECK(g.sv[0].pos > 2440 && g.sv[0].pos < 2460);
+  CHECK(move(&g, 1, 2, 2600, 2000) == RING_ST_OK);                         /* now it fits */
+  (void)t0;
+  /* the old rule is the budget 4200 mA */
+  wait_free(&g, 800); g.r.cfg.budget_mA = 4200;
+  CHECK(move(&g, 0, 2, 2300, 2000) == RING_ST_OK);                         /* 4.2 A: the single crank is allowed */
+  CHECK(move(&g, 0, 1, 2300, 2000) == RING_ST_BUSY);                       /* winch beside it: 6.9 A > 4.2 A */
+  CHECK(move(&g, 1, 2, 2300, 2000) == RING_ST_BUSY);
+  wait_free(&g, 800); g.r.cfg.budget_mA = 1000;
+  CHECK(move(&g, 0, 2, 2400, 2000) == RING_ST_OK);                         /* a single servo is always allowed, even over the budget */
+  CHECK(move(&g, 0, 3, 2200, 1000) == RING_ST_BUSY);
+  wait_free(&g, 800); g.r.cfg.budget_mA = ROTOR_BUDGET_MA;
+  /* a stuck servo never arrives: its share is released by the time-out of the move */
   g.sv[1].torque = false; g.r.cfg.big_move_max_us = 400000u;
-  CHECK(move(&g, 0, 2, 2800, 500) == RING_ST_OK);                          /* same owner re-target (slot 1 is already the owner) */
+  CHECK(move(&g, 0, 2, 2800, 500) == RING_ST_OK);
+  CHECK(g.r.move_mask & 0x02);
   uint32_t t1 = hal_time_us(&g.mh); uint32_t tf = 0;
-  for (int k = 0; k < 600 && !tf; ++k) { rig_pump(&g, 2000); if (g.r.heavy_owner < 0) tf = hal_time_us(&g.mh) - t1; }
-  cxt_puts("  stuck servo: token released by the time-out after "); cxt_puti((long)(tf / 1000)); cxt_puts(" ms\n");
+  for (int k = 0; k < 600 && !tf; ++k) { rig_pump(&g, 2000); if (!(g.r.move_mask & 0x02)) tf = hal_time_us(&g.mh) - t1; }
+  cxt_puts("  stuck servo: share released by the time-out after "); cxt_puti((long)(tf / 1000)); cxt_puts(" ms\n");
   CHECK(tf > 0 && tf < 1000000u);
+  /* torque off gives the share back at once */
+  CHECK(move(&g, 0, 1, 2000, 2000) == RING_ST_OK && (g.r.move_mask & 1u));
+  { const uint8_t ta[3] = {0, 1, 0}; CHECK(xact(&g, RING_CMD_SERVO_TORQUE, ta, 3, &res, d) == RING_ST_OK && !(g.r.move_mask & 1u)); }
   /* STATUS shows the servos */
   CHECK(xact(&g, RING_CMD_STATUS, 0, 0, &res, d) == RING_ST_OK && d[0] == 0x0F);
   { const uint8_t ra[4] = {0, 3, FT_REG_PRESENT_POS, 8}; const uint8_t st = xact(&g, RING_CMD_SERVO_READ, ra, 4, &res, d); cxt_puts("  servo read status "); cxt_puti(st); cxt_puts(" len "); cxt_puti(res.len); cxt_puts(" valid "); cxt_puti(g.r.st_valid[2]); cxt_puts("\n"); CHECK(st == RING_ST_OK && res.len == 8); }
+}
+/* the 9 byte SERVO_MOVE: acc (ACC register of the STS servos) and the torque limit; the 6 byte form of firmware 0.1 still works */
+static void test_move9(void) {
+  rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64]; const uint8_t all = 0x0F;
+  CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &all, 1, &res, d) == RING_ST_OK); rig_pump(&g, 20000);
+  CHECK(move9(&g, 0, 2, 2600, 1500, 228, 700) == RING_ST_OK);              /* crank, ACC 228 (= 22800 counts/s2), torque limit 70 percent */
+  rig_pump(&g, 40000);
+  CHECK(g.sv[1].acc_reg == 228 && g.sv[1].acc_writes == 1 && g.sv[1].tlim == 700 && g.sv[1].tlim_writes == 1 && g.sv[1].goal == 2600 && g.sv[1].last_goal_speed == 1500);
+  CHECK(move9(&g, 0, 2, 2500, 1500, 228, 700) == RING_ST_OK); rig_pump(&g, 40000);
+  CHECK(g.sv[1].tlim_writes == 1 && g.sv[1].acc_writes == 2 && g.sv[1].goal == 2500);     /* the same limit is not written again */
+  CHECK(move9(&g, 0, 2, 2450, 1500, 228, 400) == RING_ST_OK); rig_pump(&g, 40000);
+  CHECK(g.sv[1].tlim == 400 && g.sv[1].tlim_writes == 2);
+  CHECK(move9(&g, 0, 3, 200, 300, 50, 500) == RING_ST_OK); rig_pump(&g, 40000);              /* SCS0009: no ACC register, the torque limit is still written */
+  CHECK(g.sv[2].acc_writes == 0 && g.sv[2].tlim == 500 && g.sv[2].goal == 200);
+  CHECK(move9(&g, 0, 1, 2300, 1500, 0, 0) == RING_ST_OK); rig_pump(&g, 40000);               /* acc 0 and torque 0 leave both registers alone: the plain goal write of the 6 byte form */
+  CHECK(g.sv[0].acc_writes == 0 && g.sv[0].tlim_writes == 0 && g.sv[0].goal == 2300);
+  CHECK(move(&g, 0, 1, 2200, 1500) == RING_ST_OK); rig_pump(&g, 40000); CHECK(g.sv[0].goal == 2200 && g.sv[0].acc_writes == 0);
+  /* a move turns the torque on: the goal is written first, then the torque switch */
+  { const uint8_t ta[3] = {0, 1, 0}; CHECK(xact(&g, RING_CMD_SERVO_TORQUE, ta, 3, &res, d) == RING_ST_OK); rig_pump(&g, 40000); CHECK(!g.sv[0].torque && !g.r.torque_on[0]);
+    CHECK(move9(&g, 0, 1, 2100, 1500, 228, 0) == RING_ST_OK); rig_pump(&g, 60000); CHECK(g.sv[0].torque && g.sv[0].goal == 2100 && g.r.torque_on[0]); }
+  CHECK(move9(&g, 0, 1, 2200, 1500, 10, 1001) == RING_ST_BAD_ARG);                           /* torque limit above 1000 permille */
 }
 static void test_shed(void) {
   rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64]; const uint8_t all = 0x0F;
@@ -93,7 +138,7 @@ static void test_shed(void) {
   cxt_puts("  VIN step 25 V to 18 V: 12 V fuses off after "); cxt_puti((long)t_us); cxt_puts(" us (task period 100 us)\n");
   CHECK(done && t_us <= 100u);
   CHECK(g.r.hal.gpio_out[CXP_RO_EN_6A] && g.r.hal.gpio_out[CXP_RO_EN_6B]);                 /* the 6 V small servos keep their power */
-  CHECK(g.r.heavy_owner < 0 && g.r.shed && (g.r.flags & ROTOR_FL_SHED));
+  CHECK(g.r.move_mask == 0 && g.r.shed && (g.r.flags & ROTOR_FL_SHED));
   CHECK(move(&g, 0, 1, 2500, 2000) == RING_ST_SHED);
   CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &all, 1, &res, d) == RING_ST_SHED && d[0] == 0x0C);   /* the request is kept, the 12 V part is held off */
   /* recovery: 25 V again.  No re-enable before 100 ms of good VIN, then 12A, 50 ms later 12B */
@@ -137,4 +182,4 @@ static void test_relay(void) {
   uint8_t st = RING_ST_BUSY; for (int k = 0; k < 20 && st == RING_ST_BUSY; ++k) { st = xact(&g, RING_CMD_RELAY, a, (uint8_t)(n + 1u), &res, d); rig_pump(&g, 700); }   /* BUSY while a poll owns the bus: the master retries */
   CHECK(st == RING_ST_OK);
 }
-void run_rotor(void) { test_status_and_locks(); test_heavy_rule(); test_shed(); test_duplicate_and_loss(); test_relay(); }
+void run_rotor(void) { test_status_and_locks(); test_budget(); test_move9(); test_shed(); test_duplicate_and_loss(); test_relay(); }

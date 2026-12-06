@@ -1,4 +1,5 @@
-"""Cephalo-0 propeller-mode flight controller, VERSION 2 (retuned for body2 / the MuJoCo plant).  Reference implementation for the C++ port.  Plain floats and lists only (no numpy),
+"""Cephalo-0 propeller-mode flight controller, VERSION 3 (stage 6: rev 6 blade incidence, integral gains from the campaign, optional CG-trim estimator).  Version 2 text follows.
+Cephalo-0 propeller-mode flight controller, VERSION 2 (retuned for body2 / the MuJoCo plant).  Reference implementation for the C++ port.  Plain floats and lists only (no numpy),
 fixed-size state, no allocation, no recursion, one call per control tick.  Written to be ported line by line: see controller_spec.md.
 Changes against flight/controller.py (v1), all from flight2/identified.json (the assembled MuJoCo robot at 5.26 kg, deployed pose, aero plan polar):
   * constants: mass 5.26 kg (v1 4.75), transverse inertia 0.0507 kg m2 (v1 0.0573), hover speeds 170.18 / 196.63 rad/s (v1 165.63 / 188.91), mixer = inverse of the new Jacobian.
@@ -23,26 +24,32 @@ import math
 G = 9.81
 M_TOTAL = 5.26                     # kg, vehicle mass with the body2 margin [identified.json]
 CG_MAX = 0.0045                    # m, centre of gravity shift limit each way along a body axis (90 % of the 4.96 mm that the stage reaches in a pure x or y move)
-OM_A0 = 170.18                     # rad/s hover speed of rotor A at 5.26 kg, free air [identified.json, plan polar]
-OM_B0 = 196.63                     # rad/s hover speed of rotor B
-OM_MAX = 215.0                     # rad/s limit (motor current 3.9 N m limit, see flight_params.json)
+OM_A0 = 182.648                    # rad/s hover speed of rotor A at 5.26 kg, free air, rev 6 CAD blade frames (16.0 deg) = 1744.2 rpm [identified.json, plan polar].  v2: 170.18 (18 deg assumed)
+OM_B0 = 214.191                    # rad/s hover speed of rotor B = 2045.4 rpm.  v2: 196.63
+OM_MAX = 245.0                     # rad/s speed clamp = 2340 rpm, above the speed at which rotor A and B reach the 3.6 N m ESC torque limit (about 2000 and 2340 rpm).  v2: 215 (now below the hover speed of rotor B plus margin)
 SLIDE_ARM = 0.040                  # m, stage crank arm: slide = SLIDE_ARM sin(servo angle) [repo body2]
 KCG_X, KCG_Y = 0.13217, 0.11515    # CG shift per metre of slide of stage X and stage Y (stage mass / vehicle mass) [identified.json]
 SERVO_MAX = 0.86552                # rad, servo travel each way [repo body2]
 OM_MIN = 0.0
 # mixer: inverse of d[thrust, yaw moment on body]/d[OmA, OmB] at hover (design_gains.py)
-MIX = ((1.6490, -10.3745), (1.9053, 17.4483))    # rows: dOmA, dOmB  per [N thrust, N m yaw moment] = inverse of J = [[0.35947, 0.21374], [-0.039253, 0.033973]] [identified.json]; used with thrust = 0
+MIX = ((1.7693, -11.0334), (2.0749, 18.7356))    # rows: dOmA, dOmB  per [N thrust, N m yaw moment] = inverse of J = [[0.33431, 0.19688], [-0.037023, 0.031571]] [identified.json, rev 6 frames]; used with thrust = 0.  v2: yaw column -10.3745, 17.4483
 # observer gains (poles -4.9, -6.1, -7.35 1/s, tune_lin.py), per axis: L for [tilt, velocity, bias]
 OBS_L = (11.3399, 18.2824, -22.5466)
 KD = 0.109                         # 1/s, linear drag rate of the vehicle
 # loop gains
 GAINS = dict(
     kp_pos=0.4, v_pos_max=0.4,                   # position error (m) -> velocity command (m/s), limit  [sim: retuned on the MuJoCo plant, gain set B]
-    kv=0.4, kiv=0.1, tilt_max=math.radians(6.0), iv_max=math.radians(3.0),     # velocity error -> tilt command [sim]
-    kth=0.8, kith=0.25, tilt_int_fast=1.06, kq=0.12, int_th_max=0.06,       # attitude: N m/rad, N m/(rad s), N m s/rad  [sim] (kq 0.25 gave a 1.6 Hz limit cycle that used 70 % of the stage stroke, kq 0.06 a 4 s period tilt oscillation of 10 deg: S4 gain sweep, see cephalo0-physics.md)
+    kv=0.4, kiv=0.2, tilt_max=math.radians(6.0), iv_max=math.radians(3.0),     # velocity error -> tilt command [sim]
+    kth=0.8, kith=0.5, tilt_int_fast=1.06, kq=0.12, int_th_max=0.23,       # attitude: N m/rad, N m/(rad s), N m s/rad  [sim] v3: kiv 0.2 (v2 0.1), kith 0.5 (v2 0.25), int_th_max 0.23 = CG_MAX x M_TOTAL x G (v2 0.06): campaign sets ref / prop of cephalo0-physics.md section A5.  (kq 0.25 gave a 1.6 Hz limit cycle that used 70 % of the stage stroke, kq 0.06 a 4 s period tilt oscillation of 10 deg: S4 gain sweep, see cephalo0-physics.md)
     kz=1.8, kvz=2.6, kiz=1.2, az_max=3.0, iz_max=0.30 * G, vz_max=1.0,
     kpsi=1.0, r_max=1.0, kr=0.05, kir=0.10, nz_max=0.50, int_r_max=0.14,         # yaw: the rotor reaction torque of the speed loops adds about 10x to the loop gain at high frequency, so kr is low [sim]
 )
+HZ0 = -0.1163                      # N m s, net spin angular momentum of the two rotors about the mast at hover speed: I_A OmA - I_B OmB = 0.027752 x 182.648 - 0.024210 x 214.191 [identified.json, CAD inertias].  v2 plant: about -0.03
+KGYRO_CMD = 1                      # v3 default 1 (0 = the first v3 variant, HZ0 x sc_prev).  1 = the cross-feed uses the spin momentum of the rotor speeds COMMANDED in the previous tick, Hz = I_A_MAST om_A - I_B_MAST om_B, which includes the yaw differential (aero-model independent); 0 = HZ0 x sc_prev (nominal speeds only).  Stage 6: with 0 the take-off lifts at 7.1 deg and lift slope -20 % and cd0 +20 % tumble; with 1 they fly (other aero cases are lost with either variant: cephalo0-physics.md A4, A5)
+I_A_MAST, I_B_MAST = 0.027752, 0.024210   # kg m2, rotor inertia about the mast, four arms each [identified.json, CAD]
+KGYRO = 1.0                        # v3 default 1.0 (v2: absent).  gyroscopic cross-feed gain (1.0 = cancel the rotor momentum cross-coupling between pitch and roll, 0 = off).  See cephalo0-physics.md section 5
+TRIM_RATE = 0.0                    # 1/s, CG-trim estimator (0 = off): moves the content of the attitude integrator into the static trim in FLY mode.  Same code as firmware cx_ctrl.c (trim_rate)
+TRIM_MAX = 0.003                   # m, limit of the learned trim each way
 CAL_T = 1.0
 T_SPOOL, SC_SPOOL, LIFT_RATE, Z_RAMP, LAND_RATE, LIFT_DETECT = 7.0, 0.88, 0.02, 0.25, 0.30, 0.03
 SC_START = 0.12                        # collective scale at the start of the spool ramp: 200 rpm (the deployment leaves the rotors there)
@@ -60,6 +67,9 @@ class State:
         self.th = [0.0, 0.0]; self.v = [0.0, 0.0]; self.b = [0.0, 0.0]        # observer
         self.pos = [0.0, 0.0]                                                  # integrated flow position
         self.iv = [0.0, 0.0]; self.ith = [0.0, 0.0]                            # integrators
+        self.om_prev = [0.0, 0.0]                                               # rotor speed commands of the previous tick (rad/s), for KGYRO_CMD
+        self.sc_prev = 0.0                                                     # collective scale of the previous tick (spin momentum for the gyroscopic cross-feed)
+        self.trim = [0.0, 0.0]                                                 # learned static CG compensation (m, body axes), added to the command; 0 unless TRIM_RATE > 0 or loaded by the host (flash)
         self.d_cmd = [0.0, 0.0]
         self.z = 0.0; self.vz = 0.0; self.iz = 0.0
         self.psi = 0.0; self.ir = 0.0; self.gyro_bias_r = 0.0
@@ -135,7 +145,10 @@ def update(s, gyro, flow, flow_valid, rng, rng_valid, accel, cmd, dt=DT):
             th_cmd = 0.0; s.iv[i] = 0.0
         eth = th_cmd - s.th[i]
         n_cmd = g["kth"] * eth + s.ith[i] - g["kq"] * rates[i]
-        d = n_cmd / (M_TOTAL * G)                         # CG shift (m) that gives the torque: the thrust line is fixed to the body, torque = weight x shift
+        if KGYRO != 0.0:                                  # rotor spin momentum Hz = HZ0 x sc: torque -(w x h) on the body is (-q Hz, +p Hz); cancel it:  pitch += Hz*(-p), roll(-x) -= Hz*q   (v3)
+            hz = (I_A_MAST * s.om_prev[0] - I_B_MAST * s.om_prev[1]) if KGYRO_CMD else HZ0 * s.sc_prev
+            n_cmd += KGYRO * (hz * (rates[1] - s.b[1]) if i == 0 else -hz * (rates[0] - s.b[0]))
+        d = n_cmd / (M_TOTAL * G) + s.trim[i]             # CG shift (m) that gives the torque: the thrust line is fixed to the body, torque = weight x shift.  + learned static trim (v3)
         d_sat = clamp(d, -CG_MAX, CG_MAX)
         if d == d_sat or (d - d_sat) * eth < 0:           # anti-windup: integrate only when not pushing further into the limit
             ki = g["tilt_int_fast"] if not flying else g["kith"]   # faster trim on the floor and in the near-floor band, where the tilt must be level at lift-off and touch-down
@@ -144,6 +157,11 @@ def update(s, gyro, flow, flow_valid, rng, rng_valid, accel, cmd, dt=DT):
             s.sat_flag = 1
         if s.mode == MODE_LANDED:                   # on the floor with the rotors stopping: centre the pack, nothing to hold
             d_sat = 0.0; s.ith[i] = 0.0
+        elif TRIM_RATE > 0.0 and s.mode == MODE_FLY and flying and d == d_sat:
+            # CG-trim estimator (v3, as firmware cx_ctrl.c): move the content of the attitude integrator into the static trim at TRIM_RATE.  The command d does not change in this step (trim gains what ith loses).
+            mv = TRIM_RATE * dt * s.ith[i] / (M_TOTAL * G)
+            nt = clamp(s.trim[i] + mv, -TRIM_MAX, TRIM_MAX)
+            s.ith[i] -= (nt - s.trim[i]) * (M_TOTAL * G); s.trim[i] = nt
         d_out[i] = d_sat
     # --- 3. height
     if rng_valid:
@@ -195,8 +213,10 @@ def update(s, gyro, flow, flow_valid, rng, rng_valid, accel, cmd, dt=DT):
         n_z = 0.0; s.ir = 0.0                           # no yaw differential while the rotors spin down
     # --- 5. mixer: collective scale on both speeds, yaw by the differential from the inverse Jacobian (thrust-neutral)
     dA = MIX[0][1] * n_z; dB = MIX[1][1] * n_z
+    s.sc_prev = sc
     omA = clamp(OM_A0 * sc + dA, OM_MIN, OM_MAX)
     omB = clamp(OM_B0 * sc + dB, OM_MIN, OM_MAX)
+    s.om_prev = [omA, omB]
     return omA, omB, d_out[0], d_out[1], (s.th[0], s.th[1], s.v[0], s.v[1], s.z, s.vz, a_cmd, n_z)
 
 

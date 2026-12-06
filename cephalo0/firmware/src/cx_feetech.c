@@ -4,7 +4,7 @@
 static const ft_model_info MODELS[FT_MODEL_COUNT] = {
   { "STS3215", false, 4096, 2.7f, true, 12.0f },
   { "STS3250", false, 4096, 4.2f, true, 12.0f },
-  { "SCS0009", true, 1024, 0.9f, false, 6.0f },
+  { "SCS0009", true, CX_SCS0009_RES == CX_SCS0009_RES_WEB ? 1024 : 4096, 0.9f, false, 6.0f },
 };
 const ft_model_info *ft_model(ft_model_t m) { return &MODELS[(unsigned)m < FT_MODEL_COUNT ? (unsigned)m : 0u]; }
 
@@ -34,6 +34,11 @@ size_t ft_build_goal(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint16_
   uint8_t d[6];
   ft_put_word(m, d, pos); ft_put_word(m, d + 2, time_ms); ft_put_word(m, d + 4, speed);
   return ft_build_write(out, cap, id, FT_REG_GOAL_POS, d, 6);
+}
+size_t ft_build_goal_acc(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint8_t acc, uint16_t pos, uint16_t time_ms, uint16_t speed) {
+  uint8_t d[7]; d[0] = acc;
+  ft_put_word(m, d + 1, pos); ft_put_word(m, d + 3, time_ms); ft_put_word(m, d + 5, speed);
+  return ft_build_write(out, cap, id, FT_REG_ACC, d, 7);
 }
 size_t ft_build_torque_enable(uint8_t *out, size_t cap, uint8_t id, bool on) { const uint8_t v = on ? 1u : 0u; return ft_build_write(out, cap, id, FT_REG_TORQUE_EN, &v, 1); }
 size_t ft_build_torque_limit(uint8_t *out, size_t cap, uint8_t id, ft_model_t m, uint16_t lim) { uint8_t d[2]; ft_put_word(m, d, lim); return ft_build_write(out, cap, id, FT_REG_TORQUE_LIMIT, d, 2); }

@@ -1,5 +1,6 @@
 #include "cx/cx_fsm.h"
 
+static int strcmp_eq(const char *a, const char *b) { while (*a && *b && *a == *b) { ++a; ++b; } return *a == *b; }   /* no libc: 1 when equal */
 #define I X_IGN
 #define R X_REJ
 /* Transition table: rows are states, columns are events in the order of fsm_event.
@@ -52,9 +53,18 @@ static const char *const FM[F_COUNT] = {
 /* KILL_LINE             */ "K    K      K    K     K     K     K   K    K     K    K     K     K    K     K    N",
 /* WDG_RESET             */ "K    K      K    K     K     K     K   K    K     K    K     K     K    K     K    N",
 };
+/* D4: the ESC_LINK row by policy.  Row 0 is the shipping row (it equals the ESC_LINK row of FM above, and tests/test_fsm.c checks that). */
+static const char *const ESC_LOSS_ROW[FSM_ESC_LOSS_COUNT] = {
+/*                          BOOT DISARM BALL DEPLP READY SPOOL FLY LAND SPIND PARK STOWP DEPLL LEGS STOWL HOLD KILL */
+/* KILL (default)        */ "N    N      N    N     H     K     K   K    N     N    N     N     N    N     N    N",
+/* LAND                  */ "N    N      N    N     H     L     L   N    N     N    N     N     N    N     N    N",
+};
+static uint8_t g_esc_loss = FSM_ESC_LOSS_KILL;
+void fsm_set_esc_loss_policy(uint8_t row) { g_esc_loss = row < FSM_ESC_LOSS_COUNT ? row : (uint8_t)FSM_ESC_LOSS_KILL; }
+uint8_t fsm_esc_loss_policy(void) { return g_esc_loss; }
 fsm_action fsm_fault_action(fsm_fault f, fsm_state s) {
   if ((unsigned)f >= F_COUNT || (unsigned)s >= S_COUNT) return ACT_KILL;
-  const char *row = FM[f]; unsigned col = 0;
+  const char *row = (f == F_ESC_LINK) ? ESC_LOSS_ROW[g_esc_loss] : FM[f]; unsigned col = 0;
   for (; *row; ++row) { if (*row == ' ') continue; if (col == (unsigned)s) { switch (*row) { case 'L': return ACT_LAND; case 'H': return ACT_HOLD; case 'K': return ACT_KILL; default: return ACT_NONE; } } col++; }
   return ACT_KILL;                                                 /* a short row is a table bug: fail safe */
 }
@@ -91,10 +101,10 @@ uint8_t fsm_guard(const fsm_guard_in *g, fsm_state s, fsm_event e) {
       if (g->pack_v < g->batt_takeoff_min_v) return GR_BATT_LOW;    /* the landing threshold is about 27 V (BMS trip kills the ESC logic in 3.2 ms): do not start without the energy for a flight */
       if (g->tilt_deg > g->tilt_max_deg) return GR_TILT;
       if (!g->locks_ok_for_target) return GR_LOCK;
-      if (!g->esc_stopped[0] || !g->esc_stopped[1]) return GR_NOT_STOPPED;   /* the floor calibration of the controller needs the rotors stopped */
+      if (!(g->esc_stopped[0] || g->esc_at_deploy_speed[0]) || !(g->esc_stopped[1] || g->esc_at_deploy_speed[1])) return GR_NOT_STOPPED;   /* stopped, or at the 200 rpm the deploy sequence leaves them at (the controller starts there) */
       return GR_OK;
     case E_CMD_STOW:
-      if (s == S_PROP_READY && (!g->esc_stopped[0] || !g->esc_stopped[1])) return GR_NOT_STOPPED;
+      if (s == S_PROP_READY && (!(g->esc_stopped[0] || g->esc_at_deploy_speed[0]) || !(g->esc_stopped[1] || g->esc_at_deploy_speed[1]))) return GR_NOT_STOPPED;
       if (!g->ring_link[0] || !g->ring_link[1]) return GR_LINK;
       return GR_OK;
     case E_ACK_FAULT: return g->fault_latched ? GR_FAULT_LATCHED : GR_OK;
@@ -123,5 +133,11 @@ int fsm_check_tables(void) {
     for (const char *p = FM[f]; *p; ++p) { if (*p == ' ') continue; if (*p != 'N' && *p != 'L' && *p != 'H' && *p != 'K') bad++; n++; }
     if (n != S_COUNT) bad++;
   }
+  for (unsigned r = 0; r < FSM_ESC_LOSS_COUNT; ++r) {
+    unsigned n = 0;
+    for (const char *p = ESC_LOSS_ROW[r]; *p; ++p) { if (*p == ' ') continue; if (*p != 'N' && *p != 'L' && *p != 'H' && *p != 'K') bad++; n++; }
+    if (n != S_COUNT) bad++;
+  }
+  if (!strcmp_eq(ESC_LOSS_ROW[0], FM[F_ESC_LINK])) bad++;                  /* the default policy row must equal the ESC_LINK row of the matrix */
   return bad;
 }

@@ -89,7 +89,7 @@ def main():
     st2 = {f"a{k}": {b: R.sens["lock"][f"a{k}.{b}"]["x_mm"] for b in ("L0", "L0n", "L1")} for k in (1, 3)}
     R.advance(3.0)
     q2 = max(float(np.max(np.abs(R.window(f"a{k}_q{j}", p.t - 3.0, p.t)))) for k in range(4) for j in p.arms[k]["joints"])
-    R.check("U2b selector 170 deg on B: L0 and L0n out, L1 in", all(v["L0"] > 7.5 and v["L0n"] > 7.5 and v["L1"] < 0.4 for v in st2.values()), str(st2))
+    R.check("U2b selector 170 deg on B: L0, L0n and (rev 6) L1 all out", all(v["L0"] > 7.5 and v["L0n"] > 7.5 and v["L1"] > 7.5 for v in st2.values()), str(st2))
     R.check("U3b B body-hinge bolts out, servos holding, 3 s: joints within 1.0 deg", q2 < 1.0, f"max |q| {q2:.3f} deg")
     res["U3b"] = dict(max_q_deg=q2, bolts=st2)
     # ---- U4: servos off
@@ -118,9 +118,9 @@ def main():
     for name in ("belly", "x90"):
         p = fresh(); Rn = Run(p, "S1", rec_every=0.002, verbose=False); extras(Rn); Rn.check = R.check; Rn.advance(0.0)
         r = drop(Rn, orient[name], spin=(0.0, 3.0, 0.0) if name == "belly" else (3.0, 0.0, 0.0)); res["drops"][f"c_{name}"] = r; lim(f"S1c roll shock 3 rad/s + drop 20 mm, {name}", r, 1.0)
-    R.save("S1_stow")
+    R.save("S1_stow" + os.environ.get("REV6_TAG", ""))
     res["checks"] = R.checks; res["events"] = R.events; res["wall_s"] = time.time() - t0
-    write_json("S1_stow.json", res)
+    write_json("S1_stow%s.json" % os.environ.get("REV6_TAG", ""), res)
     return R, res
 
 

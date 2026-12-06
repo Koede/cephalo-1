@@ -1,0 +1,1669 @@
+{
+ "meta": {
+  "file": "hw_interface_power_v2.json",
+  "written_by": "make_interfaces.py",
+  "supersedes": "electronics/design/hw_interface_power.json (stage 3/4)",
+  "tags": "[calc] from part values, [sim] from sims/out, [assumed] design assumption, [repo] copied from the repo; no datasheet was read: every part class is [recall]",
+  "rules": "Owner principle (Forest 2026-12-05): the electronics do in simulation what they do in real life; every threshold below is a part value of the schematic, not a script constant."
+ },
+ "esc": {
+  "mcu": "STM32G431CBTx (LQFP-48) [kicad-lib], one per rotor",
+  "board_outline_mm": "needs about 55.5 x 46.9 by the shelf packer (own estimate), box reserved by body2 51.5 x 44 x 12",
+  "pins": [
+   {
+    "signal": "PWM_AH",
+    "pad": "PA8",
+    "pin_number": "30",
+    "function": "TIM1_CH1",
+    "direction": "out",
+    "net": "PWM_AH",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U1",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R1",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_AL",
+    "pad": "PA7",
+    "pin_number": "15",
+    "function": "TIM1_CH1N",
+    "direction": "out",
+    "net": "PWM_AL",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U1",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R2",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_BH",
+    "pad": "PA9",
+    "pin_number": "31",
+    "function": "TIM1_CH2",
+    "direction": "out",
+    "net": "PWM_BH",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U2",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R9",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_BL",
+    "pad": "PB0",
+    "pin_number": "16",
+    "function": "TIM1_CH2N",
+    "direction": "out",
+    "net": "PWM_BL",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U2",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R10",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_CH",
+    "pad": "PA10",
+    "pin_number": "32",
+    "function": "TIM1_CH3",
+    "direction": "out",
+    "net": "PWM_CH",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R17",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_CL",
+    "pad": "PB1",
+    "pin_number": "17",
+    "function": "TIM1_CH3N",
+    "direction": "out",
+    "net": "PWM_CL",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R18",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FAULT_N",
+    "pad": "PA4",
+    "pin_number": "12",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FAULT_N",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     },
+     {
+      "ref": "R33",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "J5",
+      "type": "CONN6",
+      "value": "COMMAND"
+     }
+    ]
+   },
+   {
+    "signal": "FAULT_BRK",
+    "pad": "PA6",
+    "pin_number": "14",
+    "function": "TIM1_BKIN",
+    "direction": "in",
+    "net": "BRK_N",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     },
+     {
+      "ref": "R34",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "BMS_ALERT",
+    "pad": "PB11",
+    "pin_number": "25",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "BMS_ALERT",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J5",
+      "type": "CONN6",
+      "value": "COMMAND"
+     },
+     {
+      "ref": "R59",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "CAN_TX",
+    "pad": "PA12",
+    "pin_number": "34",
+    "function": "FDCAN1_TX",
+    "direction": "out",
+    "net": "CMD_TX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "CAN_XCVR",
+      "value": "CAN FD"
+     }
+    ]
+   },
+   {
+    "signal": "CAN_RX",
+    "pad": "PA11",
+    "pin_number": "33",
+    "function": "FDCAN1_RX",
+    "direction": "in",
+    "net": "CMD_RX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "CAN_XCVR",
+      "value": "CAN FD"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_SCK",
+    "pad": "PB3",
+    "pin_number": "40",
+    "function": "SPI3_SCK",
+    "direction": "out",
+    "net": "ENC_SCK",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R51",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_MISO",
+    "pad": "PB4",
+    "pin_number": "41",
+    "function": "SPI3_MISO",
+    "direction": "in",
+    "net": "ENC_MISO",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R54",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_MOSI",
+    "pad": "PB5",
+    "pin_number": "42",
+    "function": "SPI3_MOSI",
+    "direction": "out",
+    "net": "ENC_MOSI",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R52",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_CS",
+    "pad": "PB12",
+    "pin_number": "26",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "ENC_CS",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R53",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_A",
+    "pad": "PB6",
+    "pin_number": "43",
+    "function": "TIM4_CH1",
+    "direction": "in",
+    "net": "ENC_A",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R55",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C43",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_B",
+    "pad": "PB7",
+    "pin_number": "44",
+    "function": "TIM4_CH2",
+    "direction": "in",
+    "net": "ENC_B",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R56",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C44",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_I",
+    "pad": "PB13",
+    "pin_number": "27",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "ENC_I",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R57",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C45",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IA",
+    "pad": "PA0",
+    "pin_number": "8",
+    "function": "ADC1_IN1",
+    "direction": "in",
+    "net": "IA",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R25",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C19",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IB",
+    "pad": "PA1",
+    "pin_number": "9",
+    "function": "ADC2_IN2",
+    "direction": "in",
+    "net": "IB",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R26",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C20",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IC",
+    "pad": "PA2",
+    "pin_number": "10",
+    "function": "ADC1_IN3",
+    "direction": "in",
+    "net": "IC",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R27",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C21",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_VBUS",
+    "pad": "PA5",
+    "pin_number": "13",
+    "function": "ADC2_IN13",
+    "direction": "in",
+    "net": "VBUS_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R35",
+      "type": "R",
+      "value": "100k"
+     },
+     {
+      "ref": "R36",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C22",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_V12",
+    "pad": "PB2",
+    "pin_number": "18",
+    "function": "ADC2_IN12",
+    "direction": "in",
+    "net": "V12_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R37",
+      "type": "R",
+      "value": "30k"
+     },
+     {
+      "ref": "R38",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C23",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTC",
+    "pad": "PA3",
+    "pin_number": "11",
+    "function": "ADC1_IN4",
+    "direction": "in",
+    "net": "NTC_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R39",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "RT1",
+      "type": "NTC",
+      "value": "10k NTC"
+     },
+     {
+      "ref": "C24",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "SWDIO",
+    "pad": "PA13",
+    "pin_number": "37",
+    "function": "SYS_JTMS-SWDIO",
+    "direction": "bidir",
+    "net": "SWDIO",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "SWCLK",
+    "pad": "PA14",
+    "pin_number": "38",
+    "function": "SYS_JTCK-SWCLK",
+    "direction": "in",
+    "net": "SWCLK",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "NRST",
+    "pad": "PG10",
+    "pin_number": "7",
+    "function": "NRST",
+    "direction": "bidir",
+    "net": "NRST",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R49",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C42",
+      "type": "C",
+      "value": "100n"
+     },
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "OC_N",
+    "pad": "PB10",
+    "pin_number": "22",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "OC_N",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U11",
+      "type": "COMP2",
+      "value": "OC window A"
+     },
+     {
+      "ref": "U12",
+      "type": "COMP2",
+      "value": "OC window B"
+     },
+     {
+      "ref": "U13",
+      "type": "COMP2",
+      "value": "OC window C"
+     },
+     {
+      "ref": "R32",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTCW",
+    "pad": "PB14",
+    "pin_number": "28",
+    "function": "ADC1_IN5",
+    "direction": "in",
+    "net": "NTC_W",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R40",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C39",
+      "type": "C",
+      "value": "100n"
+     },
+     {
+      "ref": "R41",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   }
+  ],
+  "safety_chain": {
+   "FAULT_N": {
+    "pad": "PA4",
+    "direction": "INPUT to the ESC MCU and to the AND gate",
+    "pull": "10 k to ground ONLY (no pull-up): a dead or unpowered flight board reads LOW = FAULT",
+    "level": "high = run (the flight board drives it high push-pull), low = fault",
+    "prov": "[calc] R33 10 k, [sim] s_a4_kill (13 of 13) and s_ocbrk"
+   },
+   "OC_N": {
+    "pad": "PB10",
+    "direction": "open drain, three window comparators wired-AND, 10 k pull-up to 3.3 V",
+    "level": "low = phase current outside the window",
+    "trip_nominal_A": 58.9,
+    "trip_monte_carlo_A": [
+     57.10942697884195,
+     63.017738173217936
+    ],
+    "window": "+-60 A about V3V3/2 at 1 mohm x 20 V/V = 0.02 V/A, ratiometric to V3V3, TH_HI 1k5/9k53, TH_LO 9k53/1k5 [calc]; comparator GAIN 100 (10 mV soft) [sim]",
+    "limitation": "the shunts are in the LOW sides: the comparator sees the phase current only while the low-side FET conducts (a high-side-only fault is seen by the bus-side detection only)"
+   },
+   "BRK_N": {
+    "pad": "PA6 TIM1_BKIN",
+    "drive": "GATE_AND U14: BRK_N = FAULT_N AND OC_N, 100 k pull-down to ground",
+    "note": "TIM1 has ONE usable break input pin here (BKIN2 pad PA11/PB... is taken by FDCAN or the encoder): an external AND is needed",
+    "trip_time_dead_flight_board_us": 0.7898999999991774,
+    "prov": "[sim] s_ocbrk"
+   }
+  },
+  "adc_scaling": {
+   "phase_current": "V = V3V3/2 + 0.02 V/A x I (shunt 1 mohm, CSA x20, 47 R + filter); 12 bit ADC at 3.3 V: 1.65 V = 82.5 A full scale, 0.2 A per LSB [calc]",
+   "ADC_VBUS": [
+    {
+     "ref": "R35",
+     "type": "R",
+     "value": "100k"
+    },
+    {
+     "ref": "R36",
+     "type": "R",
+     "value": "10k"
+    },
+    {
+     "ref": "C22",
+     "type": "C",
+     "value": "100n"
+    }
+   ],
+   "ADC_NTCW": {
+    "pad": "PB14 ADC1_IN5",
+    "note": "winding NTC divider, firmware thermal limit input; parts: [{'ref': 'R40', 'type': 'R', 'value': '10k'}, {'ref': 'C39', 'type': 'C', 'value': '100n'}, {'ref': 'R41', 'type': 'R', 'value': '1k'}]"
+   }
+  },
+  "can": {
+   "transceiver": "CAN FD transceiver (class, 3.3 V logic), CMD_TX on PA12 FDCAN1_TX, CMD_RX on PA11 FDCAN1_RX, bit rate and frame list in electronics/design/avionics/hw_interface.json [repo]"
+  },
+  "logic_supply": {
+   "ride_through": {
+    "attempt": "tmax 2e-05 ",
+    "vbus_when_v12_below_11p4": 13.88602604,
+    "vbus_when_v3v3_below_3p2": 13.79321562,
+    "vbus_when_v3v3_below_2p7": 13.79014762,
+    "v12_at_27V": 11.98889288,
+    "v12_at_22p4V": 11.98889363,
+    "v3v3_at_27V": 3.32802528,
+    "v3v3_at_22p4V": 3.32802528,
+    "v3v3_min_to_10V": 5.470546216e-07
+   },
+   "hold_up_after_cut": {
+    "attempt": "tmax 2e-05 ",
+    "t_v3v3_below_2p7_ms": null,
+    "t_v12_below_8_ms": null,
+    "v3v3_end": 3.32802528,
+    "v12_end": 11.9889019,
+    "vbus_end": 16.14901192
+   },
+   "note": "[sim] s_logic_sag: rails stay in their windows to a bus of 13.9 V; S9 shows that a hard BMS trip under load kills the logic in 3 ms (same as stage 3/4)"
+  },
+  "encoder": {
+   "sck": "PB3",
+   "miso": "PB4",
+   "mosi": "PB5",
+   "cs": "PB12",
+   "a": "PB6 TIM4_CH1",
+   "b": "PB7 TIM4_CH2",
+   "index": "PB13",
+   "series": "33 R / 330 R and 100 pF on the connector side [calc]"
+  },
+  "gate_drivers": "unchanged from stage 3/4: 3 half-bridge drivers, 12 V from the buck, bootstrap 2.2 uF; PWM_xH/xL on TIM1_CH1..3 and CH1N..3N [repo]"
+ },
+ "rotor": {
+  "mcu": "STM32G071KBUx (QFN-32) [kicad-lib]",
+  "pins": [
+   {
+    "signal": "RS485_TX",
+    "pad": "PA9",
+    "pin_number": "19",
+    "function": "USART1_TX",
+    "direction": "out",
+    "net": "RS485_TX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     }
+    ]
+   },
+   {
+    "signal": "RS485_RX",
+    "pad": "PA10",
+    "pin_number": "21",
+    "function": "USART1_RX",
+    "direction": "in",
+    "net": "RS485_RX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     }
+    ]
+   },
+   {
+    "signal": "RS485_DE",
+    "pad": "PA0",
+    "pin_number": "7",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "RS485_DE",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     },
+     {
+      "ref": "R37",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "BUSA_TX",
+    "pad": "PA2",
+    "pin_number": "9",
+    "function": "USART2_TX",
+    "direction": "out",
+    "net": "BUSA_TX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "GATE_OD",
+      "value": "servo bus A TX"
+     }
+    ]
+   },
+   {
+    "signal": "BUSA_RX",
+    "pad": "PA3",
+    "pin_number": "10",
+    "function": "USART2_RX",
+    "direction": "in",
+    "net": "BUSA_RX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R33",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   },
+   {
+    "signal": "BUSB_TX",
+    "pad": "PA5",
+    "pin_number": "12",
+    "function": "USART3_TX",
+    "direction": "out",
+    "net": "BUSB_TX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U11",
+      "type": "GATE_OD",
+      "value": "servo bus B TX"
+     }
+    ]
+   },
+   {
+    "signal": "BUSB_RX",
+    "pad": "PB9",
+    "pin_number": "1",
+    "function": "USART3_RX",
+    "direction": "in",
+    "net": "BUSB_RX",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R35",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_12A",
+    "pad": "PC6",
+    "pin_number": "20",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_12A",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U18",
+      "type": "GATE_AND",
+      "value": "shed AND A"
+     },
+     {
+      "ref": "R22",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_12B",
+    "pad": "PA8",
+    "pin_number": "18",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_12B",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U19",
+      "type": "GATE_AND",
+      "value": "shed AND B"
+     },
+     {
+      "ref": "R24",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_6A",
+    "pad": "PB2",
+    "pin_number": "17",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_6A",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U8",
+      "type": "EFUSE",
+      "value": "eFuse 6V A"
+     },
+     {
+      "ref": "R26",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_6B",
+    "pad": "PB8",
+    "pin_number": "32",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_6B",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U9",
+      "type": "EFUSE",
+      "value": "eFuse 6V B"
+     },
+     {
+      "ref": "R28",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_12A",
+    "pad": "PB4",
+    "pin_number": "28",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_12A",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U6",
+      "type": "EFUSE",
+      "value": "eFuse 12V A"
+     },
+     {
+      "ref": "R23",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_12B",
+    "pad": "PB6",
+    "pin_number": "30",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_12B",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U7",
+      "type": "EFUSE",
+      "value": "eFuse 12V B"
+     },
+     {
+      "ref": "R25",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_6A",
+    "pad": "PB3",
+    "pin_number": "27",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_6A",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U8",
+      "type": "EFUSE",
+      "value": "eFuse 6V A"
+     },
+     {
+      "ref": "R27",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_6B",
+    "pad": "PB5",
+    "pin_number": "29",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_6B",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U9",
+      "type": "EFUSE",
+      "value": "eFuse 6V B"
+     },
+     {
+      "ref": "R29",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_I12",
+    "pad": "PA1",
+    "pin_number": "8",
+    "function": "ADC1_IN1",
+    "direction": "in",
+    "net": "ADC_I12",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "CURRENT_SENSE_AMP",
+      "value": "CSA x20"
+     },
+     {
+      "ref": "R12",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_VIN",
+    "pad": "PA7",
+    "pin_number": "14",
+    "function": "ADC1_IN7",
+    "direction": "in",
+    "net": "VIN_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R53",
+      "type": "R",
+      "value": "100k"
+     },
+     {
+      "ref": "R54",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C42",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_V12",
+    "pad": "PA6",
+    "pin_number": "13",
+    "function": "ADC1_IN6",
+    "direction": "in",
+    "net": "V12_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R55",
+      "type": "R",
+      "value": "30k"
+     },
+     {
+      "ref": "R56",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C43",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTC",
+    "pad": "PA4",
+    "pin_number": "11",
+    "function": "ADC1_IN4",
+    "direction": "in",
+    "net": "NTC_S",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R57",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "RT1",
+      "type": "NTC",
+      "value": "10k NTC"
+     },
+     {
+      "ref": "C44",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK1",
+    "pad": "PA11",
+    "pin_number": "22",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK1",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R42",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C36",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK2",
+    "pad": "PA12",
+    "pin_number": "23",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK2",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R44",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C37",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK3",
+    "pad": "PB7",
+    "pin_number": "31",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK3",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R46",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C38",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK4",
+    "pad": "PB0",
+    "pin_number": "15",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK4",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R48",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C39",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK5",
+    "pad": "PA15",
+    "pin_number": "26",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK5",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R50",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C40",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK6",
+    "pad": "PB1",
+    "pin_number": "16",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK6",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R52",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C41",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "SWDIO",
+    "pad": "PA13",
+    "pin_number": "24",
+    "function": "GPIO",
+    "direction": "bidir",
+    "net": "SWDIO",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "SWCLK",
+    "pad": "PA14",
+    "pin_number": "25",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "SWCLK",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "NRST",
+    "pad": "PF2",
+    "pin_number": "6",
+    "function": "NRST",
+    "direction": "bidir",
+    "net": "NRST",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R36",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "ROT_EN",
+    "pad": "PC14",
+    "pin_number": "2",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "ROT_EN",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U15",
+      "type": "GATE_NOR",
+      "value": "NOR as inverter"
+     },
+     {
+      "ref": "R11",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "I12_HI",
+    "pad": "PC15",
+    "pin_number": "3",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "I12_HI",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R14",
+      "type": "R",
+      "value": "1M"
+     },
+     {
+      "ref": "U16",
+      "type": "COMPREF",
+      "value": "I12 flag"
+     }
+    ]
+   }
+  ],
+  "own_mcu_buck": "U5 3.3 V buck from VIN_P (behind the hot-swap and the ride-through bank): MCU alive while VIN_P > about 6.7 V [calc], six stalled servos cannot reset it [sim] s5_servo_stall (V3V3 min 3.327864502 V)",
+  "hot_swap": {
+   "part_class": "EFUSE_DV class (output dV/dt control, reverse blocking), ILIM 10 A, DVDT 3000 V/s [assumed setting]",
+   "enable": "ring above about 6.7 V (100 k / 22 k on EN_IN) [calc]",
+   "note": "v1 named a 23 V class part for a 29.6 to 33.6 V ring"
+  },
+  "shed": {
+   "VIN_OK_rising_V": 22.06,
+   "VIN_OK_falling_V": 20.06,
+   "formula": "comparator reference 1.242 V [assumed], divider 100k / 6k19 with 165k hysteresis [calc]",
+   "effect": "VIN_OK ANDed with EN_12A and EN_12B (U18, U19): the 12 V eFuses shed without the MCU",
+   "prov": "[calc]; [sim] s6_ring_dropout"
+  },
+  "rot_en": {
+   "pad": "PC14",
+   "level": "high = 12 V buck and 6 V buck may run, 100 k pull-down, NOR with the MCU-alive signal pulls the 12 V buck EN low",
+   "note": "no 9th slip ring: MCU GPIO; firmware raises it BEFORE EN_12x / EN_6x"
+  },
+  "I12_HI": {
+   "pad": "PC15",
+   "threshold_A": 5.8,
+   "level": "high = 12 V rail current above 5.8 A (one big stalled servo is 4.2 A, two 8.4 A [repo]); COMPREF + 1 M hysteresis",
+   "note": "the one-big-servo rule cannot be enforced per servo in hardware (no pins): the flag goes to the MCU"
+  },
+  "servo_bus": "single wire OPEN DRAIN per bus: GATE_OD driver (TX), pull-up 1 k to 3.3 V (4.7 k failed at 1 Mbit/s: rise 1.0 us, high level 2.21 V [sim] s7b), RX through 1 k; no DIR pin; the TX echoes onto RX: the firmware drops the echo",
+  "rs485": "RS-485 transceiver with DE tied to RE, DE on PA0 (RS485_DE), fail-safe bias 1 k on A [repo/own]"
+ },
+ "power": {
+  "connectors": {
+   "J1": {
+    "net": "VBUS / GND",
+    "rating": "20 A (v1 10 A: the ring feeds add up to 2 x 8 A plus the 5 A fused loads)"
+   },
+   "J6": {
+    "net": "V5, V3V3, GND, EN_S1, EN_S2, EN_SOL, EN_LOCKB, FLT_S1, FLT_S2, FLT_LOCKB, ADC_IIN, V12_S, V5_S, GND",
+    "change": "EN_SOL (J6.6) is now a LEVEL: high = pull-in, then the board drops to hold by itself"
+   },
+   "J8": {
+    "net": "EN_RING_A, EN_RING_B (inputs), FLT_RING_A, FLT_RING_B (outputs), UV_WARN_N (output, low = warning), GND",
+    "new": true
+   },
+   "J9": "RING A: 18 AWG, 10 A to the brush carrier of rotor A",
+   "J10": "RING B"
+  },
+  "ring_feed": {
+   "switch": "two EFUSE_DV class switches (U10, U11) behind a 15 A fuse F2 and a 36 V TVS D4",
+   "ilim_A": 10.0,
+   "dvdt_V_per_s": 3000.0,
+   "inrush": {
+    "dvdt_3000": {
+     "i_peak": 7.204135954,
+     "i_per_ring_peak": 2.4013786513333333,
+     "i_per_ring_1ms_mean_peak": 0.25046527053354156,
+     "spike_width_us": 19.999999999999186,
+     "t_ramp_ms": 9.68250194,
+     "v3v3_min_after": 3.32802528,
+     "attempt": "as requested"
+    },
+    "dvdt_6000": {
+     "i_peak": 9.812892809,
+     "i_per_ring_peak": 3.2709642696666665,
+     "i_per_ring_1ms_mean_peak": 0.2500533103399999,
+     "spike_width_us": 19.999999999999186,
+     "t_ramp_ms": 4.8411599999999995,
+     "v3v3_min_after": 3.32802528,
+     "attempt": "as requested"
+    },
+    "sensitivity_6kV_per_s_per_ring_A": 3.2709642696666665,
+    "implied_capacitance_uF_at_3kV_s": 2401.378651333333,
+    "s5_powerup_per_ring_A_without_ring_feed": 3.36
+   },
+   "note": "a 10 to 20 us turn-on spike of the behavioural eFuse reaches 2.4 A per ring: judged on the 1 ms mean"
+  },
+  "uv_warning": {
+   "falling_V": 27.04,
+   "rising_V": 28.04,
+   "formula": "COMPREF reference 1.242 V [assumed], 100 k / 4k7 with 330 k hysteresis, 2u2 filter [calc]",
+   "output": "UV_WARN_N push-pull 3.3 V, low = warning, to FC PB15",
+   "pack": {
+    "R_30mohm": {
+     "R_mohm": 30.0,
+     "V_loaded_58A_soc100": 31.860000000000003,
+     "V_loaded_58A_soc90": 31.06,
+     "V_loaded_58A_soc50": 28.66,
+     "V_loaded_58A_soc25": 27.46,
+     "V_loaded_58A_soc10": 26.42,
+     "sag_58A_V": 1.74,
+     "sag_58A_V_per_cell": 0.2175,
+     "warn_s": 195.0,
+     "warn_soc": 0.15114849783587408,
+     "warn_i": 46.26157839275956,
+     "warn_vb": 27.03425907642709,
+     "warn_wh": 70.89150533587365,
+     "end_s": 225.5,
+     "end_soc": -0.0007080586374928451,
+     "limit_s": 225.5,
+     "limit_is": "empty pack (no trip before SOC 0)",
+     "hover_min_to_warning": 3.25,
+     "hover_min_to_trip_or_empty": 3.7583333333333333,
+     "warning_to_trip_s": 30.5,
+     "energy_Wh_at_warning": 70.89150533587365,
+     "energy_Wh_left_at_warning": 10.715634957842196,
+     "warn_threshold_V_for_60s_margin": 27.96077349870302,
+     "extra_sag_hover_to_58A_V": 0.3756294914316941,
+     "hysteresis_margin_V": 0.6243705085683059
+    },
+    "R_40mohm": {
+     "R_mohm": 40.0,
+     "V_loaded_58A_soc100": 31.28,
+     "V_loaded_58A_soc90": 30.479999999999997,
+     "V_loaded_58A_soc50": 28.08,
+     "V_loaded_58A_soc25": 26.88,
+     "V_loaded_58A_soc10": 25.84,
+     "sag_58A_V": 2.32,
+     "sag_58A_V_per_cell": 0.29,
+     "warn_s": 178.0,
+     "warn_soc": 0.21855104623334135,
+     "warn_i": 46.252962364018614,
+     "warn_vb": 27.039329501262387,
+     "warn_wh": 65.65840569914712,
+     "trip_s": 221.0,
+     "trip_soc": 0.004663873887567874,
+     "trip_i": 56.25045434917868,
+     "trip_vt": 22.309646692540994,
+     "trip_wh": 81.76650547708253,
+     "end_s": 221.0,
+     "end_soc": 0.004663873887567874,
+     "limit_s": 221.0,
+     "limit_is": "BMS trip",
+     "hover_min_to_warning": 2.966666666666667,
+     "hover_min_to_trip_or_empty": 3.683333333333333,
+     "warning_to_trip_s": 43.0,
+     "energy_Wh_at_warning": 65.65840569914712,
+     "energy_Wh_left_at_warning": 15.632002972111238,
+     "warn_threshold_V_for_60s_margin": 27.52447442605262,
+     "extra_sag_hover_to_58A_V": 0.49337558071121823,
+     "hysteresis_margin_V": 0.5066244192887818
+    },
+    "R_50mohm": {
+     "R_mohm": 50.0,
+     "V_loaded_58A_soc100": 30.700000000000003,
+     "V_loaded_58A_soc90": 29.9,
+     "V_loaded_58A_soc50": 27.5,
+     "V_loaded_58A_soc25": 26.299999999999997,
+     "V_loaded_58A_soc10": 25.259999999999998,
+     "sag_58A_V": 2.9000000000000004,
+     "sag_58A_V_per_cell": 0.36250000000000004,
+     "warn_s": 158.5,
+     "warn_soc": 0.29871322138244666,
+     "warn_i": 46.272837792258485,
+     "warn_vb": 27.0276358974383,
+     "warn_wh": 59.33105731461755,
+     "trip_s": 216.5,
+     "trip_soc": 0.009419651047126002,
+     "trip_i": 56.226840726403964,
+     "trip_vt": 22.319016089334923,
+     "trip_wh": 81.44586968855376,
+     "end_s": 216.5,
+     "end_soc": 0.009419651047126002,
+     "limit_s": 216.5,
+     "limit_is": "BMS trip",
+     "hover_min_to_warning": 2.6416666666666666,
+     "hover_min_to_trip_or_empty": 3.6083333333333334,
+     "warning_to_trip_s": 58.0,
+     "energy_Wh_at_warning": 59.33105731461755,
+     "energy_Wh_left_at_warning": 21.547875875361594,
+     "warn_threshold_V_for_60s_margin": 27.07723019747209,
+     "extra_sag_hover_to_58A_V": 0.6098124348025588,
+     "hysteresis_margin_V": 0.39018756519744124
+    },
+    "R_60mohm": {
+     "R_mohm": 60.0,
+     "V_loaded_58A_soc100": 30.12,
+     "V_loaded_58A_soc90": 29.319999999999997,
+     "V_loaded_58A_soc50": 26.919999999999998,
+     "V_loaded_58A_soc25": 25.72,
+     "V_loaded_58A_soc10": 24.68,
+     "sag_58A_V": 3.48,
+     "sag_58A_V_per_cell": 0.435,
+     "warn_s": 135.5,
+     "warn_soc": 0.39684810715995683,
+     "warn_i": 46.25703087288636,
+     "warn_vb": 27.036935000248835,
+     "warn_wh": 51.46841760934051,
+     "trip_s": 212.0,
+     "trip_soc": 0.013479272044336198,
+     "trip_i": 56.45081322610691,
+     "trip_vt": 22.230463851753928,
+     "trip_wh": 81.16633848049301,
+     "end_s": 212.0,
+     "end_soc": 0.013479272044336198,
+     "limit_s": 212.0,
+     "limit_is": "BMS trip",
+     "hover_min_to_warning": 2.2583333333333333,
+     "hover_min_to_trip_or_empty": 3.533333333333333,
+     "warning_to_trip_s": 76.5,
+     "energy_Wh_at_warning": 51.46841760934051,
+     "energy_Wh_left_at_warning": 28.879262085242704,
+     "warn_threshold_V_for_60s_margin": 26.61113073879187,
+     "extra_sag_hover_to_58A_V": 0.7280640858810457,
+     "hysteresis_margin_V": 0.27193591411895435
+    },
+    "stage34_hover_min": 3.063333333333231,
+    "stage34_usable_Wh": 63.936000000000014,
+    "ir_compensation_error": [
+     {
+      "R_true_mohm": 30.0,
+      "soc_at_warning": 0.15114849783587408,
+      "ocv_true_V": 28.514629584995394,
+      "ocv_estimated_with_40mohm_V": 28.977245368922993,
+      "ocv_error_V": 0.4626157839275997
+     },
+     {
+      "R_true_mohm": 40.0,
+      "soc_at_warning": 0.21855104623334135,
+      "ocv_true_V": 28.981953920551167,
+      "ocv_estimated_with_40mohm_V": 28.98195392055117,
+      "ocv_error_V": 3.552713678800501e-15
+     },
+     {
+      "R_true_mohm": 50.0,
+      "soc_at_warning": 0.29871322138244666,
+      "ocv_true_V": 29.433823462635743,
+      "ocv_estimated_with_40mohm_V": 28.97109508471316,
+      "ocv_error_V": -0.46272837792258414
+     },
+     {
+      "R_true_mohm": 60.0,
+      "soc_at_warning": 0.39684810715995683,
+      "ocv_true_V": 29.90487091436779,
+      "ocv_estimated_with_40mohm_V": 28.979730296910063,
+      "ocv_error_V": -0.9251406174577284
+     }
+    ],
+    "proposed_warning_threshold_V_for_60s_at_every_R": 27.96077349870302
+   },
+   "proposal": "at 27.04 V the warning to BMS trip time is only 30 to 77 s for 30 to 60 mohm packs; a warning at 28.0 V gives at least 60 s for all four [sim] s_pack: Forest decision"
+  },
+  "solenoid": {
+   "driver": "logic-level N-FET Q1, 0.5 ohm sense, comparator chopper with boost (decay 32 ms) and hold reference 0.1245 V = 0.25 A [calc]",
+   "sim": {
+    "part1_gain_100": {
+     "coil_R_ohm": 12.0,
+     "coil_L_mH": 10.0,
+     "i_peak_A": 0.938890342,
+     "t_to_90pct_of_V_over_R_ms": 2.469275,
+     "i_hold_mean_A": 0.22101441538599978,
+     "i_hold_rms_A": 0.2216553832316479,
+     "i_hold_pp_A": 0.06730329999999998,
+     "chop_freq_Hz": 0.0,
+     "p_coil_hold_W": 0.5895733069868243,
+     "p_coil_continuous_full_voltage_W": 12.0,
+     "hold_power_fraction_of_continuous": 0.04913110891556869,
+     "p_Q1_hold_W": 2.0393360189820475,
+     "p_sense_resistor_hold_W": 0.02456555445778435,
+     "e_coil_first_100ms_J": 0.8840175587556408,
+     "i_after_en_off_mA": 1.299668831e-06
+    },
+    "part1_gain_10000": {
+     "coil_R_ohm": 12.0,
+     "coil_L_mH": 10.0,
+     "i_peak_A": 0.938890342,
+     "t_to_90pct_of_V_over_R_ms": 2.469275,
+     "i_hold_mean_A": 0.2833029523330078,
+     "i_hold_rms_A": 0.28381844030500014,
+     "i_hold_pp_A": 0.06598376839999998,
+     "chop_freq_Hz": 0.0,
+     "p_coil_hold_W": 0.9666348846859552,
+     "p_coil_continuous_full_voltage_W": 12.0,
+     "hold_power_fraction_of_continuous": 0.08055290705716293,
+     "p_Q1_hold_W": 2.394341836973003,
+     "p_sense_resistor_hold_W": 0.04027645352858147,
+     "e_coil_first_100ms_J": 0.9192512618838787,
+     "i_after_en_off_mA": 1.299700732e-06
+    },
+    "part1_note": "GAIN is the transition steepness of the behavioural comparator in 1/V.  1e4 (0.1 mV wide) is the criteria case: a real comparator is 100 dB.  100 is the model default (10 mV wide); both are run with 50 ns trapezoidal steps.  A coarse-step gear run (1 us) showed a numerically damped linear equilibrium and is NOT used.",
+    "part2": {
+     "pole_area_mm2": 28.274333882308138,
+     "spring_force_retracted_N": 3.75,
+     "hold_force_with_1p5_margin_N": 5.625,
+     "NI_pull_in_over_9mm_against_1p5N": 2615.1825740964628,
+     "NI_pull_in_over_9mm_for_6N_model": 5230.3651481929255,
+     "NI_hold_closed_gap_0p3mm": 168.80930927945738,
+     "NI_hold_closed_gap_0p1mm": 56.269769759819134,
+     "J_A_per_mm2_NI_hold_closed_gap_0p3mm": 84.40465463972869,
+     "P_W_NI_hold_closed_gap_0p3mm": 5.389384260449305,
+     "J_A_per_mm2_NI_pull_in_over_9mm_against_1p5N": 1307.5912870482314,
+     "P_W_NI_pull_in_over_9mm_against_1p5N": 1293.4522225078335,
+     "needed_copper_area_mm2_pull_in_50A_mm2": 52.30365148192926,
+     "needed_copper_area_mm2_hold_5A_mm2": 33.761861855891475,
+     "needed_window_area_mm2_fill_0p5": 104.60730296385852,
+     "lever_table": [
+      {
+       "lever_ratio": 1,
+       "NI_pull_in": 2615.1825740964628,
+       "NI_hold": 168.80930927945738
+      },
+      {
+       "lever_ratio": 2,
+       "NI_pull_in": 1849.2133321844992,
+       "NI_hold": 119.3662073189215
+      },
+      {
+       "lever_ratio": 3,
+       "NI_pull_in": 1509.8763631346108,
+       "NI_hold": 97.4621001542095
+      },
+      {
+       "lever_ratio": 4,
+       "NI_pull_in": 1307.5912870482314,
+       "NI_hold": 84.40465463972869
+      }
+     ],
+     "dT_K_at_continuous_hold_NI_0p3mm": 215.5753704179722,
+     "rth_K_per_W_assumed": 40.0,
+     "dT_K_economiser_hold_part1_coil": 38.66539538743821
+    }
+   }
+  },
+  "precharge": "three 68 R 1 W resistors in parallel (22.7 ohm) on the BMS; exit at VPRE 1.0 V across the main switch [sim] s1b"
+ },
+ "bms": {
+  "trip": {
+   "UVC_V_per_cell": 2.8,
+   "UVC_delay_s": 0.1,
+   "OVC": 4.3,
+   "OCD_A": 110.0,
+   "OCD_delay_s": 0.05,
+   "SCD_A": 300.0,
+   "SCD_delay_us": 50,
+   "OCC_A": 70.0,
+   "prov": "[assumed] CELL_MON parameters in boards/bms/circuit.py"
+  },
+  "precharge": {
+   "R_ohm": "3 x 68 in parallel",
+   "VPRE_V": 1.0,
+   "close_inrush_A": {
+    "soc90": 7.5,
+    "soc100": 2.9
+   },
+   "prov": "[sim] s1_powerup, s1b_precharge_exit"
+  }
+ }
+}

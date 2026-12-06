@@ -27,18 +27,18 @@ uint16_t log_load_flash(hal_t *h, log_entry *out, uint16_t max) {
 
 void cfg_defaults(cx_cfg *c) {
   memset(c, 0, sizeof *c);
-  c->magic = CX_CFG_MAGIC; c->version = 1; c->size = sizeof *c;
+  c->magic = CX_CFG_MAGIC; c->version = CX_CFG_VERSION; c->size = sizeof *c;
   c->batt_warn_v = 30.0f; c->batt_crit_v = 27.5f;               /* land by about 27 V: the BMS trip (about 24 V) kills the ESC logic in 3.2 ms [repo brief], margin [assumed] */
   c->takeoff_min_v = 30.0f; c->deploy_min_v = 28.0f; c->tilt_ground_max_deg = 10.0f; c->tilt_fault_deg = 45.0f; c->winding_abort_c = 130.0f; c->hover_z_m = 1.0f;
   c->radio_timeout_ms = 500; c->esc_timeout_ms = 20; c->ring_fail_n = 5;
-  c->spindown_a = 4.0f; c->spindown_b = 2.0f; c->park_creep = 0.3f;        /* catch speeds [repo body_spec park: 4 rad/s A, 2 rad/s B] */
+  c->spindown_a = 4.0f; c->spindown_b = 2.0f; c->park_creep = 0.3f; c->gain_row = 0; c->esc_loss_row = 0; c->cg_trim_on = 0;        /* catch speeds [repo body_spec park: 4 rad/s A, 2 rad/s B] */
 }
 static uint32_t cfg_crc(const cx_cfg *c) { return cx_crc32((const uint8_t *)c, sizeof *c - sizeof c->crc); }
 bool cfg_load(hal_t *h, cx_cfg *out) {
   cx_cfg best; bool have = false;
   for (uint32_t p = CX_CFG_PAGE0; p < CX_CFG_PAGE0 + 2u; ++p) {
     cx_cfg c; if (!hal_flash_read(h, p * CX_FLASH_PAGE, &c, sizeof c)) continue;
-    if (c.magic != CX_CFG_MAGIC || c.size != sizeof c || c.version != 1 || c.crc != cfg_crc(&c)) continue;
+    if (c.magic != CX_CFG_MAGIC || c.size != sizeof c || c.version != CX_CFG_VERSION || c.crc != cfg_crc(&c)) continue;
     if (!have || c.counter > best.counter) { best = c; have = true; }
   }
   if (have) { *out = best; return true; }
@@ -46,7 +46,7 @@ bool cfg_load(hal_t *h, cx_cfg *out) {
 }
 bool cfg_save(hal_t *h, cx_cfg *c) {
   cx_cfg cur; const bool had = cfg_load(h, &cur);
-  c->counter = had ? cur.counter + 1u : 1u; c->magic = CX_CFG_MAGIC; c->size = sizeof *c; c->version = 1; c->crc = cfg_crc(c);
+  c->counter = had ? cur.counter + 1u : 1u; c->magic = CX_CFG_MAGIC; c->size = sizeof *c; c->version = CX_CFG_VERSION; c->crc = cfg_crc(c);
   const uint32_t page = CX_CFG_PAGE0 + (c->counter & 1u);
   if (!hal_flash_erase_page(h, page)) return false;
   uint8_t buf[sizeof(cx_cfg) + 8]; memset(buf, 0xFF, sizeof buf); memcpy(buf, c, sizeof *c);

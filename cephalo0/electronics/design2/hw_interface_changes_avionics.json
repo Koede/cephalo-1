@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "file": "hw_interface_changes_avionics.json",
+  "written_by": "make_interfaces.py",
+  "for_": [
+   "avionics engineer",
+   "firmware engineer",
+   "body2 engineer"
+  ],
+  "supersedes_for_these_items": "firmware/hw_interface_changes.json and electronics/design/avionics/hw_interface.json",
+  "pin_crosscheck": {
+   "checks": 221,
+   "ok": 214,
+   "documented_changes": 7,
+   "fails": 0,
+   "script": "design2/pin_crosscheck.py"
+  }
+ },
+ "flight_board": [
+  {
+   "item": "new input UV_WARN_N on PB15 (GPIO input, low = warning)",
+   "detail": "from the power board J8.5; PB15 is free in the stage 3/4 plan [repo pinmap]; needs a 6-pin connector J8 on the flight board with EN_RING_A, EN_RING_B, FLT_RING_A, FLT_RING_B, UV_WARN_N, GND (the four ring signals exist already on PD6, PE0, PE4, PE5)"
+  },
+  {
+   "item": "FAULT_N drive",
+   "detail": "push-pull, high = run: unchanged; the ESC now holds it LOW with 10 k when the flight board is dead or unpowered (verified in s_a4 with the real ESC network)"
+  }
+ ],
+ "esc_board_vs_firmware": [
+  {
+   "item": "FAULT_N",
+   "detail": "firmware reads PA4 as an input: unchanged pin; the level meaning 'low = fault' is unchanged; the v1 board pulled the line UP (a dead flight board read as RUN): fixed on the board"
+  },
+  {
+   "item": "FAULT_BRK",
+   "detail": "PA6 TIM1_BKIN now carries BRK_N = AND(FAULT_N, OC_N); firmware must configure the break input active LOW with the same polarity as before; the break source in the registers is unchanged"
+  },
+  {
+   "item": "OC_N (new, PB10, GPIO input)",
+   "detail": "open-drain wired-AND of the three window comparators; firmware may read it as a flag (latched fault reason); the hardware already breaks the bridge"
+  },
+  {
+   "item": "ADC_NTCW (new, PB14, ADC1_IN5)",
+   "detail": "winding NTC; firmware adds the channel and the derating or limit; table in hw_interface_power_v2.json"
+  },
+  {
+   "item": "regenerate pins_gen.h",
+   "detail": "tools/gen_pins.py from an updated electronics/design/avionics/hw_interface.json (ESC +OC_N +ADC_NTCW, ROTOR -BUSA_DIR -BUSB_DIR +ROT_EN +I12_HI, FC +UV_WARN_N); the pin cross-check lists these as CHANGE"
+  }
+ ],
+ "rotor_board_vs_firmware": [
+  {
+   "item": "BUSA_DIR (PC14) and BUSB_DIR (PC15) removed",
+   "detail": "the HAL already has no DIR pin for the servo buses (UDE = 0xFF in hal_stm32.c): no code change there; the pads are reused"
+  },
+  {
+   "item": "ROT_EN (new, PC14, GPIO output)",
+   "detail": "must be set BEFORE EN_12A/EN_12B/EN_6A/EN_6B; the 12 V buck stays off while it is low or the MCU is not running (100 k pull-down + NOR)"
+  },
+  {
+   "item": "I12_HI (new, PC15, GPIO input)",
+   "detail": "12 V rail current above 5.8 A: firmware enforces the one-big-servo rule on this flag and sheds the second servo"
+  },
+  {
+   "item": "servo bus echo",
+   "detail": "the single-wire open-drain bus echoes every transmitted byte on RX (RX is wired to the bus through 1 k): the driver must discard the echo of its own frame or use the UART single-wire mode"
+  },
+  {
+   "item": "stall current budget",
+   "detail": "the firmware's 11 A servo stall budget is above the 6.5 A limit of the 12 V buck: use about 6.0 A or the I12_HI flag"
+  },
+  {
+   "item": "shed thresholds",
+   "detail": "20 V / 22 V in hardware (20.06 / 22.06 V calc); the firmware thresholds stay as a second layer"
+  }
+ ],
+ "power_board": [
+  {
+   "item": "EN_SOL semantics",
+   "detail": "level, not a pulse: firmware sets it high for the whole propeller flight (as hw_interface_changes.json already says); the board makes the pull-in and the hold current by itself; the repo solenoid cannot pull in over 9 mm [calc]"
+  },
+  {
+   "item": "ring feed",
+   "detail": "EN_RING_A/B and FLT_RING_A/B as before; the board has 10 A, 3 V/ms switches: allow about 10 ms for the ring to ramp before EN_12x"
+  },
+  {
+   "item": "J1 20 A connector",
+   "detail": "and a 15 A fuse in the ring feed path"
+  },
+  {
+   "item": "warning to trip",
+   "detail": "UV_WARN_N falls at 27.04 V (rising 28.04 V) at the power board; the firmware land-by logic should start the descent on it"
+  }
+ ],
+ "firmware_documents": [
+  "firmware/hw_interface_changes.json: replace the ESC FAULT_N pull statement, add UV_WARN_N, ROT_EN, I12_HI, OC_N, ADC_NTCW, remove BUSx_DIR",
+  "firmware/include/cx/pins_gen.h: regenerate",
+  "firmware RECALL_LOG: the 11 A servo stall budget",
+  "electronics/design/avionics/hw_interface.json and pinmap.json: take pinmap_v2.json"
+ ],
+ "body2": [
+  {
+   "item": "ESC box",
+   "detail": "the v2 ESC needs about 55.5 x 46.9 mm of board (own shelf packer, both sides); the box 51.5 x 44 x 12 gives 48.5 x 41 inside a 1.5 mm wall [assumed]: smallest fix is a box of 58.5 x 49.9 x 14.6 outer (height: tallest part 11.6 mm with the board plus 1.5 mm walls; far top corner then 1.17 mm inside the shell and 3.9 mm under the tray [calc, fit_body2/housing_vs_esc.json]), or a second logic board; low-profile bank capacitors (the 10 mm tall 8x10 types need 11.6 mm with the board)"
+  },
+  {
+   "item": "rotor board slot",
+   "detail": "needed 5.6 mm of the 6.0 mm slot [calc]; fill 0.85 of the ring: no margin to add parts"
+  },
+  {
+   "item": "ESC temperature",
+   "detail": "a plastic housing at 60 C limit is reached in 184 s at the max-thrust point: use PETG or PA class, or a heat path into the 2 mm plate"
+  },
+  {
+   "item": "J1 and ring wires",
+   "detail": "J1 10 AWG pads 20 A; J9 and J10 18 AWG: bend radius at least 6 x the wire diameter [recall]"
+  },
+  {
+   "item": "park solenoid",
+   "detail": "the repo 8 x 5 mm solenoid cannot pull in over 9 mm; a lever of 4:1 still needs 1300 ampere-turns [calc]; park A should use a servo lock like B or a larger solenoid: Forest decision"
+  }
+ ]
+}

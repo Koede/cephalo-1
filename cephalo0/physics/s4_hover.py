@@ -24,27 +24,37 @@ from scen_common import *
 sys.path.insert(0, os.path.join(PHYS, "flight2"))
 import autopilot as AP
 import controller as C
+import campaign_cfg as CCFG
+CCFG.apply_ctrl(C)          # study overrides of controller gains / constants (CX_CFG)
 from s3_deploy import extras
 
-SNAP_DEP = os.path.join(TRACE, "snap_deployed_200rpm.pkl"); SNAP_HOV = os.path.join(TRACE, os.environ.get("SNAP_HOV", "snap_hover.pkl"))
+SNAP_DEP = os.path.join(TRACE_ROOT, "snap_deployed_200rpm.pkl"); SNAP_HOV = os.path.join(TRACE, os.environ.get("SNAP_HOV", "snap_hover.pkl"))
 if os.environ.get("CTRL_GAINS"): C.GAINS.update(json.loads(os.environ["CTRL_GAINS"]))          # experiments only: override controller gains from the environment
 TAG = os.environ.get("TAG", "")
+
+
+def mkplant(mu=0.6, incidence=None, polar=None, xml=None, aero=True):
+    kw = dict(mu=mu, xml=xml, aero=aero)
+    if incidence is not None: kw["incidence_deg"] = incidence
+    if polar is not None: kw["polar"] = polar
+    return CCFG.plant(PL, **kw)
+
 PAD = os.environ.get("PAD", "")              # "cup" or "bowl": use mjcf/cephalo0_phys_<PAD>.xml (pads.py)
 PAD_XML = os.path.join(PHYS, "mjcf", f"cephalo0_phys_{PAD}.xml") if PAD else None
 STAGE_MAX_DEG = math.degrees(0.86552)
 R_BALL = 0.15
 
 
-def make(case, seed=1, mu=0.6, incidence=18.0, from_snap=SNAP_DEP, cg=(0.0, 0.0), cmd=None, polar=None, xml=None):
+def make(case, seed=1, mu=0.6, incidence=None, from_snap=SNAP_DEP, cg=(0.0, 0.0), cmd=None, polar=None, xml=None):
     xml = xml or PAD_XML
-    p = PL.RobotPlant(aero=True, incidence_deg=incidence, extra_mass_kg=0.25, mu=mu, polar=polar, xml=xml)
+    p = mkplant(mu=mu, incidence=incidence, polar=polar, xml=xml)
     snap = pickle.load(open(from_snap, "rb"))
     p.restore(snap, seed=seed)
     p.reset_noise(seed) if hasattr(p, "reset_noise") else None
     if cg != (0.0, 0.0): p.set_cg_error(*cg)
     R = Run(p, case, rec_every=0.01); extras(R)
-    ap = AP.Autopilot(cmd=cmd or dict(pos=(0.0, 0.0), z=1.0, psi=0.0, land=False))
-    ap.cal = ap.preflight(PL.RobotPlant(aero=False, mu=mu, extra_mass_kg=0.25, xml=xml))          # power-on calibration at rest in ball mode, before the deployment
+    ap = AP.Autopilot(cmd=cmd or dict(pos=(0.0, 0.0), z=1.0, psi=0.0, land=False), torque_limit=float(CCFG.CFG.get("esc_limit", 3.6)))
+    ap.cal = ap.preflight(mkplant(mu=mu, xml=xml, aero=False))          # power-on calibration at rest in ball mode, before the deployment
     ex = R.extra
     ex["mode"] = lambda pp, s: ap.s.mode; ex["cgx"] = lambda pp, s: ap.out[2]; ex["cgy"] = lambda pp, s: ap.out[3]
     ex["omA_cmd"] = lambda pp, s: ap.out[0]; ex["omB_cmd"] = lambda pp, s: ap.out[1]
@@ -87,7 +97,7 @@ def stats(R, t0, t1=None, z_cmd=1.0):
     return out
 
 
-def run_takeoff(seed=1, mu=0.6, incidence=18.0, tag="takeoff", T_total=30.0, z=1.0, save=True, polar=None, xml=None):
+def run_takeoff(seed=1, mu=0.6, incidence=None, tag="takeoff", T_total=30.0, z=1.0, save=True, polar=None, xml=None):
     p, R, ap = make(tag, seed=seed, mu=mu, incidence=incidence, polar=polar, xml=xml)
     R.esc_cmd = {g: dict(mode=1, omega_cmd=200.0 * math.pi / 30.0, torque_limit=3.6, arm=True) for g in "AB"}
     ap.cmd = dict(pos=(0.0, 0.0), z=z, psi=0.0, land=False)
@@ -120,16 +130,16 @@ def restore_hover(case, seed=1, **kw):
     return p, R, ap
 
 
-def load_hover(case, seed=1, mu=0.6, incidence=18.0, cg=(0.0, 0.0), polar=None, xml=None):
+def load_hover(case, seed=1, mu=0.6, incidence=None, cg=(0.0, 0.0), polar=None, xml=None):
     snap, st = pickle.load(open(SNAP_HOV, "rb"))
-    p = PL.RobotPlant(aero=True, incidence_deg=incidence, extra_mass_kg=0.25, mu=mu, polar=polar, xml=xml or PAD_XML)
+    p = mkplant(mu=mu, incidence=incidence, polar=polar, xml=xml or PAD_XML)
     p.restore(snap, seed=seed)
     qa = p.q_adr("Ffree")
     ox = float(p.d.qpos[qa]) - st["s"]["pos"][0]; oy = float(p.d.qpos[qa + 1]) - st["s"]["pos"][1]       # scenario set-up: the point where the controller started integrating the flow (its position origin) becomes the world origin of the case
     p.d.qpos[qa] -= ox; p.d.qpos[qa + 1] -= oy; mujoco.mj_forward(p.m, p.d)
     if cg != (0.0, 0.0): p.set_cg_error(*cg)
     R = Run(p, case, rec_every=0.01); extras(R)
-    ap = AP.Autopilot(); ap.s.__dict__.update(st["s"])
+    ap = AP.Autopilot(torque_limit=float(CCFG.CFG.get("esc_limit", 3.6))); ap.s.__dict__.update(st["s"])
     ap.cmd = dict(pos=(0.0, 0.0), z=1.0, psi=0.0, land=False)
     R.esc_cmd = {g: dict(mode=1, omega_cmd=0.0, torque_limit=3.6, arm=True) for g in "AB"}
     ex = R.extra
@@ -218,9 +228,11 @@ def case_cg(errs=(0.001, 0.002), T=16.0, tag=""):
     out = {}
     for e in errs:
         p, R, ap = load_hover(f"cg{e}", cg=(e * 0.8, -e * 0.6))
+        if CCFG.CFG.get("trim0"): ap.s.trim = [1e-3 * float(v) for v in CCFG.CFG["trim0"][str(e)]]      # second flight: the CG trim learned in the first one (mm, body axes), stored in flash by the host
         fly(R, ap, T)
         t0 = R.arr("t")[0] + 6.0
         h = stats(R, t0); out[e] = h
+        h["trim_end_mm"] = [1e3 * float(v) for v in ap.s.trim]; h["ith_end"] = [float(v) for v in ap.s.ith]      # learned CG trim and integrator at the end (stage 6)
         R.check(f"H5 CG error {e * 1e3:.0f} mm (x {e * 0.8e3:.1f}, y {-e * 0.6e3:.1f} mm): tilt below 10 deg, stage below 95 %", h["tilt_max_deg"] < 10.0 and h["steer_frac_max"] < 0.95,
                 f"tilt max {h['tilt_max_deg']:.1f} deg, stage max {100 * h['steer_frac_max']:.0f} %, xy rms {h['x_rms']:.2f}/{h['y_rms']:.2f} m, xy max {h['xy_max']:.2f} m")
         out[e]["checks"] = R.checks; R.save(f"S4_cg{tag}_{e}")
@@ -236,9 +248,9 @@ def case_incid0():
     return res
 
 
-def case_landing(mu=0.6, tag="landing", T=40.0, pad="bare", centre=False):
+def case_landing(mu=0.6, tag="landing", T=40.0, pad="bare", centre=False, seed=1, save=True):
     """centre=True: the pad is centred under the vehicle's truth position at the start of the case (a perfectly placed bowl). Otherwise the pad stays at the world origin and the hover point is offset from it by the take-off drift (0.19 m here)."""
-    p, R, ap = load_hover(tag, mu=mu, xml=PADS[pad])
+    p, R, ap = load_hover(tag, mu=mu, xml=PADS[pad], seed=seed)
     if centre and p.pad_geom >= 0:
         tr = p.truth(); p.m.geom_pos[p.pad_geom, 0] = float(tr["pos"][0]); p.m.geom_pos[p.pad_geom, 1] = float(tr["pos"][1]); mujoco.mj_forward(p.m, p.d)
     ct = dict(t=None, vz=None, tilt=None, slide=None)
@@ -262,7 +274,8 @@ def case_landing(mu=0.6, tag="landing", T=40.0, pad="bare", centre=False):
                 f"touch-down {ct['vz']} m/s, tilt {ct['tilt']}, blade force peak {blade_strike:.1f} N, slide {slide}, end tilt {res['tilt_end_deg']:.1f} deg")
     else:
         R.check("L2 landing on a slick floor (mu 0.05): reported", ct["t"] is not None, f"touch-down {ct['vz']} m/s, tilt {ct['tilt']}, slide {slide} m, end tilt {res['tilt_end_deg']:.1f} deg, blade force {blade_strike:.1f} N")
-    R.save(f"S5_{tag}"); res["checks"] = R.checks; write_json(f"S5_{tag}.json", res)
+    res["seed"] = seed; res["checks"] = R.checks
+    if save: R.save(f"S5_{tag}"); write_json(f"S5_{tag}.json", res)
     return res
 
 
@@ -282,9 +295,40 @@ def case_takeoff_bare(seeds=(1, 2, 3), mu=0.6):
     return out
 
 
-CASES = dict(draught_hi=lambda: case_draught((1.5, 2.0), tag="_hi"), cg_hi=lambda: case_cg((0.003, 0.004), tag="_hi"), takeoff=case_takeoff, hold=case_hold, impulse=case_impulse, draught=case_draught, yaw=case_yaw, cg=case_cg, incid0=case_incid0, landing=lambda: case_landing(0.6, "landing_bare", pad="bare"), slick=lambda: case_landing(0.05, "landing_bare_slick", pad="bare"),
+CASES = dict(draught1=lambda: case_draught((1.0,), tag="_1"), cg3=lambda: case_cg((0.003,), tag="_3"), draught_hi=lambda: case_draught((1.5, 2.0), tag="_hi"), cg_hi=lambda: case_cg((0.003, 0.004), tag="_hi"), takeoff=case_takeoff, hold=case_hold, impulse=case_impulse, draught=case_draught, yaw=case_yaw, cg=case_cg, incid0=case_incid0, landing=lambda: case_landing(0.6, "landing_bare", pad="bare"), slick=lambda: case_landing(0.05, "landing_bare_slick", pad="bare"),
              land_cup=lambda: case_landing(0.6, "landing_cup", pad="cup"), land_bowl=lambda: case_landing(0.6, "landing_bowl", pad="bowl"), land_bowl_slick=lambda: case_landing(0.05, "landing_bowl_slick", pad="bowl"), land_bowl_c=lambda: case_landing(0.6, "landing_bowl_centred", pad="bowl", centre=True),
              bare=case_takeoff_bare, bare_slick=lambda: case_takeoff_bare((1,), 0.05))
+
+
+def _spread(rows, keys):
+    out = {}
+    for k in keys:
+        v = [r[k] for r in rows if r.get(k) is not None]
+        if v: out[k] = dict(mean=float(np.mean(v)), std=float(np.std(v)), min=float(np.min(v)), max=float(np.max(v)), n=len(v))
+    return out
+
+
+def case_seeds(kind="takeoff", seeds=(1, 2, 3, 4, 5)):
+    """stage 6: the same scenario with several noise seeds (the plant restore() re-seeds the sensor noise and the rotor imbalance phase).  kind: takeoff (launch cup) | land_bare | land_cup | land_bowl"""
+    rows = []
+    for sd in seeds:
+        t0 = time.time()
+        if kind == "takeoff":
+            p, R, ap, res = run_takeoff(seed=sd, tag=f"takeoff_seed{sd}", save=False)
+            h = res["hover_last8"]
+            rows.append(dict(seed=sd, lifted=res["lifted"], t_lift=res["t_lift_s"], tilt_lift_deg=res["tilt_max_lift_deg"], drift3_m=res["drift_3s_m"], blade_zmin_mm=res["blade_zmin_after_lift_mm"], reach_s=res["z_reach_s"], hold8_x_rms=h["x_rms"], hold8_y_rms=h["y_rms"], hold8_tilt_deg=h["tilt_max_deg"], stage_frac=h["steer_frac_max"]))
+        else:
+            pad = dict(land_bare="bare", land_cup="cup", land_bowl="bowl")[kind]
+            r = case_landing(0.6, f"{kind}_seed{sd}", pad=pad, seed=sd, save=False)
+            td = r["touchdown"]
+            rows.append(dict(seed=sd, touched=td["t"] is not None, vz=td["vz"], tilt_deg=td["tilt"], slide_m=r["slide_m"], blade_force_N=r["blade_force_peak_N"], end_tilt_deg=r["tilt_end_deg"]))
+        print(f"   {kind} seed {sd}: {rows[-1]}  ({time.time() - t0:.0f} s)", flush=True)
+    keys = [k for k in rows[0] if k not in ("seed", "lifted", "touched")]
+    write_json(f"S4_seeds_{kind}.json", dict(kind=kind, rows=rows, spread=_spread(rows, keys)))
+    return rows
+
+
+CASES.update(seeds_takeoff=lambda: case_seeds("takeoff"), seeds_land_bare=lambda: case_seeds("land_bare"), seeds_land_cup=lambda: case_seeds("land_cup"), seeds_land_bowl=lambda: case_seeds("land_bowl"))
 
 if __name__ == "__main__":
     which = sys.argv[1].split(",") if len(sys.argv) > 1 else list(CASES)

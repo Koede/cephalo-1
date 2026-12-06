@@ -9,7 +9,8 @@ CPI = 2.0
 ROLES = [("Flight STM32G474 (M4F)", "build/qemu-m4/qicount_flight.elf", 170e6, {"att_update": None, "ctrl_update": None, "ring_parser_feed": None, "fsm_feed": None,
           "flight_task_ctrl": 2000, "flight_task_fsm": 10000, "flight_task_att": 1000, "flight_task_imu": 500, "flight_task_comm": 250}),
          ("ESC STM32G431 (M4F)", "build/qemu-m4/qicount_esc.elf", 170e6, {"esc_task_fast": 100, "esc_task_speed": 500, "esc_task_comm": 100, "esc_task_telem": 2000, "esc_task_slow": 1000}),
-         ("Rotor STM32G071 (M0+, soft float)", "build/qemu-m0/qicount_rotor.elf", 64e6, {"rotor_task_fast": 100, "rotor_task_slow": 1000, "rotor_task_ring": 50, "rotor_task_wd": 10000})]
+         ("Rotor STM32G071 (M0+, soft float)", "build/qemu-m0/qicount_rotor.elf", 64e6, {"rotor_task_fast": 100, "rotor_task_slow": 1000, "rotor_task_ring": 50, "rotor_task_wd": 10000}),
+         ("Sensor board STM32G031 (M0+, soft float)", "build/qemu-m0/qicount_sensor.elf", 64e6, {"sb_task_link": 100, "sb_task_imu": 1000, "sb_task_flow": 20000, "sb_task_range": 33333})]
 out = []
 for name, elf, clk, per in ROLES:
     txt = subprocess.run(["qemu-system-arm", "-M", "mps2-an386", "-cpu", "cortex-m4", "-nographic", "-icount", "shift=0", "-semihosting-config", "enable=on,target=native", "-kernel", os.path.join(root, elf)],

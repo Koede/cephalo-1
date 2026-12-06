@@ -5,8 +5,9 @@
 #include "cx/cx_math.h"
 
 typedef struct { esc_t e; mplant m; uint8_t seq; uint32_t ticks; float t_ms; } rig;
+static bool g_wind_ntc = true;                    /* D1: the rig has the winding sensor unless a test switches it off (the shipping default of esc_cfg is off: no pin) */
 static void rig_init(rig *r, bool b, float vbus) {
-  hal_host_init(&r->e.hal); esc_cfg c; esc_default_cfg(&c, b); esc_init(&r->e, &c); mplant_init(&r->m, &c, vbus);
+  hal_host_init(&r->e.hal); esc_cfg c; esc_default_cfg(&c, b); c.winding_ntc = g_wind_ntc; esc_init(&r->e, &c); mplant_init(&r->m, &c, vbus);
   r->e.hal.gpio_in[CXP_ESC_FAULT_N] = 1; r->e.hal.gpio_in[CXP_ESC_FAULT_BRK] = 1; r->seq = 0; r->ticks = 0;
 }
 static void rig_tick(rig *r) { mplant_sample(&r->m, &r->e); esc_step(&r->e, 100); mplant_advance(&r->m, &r->e, 100e-6f); r->ticks++; }
@@ -128,6 +129,13 @@ static void test_protection(void) {
   { esc_telem t; CHECK(last_telem(&r, &t)); CHECK_NEAR(t.temp_c, 131.0f, 1.5f); CHECK(t.fault_bits & ESC_F_WINDING); }
   CHECK(r.e.derate < 0.8f && r.e.state == ESC_ST_RUN);
   r.m.t_wind_c = 152.0f; rig_run_ms(&r, 10, ESC_MODE_SPEED, 20.0f, 3.6f, ESC_FLAG_ARM); CHECK(r.e.state == ESC_ST_FAULT && (r.e.fault_bits & ESC_F_OVERTEMP));
+  /* D1: without the flag (no pin on the board) the virtual winding channel is never read: 152 C on it changes nothing, and the default of esc_cfg is off */
+  { esc_cfg dc; esc_default_cfg(&dc, false); CHECK(!dc.winding_ntc); }
+  g_wind_ntc = false; rig_init(&r, false, 29.6f); r.m.t_wind_c = 152.0f;
+  rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM); rig_run_ms(&r, 30, ESC_MODE_SPEED, 20.0f, 3.6f, ESC_FLAG_ARM);
+  { esc_telem t; CHECK(last_telem(&r, &t)); CHECK(t.temp_c < 60.0f && !(t.fault_bits & ESC_F_WINDING) && !(t.fault_bits & ESC_F_OVERTEMP)); }
+  CHECK(r.e.state == ESC_ST_RUN && r.e.derate > 0.99f);
+  g_wind_ntc = true;
   /* encoder jump */
   rig_init(&r, false, 29.6f); rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM); rig_run_ms(&r, 5, ESC_MODE_SPEED, 5.0f, 3.6f, ESC_FLAG_ARM);
   r.e.hal.esc.angle14 = 0x2000; mplant_sample(&r.m, &r.e); r.e.hal.esc.angle14 = (uint16_t)(r.e.angle14 + 6000u); esc_step(&r.e, 100);

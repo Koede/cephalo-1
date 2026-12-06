@@ -7,7 +7,9 @@ if PHYS not in sys.path: sys.path.insert(0, PHYS)
 import plant as PL
 import fwtables as FW
 
-OUT = os.path.join(PHYS, "out"); TRACE = os.path.join(PHYS, "traces"); FIG = os.path.join(PHYS, "figs")
+import campaign_cfg as CCFG
+OUT = os.path.join(PHYS, "out", CCFG.OUTDIR); TRACE = os.path.join(PHYS, "traces", CCFG.OUTDIR); FIG = os.path.join(PHYS, "figs"); TRACE_ROOT = os.path.join(PHYS, "traces")
+_TAG = CCFG.TAG
 for p in (OUT, TRACE, FIG): os.makedirs(p, exist_ok=True)
 
 
@@ -112,7 +114,7 @@ class Run:
         return ok, self.p.t - t0
 
     def save(self, tag=None):
-        np.savez_compressed(os.path.join(TRACE, f"{tag or self.name}.npz"), **{k: np.array(v) for k, v in self.rec.items()})
+        np.savez_compressed(os.path.join(TRACE, f"{tag or self.name}{_TAG}.npz"), **{k: np.array(v) for k, v in self.rec.items()})
 
     def arr(self, k): return np.array(self.rec[k])
 
@@ -126,4 +128,5 @@ def write_json(name, obj):
         if isinstance(o, np.ndarray): return o.tolist()
         if isinstance(o, set): return sorted(o)
         raise TypeError(type(o))
-    json.dump(obj, open(os.path.join(OUT, name), "w"), indent=1, default=conv)
+    b, e = os.path.splitext(name)
+    json.dump(obj, open(os.path.join(OUT, b + _TAG + e), "w"), indent=1, default=conv)

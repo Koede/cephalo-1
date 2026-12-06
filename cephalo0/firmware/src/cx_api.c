@@ -89,37 +89,42 @@ int cx_log_read(void *m, int i, uint32_t *t, uint16_t *c, uint16_t *a) {
 }
 void cx_set_param(void *m, int key, float v) {
 #if ROLE == 0
-  flight_t *f = (flight_t *)m; if (key == 0) f->cp.t_spool = v; else if (key == 1) f->cfg.hover_z_m = v;
+  flight_t *f = (flight_t *)m;
+  if (key == 0) f->cp.t_spool = v; else if (key == 1) f->cfg.hover_z_m = v;
+  else if (key == 2) { const int r = (int)v; if (r >= 0 && r < CTRL_GAINS_COUNT) { f->cfg.gain_row = (uint8_t)r; f->cp.kith = CTRL_GAINS[r].kith; f->cp.kiv = CTRL_GAINS[r].kiv; } }   /* integral gain row */
+  else if (key == 3) { f->cfg.cg_trim_on = v != 0.0f; f->cp.trim_rate = v != 0.0f ? 0.05f : 0.0f; }                  /* CG trim estimator on or off */
+  else if (key == 4) fsm_set_esc_loss_policy((uint8_t)v);                                                            /* ESC link lost policy row */
 #else
   (void)m; (void)key; (void)v;
 #endif
 }
 int cx_aq_final(int rb, int target, int bus, int id) {
+  /* target: 1 return (stowed), 2 deploy prop, 3 stand up, 4 sit down; the last counts that sequence commands to servo `id` of arm slot `bus` on rotor board `rb`, -1 when it never moves that servo */
 #if ROLE == 0
-  armseq_t q; const uint8_t n = aq_build(&q, rb != 0, AQ_STOWED, (uint8_t)target);
-  int v = target == AQ_STOWED ? 2048 : -1;
-  for (uint8_t i = 0; i < n; ++i) if (q.st[i].bus == bus && q.st[i].id == id) v = q.st[i].pos;
-  return v;
+  if (target < 1 || target > 4) return -1;
+  return seq_final_pos((uint8_t)(target == 1 ? SQ_SEQ_RETURN : target == 2 ? SQ_SEQ_DEPLOY_PROP : target == 3 ? SQ_SEQ_STAND_UP : SQ_SEQ_SIT_DOWN), (uint8_t)rb, (uint8_t)bus, (uint8_t)id);
 #else
   (void)rb; (void)target; (void)bus; (void)id; return -1;
 #endif
 }
 int cx_telemetry(void *m, float *o, int n) {
-  float v[24] = {0}; int k = 0;
+  float v[CX_TELEM_MAX] = {0}; int k = 0;
 #if ROLE == 0
   flight_t *f = (flight_t *)m;
   v[k++] = (float)f->fsm.state; v[k++] = (float)f->fault_active; v[k++] = (float)f->cs.mode; v[k++] = f->cout.om_a; v[k++] = f->cout.om_b; v[k++] = f->cout.d_x; v[k++] = f->cout.d_y;
-  v[k++] = f->th_tilt_deg; v[k++] = f->pack_v_f; v[k++] = f->att.tilt_rad * 57.29578f; v[k++] = (float)f->aq[0].idx; v[k++] = (float)f->aq[0].n; v[k++] = (float)f->n_ctrl; v[k++] = (float)f->max_ctrl_gap_us;
+  v[k++] = f->th_tilt_deg; v[k++] = f->pack_v_f; v[k++] = f->att.tilt_rad * 57.29578f; v[k++] = (float)f->sq.idx; v[k++] = (float)f->sq.steps_total; v[k++] = (float)f->n_ctrl; v[k++] = (float)f->max_ctrl_gap_us;
   v[k++] = f->imu_ok ? 1.0f : 0.0f; v[k++] = f->rm[0].link_ok ? 1.0f : 0.0f; v[k++] = f->rm[1].link_ok ? 1.0f : 0.0f; v[k++] = f->cout.diag[4]; v[k++] = f->cout.diag[5]; v[k++] = (float)f->selftest_bits;
-  v[k++] = (float)f->aq[1].idx; v[k++] = (float)f->fsm.n_rej; v[k++] = (float)f->cs.sat_flag; v[k++] = (float)f->n_cmd_tx;
+  v[k++] = (float)f->sq.state; v[k++] = (float)f->fsm.n_rej; v[k++] = (float)f->cs.sat_flag; v[k++] = (float)f->n_cmd_tx;
+  v[k++] = (float)f->sq.fail; v[k++] = (float)f->sq.fail_step; v[k++] = seq_progress(&f->sq); v[k++] = f->brake_hold ? 1.0f : 0.0f;       /* slots 24 to 31, new in v2 */
+  v[k++] = f->cal_valid ? 1.0f : 0.0f; v[k++] = f->cfg.cg_trim_x; v[k++] = f->cfg.cg_trim_y; v[k++] = (float)f->n_steer_fb;
 #elif ROLE == 1
   esc_t *e = (esc_t *)m;
   v[k++] = (float)e->state; v[k++] = e->omega; v[k++] = e->iq; v[k++] = e->id; v[k++] = e->vd; v[k++] = e->vq; v[k++] = e->vbus; v[k++] = e->derate; v[k++] = (float)e->fault_bits; v[k++] = e->armed ? 1.0f : 0.0f;
   v[k++] = (float)e->idx_events; v[k++] = (float)e->n_fast; v[k++] = e->iq_ref; v[k++] = e->t_fet; v[k++] = e->t_wind;
 #else
   rotor_t *r = (rotor_t *)m;
-  v[k++] = (float)r->ef_eff; v[k++] = (float)r->ef_fault; v[k++] = (float)r->lock_db; v[k++] = (float)r->flags; v[k++] = (float)r->vin_code; v[k++] = (float)r->shed_events; v[k++] = (float)r->heavy_owner; v[k++] = (float)r->n_servo_tx;
-  v[k++] = (float)r->ring.n_frames; v[k++] = (float)r->ring.n_dup; v[k++] = (float)r->heavy_denied; v[k++] = (float)r->heavy_grants;
+  v[k++] = (float)r->ef_eff; v[k++] = (float)r->ef_fault; v[k++] = (float)r->lock_db; v[k++] = (float)r->flags; v[k++] = (float)r->vin_code; v[k++] = (float)r->shed_events; v[k++] = (float)r->move_mask; v[k++] = (float)r->n_servo_tx;
+  v[k++] = (float)r->ring.n_frames; v[k++] = (float)r->ring.n_dup; v[k++] = (float)r->move_denied; v[k++] = (float)r->move_grants; v[k++] = (float)r->move_mA_peak;
 #endif
   const int c = n < k ? n : k; for (int i = 0; i < c; ++i) o[i] = v[i];
   return c;

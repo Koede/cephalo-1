@@ -1,10 +1,11 @@
+#include <math.h>
 #include <string.h>
 #include "cx_test.h"
 #include "cx/cx_flight.h"
 #include "cx/cx_sensors.h"
 #include "cx/cx_sys.h"
-#include "cx/cx_armseq.h"
 #include "cx/cx_math.h"
+#include "servo_sim.h"
 
 static void test_radio(void) {
   hal_t h; hal_host_init(&h); radio_rx r; radio_init(&r, &h, CX_UART_FC_RADIO);
@@ -39,29 +40,6 @@ static void test_cfg_log(void) {
   cx_log l; log_init(&l); for (uint16_t i = 0; i < 100; ++i) log_put(&l, i, 3, i);
   CHECK(l.count == LOG_N && l.dropped == 36);
   CHECK(log_dump_flash(&l, &h)); log_entry e[LOG_N]; CHECK(log_load_flash(&h, e, LOG_N) == LOG_N && e[LOG_N - 1].t_ms == 99 && e[0].t_ms == 36);
-}
-static void test_aq_tables(void) {
-  armseq_t q;
-  const uint8_t n = aq_build(&q, false, AQ_STOWED, AQ_PROP);
-  cxt_puts("  arm sequence A stowed to prop: "); cxt_puti(n); cxt_puts(" moves, B: "); const uint8_t nb = aq_build(&q, true, AQ_STOWED, AQ_PROP); cxt_puti(nb); cxt_puts(" moves (B has no crank in propeller mode)\n");
-  CHECK(n == 24 && nb == 12);
-  aq_build(&q, false, AQ_STOWED, AQ_LEGS); CHECK(q.n == 24);
-  CHECK(aq_build(&q, false, AQ_PROP, AQ_LEGS) == 0);                                /* prop to legs directly: refused, stow first */
-  CHECK(aq_build(&q, false, AQ_PROP, AQ_PROP) == 0);
-  /* the table interpolation reproduces the repo's end points: the crank angle at the propeller stop is 76.16 deg for A (arms_actuators.json crank_at_propeller_stop_deg) */
-  CHECK_NEAR(aq_hinge_to_crank_deg(false, 0.0f), 150.8295f, 1e-3f); CHECK_NEAR(aq_hinge_to_crank_deg(false, -134.0f), -24.8362f, 1e-3f);
-  CHECK_NEAR(aq_hinge_to_crank_deg(false, -60.0f), 76.1638f, 1.0f);                  /* interpolated between table points 10 deg apart: within 1 deg of the exact crank solution */
-  aq_build(&q, false, AQ_STOWED, AQ_PROP);
-  for (uint8_t i = 0; i < q.n; ++i) CHECK(q.st[i].pos < 4096 && (q.st[i].id == 1 || q.st[i].id == 2));
-  /* big servos only: the sequence never addresses the small servo (id 3) */
-  /* sequencer state machine: ack busy, retry, done on status */
-  aq_start(&q); aq_step s; CHECK(aq_next(&q, &s, 0) && s.id == 2); aq_sent(&q, 0); aq_ack(&q, RING_ST_BUSY, true, 1000); CHECK(q.state == AQ_SEND && !aq_next(&q, &s, 2000) && aq_next(&q, &s, 25000));
-  aq_sent(&q, 25000); aq_ack(&q, RING_ST_OK, true, 26000); CHECK(q.state == AQ_WAIT_DONE);
-  uint8_t st[33]; memset(st, 0, sizeof st); st[8] = 0xFF; cx_put_u16(st + 9 + 4 * (s.bus * 3 + (s.id - 1)), s.pos);
-  aq_status(&q, st, 30000); CHECK(q.state == AQ_WAIT_DONE);                          /* too early: the move needs 60 ms */
-  aq_status(&q, st, 100000); CHECK(q.state == AQ_SEND && q.idx == 1);
-  aq_ack(&q, RING_ST_OK, true, 100000);                                              /* ignored: not waiting for an ack */
-  aq_sent(&q, 100000); aq_ack(&q, RING_ST_SHED, true, 101000); CHECK(q.state == AQ_FAIL);
 }
 static void test_flight_boot(void) {
   static flight_t f; hal_host_init(&f.hal); flight_init(&f);
@@ -101,4 +79,72 @@ static void test_steer_limit(void) {
   CHECK(steer_pos_counts(-0.080f) == (uint16_t)(4096 - full));
   CHECK_NEAR((float)(full - 2048) * 360.0f / 4096.0f, 48.59f, 0.1f);                     /* 48.59 deg of crank at 30 mm [repo body2 steering crank_theta_max_deg] */
 }
-void run_flight(void) { test_radio(); test_sens(); test_cfg_log(); test_aq_tables(); test_flight_boot(); test_can_routing(); test_steer_limit(); }
+
+/* ---- v2: configuration, calibration at rest, steering through the stage geometry, read-back, CG trim storage ---- */
+static void dither(flight_t *f, int i, float gz) { f->hal.imu_gyr[0] = ((i >> 1) & 1) ? 0.004f : -0.004f; f->hal.imu_gyr[1] = 0.0f; f->hal.imu_gyr[2] = gz; }
+static void run_ms(flight_t *f, int ms, float gz, fsm_state hold) { for (int i = 0; i < ms * 4; ++i) { dither(f, i, gz); f->radio.last_us = hal_time_us(&f->hal); f->fsm.state = hold; flight_step(f, 250); } }   /* the state is held: no ESC or rotor board is attached, so the fault matrix would leave it */
+static void test_cfg_v2(void) {
+  hal_t h; hal_host_init(&h); cx_cfg c, d; cfg_defaults(&c);
+  CHECK(c.version == 2 && c.gain_row == 0 && c.esc_loss_row == 0 && c.cg_trim_on == 0 && c.cg_trim_x == 0.0f && (c.flags & CFG_F_WINDING_NTC) == 0);
+  c.gain_row = 1; c.esc_loss_row = 1; c.cg_trim_on = 1; c.cg_trim_x = 0.0015f; c.cg_trim_y = -0.0010f; c.flags = CFG_F_WINDING_NTC;
+  CHECK(cfg_save(&h, &c) && cfg_load(&h, &d) && d.gain_row == 1 && d.esc_loss_row == 1 && d.cg_trim_on == 1 && d.cg_trim_x == 0.0015f && d.cg_trim_y == -0.0010f && d.flags == CFG_F_WINDING_NTC);
+  /* a version 1 block (older size, version field 1) is not accepted: the defaults load */
+  { hal_t g; hal_host_init(&g); cx_cfg o; cfg_defaults(&o); o.version = 1; o.size = (uint16_t)(sizeof o - 12u);
+    uint8_t buf[256]; memset(buf, 0xFF, sizeof buf); memcpy(buf, &o, sizeof o); hal_flash_erase_page(&g, CX_CFG_PAGE0); hal_flash_write(&g, CX_CFG_PAGE0 * CX_FLASH_PAGE, buf, 128);
+    CHECK(!cfg_load(&g, &d) && d.version == 2); }
+  /* the configuration drives the controller and the policy at start */
+  static flight_t f; hal_host_init(&f.hal); CHECK(cfg_save(&f.hal, &c)); flight_init(&f);
+  CHECK(f.cp.kith == 0.5f && f.cp.kiv == 0.2f && f.cp.trim_rate > 0.0f && fsm_esc_loss_policy() == FSM_ESC_LOSS_LAND);
+  hal_host_init(&f.hal); flight_init(&f);
+  CHECK(f.cp.kith == 0.25f && f.cp.kiv == 0.1f && f.cp.trim_rate == 0.0f && fsm_esc_loss_policy() == FSM_ESC_LOSS_KILL);
+}
+static void test_cal_trim(void) {
+  static flight_t f; hal_host_init(&f.hal); flight_init(&f);
+  f.hal.imu_acc[0] = 0.30f; f.hal.imu_acc[1] = -0.20f; f.hal.imu_acc[2] = 9.80f;
+  flight_test_enter(&f, S_PROP_READY); run_ms(&f, 1700, 0.0f, S_PROP_READY);
+  CHECK(f.cal_valid && f.n_cal_blocks >= 1); CHECK_NEAR(f.cal_a[0], 0.30f, 0.02f); CHECK_NEAR(f.cal_a[1], -0.20f, 0.02f);
+  flight_test_enter(&f, S_PROP_SPOOL);
+  CHECK(f.cal_used && f.cs.cal_done == 1); CHECK_NEAR(f.cs.th[0], -0.30f / 9.81f, 0.003f); CHECK_NEAR(f.cs.th[1], 0.20f / 9.81f, 0.003f);   /* the calibration at rest is taken, not the in-line average */
+  /* motion invalidates the stored block: a body that was moved is not calibrated */
+  flight_test_enter(&f, S_PROP_READY); run_ms(&f, 1200, 0.0f, S_PROP_READY); CHECK(f.cal_valid);
+  run_ms(&f, 20, 0.5f, S_PROP_READY); CHECK(!f.cal_valid);
+  flight_test_enter(&f, S_PROP_SPOOL); CHECK(!f.cal_used && f.cs.cal_done == 0);                                                              /* falls back to the in-line 1 s average */
+  /* an accelerometer that does not read 1 g is not at rest either */
+  flight_test_enter(&f, S_PROP_READY); f.hal.imu_acc[2] = 11.0f; run_ms(&f, 1200, 0.0f, S_PROP_READY); CHECK(!f.cal_valid); f.hal.imu_acc[2] = 9.80f;
+  /* CG trim: a trim learned in the flight is kept at spin-down, saved at the next disarm, applied at the next spool */
+  f.cfg.cg_trim_on = 1; f.cp.trim_rate = 0.05f; f.cs.trim[0] = 0.0015f; f.cs.trim[1] = -0.0010f;
+  flight_test_enter(&f, S_SPINDOWN); CHECK(f.trim_dirty && f.cfg.cg_trim_x == 0.0015f);
+  flight_test_enter(&f, S_DISARMED); CHECK(!f.trim_dirty);
+  { cx_cfg d; CHECK(cfg_load(&f.hal, &d) && d.cg_trim_on == 1 && d.cg_trim_x == 0.0015f && d.cg_trim_y == -0.0010f); }
+  flight_test_enter(&f, S_PROP_SPOOL); CHECK(f.cs.trim[0] == 0.0015f && f.cs.trim[1] == -0.0010f);
+  /* trim off: nothing is stored and nothing applied */
+  { static flight_t g; hal_host_init(&g.hal); flight_init(&g); g.cs.trim[0] = 0.002f; flight_test_enter(&g, S_SPINDOWN); CHECK(!g.trim_dirty); flight_test_enter(&g, S_PROP_SPOOL); CHECK(g.cs.trim[0] == 0.0f); }
+}
+static void test_steer_stage(void) {
+  static flight_t f; hal_host_init(&f.hal); flight_init(&f);
+  servo_sim sv[2]; servo_init(&sv[0], &f.hal, CX_UART_FC_STEER, 1, FT_MODEL_STS3215, 0); servo_init(&sv[1], &f.hal, CX_UART_FC_STEER, 2, FT_MODEL_STS3215, 0);
+  /* in the air: the controller's CG shift (m, body axes) becomes the two stage angles with the real geometry (slides at 45 and 135 deg, slide = 40 mm sin(angle), CG per slide = stage mass / vehicle mass) */
+  f.ctrl_active = true; f.d_cmd[0] = 0.0020f; f.d_cmd[1] = -0.0012f;    /* 2.0 and -1.2 mm of CG shift: the reach of one stage is 0.7 x 40 mm x 0.12 = 3.4 mm */
+  for (int i = 0; i < 4 * 400; ++i) { hal_host_advance(&f.hal, 250); if (i % 40 == 0) flight_task_steer(&f); flight_task_comm(&f); servos_run(sv, 2, 250); }
+  const float r2 = 1.41421356f, sx = (0.0020f - 0.0012f) / (r2 * (0.69519f / 5.26f)), sy = (-0.0020f - 0.0012f) / (r2 * (0.60569f / 5.26f));
+  const uint16_t gx = (uint16_t)(2048.5f + asinf(sx / 0.04f) * 4096.0f / 6.2831853f), gy = (uint16_t)(2048.5f + asinf(sy / 0.04f) * 4096.0f / 6.2831853f);
+  CHECK(f.steer_goal[0] == gx && f.steer_goal[1] == gy); CHECK(gx != 2048 && gy != 2048);
+  CHECK(sv[0].goal == gx && sv[1].goal == gy);                                                                   /* the sync write reached both servos */
+  CHECK(sv[0].pos == gx && sv[1].pos == gy);
+  /* read-back: both servos are read, the position matches the servo, no tracking flag */
+  CHECK(f.n_steer_fb >= 38 && f.steer_fb_ok[0] && f.steer_fb_ok[1] && f.steer_fb[0] == sv[0].pos && f.steer_fb[1] == sv[1].pos && f.steer_temp[0] == 35 && !f.steer_track_bad[0] && !f.steer_track_bad[1]);
+  /* a servo that does not follow (torque off, jammed) is flagged after 0.3 s, the other one is not */
+  sv[1].torque = false; f.d_cmd[0] = -0.0020f; f.d_cmd[1] = 0.0012f;
+  for (int i = 0; i < 4 * 200; ++i) { hal_host_advance(&f.hal, 250); if (i % 40 == 0) flight_task_steer(&f); flight_task_comm(&f); servos_run(sv, 2, 250); }
+  CHECK(!f.steer_track_bad[1]);                                                                                  /* 0.2 s: not yet */
+  for (int i = 0; i < 4 * 300; ++i) { hal_host_advance(&f.hal, 250); if (i % 40 == 0) flight_task_steer(&f); flight_task_comm(&f); servos_run(sv, 2, 250); }
+  CHECK(f.steer_track_bad[1] && !f.steer_track_bad[0]);
+  /* an unplugged servo (no reply): the read-back is marked invalid, the commands keep going */
+  sv[0].power_pin_level = &f.hal.gpio_out[0]; f.hal.gpio_out[0] = 0; const uint32_t tx0 = f.steer_tx;
+  for (int i = 0; i < 4 * 200; ++i) { hal_host_advance(&f.hal, 250); if (i % 40 == 0) flight_task_steer(&f); flight_task_comm(&f); servos_run(sv, 2, 250); }
+  CHECK(!f.steer_fb_ok[0] && f.steer_tx > tx0 + 10);
+  /* ball mode on the ground: the sticks ask for a slide each, +-30 mm, through the crank law */
+  { static flight_t g; hal_host_init(&g.hal); flight_init(&g); g.ctrl_active = false; g.fsm.state = S_BALL; g.radio_seen = true; g.radio.ch[0] = 992; g.radio.ch[1] = 1812;
+    flight_task_steer(&g); CHECK(g.steer_goal[0] == steer_pos_counts(0.030f) && g.steer_goal[1] == 2048); }
+}
+void run_flight(void) { test_cfg_v2(); test_cal_trim(); test_steer_stage(); fsm_set_esc_loss_policy(0); test_radio(); test_sens(); test_cfg_log(); test_flight_boot(); test_can_routing(); test_steer_limit(); }

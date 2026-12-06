@@ -18,15 +18,15 @@ import xml.etree.ElementTree as ET
 import numpy as np
 PHYS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(PHYS, ".."))
-BODY2 = os.path.join(REPO, "body2"); REV5 = os.path.join(REPO, "rev5")
-for p in (PHYS, BODY2, REV5):
+BODY2 = os.path.join(REPO, "body2"); REV5 = os.path.join(REPO, "rev5"); REV6 = os.path.join(REPO, "rev6")
+for p in (PHYS, BODY2, REV6):
     if p not in sys.path: sys.path.insert(0, p)
 import arm_gen as MG
 MG.MESH_DIR = os.path.join(PHYS, "mjcf", "arm_meshes")
 import robot_mjcf as RM            # body2 (imports body CAD modules, reads only)
 import arm_masses as AM
 import arms_common as AC
-import rev5_features as RF
+import rev6_features as RF
 import body_mjcf as BM
 
 SRC = os.path.join(BODY2, "mjcf", "cephalo0_robot.xml")
@@ -100,7 +100,7 @@ def build(write=True, dt=DT, out=None):
         T = arm_lumps(g, ballast_g / 2.0, use_ballast)
         tab = AC.segment_table(g); pins = AC.pins(g)
         mI = BM.combine(T["mount"]); RM.set_inertial(mount, RM.inertial_el(*mI))
-        spec = json.load(open(os.path.join(REV5, "parts_spec.json")))["arms"][g]["parts"]
+        spec = json.load(open(os.path.join(REV6, "parts_spec.json")))["arms"][g]["parts"]
         for tgt in list(mount.iter("body")):
             nm = tgt.get("name")
             if nm.startswith("seg"):
@@ -157,6 +157,12 @@ if __name__ == "__main__":
     import mujoco, time
     if len(sys.argv) > 1 and sys.argv[1] == "noslot":
         SLOT = False; build(out=os.path.join(PHYS, "mjcf", "cephalo0_phys_noslot.xml")); sys.exit(0)
+    if len(sys.argv) > 2 and sys.argv[1] == "slot":          # python3 build_phys.py slot <total lost motion mm>   ->  mjcf/cephalo0_phys_slot<mm>.xml  (rev 6: for the coupler play sweep of S2)
+        tot = float(sys.argv[2]); MG.SLOT_HALF = tot / 2.0
+        build(out=os.path.join(PHYS, "mjcf", "cephalo0_phys_slot%s.xml" % sys.argv[2].replace(".", "p"))); sys.exit(0)
+    if len(sys.argv) > 2 and sys.argv[1] == "slotstiff":      # python3 build_phys.py slotstiff <total mm>: same, with a 10 times heavier slot armature and the shortest stable limit time constant (limit stiffness x 100 instead of 0.3 kg / 0.6 ms)
+        tot = float(sys.argv[2]); MG.SLOT_HALF = tot / 2.0; MG.SLOT_ARM = 3.0; MG.SLOT_SOLREF = 0.0004
+        build(out=os.path.join(PHYS, "mjcf", "cephalo0_phys_stiff%s.xml" % sys.argv[2].replace(".", "p"))); sys.exit(0)
     t0 = time.time()
     xml, meta = build()
     m = mujoco.MjModel.from_xml_path(OUT); d = mujoco.MjData(m); mujoco.mj_forward(m, d)
