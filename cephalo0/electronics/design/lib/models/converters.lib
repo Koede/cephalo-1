@@ -1,0 +1,65 @@
+* converters.lib : synchronous buck (switching + behavioral PWM controller, and averaged), LDO, MCU supply load.
+
+* BUCK_PWR : power stage and PWM modulator of a synchronous buck.  d = duty command node (0..1, a voltage).
+*            Switches are ideal with on resistance, body diodes carry the dead time, sawtooth modulator with dead time
+*            DEAD (s).  No gate charge, no switching loss, no core loss: conduction loss only.
+*            Closed form (CCM): Vout = D*Vin - I*(DCR + D*RDSH + (1-D)*RDSL);   ripple dI = (Vin-Vout)*D/(L*FSW);
+*            dV = dI/(8*FSW*C) (+ dI*ESR).
+.subckt BUCK_PWR vin gnd out d PARAMS: FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n
+.model SWH SW(Vt=0.5 Vh=0.05 Ron={RDSH} Roff=1e7)
+.model SWL SW(Vt=0.5 Vh=0.05 Ron={RDSL} Roff=1e7)
+.model DBK D(Is=1e-7 N=1.05 Rs=15m Cjo=100p)
+Vsaw saw 0 PULSE(0 1 0 ({1/FSW-1n}) 1n 0 ({1/FSW}))
+Bgh gh 0 V = u(time-1n)*max(0,min(1,(V(d)-V(saw))/0.002+0.5))
+Bgl gl 0 V = u(time-1n)*max(0,min(1,(V(saw)-V(d)-({DEAD*FSW}))/0.002+0.5))*max(0,min(1,(1-({DEAD*FSW})-V(saw))/0.002+0.5))
+Sh vin sw gh 0 SWH
+Sl sw gnd gl 0 SWL
+Dh gnd sw DBK
+Dl sw vin DBK
+Lbk sw x {L}
+Rdcr x y {DCR}
+Cout y z {C}
+Resr z gnd {ESR}
+Rsense y out 1u
+.ends BUCK_PWR
+
+* BUCK_AVG : averaged (continuous conduction) model of the same power stage.  Ideal duty-cycle transformer with
+*            the conduction drops, same L, C, ESR.  No ripple, no dead time, no discontinuous mode.
+.subckt BUCK_AVG vin gnd out d PARAMS: FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n
+Vsns sw1 x 0
+Bsw sw1 gnd V = max(0,min(1,V(d)))*V(vin) - I(Vsns)*(max(0,min(1,V(d)))*({RDSH})+(1-max(0,min(1,V(d))))*({RDSL}))
+Bin vin gnd I = max(0,min(1,V(d)))*I(Vsns)
+Lbk x y {L}
+Rdcr y yy {DCR}
+Cout yy z {C}
+Resr z gnd {ESR}
+Rsense yy out 1u
+.ends BUCK_AVG
+
+* BUCK_CTRL : behavioral voltage-mode controller: duty = VREF/Vin (feed-forward) + KI * integral(VREF - Vout) with a
+*             soft start ramp of TSS and an integrator clamp (anti-windup, +-0.9).  Output d is the duty command (0.02..0.98).  Not a specific IC.
+.subckt BUCK_CTRL vin gnd out d PARAMS: VREF=12 KI=300 TSS=1m
+Bref ref 0 V = ({VREF})*min(1,time/({TSS}))
+Bi 0 int I = u(time-1n)*({KI})*(V(ref)-V(out,gnd)) - 1e3*max(0,V(int)-0.9) + 1e3*max(0,-0.9-V(int))
+Cint int 0 1
+Rint int 0 1e12
+Bd d 0 V = max(0.02,min(0.98,V(ref)/max(V(vin,gnd),1)+V(int)))
+.ends BUCK_CTRL
+
+* LDO : behavioral linear regulator.  Vout = min(VSET, Vin-DROP) - Iout*RO, soft current limit (RLIM above ILIM), IQ from Vin.
+.subckt LDO vin gnd out PARAMS: VSET=3.3 DROP=0.3 RO=0.05 ILIM=0.5 IQ=60u
+Iq vin gnd DC ({IQ})
+Vso reg1 out 0
+Bo reg1 gnd V = max(0,min(({VSET}),V(vin,gnd)-({DROP}))) - I(Vso)*({RO}) - 10*max(0,I(Vso)-({ILIM}))
+Rin vin gnd 1e8
+.ends LDO
+
+* BUCK_SW / BUCK_AVG_CL : complete converters (power stage + behavioral controller) with the same three ports.
+.subckt BUCK_SW vin gnd out PARAMS: VREF=12 FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n KI=300 TSS=1m
+Xp vin gnd out d BUCK_PWR FSW={FSW} L={L} C={C} ESR={ESR} RDSH={RDSH} RDSL={RDSL} DCR={DCR} DEAD={DEAD}
+Xc vin gnd out d BUCK_CTRL VREF={VREF} KI={KI} TSS={TSS}
+.ends BUCK_SW
+.subckt BUCK_AVG_CL vin gnd out PARAMS: VREF=12 FSW=500k L=10u C=47u ESR=10m RDSH=20m RDSL=10m DCR=10m DEAD=20n KI=300 TSS=1m
+Xp vin gnd out d BUCK_AVG FSW={FSW} L={L} C={C} ESR={ESR} RDSH={RDSH} RDSL={RDSL} DCR={DCR} DEAD={DEAD}
+Xc vin gnd out d BUCK_CTRL VREF={VREF} KI={KI} TSS={TSS}
+.ends BUCK_AVG_CL
