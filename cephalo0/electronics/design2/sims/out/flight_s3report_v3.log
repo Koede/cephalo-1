@@ -1,0 +1,12 @@
+[s3_spoolup] PASS
+   ok   soc90: pack current peak <= 65 A (flight study peak 68 A at 27 V on 8S)
+   ok   soc90: bus never below 26.4 V
+   ok   soc90: modulation <= 1.0 (current loop not voltage-starved)
+   ok   soc90: both rotors reach 95 % of hover speed within 4 s
+   ok   soc15: pack current peak <= 65 A (flight study peak 68 A at 27 V on 8S)
+   ok   soc15: bus never below 26.4 V
+   ok   soc15: modulation <= 1.0 (current loop not voltage-starved)
+   ok   soc15: both rotors reach 95 % of hover speed within 4 s
+   soc90 = {'i_pack_peak_A': 52.09088206278591, 'v_bus_min_V': 30.88668453846449, 'mod_max': 0.8426264412692576, 't95_B_s': 1.8982999999998011, 't95_A_s': 1.8964999999997973, 'iq_peak_A': 45.16286452798137, 'w_final_B': 198.97379004387184, 'w_final_A': 173.67762002341735, 'p_bus_peak_W': 1608.9335584163803, 'soc0': 0.9}
+   soc15 = {'i_pack_peak_A': 52.20258939897451, 'v_bus_min_V': 26.485488141382284, 'mod_max': 0.9443174537091479, 't95_B_s': 2.069500000000162, 't95_A_s': 2.065000000000153, 'iq_peak_A': 45.15747657662976, 'w_final_B': 198.9741016774293, 'w_final_A': 173.6775245447199, 'p_bus_peak_W': 1382.7249679541383, 'soc0': 0.15}
+wall 0.3

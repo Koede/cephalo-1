@@ -1,0 +1,304 @@
+{
+ "servo_stall_A": {
+  "crank": 4.2,
+  "winch": 2.7,
+  "sel": 0.9
+ },
+ "torque_limit_Nm": {
+  "crank": 3.9,
+  "winch": 0.6
+ },
+ "current_at_limit_A": {
+  "crank": 3.4040816326530607,
+  "winch": 0.7420408163265306
+ },
+ "arm_swing_stall_A": 6.9,
+ "arm_swing_at_limit_A": 4.146122448979591,
+ "board_two_arms_stall_sum_A": 13.8,
+ "board_two_arms_at_limit_A": 8.292244897959183,
+ "plant_peak_margin_crank": 1.059782608695652,
+ "plant_peak_margin_winch": 2.222222222222222,
+ "plant_peak_board_A": {
+  "sync": 7.000787220604282,
+  "A_first": 6.993713240866182
+ },
+ "plant_peak_board_B": {
+  "sync": 3.1988770126639015,
+  "A_first": 2.790097257885513
+ },
+ "plant_time_above_5A_s": null,
+ "budget_A_at_12V": 8.5,
+ "budget_margin_over_two_arms_at_limit": 1.0250541445166372,
+ "chain": [
+  {
+   "v_pack": 22.4,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 5.020526015529953,
+   "per_vplus_ring_A": 1.6735086718433176,
+   "pct_of_2A": 83.67543359216587,
+   "drop_V": 0.4859869183032995,
+   "p_contacts_W": 0.2520568147261306,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 22.4,
+   "case": "plant peak A 7.0 A",
+   "i12_A": 7.0,
+   "i_ring_total_A": 4.12199902644325,
+   "per_vplus_ring_A": 1.3739996754810833,
+   "pct_of_2A": 68.69998377405416,
+   "drop_V": 0.3990095057597067,
+   "p_contacts_W": 0.16990875973999098,
+   "p_buck_loss_W": 6.350179211469528,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 22.4,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 8.250978121342978,
+   "per_vplus_ring_A": 2.7503260404476593,
+   "pct_of_2A": 137.51630202238297,
+   "drop_V": 0.7986946821460004,
+   "p_contacts_W": 0.6807863995888048,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 22.4,
+   "case": "two arm eFuse limits 10 A",
+   "i12_A": 10.0,
+   "i_ring_total_A": 5.925934956199905,
+   "per_vplus_ring_A": 1.975311652066635,
+   "pct_of_2A": 98.76558260333174,
+   "drop_V": 0.5736305037601509,
+   "p_contacts_W": 0.35116705105111967,
+   "p_buck_loss_W": 9.059856630824365,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 24.0,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 4.672757600027468,
+   "per_vplus_ring_A": 1.5575858666758229,
+   "pct_of_2A": 77.87929333379114,
+   "drop_V": 0.452322935682659,
+   "p_contacts_W": 0.21834663588614467,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 24.0,
+   "case": "plant peak A 7.0 A",
+   "i12_A": 7.0,
+   "i_ring_total_A": 3.838386585533968,
+   "per_vplus_ring_A": 1.2794621951779892,
+   "pct_of_2A": 63.97310975889946,
+   "drop_V": 0.37155582147968813,
+   "p_contacts_W": 0.1473321158000711,
+   "p_buck_loss_W": 6.350179211469528,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 24.0,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 7.665684006412756,
+   "per_vplus_ring_A": 2.5552280021375853,
+   "pct_of_2A": 127.76140010687926,
+   "drop_V": 0.7420382118207549,
+   "p_contacts_W": 0.5876271128617232,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 24.0,
+   "case": "two arm eFuse limits 10 A",
+   "i12_A": 10.0,
+   "i_ring_total_A": 5.5126771983753144,
+   "per_vplus_ring_A": 1.837559066125105,
+   "pct_of_2A": 91.87795330625524,
+   "drop_V": 0.5336271528027305,
+   "p_contacts_W": 0.3038960989348711,
+   "p_buck_loss_W": 9.059856630824365,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 26.4,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 4.234111969351519,
+   "per_vplus_ring_A": 1.4113706564505062,
+   "pct_of_2A": 70.56853282252531,
+   "drop_V": 0.40986203863322707,
+   "p_contacts_W": 0.17927704169005795,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 26.4,
+   "case": "plant peak A 7.0 A",
+   "i12_A": 7.0,
+   "i_ring_total_A": 3.4800917941241303,
+   "per_vplus_ring_A": 1.1600305980413768,
+   "pct_of_2A": 58.00152990206883,
+   "drop_V": 0.33687288567121587,
+   "p_contacts_W": 0.12111038895530107,
+   "p_buck_loss_W": 6.350179211469528,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 26.4,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 6.9316087764181455,
+   "per_vplus_ring_A": 2.3105362588060485,
+   "pct_of_2A": 115.52681294030242,
+   "drop_V": 0.6709797295572766,
+   "p_contacts_W": 0.4804720022931706,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 26.4,
+   "case": "two arm eFuse limits 10 A",
+   "i12_A": 10.0,
+   "i_ring_total_A": 4.992260222428166,
+   "per_vplus_ring_A": 1.6640867408093885,
+   "pct_of_2A": 83.20433704046943,
+   "drop_V": 0.4832507895310465,
+   "p_contacts_W": 0.2492266212843851,
+   "p_buck_loss_W": 9.059856630824365,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 29.6,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 3.7644168831216582,
+   "per_vplus_ring_A": 1.2548056277072195,
+   "pct_of_2A": 62.740281385360966,
+   "drop_V": 0.36439555428617654,
+   "p_contacts_W": 0.14170834469931382,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 29.6,
+   "case": "plant peak A 7.0 A",
+   "i12_A": 7.0,
+   "i_ring_total_A": 3.0957860951875125,
+   "per_vplus_ring_A": 1.0319286983958376,
+   "pct_of_2A": 51.596434919791875,
+   "drop_V": 0.29967209401415124,
+   "p_contacts_W": 0.09583891547156348,
+   "p_buck_loss_W": 6.350179211469528,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 29.6,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 6.150274786477402,
+   "per_vplus_ring_A": 2.0500915954924674,
+   "pct_of_2A": 102.50457977462337,
+   "drop_V": 0.5953465993310125,
+   "p_contacts_W": 0.3782587994917965,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": true
+  },
+  {
+   "v_pack": 29.6,
+   "case": "two arm eFuse limits 10 A",
+   "i12_A": 10.0,
+   "i_ring_total_A": 4.435948704925228,
+   "per_vplus_ring_A": 1.4786495683084093,
+   "pct_of_2A": 73.93247841542048,
+   "drop_V": 0.4293998346367621,
+   "p_contacts_W": 0.1967764091272781,
+   "p_buck_loss_W": 9.059856630824365,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 33.6,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 3.307155383047806,
+   "per_vplus_ring_A": 1.102385127682602,
+   "pct_of_2A": 55.119256384130104,
+   "drop_V": 0.32013264107902767,
+   "p_contacts_W": 0.1093727672762208,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 33.6,
+   "case": "plant peak A 7.0 A",
+   "i12_A": 7.0,
+   "i_ring_total_A": 2.7210714399897666,
+   "per_vplus_ring_A": 0.9070238133299222,
+   "pct_of_2A": 45.35119066649611,
+   "drop_V": 0.2633997153910094,
+   "p_contacts_W": 0.07404229781527981,
+   "p_buck_loss_W": 6.350179211469528,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 33.6,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 5.393806725046654,
+   "per_vplus_ring_A": 1.7979355750155515,
+   "pct_of_2A": 89.89677875077757,
+   "drop_V": 0.5221204909845162,
+   "p_contacts_W": 0.2909315098715851,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": false
+  },
+  {
+   "v_pack": 33.6,
+   "case": "two arm eFuse limits 10 A",
+   "i12_A": 10.0,
+   "i_ring_total_A": 3.8952064089297926,
+   "per_vplus_ring_A": 1.298402136309931,
+   "pct_of_2A": 64.92010681549654,
+   "drop_V": 0.37705598038440397,
+   "p_contacts_W": 0.15172632968167732,
+   "p_buck_loss_W": 9.059856630824365,
+   "over_hotswap_limit": false
+  }
+ ],
+ "max_12V_current_for_ring_80pct_A": {
+  "22.4": 8.150787253333334,
+  "24": 8.745987253333334,
+  "26.4": 9.638787253333335,
+  "29.6": 10.829187253333336,
+  "33.6": 12.317187253333335
+ },
+ "firmware_budget_rule": "budget_mA = 8500 at pack >= 26.4 V (71 percent of the ring rating); below 26.4 V the stand-up is not allowed (flight rule: land by 27 V); the sum counts, per moving servo, the current at its torque limit (crank 3.9 N m = 3.40 A, winch 0.60 N m = 0.74 A), not the stall current",
+ "arm_connector": {
+  "v2": "4 pins: 12 V, 6 V, GND, data; up to 5.0 + 2.0 A returns on ONE ground pin",
+  "v3": "J2/J3 power pair 12 V + GND (20 AWG, 5 A eFuse), J11/J12 signal triple 6 V + GND + data (24 AWG, 2 A)",
+  "wire_drop_20AWG_V": 0.08271719999999999,
+  "note": "20 AWG 33 mohm/m [recall], 0.3 m each way"
+ },
+ "ring_feed_chain": {
+  "F2_A": 15,
+  "ring_feed_ilim_A": 5.5,
+  "two_feeds_A": 11.0,
+  "J1_A": 20,
+  "F1_A": 5,
+  "fixed_rails_max_A": 5,
+  "note": "11 A + 5 A = 16 A of 20 A on J1; F2 does not blow in a rotor fault: the 5.5 A limit acts first"
+ },
+ "pack_sag_mV": {
+  "R30": 192.0,
+  "R40": 256.0,
+  "R50": 320.0,
+  "R60": 384.0
+ },
+ "fallback_if_no_torque_limit": "Without torque limits the stall sum of two arms is 13.8 A: the arm eFuses (5 A each) limit at 10 A and latch, the ring side would need 6.1 A (2.0 A per ring at 29.6 V). Only ONE arm per rotor board may swing at a time (6.9 A at stall); the pairs are then adjacent arms (0 and 1, then 2 and 3), cosim C2 tilt 16 deg and slip 146 mm. The feet stay on the floor between the pairs only if the first pair stops at a pose in which the body is supported by the other two feet."
+}

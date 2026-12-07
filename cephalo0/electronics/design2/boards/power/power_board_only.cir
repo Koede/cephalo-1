@@ -49,10 +49,10 @@ R16 EN_LOCKB 0 100k
 R17 V3V3 FLT_LOCKB 10k
 XF2 VBUS RING_BUS FUSE RF=0.008 IR=15 I2T=200
 D4 0 RING_BUS D_TVS36
-XU10 RING_BUS RING_A EN_RING_A 0 FLT_RING_A EFUSE_DV ILIM=10 RON=0.015 DVDT=3000
+XU10 RING_BUS RING_A EN_RING_A 0 FLT_RING_A EFUSE_DV ILIM=5.5 RON=0.031 DVDT=3000
 R18 EN_RING_A 0 100k
 R19 V3V3 FLT_RING_A 10k
-XU11 RING_BUS RING_B EN_RING_B 0 FLT_RING_B EFUSE_DV ILIM=10 RON=0.015 DVDT=3000
+XU11 RING_BUS RING_B EN_RING_B 0 FLT_RING_B EFUSE_DV ILIM=5.5 RON=0.031 DVDT=3000
 R20 EN_RING_B 0 100k
 R21 V3V3 FLT_RING_B 10k
 R22 VBUS UV_N 100k
@@ -60,21 +60,6 @@ R23 UV_N 0 4.7k
 R24 UV_WARN_N UV_N 330k
 C20 UV_N 0 2.2u
 XU9 UV_N UV_WARN_N V3V3 0 COMPREF_PP VREF=1.242 TPD=2e-06
-MQ1 SOL_N SOL_G SOL_S NMOS_LL30
-RS2 SOL_S 0 0.5
-D2 SOL_N V12 D_SCHOTTKY
-R30 SOL_GD SOL_G 100
-R31 SOL_G 0 100k
-R32 EN_SOL SOL_GD 10k
-R33 SOL_S SOL_SNS 1k
-C21 SOL_SNS 0 100p
-R34 EN_SOL SOL_REF 255k
-R35 SOL_REF 0 10k
-C22 EN_SOL SOL_REF 3.3u
-D3 0 SOL_REF D_SCHOTTKY
-R36 SOL_GD SOL_REF 1Meg
-XU8 SOL_REF SOL_SNS SOL_GD V3V3 0 nc_U8_OUT2 V3V3 0 COMP2_OD TPD=1e-07
-C23 V3V3 0 100n
 * --- models ---
 * ---- passives.lib ----
 * passives.lib : bulk capacitor with ESR/ESL, fuse with I2t melt, ferrite bead
@@ -481,13 +466,14 @@ Xc vin gnd out d BUCK_CTRL VREF={VREF} KI={KI} TSS={TSS}
 * Style follows power_ext.lib and avionics.lib (smooth tanh switching, I-sources onto 1 F nodes as integrators, 1 V = 1 unit of the quantity).
 
 * ---- COMP2_OD : dual comparator, open-drain outputs, rail-to-rail inputs (class of a fast 3.3 V comparator).  An output pulls to ground (RON) while V(inp) < V(inn) (LM339 convention).
+*      GAIN = steepness of the transition in 1/V (100 = a 10 mV wide soft transition, the default of every board; a real comparator is 100 dB, i.e. tens of microvolts, so GAIN up to 1e4 is the better fidelity).
 *      Propagation delay TPD through an RC (the delay is a first-order lag, not a pure delay).  Supply current IQ for the pair.
-.subckt COMP2_OD inp1 inn1 out1 inp2 inn2 out2 vcc gnd PARAMS: RON=40 TPD=100n IQ=2m
-Bs1 s1 gnd V = 0.5-0.5*tanh((V(inp1,gnd)-V(inn1,gnd))*100)
+.subckt COMP2_OD inp1 inn1 out1 inp2 inn2 out2 vcc gnd PARAMS: RON=40 TPD=100n IQ=2m GAIN=100
+Bs1 s1 gnd V = 0.5-0.5*tanh((V(inp1,gnd)-V(inn1,gnd))*{GAIN})
 Rd1 s1 d1 1k
 Cd1 d1 gnd {TPD/1k}
 Bo1 out1 gnd I = V(d1,gnd)*V(out1,gnd)/({RON})
-Bs2 s2 gnd V = 0.5-0.5*tanh((V(inp2,gnd)-V(inn2,gnd))*100)
+Bs2 s2 gnd V = 0.5-0.5*tanh((V(inp2,gnd)-V(inn2,gnd))*{GAIN})
 Rd2 s2 d2 1k
 Cd2 d2 gnd {TPD/1k}
 Bo2 out2 gnd I = V(d2,gnd)*V(out2,gnd)/({RON})
@@ -531,7 +517,7 @@ Rs s 0 1e12
 Bl 0 l I = V(enb)*1e5*min(1,u(V(s)-0.98)+u(V(l)-1m)*u(time-2u))*(1-V(l)) - 1e5*(1-V(enb))*max(0,V(l))
 Cl l 0 1
 Rl l 0 1e12
-Br 0 rp I = V(enb)*({DVDT})*u(V(vin,gnd)-V(rp)) - 1e3*(1-V(enb))*(V(rp)-V(vout,gnd))
+Br 0 rp I = V(enb)*({DVDT})*(0.5+0.5*tanh((V(vin,gnd)-V(rp))*300)) - 1e3*(1-V(enb))*(V(rp)-V(vout,gnd))
 Cr rp 0 1
 Rr rp 0 1e12
 Bpass a vout V = I(Vs)*({RON}+({KLIM})*max(0,I(Vs)/({ILIM})-1)+1e9*exp(-30*V(enb)*(1-min(1,max(0,V(l)))))) + V(enb)*(1-min(1,max(0,V(l))))*max(0,V(a,gnd)-V(rp))
@@ -542,18 +528,4 @@ Rlk vout gnd 1e7
 
 * ---- NMOS_LL30 : generic logic-level 30 V N-MOSFET in a SOT-223 class package.  [assumed] Vto 1.6 V, Kp 5 A/V2: Rds(on) = 1/(Kp (Vgs-Vto)) + Rd + Rs = 94 mohm at Vgs 4.5 V and 143 mohm at 3.3 V.  Not a vendor model.
 .model NMOS_LL30 VDMOS(Vto=1.6 Kp=5 Rd=15m Rs=10m Rg=3 Cgdmax=150p Cgdmin=20p Cgs=500p Cjo=200p Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=10m Tt=30n Fc=0.5)
-* ---- devices.lib ----
-* devices.lib : generic semiconductor and switch models.  Every number is [assumed] generic, chosen for a 6S (25 V) 30 A class stage.
-* NMOS_60V3M   : 60 V, 3 mOhm class power MOSFET.  VDMOS level (ngspice) with body diode and charge model.
-*                Closed-form check: Ron = Rd + Rs + 1/(Kp*(Vgs-Vto)) in the triode region (tests/test_devices.py).
-.model NMOS_60V3M VDMOS(Vto=3.0 Kp=60 Rd=0.8m Rs=0.5m Rg=2 Cgdmax=300p Cgdmin=60p Cgs=3.5n Cjo=1.5n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=1m Tt=30n Fc=0.5)
-* PMOS_40V10M  : 40 V, 10 mOhm P-channel, for a high-side pack switch
-.model PMOS_40V10M VDMOS(pchan Vto=-3.0 Kp=25 Rd=2m Rs=1m Rg=3 Cgdmax=500p Cgdmin=100p Cgs=4n Cjo=1.2n Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=2m Tt=30n Fc=0.5)
-* NMOS_SS      : small signal 60 V N-channel (level shifter)
-.model NMOS_SS VDMOS(Vto=2.0 Kp=0.2 Rd=0.5 Rs=0.3 Rg=10 Cgdmax=8p Cgdmin=2p Cgs=30p Cjo=15p Vj=0.8 M=0.5 Is=1e-12 N=1.1 Rb=0.3)
-* diodes
-.model D_SCHOTTKY D(Is=1e-6 N=1.05 Rs=15m Cjo=300p Vj=0.4 M=0.5 Bv=60 Ibv=1e-4 Tt=1n)
-.model D_FAST D(Is=1e-9 N=1.8 Rs=0.15 Cjo=20p Vj=0.7 M=0.5 Bv=100 Ibv=1e-6 Tt=20n)
-.model D_ZENER12 D(Is=1e-12 N=1 Rs=5 Cjo=50p Bv=12 Ibv=5m Nbv=1)
-.model D_BODY D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Vj=0.7 M=0.5 Tt=20n)
 * --- testbench ---

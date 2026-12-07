@@ -36,6 +36,24 @@ def models_text(libs):
     return "\n".join(txt)
 
 
+def localise_hu_diode(etext):
+    """Solver workaround (design2 v3, stage 7).  The hold-up diode D7 of the ESC uses the global model D_SCHOTTKY_HU (devices.lib).  With the same parameters written as a model local to the
+    subcircuit, ngspice completes S1 at pack SOC 100 percent; with the global model it stops with 'timestep too small' at 40.9 ms (node of the BMS bus capacitor), in every solver setting tried.
+    The change is the placement of the .model line only: the parameters are copied from devices.lib, not edited.  This is a numerical fragility of the behavioural models, not a circuit effect;
+    it is listed in README.md under Gotchas."""
+    import re
+    m = re.search(r"^\.model D_SCHOTTKY_HU (D\(.*\))\s*$", open(os.path.join(MODEL_DIR, "devices.lib")).read(), re.M)
+    if not m or "D_SCHOTTKY_HU" not in etext:
+        return etext
+    out = []
+    for ln in etext.splitlines():
+        if ln.startswith("D") and "D_SCHOTTKY_HU" in ln.split():
+            ln = ln.replace("D_SCHOTTKY_HU", "D_SCHOTTKY_HU_L")
+        out.append(ln)
+    txt = "\n".join(out)
+    return txt.replace(".ends ESC_AVG", f".model D_SCHOTTKY_HU_L {m.group(1)}\n.ends ESC_AVG") if ".ends ESC_AVG" in txt else txt
+
+
 def board(name, **kw):
     """Import boards/<name>/circuit.py and call build()."""
     import importlib.util
@@ -89,6 +107,7 @@ class PowerTrain:
             bms_text = ""
         esc_c, _sec = board("esc", avg=True, lite=lite)[1]
         etext, el = esc_c.spice_subckt("ESC_AVG", ESC_PORTS)
+        etext = localise_hu_diode(etext)
         libs += el
         self.inputs0 = {}
         for k in range(1, n_esc + 1):

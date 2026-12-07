@@ -1,0 +1,110 @@
+{
+ "sim": "s_thermal",
+ "question": "How hot does an ESC box get in a closed ball in 184 s of hover or climb?",
+ "criteria": [
+  {
+   "text": "hover: housing at 184 s at most 60 C (PLA class limit [assumed])",
+   "ok": true
+  },
+  {
+   "text": "hover: FET junction at 184 s at most 125 C",
+   "ok": true
+  },
+  {
+   "text": "max thrust held for 184 s: housing at most 60 C",
+   "ok": false
+  },
+  {
+   "text": "max thrust held for 184 s: FET junction at most 125 C",
+   "ok": true
+  },
+  {
+   "text": "hover steady state (if it were held for ever): housing at most 60 C",
+   "ok": false
+  }
+ ],
+ "results": {
+  "interior_air_rise_in_hover_K": 7.819459231094212,
+  "robot_loss_W": 201.4,
+  "R_box_K_per_W": 6.192717364379489,
+  "tau_s": 260.09412930393853,
+  "hover_B (sizing, 35.3 A peak phase)": {
+   "Ipk_A": 35.31585879027607,
+   "vbus_V": 28.584123802106614,
+   "p_cond_W": 5.023137800136481,
+   "p_sw_W": 1.0710839916238823,
+   "p_logic_W": 1.6,
+   "p_total_W": 7.694221791760363,
+   "p_per_fet_W": 0.5078518159800303,
+   "dT_box_at_184s_K": 24.144005606460098,
+   "T_box_at_184s_C": 56.96346483755431,
+   "T_fet_at_184s_C": 79.81679655665567,
+   "T_box_steady_C": 80.46760012631569,
+   "adiabatic_dT_at_184s_K": 33.67138012679892
+  },
+  "max_thrust (sizing, SOC 15 %)": {
+   "Ipk_A": 41.511587561673636,
+   "vbus_V": 25.938033494975876,
+   "p_cond_W": 6.940235934863977,
+   "p_sw_W": 1.1424448969367733,
+   "p_logic_W": 1.6,
+   "p_total_W": 9.68268083180075,
+   "p_per_fet_W": 0.6735567359833959,
+   "dT_box_at_184s_K": 30.38367057977344,
+   "T_box_at_184s_C": 63.20312981086765,
+   "T_fet_at_184s_C": 93.51318293012046,
+   "T_box_steady_C": 92.78156495193116,
+   "adiabatic_dT_at_184s_K": 42.37325564011852
+  },
+  "task case: 22 A peak per phase": {
+   "Ipk_A": 22.0,
+   "vbus_V": 27.0,
+   "p_cond_W": 1.9493099999999997,
+   "p_sw_W": 0.6302535746439056,
+   "p_logic_W": 1.6,
+   "p_total_W": 4.179563574643906,
+   "p_per_fet_W": 0.21496363122032544,
+   "dT_box_at_184s_K": 13.115219330800096,
+   "T_box_at_184s_C": 45.93467856189431,
+   "T_fet_at_184s_C": 55.608041966808955,
+   "T_box_steady_C": 58.70231515531954,
+   "adiabatic_dT_at_184s_K": 18.290566309989284
+  },
+  "OC trip level 58.9 A peak, 24 V (not sustained: fault)": {
+   "Ipk_A": 58.9,
+   "vbus_V": 24.0,
+   "p_cond_W": 13.972243275,
+   "p_sw_W": 1.499876183698022,
+   "p_logic_W": 1.6,
+   "p_total_W": 17.072119458698022,
+   "p_per_fet_W": 1.2893432882248352,
+   "dT_box_at_184s_K": 53.571284930513634,
+   "T_box_at_184s_C": 86.39074416160784,
+   "T_fet_at_184s_C": 144.41119213172544,
+   "T_box_steady_C": 138.54226984973442,
+   "adiabatic_dT_at_184s_K": 74.7108465835404
+  },
+  "sensitivity_hover": [
+   {
+    "R_K_per_W": 3.0,
+    "T_box_at_184s_C": 50.534680912932814
+   },
+   {
+    "R_K_per_W": 6.0,
+    "T_box_at_184s_C": 56.72317218811804
+   },
+   {
+    "R_K_per_W": 12.0,
+    "T_box_at_184s_C": 61.034133693686655
+   },
+   {
+    "R_K_per_W": 24.0,
+    "T_box_at_184s_C": 63.59937989940049
+   }
+  ],
+  "repo_loss_W_each": 8.2,
+  "note": "the task case (22 A peak) is LOWER than the repo hover phase current (35.3 A peak [repo]); all three are reported"
+ },
+ "passed": false,
+ "notes": "lumped estimate, all resistances [assumed]; a hot-spot test needs the real box"
+}

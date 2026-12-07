@@ -48,13 +48,13 @@
     "FLT": "FLT_IN"
    },
    "params": {
-    "ILIM": 10.0,
-    "RON": 0.015,
+    "ILIM": 5.5,
+    "RON": 0.031,
     "DVDT": 3000.0
    },
-   "mpn": "",
-   "tag": "",
-   "spec": "hot-swap eFuse rated 40 V or more (ring 29.6 to 33.6 V plus TVS clamp), current limit set to 10 A, OUTPUT dV/dt CONTROL set to about 3 kV/s (v1 model had none: the 242 uF bank charged at the 10 A limit as soon as the ring passed the 6.7 V enable, 3.4 A per ring), reverse-current blocking or ideal-diode behaviour (the bank must not feed the ring), Ron <= 20 mohm; a part class such as TPS2663 [recall] is the kind of device meant. NOT the 23 V class part of v1. If the real part cannot block reverse current the ride-through bank must be behind a diode",
+   "mpn": "TPS2663 family",
+   "tag": "[web search result: 4.5 to 60 V, 67 V abs max, 31 mohm, 0.6 to 6 A adjustable limit +-7 %, dVdT pin, latch or retry, https://www.ti.com/product/TPS2663]",
+   "spec": "hot-swap eFuse 60 V class (ring 29.6 to 33.6 V plus the TVS clamp), current limit set to 5.5 A (= 1.83 A per V+ ring), output dV/dt about 3 kV/s by the dVdT capacitor (242 uF bank: 0.73 A), latch-off on overload; reverse-current blocking needs the part's external N-FET (B-FET) [web]: fit it, the bank must not feed the ring. Datasheet NOT read (ti.com is not reachable from this session)",
    "dnp": false
   },
   "R1": {
@@ -610,12 +610,14 @@
    "params": {
     "VREF": 0.8,
     "DIV": 15.0,
-    "ILIM": 6.5,
-    "TSS": 0.001
+    "ILIM": 12.0,
+    "TSS": 0.001,
+    "RHS": 0.012,
+    "RLS": 0.008
    },
-   "mpn": "LT8640S",
-   "tag": "[recall]",
-   "spec": "synchronous buck, 42 V input or more, 6 A or more, 12 V adjustable, enable pin, 400 to 500 kHz",
+   "mpn": "LT8648S family",
+   "tag": "[web search result: 42 V input, 15 A, 36-pin 7 x 4 mm LQFN, https://www.analog.com/en/products/LT8648S.html; datasheet not read]",
+   "spec": "synchronous buck, 42 V input or more, 15 A class with the current limit set to 12 A, 12 V adjustable, enable pin, 400 to 500 kHz (v2: 6.5 A class)",
    "dnp": false
   },
   "R8": {
@@ -722,7 +724,7 @@
   },
   "L1": {
    "type": "L",
-   "value": "10u",
+   "value": "4u7",
    "footprint": "Inductor_SMD:L_Bourns-SRN8040",
    "nets": {
     "1": "SW12",
@@ -731,7 +733,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "inductor 10 uH, saturation >= 9 A, DCR <= 12 mohm, height <= 5 mm",
+   "spec": "inductor 4.7 uH, saturation >= 18 A, DCR <= 4 mohm, height <= 6 mm (the slot is 8 mm in body3: board 1.6 mm + 6.4 mm of parts) [calc: ripple 2 A p-p at 26 V in, 700 kHz]",
    "dnp": false
   },
   "C25": {
@@ -754,7 +756,7 @@
   },
   "RS1": {
    "type": "R_PWR",
-   "value": "5m 1W",
+   "value": "3m 2W",
    "footprint": "Resistor_SMD:R_2512_6332Metric",
    "nets": {
     "1": "V12_B",
@@ -763,7 +765,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "rail current shunt 5 mohm 1 W 1 %, 2512",
+   "spec": "rail current shunt 3 mohm 2 W 1 %, 2512 (0.22 W at the 8.5 A budget, 0.43 W at 12 A)",
    "dnp": false
   },
   "U3": {
@@ -811,7 +813,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "flag divider bottom 12.7 k E96 (ideal 12.57 k): flag level 2.230 V on ADC_I12 = 5.8 A [calc]",
+   "spec": "flag divider bottom 12.7 k E96 (ideal 13.10 k): flag level 2.190 V on ADC_I12 = 9.0 A [calc]",
    "dnp": false
   },
   "R14": {
@@ -907,6 +909,24 @@
    "spec": "MLCC 47 uF 25 V 1210",
    "dnp": false
   },
+  "C28": {
+   "type": "CMLCC",
+   "value": "47u 25V",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "V12",
+    "2": "GND"
+   },
+   "params": {
+    "C": 2.8e-05,
+    "ESR": 0.003,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 47 uF 25 V 1210 (v3: second output capacitor for the 9 A load steps)",
+   "dnp": false
+  },
   "U4": {
    "type": "BUCK_IC",
    "value": "6V buck",
@@ -931,7 +951,7 @@
    "spec": "buck 15 V input or more, 2.5 A or more, 6 V adjustable (a smaller part than this is allowed), height <= 2 mm",
    "dnp": false
   },
-  "C28": {
+  "C29": {
    "type": "C",
    "value": "100n 25V",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -987,7 +1007,7 @@
    "spec": "feedback bottom 1 %",
    "dnp": false
   },
-  "C29": {
+  "C30": {
    "type": "CMLCC",
    "value": "22u 10V",
    "footprint": "Capacitor_SMD:C_1210_3225Metric",
@@ -1005,7 +1025,7 @@
    "spec": "MLCC 22 uF 10 V",
    "dnp": false
   },
-  "C30": {
+  "C31": {
    "type": "CMLCC",
    "value": "22u 10V",
    "footprint": "Capacitor_SMD:C_1210_3225Metric",
@@ -1065,7 +1085,7 @@
    "spec": "shed hysteresis 165 k E96 (ideal 165.0 k)",
    "dnp": false
   },
-  "C31": {
+  "C32": {
    "type": "C",
    "value": "1n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -1149,7 +1169,7 @@
    },
    "mpn": "",
    "tag": "",
-   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",
+   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (as v2): the arm budget is crank at its 3.9 N m torque limit 3.4 A + winch at its 0.6 N m limit 0.74 A = 4.14 A (21 % margin), the plant peak is 3.7 A; a stalled arm at 12 V (4.2 + 2.7 = 6.9 A) trips it, latching, enable, fault output, 5 V to 20 V class (12 V rail)",
    "dnp": false
   },
   "U7": {
@@ -1169,7 +1189,7 @@
    },
    "mpn": "",
    "tag": "",
-   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",
+   "spec": "eFuse 12 V, adjustable limit set to 5.0 A (as v2): the arm budget is crank at its 3.9 N m torque limit 3.4 A + winch at its 0.6 N m limit 0.74 A = 4.14 A (21 % margin), the plant peak is 3.7 A; a stalled arm at 12 V (4.2 + 2.7 = 6.9 A) trips it, latching, enable, fault output, 5 V to 20 V class (12 V rail)",
    "dnp": false
   },
   "U8": {
@@ -1184,12 +1204,12 @@
     "FLT": "FLT_6A"
    },
    "params": {
-    "ILIM": 1.5,
+    "ILIM": 2.0,
     "RON": 0.04
    },
    "mpn": "",
    "tag": "",
-   "spec": "eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",
+   "spec": "eFuse 6 V, adjustable limit set to 2.0 A (two SCS0009 at 0.9 A stall: the arm lock servo and, on rotor B, one seam park servo; v2: 1.5 A), latching, enable, fault output",
    "dnp": false
   },
   "U9": {
@@ -1204,12 +1224,12 @@
     "FLT": "FLT_6B"
    },
    "params": {
-    "ILIM": 1.5,
+    "ILIM": 2.0,
     "RON": 0.04
    },
    "mpn": "",
    "tag": "",
-   "spec": "eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",
+   "spec": "eFuse 6 V, adjustable limit set to 2.0 A (two SCS0009 at 0.9 A stall: the arm lock servo and, on rotor B, one seam park servo; v2: 1.5 A), latching, enable, fault output",
    "dnp": false
   },
   "R22": {
@@ -1485,20 +1505,6 @@
    "spec": "Cortex-M0+ 64 MHz, 128 KB flash, 36 KB RAM, 4 USART, QFN32 5 x 5 [kicad-lib description]; all 30 pins are in use",
    "dnp": false
   },
-  "C32": {
-   "type": "C",
-   "value": "100n",
-   "footprint": "Capacitor_SMD:C_0805_2012Metric",
-   "nets": {
-    "1": "V3V3",
-    "2": "GND"
-   },
-   "params": {},
-   "mpn": "",
-   "tag": "",
-   "spec": "MCU supply decoupling",
-   "dnp": false
-  },
   "C33": {
    "type": "C",
    "value": "100n",
@@ -1528,6 +1534,20 @@
    "dnp": false
   },
   "C35": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MCU supply decoupling",
+   "dnp": false
+  },
+  "C36": {
    "type": "C",
    "value": "4u7 10V",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -1678,7 +1698,7 @@
   },
   "R41": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1687,7 +1707,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 1: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 1: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R42": {
@@ -1701,12 +1721,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C36": {
+  "C37": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK1",
@@ -1715,12 +1735,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
   "R43": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1729,7 +1749,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 2: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 2: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R44": {
@@ -1743,12 +1763,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C37": {
+  "C38": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK2",
@@ -1757,12 +1777,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
   "R45": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1771,7 +1791,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 3: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 3: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R46": {
@@ -1785,12 +1805,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C38": {
+  "C39": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK3",
@@ -1799,12 +1819,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
   "R47": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1813,7 +1833,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 4: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 4: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R48": {
@@ -1827,12 +1847,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C39": {
+  "C40": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK4",
@@ -1841,12 +1861,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
   "R49": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1855,7 +1875,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 5: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 5: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R50": {
@@ -1869,12 +1889,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C40": {
+  "C41": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK5",
@@ -1883,12 +1903,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
   "R51": {
    "type": "R",
-   "value": "10k",
+   "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
     "1": "V3V3",
@@ -1897,7 +1917,7 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input 6: pull-up (contact closes to ground)",
+   "spec": "bolt-in input 6: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",
    "dnp": false
   },
   "R52": {
@@ -1911,12 +1931,12 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "lock input series resistor (ESD, current limit)",
+   "spec": "bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",
    "dnp": false
   },
-  "C41": {
+  "C42": {
    "type": "C",
-   "value": "100n",
+   "value": "10n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "nets": {
     "1": "LOCK6",
@@ -1925,29 +1945,88 @@
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "debounce about 1 ms with the 10 k pull-up",
+   "spec": "debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms",
    "dnp": false
   },
-  "J5": {
-   "type": "CONN7",
-   "value": "LOCKS",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+  "R53": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
-    "1": "LOCK1_IN",
-    "2": "LOCK2_IN",
-    "3": "LOCK3_IN",
-    "4": "LOCK4_IN",
-    "5": "LOCK5_IN",
-    "6": "LOCK6_IN",
-    "7": "GND"
+    "1": "V3V3",
+    "2": "HALL0"
    },
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "six lock-sense contacts (to ground when locked) and ground",
+   "spec": "Hall supply of arm 0 (first/second arm of this rotor): 100 ohm limits a pigtail short to 33 mA, the 3.3 V buck (0.6 A) rides through it",
    "dnp": false
   },
-  "R53": {
+  "C43": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HALL0",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "Hall supply decoupling",
+   "dnp": false
+  },
+  "R54": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "HALL1"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "Hall supply of arm 1 (first/second arm of this rotor): 100 ohm limits a pigtail short to 33 mA, the 3.3 V buck (0.6 A) rides through it",
+   "dnp": false
+  },
+  "C44": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HALL1",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "Hall supply decoupling",
+   "dnp": false
+  },
+  "J5": {
+   "type": "CONN10",
+   "value": "BOLT HALLS",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+   "nets": {
+    "1": "HALL0",
+    "2": "GND",
+    "3": "LOCK1_IN",
+    "4": "LOCK2_IN",
+    "5": "LOCK3_IN",
+    "6": "HALL1",
+    "7": "GND",
+    "8": "LOCK4_IN",
+    "9": "LOCK5_IN",
+    "10": "LOCK6_IN"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "bolt-in Hall switches (body3 pose_sense.json): arm 1 of this rotor: 3V3, GND, three signals; arm 2: 3V3, GND, three signals. Rotor A uses 2 signals (LOCK1, LOCK4), rotor B uses 6. 28 AWG pigtails, no conductor crosses a hinge or a slip ring",
+   "dnp": false
+  },
+  "R55": {
    "type": "R",
    "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1961,7 +2040,7 @@
    "spec": "input divider top 1 %",
    "dnp": false
   },
-  "R54": {
+  "R56": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1975,7 +2054,7 @@
    "spec": "input divider bottom 1 %",
    "dnp": false
   },
-  "C42": {
+  "C45": {
    "type": "C",
    "value": "100n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -1989,7 +2068,7 @@
    "spec": "",
    "dnp": false
   },
-  "R55": {
+  "R57": {
    "type": "R",
    "value": "30k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2003,7 +2082,7 @@
    "spec": "12 V divider top 1 %",
    "dnp": false
   },
-  "R56": {
+  "R58": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2017,7 +2096,7 @@
    "spec": "12 V divider bottom 1 %",
    "dnp": false
   },
-  "C43": {
+  "C46": {
    "type": "C",
    "value": "100n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -2031,7 +2110,7 @@
    "spec": "",
    "dnp": false
   },
-  "R57": {
+  "R59": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2059,7 +2138,7 @@
    "spec": "NTC 10k 0603, B 3380",
    "dnp": false
   },
-  "C44": {
+  "C47": {
    "type": "C",
    "value": "100n",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -2074,35 +2153,61 @@
    "dnp": false
   },
   "J2": {
-   "type": "CONN4",
-   "value": "ARM A",
-   "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "type": "CONN2",
+   "value": "ARM A PWR",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
    "nets": {
     "1": "S12A",
-    "2": "S6A",
-    "3": "GND",
-    "4": "BUS_A"
+    "2": "GND"
    },
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "arm 0 (rotor A) or arm 1 (rotor B): 12 V, 6 V, ground, servo data",
+   "spec": "arm 0 (rotor A) or arm 1 (rotor B), 12 V power pair: crank servo and winch servo, 5 A eFuse limit, 20 AWG, power connector rated 6 A or more per circuit [recall: Micro-Fit class]",
+   "dnp": false
+  },
+  "J11": {
+   "type": "CONN3",
+   "value": "ARM A SIG",
+   "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "nets": {
+    "1": "S6A",
+    "2": "GND",
+    "3": "BUS_A"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "arm 0 / arm 1: 6 V (lock servo, and rotor B: seam servo 1 at az 143), ground, single-wire servo data; 24 AWG, 2 A",
    "dnp": false
   },
   "J3": {
-   "type": "CONN4",
-   "value": "ARM B",
-   "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "type": "CONN2",
+   "value": "ARM B PWR",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
    "nets": {
     "1": "S12B",
-    "2": "S6B",
-    "3": "GND",
-    "4": "BUS_B"
+    "2": "GND"
    },
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "arm 2 harness (rotor A) or arm 3 (rotor B): 12 V, 6 V, ground, servo data",
+   "spec": "arm 2 (rotor A) or arm 3 (rotor B), 12 V power pair, 5 A eFuse limit, 20 AWG",
+   "dnp": false
+  },
+  "J12": {
+   "type": "CONN3",
+   "value": "ARM B SIG",
+   "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "nets": {
+    "1": "S6B",
+    "2": "GND",
+    "3": "BUS_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "arm 2 / arm 3: 6 V (lock servo, and rotor B: seam servo 2 at az 323), ground, servo data; 24 AWG, 2 A",
    "dnp": false
   },
   "TP1": {

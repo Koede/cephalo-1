@@ -4,9 +4,10 @@ Criteria as in s2_standup.py (written before the first run); in addition P10: th
 import sys, os, json
 from s2_standup import *
 
-XML = {"0.3": "cephalo0_phys.xml"}
+XML = {"0.3": "cephalo0_phys_slot0p3.xml"}      # rev 6.1: cephalo0_phys.xml is now the 0.02 mm design model
 XML["0.0"] = "cephalo0_phys_noslot.xml"
-for v in ("0.001", "0.005", "0.02", "0.05", "0.1"): XML[v] = "cephalo0_phys_slot%s.xml" % v.replace(".", "p")
+for v in ("0.001", "0.005", "0.02", "0.05", "0.1", "0.86"): XML[v] = "cephalo0_phys_slot%s.xml" % v.replace(".", "p")
+for kk in ("1e6", "1e7", "3e7", "1e8"): XML["0.02k" + kk] = "cephalo0_phys_slot0p02_k%s.xml" % kk      # rev 6.1: 0.02 mm of play plus a coupler chain elasticity of 1 and 10 kN/mm [assumed] (slide in series, REV61_STRETCH_K)
 for v in ("0.02", "0.05", "0.1"): XML[v + "s"] = "cephalo0_phys_stiff%s.xml" % v.replace(".", "p")      # "0.02s": heavier slot armature and a stiffer limit (rev 6: the 0.3 kg / 0.6 ms limit is itself about 1 mm per kN soft)
 
 

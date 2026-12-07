@@ -8,6 +8,11 @@
 .model NMOS_SS VDMOS(Vto=2.0 Kp=0.2 Rd=0.5 Rs=0.3 Rg=10 Cgdmax=8p Cgdmin=2p Cgs=30p Cjo=15p Vj=0.8 M=0.5 Is=1e-12 N=1.1 Rb=0.3)
 * diodes
 .model D_SCHOTTKY D(Is=1e-6 N=1.05 Rs=15m Cjo=300p Vj=0.4 M=0.5 Bv=60 Ibv=1e-4 Tt=1n)
+* D_SCHOTTKY_HU (design2 v3, stage 7): the same DC curve as D_SCHOTTKY, WITHOUT junction capacitance (Cjo) and transit time (Tt).  Used for the hold-up diode D7 of the ESC only.
+*   Why: with the 300 pF and 1 ns terms ngspice stops with 'timestep too small' in S1 at pack SOC 100 percent, 40.9 ms, in every solver setting tried (the averaged 12 V buck behind the
+*   diode reverses its input current while the 12 V rail settles; the stage 6 netlist had no diode there).  Both terms act on the microsecond scale; the hold-up path works on
+*   milliseconds (200 uF through 4.7 ohm).  A Schottky of this class has a few hundred pF [recall]: 300 pF against 200 uF is 1.5 ppm.  Labelled model simplification, not a check change.
+.model D_SCHOTTKY_HU D(Is=1e-6 N=1.05 Rs=15m Bv=60 Ibv=1e-4)
 .model D_FAST D(Is=1e-9 N=1.8 Rs=0.15 Cjo=20p Vj=0.7 M=0.5 Bv=100 Ibv=1e-6 Tt=20n)
 .model D_ZENER12 D(Is=1e-12 N=1 Rs=5 Cjo=50p Bv=12 Ibv=5m Nbv=1)
 .model D_BODY D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Vj=0.7 M=0.5 Tt=20n)

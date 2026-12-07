@@ -36,8 +36,8 @@ DESIGN = {
     "B": dict(fm=0, jp=1, jl=0, c=10.0, zeta=-30.0, O=(99.1, -25.8), prop_swing=-84.0),
 }
 COUP_W = {"A": 5.0, "B": 6.0}      # coupler plate thickness along y
-COUP_Y = {"A": 27.9, "B": 0.0}
-LEVER_PIN_Y = {"A": (24.0, 32.7), "B": (-7.5, 7.5)}      # y of the coupler plate centre: A in the wide outer lug of the exit hinge, B on the centre line of segment 0
+COUP_Y = {"A": -27.9, "B": 0.0}      # rev 6.1: A plate on the -y side (rev 6: +y).  The canted plane moves a +y plate 8.1 mm toward the tip, over the seam into rotor B (75.5 mm3); on -y it moves 8.1 mm toward the root
+LEVER_PIN_Y = {"A": (-32.7, -24.0), "B": (-7.5, 7.5)}      # y of the coupler plate centre: A in the wide outer lug of the exit hinge, B on the centre line of segment 0
 COUP_R = 2.5            # coupler capsule half width in the x-z plane
 SLOT_CLR = 0.3
 LEVER_PIN_D = 3.0
@@ -48,8 +48,10 @@ BORE_D = 4.4            # bore for it (0.2 mm per side)
 LOCK_DIA = {"L0": (5.0, 5.4), "L1": (BOLT_D, BORE_D), "L2": (BOLT_D, BORE_D)}      # (bolt, bore) diameters
 INS_OD = 8.0; INS_END = 38.5; INS_Y0 = 32.0       # insert Ø8 from y 32 to 38.5; counterbore Ø8.6 from 38.5 to the lateral face for the bush nose of the body
 LOCK = {"A": [dict(name="L2", j=2, rho=11.0, y=(34.0, 40.0), side=1, positions=("stow", "prop"))],
-        "B": [dict(name="L0", j=0, rho=24.0, y=(32.0, 40.0), side=0, positions=("stow",)),           # two bolts, y = +-, blind bores in segment 0
+        "B": [dict(name="L0", j=0, rho=23.5, y=(32.0, 40.0), side=0, positions=("stow",)),           # two bolts, y = +-, blind bores in segment 0
               dict(name="L1", j=1, rho=6.79, y=(23.9, 40.0), side=-1, positions=("stow", "prop"))]}
+A_UPSTREAM_BORE = True     # rev 6.1: clearance hole for the A L2 bolt in the upstream segment (7.77 mm3 of the canted bolt lay in segment 1)
+L0_ANGLE_DEG = 56.0     # B body-hinge bolts L0, L0n: direction of the bolt from the body-hinge pin, measured from the arm tangent toward the palm (rev 5 and rev 6: 50 deg)
 SPRING_CAV_R = 4.2; SPRING_CAV_Y = 4.0
 PIN_GROOVE = dict(depth=0.4, width=0.7, from_end=1.2)
 BOLT_STROKE = {'L0': 9.0, 'L1': 8.0, 'L2': 8.0}; BOLT_LEN = {"L0": 14.0, "L1": 15.0, "L2": 16.0}; BOLT_TIP_Y = {'L0': 32.0, 'L1': 24.5, 'L2': 34.0}
@@ -170,7 +172,7 @@ def lock_axis(g, lt):
     Pa = Pa_of(g); j = lt["j"]; ph = ph_of(Pa)[j]; p = J0.pin_points(Pa)[j]
     t, n = frame(ph)
     if lt["name"] == "L0":
-        ang = math.radians(50.0)                     # 50 deg from the segment tangent toward the palm: down into the root segment
+        ang = math.radians(L0_ANGLE_DEG)             # angle from the segment tangent toward the palm: down into the root segment (rev 6.1: see L0_ANGLE_DEG)
         v = math.cos(ang) * t + math.sin(ang) * n
         return dict(bolt=p + lt["rho"] * v, bores=[p + lt["rho"] * v], pin=p)
     th_b = math.degrees(math.atan2(n[1], n[0]))
@@ -276,7 +278,7 @@ def features(g):
             ya_u, yb_u = (yhi + 0.3, 40.0 + BORE_EXT) if s_ > 0 else (-(40.0 + BORE_EXT), -(yhi + 0.3))     # rev 6: the canted bore leaves the lateral face 40*(1-cos) + rho*sin(cant) later, so it runs on past y = 40
             for bi, bp in enumerate(ax["bores"]):
                 cut[j] += cll(y_cyl(bp, BORE_D / 2, ya_d, yb_d))
-            if j - 1 >= 0 and g != "A": cut[j - 1] += cll(y_cyl(ax["bolt"], BORE_D / 2, ya_u, yb_u))
+            if j - 1 >= 0 and (g != "A" or A_UPSTREAM_BORE): cut[j - 1] += cll(y_cyl(ax["bolt"], BORE_D / 2, ya_u, yb_u))      # rev 6.1: A too, the canted L2 bolt runs 1.5 mm past the end of the lug barrel inside the arm width
             if g == "A" and len(ax["bores"]) > 1 and s_ > 0:      # steel stop insert (bush) at the propeller bore: the hard up-stop pad
                 bp = ax["bores"][1]
                 ins = cll(y_cyl(bp, 3.0, ya_d, yb_d) - y_cyl(bp, BORE_D / 2, ya_d - 1, yb_d + 1)) ^ mf.Manifold.cube([400, 80.0, 400], True)     # rev 6: the canted insert is cut off flush with the lateral face of the lug (y = 40)
@@ -316,8 +318,8 @@ def apply_group_features(Pa, segs, hw, info, H):
 
 
 # ------------------------------------------------------------------ rev 6: swing pocket in the slot walls
-POCKET_CLR = 0.4        # mm: the pocket is the swept lateral overhang of the arm, grown by this much in y
-POCKET_STEP = 3.0       # deg of joint rotation between swept poses (the scallop between two poses is r (1 - cos(step / 2)) <= 0.1 mm, inside the POCKET_CLR margin)
+POCKET_CLR = 0.5        # mm: the pocket is the swept lateral overhang of the arm, grown by this much in y
+POCKET_STEP = 1.0       # deg of joint rotation between swept poses (the scallop between two poses is r (1 - cos(step / 2)) <= 0.1 mm, inside the POCKET_CLR margin)
 _POCKET = {}
 
 
@@ -341,15 +343,19 @@ POCKET_Q = 0.25         # mm, quantisation of the pocket depth
 
 
 def _surface_points(mesh_manifold, step=0.7):
-    """points on the surface of a manifold (vertices plus a barycentric grid on every triangle, spacing about step mm) as an (n, 3) array in its frame"""
+    """points on the surface of a manifold (vertices plus a barycentric grid on every triangle, spacing about step mm) as an (n, 3) array in its frame.  Rev 6.1: vectorised per subdivision count (the whole surface of every segment is sampled now)."""
     me = mesh_manifold.to_mesh(); V = np.asarray(me.vert_properties)[:, :3].astype(float); T = np.asarray(me.tri_verts).astype(int)
     pts = [V]
-    for tri in T:
-        a, b, c = V[tri]; n = max(1, int(math.ceil(max(np.linalg.norm(b - a), np.linalg.norm(c - a), np.linalg.norm(c - b)) / step)))
+    A, B, Cc = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+    edge = np.maximum.reduce([np.linalg.norm(B - A, axis=1), np.linalg.norm(Cc - A, axis=1), np.linalg.norm(Cc - B, axis=1)])
+    nn = np.maximum(1, np.ceil(edge / step)).astype(int)
+    for n in np.unique(nn):
         if n < 2: continue
+        sel = nn == n
         i, j = np.meshgrid(np.arange(n + 1), np.arange(n + 1)); k = i + j <= n
-        u = (i[k] / n)[:, None]; v = (j[k] / n)[:, None]
-        pts.append(a + u * (b - a) + v * (c - a))
+        u = (i[k] / n); v = (j[k] / n)
+        a, b, c = A[sel], B[sel], Cc[sel]
+        pts.append((a[:, None, :] + u[None, :, None] * (b - a)[:, None, :] + v[None, :, None] * (c - a)[:, None, :]).reshape(-1, 3))
     return np.vstack(pts)
 
 
@@ -360,18 +366,15 @@ def swing_pocket(g):
     outside |y| = 39, 3 deg steps), grown by POCKET_CLR and by one cell; the pocket is the union of boxes from y = 38.5 to that depth, merged along z.  The body engineer cuts it into the slot wall."""
     if g in _POCKET: return _POCKET[g]
     Pa = Pa_of(g); segs, hw, info, H = J0.build_group(Pa)
-    lat = [mf.Manifold.cube([400, 60.0, 400], True).translate([0, 40.0 + 30.0, 0]), mf.Manifold.cube([400, 60.0, 400], True).translate([0, -(40.0 + 30.0), 0])]
     shell = mf.Manifold.sphere(R + 1.0, C.SEG)
-    loc = []                                                       # (owner index, points)
+    loc = []                                                       # (owner index, points).  Rev 6.1: the WHOLE surface of every segment and every moving part is sampled (rev 6 sampled only the part of the surface beyond |y| = 40, which is the lateral face and left slivers of 0.03 to 0.39 mm3 in the deploy checks)
     for i, sg in enumerate(segs):
-        for l_ in lat:
-            pc = (sg ^ l_) ^ shell
-            if pc.num_vert() > 0: loc.append((i, _surface_points(pc)))
+        pc = sg ^ shell
+        if pc.num_vert() > 0: loc.append((i, _surface_points(pc, 1.0)))
     for h in hw:
         if h["owner"] < 0: continue                                  # body-fixed hardware lives in the wall
-        for l_ in lat:
-            pc = (h["solid"] ^ l_) ^ shell
-            if pc.num_vert() > 0: loc.append((h["owner"], _surface_points(pc)))
+        pc = h["solid"] ^ shell
+        if pc.num_vert() > 0: loc.append((h["owner"], _surface_points(pc, 1.0)))
     x0, x1, z0, z1 = -R, R, -R, R; nx = int((x1 - x0) / POCKET_CELL) + 1; nz = int((z1 - z0) / POCKET_CELL) + 1
     depth = {1: np.zeros((nx, nz)), -1: np.zeros((nx, nz))}
     seen = set()
@@ -389,7 +392,10 @@ def swing_pocket(g):
                     Mx = J0.poses_from(list(d), Pa)
                     for own, P in loc:
                         M4 = Mx[own] if own >= 0 else np.eye(4)
-                        W = P @ M4[:3, :3].T + M4[:3, 3]
+                        yw = P @ M4[1, :3] + M4[1, 3]                         # posed y first: only the points that reach beyond the arm width are posed in full (rev 6.1: 2.8 M surface points per arm)
+                        kk = np.abs(yw) > 40.0 + 1e-6
+                        if not kk.any(): continue
+                        W = P[kk] @ M4[:3, :3].T + M4[:3, 3]
                         for sg_ in (1, -1):
                             k = ((sg_ * W[:, 1]) > 40.0 + 1e-6) & (np.einsum('ij,ij->i', W, W) < R * R)          # only inside the sphere: outside it there is no body wall
                             if not k.any(): continue

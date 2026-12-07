@@ -7,6 +7,10 @@ Changes (each is also in hw_interface_changes_avionics.json):
         + ROT_EN  PC14  out  rotor enable: MCU decides when the 12 V servo buck runs (default off by pull-down)   [new]
         + I12_HI  PC15  in   hardware flag: 12 V servo rail current above the one-big-servo level                [new]
   FC    + UV_WARN_N PB15 in  under-voltage warning from the power board (low = pack loaded voltage below 27 V)    [new]
+design2 v3 (stage 7, 2026-12-06, body3 park and pose-sense):
+  FC    - EN_SOL (PF2), PARK_A_IN (PE9), PARK_A_OUT (PF10) removed: body3 has no A solenoid and no A pole pin on the fixed body; power board J6.6 is now GND; the three pads are free.
+        PARK_B_IN / PARK_B_OUT stay (suggested reuse: Hall on the bracket and a magnet in the B pin, not drawn in body3); LOCKB_PWM / EN_LOCKB / FLT_LOCKB stay for the B pin servo.
+  ROTOR LOCK1..LOCK6 are now bolt-in Hall inputs (body3 pose_sense.json), active low with a 100 k pull-up on the board; I12_HI threshold 9.0 A (budget 8.5 A, was 5.8 A); bus pull-up 1 k.
 Pin numbers are read from the KiCad symbol library through mcu_db (not typed).
 """
 import json
@@ -53,14 +57,26 @@ def main():
     r["signals"] = [s for s in r["signals"] if s["signal"] not in ("BUSA_DIR", "BUSB_DIR")]
     for s in r["signals"]:
         if s["signal"] in ("BUSA_TX", "BUSB_TX"):
-            s["note"] = "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (4k7 pull-up), RX reads the bus and hears its own bytes (echo); no direction pin"
+            s["note"] = "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (1 k pull-up, s7b), RX reads the bus and hears its own bytes (echo); no direction pin"
+        if s["signal"].startswith("LOCK") and s["signal"][4:].isdigit():
+            s["note"] = "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     r["signals"].append(sig(r, "ROT_EN", "ROT_EN", "out", "gpio", "PC14", "GPIO", "v2: rotor enable: high = the 12 V servo buck may run (AND with the ring under-voltage comparator); 100 k pull-down, default off"))
-    r["signals"].append(sig(r, "I12_HI", "I12_HI", "in", "gpio_exti", "PC15", "GPIO", "v2: hardware flag from a comparator on the 12 V rail current amplifier: high = rail current above the one-big-servo level (set in circuit.py)"))
+    r["signals"].append(sig(r, "I12_HI", "I12_HI", "in", "gpio_exti", "PC15", "GPIO", "v2/v3: hardware flag from a comparator on the 12 V rail current amplifier: high = rail current above 9.0 A (v3: the 8.5 A torque-limited budget plus 0.5 A; v2 5.8 A, one big servo)"))
     # ---- FC
     f = pm["mcus"]["FC"]
     f["signals"].append(sig(f, "UV_WARN_N", "UV_WARN_N", "in", "gpio_exti", "PB15", "GPIO", "v2: power board J8: low = loaded pack voltage below the 27 V warning; falls about 5 V before the BMS trip"))
     f["gpio_used"] += 1
     f["free_pins"] = [p for p in f["free_pins"] if p != "PB15"]
+    # ---- v3: park changes from body3
+    gone = [s for s in f["signals"] if s["signal"] in ("EN_SOL", "PARK_A_IN", "PARK_A_OUT")]
+    f["signals"] = [s for s in f["signals"] if s["signal"] not in ("EN_SOL", "PARK_A_IN", "PARK_A_OUT")]
+    f["gpio_used"] -= len(gone)
+    f["free_pins"] = sorted(set(f["free_pins"]) | {g["pin"] for g in gone})
+    for s in f["signals"]:
+        if s["signal"] in ("PARK_B_IN", "PARK_B_OUT"):
+            s["note"] = "v3: pin-in / pin-out of the B park pin: Hall switch on the bracket and a magnet in the pin (body3 suggestion, not drawn there), active low, pull-up on the flight board [assumed]; the bus servo position is the other source"
+        if s["signal"] in ("EN_LOCKB", "FLT_LOCKB", "LOCKB_PWM"):
+            s["note"] = "v3: park pin B servo (SCS0009 class on the steering bus, or a PWM micro servo): 5 V from power board J5 through the eFuse U7 (1.5 A)"
     json.dump(pm, open(os.path.join(HERE, "pinmap_v2.json"), "w"), indent=1)
     print("pinmap_v2.json written; ESC free", e["free_pins"], "ROTOR signals", len(r["signals"]), "FC free", f["free_pins"])
 

@@ -11,6 +11,10 @@ Changes against design/boards/power (each is a line in cephalo0-power2.md):
   * Park solenoid driver with economiser: a current chopper (comparator, 0.5 ohm sense resistor, flyback diode).  EN_SOL high starts a pull-in current that decays with 32 ms to the hold
     current; the hold current is set by two resistors (0.25 A [assumed, the coil is not chosen]).  v1 had a plain low-side switch for a pulse.
   * J1 rating 20 A (was 10 A): the ring feeds add up to two rotor loads to the 5 A rail loads.
+
+design2 v3 (stage 7): the A park solenoid and its economiser (Q1, RS2, D2, D3, U8, R30..R36, C21..C23, J4) are REMOVED: body3 parks A with two seam servos on rotor B, there is no A pole disc and no solenoid.
+  This also removes the s_sol failures of stage 6 (the repo solenoid could not pull in over 9 mm).  Ring-feed switches: current limit 5.5 A (TPS2663 class), the two feeds together 11 A behind the 15 A fuse F2.
+  J6 pin 6 (EN_SOL) is ground.  The B park pin servo (SCS0009 class, bus servo on the flight board steering bus) is supplied from J5 (5 V, EN_LOCKB).
 """
 import os
 import sys
@@ -125,9 +129,9 @@ def build():
     s.add("D_TVS36", "D4", "SMCJ36A", {"K": "RING_BUS", "A": "GND"}, mfr="Littelfuse / Vishay", mpn="SMCJ36A", tag="[recall]", spec="TVS 36 V stand-off, 1.5 kW class, at the ring feed")
     for a in "AB":
         s.add("EFUSE_DV", f"U{10 + (a == 'B')}", f"ring feed {a}", {"VIN": "RING_BUS", "VOUT": f"RING_{a}", "EN": f"EN_RING_{a}", "GND": "GND", "FLT": f"FLT_RING_{a}"},
-              params={"ILIM": 10.0, "RON": 15e-3, "DVDT": 3e3}, mfr="", mpn="", tag="",
-              spec="hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, "
-                   "latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part")
+              params={"ILIM": 5.5, "RON": 31e-3, "DVDT": 3e3}, mfr="Texas Instruments", mpn="TPS2663 family", tag="[web search result: 4.5 to 60 V, 31 mohm, 0.6 to 6 A, https://www.ti.com/product/TPS2663]",
+              spec="hot-swap eFuse 60 V class, current limit set to 5.5 A (v2: 10 A; 1.83 A per V+ ring of the three, the ring rating), output slew about 3 V/ms (dVdT capacitor), reverse-current blocking with the part's external N-FET, "
+                   "latching on overload, enable, fault output. Datasheet not read (ti.com not reachable)")
         R("100k", f"EN_RING_{a}", "GND", "enable pull-down: ring off by default")
         R("10k", "V3V3", f"FLT_RING_{a}", "fault pull-up")
     r1 = 100e3
@@ -138,31 +142,13 @@ def build():
     s.add("C", "C20", "2u2 10V", {"1": "UV_N", "2": "GND"}, spec="filter on the warning input: 4.7 kohm x 2.2 uF = about 10 ms, so that 1 ms current spikes do not raise the warning")
     s.add("COMPREF", "U9", "UV warning", {"IN": "UV_N", "OUT": "UV_WARN_N", "VCC": "V3V3", "GND": "GND"}, params={"VREF": VREF_CMP, "TPD": 2e-6},
           spec="nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): UV_WARN_N is low when the bus is below 27 V; low also if V3V3 is missing (fail-safe)")
-    s.section("5  Park solenoid driver with economiser (current chopper)")
-    s.add("NMOS_LL", "Q1", "solenoid FET", {"G": "SOL_G", "D": "SOL_N", "S": "SOL_S"}, spec="N-MOSFET 30 V or more, logic level, Rds(on) <= 100 mohm at 4.5 V and about 150 mohm at 3.3 V, 3 A, SOT-223 (the small-signal NMOS_SS model of v1 passes only 0.14 A at 3.3 V gate: wrong class)")
-    s.add("R_PWR", "RS2", "0R5 1W", {"1": "SOL_S", "2": "GND"}, spec="current sense resistor 0.5 ohm 1 W 1 %, 2512; 0.5 W at 1 A pull-in for about 100 ms, 0.03 W at the 0.25 A hold")
-    s.add("D_SCHOTTKY", "D2", "flyback", {"K": "V12", "A": "SOL_N"}, spec="Schottky diode 40 V, 3 A, flyback for the park solenoid")
-    s.add("R", "R30", "100R", {"1": "SOL_GD", "2": "SOL_G"}, spec="gate resistor")
-    s.add("R", "R31", "100k", {"1": "SOL_G", "2": "GND"}, spec="gate pull-down")
-    s.add("R", "R32", "10k", {"1": "EN_SOL", "2": "SOL_GD"}, spec="comparator output pull-up taken from EN_SOL: no EN_SOL, no gate drive")
-    s.add("R", "R33", "1k", {"1": "SOL_S", "2": "SOL_SNS"}, spec="sense filter 1 k, 100 pF: 0.1 us")
-    s.add("C", "C21", "100p", {"1": "SOL_SNS", "2": "GND"})
-    s.add("R", "R34", "255k", {"1": "EN_SOL", "2": "SOL_REF"}, spec="hold reference divider top 255 k: reference 0.1245 V = 0.25 A x 0.5 ohm at EN_SOL = 3.3 V [calc]")
-    s.add("R", "R35", "10k", {"1": "SOL_REF", "2": "GND"}, spec="hold reference divider bottom 10 k")
-    s.add("C", "C22", "3u3 10V", {"1": "EN_SOL", "2": "SOL_REF"}, spec="pull-in boost: couples the EN_SOL edge to the reference, decay 32 ms [calc]")
-    s.add("D_SCHOTTKY", "D3", "ref clamp", {"K": "SOL_REF", "A": "GND"}, spec="Schottky 30 V small signal: clamps the reference when EN_SOL falls")
-    s.add("R", "R36", "1M", {"1": "SOL_GD", "2": "SOL_REF"}, spec="chopper hysteresis 1 M: about 31 mV on the reference = 0.06 A band")
-    s.add("COMP2", "U8", "chopper", {"INP1": "SOL_REF", "INN1": "SOL_SNS", "OUT1": "SOL_GD", "INP2": "V3V3", "INN2": "GND", "VCC": "V3V3", "GND": "GND"},
-          nc=("OUT2",), params={"TPD": 100e-9}, spec="dual comparator, open-drain outputs, 3.3 V (class only); the second half is tied off")
-    s.add("C", "C23", "100n", {"1": "V3V3", "2": "GND"}, spec="comparator bypass")
-    s.section("6  Connectors")
+    s.section("5  Connectors")
     s.add("CONN2", "J2", "SERVO 1", {"1": "SERVO1_P", "2": "GND"}, spec="2-pin power, 22 AWG, 3 A")
     s.add("CONN2", "J3", "SERVO 2", {"1": "SERVO2_P", "2": "GND"}, spec="2-pin power, 22 AWG, 3 A")
-    s.add("CONN2", "J4", "SOLENOID", {"1": "V12", "2": "SOL_N"}, spec="2-pin power, 22 AWG, 3 A")
     s.add("CONN2", "J5", "PARK SERVO B", {"1": "LOCKB_P", "2": "GND"}, spec="2-pin power, 22 AWG, 2 A")
-    s.add("CONN14", "J6", "AVIONICS", {"1": "V5", "2": "V3V3", "3": "GND", "4": "EN_S1", "5": "EN_S2", "6": "EN_SOL", "7": "EN_LOCKB",
+    s.add("CONN14", "J6", "AVIONICS", {"1": "V5", "2": "V3V3", "3": "GND", "4": "EN_S1", "5": "EN_S2", "6": "GND", "7": "EN_LOCKB",
                                        "8": "FLT_S1", "9": "FLT_S2", "10": "FLT_LOCKB", "11": "ADC_IIN", "12": "V12_S", "13": "V5_S", "14": "GND"},
-          spec="to the avionics board: 5 V and 3.3 V out, enables in (J6.6 EN_SOL is now a LEVEL: high = pull-in then hold), faults out, input current and rail sense out")
+          spec="to the avionics board: 5 V and 3.3 V out, enables in (J6.6 was EN_SOL: the A solenoid is gone in body3, the pin is now ground), faults out, input current and rail sense out")
     s.add("CONN6", "J8", "RING CTRL", {"1": "EN_RING_A", "2": "EN_RING_B", "3": "FLT_RING_A", "4": "FLT_RING_B", "5": "UV_WARN_N", "6": "GND"},
           spec="to the avionics board: ring feed enables in, ring feed faults out, under-voltage warning out (low = warning), ground")
     s.add("CONN2", "J9", "RING A", {"1": "RING_A", "2": "GND"}, spec="2-pin power, 18 AWG, 10 A: to the brush carrier of rotor A (three V+ rings in parallel) and its ground rings")

@@ -6,16 +6,11 @@ C13,1,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (
 "C14,C15",2,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
 "C16,C17",2,10u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 10 uF 25 V on the servo supply,CAP_ESR
 C20,1,2u2 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"filter on the warning input: 4.7 kohm x 2.2 uF = about 10 ms, so that 1 ms current spikes do not raise the warning",element C
-C21,1,100p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
-C22,1,3u3 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"pull-in boost: couples the EN_SOL edge to the reference, decay 32 ms [calc]",element C
-C23,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,comparator bypass,element C
 "C3,C4",2,10u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating]),CAP_ESR
 "C5,C9",2,100n 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
 "C6,C7",2,47u 25V X5R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 47 uF 25 V 1210, about 28 uF at 12 V bias [assumed derating]",CAP_ESR
 C8,1,10u 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
 D1,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW class",D_TVS36
-D2,1,flyback,Diode_SMD:D_SMA,Device:D_Schottky,,,,no,"Schottky diode 40 V, 3 A, flyback for the park solenoid",D_SCHOTTKY
-D3,1,ref clamp,Diode_SMD:D_SMA,Device:D_Schottky,,,,no,Schottky 30 V small signal: clamps the reference when EN_SOL falls,D_SCHOTTKY
 D4,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW class, at the ring feed",D_TVS36
 F1,1,5A,Fuse:Fuse_1812_4532Metric,Device:Fuse,,,,no,"fuse 5 A, 58 V DC or more, fast acting, SMD (class value [assumed])",FUSE
 F2,1,15A,Fuse:Fuse_1812_4532Metric,Device:Fuse,,,,no,"fuse 15 A, 58 V DC or more, fast acting, SMD or strap (class value [assumed]); feeds both ring switches, not behind F1",FUSE
@@ -23,15 +18,13 @@ J1,1,BUS IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generi
 J10,1,RING B,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 18 AWG, 10 A: to the brush carrier of rotor B",none (connector or test point)
 J2,1,SERVO 1,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 22 AWG, 3 A",none (connector or test point)
 J3,1,SERVO 2,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 22 AWG, 3 A",none (connector or test point)
-J4,1,SOLENOID,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 22 AWG, 3 A",none (connector or test point)
 J5,1,PARK SERVO B,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 22 AWG, 2 A",none (connector or test point)
-J6,1,AVIONICS,Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical,Connector_Generic:Conn_01x14,,,,no,"to the avionics board: 5 V and 3.3 V out, enables in (J6.6 EN_SOL is now a LEVEL: high = pull-in then hold), faults out, input current and rail sense out",none (connector or test point)
+J6,1,AVIONICS,Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical,Connector_Generic:Conn_01x14,,,,no,"to the avionics board: 5 V and 3.3 V out, enables in (J6.6 was EN_SOL: the A solenoid is gone in body3, the pin is now ground), faults out, input current and rail sense out",none (connector or test point)
 J7,1,12V AUX,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"12 V auxiliary output, 22 AWG",none (connector or test point)
 J8,1,RING CTRL,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,"to the avionics board: ring feed enables in, ring feed faults out, under-voltage warning out (low = warning), ground",none (connector or test point)
 J9,1,RING A,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"2-pin power, 18 AWG, 10 A: to the brush carrier of rotor A (three V+ rings in parallel) and its ground rings",none (connector or test point)
 L1,1,10u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 10 uH, saturation >= 9 A, DCR <= 12 mohm",element L
 L2,1,4u7,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 4.7 uH, saturation >= 4.5 A",element L
-Q1,1,solenoid FET,Package_TO_SOT_SMD:SOT-223,Device:Q_NMOS_GDS,,,,no,"N-MOSFET 30 V or more, logic level, Rds(on) <= 100 mohm at 4.5 V and about 150 mohm at 3.3 V, 3 A, SOT-223 (the small-signal NMOS_SS model of v1 passes only 0.14 A at 3.3 V gate: wrong class)",NMOS_LL30
 R1,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top: turn-on at 21 V,element R
 R10,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,5 V divider top 1 %,element R
 R11,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,5 V divider bottom 1 %,element R
@@ -44,13 +37,6 @@ R22,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"UV warning divider top
 R23,1,4k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"UV warning divider bottom 4.7 k (ideal 4.71 k): thresholds 28.04 V rising, 27.04 V falling [calc, comparator reference 1.242 V assumed]",element R
 R24,1,330k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,UV warning hysteresis 330 k (ideal 330.0 k),element R
 R3,1,133k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable hysteresis, turn-off at about 13 V (see ESC board note)",element R
-R30,1,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,gate resistor,element R
-R31,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,gate pull-down,element R
-R32,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"comparator output pull-up taken from EN_SOL: no EN_SOL, no gate drive",element R
-R33,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"sense filter 1 k, 100 pF: 0.1 us",element R
-R34,1,255k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,hold reference divider top 255 k: reference 0.1245 V = 0.25 A x 0.5 ohm at EN_SOL = 3.3 V [calc],element R
-R35,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,hold reference divider bottom 10 k,element R
-R36,1,1M,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,chopper hysteresis 1 M: about 31 mV on the reference = 0.06 A band,element R
 R4,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback top 1 %,element R
 R5,1,7k15,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 % (gain 14.99 = DIV),element R
 R6,1,52k3,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"feedback top 1 % (gain 1 + 52.3k/10k = 6.23, close to DIV 6.25)",element R
@@ -58,20 +44,18 @@ R7,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 %,eleme
 R8,1,30k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider top 1 %,element R
 R9,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider bottom 1 %,element R
 RS1,1,5m 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"input current shunt 5 mohm 1 W 1 %, 2512",element R
-RS2,1,0R5 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"current sense resistor 0.5 ohm 1 W 1 %, 2512; 0.5 W at 1 A pull-in for about 100 ms, 0.03 W at the 0.25 A hold",element R
 TP1,1,VBUS,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP2,1,V12,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP3,1,V5,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP4,1,V3V3,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP5,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 U1,1,CSA x20,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:CURRENT_SENSE_AMP,Texas Instruments,INA240A1,[recall],no,"bidirectional current-sense amplifier gain 20 V/V, common-mode range >= 36 V, 3.3 V supply, reference at Vcc/2",CSA
-U10,1,ring feed A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,,,,no,"hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part",EFUSE_DV
-U11,1,ring feed B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,,,,no,"hot-swap eFuse rated 40 V or more, current limit set to 10 A, output slew set to about 3 V/ms (inrush into the 242 uF rotor bank 0.7 A), reverse-current blocking, latching on overload, enable, fault output; a class such as TPS2663 [recall]. The slew control is an external capacitor on the real part",EFUSE_DV
+U10,1,ring feed A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,Texas Instruments,TPS2663 family,"[web search result: 4.5 to 60 V, 31 mohm, 0.6 to 6 A, https://www.ti.com/product/TPS2663]",no,"hot-swap eFuse 60 V class, current limit set to 5.5 A (v2: 10 A; 1.83 A per V+ ring of the three, the ring rating), output slew about 3 V/ms (dVdT capacitor), reverse-current blocking with the part's external N-FET, latching on overload, enable, fault output. Datasheet not read (ti.com not reachable)",EFUSE_DV
+U11,1,ring feed B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,Texas Instruments,TPS2663 family,"[web search result: 4.5 to 60 V, 31 mohm, 0.6 to 6 A, https://www.ti.com/product/TPS2663]",no,"hot-swap eFuse 60 V class, current limit set to 5.5 A (v2: 10 A; 1.83 A per V+ ring of the three, the ring rating), output slew about 3 V/ms (dVdT capacitor), reverse-current blocking with the part's external N-FET, latching on overload, enable, fault output. Datasheet not read (ti.com not reachable)",EFUSE_DV
 U2,1,12V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Analog Devices,LT8640S,[recall],no,"synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz",BUCKIC_AVG
 U3,1,5V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Texas Instruments,TPS54560B,[recall],no,"synchronous or Schottky buck, 15 V input or more, 3 A or more, 5 V adjustable (a smaller part than this is allowed)",BUCKIC_AVG
 U4,1,LDO 3V3,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:LDO,,,,no,"LDO 3.3 V, 500 mA or more, input 5 V, dropout < 0.3 V, SOT-223 (0.8 W worst case)",LDO
 U5,1,eFuse servo 1,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V",EFUSE
 U6,1,eFuse servo 2,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable current limit set to 3.0 A (STS3215 stall 2.7 A), latch-off or auto-retry, enable input, fault output, 5 V to 20 V",EFUSE
 U7,1,eFuse lock B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 5 V, current limit 1.5 A, enable input, fault output",EFUSE
-U8,1,chopper,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:COMP2,,,,no,"dual comparator, open-drain outputs, 3.3 V (class only); the second half is tied off",COMP2_OD
 U9,1,UV warning,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:COMPREF,,,,no,"nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): UV_WARN_N is low when the bus is below 27 V; low also if V3V3 is missing (fail-safe)",COMPREF_PP

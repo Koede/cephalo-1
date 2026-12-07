@@ -41,8 +41,17 @@ SITE_OFF = 0.5          # mm, cord sites sit this far along the tangent from the
 DRUM_FAC = 0.998
 JAW_SOLREF = 0.0006      # s, contact time constant of bolt against jaw.  rev 5 used 0.002 (0.5 mm of give under 27 N); a steel pin in a steel insert is far stiffer.  dt 0.2 ms allows >= 0.0004.
 SECOND_JAW = True       # propeller bore = two jaw faces (physics change)
-SLOT_HALF = 0.15
-SLOT_SOLREF = 0.0006    # s, time constant of the slot limit
+SLOT_HALF = 0.01      # rev 6.1: 0.02 mm total = design value of the cone seat with the Belleville stack [calc].  Stage 6 had 0.15 (0.3 mm total, as printed); python3 build_phys.py slot 0.3 gives it back
+# rev 6.1: the connect equality that closes the crank-rocker loop.  Stage 6 used solimp 0.99 0.999 0.0005.  The solver regularises a soft constraint with (1 - d) / d times the inverse mass
+# of the two bodies it joins, estimated from body_invweight0 (MuJoCo).  With the slot slide the site 'cp' sits on the 1 g body 'cslot' 50 mm from the coupler hinge, so the loop closure became
+# 685 times softer than in the rigid-coupler model (R 4.6 against 0.0067): 0.19 mm of stretch at 262 N, which the leg end turns into 1.7 deg.  That was the 0.3 mm 'offset that does not shrink with the play'.
+# The default now is the stiffest impedance the solver allows (0.9999); the slot play and any elasticity are explicit joints (SLOT_HALF, STRETCH_K).  REV61_CONNECT_OLD=1 gives the stage 6 values.
+CONNECT_SOLREF = "0.0004 1"
+CONNECT_SOLIMP = "0.99 0.999 0.0005" if os.environ.get("REV61_CONNECT_OLD") else "0.9999 0.9999 0.0005"
+STRETCH_K = float(os.environ.get("REV61_STRETCH_K", "0"))    # N/m, axial stiffness of the coupler chain as a slide in series with the slot (0 = no extra joint = rigid links); [assumed] values in coupler/README
+STRETCH_ARM = 0.3       # kg, armature of that slide (same reason as SLOT_ARM)
+SLOT_SOLREF = float(os.environ.get("REV61_SLOT_SOLREF", "0.0004"))    # s, time constant of the slot limit (stage 6: 0.0006).  0.0004 is 2 time steps, the shortest the solver accepts
+SLOT_IMPLIMIT = "0.95 0.99 0.0002" if os.environ.get("REV61_CONNECT_OLD") else "0.9999 0.9999 0.0002"      # rev 6.1: the stiffest limit impedance.  Stage 6 (0.95 0.99): the limit gave 0.019 mm at 290 N (15 kN/mm), as much as the play being studied
 SLOT_ARM = 0.3         # kg, armature of the slot slide: the constraint stiffness of MuJoCo scales with the effective mass of the DOF, a 0.1 g slider would yield at 280 N/m (S2 first run, crank ran 50 deg past a blocked hinge)        # mm, half of the lost motion of the coupler pin in its slot (physics change, see cephalo0-physics.md)
 
 import rev6_features as RF
@@ -263,15 +272,21 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
         dx, dz = (P0 - Q0)
         d3 = RTl @ np.array([dx, 0.0, dz])
         w(f'          <geom type="capsule" fromto="0 0 0 {v3(d3)}" size="0.0025" rgba="0.2 0.7 0.5 1"/>')
+        ln = math.hypot(dx, dz); ua = RTl @ np.array([dx / ln, 0.0, dz / ln])
+        stretch = STRETCH_K > 0
+        if stretch:                                   # rev 6.1: elasticity of the coupler chain (plate, pins, lugs) as a spring slide in series with the play
+            w(f'          <body name="cstretch" pos="{v3(d3)}">')
+            w(f'            <joint name="cstretch" type="slide" axis="{ua[0]:.7g} {ua[1]:.7g} {ua[2]:.7g}" range="-0.004 0.004" limited="true" stiffness="{STRETCH_K:.6g}" springref="0" damping="0.5" armature="{STRETCH_ARM}"/>')
+            w('            <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9"/>')
         if slot:
-            ln = math.hypot(dx, dz); ua = RTl @ np.array([dx / ln, 0.0, dz / ln])
-            w(f'          <body name="cslot" pos="{v3(d3)}">')
-            w(f'            <joint name="cslot" type="slide" axis="{ua[0]:.7g} {ua[1]:.7g} {ua[2]:.7g}" range="{-SLOT_HALF * M:.9f} {SLOT_HALF * M:.9f}" limited="true" solreflimit="{SLOT_SOLREF} 1" solimplimit="0.95 0.99 0.0002" damping="0.02" armature="{SLOT_ARM}" frictionloss="0.3"/>')
+            w(f'          <body name="cslot" pos="{"0 0 0" if stretch else v3(d3)}">')
+            w(f'            <joint name="cslot" type="slide" axis="{ua[0]:.7g} {ua[1]:.7g} {ua[2]:.7g}" range="{-SLOT_HALF * M:.9f} {SLOT_HALF * M:.9f}" limited="true" solreflimit="{SLOT_SOLREF} 1" solimplimit="{SLOT_IMPLIMIT}" damping="0.02" armature="{SLOT_ARM}" frictionloss="0.3"/>')
             w('            <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9"/>')
             w('            <site name="cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1"/>')
             w('          </body>')
         else:
-            w(f'          <site name="cp" pos="{v3(d3)}" size="0.0015" rgba="0 1 0 1"/>')
+            w(f'          <site name="cp" pos="{"0 0 0" if stretch else v3(d3)}" size="0.0015" rgba="0 1 0 1"/>')
+        if stretch: w('          </body>')
         w('        </body>')
         w('      </body>')
 
@@ -333,7 +348,7 @@ def build(g, mode, spin=False, stance=False, linkage=None, name=None, j3_stop=Tr
 
     if use_lk:
         w('  <equality>')
-        w('    <connect name="coupler_pin" site1="cp" site2="lp" solref="0.0004 1" solimp="0.99 0.999 0.0005"/>')
+        w(f'    <connect name="coupler_pin" site1="cp" site2="lp" solref="{CONNECT_SOLREF}" solimp="{CONNECT_SOLIMP}"/>')
         w('  </equality>')
 
     path = [("site", "anchor"), ("site", "guide")]

@@ -6,7 +6,7 @@ import numpy as np, trimesh
 import arms_common as AC, arms_cad as CD, mjcf_gen as G, arms_linkage as LK
 import rev6_features as RF
 
-SIM = json.load(open(os.path.join(HERE, "sim_results.json")))
+SIM = json.load(open(os.path.join(HERE, "sim_results.json"))) if os.path.exists(os.path.join(HERE, "sim_results.json")) else {}      # rev 6.1: SIM is not used below; arms_sim.py (straight axes) is not run for rev 6
 LOADS = json.load(open(os.path.join(HERE, "loads.json")))
 ARM_GROUP = {0: "A", 1: "B", 2: "A", 3: "B"}
 MOUNT = {"A": "cap shell wall (pocket, polar angle 25 to 63.8 deg from the bottom pole, all parts below z = -32.8)", "B": "band shell wall (pocket, polar angle 63.8 to 86.6 deg from the bottom pole, all parts below z = +6.0)"}

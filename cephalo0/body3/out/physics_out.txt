@@ -1,0 +1,74 @@
+T0  fragment against the CAD parts list
+PASS  T0 total mass of the MJCF equals the parts list (real rev 6.1 arm lumps) + ballast  MJCF 5164.1 g, list 5164.1 g
+PASS  T0 centre of mass of the MJCF equals the CAD list  MJCF [ -0.62  -0.62 -30.25] mm, list [ -0.62  -0.62 -30.26] mm
+PASS  T0 the four rev 6.1 arms are bodies of the rotors with the CAD lump masses (A 417.5 g incl. ballast half, B 345.2 g; the rev 5 definition 357.7 / 345.7 g includes the 3 g cam and housing placeholder that body2 draws as rotor parts)  arm masses [417.5 345.2 417.5 345.2] g
+PASS  T0 rotor spin inertias from the CAD  I_A 0.00234, I_B 0.00539 kg m2 (rotor bodies only; the arm bodies add 0.00768 / 0.00392 about their own centres; totals about the mast in the mass loop: I_A 0.02961, I_B 0.02525)
+T1  spin-up against aerodynamic torque, reaction on the free fixed body (gravity off)
+PASS  T1 rotor A reaches its hover speed (FOC loop, 8S)  185.4 rad/s vs 185.4 (0.00 % error); ramp 5 s
+PASS  T1 rotor B reaches its hover speed  217.4 rad/s vs 217.4 (0.00 % error)
+PASS  T1 motor torque at hover equals the aerodynamic torque (both rotors)  A 2.867, B 2.874 N m vs aero 2.827 N m; Iq 36.4 / -36.5 A pk (limit 50)
+PASS  T1 the 8S bus has the voltage: duty below 0.9 at hover  needed Vq 11.3 / 12.9 V of 17.1 V
+PASS  T1 current stays under the 50 A peak during the ramp  peak 50.0 A
+PASS  T1 free fixed body: yaw rate stays small through the spin-up with the ballast (net spin momentum ~ 0)  max |yaw rate| 0.032 rad/s, at hover 0.0000 rad/s; I_F 0.00815 kg m2
+PASS  T1 without the ballast the spin-up yaw transient of the free body is larger (shows what the ballast is for)  max yaw rate 2.648 rad/s without, 0.032 with the ballast (24.0 g on rotor A); at hover both end near zero because the air gives yaw damping (net aero torque is zero only at zero yaw rate)
+PASS  T1 reaction on the free fixed body: yaw rate change over 0.8 s equals minus the motor torque impulse over I_F (within 10 %)  measured -2.775 rad/s, predicted -3.103 rad/s (motor torque impulse 0.0253 N m s after a 3 % speed step on rotor A)
+PASS  T1 total angular momentum about z stays near zero (equal trimmed aero torques)  max |L_z| 0.000 N m s (rotor A alone 5.49 N m s)
+T2  steering cross-slide: crank, yoke contact, CG shift
+PASS  T2 slide travel follows 40 mm sin(crank angle) through the yoke contacts at 9 corners (error below 0.3 mm)  worst error 0.100 mm; corners reach +-30.1 / 29.9 mm
+PASS  T2 CG shift equals the CAD mass prediction (error below 0.05 mm)  worst error 0.0212 mm; shift at the corners up to 5.35 / 5.36 mm in world x / y
+PASS  T2 yoke contact penetration stays below 0.1 mm  max 0.059 mm
+PASS  T2 servo torque stays under the STS3215 stall torque (2.94 N m at 12 V)  peak 2.94 N m during corner moves
+PASS  T2 full 60 mm traverse in under 0.6 s (servo speed 4.7 rad/s)  0.399 s for the slide to reach 95 % of +30 mm
+PASS  T2 unpowered hold: with a 0.10 N m breakaway torque at each servo shaft the carriage holds at 20 deg tilt (0.34 g)  load torque on the crank at 20 deg tilt is 0.093 N m (X'); drift with 0.10 N m breakaway 0.15 mm; the STS3215 breakaway torque is NOT known: unproven
+T3  v3 park: rotor B (pin on the fixed body into the flange bush, r 33 mm) and rotor A (two seam pins on rotor B into lugs on rotor A, r 121 mm, B held by its own pin)
+PASS  T3 rotor B caught from offsets of -5.0 to +5.0 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg  worst excursion 0.3025 deg, worst final 0.0413 deg (0.792 mm at R = 150; clearance 1.5 mm)
+PASS  T3 rotor B pin is engaged at the end of every trial  pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = engaged, tip in the bush)
+PASS  T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin pressed on the surface, torque cut 0.15 deg early: ends in the bush within 0.573 deg  final [0.0825, 0.211, 0.1806, 0.1482] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s; pin q [-0.5, -0.5, -0.5, -0.5] mm
+PASS  T3 rotor A caught from offsets of -3.0 to +3.0 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg  worst excursion 0.3200 deg, worst final 0.1037 deg (0.838 mm at R = 150; clearance 1.5 mm); B itself moved at most 0.3163 deg
+PASS  T3 rotor A pin is engaged at the end of every trial  pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = engaged, tip in the bush)
+PASS  T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 3 deg out with the pin pressed on the surface, torque cut 0.15 deg early: ends in the bush within 0.573 deg  final [0.1308, 0.199, 0.1492, 0.1022] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s; pin q [-0.5, -0.5, -0.5, -0.5] mm
+T4  motor-off coast catch (pin pressed on the surface, rotor released), and the sequence that works
+    pin strength (O6 17-4PH H1025 yield 1000 MPa [recall], cantilever lever B 8.1 mm, seam 16.0 mm [CAD]): B 2610 N, seam 1325 N per pin
+    rotor B:
+      released (ESC off, high impedance):   0.3 rad/s -> final   +0.052 deg, peak pin force     36.9 N: CAUGHT
+      released (ESC off, high impedance):   1.0 rad/s -> final   +0.115 deg, peak pin force    176.8 N: CAUGHT
+      released (ESC off, high impedance):   2.0 rad/s -> final   -0.115 deg, peak pin force    672.1 N: CAUGHT
+      released (ESC off, high impedance):   4.0 rad/s -> final   +0.201 deg, peak pin force   2136.0 N: CAUGHT
+      released (ESC off, high impedance):   8.0 rad/s -> final   -0.041 deg, peak pin force   4376.5 N: position ok but pin overloaded
+      released (ESC off, high impedance):  16.0 rad/s -> final   -0.179 deg, peak pin force   8609.5 N: position ok but pin overloaded
+      released (ESC off, high impedance):  40.0 rad/s -> final   +0.145 deg, peak pin force  20557.9 N: position ok but pin overloaded
+      windings shorted (dynamic brake, ESC low side on):   0.3 rad/s -> final   +0.037 deg, peak pin force     34.1 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   1.0 rad/s -> final   -0.124 deg, peak pin force    168.4 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   2.0 rad/s -> final   +0.162 deg, peak pin force    653.2 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   4.0 rad/s -> final   -0.217 deg, peak pin force   2110.8 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   8.0 rad/s -> final   -0.040 deg, peak pin force   4356.6 N: position ok but pin overloaded
+      windings shorted (dynamic brake, ESC low side on):  16.0 rad/s -> final   +0.212 deg, peak pin force   8497.3 N: position ok but pin overloaded
+      windings shorted (dynamic brake, ESC low side on):  40.0 rad/s -> final   -0.054 deg, peak pin force  20600.6 N: position ok but pin overloaded
+      with a factor 1.5 on the pin yield load (1740 N): caught up to 2.0 rad/s released; body2 caps were A 4 / B 2 rad/s
+PASS  T4 rotor B: a rotor coasting with the motor released is caught by the pin only up to 4.0 rad/s (38 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 217 rad/s  caught at 4.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (2610 N) or the lead-in kicking the pin out
+    rotor A:
+      released (ESC off, high impedance):   0.3 rad/s -> final   -2.523 deg, peak pin force      3.5 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      released (ESC off, high impedance):   1.0 rad/s -> final   -0.119 deg, peak pin force    176.9 N: CAUGHT
+      released (ESC off, high impedance):   2.0 rad/s -> final   -0.197 deg, peak pin force    261.7 N: CAUGHT
+      released (ESC off, high impedance):   4.0 rad/s -> final   +0.218 deg, peak pin force    489.4 N: CAUGHT
+      released (ESC off, high impedance):   8.0 rad/s -> final   -0.168 deg, peak pin force    902.9 N: CAUGHT
+      released (ESC off, high impedance):  16.0 rad/s -> final  +98.397 deg, peak pin force   1851.2 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      released (ESC off, high impedance):  40.0 rad/s -> final +140.159 deg, peak pin force   4785.2 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      windings shorted (dynamic brake, ESC low side on):   0.3 rad/s -> final   -2.587 deg, peak pin force      3.5 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      windings shorted (dynamic brake, ESC low side on):   1.0 rad/s -> final   +0.054 deg, peak pin force    175.7 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   2.0 rad/s -> final   +0.196 deg, peak pin force    244.5 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   4.0 rad/s -> final   -0.142 deg, peak pin force    370.2 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):   8.0 rad/s -> final   +0.233 deg, peak pin force    889.9 N: CAUGHT
+      windings shorted (dynamic brake, ESC low side on):  16.0 rad/s -> final +154.221 deg, peak pin force    503.7 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      windings shorted (dynamic brake, ESC low side on):  40.0 rad/s -> final  +70.021 deg, peak pin force   3348.2 N: NOT caught (rotor passes the bush, or the pin is kicked out)
+      with a factor 1.5 on the pin yield load (884 N): caught up to 4.0 rad/s released; body2 caps were A 4 / B 2 rad/s
+PASS  T4 rotor A: a rotor coasting with the motor released is caught by the pin only up to 8.0 rad/s (76 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 185 rad/s  caught at 8.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (1325 N) or the lead-in kicking the pin out
+    rotor A coasting from hover with the motor off: reaches the catchable speed 8.0 rad/s after 35 s and stops after 78 s (aero 8.22e-05 N m s2/rad2 and 0.004 N m friction) [sim model values]
+    rotor B coasting from hover with the motor off: reaches the catchable speed 4.0 rad/s after 56 s and stops after 78 s (aero 5.98e-05 N m s2/rad2 and 0.004 N m friction) [sim model values]
+    rotor A active braking at the 50 A limit (3.94 N m): 1.4 s from hover to rest, 509 J returned to the pack (about 141 mWh)
+    rotor B active braking at the 50 A limit (3.94 N m): 1.4 s from hover to rest, 597 J returned to the pack (about 166 mWh)
+    SEQUENCE the firmware needs: (1) ESC regenerative brake with the ESC alive down to about 0.5 rad/s, (2) creep at 0.1 to 0.3 rad/s toward the index, B first: pin B down and pressed 5 N, (3) cut the torque 0.15 deg before the index, the pin drops in, (4) then A: creep to the seam index, seam pins pressed on the lugs, cut 0.15 deg early, pins drop in, (5) release the motors, (6) pins hold by detent with the power off
+
+27 PASS, 0 FAIL  (41 s)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+27 PASS, 0 FAIL  (41 s)
