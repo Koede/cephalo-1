@@ -27,6 +27,8 @@ _p(PartDef("FUSE", "F", "Device:Fuse", {"1": "1", "2": "2"}, "X", spice_model="F
            default_params={"RF": 2e-3, "IR": 30.0, "I2T": 300.0}))
 _p(PartDef("D_SCHOTTKY", "D", "Device:D_Schottky", {"K": "1", "A": "2"}, "D", spice_model="D_SCHOTTKY", spice_order=("A", "K"),
            libs=("devices.lib",), footprint="Diode_SMD:D_SMA", description="Schottky diode"))
+_p(PartDef("D_SCHOTTKY_HU", "D", "Device:D_Schottky", {"K": "1", "A": "2"}, "D", spice_model="D_SCHOTTKY_HU", spice_order=("A", "K"),
+           libs=("devices.lib",), footprint="Diode_SMD:D_SMA", description="Schottky diode, hold-up path model without junction capacitance and transit time (see devices.lib)"))
 _p(PartDef("D_FAST", "D", "Device:D", {"K": "1", "A": "2"}, "D", spice_model="D_FAST", spice_order=("A", "K"),
            libs=("devices.lib",), footprint="Diode_SMD:D_SOD-123", description="fast switching diode"))
 _p(PartDef("D_ZENER12", "D", "Device:D_Zener", {"K": "1", "A": "2"}, "D", spice_model="D_ZENER12", spice_order=("A", "K"),

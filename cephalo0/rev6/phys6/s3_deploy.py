@@ -69,6 +69,8 @@ def deploy(R, verbose=True, hook=None):
         R.ev(f"arm {k}: L2 extended ({ok2}) in {t2:.2f} s, bolt x {xb:.3f} mm, in jaw {R.sens['lock'][f'a{k}.L2']['in_jaw']}")
         R.advance(0.4, dict(servo={f"a{k}.crank": dict(enable=False)}))
         res["A_swing"][k] = dict(q2_deg=q2, t_swing_s=t, crank_torque_peak_Nm=crank_peak, winch_force_peak_N=winch_peak, bolt_x_mm=xb)
+    if os.environ.get("REV61_B_CRANK_OFF"):          # rev 6.1: switch the B body-hinge crank servos off before the spin (the A crank is off after its swing); see changes_for_others.md A1.4
+        R.advance(0.2, dict(servo={f"a{k}.crank": dict(enable=False) for k in (1, 3)}))
     # ---------------- B arms: L1 out (L0 / L0n stay in)
     for k in (1, 3):
         ok, t = R.selector(k, 90.0)

@@ -1,0 +1,740 @@
+{
+ "park_chain": {
+  "body2 match-drilled flat pin (reference)": {
+   "A": {
+    "play_deg": 0.26043536142310153,
+    "notch_pos_deg": 0.13021768071155077,
+    "pin_pos_deg": 0.13021768071155077,
+    "worst": 0.5208707228462031,
+    "rss": 0.3189668732319585
+   },
+   "B": {
+    "play_deg": 0.16851699856788918,
+    "notch_pos_deg": 0.08425849928394459,
+    "pin_pos_deg": 0.08425849928394459,
+    "worst": 0.33703399713577836,
+    "rss": 0.20639032973832602
+   },
+   "relative": {
+    "worst": 0.8579047199819814,
+    "rss": 0.37991687831533255
+   }
+  },
+  "v3 tapered pin and bush (design of record)": {
+   "A": {
+    "worst": 0.405910871389743,
+    "rss": 0.1471084480626412
+   },
+   "B": {
+    "worst": 0.29074056711597146,
+    "rss": 0.1393059553966235
+   },
+   "relative": {
+    "worst": 0.11517030427377155,
+    "rss": 0.04727310316060024
+   },
+   "terms_B": {
+    "land play (bore 6.014 on land O6: radial 0.007)": 0.012153650199744735,
+    "bush position in flange / lug": 0.08681178714103382,
+    "pin axis position on the bracket": 0.08681178714103382,
+    "bush concentricity to its seat": 0.03472471485641353,
+    "guide tilt (play 0.02 mm over 5.5 mm of guide, lever 8.1 mm)": 0.05114003460671811,
+    "shell slot position to the bush (jig, +-0.05 mm at R 150)": 0.019098593171027443
+   },
+   "terms_seam": {
+    "land play (bore 6.014 on land O6: radial 0.007)": 0.003314631872657655,
+    "bush position in flange / lug": 0.023675941947554683,
+    "pin axis position on the bracket": 0.023675941947554683,
+    "bush concentricity to its seat": 0.009470376779021872,
+    "guide tilt (play 0.02 mm over 9.0 mm of guide, lever 16.0 mm)": 0.016836225384927773,
+    "shell slot position to the bush (jig, +-0.05 mm at R 150)": 0.019098593171027443,
+    "second shell slot position to the lug (jig, +-0.05 mm at R 150)": 0.019098593171027443
+   }
+  }
+ },
+ "capture_deg": {
+  "A": 1.2311489812728433,
+  "B": 4.514212931333759,
+  "seam_lug_half_width_deg": 3.7881507116087487
+ },
+ "coast_after_cut_deg": {
+  "A": 3.8173199933725472,
+  "B": 3.2551686977279193
+ },
+ "encoder_deg_per_count": 0.02197265625,
+ "bearings": [
+  {
+   "rotor": "A",
+   "Iz": 0.02961102332735959,
+   "omega": 185.3998284431978,
+   "H_Nms": 5.4898786449199966,
+   "thrust_N": 21.48920143936563,
+   "rpm": 1770.4379487074584,
+   "v1_7mm_F_rate0.3": 235.28051335371413,
+   "v1_7mm_L10_h_rate0.3": 61377.75929575814,
+   "v1_7mm_s0_rate0.3": 10.159830616408893,
+   "v1_7mm_F_rate1.0": 784.2683778457138,
+   "v1_7mm_L10_h_rate1.0": 1661.9183977997602,
+   "v1_7mm_s0_rate1.0": 3.5533724568187446,
+   "v1_7mm_F_rate2.0": 1568.5367556914275,
+   "v1_7mm_L10_h_rate2.0": 207.78366474069668,
+   "v1_7mm_s0_rate2.0": 1.842144483086162,
+   "v2_F_rate0.3": 124.7699692027272,
+   "v2_L10_h_rate0.3": 408303.1231274872,
+   "v2_s0_rate0.3": 16.23640471958102,
+   "v2_F_rate1.0": 415.89989734242397,
+   "v2_L10_h_rate1.0": 11135.89136769852,
+   "v2_s0_rate1.0": 6.30384670547935,
+   "v2_F_rate2.0": 831.7997946848479,
+   "v2_L10_h_rate2.0": 1393.0315558140558,
+   "v2_s0_rate2.0": 3.36398373029472,
+   "asym_N": 104.05000000000001,
+   "L10_h_asym": 5349087.342587091
+  },
+  {
+   "rotor": "B",
+   "Iz": 0.025250405103648114,
+   "omega": 217.4174482502395,
+   "H_Nms": 5.4898786449199966,
+   "thrust_N": 33.28700734742829,
+   "rpm": 2076.183696207118,
+   "v1_7mm_F_rate0.3": 235.28051335371413,
+   "v1_7mm_L10_h_rate0.3": 52111.24365690619,
+   "v1_7mm_s0_rate0.3": 10.159830616408893,
+   "v1_7mm_F_rate1.0": 784.2683778457138,
+   "v1_7mm_L10_h_rate1.0": 1416.6206632133328,
+   "v1_7mm_s0_rate1.0": 3.5533724568187446,
+   "v1_7mm_F_rate2.0": 1568.5367556914275,
+   "v1_7mm_L10_h_rate2.0": 177.16729767869526,
+   "v1_7mm_s0_rate2.0": 1.842144483086162,
+   "v2_F_rate0.3": 124.7699692027272,
+   "v2_L10_h_rate0.3": 342863.36250168196,
+   "v2_s0_rate0.3": 16.23640471958102,
+   "v2_F_rate1.0": 415.89989734242397,
+   "v2_L10_h_rate1.0": 9482.703030369517,
+   "v2_s0_rate1.0": 6.30384670547935,
+   "v2_F_rate2.0": 831.7997946848479,
+   "v2_L10_h_rate2.0": 1187.4731991504264,
+   "v2_s0_rate2.0": 3.36398373029472,
+   "asym_N": 91.10000000000001,
+   "L10_h_asym": 5995673.982058804
+  }
+ ],
+ "slipring": {
+  "A": {
+   "n_servos": 6,
+   "stall_all_A_12V": 14.8,
+   "stall_one_A_12V": 4.2,
+   "no_load_all_A_12V": 1.191111111111111,
+   "ring_A_all_stalled": 6.666666666666667,
+   "ring_A_one_stalled": 1.891891891891892,
+   "ring_A_idle": 0.5365365365365365,
+   "mass_servos_g": 287.0
+  },
+  "B": {
+   "n_servos": 6,
+   "stall_all_A_12V": 14.8,
+   "stall_one_A_12V": 4.2,
+   "no_load_all_A_12V": 1.191111111111111,
+   "ring_A_all_stalled": 6.666666666666667,
+   "ring_A_one_stalled": 1.891891891891892,
+   "ring_A_idle": 0.5365365365365365,
+   "mass_servos_g": 287.0
+  }
+ },
+ "slipring_plan": {
+  "rings": 8,
+  "plan": "V+ x3, GND x3, data x2",
+  "per_ring_A": 2.0,
+  "surface_speed_m_s": {
+   "A": 4.449595882636747,
+   "B": 5.218018758005748
+  }
+ },
+ "wiring": {
+  "area_mm2": 97.2390470528093,
+  "bore_mm2": 452.3893421169302,
+  "fill_frac": 0.34391277777777773,
+  "power_study_fill": 0.37,
+  "lead_len_mm": {
+   "A": 263.8905,
+   "B": 200.32999999999998
+  }
+ },
+ "thermal": {
+  "P_cu_W": 82.1163165409881,
+  "C1": 85.74719999999999,
+  "C2": 105.9647106924121,
+  "R12": 0.25,
+  "R2a": 4.0,
+  "dT1_end_hover_K": 76.46623344264259,
+  "dT_adiabatic_K": 168.42840677092087,
+  "dT_v1_lump_K": 74.0581989899709,
+  "T_hover_s": 163.89999999999498,
+  "R12_sensitivity": [
+   [
+    0.25,
+    76.46623344264259
+   ],
+   [
+    0.5,
+    84.65156897159807
+   ],
+   [
+    1.0,
+    99.04288253252501
+   ],
+   [
+    2.0,
+    118.58939861948988
+   ],
+   [
+    4.0,
+    137.26243523231167
+   ]
+  ]
+ },
+ "thermal_options": [
+  {
+   "name": "as built (RO80 class, 20 mm stator)",
+   "P_cu_W": 82.1163165409881,
+   "dT1_K": 76.46623344264259,
+   "T_winding_C": 101.46623344264259,
+   "d_mass_g_per_motor": 0.0,
+   "note": "baseline"
+  },
+  {
+   "name": "longer stator on rotor A (+8 mm = 28 mm, the geometry limit)",
+   "P_cu_W": 58.654511814991494,
+   "dT1_K": 56.106373798155026,
+   "T_winding_C": 81.10637379815503,
+   "d_mass_g_per_motor": 56.32,
+   "note": "Km^2 ~ L: copper loss falls with L; limit +8 mm: bell skirt bottom meets rotor A's stator sleeve flange and the pole drum zone"
+  },
+  {
+   "name": "longer stator on rotor B (+4 mm = 24 mm, the geometry limit)",
+   "P_cu_W": 68.43026378415675,
+   "dT1_K": 64.58964865002493,
+   "T_winding_C": 89.58964865002493,
+   "d_mass_g_per_motor": 28.16,
+   "note": "limit +4 mm: B bell skirt bottom is 2.4 mm over rotor A's top collar; the B stator sleeve is already cut 2 mm"
+  },
+  {
+   "name": "same frame, winding KV 160 with a 2:1 second stage (not designed)",
+   "P_cu_W": 32.07668614882348,
+   "dT1_K": 33.042470294634064,
+   "T_winding_C": 58.042470294634064,
+   "d_mass_g_per_motor": 60.0,
+   "note": "R falls as 1/KV^2 at the same current at half the torque per turn; needs the 8S no-load speed 325 rad/s above the 2 x 199 rad/s = 398 rad/s motor speed: it does NOT; needs 12S or KV 105 with 1.5:1"
+  },
+  {
+   "name": "diameter +12 % (RO90 class, not a part number: scaling only)",
+   "P_cu_W": 41.602681516112554,
+   "dT1_K": 41.309009502384846,
+   "T_winding_C": 66.30900950238484,
+   "d_mass_g_per_motor": 90.0,
+   "note": "blocked: the bell skirt corner is 1.3 mm inside the pocket sphere r 78.5 already (checked); a bigger bell hits the arm pockets"
+  }
+ ],
+ "spokes": {
+  "A_N": 14.722654532525674,
+  "A_MPa": 11.718031158540839,
+  "B_N": 8.030538835923094,
+  "B_MPa": 12.157343515494686
+ },
+ "bolt_bending": [
+  {
+   "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+   "e_mm": 4.299999999999997,
+   "sigma_MPa": 936.8974034990597,
+   "tau_MPa": 108.94155854640236
+  },
+  {
+   "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+   "e_mm": 2.5,
+   "sigma_MPa": 544.7077927320119,
+   "tau_MPa": 108.94155854640236
+  },
+  {
+   "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+   "e_mm": 2.5,
+   "sigma_MPa": 278.8903898787901,
+   "tau_MPa": 69.7225974696975
+  }
+ ],
+ "lock_path": {
+  "F_max_N": 1369.0,
+  "skin_stiffness_N_per_mm": 50.33319555755489,
+  "skin_deflection_mm": 24.478874952239448,
+  "bond_shear_MPa": 1.8732192042010536,
+  "strap_stress_MPa": 68.45,
+  "bolt": [
+   {
+    "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+    "e_mm": 4.299999999999997,
+    "sigma_MPa": 936.8974034990597,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+    "e_mm": 2.5,
+    "sigma_MPa": 544.7077927320119,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+    "e_mm": 2.5,
+    "sigma_MPa": 278.8903898787901,
+    "tau_MPa": 69.7225974696975
+   }
+  ]
+ },
+ "mast_slot_13": {
+  "area_frac": 0.8546673525377688,
+  "I_frac": 0.6650396427878597,
+  "sigma_MPa": 36.86583614751878,
+  "couple_Nm": 10.979757289839993
+ },
+ "mast_slot_14": {
+  "area_frac": 0.8408098422497023,
+  "I_frac": 0.6343920398168906,
+  "sigma_MPa": 39.16194940193926,
+  "couple_Nm": 10.979757289839993
+ },
+ "avionics_room": {
+  "rows": [
+   {
+    "z": 85.5,
+    "rho_inner_mm": 121.78337324938903,
+    "side_for_square_mm": 167.98505743371146
+   },
+   {
+    "z": 100.0,
+    "rho_inner_mm": 110.18820263530938,
+    "side_for_square_mm": 151.58700989325007
+   },
+   {
+    "z": 114.0,
+    "rho_inner_mm": 95.63179387630456,
+    "side_for_square_mm": 131.00113920681892
+   },
+   {
+    "z": 125.0,
+    "rho_inner_mm": 80.72446964830431,
+    "side_for_square_mm": 109.91899910488794
+   },
+   {
+    "z": 135.0,
+    "rho_inner_mm": 62.58146690514695,
+    "side_for_square_mm": 84.26091856334253
+   },
+   {
+    "z": 140.0,
+    "rho_inner_mm": 50.4126968134021,
+    "side_for_square_mm": 67.05167886219688
+   },
+   {
+    "z": 144.0,
+    "rho_inner_mm": 37.48919844435197,
+    "side_for_square_mm": 48.775092195379614
+   }
+  ],
+  "z_start": 85.5,
+  "n_boards_possible": 4,
+  "boards_now": 3
+ },
+ "park_pin": {
+  "capacity_N": {
+   "B": 2609.938512213059,
+   "seam": 1325.359400733194
+  },
+  "lever_mm": {
+   "B": 8.125,
+   "seam": 16.0
+  },
+  "loads": [
+   {
+    "case": "ESC creep torque cap (0.47 N m)",
+    "torque_Nm": 0.47,
+    "B_N": 14.24242424242424,
+    "seam_N_each_two_pins": 1.9421487603305785
+   },
+   {
+    "case": "T3 disturbance (0.3 N m, arm contact or wind)",
+    "torque_Nm": 0.3,
+    "B_N": 9.09090909090909,
+    "seam_N_each_two_pins": 1.2396694214876034
+   },
+   {
+    "case": "ESC plant cap while pinned (1.0 N m, repo cx_esc.c park_torque limit)",
+    "torque_Nm": 1.0,
+    "B_N": 30.3030303030303,
+    "seam_N_each_two_pins": 4.132231404958678
+   }
+  ],
+  "T4": {
+   "B": {
+    "rows": [
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 0.3,
+      "final_deg": 0.051938494273628066,
+      "peak_N": 36.89302609952025,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 1.0,
+      "final_deg": 0.11491542579264546,
+      "peak_N": 176.82354104994462,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 2.0,
+      "final_deg": -0.11458336834488136,
+      "peak_N": 672.1000459207842,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 4.0,
+      "final_deg": 0.20148455261681875,
+      "peak_N": 2135.9930555422993,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 8.0,
+      "final_deg": -0.04108917810822277,
+      "peak_N": 4376.523589549772,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 16.0,
+      "final_deg": -0.17909154323456278,
+      "peak_N": 8609.53451510759,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 40.0,
+      "final_deg": 0.14542164818442416,
+      "peak_N": 20557.874386162574,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 0.3,
+      "final_deg": 0.037299264256915876,
+      "peak_N": 34.137639341990486,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 1.0,
+      "final_deg": -0.12427618892897385,
+      "peak_N": 168.430343535983,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 2.0,
+      "final_deg": 0.1617233955533095,
+      "peak_N": 653.1902455619066,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 4.0,
+      "final_deg": -0.21661114459814712,
+      "peak_N": 2110.7799818277895,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 8.0,
+      "final_deg": -0.03974688560975892,
+      "peak_N": 4356.621147722945,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 16.0,
+      "final_deg": 0.21212505167048334,
+      "peak_N": 8497.338873951647,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 40.0,
+      "final_deg": -0.053611377784136494,
+      "peak_N": 20600.571418633357,
+      "caught": false
+     }
+    ],
+    "w_catch_released": 4.0,
+    "w_catch_sf15": 2.0,
+    "pin_capacity_N": 2609.938512213059,
+    "coast_to_catchable_s": 55.6499999999975,
+    "coast_to_stop_s": 77.87000000000293,
+    "brake_time_s": 1.3940553754230458,
+    "brake_energy_J": 596.7977030909942
+   },
+   "A": {
+    "rows": [
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 0.3,
+      "final_deg": -2.523037546510807,
+      "peak_N": 3.4922542520185154,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 1.0,
+      "final_deg": -0.1187574784023866,
+      "peak_N": 176.90299924502065,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 2.0,
+      "final_deg": -0.19715410927295807,
+      "peak_N": 261.70528402427016,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 4.0,
+      "final_deg": 0.2183895090685155,
+      "peak_N": 489.352174132941,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 8.0,
+      "final_deg": -0.16847659105644652,
+      "peak_N": 902.8667048786014,
+      "caught": true
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 16.0,
+      "final_deg": 98.39742973335052,
+      "peak_N": 1851.2226772856573,
+      "caught": false
+     },
+     {
+      "mode": "released (ESC off, high impedance)",
+      "w0": 40.0,
+      "final_deg": 140.1585808733936,
+      "peak_N": 4785.226386980853,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 0.3,
+      "final_deg": -2.5872662561965,
+      "peak_N": 3.4915439836440076,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 1.0,
+      "final_deg": 0.05422091651132632,
+      "peak_N": 175.66501685656306,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 2.0,
+      "final_deg": 0.19617118041790604,
+      "peak_N": 244.48299416558686,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 4.0,
+      "final_deg": -0.14185804963065607,
+      "peak_N": 370.165629769343,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 8.0,
+      "final_deg": 0.23293656296075937,
+      "peak_N": 889.903390898354,
+      "caught": true
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 16.0,
+      "final_deg": 154.2206374106915,
+      "peak_N": 503.65406433733557,
+      "caught": false
+     },
+     {
+      "mode": "windings shorted (dynamic brake, ESC low side on)",
+      "w0": 40.0,
+      "final_deg": 70.02107661216311,
+      "peak_N": 3348.201785686706,
+      "caught": false
+     }
+    ],
+    "w_catch_released": 8.0,
+    "w_catch_sf15": 4.0,
+    "pin_capacity_N": 1325.359400733194,
+    "coast_to_catchable_s": 35.050000000001596,
+    "coast_to_stop_s": 77.65000000000282,
+    "brake_time_s": 1.3940553754230458,
+    "brake_energy_J": 508.9112794710712
+   }
+  }
+ },
+ "park_servo": [
+  {
+   "pin": "B park pin",
+   "stroke_mm": 8.5,
+   "horn_radius_mm": 6.0,
+   "swing_deg": 90.19894407862206,
+   "force_N_stall": 38.333333333333336,
+   "force_eff_N": 30.66666666666667,
+   "margin_over_detent_friction": 3.228070175438597
+  },
+  {
+   "pin": "seam pin",
+   "stroke_mm": 18.0,
+   "horn_radius_mm": 11.0,
+   "swing_deg": 109.80639754483083,
+   "force_N_stall": 20.90909090909091,
+   "force_eff_N": 16.72727272727273,
+   "margin_over_detent_friction": 1.7607655502392348
+  }
+ ],
+ "park_time_s": {
+  "A": {
+   "brake": 1.3940553754230458
+  },
+  "B": {
+   "brake": 1.3940553754230458
+  }
+ },
+ "esc_box": {
+  "box": {
+   "L": 58.5,
+   "W": 49.9,
+   "H": 14.6
+  },
+  "rmax": {
+   "esc_housing_A": 147.1276092529297,
+   "esc_housing_B": 147.1276092529297,
+   "esc_plate_A": 146.42886352539062,
+   "esc_plate_B": 146.42886352539062
+  },
+  "shell_margin_mm": {
+   "esc_housing_A": 1.6723907470703239,
+   "esc_housing_B": 1.6723907470703239,
+   "esc_plate_A": 2.3711364746093864,
+   "esc_plate_B": 2.3711364746093864
+  }
+ },
+ "bend_radii": [
+  {
+   "wire": "10 AWG silicone phase lead, OD 3.50",
+   "od": 3.5,
+   "r3": 10.5,
+   "r4": 14.0,
+   "avail": 12.0
+  },
+  {
+   "wire": "28 AWG pigtail (pose, sensor), OD 0.8",
+   "od": 0.8,
+   "r3": 2.4000000000000004,
+   "r4": 3.2,
+   "avail": 4.0
+  },
+  {
+   "wire": "FFC / FPC to the sensor board and the pose flex",
+   "od": 0.3,
+   "r3": 0.8999999999999999,
+   "r4": 1.2,
+   "avail": 3.0
+  }
+ ],
+ "thermal_esc": {
+  "cases": {
+   "hover (sizing, 35.3 A peak)": {
+    "P_W": 7.694221791760363,
+    "T_design2_C": 56.96346483755431,
+    "T_this_body_184s_C": 56.10560525345637,
+    "T_this_body_hover_len_C": 54.23670195526282
+   },
+   "max thrust held (41.5 A peak, 25.9 V)": {
+    "P_W": 9.68268083180075,
+    "T_design2_C": 63.20312981086765,
+    "T_this_body_184s_C": 62.34527022676971,
+    "T_this_body_hover_len_C": 59.993376216996474
+   }
+  },
+  "v3_box_one_node_C": 53.92061169705845,
+  "v3_box_two_node_C": 43.76135118340988,
+  "R_v3": 5.775950352254695,
+  "C_v3": 67.17800000000001,
+  "A_housing_cm2": 90.0358,
+  "limit_PETG_C": 75.0,
+  "limit_PLA_C": 60.0,
+  "d_air_K": 6.9615996469962695,
+  "T_hover_s": 163.89999999999498
+ },
+ "boards": {
+  "rotor_board_free_mm": 2.4000000000000004,
+  "holdup_cap_cm3": 1.2063715789784806,
+  "stack_mm": 6.2
+ },
+ "strap": {
+  "strap_MPa": 68.45,
+  "strap_run_mm": 68.46769188292092,
+  "lap_MPa": 8.214,
+  "bolt5_sigma_MPa": 278.8903898787901,
+  "trim_mm3": {
+   "arm0_housing_L2": 86.98410225008297,
+   "arm0_cam_sleeve_L2": 12.959226804975913,
+   "arm1_housing_L1": 0.6403012045727792,
+   "arm1_cam_sleeve_L1": 8.300471350591806,
+   "arm2_housing_L2": 86.98410225008297,
+   "arm2_cam_sleeve_L2": 12.959226804975941,
+   "arm3_housing_L1": 0.6403012045727792,
+   "arm3_cam_sleeve_L1": 8.300471350591891
+  }
+ },
+ "pose": {
+  "halls": {
+   "A_arm": 1,
+   "B_arm": 3,
+   "total": 8
+  },
+  "ring_conductors": 0,
+  "conductors": {
+   "per_A_arm": 3,
+   "per_B_arm": 5,
+   "per_rotor_A": 6,
+   "per_rotor_B": 10,
+   "across_any_hinge": 0,
+   "wire": "28 AWG, 0.8 mm OD [recall]",
+   "list_A_arm": [
+    "3V3",
+    "GND",
+    "L2_in"
+   ],
+   "list_B_arm": [
+    "3V3",
+    "GND",
+    "L0_in",
+    "L0n_in",
+    "L1_in"
+   ]
+  }
+ }
+}

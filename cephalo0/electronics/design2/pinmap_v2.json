@@ -466,17 +466,6 @@
      "note": "power board J6.9"
     },
     {
-     "signal": "EN_SOL",
-     "net": "EN_SOL",
-     "dir": "out",
-     "kind": "gpio",
-     "pin": "PF2",
-     "pin_number": "19",
-     "function": "GPIO",
-     "peripheral": "GPIO",
-     "note": "power board J6.6, pulse only"
-    },
-    {
      "signal": "EN_LOCKB",
      "net": "EN_LOCKB",
      "dir": "out",
@@ -485,7 +474,7 @@
      "pin_number": "60",
      "function": "GPIO",
      "peripheral": "GPIO",
-     "note": "power board J6.7"
+     "note": "v3: park pin B servo (SCS0009 class on the steering bus, or a PWM micro servo): 5 V from power board J5 through the eFuse U7 (1.5 A)"
     },
     {
      "signal": "FLT_LOCKB",
@@ -496,7 +485,7 @@
      "pin_number": "45",
      "function": "GPIO",
      "peripheral": "GPIO",
-     "note": "power board J6.10"
+     "note": "v3: park pin B servo (SCS0009 class on the steering bus, or a PWM micro servo): 5 V from power board J5 through the eFuse U7 (1.5 A)"
     },
     {
      "signal": "LOCKB_PWM",
@@ -507,27 +496,7 @@
      "pin_number": "1",
      "function": "TIM3_CH1",
      "peripheral": "TIM3",
-     "note": "50 Hz servo signal for park lock B"
-    },
-    {
-     "signal": "PARK_A_IN",
-     "net": "PARK_A_IN",
-     "dir": "in",
-     "kind": "gpio",
-     "pin": "PE9",
-     "pin_number": "40",
-     "function": "GPIO",
-     "peripheral": "GPIO"
-    },
-    {
-     "signal": "PARK_A_OUT",
-     "net": "PARK_A_OUT",
-     "dir": "in",
-     "kind": "gpio",
-     "pin": "PF10",
-     "pin_number": "11",
-     "function": "GPIO",
-     "peripheral": "GPIO"
+     "note": "v3: park pin B servo (SCS0009 class on the steering bus, or a PWM micro servo): 5 V from power board J5 through the eFuse U7 (1.5 A)"
     },
     {
      "signal": "PARK_B_IN",
@@ -537,7 +506,8 @@
      "pin": "PD10",
      "pin_number": "57",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: pin-in / pin-out of the B park pin: Hall switch on the bracket and a magnet in the pin (body3 suggestion, not drawn there), active low, pull-up on the flight board [assumed]; the bus servo position is the other source"
     },
     {
      "signal": "PARK_B_OUT",
@@ -547,7 +517,8 @@
      "pin": "PD9",
      "pin_number": "56",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: pin-in / pin-out of the B park pin: Hall switch on the bracket and a magnet in the pin (body3 suggestion, not drawn there), active low, pull-up on the flight board [assumed]; the bus servo position is the other source"
     },
     {
      "signal": "ROT_IDX_A",
@@ -865,10 +836,13 @@
     }
    ],
    "gpio_total": 86,
-   "gpio_used": 77,
+   "gpio_used": 74,
    "free_pins": [
     "PA10",
-    "PB9"
+    "PB9",
+    "PE9",
+    "PF10",
+    "PF2"
    ],
    "rejected_options": [],
    "dma": [
@@ -1372,7 +1346,7 @@
      "function": "USART2_TX",
      "peripheral": "USART2",
      "rate": "1 Mbit/s",
-     "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (4k7 pull-up), RX reads the bus and hears its own bytes (echo); no direction pin"
+     "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (1 k pull-up, s7b), RX reads the bus and hears its own bytes (echo); no direction pin"
     },
     {
      "signal": "BUSA_RX",
@@ -1394,7 +1368,7 @@
      "function": "USART3_TX",
      "peripheral": "USART3",
      "rate": "1 Mbit/s",
-     "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (4k7 pull-up), RX reads the bus and hears its own bytes (echo); no direction pin"
+     "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (1 k pull-up, s7b), RX reads the bus and hears its own bytes (echo); no direction pin"
     },
     {
      "signal": "BUSB_RX",
@@ -1538,7 +1512,8 @@
      "pin": "PA11",
      "pin_number": "22",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "LOCK2",
@@ -1548,7 +1523,8 @@
      "pin": "PA12",
      "pin_number": "23",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "LOCK3",
@@ -1558,7 +1534,8 @@
      "pin": "PB7",
      "pin_number": "31",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "LOCK4",
@@ -1568,7 +1545,8 @@
      "pin": "PB0",
      "pin_number": "15",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "LOCK5",
@@ -1578,7 +1556,8 @@
      "pin": "PA15",
      "pin_number": "26",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "LOCK6",
@@ -1588,7 +1567,8 @@
      "pin": "PB1",
      "pin_number": "16",
      "function": "GPIO",
-     "peripheral": "GPIO"
+     "peripheral": "GPIO",
+     "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in"
     },
     {
      "signal": "SWDIO",
@@ -1640,7 +1620,7 @@
      "pin_number": "3",
      "function": "GPIO",
      "peripheral": "GPIO",
-     "note": "v2: hardware flag from a comparator on the 12 V rail current amplifier: high = rail current above the one-big-servo level (set in circuit.py)"
+     "note": "v2/v3: hardware flag from a comparator on the 12 V rail current amplifier: high = rail current above 9.0 A (v3: the 8.5 A torque-limited budget plus 0.5 A; v2 5.8 A, one big servo)"
     }
    ],
    "gpio_total": 30,

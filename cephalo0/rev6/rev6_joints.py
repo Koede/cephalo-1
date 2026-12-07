@@ -336,7 +336,11 @@ def seam_relief(Pa, segs):
         reg = (segs[i].transform(Ms[i][:3]) ^ sph_big) - wedge
         v = reg.volume()
         if v > 0.5:
-            out[i] = segs[i] - reg.transform(np.linalg.inv(np.vstack([Ms[i], [0, 0, 0, 1]]))[:3]) if Ms[i].shape[0] == 3 else segs[i] - reg.transform(np.linalg.inv(Ms[i])[:3])
+            # rev 6.1: cut with the CUTTER (sphere minus wedge) mapped to the stowed frame, not with the cut-out piece of the segment itself.  The stage 6 version mapped the cut-out piece back, so its faces
+            # coincided with the segment faces to 1e-13 mm and the boolean left zero-thickness fins on the segment (zero volume, but min_gap 0.0 to the B band at 24 to 48 deg of relative rotor angle)
+            Mi = np.linalg.inv(Ms[i] if Ms[i].shape[0] == 4 else np.vstack([Ms[i], [0, 0, 0, 1]]))
+            cutter = (sph_big - wedge).transform(Mi[:3])
+            out[i] = segs[i] - cutter
             vol[i] = round(v, 1)
     RELIEF_LOG[g] = vol
     return out

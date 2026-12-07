@@ -1,0 +1,343 @@
+{
+ "mass: parts list sum with the real rev 5 arm lumps": {
+  "ok": true,
+  "detail": "5.140 kg raw (1502 g of it is the four rev 5 arms), 5.397 kg with the 5 % unmodelled margin"
+ },
+ "CG on the mast axis within 1.5 mm (slide at zero)": {
+  "ok": true,
+  "detail": "x -0.63 y -0.63 mm, z -30.0 mm"
+ },
+ "moving mass shifts the CG by at least 3 mm each way along each stage axis": {
+  "ok": true,
+  "detail": "4.06 mm for 30 mm of travel (X' moves 695 g, Y' moves 606 g: Y' gives 3.54 mm)"
+ },
+ "mass_raw_g": 5140.077490807304,
+ "cg_mm": [
+  -0.6270115768911808,
+  -0.6270116018285232,
+  -30.02807876050415
+ ],
+ "moving_g": {
+  "MX": 89.50259056704948,
+  "MY": 605.6882992023859
+ },
+ "every interior part lies inside the shell (r <= 148.8 mm)": {
+  "ok": true,
+  "detail": "largest radius 148.41 mm"
+ },
+ "no body part enters an arm pocket (parked pose)": {
+  "ok": false,
+  "detail": "intrusions: [('rotor_board_A', 1.6), ('esc_plate_A', 13.1), ('esc_housing_A', 3.3), ('esc_plate_B', 13.1), ('esc_housing_B', 3.3), ('snap_cover_A0', 112.9), ('snap_cover_A2', 112.9)]"
+ },
+ "no body part enters the REAL rev 6 swing pocket (parked pose; added in body3, the generic envelope above is larger)": {
+  "ok": true,
+  "detail": "129 solids tested against the 4 real pockets, overlap volume below 0.05 mm3 each"
+ },
+ "static: F does not touch A": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: F does not touch B": {
+  "ok": true,
+  "detail": "overlap -0.00 mm3"
+ },
+ "static: A does not touch B": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MX does not touch F": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MY does not touch F": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MX does not touch MY": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MX does not touch A": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MX does not touch B": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MY does not touch A": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: MY does not touch B": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CX does not touch F": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CY does not touch F": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CX does not touch MX": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CY does not touch MY": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CX does not touch MY": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "static: CY does not touch MX": {
+  "ok": true,
+  "detail": "overlap 0.00 mm3"
+ },
+ "rotor A parts turned 360 deg clear every fixed part and the stage": {
+  "ok": true,
+  "detail": "1540 candidate pairs, step 4.0 deg"
+ },
+ "rotor B parts turned 360 deg clear every fixed part and the stage": {
+  "ok": true,
+  "detail": "2541 candidate pairs, step 4.0 deg"
+ },
+ "rotor A parts turned 360 deg clear rotor B (any relative angle)": {
+  "ok": true,
+  "detail": "660 candidate pairs, step 4.0 deg"
+ },
+ "arm lock hardware of each rotor, turned 360 deg, clears the rings and shell of the other rotor and the fixed shell": {
+  "ok": true,
+  "detail": "housings, sleeves, doublers, straps tested against the seam rings and the shells"
+ },
+ "rotor shells and rings turned 360 deg clear the fixed shell and the parts near the wall": {
+  "ok": true,
+  "detail": "8 fixed parts near the wall tested"
+ },
+ "pockets carried by rotor A, turned 360 deg, meet no fixed or other-rotor part": {
+  "ok": true,
+  "detail": ""
+ },
+ "pockets carried by rotor B, turned 360 deg, meet no fixed or other-rotor part": {
+  "ok": true,
+  "detail": ""
+ },
+ "ARMS-IF the arm engineer's pocket parts (servos, crank, coupler, bolts) touch no body part, parked": {
+  "ok": true,
+  "detail": "28 part instances (4 arms) against 129 body solids"
+ },
+ "ARMS-IF the arm engineer's servos, crank and coupler lie inside the pocket zone (polar 20 to 105 deg, |y| <= 45)": {
+  "ok": true,
+  "detail": "all inside; the bolt tips reach y = 49 mm (4 mm past the pocket edge, where the arm's jaw lug is); nothing of the body is there"
+ },
+ "rotor_sweep_free_z_mm": {
+  "A_carried_below": -56.0,
+  "A_blocker": "seam_pin_0",
+  "B_carried_below": 6.0,
+  "B_blocker": "deck",
+  "B_carried_above": -62.0,
+  "B_floor_blocker": "seam_lug_A_0",
+  "annulus_r_mm": [
+   110.0,
+   134.0
+  ],
+  "clearance_mm": 1.0
+ },
+ "ARMS-IF rotor-carried parts stay in the free sweep zone: rotor A parts below z = -56.0 mm (seam_pin_0); rotor B parts between z = -62.0 mm (seam_lug_A_0) and z = 6.0 mm (deck); r 110 to 134 mm (changed from 86 to 125, body3)": {
+  "ok": true,
+  "detail": "all inside"
+ },
+ "ARMS-IF the arm engineer's pocket parts carried by rotor A (B), turned 360 deg, meet no fixed or other-rotor part": {
+  "ok": true,
+  "detail": "2788 candidate pairs, step 4 deg"
+ },
+ "steering stage at the 9 crank-angle corners (+-30 mm each axis) clears the fixed body, the shell and itself": {
+  "ok": true,
+  "detail": "worst overlap 0.10 mm3"
+ },
+ "steering stage and pack at the 9 corners stay out of the arm pockets": {
+  "ok": true,
+  "detail": "worst intrusion 0.0 mm3"
+ },
+ "pack corner clears the shell inner surface at the 9 corners": {
+  "ok": true,
+  "detail": "largest pack radius 134.6 mm vs 148.8"
+ },
+ "both crank pins stay inside their yoke slots over the whole travel": {
+  "ok": true,
+  "detail": "slot margins 0.1 mm at the ends"
+ },
+ "fit: plate hole to mast": {
+  "ok": true,
+  "detail": "1.50 mm"
+ },
+ "fit: bell skirt ID minus stator OD, radial (magnets 2.2 mm + 0.8 mm air gap [assumed])": {
+  "ok": true,
+  "detail": "3.00 mm"
+ },
+ "fit: brush carrier to ring, radial gap for the brushes": {
+  "ok": true,
+  "detail": "3.00 mm"
+ },
+ "fit: encoder board to magnet ring, axial": {
+  "ok": true,
+  "detail": "1.50 mm"
+ },
+ "fit: B bell skirt bottom to A boss top (axial)": {
+  "ok": true,
+  "detail": "1.27 mm"
+ },
+ "fit: tie lug A end (r 38.5) to pocket start (r 39.9 at z = tie plane)": {
+  "ok": true,
+  "detail": "1.38 mm"
+ },
+ "fit: tie bar B end (rho 70) to the pocket inner surface (radius 76.3 vs 78.6)": {
+  "ok": true,
+  "detail": "2.33 mm"
+ },
+ "fit: B lock flange top to deck underside": {
+  "ok": true,
+  "detail": "0.50 mm"
+ },
+ "fit: crank X arm to carriage tab, z": {
+  "ok": true,
+  "detail": "0.30 mm"
+ },
+ "fit: crank X arm to servo X bottom, z": {
+  "ok": true,
+  "detail": "0.70 mm"
+ },
+ "fit: crank Y arm to tray bottom, z": {
+  "ok": true,
+  "detail": "7.30 mm"
+ },
+ "fit: crank Y arm to servo Y top, z": {
+  "ok": true,
+  "detail": "0.20 mm"
+ },
+ "fit: tray bottom over servo Y top, z": {
+  "ok": true,
+  "detail": "9.50 mm"
+ },
+ "fit: Y' bush bottom over crank Y arm, z": {
+  "ok": true,
+  "detail": "0.80 mm"
+ },
+ "fits_mm": {
+  "plate hole to mast": 1.5,
+  "bell skirt ID minus stator OD, radial (magnets 2.2 mm + 0.8 mm air gap [assumed])": 3.0,
+  "brush carrier to ring, radial gap for the brushes": 3.0,
+  "encoder board to magnet ring, axial": 1.5,
+  "B bell skirt bottom to A boss top (axial)": 1.269999999999996,
+  "tie lug A end (r 38.5) to pocket start (r 39.9 at z = tie plane)": 1.3786309254154787,
+  "tie bar B end (rho 70) to the pocket inner surface (radius 76.3 vs 78.6)": 2.3332654861649758,
+  "B lock flange top to deck underside": 0.5,
+  "crank X arm to carriage tab, z": 0.3000000000000007,
+  "crank X arm to servo X bottom, z": 0.6999999999999993,
+  "crank Y arm to tray bottom, z": 7.300000000000001,
+  "crank Y arm to servo Y top, z": 0.1999999999999993,
+  "tray bottom over servo Y top, z": 9.5,
+  "Y' bush bottom over crank Y arm, z": 0.8000000000000007
+ },
+ "bearing inner ring seat equals the mast OD (30 mm, transition fit)": {
+  "ok": true,
+  "detail": "ID 30 on OD 30, h5/js5 to be specified"
+ },
+ "park chain per rotor v3 (tapered nose, bush), B to the fixed shell and A to the fixed shell (B chain + seam chain), worst-case sum inside the slot clearance angle 0.573 deg": {
+  "ok": true,
+  "detail": "B 0.291 deg, A 0.406 deg (RSS 0.139 / 0.147); body2 flat pin reference: B 0.337, A 0.521"
+ },
+ "park chain A-to-B relative v3 (the seam chain), worst-case sum": {
+  "ok": true,
+  "detail": "0.115 deg against 0.573 deg (RSS 0.047); tolerance values are [assumed], jig match-drilled; the tapered nose and bush are drawn (park_parts.py)"
+ },
+ "fit v2: rotor board slot (6.0 mm) minus the 5.6 mm the board needs [repo power fit report]": {
+  "ok": true,
+  "detail": "0.40 mm"
+ },
+ "fit v2: ESC plate top to the lowest part of the stage above it (tray z 29.5), mm": {
+  "ok": true,
+  "detail": "3.90 mm"
+ },
+ "fit v2: BMS top (z 83.5) to the lowest avionics board (z 85.5)": {
+  "ok": true,
+  "detail": "2.00 mm"
+ },
+ "fit v2: B rotor stator sleeve bottom (z -66.25) over the rotor A top collar (z -68.62)": {
+  "ok": true,
+  "detail": "2.37 mm"
+ },
+ "fit v2: B drum top flange (z top) to the deck underside (z 7)": {
+  "ok": true,
+  "detail": "0.50 mm"
+ },
+ "fit v2: mast slot A phase (z -119.5..-113.5) to the stop collar of bearing A2 (top z -90.5)": {
+  "ok": true,
+  "detail": "20.80 mm"
+ },
+ "fits2_mm": {
+  "rotor board slot (6.0 mm) minus the 5.6 mm the board needs [repo power fit report]": 0.40000000000000036,
+  "ESC plate top to the lowest part of the stage above it (tray z 29.5), mm": 3.8999999999999986,
+  "BMS top (z 83.5) to the lowest avionics board (z 85.5)": 2.0,
+  "B rotor stator sleeve bottom (z -66.25) over the rotor A top collar (z -68.62)": 2.3700000000000045,
+  "B drum top flange (z top) to the deck underside (z 7)": 0.5,
+  "mast slot A phase (z -119.5..-113.5) to the stop collar of bearing A2 (top z -90.5)": 20.799999999999997
+ },
+ "ARMS-IF lock drive parts (levers, horn, torque tube) touch no rev 6 bolt, extended or retracted": {
+  "ok": true,
+  "detail": "396 pairs"
+ },
+ "ARMS-IF the lock housings, doublers, levers, horn and torque tube touch no rev 5 servo, crank or coupler (parked pose; rev 6 bolts; the rev 5 crank and coupler STL are not canted: gap)": {
+  "ok": true,
+  "detail": "28 arm parts x the lock hardware of their own arm"
+ },
+ "ARMS-IF the B cross torque tube (with 0.2 mm clearance) meets no rev 5 B pocket part, no swept coupler plate and no swept crank": {
+  "ok": true,
+  "detail": "overlap volumes: pocket parts 0.00, coupler sweep 0.00, crank sweep 0.00 mm3 (crank swept in 40 steps)"
+ },
+ "ARMS-IF retracted bolt L2 tail stays inside the inner skin (r 148.8)": {
+  "ok": true,
+  "detail": "farthest point r 148.31 mm: -0.49 mm against the inner skin, -1.69 against the outer skin; the tail may reach y 59.2 (retracted tail at y 58.0)"
+ },
+ "ARMS-IF retracted bolt L0 tail stays inside the inner skin (r 148.8)": {
+  "ok": true,
+  "detail": "farthest point r 144.09 mm: -4.71 mm against the inner skin, -5.91 against the outer skin; the tail may reach y 66.4 (retracted tail at y 55.0)"
+ },
+ "ARMS-IF retracted bolt L1 tail stays inside the inner skin (r 148.8)": {
+  "ok": true,
+  "detail": "farthest point r 148.51 mm: -0.29 mm against the inner skin, -1.49 against the outer skin; the tail may reach y 48.4 (retracted tail at y 47.5)"
+ },
+ "tie plate A tension stress < 100 MPa (6061 yield 275 MPa [recall], SF > 2.7)": {
+  "ok": true,
+  "detail": "23.6 MPa on 88 mm2"
+ },
+ "tie bar B tension stress < 100 MPa": {
+  "ok": true,
+  "detail": "16.3 MPa on 112 mm2 (14 x 4 bar)"
+ },
+ "clevis pin bearing on the 4 mm plate < 150 MPa (5 mm pin)": {
+  "ok": true,
+  "detail": "104 MPa"
+ },
+ "centrifugal at 2060 rpm: rotor board A (r 36 mm)": {
+  "ok": true,
+  "detail": "171 g; parts must be bonded or rated above 250 g"
+ },
+ "centrifugal at 2060 rpm: rotor board B (r 36 mm)": {
+  "ok": true,
+  "detail": "171 g; parts must be bonded or rated above 250 g"
+ },
+ "centrifugal at 2060 rpm: drum sleeve (r 28 mm)": {
+  "ok": true,
+  "detail": "133 g; parts must be bonded or rated above 250 g"
+ },
+ "summary": {
+  "body_pass": 61,
+  "body_fail": 1,
+  "armsif_pass": 10,
+  "armsif_fail": 0
+ }
+}

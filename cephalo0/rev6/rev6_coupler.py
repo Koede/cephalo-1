@@ -140,7 +140,11 @@ def main():
         win[str(dl)] = round(dl / slope, 2)            # the leg can fall back from its rigid-coupler angle by up to the lost motion divided by the slope
         print(f"   lost motion {dl:.2f} mm: the leg can fall back by up to {win[str(dl)]:.2f} deg")
     res["leg_window_deg"] = win
-    print("   the S2 model (phys6/s2_play.py) moves the A leg by 2.7 deg at 0.02 mm and 3.7 deg at 0.3 mm (end angle -131.6 / -130.6 against -134.3 deg rigid); the kinematics allow 0.18 and 2.6 deg: the sim is 40 % above at 0.3 mm and 15 times above at 0.02 mm")
+    _f = os.path.join(HERE, "phys6", "out", "S2_play_p.json")      # rev 6.1: read from the S2 sweep (the stage 6 text here was hard-coded from the model with the soft coupler equality)
+    if os.path.exists(_f):
+        _S = json.load(open(_f)); _q = {k: v["q_end_deg"]["0"]["2"] for k, v in _S.items() if k.replace(".", "").isdigit()}
+        if "0.0" in _q:
+            print("   the S2 model (phys6/s2_play.py, rev 6.1 equality) ends the A leg at " + ", ".join(f"{k} mm: {v:.2f}" for k, v in sorted(_q.items(), key=lambda t: float(t[0]))) + f" deg; shift from the rigid case {', '.join(f'{k} mm: {v - _q['0.0']:.2f}' for k, v in sorted(_q.items(), key=lambda t: float(t[0])) if k != '0.0')} deg; the kinematics allow play / 2 / 0.114 mm per deg (0.09 deg at 0.02 mm, 1.32 deg at 0.3 mm)")
     json.dump(res, open(os.path.join(HERE, "rev6_coupler.json"), "w"), indent=1)
     return res
 

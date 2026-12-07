@@ -22,6 +22,7 @@ import manifold3d as mf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import rev6_joints as J0
 import rev6_features as F
+import rev6_ring as RR
 C = J0.C; J = J0.J
 TOL = 0.01
 
@@ -140,6 +141,17 @@ def features_checks(P, chk, built, Pa, parts, eye, A):
                 chk(f"{g}: bolt {nm} ({'+' if s_ > 0 else '-'}y) retracted: against the body parts", vb, vb <= TOL, "mm3")
                 # retracted bolt must clear the lug of the swinging segment at the stowed pose (nothing in the lug bore)
                 v_s = max((sg.transform(Ms["ball"][i][:3]) ^ bs).volume() for i, sg in enumerate(segs) if i == F.LOCK[g][0]["j"] and nm in ("L2", "L1") and False) if False else 0.0
+        if g == "B":
+            # rev 6.1 new lines: the steel L0 inserts ride on segment 0; segments 1 to 6 swing past them about the canted axis (the stage 6 check measured only the stowed pose: 16.9 mm3 at the stowed pose, found by the pins-in-bores line)
+            ins = [h for h in hw if h["name"].startswith("lockinsert")]
+            dprop = float(J0.deltas("propeller", Pg)[1]); worst_i = 0.0
+            for th in np.linspace(0.0, dprop, 59):
+                dd = [0.0] * Pg["n_seg"]; dd[1] = th; Mi = J0.poses_from(dd, Pg)
+                for h in ins:
+                    for i in range(1, Pg["n_seg"]): worst_i = max(worst_i, (h["solid"] ^ segs[i].transform(Mi[i][:3])).volume())
+            chk(f"{g}: L0 and L0n steel inserts (on segment 0) against segments 1 to {Pg['n_seg'] - 1} swept through the {abs(dprop):.0f} deg propeller swing [rev 6.1 new line]", worst_i, worst_i <= TOL, "mm3")
+            gi_ = min(h["solid"].min_gap(segs[1], 5.0) for h in ins)
+            chk(f"{g}: L0 insert, stowed gap to segment 1 (running clearance of the hinge, limit {J['clr']}) [rev 6.1 new line]", gi_, gi_ >= J["clr"], "mm")
         # spring seats and pin grooves
         tail = Fe["info"]["spring_seats"]
         if tail:
@@ -298,6 +310,13 @@ def run(P, out):
             others += [union(J0.arm_parts(prop, k)) for k in range(n) if C.group_of(P, k) != g]
             v = max((env[g] ^ o).volume() for o in others)
             chk(f"rotor {'AB'[g]}: swept ring against the fixed body, the other rotor and its arms", v, v <= TOL, "mm3")
+            # rev 6.1: the line above revolves the CONVEX HULL of the blade outline (rev 5 method).  The trimmed rev 6 blade root is concave, the hull bridges the notch.  Kept as it was (and still counted),
+            #          the exact ring follows as two new lines (rev6_ring.py: per-slice annuli of the solid, spikes opened by 0.05 mm).  Written after the first rev 6 run: a labelled method change, not a relaxed limit.
+            ring = RR.exact_ring(RR.blade_solids(J0, C, Pa[g]))
+            ve = max((ring ^ o).volume() for o in others)
+            chk(f"rotor {'AB'[g]}: EXACT swept ring (solid, not hull) against the fixed body, the other rotor and its arms [rev 6.1 new line]", ve, ve <= TOL, "mm3")
+            gp = min(ring.min_gap(o, 6.0) for o in others)
+            chk(f"rotor {'AB'[g]}: EXACT swept ring, smallest clearance to the fixed body, the other rotor and its arms (limit 1.0) [rev 6.1 new line]", gp, gp >= 1.0, "mm")
         v = (env[0] ^ env[1]).volume()
         chk("rotors: the two swept rings against each other", v, v <= TOL, "mm3")
         for g in G:

@@ -1,0 +1,168 @@
+{
+ "sim": "s_standup_supply",
+ "question": "Can the rotor board v3 supply the stand-up (two arms at once) and what does it do with the stall sum?",
+ "criteria": [
+  {
+   "text": "budget_29.6V: V12 >= 11.4 V",
+   "ok": true
+  },
+  {
+   "text": "budget_29.6V: 3.3 V rail >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "budget_29.6V: VIN_P >= 22 V (hardware shed does not act)",
+   "ok": true
+  },
+  {
+   "text": "budget_29.6V: no arm eFuse fault",
+   "ok": true
+  },
+  {
+   "text": "budget_29.6V: ring current <= 1.6 A per V+ ring (80 percent of the 2 A rating [assumed])",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_29.6V: V12 >= 11.4 V",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_29.6V: 3.3 V rail >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_29.6V: VIN_P >= 22 V (hardware shed does not act)",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_29.6V: no arm eFuse fault",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_29.6V: ring current <= 1.6 A per V+ ring (80 percent of the 2 A rating [assumed])",
+   "ok": true
+  },
+  {
+   "text": "budget_26.4V: V12 >= 11.4 V",
+   "ok": true
+  },
+  {
+   "text": "budget_26.4V: 3.3 V rail >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "budget_26.4V: VIN_P >= 22 V (hardware shed does not act)",
+   "ok": true
+  },
+  {
+   "text": "budget_26.4V: no arm eFuse fault",
+   "ok": true
+  },
+  {
+   "text": "budget_26.4V: ring current <= 1.6 A per V+ ring (80 percent of the 2 A rating [assumed])",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_26.4V: V12 >= 11.4 V",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_26.4V: 3.3 V rail >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_26.4V: VIN_P >= 22 V (hardware shed does not act)",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_26.4V: no arm eFuse fault",
+   "ok": true
+  },
+  {
+   "text": "plant_peak_26.4V: ring current <= 1.6 A per V+ ring (80 percent of the 2 A rating [assumed])",
+   "ok": true
+  }
+ ],
+ "results": {
+  "budget_29.6V": {
+   "v12_min_V": 11.98889117,
+   "v3v3_min_V": 3.328024668,
+   "vin_min_V": 29.30334437,
+   "i_ring_total_peak_A": 3.44554768,
+   "i_ring_total_end_A": 3.4351285266,
+   "i_per_vplus_ring_end_A": 1.1450428421999999,
+   "s12a_end_V": 11.88500375,
+   "s12b_end_V": 11.88500375,
+   "attempt": "as requested",
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null
+  },
+  "plant_peak_29.6V": {
+   "v12_min_V": 11.98889119,
+   "v3v3_min_V": 3.328024771,
+   "vin_min_V": 29.35047016,
+   "i_ring_total_peak_A": 2.898443319,
+   "i_ring_total_end_A": 2.898420977,
+   "i_per_vplus_ring_end_A": 0.9661403256666666,
+   "s12a_end_V": 11.89604493,
+   "s12b_end_V": 11.90608236,
+   "attempt": "as requested",
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null
+  },
+  "stall_sum_29.6V": {
+   "v12_min_V": 11.96742433,
+   "v3v3_min_V": 3.328024696,
+   "vin_min_V": 29.22922924,
+   "i_ring_total_peak_A": 4.306688874,
+   "i_ring_total_end_A": 0.01768680266,
+   "i_per_vplus_ring_end_A": 0.005895600886666667,
+   "s12a_end_V": 6.950081399e-09,
+   "s12b_end_V": 6.950081441e-09,
+   "attempt": "tmax 50 us, Gear",
+   "t_trip_flt_12a_ms": 19.78963409,
+   "t_trip_flt_12b_ms": 19.78963409
+  },
+  "budget_26.4V": {
+   "v12_min_V": 11.98889119,
+   "v3v3_min_V": 3.328023635,
+   "vin_min_V": 26.06756552,
+   "i_ring_total_peak_A": 3.861393258,
+   "i_ring_total_end_A": 3.861383029,
+   "i_per_vplus_ring_end_A": 1.2871276763333335,
+   "s12a_end_V": 11.88500375,
+   "s12b_end_V": 11.88500375,
+   "attempt": "tmax 20 us, Gear",
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null
+  },
+  "plant_peak_26.4V": {
+   "v12_min_V": 11.98889119,
+   "v3v3_min_V": 3.328023918,
+   "vin_min_V": 26.11964149,
+   "i_ring_total_peak_A": 3.256517019,
+   "i_ring_total_end_A": 3.256510718,
+   "i_per_vplus_ring_end_A": 1.0855035726666666,
+   "s12a_end_V": 11.89604493,
+   "s12b_end_V": 11.90608236,
+   "attempt": "tmax 20 us, Gear",
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null
+  },
+  "stall_sum_26.4V": {
+   "v12_min_V": 11.98011422,
+   "v3v3_min_V": 3.32802346,
+   "vin_min_V": 25.98289809,
+   "i_ring_total_peak_A": 4.844827797,
+   "i_ring_total_end_A": 0.01903327463,
+   "i_per_vplus_ring_end_A": 0.006344424876666667,
+   "s12a_end_V": 6.950081399e-09,
+   "s12b_end_V": 6.950081441e-09,
+   "attempt": "tmax 20 us, Gear",
+   "t_trip_flt_12a_ms": 19.74992572,
+   "t_trip_flt_12b_ms": 19.74992572
+  }
+ },
+ "passed": true,
+ "notes": "stall_sum is reported only. Servo electronics, wire inductance of the arm harness, thermal limits are not modelled."
+}

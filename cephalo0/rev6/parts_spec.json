@@ -130,25 +130,25 @@
       -58.0
      ],
      "to_xyz_mm": [
-      63.43413864646442,
+      63.408338247428375,
       0.0,
-      -52.10208750278698
+      -52.08768509032483
      ],
      "radius_mm": 2.5,
      "mounted_on": "S_L horn",
      "sweeps_to_leg_end_xyz_mm": [
-      84.98137464050981,
+      84.99974348001801,
       0.0,
-      -63.08253961830954
+      -63.11316043615463
      ]
     },
     {
      "id": "coupler",
      "kind": "capsule",
      "from_xyz_mm": [
-      63.43413864646442,
+      63.408338247428375,
       0.0,
-      -52.10208750278698
+      -52.08768509032483
      ],
      "to_xyz_mm": [
       107.67433526459199,
@@ -157,30 +157,30 @@
      ],
      "radius_mm": 2.5,
      "mounted_on": "crank pin / lever pin on the first swinging segment",
-     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev5_features.py (apply_body_features / features)"
+     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev6_features.py (apply_body_features / features)"
     },
     {
      "id": "bolt_L2",
      "kind": "capsule",
      "from_xyz_mm": [
-      109.2172942406179,
+      108.81278574343044,
       34.0,
-      -79.35100905948387
+      -79.05711643333764
      ],
      "to_xyz_mm": [
-      109.2172942406179,
-      52.0,
-      -79.35100905948387
+      108.81278574343044,
+      50.0,
+      -79.05711643333764
      ],
      "radius_mm": 2.0,
      "retracted_offset_y_mm": 8.0,
      "mounted_on": "shell wall via bolt housing",
-     "note": "extended pose; locks hinge 2 at 10.5 mm from its pin; sits in a blind bore (\u00d84.4) in segment 2; bore positions [[109.2, -79.4], [108.1, -89.8]]"
+     "note": "extended pose; locks hinge 2 at 11.0 mm from its pin; sits in a blind bore (\u00d84.4) in segment 2; bore positions [[108.8, -79.1], [107.9, -90.6]]"
     }
    ],
    "linkage": {
-    "a_mm": 12.100528830051942,
-    "b_mm": 50.6659851679471,
+    "a_mm": 12.130076927705606,
+    "b_mm": 50.69553326560076,
     "lever_c_mm": 13.3,
     "crank_axis_xz": [
      74.0,
@@ -191,11 +191,11 @@
      -76.7971691229811
     ],
     "crank_pin_stowed_xz": [
-     63.43413864646442,
-     -52.10208750278698
+     63.408338247428375,
+     -52.08768509032483
     ],
-    "crank_start_deg": 150.8295438698487,
-    "crank_end_deg": -24.836244098636033
+    "crank_start_deg": 150.82954176300075,
+    "crank_end_deg": -24.931059618864506
    },
    "pocket_overlaps_mm3": {
     "servo_S_L~servo_W": 0.0,
@@ -363,61 +363,61 @@
      ],
      "radius_mm": 2.5,
      "mounted_on": "crank pin / lever pin on the first swinging segment",
-     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev5_features.py (apply_body_features / features)"
+     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev6_features.py (apply_body_features / features)"
     },
     {
      "id": "bolt_L0",
      "kind": "capsule",
      "from_xyz_mm": [
-      126.51091112345226,
+      124.5787159369098,
       32.0,
-      -39.43943935019002
+      -41.081366201694024
      ],
      "to_xyz_mm": [
-      126.51091112345226,
+      124.5787159369098,
       46.0,
-      -39.43943935019002
+      -41.081366201694024
      ],
-     "radius_mm": 2.0,
+     "radius_mm": 2.5,
      "retracted_offset_y_mm": 9.0,
      "mounted_on": "shell wall via bolt housing",
-     "note": "extended pose; locks hinge 0 at 24.0 mm from its pin; sits in a blind bore (\u00d84.4) in segment 0; bore positions [[126.5, -39.4]]"
+     "note": "extended pose; locks hinge 0 at 23.5 mm from its pin; sits in a blind bore (\u00d85.4) in segment 0; bore positions [[124.6, -41.1]]"
     },
     {
      "id": "bolt_L0n",
      "kind": "capsule",
      "from_xyz_mm": [
-      126.51091112345226,
+      124.5787159369098,
       -32.0,
-      -39.43943935019002
+      -41.081366201694024
      ],
      "to_xyz_mm": [
-      126.51091112345226,
+      124.5787159369098,
       -46.0,
-      -39.43943935019002
+      -41.081366201694024
      ],
-     "radius_mm": 2.0,
+     "radius_mm": 2.5,
      "retracted_offset_y_mm": -9.0,
      "mounted_on": "shell wall via bolt housing",
-     "note": "extended pose; locks hinge 0 at 24.0 mm from its pin; sits in a blind bore (\u00d84.4) in segment 0; bore positions [[126.5, -39.4]]"
+     "note": "extended pose; locks hinge 0 at 23.5 mm from its pin; sits in a blind bore (\u00d85.4) in segment 0; bore positions [[124.6, -41.1]]"
     },
     {
-     "id": "bolt_L1",
+     "id": "bolt_L1n",
      "kind": "capsule",
      "from_xyz_mm": [
-      136.25596078221912,
-      24.5,
-      -28.96209853091389
+      135.67885369778617,
+      -24.5,
+      -28.839430633331414
      ],
      "to_xyz_mm": [
-      136.25596078221912,
-      42.5,
-      -28.96209853091389
+      135.67885369778617,
+      -39.5,
+      -28.839430633331414
      ],
      "radius_mm": 2.0,
-     "retracted_offset_y_mm": 8.0,
+     "retracted_offset_y_mm": -8.0,
      "mounted_on": "shell wall via bolt housing",
-     "note": "extended pose; locks hinge 1 at 6.2 mm from its pin; sits in a blind bore (\u00d84.4) in segment 1; bore positions [[136.3, -29.0], [140.4, -36.1]]"
+     "note": "extended pose; locks hinge 1 at 6.8 mm from its pin; sits in a blind bore (\u00d84.4) in segment 1; bore positions [[135.7, -28.8], [140.6, -36.8]]"
     }
    ],
    "linkage": {

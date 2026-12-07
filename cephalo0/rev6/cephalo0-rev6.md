@@ -1,18 +1,115 @@
-# Cephalo-0 rev 6: arm and joint geometry with real mechanisms
+# Cephalo-0 rev 6.1: arm and joint geometry with real mechanisms
 
-Written 2026-12-06.  Folder `/home/user/cephalo-1/cephalo0/rev6`.  Nothing outside this folder was edited.  Tags: [CAD] [calc] [repo] [datasheet] [web] [recall] [assumed] [sim].
+Written 2026-12-06, second pass (rev 6.1) the same day.  Folder `/home/user/cephalo-1/cephalo0/rev6`.  Nothing outside this folder was edited.  Tags: [CAD] [calc] [repo] [datasheet] [web] [recall] [assumed] [sim].
 Forest's rule (2026-12-05): every degree of freedom comes from a real constraint (pin, stop, cord, gear, linkage).  Nothing is posed by script.  In the MuJoCo runs a part moves only when an actuator or a load moves it, against real stops.
 
-## 0. Result in one page
+## Rev 6.1: second pass (read this first)
+
+Rev 6.1 closes the failing CAD lines of the first rev 6 hand-over (stage 6), finds the cause of the coupler problem of S2, settles the coupler design, and adds the pose table.  The sections 0 to 11 below are the stage 6 note; every statement that 6.1 made wrong carries a line starting "6.1:".  What changed in files: `CHANGELOG.md`.  What the others must change: `changes_for_others.md`.  Tags: [CAD] [calc] [repo] [datasheet] [recall] [assumed] [sim].
+
+### R0. Result in one page
+
+1. **CAD: 158 of 160 lines pass** (stage 6: 140 of 154).  The 154 old lines: 152 pass.  The 6 new lines all pass.  The two that do not pass are explained and bounded in R1: the hull-method ring line of rotor A (780.2 mm3, a hull artefact: exact ring 0.0 mm3) and the OPEN notch of the A coupler lug slot (66.6 mm3, needs the snap cover decision).  The regression with the cants at zero gives **159 of 160** (only the OPEN notch; stage 6: 153 of 154) [CAD, `rev6_checks_out.txt`].
+2. **The biggest problem I found is not in the list of 14 lines.**  The trimmed A root segment (segment 2) carried zero-thickness fins left by a boolean on coincident faces (the same cut is used for B segment 1, where no fin was measured).  They have no volume, so every overlap line passed, but they touched the B band: `min_gap` read 0.0 mm at 24 to 48 deg of relative rotor angle.  I fixed the geometry (`rev6_joints.seam_relief` now cuts with the cutter).  The brute-force rotation test then gives a true smallest gap of 3.00 mm (A blade to the B band) and 1.49 mm (B blade to the cap) [CAD].
+3. **The rotor ring "collision" of 1138 mm3 was not real.**  The old line revolves the convex hull of the blade outline; the trimmed root is concave.  The exact ring (per-slice annuli of the solid) has 0.0 mm3 overlap and 2.89 mm (A) and 1.40 mm (B) clearance; an independent test that turns the blade through 360 deg in 1.5 deg steps has 0.0 mm3 at all 240 angles in both directions.  The old line stays in the check list and still fails (780.2 mm3 after the geometry fix).  Two coupler and bolt collisions were real and are fixed (A coupler plate moved to the -y side; B L0 bolt moved; A upstream bore).
+4. **The S2 coupler problem was a model error.**  The coupler `connect` equality in `arm_gen.py` was 685 times softer in the slot model than in the model without the slot joint, and the slot limit was soft.  At a 13 N foot load the pin stretched 0.19 mm, which is 1.8 deg of leg angle whatever the play.  A one-arm static test against the analytic linkage shows it: stretch 0.194 mm and a residual error of 1.8 deg (stage 6 model) against 0.003 mm and 0.03 deg (6.1) [sim, `coupler/static_test_*_out.txt`].  With the model fixed, S2 passes with a real slot: lift 56.8 mm and feet 17.3 / 8.4 N at the design play of 0.02 mm (rigid coupler 57.7 mm, 14.4 / 11.3 N) [sim].
+5. **Tolerated lost motion: 0.05 mm total** with rigid links (lift 56.2 mm, feet 19.2 / 6.5 N; 0.1 mm gives 21.7 / 4.0 N and fails the 5 to 20 N band).  The chain stiffness matters as much: at 0.02 mm of play the feet stay in the band only at **30 kN/mm or more** (20.0 / 5.7 N, on the edge); 10 kN/mm gives 21.4 / 4.4 N, 1 kN/mm a lift of 46.8 mm [sim, stiffness values assumed].  Two 5 x 3 mm aluminium plates with pins in bronze inserts are 31 kN/mm; steel 61 kN/mm; a pin bearing directly in the printed lug 4.4 kN/mm [calc].
+6. **Coupler design settled: cone seat with Belleville stack, steel plates, pins in bronze inserts.**  Worst-case lost motion 0.020 mm [calc, assumed tolerances].  The flexure is rejected: an elastic element in the chain counts like lost motion (R2.4).
+7. **A new finding from the fix: the B crank carries the body-hinge moment.**  With the stiff coupler, the B crank servo (enabled and holding, as `s3_deploy.py` leaves it) takes 2.3 N m (47 % of stall) at hover and the L0 bolts get 629 N instead of 1133 N; S3 fails the D7 L0 lines.  With the B crank switched off before the spin the L0 bolts carry 1158 N and S3 passes 28 of 29 [sim].  Firmware must switch the B crank off (or limit its torque) in propeller mode.
+8. **Pose table:** `pose_table.json`, 4 arms x 4 poses.  The plant ends the A leg at -134.21 deg (CAD stop -134.515) and the B body hinge at -155.07 deg (CAD -156.0) under the stand-up load with 0.02 mm of play; at the as-printed 0.86 mm the A leg ends at -130.62 deg, which is the cosim D2 number (-130.6) [sim].  So D2 was the coupler model and the as-printed play, not the firmware table.
+9. **Physics on the final model:** S1 15 of 15, S3 26 of 29 (28 of 29 with the B crank off), S6 3 of 3.  S3 D1 now passes (A exit hinge -63.36 deg for a target of -63.233; stage 6: -63.97, from the 0.3 mm of play: the first 6.1 pass with the stiff equality and 0.3 mm gave -63.96).  S2: see R2.
+
+### R1. The 14 failing CAD lines
+
+The table is in `CHANGELOG.md` with causes and fixes.  In short: lines 1, 2, 13 (B L0 insert and bolt against segment 1) closed by moving the L0 bolt (rho 24.0 -> 23.5 mm, 50 -> 56 deg) [CAD]; lines 3 to 8 (A deploy against body, 0.03 to 0.39 mm3) closed by rebuilding the swing pocket from the whole surface of every moving part (pocket volume A 3035 mm3, B 1674 mm3; stage 6: 2177 and 1105) [CAD]; line 10 (A coupler plate against the body, 75.5 mm3) closed by putting the plate and the lever pin on the -y side [CAD]; lines 11, 12 (A bolt L2, 7.77 mm3) closed by a clearance bore in segment 1 [CAD]; line 9 (rotor ring) not a collision (above); line 14 (notch) open.
+
+Smallest clearances now [CAD, `rev6_ring_bruteforce_out.txt`, `rev6_ring.py`]:
+
+| Pair | Exact ring | Brute force (1.5 deg steps) |
+|---|---|---|
+| rotor A blade against the B band, B arms, eye | 2.89 mm, overlap 0.0 | 3.00 mm (band), 4.05 mm (B arms), 0.0 mm3 |
+| rotor B blade against the A arms, cap, eye | 1.40 mm, overlap 0.0 | 1.49 mm (cap), 8 mm or more (A arms), 0.0 mm3 |
+
+The ring is smaller than the brute-force gap by 0.1 mm: it is the conservative one (the 0.05 mm opening removes slivers, the revolve has 192 segments).
+
+Lines written or changed after a first result (labelled, not bent):
+
+* **New lines, written after the first full rev 6 run:** the exact ring (overlap, clearance 1.0 mm) per rotor, and the two L0 insert lines (swept through 87 deg; stowed gap 0.3 mm).  The stage 6 hull line is unchanged and still reported.
+* **The 0.05 mm opening in the ring slices** was chosen after a first prototype gave a false 534 mm3 overlap from zero-width spikes of the trimmed blade.  The brute-force test does not use it.
+* **The B L1 rho 6.79** (stage 6) stays.
+* **Model of record changed after the first S3 pass:** the first S3 pass of 6.1 ran on the 0.3 mm coupler model and gave D1 -63.96 deg.  I changed the default model to the design play of 0.02 mm and reran.  Both passes are in `phys6/out/` (`stage61_first_pass/`).
+
+### R2. The coupler: cause, fix, design
+
+**R2.1 Cause.**  The stage 6 model gave 24 N on each A foot and 1.5 N on each B foot at any play, and an offset of about 0.3 mm of A leg travel that did not shrink with the play.  In MuJoCo a soft constraint has a diagonal R = (1 - d) / d x (inverse mass).  The coupler `connect` had `solimp 0.99 0.999 0.0005` and the default `solref`, so in the slot model its regularisation R was 685 times larger than in the rigid model (the inverse mass of the constraint, estimated from `body_invweight0`, is much larger when the slide with its 0.3 kg armature is in the chain) and it stretched under the foot load.  The slot limit (`solimp 0.95 0.99`) was soft as well.  I did not look at the equality because the slot looked like the only compliance in the chain.
+
+**R2.2 One-arm static test** (`coupler/static_test.py`).  One A arm in leg mode, root segments fixed, the crank held by a stiff position servo, a vertical force at the foot.  Analytic expectation: the exit hinge angle equals the kinematic solution of the crank-rocker, whatever the load; a lost motion s lets the load move the leg back by s / 2 / (dL/dtheta) at most, with dL/dtheta = 0.1140 mm/deg at the leg end [calc].  Crank, 150.83 -> -24.93 deg; crank a 12.130 mm, coupler b 50.696 mm.
+
+| Total play (mm) | Foot load (N) | Expected (deg) | Stage 6 model (deg) | Rev 6.1 model (deg) | Stretch of the connect, stage 6 / 6.1 (mm) |
+|---|---|---|---|---|---|
+| 0 | 13 | 0 | 0.003 | 0.0002 | 0.0003 / 0.0000 |
+| 0.02 | 13 | 0.088 | 1.992 | 0.116 | 0.194 / 0.003 |
+| 0.1 | 13 | 0.439 | 2.322 | 0.465 | 0.194 / 0.003 |
+| 0.3 | 13 | 1.316 | 3.137 | 1.323 | 0.193 / 0.003 |
+| 0.3 | 40 | 1.316 | 4.176 | 1.384 | 0.294 / 0.009 |
+
+The stage 6 model is off by the same 1.8 deg at every play with a slot joint; without the slot joint (play 0) the same equality stretches only 0.0003 mm, so the rigid case passed in stage 6 and every model with a slot failed.  The 6.1 model follows the analytic line to 0.03 deg at 13 N.
+
+**R2.3 S2 stand-up against the lost motion** (`phys6/s2_play.py`, `coupler/coupler_lost_motion.png`, `coupler/coupler_analysis_out.txt`; criteria T1 to T4 fixed before the sweep was read: lift >= 50 mm, tilt <= 8 deg, every foot 5 to 20 N, crank <= 80 % of stall) [sim]:
+
+| Lost motion (mm) | Lift (mm) | Feet A / B / A / B (N) | A leg end / B body hinge (deg) | T1 to T4 |
+|---|---|---|---|---|
+| 0 (rigid) | 57.7 | 14.4 / 11.3 / 14.6 / 11.3 | -134.33 / -155.50 | pass |
+| 0.02 (design, cone seat) | 56.8 | 17.3 / 8.4 / 17.5 / 8.4 | -134.21 / -155.07 | pass |
+| 0.05 | 56.2 | 19.2 / 6.5 / 19.3 / 6.6 | -134.07 / -154.72 | pass |
+| 0.1 | 55.3 | 21.7 / 4.0 / 21.8 / 4.1 | -133.85 / -154.30 | fail (feet) |
+| 0.3 | 53.3 | 25.2 / 0.4 / 25.3 / 0.7 | -132.97 / -154.44 | fail (feet) |
+| 0.86 (as printed) | 47.8 | 24.4 / 0.4 / 25.1 / 1.7 | -130.62 / -156.10 | fail (lift, feet) |
+| 0.02 + 30 kN/mm chain | 55.9 | 20.0 / 5.7 / 20.2 / 5.7 | -134.09 / -154.73 | fail by 0.2 N (edge) |
+| 0.02 + 10 kN/mm chain | 54.9 | 21.4 / 4.4 / 21.5 / 4.4 | -133.79 / -154.16 | fail (feet) |
+| 0.02 + 1 kN/mm chain | 46.8 | 23.4 / 2.4 / 23.5 / 2.4 | -130.24 / -150.82 | fail (lift, feet) |
+
+Tilt peak 5.7 to 6.3 deg and A crank peak 3.6 to 3.8 N m (73 to 77 % of stall) in every row.  **Tolerated lost motion: 0.05 mm** with rigid links; with an elastic chain the sum of the play and the stretch at the coupler peak force (about 750 N) must stay under about 0.05 mm, which means 30 kN/mm or more.  The rigid case does not give the ideal 12.9 N on each foot (14.4 / 11.3 N): four feet are statically indeterminate, and the rigid model's foot heights differ by the legs' own geometry.  A foot-height error of 0.5 mm unloads two feet [assumed, 10 N per mm].
+
+**R2.4 Design decision.**  Cone seat (half angle 15 deg) with a Belleville stack stays (`rev6_coupler.py`): the preload acts along the pin and takes the lost motion up without adding compliance along the coupler force.  A flexure replaces lost motion with elasticity of 1 to 10 kN/mm, and the sweep shows that this fails S2 the same way as 0.3 mm of play.  The chain needs steel plates (61 kN/mm) or aluminium plates of at least 5 x 3 mm each with bronze inserts (31 kN/mm); the lever pin may not bear directly in the printed lug (4.4 kN/mm).  [calc, E from recall, section assumed].
+
+**R2.5 The B crank finding.**  Hover with the stiff coupler: B crank 475 per mille of stall (2.3 N m), L0 and L0n bolts 814 N at the maximum run and 629 N at hover, B body-hinge pin load 4833 N; stage 6 had 0.09 N m, 1132 N and 1084 N because the soft coupler leaked the load.  With `REV61_B_CRANK_OFF=1` the numbers are 1158 N and 1279 N and S3 passes 28 of 29 (D4 as written fails, as in stage 6 and rev 5).  A servo gear train will not hold 2.3 N m for long; the bolts must carry the moment.  This is an interface item for the firmware (switch off) and the electronics (torque limit).
+
+### R3. The pose table
+
+`pose_table.json`: arms 0 and 2 (A), 1 and 3 (B) x stowed, propeller, leg end, stance.  For each joint: CAD stop, the MuJoCo limit, the loaded angle from a rev 6.1 run, the difference, the lock-sense window and the servo goals (crank and winch, counts of 4096 per turn from the stowed home).  Stop compliance [sim]: MuJoCo joint-range limit, `solref 0.002 s` damping ratio 1, `solimp 0.99 0.995 0.0005` rad; the plant limit sits 0.1 deg beyond the CAD stop for swing hinges and 0.5 deg beyond the knuckle curl value; the B swing hinge stop penetrates 0.009 deg at 0.34 N m (38 N m per deg).  A real stop is stiffer.
+
+| Arm, pose, joint | CAD (deg) | Loaded (deg) | Why they differ |
+|---|---|---|---|
+| A, stowed, exit hinge | 0 | -0.009 to -0.013 | detent seat and end faces (S6) |
+| A, propeller, exit hinge | -63.233 | -63.36 / -63.35 | plant limit 0.1 deg beyond the CAD stop (-63.333) plus 0.03 deg of soft-limit penetration; stage 6 had -63.97 from the 0.3 mm of play (the 6.1 first pass with 0.3 mm gave -63.96) |
+| A, leg end and stance, exit hinge | -134.515 | -134.21 | the leg is held by the crank toggle, not by a stop: crank position loop under 3.8 N m (-134.33 with rigid links), 0.12 deg from 0.02 mm of play (static test: 0.116) |
+| B, propeller, swing hinge | -87.453 | -87.562 | plant limit -87.553 plus 0.009 deg of penetration |
+| B, propeller, body hinge | 0 | -0.249 | held by L0, L0n; clearance and bolt play |
+| B, leg end and stance, body hinge | -156.0 | -155.07 | toggle of the B crank-rocker under the foot load; lost motion and the crank position loop (-155.50 with rigid links) |
+| any knuckle, propeller | -12.0 | -12.516 | the plant curl limit is -(12 + 0.5) = -12.5 deg; the cord pulls to the limit |
+| any knuckle, stowed and leg | 0 | 0.003 | end faces |
+
+**Cosim D2** (firmware leg ends -134 and -156 against plant -130.6 and -149.8 to -152.2) is explained: the cosim plant had the soft coupler equality and 0.3 mm of play.  The same A leg end (-130.62 deg) appears in 6.1 at the as-printed play of 0.86 mm.  At the design play the plant is within 0.31 deg (A) and 0.93 deg (B) of the CAD stops.  Lock-sense: a window of +-1.5 to +-2 deg around the loaded angle (rule in `rev6_pose_table.py`; [assumed]).  Sense the exit hinge angle, not the crank: near the toggle one degree of the hinge is 9.6 deg of crank (A) and 5.5 deg (B).
+
+### R4. Regenerated outputs
+
+`arms_deliver.py` (no longer needs `sim_results.json`), `rev6_patch_actuators.py`, `parts_spec.json`, `loads.json` (the A stance rows moved with the leg end and the canted segments), `actuators.json`, `arms_actuators.json`, `parts_list.csv`, the STL parts (`cephalo0_stl/`, `stl/`, `mjcf/parts/`), the MJCF (`mjcf/`, `phys6/mjcf/`), `mjcf/INTERFACE.md`.  Physics on the final model [sim, `phys6/out/*_p.json`]: S1 15 of 15; S3 26 of 29 (D4 as written; D7 L0 and L0n of the B body hinge for the reason in R2.5; with the B crank off 28 of 29); S6 3 of 3.  The S2 four-variant run (`s2_standup.py`) was not rerun; the sweep above replaces it.  Rotor inertia: A 0.0217 kg m2, B 0.0159 kg m2 per arm [CAD].
+
+### R5. Unproven in 6.1
+
+The ranked list is at the end of the note (section 11).
+
+## 0. Result in one page (stage 6; 6.1 changes are in the Rev 6.1 section above)
 
 1. **Blade incidence is solved by a canted exit hinge.**  The pin axis of the A exit hinge is turned 16.860 deg about the outward radial line.  The pin axis of the B swing hinge is turned -14.335 deg.  At the propeller stop every blade segment of both blades has 16.0 deg of incidence to the rotor plane, measured on the posed CAD frames (15.95 to 16.05 deg; the two root segments are 14.9 and 15.2 deg) [CAD, `rev6_incidence.py`].  Rev 5 CAD had 0 deg and gives no lift [sim].
 2. **Lowest incidence that hovers with margin.**  Hover at 51.6 N needs 81 % of 3.6 N m at 14 deg, 76 % at 16 deg, 91 % at 12 deg [sim, blade-element, `phys6/out/inc_sweep.json`].  The 80 % line is at 14.5 deg [sim, interpolated].  I chose 16.0 deg: 2.74 N m per rotor at 1744 rpm (A) and 2045 rpm (B), 76 % of the ESC limit.  The flight study assumed 18 deg (1625 / 1878 rpm).  The rpm goes up 7 and 9 %.
 3. **The biggest problem found.**  The first canted build stalled the B body hinge at -19 deg in the S2 stand-up: the retracted L1 bolt met the L0 insert.  A canted bolt axis drops 7.7 mm toward the root over 31 mm of lateral reach.  Fix: L1 goes to the other side of the arm (the -y face), where the tilt goes away from the root.  S2 then runs through (section 6).  Body2 has to mirror its L1 bolt and cam.
-4. **Zero-play coupler: designed, not proven.**  A cone seat (half angle 15 deg) with a Belleville stack takes the worst residual lost motion from 0.86 mm (as printed) to 0.020 mm [calc, assumed tolerances], at 5.2 USD per arm [assumed].  But the S2 stand-up only passes with a RIGID coupler in the model: lift 57.4 mm, feet 10.4 to 15.4 N.  With any slide joint in the coupler, even 0.001 mm of play, the model gives 49.8 mm and puts 24 N on each A foot and 1.7 N on each B foot.  The offset is about 0.3 mm of A leg travel that does not shrink with the play.  I did not find the cause.  It is either a model artifact or a real sensitivity of a four-point stance to a 0.5 mm foot-height error.  A bench test has to settle it.
+4. **(6.1: the S2 statement in this item is withdrawn, see R2.)  Zero-play coupler: designed, not proven.**  A cone seat (half angle 15 deg) with a Belleville stack takes the worst residual lost motion from 0.86 mm (as printed) to 0.020 mm [calc, assumed tolerances], at 5.2 USD per arm [assumed].  But the S2 stand-up only passes with a RIGID coupler in the model: lift 57.4 mm, feet 10.4 to 15.4 N.  With any slide joint in the coupler, even 0.001 mm of play, the model gives 49.8 mm and puts 24 N on each A foot and 1.7 N on each B foot.  The offset is about 0.3 mm of A leg travel that does not shrink with the play.  I did not find the cause.  It is either a model artifact or a real sensitivity of a four-point stance to a 0.5 mm foot-height error.  A bench test has to settle it.
 5. **Stow detent and hold.**  Ball plungers in a conical dimple: A exit 0.30 N m, B body hinge 0.60 N m, B swing hinge 0.30 N m, knuckles 0.05 N m, release at 3 deg.  S1 passes 15 of 15 (without the detent 12 of 15).  The A crank takes 0.66 N m (13 % of stall) in the swing.
 6. **Lock bolts and skin.**  The B and A bolt tails now end inside the inner skin (L2 +0.49 mm, L1 +0.29 mm, L0 +3.01 mm; rev 5 -0.76 and -1.25 mm).  The B body-hinge lock path is drawn and sized: Ø5 bolt, steel insert, 2.3 mm Al doubler, CFRP straps.  The A coupler-slot notch stays OPEN at 66.47 mm3 (rev 5: 66 to 68).
-7. **CAD checks: 140 of 154 pass** (rev 5: 153 of 154).  The regression with the cants set to zero gives 153 of 154 (only the OPEN notch).  14 lines are listed as FAIL or OPEN with numbers in section 8.  Most are 0.03 to 17 mm3 contacts of the canted parts with each other or with body parts; the largest is the A rotor ring against the other rotor's arms (1138 mm3).
-8. **Physics:** S1 15 of 15, S2 lift 47.6 mm at the rev 5 play of 0.3 mm and 57.4 mm with a rigid coupler, S3 26 of 29 (D1 0.74 deg off, D4 tail knuckles as in rev 5).
+7. **CAD checks: 140 of 154 pass** (6.1: 158 of 160, see R0) (rev 5: 153 of 154).  The regression with the cants set to zero gives 153 of 154 (only the OPEN notch).  14 lines are listed as FAIL or OPEN with numbers in section 8.  Most are 0.03 to 17 mm3 contacts of the canted parts with each other or with body parts; the largest is the A rotor ring against the other rotor's arms (1138 mm3).
+8. **Physics (6.1: S1 15 of 15, S3 26 of 29, S6 3 of 3 on the final model; S2 in R2):** S1 15 of 15, S2 lift 47.6 mm at the rev 5 play of 0.3 mm and 57.4 mm with a rigid coupler, S3 26 of 29 (D1 0.74 deg off, D4 tail knuckles as in rev 5).
 
 ## 1. What changed from rev 5
 
@@ -125,6 +222,8 @@ The rev 5 physics used 0.3 mm total.  With four printed pin joints in the chain 
 * Cost: 1.5 g per arm (6 g for four), about 5.2 USD per arm (21 USD for four), six extra parts per arm, one reaming setup [assumed].
 
 ### 3.3 S2 stand-up with the lost motion varied
+
+**6.1: this table and the text under it are the stage 6 result and are withdrawn.  The offset that did not shrink with the play was the soft coupler equality of the model (R2.1).  The sweep of 6.1 is in R2.3.**
 
 S2: the robot lifts 5.26 kg from the floor on four legs.  Pass lines were written before the first run (`phys6/s2_standup.py`): lift >= 50 mm, tilt < 8 deg, crank < 3.9 N m, winch < 235 N.  `s2_play.py` adds **P10: every foot between 5 and 20 N** (ideal 12.9 N).  The band I state for the rigid coupler is 10.4 to 15.4 N.  Rev 5 gave 10.6 to 15.2 N [repo].  All runs: friction 0.6, detent set dA, final rev 6 model, `phys6/out/s2_play_flip.log` [sim].
 
@@ -253,6 +352,8 @@ Scripts: `phys6/s1_stow.py`, `s2_standup.py`, `s2_play.py`, `s3_deploy.py`.  Cho
 
 ## 8. CAD checks (`rev6_checks.py`, all rev 5 checks rerun plus new ones)
 
+**6.1: this section is the stage 6 result (140 of 154).  The 6.1 result is 158 of 160 (R0, R1, `CHANGELOG.md`); with the cants at zero 159 of 160.**
+
 **140 of 154 checks pass** (`rev6_checks_out.txt`, 3 min 13 s).  Rev 5: 153 of 154.  With the cants set to zero (`REV6_CANT=0,0`) the same script gives **153 of 154**: only the OPEN notch (65.6 mm3) fails.  So every line below except the notch comes from the canting.
 
 Failed or OPEN, with numbers (14 lines: 13 FAIL, 1 OPEN):
@@ -275,24 +376,27 @@ One more line failed in the first full run: B lock bores, wall to the edge of th
 
 * The CAD is the manifold3d solid; the checks are volume overlaps in mm3 with a 0.05 mm3 tolerance in places (see `rev6_checks.py`).  The stepped pocket is an envelope, not a machined shape.
 * MuJoCo model: hinge axes on the CAD pins; knuckle and exit stops from the CAD; cord as one spatial tendon per arm with wrap drums at the lever radius; coupler as a crank-rocker with a connect equality and a slide "slot" for lost motion; bolts as slide joints with capsule contact on jaw boxes; the detent as a passive joint torque; the aero as a blade-element per segment on the plan polar [assumed].  Time step 0.2 ms.
-* The slot model has a 0.3 mm offset that does not scale with the play (section 3.3).  I do not trust S2 for lost motion below 0.1 mm.
+* 6.1: the 0.3 mm offset of the slot model was the soft coupler equality (R2.1), fixed.  The one-arm static test follows the analytic linkage to 0.03 deg at 13 N.  S2 is now usable for lost motion down to 0.001 mm; the elastic cases use assumed stiffness values, and a 100 kN/mm slide is numerically unstable in this model.  The equality is as stiff as MuJoCo allows (impedance 0.9999): the model has no compliance of its own in the coupler any more, so all elasticity in S2 is the explicit `cstretch` joint.
+* 6.1: stops are MuJoCo soft limits (R3); a steel pad is stiffer.  The servo is a position loop with a DC motor; the gear train has no friction or backlash that would hold a load unpowered, so the B crank result of R2.5 is a model result that needs a bench check.
 * Hinge pins have bore play in the physics model of 2 to 3 deg at the A exit hinge [recall, from physics].  The incidence in flight will carry that.
 * Ground effect is on in S3 (stand) and off in the hover trim.  They disagree by 8 N at the flight-study rpm.  Not resolved.
 * Not modelled: print warp, layer anisotropy, wear of the cone seats and dimples, temperature, cord stretch under load beyond the tendon stiffness.
 
-## 10. Untested hardware and unproven, ranked
+## 10. How to run, and what was regenerated
 
-1. **Coupler lost motion under load.**  The design is sized.  The sim cannot confirm it.  Bench test: print, ream, cone-seat; measure free play with a dial gauge at the leg tip; stand the leg on a plate and measure the four-foot height spread.  If the spread is above 0.5 mm the legs need compliance or a levelling foot.
-2. **Body2 mirrors L1, cuts the pocket and builds the load path.**  Nothing of body2 is changed here.  The L1 flip is proven only in my model.  The Al doubler and straps are untested.
-3. **Printed hinge bore play.**  A 2 to 3 deg bore play on the canted hinge goes straight into the incidence (16 +- 2 deg).  Hover torque at 14 deg is 81 % of the ESC limit.  A ream or a bush in the bore is needed; I assumed a bush.
-4. **Hover rpm 7 to 9 % above the flight study.**  The flight2 trim must be rerun with the CAD frames.  S3's stand thrust is 8 N above the weight at the old rpm; the cause (ground effect or the polar) is not isolated.
-5. **Detent plungers.**  Ø3 ball at 10 to 14 N is at the top of the stock range; the knuckle 5 N seat needs a different part; dimple wear; friction 0.15 is assumed.
-6. **Insert on printed PETG**: SF 1.71 at 2060 rpm on an assumed 45 MPa.  Print-direction test needed.
-7. **Slot-wall pocket**: 2177 and 1105 mm3 of the body wall removed, up to 4.5 mm past the wall face.  No stiffness check.
-8. **S1 radius margin 0.13 mm** (150.02 against 150.15) and S3 D1 0.74 deg are tight.
-9. **A coupler notch**: a 7 x 8 mm window (open, decision with Forest).
-10. **A rotor ring against the other rotor's arms, 1138 mm3.**  Needs a body-side change or a smaller raised corner.
+See `README.md`.  Every script is under 5 minutes.  6.1 regenerated `arms_deliver.py` output (`actuators.json`, `arms_actuators.json`, `parts_spec.json`, `parts_list.csv`), `loads.json`, `cad_out.txt`, `tendon_check.json`, the STL, the MJCF and the checks; the rev 6 text fields of the actuator table are put back by `rev6_patch_actuators.py`.  `arms_sim.py` (the straight-axis single-arm model) is not run for rev 6.  Leg shape is the 12 deg curl without palm relief and the steering is the moving-mass pack, as pending with Forest; the arm geometry here assumes both.
 
-## 11. How to run, and what was not regenerated
+## 11. Untested hardware / unproven
 
-See `README.md`.  Every script is under 5 minutes.  Not regenerated: `arms_deliver.py`, `parts_spec.json`, `loads.json` (they need `arms_sim.py`, which runs the straight-axis single-arm model).  `arms_actuators.json` is the rev 5 table with the rev 6 fields patched.  Leg shape is the 12 deg curl without palm relief and the steering is the moving-mass pack, as pending with Forest; the arm geometry here assumes both.
+Ranked, most important first.
+
+1. **Coupler chain: free play and axial stiffness on the real print.**  The sim says the chain must have a lost motion plus stretch of about 0.05 mm or less, which means free play under 0.02 mm and an axial stiffness of 30 kN/mm or more (R2.3).  The design (cone seat, Belleville stack, steel plates, bronze inserts) is sized, not built.  Bench test: print, ream, cone-seat; dial gauge at the leg tip for free play; pull the coupler with 750 N and measure the stretch; stand the leg on a plate and measure the four-foot height spread (0.5 mm unloads two feet [assumed]).
+2. **B crank in propeller mode.**  The sim shows the crank servo carrying 2.3 N m of the body-hinge moment when it stays enabled, and the bolts sharing the rest (R2.5).  Whether a real STS3250 unpowered holds, slips or breaks at that torque is not known.  The firmware has to switch it off or limit it; not tested on hardware or with a gear model.
+3. **Body3 mirrors L1, moves the A plate and slot to -y, moves the B L0 bolt, cuts the larger pocket (A 3035, B 1674 mm3 of wall) and builds the load path.**  Nothing of the body is changed here.  The pocket has no stiffness check; the Al doubler and straps are untested.
+4. **Printed hinge bore play.**  A 2 to 3 deg bore play on the canted hinge goes straight into the incidence (16 +- 2 deg).  Hover torque at 14 deg is 81 % of the ESC limit.  A ream or a bush in the bore is needed; I assumed a bush.
+5. **Loaded angles and lock-sense windows are those of MuJoCo soft stops.**  The window rule is mine (R3, `rev6_pose_table.py`).  The leg end row is read from the stand-up (no run without ground contact), and the knuckle rows in the leg and stance poses have the CAD and limit values only.  A steel pad stop is stiffer than the plant stop.
+6. **Hover rpm 7 to 9 % above the flight study.**  The flight2 trim must be rerun with the CAD frames.  S3's stand thrust is 8 N above the weight at the old rpm; the cause (ground effect or the polar) is not isolated.
+7. **Detent plungers.**  Ø3 ball at 10 to 14 N is at the top of the stock range; the knuckle 5 N seat needs a different part; dimple wear; friction 0.15 is assumed.
+8. **Insert on printed PETG**: SF 1.71 at 2060 rpm on an assumed 45 MPa.  Print-direction test needed.
+9. **CAD check lines that do not pass.**  The hull-method ring line of rotor A (780.2 mm3) fails by construction (hull of a concave outline); the check owner has to accept the exact-ring and brute-force lines instead.  The A coupler notch is OPEN (66.6 mm3, a 7 x 8 mm window; decision with Forest).  Zero-thickness fins were found and removed on the A root segment; other trimmed segments were not scanned for them beyond the rotor pairs of R1.
+10. **Physics runs not repeated in 6.1:** the four-variant S2 (`s2_standup.py`), the S3 D4 line as written (tail knuckles, known since rev 5), and 2060 rpm (the A rotor reaches 1925 rpm at the 3.6 N m ESC limit).  S1 radius margin is 0.13 mm (150.02 against 150.15).

@@ -19,10 +19,15 @@ C41,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,analog supply decoupli
 C42,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,reset filter,element C
 "C43,C44,C45",3,100p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"RC filter 330 ohm x 100 pF = 33 ns, input of the timer encoder mode",element C
 C46,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,CAN transceiver bypass,element C
+"C47,C48",2,100u 50V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,Device:C_Polarized,,,,no,"OFF-BOARD aluminium electrolytic 100 uF 50 V radial 8 x 12 mm, 105 C, in the ESC housing bay beside the board (body3 changes_for_others.md item 4), wired to the pads of J7; ESR about 0.3 ohm at 20 C [assumed]; 43.3 V bus peak (S4) is 87 % of the rating",CAP_ESR
+C49,1,1u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,1 uF 50 V ceramic at the buck input,CAP_ESR
 "C5,C6,C7,C8,C9,C10,C11,C12",8,22u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 22 uF 50 V X7R 1210; 12 uF at 30 V DC bias (derating 55 percent, [assumed])",CAP_ESR
+C50,1,10p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"crystal load capacitor: 2 x (8 pF load - about 3 pF stray) = 10 pF each [assumed values, check against the crystal chosen]",element C
+C51,1,10p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,crystal load capacitor,element C
 D1,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW SMC class; clamps the regeneration spike when the pack switch opens",D_TVS36
 "D2,D3,D4",3,bootstrap,Diode_SMD:D_SOD-123,Device:D,,,,no,"fast diode >= 50 V, 1 A, trr < 50 ns, SOD-123 or SMA",D_FAST
 "D5,D6",2,TVS 15V,Diode_SMD:D_SMC,Device:D_Zener,,,,no,"TVS 15 V stand-off, 400 W class, SMF or SOD-123FL",D_TVS15
+D7,1,hold-up diode,Diode_SMD:D_SMA,Device:D_Schottky,,,,no,"Schottky diode 60 V, 1 A, SMA or SOD-123F class, reverse leakage under 1 mA at 100 C: blocks the hold-up capacitors from the collapsing bus",D_SCHOTTKY_HU
 FB1,1,0R1,Inductor_SMD:L_0603_1608Metric,Device:FerriteBead,,,,no,"ferrite bead 600 ohm at 100 MHz, 1 A: analog supply of the MCU and the NTC dividers",element R
 J1,1,BUS IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"power pads, 10 AWG silicone leads, 60 A",none (connector or test point)
 J2,1,MOTOR,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,"three power pads, 10 AWG silicone phase leads, 50 A peak each",none (connector or test point)
@@ -30,6 +35,7 @@ J3,1,ENCODER,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,Connecto
 J4,1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,Connector_Generic:Conn_01x05,,,,no,"SWD header, 1.27 mm Cortex debug class or 5-pin 2.54 mm",none (connector or test point)
 J5,1,COMMAND,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,"command link: CAN_H, CAN_L, FAULT_N (input to the ESC, push-pull from the flight board, high = run), BMS alert input, ground",none (connector or test point)
 J6,1,MOTOR NTC,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"two small pads or JST-SH: winding NTC, ground",none (connector or test point)
+J7,1,HOLD-UP CAP,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"two solder pads for the two off-board hold-up cans (VHU, GND), 22 AWG leads 30 mm",none (connector or test point)
 L1,1,33u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 33 uH, saturation >= 1.2 A, DCR <= 300 mohm",element L
 L2,1,10u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 10 uH, saturation >= 0.8 A",element L
 "Q1,Q2,Q5,Q6,Q9,Q10",6,HS FET,Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm,Device:Q_NMOS_GDS,Infineon,BSC030N08NS5,[recall],no,"N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",NMOS_80V3M
@@ -52,22 +58,23 @@ R39,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,board NTC pull-up 1 %,el
 "R4,R12,R20",3,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"gate-source pull-down, low side",element R
 R40,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"winding NTC pull-up 1 % (10 k NTC in the motor winding, wire in the motor harness) [assumed 10 k class]",element R
 R41,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"series resistor 1 k in the harness lead (ESD, open-lead protection)",element R
-R42,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top: turn-on at 21 V on VBUS,element R
-R43,1,6k04,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom,element R
-R44,1,133k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable hysteresis: feeds V12 back to EN, turn-off at about 13 V on VBUS. Needed so the buck does not chatter while the precharge resistor feeds the bus (found in sim S1)",element R
-R45,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback top 1 %,element R
-R46,1,7k15,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 % (gain 1 + 100k/7.15k = 14.99 = DIV),element R
-R47,1,31k6,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"feedback top 1 % (gain 1 + 31.6k/10.0k = 4.16, close to DIV 4.125 within the 0.8 V tolerance)",element R
-R48,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 %,element R
-R49,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,reset pull-up,element R
+R42,1,4R7 2W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"hold-up charge resistor 4.7 ohm, pulse-rated 2512 (2 W class): limits the charge of the 200 uF to 6.4 A at a 30 V step, 1 ms time constant, 90 mJ in the resistor per step [calc]; a 0603 is not pulse-rated for this [recall]",element R
+R43,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable divider top, from VHU (v3): turn-on at 21 V on VHU, i.e. about 22 V on the bus (diode and resistor drop)",element R
+R44,1,6k04,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom,element R
+R45,1,133k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable hysteresis: feeds V12 back to EN, turn-off at about 13 V on VBUS. Needed so the buck does not chatter while the precharge resistor feeds the bus (found in sim S1)",element R
+R46,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback top 1 %,element R
+R47,1,7k15,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 % (gain 1 + 100k/7.15k = 14.99 = DIV),element R
+R48,1,31k6,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"feedback top 1 % (gain 1 + 31.6k/10.0k = 4.16, close to DIV 4.125 within the 0.8 V tolerance)",element R
+R49,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 %,element R
 "R5,R6,R7,R8,R13,R14,R15,R16,R21,R22,R23,R24",12,4R7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,gate resistor 4.7 ohm,element R
-R50,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,BOOT0 (PB8) pulled low: boots from flash (hw_interface.json boot_modes ESC: CAN FD and SWD flash),element R
-"R51,R52,R53,R54",4,33R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series damping 33 ohm,element R
-R55,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder A input series resistor 330 ohm,element R
-R56,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder B input series resistor 330 ohm,element R
-R57,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder I input series resistor 330 ohm,element R
-R58,1,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bus termination 120 ohm, ESC board is one end of its bus (hw_interface.json: 120 ohm at both ends [assumed])",element R
-R59,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,alert pull-up,element R
+R50,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,reset pull-up,element R
+R51,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,BOOT0 (PB8) pulled low: boots from flash (hw_interface.json boot_modes ESC: CAN FD and SWD flash),element R
+"R52,R53,R54,R55",4,33R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series damping 33 ohm,element R
+R56,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder A input series resistor 330 ohm,element R
+R57,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder B input series resistor 330 ohm,element R
+R58,1,330R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,encoder I input series resistor 330 ohm,element R
+R59,1,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bus termination 120 ohm, ESC board is one end of its bus (hw_interface.json: 120 ohm at both ends [assumed])",element R
+R60,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,alert pull-up,element R
 "RS1,RS3,RS5",3,2m 2W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"current shunt 2 mohm 2 W 1 %, 2512, low TCR, Kelvin pads",element R
 "RS2,RS4,RS6",3,2m 2W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"current shunt 2 mohm 2 W 1 %, 2512, low TCR, Kelvin pads (parallel with the other, 1 mohm)",element R
 RT1,1,10k NTC,Resistor_SMD:R_0603_1608Metric,Device:Thermistor_NTC,Murata,NCP18XH103F03RB,[recall],no,"NTC 10k 0603, B 3380, on the FET field",element R
@@ -86,3 +93,4 @@ U14,1,AND,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,,,,no,"single 2-input AN
 U7,1,12V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Texas Instruments,LMR36006,[recall],no,"synchronous buck, input 60 V class (>= 42 V), 0.6 A or more, adjustable, 400 kHz class, enable pin with divider",BUCKIC_AVG
 U8,1,3V3 buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Texas Instruments,LMR36006,[recall],no,"synchronous buck, input 36 V class, 0.5 A or more, adjustable, enable tied to input",BUCKIC_AVG
 U9,1,STM32G431CBT6,Package_QFP:LQFP-48_7x7mm_P0.5mm,Cephalo0:MCU_ESC2,STMicroelectronics,STM32G431CBT6,[recall] (symbol and pin numbers from the KiCad library),no,"Cortex-M4F 170 MHz, 128 KB flash, advanced timer TIM1 with 3 complementary pairs and break input, 2 ADC, 1 FDCAN, LQFP48 7x7 [kicad-lib description]",STUB_MCU_ESC2
+Y1,1,8 MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Device:Crystal,,,,no,"v3: 8 MHz crystal on PF0 / PF1 (HSE), 3.2 x 2.5 mm, load capacitance 8 pF class [assumed]; the stage 6 board had NO crystal (PF0, PF1 open): the firmware assumes an 8 MHz HSE for the 170 MHz PLL and the FDCAN clock (firmware/hw_interface_changes.json CLK1); the internal 16 MHz RC is too inaccurate for 1 and 4 Mbit/s CAN FD [recall]",none (connector or test point)

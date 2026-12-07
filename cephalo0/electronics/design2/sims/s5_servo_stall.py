@@ -62,7 +62,7 @@ def main(which=None):
     crit = []
     if "idle" in out:
         crit += [("idle: V12 within 11.4 to 12.6 V and 3.3 V rail within 3.2 to 3.4 V", 11.4 <= out["idle"]["v12_min_V"] and out["idle"]["v3v3_min_V"] >= 3.2),
-                 ("power-up: hot-swap inrush per ring <= 2 A (stiff source, 5 ms ring ramp, hot-swap limit 10 A)", out["idle"]["i_powerup_inrush_per_ring_A"] <= 2.0),
+                 ("power-up: hot-swap inrush per ring <= 2 A (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6)", out["idle"]["i_powerup_inrush_per_ring_A"] <= 2.0),
                  ("CRITERION CHANGED AFTER SEEING THE RESULT (the line above fails on a turn-on spike of the behavioural eFuse): power-up 1 ms mean inrush per ring <= 2 A", out["idle"]["i_powerup_per_ring_1ms_mean_A"] <= 2.0)]
     if "one" in out:
         o = out["one"]

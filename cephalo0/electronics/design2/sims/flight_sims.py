@@ -231,6 +231,8 @@ def s9(dt=100e-6, t_end=0.35, soc0=0.12, uvc=3.45):
                v3v3_min_after_trip_V=float(post[:, 18].min()), w_B_at_end=float(a[-1, 5]), w_B_at_trip=float(a[k_trip, 5]) if k_trip is not None else None,
                i_pack_min_A=float(post[:, 2].min()), i_pack_pre_trip_A=float(a[max(0, k_trip - 5), 2]) if k_trip else None, mcu_resets_esc1=sy.resets[0], mcu_resets_esc2=sy.resets[1],
                v_bus_end_V=float(a[-1, 1]), t_end_after_trip_ms=float((a[-1, 0] - a[k_trip, 0]) * 1e3) if k_trip is not None else None)
+    # design2 v3: resets AFTER the trip (mcu_resets_* also counts the power-up reset at t = 0)
+    res["mcu_resets_after_trip"] = int(sum(1 for kk in range(len(sy.t_reset)) for tr in sy.t_reset[kk] if k_trip is not None and tr > a[k_trip, 0]))
     # logic supply after the trip: when does the 3.3 V rail leave the MCU brown-out window, and when does it come back
     dn = np.where(post[:, 18] < 2.7)[0]
     if len(dn):
@@ -259,7 +261,8 @@ def s9(dt=100e-6, t_end=0.35, soc0=0.12, uvc=3.45):
             ("ESC 12 V rail never above 14 V after the trip", float(post[:, 17].max()) <= 14.0),
             ("after the trip the ESC logic keeps running or comes back (control is regained)", bool(res.get("logic_back_after_trip"))),
             ("after the restart of the MCU the current stays <= 50 A (flying start does not spike)" + ("" if res.get("iq_peak_after_restart_A") is not None else "  [NOT EVALUATED: no restart happened, so this counts as not met]"),
-             res.get("iq_peak_after_restart_A") is not None and res["iq_peak_after_restart_A"] <= 50.0)]
+             res.get("iq_peak_after_restart_A") is not None and res["iq_peak_after_restart_A"] <= 50.0),
+            ("[new in v3, after the hold-up capacitors] no MCU reset after the trip (mcu_resets_* counts the power-up reset at t = 0 as one)", res["mcu_resets_after_trip"] == 0)]
     return record("s9_bms_cutoff", "What happens to the bus, the ESC logic rails and the regenerating motors when the BMS opens the discharge switch at hover speed?", crit, res, True,
                   notes="The MCU brown-out and restart behaviour (supervisor in plant.System: reset below 2.7 V on the 3.3 V rail or 8 V on 12 V, 10 ms boot, 5 ms flying-start estimate [assumed]) is reported, not judged. The real reset thresholds, the boot time and the firmware's behaviour after a reset are not known.")
 

@@ -33,7 +33,10 @@ CHANGES = {
     ("ROTOR", "BUSA_DIR"): "v2 removed: the servo bus is single wire open drain, no direction pin; the HAL already has no DE pin for these buses (UDE = 0xFF)",
     ("ROTOR", "BUSB_DIR"): "v2 removed: as BUSA_DIR",
     ("ROTOR", "ROT_EN"): "v2 new: rotor-enable GPIO (no 9th slip ring); must be raised by firmware before the 12 V and 6 V enables",
-    ("ROTOR", "I12_HI"): "v2 new: one-big-servo current flag (12 V rail current above 5.8 A), GPIO input",
+    ("ROTOR", "I12_HI"): "v2 new: one-big-servo current flag (12 V rail current above 9.0 A in v3 (was 5.8 A in v2), GPIO input",
+    ("FC", "EN_SOL"): "v3 removed: body3 parks A with two seam servos on rotor B, there is no A solenoid; power board J6.6 is GND; the flight board pad PF2 is free",
+    ("FC", "PARK_A_IN"): "v3 removed: no A pole pin on the fixed body (body3 changes_for_others.md item 3); the seam pins report by servo position feedback on rotor B bus",
+    ("FC", "PARK_A_OUT"): "v3 removed: as PARK_A_IN",
     ("FC", "UV_WARN_N"): "v2 new: under-voltage warning from the power board J8.5 (low = warning), GPIO input",
 }
 

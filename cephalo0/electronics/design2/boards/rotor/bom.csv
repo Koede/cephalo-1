@@ -1,25 +1,29 @@
 Reference,Qty,Value,Footprint,Symbol,Manufacturer,Candidate MPN,MPN tag,MPN verified,Spec the real part must meet,SPICE model
 "C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20",20,22u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",CAP_ESR
-"C21,C24,C28",3,100n 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C21,C24,C29",3,100n 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
 C22,1,22u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,output capacitor 22 uF 10 V,element C
 C23,1,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,output capacitor 10 uF 10 V,element C
 C25,1,47u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 47 uF 25 V 1210, 28 uF at 12 V bias [assumed]",CAP_ESR
 C26,1,1n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,noise filter on the flag input (7 kohm x 1 nF = 7 us),element C
 C27,1,47u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 47 uF 25 V 1210,CAP_ESR
-"C29,C30",2,22u 10V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 22 uF 10 V,CAP_ESR
-C31,1,1n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"noise filter, 6 kohm x 1 nF = 6 us",element C
-"C32,C33,C34",3,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MCU supply decoupling,element C
-C35,1,4u7 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
-"C36,C37,C38,C39,C40,C41",6,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,debounce about 1 ms with the 10 k pull-up,element C
-"C42,C43,C44",3,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C28,1,47u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 47 uF 25 V 1210 (v3: second output capacitor for the 9 A load steps),CAP_ESR
+"C30,C31",2,22u 10V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 22 uF 10 V,CAP_ESR
+C32,1,1n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,"noise filter, 6 kohm x 1 nF = 6 us",element C
+"C33,C34,C35",3,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MCU supply decoupling,element C
+C36,1,4u7 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C37,C38,C39,C40,C41,C42",6,10n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,debounce 1 ms with the 100 k pull-up (body3 pose_sense.json: 10 nF at the pin); the firmware adds 5 ms,element C
+"C43,C44",2,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,Hall supply decoupling,element C
+"C45,C46,C47",3,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
 D1,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW class",D_TVS36
 "D2,D3",2,TVS 15V,Diode_SMD:D_SMC,Device:D_Zener,,,,no,"TVS 15 V stand-off, 400 W class",D_TVS15
 J1,1,RINGS,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"brush block: 3 V+ rings, 3 GND rings, 2 data rings (RS-485 A, B); 2 A per power ring",none (connector or test point)
-J2,1,ARM A,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"arm 0 (rotor A) or arm 1 (rotor B): 12 V, 6 V, ground, servo data",none (connector or test point)
-J3,1,ARM B,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"arm 2 harness (rotor A) or arm 3 (rotor B): 12 V, 6 V, ground, servo data",none (connector or test point)
+J11,1,ARM A SIG,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,"arm 0 / arm 1: 6 V (lock servo, and rotor B: seam servo 1 at az 143), ground, single-wire servo data; 24 AWG, 2 A",none (connector or test point)
+J12,1,ARM B SIG,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,"arm 2 / arm 3: 6 V (lock servo, and rotor B: seam servo 2 at az 323), ground, servo data; 24 AWG, 2 A",none (connector or test point)
+J2,1,ARM A PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"arm 0 (rotor A) or arm 1 (rotor B), 12 V power pair: crank servo and winch servo, 5 A eFuse limit, 20 AWG, power connector rated 6 A or more per circuit [recall: Micro-Fit class]",none (connector or test point)
+J3,1,ARM B PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"arm 2 (rotor A) or arm 3 (rotor B), 12 V power pair, 5 A eFuse limit, 20 AWG",none (connector or test point)
 J4,1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,Connector_Generic:Conn_01x05,,,,no,"SWD pads, 5 pin",none (connector or test point)
-J5,1,LOCKS,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,Connector_Generic:Conn_01x07,,,,no,six lock-sense contacts (to ground when locked) and ground,none (connector or test point)
-L1,1,10u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 10 uH, saturation >= 9 A, DCR <= 12 mohm, height <= 5 mm",element L
+J5,1,BOLT HALLS,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,Connector_Generic:Conn_01x10,,,,no,"bolt-in Hall switches (body3 pose_sense.json): arm 1 of this rotor: 3V3, GND, three signals; arm 2: 3V3, GND, three signals. Rotor A uses 2 signals (LOCK1, LOCK4), rotor B uses 6. 28 AWG pigtails, no conductor crosses a hinge or a slip ring",none (connector or test point)
+L1,1,4u7,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 4.7 uH, saturation >= 18 A, DCR <= 4 mohm, height <= 6 mm (the slot is 8 mm in body3: board 1.6 mm + 6.4 mm of parts) [calc: ripple 2 A p-p at 26 V in, 700 kHz]",element L
 L2,1,6u8,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 6.8 uH, saturation >= 3.5 A, height <= 4 mm",element L
 L3,1,22u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 22 uH, saturation >= 0.8 A, height <= 2 mm",element L
 Q1,1,enable pull-down,Package_TO_SOT_SMD:SOT-23,Device:Q_NMOS_GDS,,,,no,"small N-MOSFET 30 V, holds the 12 V buck enable low while ROT_EN is low or the MCU is not powered up to the point of driving it",NMOS_SS
@@ -27,7 +31,7 @@ R1,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top,eleme
 R10,1,133k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable hysteresis, turn-off at about 13 V (see ESC board note)",element R
 R11,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,ROT_EN pull-down: the 12 V servo buck is off while the MCU is in reset,element R
 R12,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,flag divider top,element R
-R13,1,12k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,flag divider bottom 12.7 k E96 (ideal 12.57 k): flag level 2.230 V on ADC_I12 = 5.8 A [calc],element R
+R13,1,12k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,flag divider bottom 12.7 k E96 (ideal 13.10 k): flag level 2.190 V on ADC_I12 = 9.0 A [calc],element R
 R14,1,1M,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,flag hysteresis,element R
 R15,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback top 1 %,element R
 R16,1,7k15,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 % (gain 14.99 = DIV),element R
@@ -49,24 +53,26 @@ R38,1,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,line termination (the r
 R39,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias A high (fit on one end only),element R
 R4,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top: turn-on at about 6.7 V on VIN_P (MCU lives to a low input voltage),element R
 R40,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias B low,element R
-R41,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 1: pull-up (contact closes to ground),element R
-"R42,R44,R46,R48,R50,R52",6,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"lock input series resistor (ESD, current limit)",element R
-R43,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 2: pull-up (contact closes to ground),element R
-R45,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 3: pull-up (contact closes to ground),element R
-R47,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 4: pull-up (contact closes to ground),element R
-R49,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 5: pull-up (contact closes to ground),element R
+R41,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 1: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
+"R42,R44,R46,R48,R50,R52",6,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input series resistor (ESD, current limit if the pigtail shorts to 3V3)",element R
+R43,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 2: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
+R45,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 3: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
+R47,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 4: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
+R49,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 5: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
 R5,1,22k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom,element R
-R51,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 6: pull-up (contact closes to ground),element R
-R53,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider top 1 %,element R
-R54,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider bottom 1 %,element R
-R55,1,30k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider top 1 %,element R
-R56,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider bottom 1 %,element R
-R57,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,NTC pull-up 1 %,element R
+R51,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"bolt-in input 6: pull-up 100 k (the Hall switch in the arm housing is open drain, low = bolt in the jaw; an open or cut wire reads high = bolt NOT in = safe direction)",element R
+R53,1,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"Hall supply of arm 0 (first/second arm of this rotor): 100 ohm limits a pigtail short to 33 mA, the 3.3 V buck (0.6 A) rides through it",element R
+R54,1,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"Hall supply of arm 1 (first/second arm of this rotor): 100 ohm limits a pigtail short to 33 mA, the 3.3 V buck (0.6 A) rides through it",element R
+R55,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider top 1 %,element R
+R56,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider bottom 1 %,element R
+R57,1,30k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider top 1 %,element R
+R58,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider bottom 1 %,element R
+R59,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,NTC pull-up 1 %,element R
 R6,1,31k6,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"feedback top 1 % (gain 4.16, DIV 4.125 within the reference tolerance)",element R
 "R7,R18",2,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 %,element R
 R8,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top: turn-on at 21 V,element R
 R9,1,6k04,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom,element R
-RS1,1,5m 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"rail current shunt 5 mohm 1 W 1 %, 2512",element R
+RS1,1,3m 2W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"rail current shunt 3 mohm 2 W 1 %, 2512 (0.22 W at the 8.5 A budget, 0.43 W at 12 A)",element R
 RT1,1,10k NTC,Resistor_SMD:R_0603_1608Metric,Device:Thermistor_NTC,Murata,NCP18XH103F03RB,[recall],no,"NTC 10k 0603, B 3380",element R
 TP1,1,VRING,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP2,1,VIN_P,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
@@ -74,7 +80,7 @@ TP3,1,V12,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,no
 TP4,1,V6,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP5,1,V3V3,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
 TP6,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
-U1,1,hot-swap 10A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,,,,no,"hot-swap eFuse rated 40 V or more (ring 29.6 to 33.6 V plus TVS clamp), current limit set to 10 A, OUTPUT dV/dt CONTROL set to about 3 kV/s (v1 model had none: the 242 uF bank charged at the 10 A limit as soon as the ring passed the 6.7 V enable, 3.4 A per ring), reverse-current blocking or ideal-diode behaviour (the bank must not feed the ring), Ron <= 20 mohm; a part class such as TPS2663 [recall] is the kind of device meant. NOT the 23 V class part of v1. If the real part cannot block reverse current the ride-through bank must be behind a diode",EFUSE_DV
+U1,1,hot-swap 10A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE_DV,Texas Instruments,TPS2663 family,"[web search result: 4.5 to 60 V, 67 V abs max, 31 mohm, 0.6 to 6 A adjustable limit +-7 %, dVdT pin, latch or retry, https://www.ti.com/product/TPS2663]",no,"hot-swap eFuse 60 V class (ring 29.6 to 33.6 V plus the TVS clamp), current limit set to 5.5 A (= 1.83 A per V+ ring), output dV/dt about 3 kV/s by the dVdT capacitor (242 uF bank: 0.73 A), latch-off on overload; reverse-current blocking needs the part's external N-FET (B-FET) [web]: fit it, the bank must not feed the ring. Datasheet NOT read (ti.com is not reachable from this session)",EFUSE_DV
 U10,1,servo bus A TX,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_OD,,,,no,"single open-drain buffer, 3.3 V (class of 74LVC1G07): the bus wire is pulled low when TX is low",GATE_OD
 U11,1,servo bus B TX,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_OD,,,,no,"single open-drain buffer, 3.3 V (class of 74LVC1G07): the bus wire is pulled low when TX is low",GATE_OD
 U12,1,STM32G071KBU6,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,Cephalo0:MCU_ROTOR2,STMicroelectronics,STM32G071KBU6,[recall] (symbol and pin numbers from the KiCad library),no,"Cortex-M0+ 64 MHz, 128 KB flash, 36 KB RAM, 4 USART, QFN32 5 x 5 [kicad-lib description]; all 30 pins are in use",STUB_MCU_ROTOR2
@@ -84,11 +90,11 @@ U16,1,I12 flag,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:COMPREF,,,,no,"nano-power co
 U17,1,shed comparator,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:COMPREF,,,,no,"nano-power comparator with internal reference about 1.2 V, push-pull output, 3.3 V (class only): VIN_OK is high above 22 V (rising) and low below 20 V (falling) on VIN_P",COMPREF_PP
 U18,1,shed AND A,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,,,,no,"single 2-input AND gate, 3.3 V (class of 74LVC1G08): the 12 V eFuse enable is the MCU enable AND VIN_OK",GATE_AND
 U19,1,shed AND B,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,,,,no,"single 2-input AND gate, 3.3 V (class of 74LVC1G08): the 12 V eFuse enable is the MCU enable AND VIN_OK",GATE_AND
-U2,1,12V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Analog Devices,LT8640S,[recall],no,"synchronous buck, 42 V input or more, 6 A or more, 12 V adjustable, enable pin, 400 to 500 kHz",BUCKIC_AVG
+U2,1,12V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Analog Devices,LT8648S family,"[web search result: 42 V input, 15 A, 36-pin 7 x 4 mm LQFN, https://www.analog.com/en/products/LT8648S.html; datasheet not read]",no,"synchronous buck, 42 V input or more, 15 A class with the current limit set to 12 A, 12 V adjustable, enable pin, 400 to 500 kHz (v2: 6.5 A class)",BUCKIC_AVG
 U3,1,CSA x20,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:CURRENT_SENSE_AMP,Texas Instruments,INA240A1,[recall],no,"bidirectional current-sense amplifier gain 20 V/V, common-mode range >= 18 V, 3.3 V supply, reference at Vcc/2",CSA
 U4,1,6V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Texas Instruments,TPS54560B,[recall],no,"buck 15 V input or more, 2.5 A or more, 6 V adjustable (a smaller part than this is allowed), height <= 2 mm",BUCKIC_AVG
 U5,1,MCU buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,,,,no,"small synchronous buck, input 36 V class or more (40 V), 0.5 A or more, 3.3 V adjustable, enable pin, hysteresis on the enable; class only, no part chosen",BUCKIC_AVG
-U6,1,eFuse 12V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",EFUSE
-U7,1,eFuse 12V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output, 5 V to 20 V class (12 V rail)",EFUSE
-U8,1,eFuse 6V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",EFUSE
-U9,1,eFuse 6V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",EFUSE
+U6,1,eFuse 12V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable limit set to 5.0 A (as v2): the arm budget is crank at its 3.9 N m torque limit 3.4 A + winch at its 0.6 N m limit 0.74 A = 4.14 A (21 % margin), the plant peak is 3.7 A; a stalled arm at 12 V (4.2 + 2.7 = 6.9 A) trips it, latching, enable, fault output, 5 V to 20 V class (12 V rail)",EFUSE
+U7,1,eFuse 12V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 12 V, adjustable limit set to 5.0 A (as v2): the arm budget is crank at its 3.9 N m torque limit 3.4 A + winch at its 0.6 N m limit 0.74 A = 4.14 A (21 % margin), the plant peak is 3.7 A; a stalled arm at 12 V (4.2 + 2.7 = 6.9 A) trips it, latching, enable, fault output, 5 V to 20 V class (12 V rail)",EFUSE
+U8,1,eFuse 6V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 6 V, adjustable limit set to 2.0 A (two SCS0009 at 0.9 A stall: the arm lock servo and, on rotor B, one seam park servo; v2: 1.5 A), latching, enable, fault output",EFUSE
+U9,1,eFuse 6V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,,,,no,"eFuse 6 V, adjustable limit set to 2.0 A (two SCS0009 at 0.9 A stall: the arm lock servo and, on rotor B, one seam park servo; v2: 1.5 A), latching, enable, fault output",EFUSE

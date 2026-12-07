@@ -1,7 +1,7 @@
 {
  "n_checks": 221,
- "n_ok": 214,
- "n_change": 7,
+ "n_ok": 211,
+ "n_change": 10,
  "n_fail": 0,
  "rows": [
   {
@@ -288,8 +288,8 @@
    "mcu": "FC",
    "signal": "EN_SOL",
    "check": "FW vs PM2",
-   "status": "OK",
-   "detail": "PF2 GPIO"
+   "status": "CHANGE",
+   "detail": "in the firmware table, not in v2: v3 removed: body3 parks A with two seam servos on rotor B, there is no A solenoid; power board J6.6 is GND; the flight board pad PF2 is free"
   },
   {
    "mcu": "FC",
@@ -316,15 +316,15 @@
    "mcu": "FC",
    "signal": "PARK_A_IN",
    "check": "FW vs PM2",
-   "status": "OK",
-   "detail": "PE9 GPIO"
+   "status": "CHANGE",
+   "detail": "in the firmware table, not in v2: v3 removed: no A pole pin on the fixed body (body3 changes_for_others.md item 3); the seam pins report by servo position feedback on rotor B bus"
   },
   {
    "mcu": "FC",
    "signal": "PARK_A_OUT",
    "check": "FW vs PM2",
-   "status": "OK",
-   "detail": "PF10 GPIO"
+   "status": "CHANGE",
+   "detail": "in the firmware table, not in v2: v3 removed: as PARK_A_IN"
   },
   {
    "mcu": "FC",
@@ -765,7 +765,7 @@
    "signal": "BMS_ALERT",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB11 -> net BMS_ALERT -> J5, R59"
+   "detail": "PB11 -> net BMS_ALERT -> J5, R60"
   },
   {
    "mcu": "ESC",
@@ -786,49 +786,49 @@
    "signal": "ENC_SCK",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB3 -> net ENC_SCK -> R51"
+   "detail": "PB3 -> net ENC_SCK -> R52"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_MISO",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB4 -> net ENC_MISO -> R54"
+   "detail": "PB4 -> net ENC_MISO -> R55"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_MOSI",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB5 -> net ENC_MOSI -> R52"
+   "detail": "PB5 -> net ENC_MOSI -> R53"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_CS",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB12 -> net ENC_CS -> R53"
+   "detail": "PB12 -> net ENC_CS -> R54"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_A",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB6 -> net ENC_A -> R55, C43"
+   "detail": "PB6 -> net ENC_A -> R56, C43"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_B",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB7 -> net ENC_B -> R56, C44"
+   "detail": "PB7 -> net ENC_B -> R57, C44"
   },
   {
    "mcu": "ESC",
    "signal": "ENC_I",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB13 -> net ENC_I -> R57, C45"
+   "detail": "PB13 -> net ENC_I -> R58, C45"
   },
   {
    "mcu": "ESC",
@@ -891,7 +891,7 @@
    "signal": "NRST",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PG10 -> net NRST -> R49, C42, J4"
+   "detail": "PG10 -> net NRST -> R50, C42, J4"
   },
   {
    "mcu": "ESC",
@@ -1108,7 +1108,7 @@
    "signal": "I12_HI",
    "check": "PM2 vs FW",
    "status": "CHANGE",
-   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 5.8 A), GPIO input"
+   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 9.0 A in v3 (was 5.8 A in v2), GPIO input"
   },
   {
    "mcu": "ROTOR",
@@ -1227,63 +1227,63 @@
    "signal": "ADC_VIN",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA7 -> net VIN_S -> R53, R54, C42"
+   "detail": "PA7 -> net VIN_S -> R55, R56, C45"
   },
   {
    "mcu": "ROTOR",
    "signal": "ADC_V12",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA6 -> net V12_S -> R55, R56, C43"
+   "detail": "PA6 -> net V12_S -> R57, R58, C46"
   },
   {
    "mcu": "ROTOR",
    "signal": "ADC_NTC",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA4 -> net NTC_S -> R57, RT1, C44"
+   "detail": "PA4 -> net NTC_S -> R59, RT1, C47"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK1",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA11 -> net LOCK1 -> R42, C36"
+   "detail": "PA11 -> net LOCK1 -> R42, C37"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK2",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA12 -> net LOCK2 -> R44, C37"
+   "detail": "PA12 -> net LOCK2 -> R44, C38"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK3",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB7 -> net LOCK3 -> R46, C38"
+   "detail": "PB7 -> net LOCK3 -> R46, C39"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK4",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB0 -> net LOCK4 -> R48, C39"
+   "detail": "PB0 -> net LOCK4 -> R48, C40"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK5",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PA15 -> net LOCK5 -> R50, C40"
+   "detail": "PA15 -> net LOCK5 -> R50, C41"
   },
   {
    "mcu": "ROTOR",
    "signal": "LOCK6",
    "check": "PM2 vs SCH",
    "status": "OK",
-   "detail": "PB1 -> net LOCK6 -> R52, C41"
+   "detail": "PB1 -> net LOCK6 -> R52, C42"
   },
   {
    "mcu": "ROTOR",
@@ -1555,6 +1555,21 @@
  "firmware_work_items": [
   {
    "mcu": "FC",
+   "signal": "EN_SOL",
+   "detail": "in the firmware table, not in v2: v3 removed: body3 parks A with two seam servos on rotor B, there is no A solenoid; power board J6.6 is GND; the flight board pad PF2 is free"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_A_IN",
+   "detail": "in the firmware table, not in v2: v3 removed: no A pole pin on the fixed body (body3 changes_for_others.md item 3); the seam pins report by servo position feedback on rotor B bus"
+  },
+  {
+   "mcu": "FC",
+   "signal": "PARK_A_OUT",
+   "detail": "in the firmware table, not in v2: v3 removed: as PARK_A_IN"
+  },
+  {
+   "mcu": "FC",
    "signal": "UV_WARN_N",
    "detail": "v2 pin PB15 GPIO is not in the firmware table: v2 new: under-voltage warning from the power board J8.5 (low = warning), GPIO input"
   },
@@ -1586,7 +1601,7 @@
   {
    "mcu": "ROTOR",
    "signal": "I12_HI",
-   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 5.8 A), GPIO input"
+   "detail": "v2 pin PC15 GPIO is not in the firmware table: v2 new: one-big-servo current flag (12 V rail current above 9.0 A in v3 (was 5.8 A in v2), GPIO input"
   }
  ]
 }

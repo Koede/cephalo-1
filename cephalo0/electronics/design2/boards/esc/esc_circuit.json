@@ -1602,12 +1602,108 @@
    "spec": "two small pads or JST-SH: winding NTC, ground",
    "dnp": false
   },
+  "R42": {
+   "type": "R_PWR",
+   "value": "4R7 2W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "VBUS",
+    "2": "VHU_R"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "hold-up charge resistor 4.7 ohm, pulse-rated 2512 (2 W class): limits the charge of the 200 uF to 6.4 A at a 30 V step, 1 ms time constant, 90 mJ in the resistor per step [calc]; a 0603 is not pulse-rated for this [recall]",
+   "dnp": false
+  },
+  "D7": {
+   "type": "D_SCHOTTKY_HU",
+   "value": "hold-up diode",
+   "footprint": "Diode_SMD:D_SMA",
+   "nets": {
+    "K": "VHU",
+    "A": "VHU_R"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "Schottky diode 60 V, 1 A, SMA or SOD-123F class, reverse leakage under 1 mA at 100 C: blocks the hold-up capacitors from the collapsing bus",
+   "dnp": false
+  },
+  "C47": {
+   "type": "CP",
+   "value": "100u 50V",
+   "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+   "nets": {
+    "+": "VHU",
+    "-": "GND"
+   },
+   "params": {
+    "C": 0.0001,
+    "ESR": 0.3,
+    "ESL": 1e-08
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "OFF-BOARD aluminium electrolytic 100 uF 50 V radial 8 x 12 mm, 105 C, in the ESC housing bay beside the board (body3 changes_for_others.md item 4), wired to the pads of J7; ESR about 0.3 ohm at 20 C [assumed]; 43.3 V bus peak (S4) is 87 % of the rating",
+   "dnp": false
+  },
+  "C48": {
+   "type": "CP",
+   "value": "100u 50V",
+   "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+   "nets": {
+    "+": "VHU",
+    "-": "GND"
+   },
+   "params": {
+    "C": 0.0001,
+    "ESR": 0.3,
+    "ESL": 1e-08
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "OFF-BOARD aluminium electrolytic 100 uF 50 V radial 8 x 12 mm, 105 C, in the ESC housing bay beside the board (body3 changes_for_others.md item 4), wired to the pads of J7; ESR about 0.3 ohm at 20 C [assumed]; 43.3 V bus peak (S4) is 87 % of the rating",
+   "dnp": false
+  },
+  "C49": {
+   "type": "CMLCC",
+   "value": "1u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "VHU",
+    "2": "GND"
+   },
+   "params": {
+    "C": 7e-07,
+    "ESR": 0.005,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "1 uF 50 V ceramic at the buck input",
+   "dnp": false
+  },
+  "J7": {
+   "type": "CONN2",
+   "value": "HOLD-UP CAP",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "nets": {
+    "1": "VHU",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "two solder pads for the two off-board hold-up cans (VHU, GND), 22 AWG leads 30 mm",
+   "dnp": false
+  },
   "U7": {
    "type": "BUCK_IC",
    "value": "12V buck",
    "footprint": "Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm",
    "nets": {
-    "VIN": "VBUS",
+    "VIN": "VHU",
     "EN": "EN12",
     "BST": "BST12",
     "SW": "SW12",
@@ -1625,21 +1721,21 @@
    "spec": "synchronous buck, input 60 V class (>= 42 V), 0.6 A or more, adjustable, 400 kHz class, enable pin with divider",
    "dnp": false
   },
-  "R42": {
+  "R43": {
    "type": "R",
    "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "nets": {
-    "1": "VBUS",
+    "1": "VHU",
     "2": "EN12"
    },
    "params": {},
    "mpn": "",
    "tag": "",
-   "spec": "enable divider top: turn-on at 21 V on VBUS",
+   "spec": "enable divider top, from VHU (v3): turn-on at 21 V on VHU, i.e. about 22 V on the bus (diode and resistor drop)",
    "dnp": false
   },
-  "R43": {
+  "R44": {
    "type": "R",
    "value": "6k04",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1653,7 +1749,7 @@
    "spec": "enable divider bottom",
    "dnp": false
   },
-  "R44": {
+  "R45": {
    "type": "R",
    "value": "133k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1695,7 +1791,7 @@
    "spec": "inductor 33 uH, saturation >= 1.2 A, DCR <= 300 mohm",
    "dnp": false
   },
-  "R45": {
+  "R46": {
    "type": "R",
    "value": "100k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1709,7 +1805,7 @@
    "spec": "feedback top 1 %",
    "dnp": false
   },
-  "R46": {
+  "R47": {
    "type": "R",
    "value": "7k15",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1803,7 +1899,7 @@
    "spec": "inductor 10 uH, saturation >= 0.8 A",
    "dnp": false
   },
-  "R47": {
+  "R48": {
    "type": "R",
    "value": "31k6",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1817,7 +1913,7 @@
    "spec": "feedback top 1 % (gain 1 + 31.6k/10.0k = 4.16, close to DIV 4.125 within the 0.8 V tolerance)",
    "dnp": false
   },
-  "R48": {
+  "R49": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -1945,7 +2041,9 @@
     "VDD@36": "V3V3",
     "PB8": "BOOT0",
     "VSS@47": "GND",
-    "VDD@48": "V3V3"
+    "VDD@48": "V3V3",
+    "PF0": "XIN",
+    "PF1": "XOUT"
    },
    "params": {},
    "mpn": "STM32G431CBT6",
@@ -2023,7 +2121,7 @@
    "spec": "MCU supply decoupling",
    "dnp": false
   },
-  "R49": {
+  "R50": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2051,7 +2149,49 @@
    "spec": "reset filter",
    "dnp": false
   },
-  "R50": {
+  "Y1": {
+   "type": "XTAL",
+   "value": "8 MHz",
+   "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "nets": {
+    "1": "XIN",
+    "2": "XOUT"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "v3: 8 MHz crystal on PF0 / PF1 (HSE), 3.2 x 2.5 mm, load capacitance 8 pF class [assumed]; the stage 6 board had NO crystal (PF0, PF1 open): the firmware assumes an 8 MHz HSE for the 170 MHz PLL and the FDCAN clock (firmware/hw_interface_changes.json CLK1); the internal 16 MHz RC is too inaccurate for 1 and 4 Mbit/s CAN FD [recall]",
+   "dnp": false
+  },
+  "C50": {
+   "type": "C",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "XIN",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "crystal load capacitor: 2 x (8 pF load - about 3 pF stray) = 10 pF each [assumed values, check against the crystal chosen]",
+   "dnp": false
+  },
+  "C51": {
+   "type": "C",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "XOUT",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "crystal load capacitor",
+   "dnp": false
+  },
+  "R51": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2082,7 +2222,7 @@
    "spec": "SWD header, 1.27 mm Cortex debug class or 5-pin 2.54 mm",
    "dnp": false
   },
-  "R51": {
+  "R52": {
    "type": "R",
    "value": "33R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2096,7 +2236,7 @@
    "spec": "series damping 33 ohm",
    "dnp": false
   },
-  "R52": {
+  "R53": {
    "type": "R",
    "value": "33R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2110,7 +2250,7 @@
    "spec": "series damping 33 ohm",
    "dnp": false
   },
-  "R53": {
+  "R54": {
    "type": "R",
    "value": "33R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2124,7 +2264,7 @@
    "spec": "series damping 33 ohm",
    "dnp": false
   },
-  "R54": {
+  "R55": {
    "type": "R",
    "value": "33R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2138,7 +2278,7 @@
    "spec": "series damping 33 ohm",
    "dnp": false
   },
-  "R55": {
+  "R56": {
    "type": "R",
    "value": "330R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2166,7 +2306,7 @@
    "spec": "RC filter 330 ohm x 100 pF = 33 ns, input of the timer encoder mode",
    "dnp": false
   },
-  "R56": {
+  "R57": {
    "type": "R",
    "value": "330R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2194,7 +2334,7 @@
    "spec": "RC filter 330 ohm x 100 pF = 33 ns, input of the timer encoder mode",
    "dnp": false
   },
-  "R57": {
+  "R58": {
    "type": "R",
    "value": "330R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2277,7 +2417,7 @@
    "spec": "CAN transceiver bypass",
    "dnp": false
   },
-  "R58": {
+  "R59": {
    "type": "R",
    "value": "120R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2337,7 +2477,7 @@
    "spec": "command link: CAN_H, CAN_L, FAULT_N (input to the ESC, push-pull from the flight board, high = run), BMS alert input, ground",
    "dnp": false
   },
-  "R59": {
+  "R60": {
    "type": "R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0603_1608Metric",

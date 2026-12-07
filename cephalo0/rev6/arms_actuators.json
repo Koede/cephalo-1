@@ -1,5 +1,5 @@
 {
- "note": "Every actuator instance of the four arms (arms 0 and 2 are group A on the cap, arms 1 and 3 group B on the band). Tags in 'provenance'. stall_torque and stall_current at the listed supply; torque-speed line: torque = stall x (V/supply) - (stall/no_load_speed) x speed [calc from the repo table]. REV 6: the rows are the rev 5 rows with the fields that rev 6 changes patched (key 'rev6_changes' on each row; the old text is kept in 'rev5_role' where the role changed). Everything else is the rev 5 value, not re-derived.",
+ "note": "Every actuator instance of the four arms (arms 0 and 2 are group A on the cap, arms 1 and 3 group B on the band). Tags in 'provenance'. stall_torque and stall_current at the listed supply; torque-speed line: torque = stall x (V/supply) - (stall/no_load_speed) x speed [calc from the repo table].",
  "units": {
   "torque": "N m",
   "current": "A",
@@ -73,21 +73,21 @@
     74.0,
     -58.0
    ],
-   "crank_start_deg": 150.8295438698487,
-   "crank_end_deg": -24.931,
-   "crank_at_propeller_stop_deg": 72.776,
+   "crank_start_deg": 150.82954176300075,
+   "crank_end_deg": -24.931059618864506,
+   "crank_at_propeller_stop_deg": 72.77614711858091,
    "crank_note": "A: the same crank swings the exit hinge to the propeller stop (63.2 deg, crank at 72.78 deg) and on to the leg end (134.5 deg, crank at -24.93 deg); the winch pays out in step (cord length change 17.1 mm at the propeller stop, 36.4 mm at the leg end [calc, lever 15.5 mm])",
    "travel": "150.8 to -24.8 deg crank (dead centre at both ends)",
    "lock_sense": "servo position and load on the bus; at the leg end the crank sits on its over-centre stop (3 deg past dead centre), servo can be unpowered (sim: sag 0.24 mm at W/4 group A, 0.52 mm group B)",
    "bus": "arm0_bus",
    "bus_id": 2,
    "provenance": "[repo] same: 4.9 N m stall, 74.5 g (rated stall/3 assumed in the repo)",
-   "rev5_role": "exit hinge (joint 2) for BOTH the 60 deg propeller swing and the 134 deg leg swing, crank-rocker toggle: crank radius 12.10 mm, coupler 50.7 mm, lever pin 13.3 mm from the hinge pin",
    "rev6_changes": [
     "crank goals: propeller stop 72.776 deg (rev 5: 76.164), leg end -24.931 deg (rev 5: -24.836) [CAD, rev6_features.linkage_for]",
     "detent at the A exit hinge 0.30 N m over the first 3 deg: crank peak 0.66 N m in the propeller swing (rev 5 model without detent 0.37 N m), 13 % of stall [sim, S3 D2]",
     "S2 stand-up crank peak 3.62 N m with 0.3 mm coupler play, 3.82 N m with a rigid coupler (74 to 78 % of stall) [sim, phys6/out/s2_play_flip.log]"
-   ]
+   ],
+   "rev5_role": "exit hinge (joint 2) for BOTH the 60 deg propeller swing and the 134 deg leg swing, crank-rocker toggle: crank radius 12.10 mm, coupler 50.7 mm, lever pin 13.3 mm from the hinge pin"
   },
   {
    "id": "arm0_LK",
@@ -229,11 +229,11 @@
    "bus_id": 6,
    "note": "6 V part: needs a 12 V to 6 V buck on the rotor (electronics)",
    "provenance": "[repo] joint-study/sim/servos.py: 14 g, 23.2 x 12.1 x 25.3 mm, stall 0.23 N m (6 V)",
-   "rev5_role": "cam drives three bolts: L0 and L0n (body hinge, joint 0, two \u00d84 bolts at +y and -y, extended in ball and propeller mode, retracted for the leg swing) and L1 (swing hinge, joint 1: stowed and propeller bore); positions: all out / L1 retracted / all retracted",
    "rev6_changes": [
     "L1 stays retracted from 70 deg to 180 deg of cam angle (rev 5: back in the jaw at 170 deg): the canted L1 bolt would stop the body-hinge swing [sim, S2]",
     "L0, L0n stroke 9 mm, \u00d85; L1 stroke 8 mm, length 15, rho 6.79, tip y 24.5, on the -y face; extended L1 tail ends 0.5 mm inside the arm face: the cam must pull L1 from its retracted position [CAD]"
-   ]
+   ],
+   "rev5_role": "cam drives three bolts: L0 and L0n (body hinge, joint 0, two \u00d84 bolts at +y and -y, extended in ball and propeller mode, retracted for the leg swing) and L1 (swing hinge, joint 1: stowed and propeller bore); positions: all out / L1 retracted / all retracted"
   },
   {
    "id": "arm2_W",
@@ -300,21 +300,21 @@
     74.0,
     -58.0
    ],
-   "crank_start_deg": 150.8295438698487,
-   "crank_end_deg": -24.931,
-   "crank_at_propeller_stop_deg": 72.776,
+   "crank_start_deg": 150.82954176300075,
+   "crank_end_deg": -24.931059618864506,
+   "crank_at_propeller_stop_deg": 72.77614711858091,
    "crank_note": "A: the same crank swings the exit hinge to the propeller stop (63.2 deg, crank at 72.78 deg) and on to the leg end (134.5 deg, crank at -24.93 deg); the winch pays out in step (cord length change 17.1 mm at the propeller stop, 36.4 mm at the leg end [calc, lever 15.5 mm])",
    "travel": "150.8 to -24.8 deg crank (dead centre at both ends)",
    "lock_sense": "servo position and load on the bus; at the leg end the crank sits on its over-centre stop (3 deg past dead centre), servo can be unpowered (sim: sag 0.24 mm at W/4 group A, 0.52 mm group B)",
    "bus": "arm2_bus",
    "bus_id": 8,
    "provenance": "[repo] same: 4.9 N m stall, 74.5 g (rated stall/3 assumed in the repo)",
-   "rev5_role": "exit hinge (joint 2) for BOTH the 60 deg propeller swing and the 134 deg leg swing, crank-rocker toggle: crank radius 12.10 mm, coupler 50.7 mm, lever pin 13.3 mm from the hinge pin",
    "rev6_changes": [
     "crank goals: propeller stop 72.776 deg (rev 5: 76.164), leg end -24.931 deg (rev 5: -24.836) [CAD, rev6_features.linkage_for]",
     "detent at the A exit hinge 0.30 N m over the first 3 deg: crank peak 0.66 N m in the propeller swing (rev 5 model without detent 0.37 N m), 13 % of stall [sim, S3 D2]",
     "S2 stand-up crank peak 3.62 N m with 0.3 mm coupler play, 3.82 N m with a rigid coupler (74 to 78 % of stall) [sim, phys6/out/s2_play_flip.log]"
-   ]
+   ],
+   "rev5_role": "exit hinge (joint 2) for BOTH the 60 deg propeller swing and the 134 deg leg swing, crank-rocker toggle: crank radius 12.10 mm, coupler 50.7 mm, lever pin 13.3 mm from the hinge pin"
   },
   {
    "id": "arm2_LK",
@@ -456,11 +456,11 @@
    "bus_id": 12,
    "note": "6 V part: needs a 12 V to 6 V buck on the rotor (electronics)",
    "provenance": "[repo] joint-study/sim/servos.py: 14 g, 23.2 x 12.1 x 25.3 mm, stall 0.23 N m (6 V)",
-   "rev5_role": "cam drives three bolts: L0 and L0n (body hinge, joint 0, two \u00d84 bolts at +y and -y, extended in ball and propeller mode, retracted for the leg swing) and L1 (swing hinge, joint 1: stowed and propeller bore); positions: all out / L1 retracted / all retracted",
    "rev6_changes": [
     "L1 stays retracted from 70 deg to 180 deg of cam angle (rev 5: back in the jaw at 170 deg): the canted L1 bolt would stop the body-hinge swing [sim, S2]",
     "L0, L0n stroke 9 mm, \u00d85; L1 stroke 8 mm, length 15, rho 6.79, tip y 24.5, on the -y face; extended L1 tail ends 0.5 mm inside the arm face: the cam must pull L1 from its retracted position [CAD]"
-   ]
+   ],
+   "rev5_role": "cam drives three bolts: L0 and L0n (body hinge, joint 0, two \u00d84 bolts at +y and -y, extended in ball and propeller mode, retracted for the leg swing) and L1 (swing hinge, joint 1: stowed and propeller bore); positions: all out / L1 retracted / all retracted"
   }
  ]
 }

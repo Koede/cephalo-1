@@ -1,0 +1,649 @@
+{
+ "file": "park_spec.json",
+ "version": 3,
+ "model": "Cephalo-0 body3 park mechanism",
+ "tags": "[CAD] solids, [calc] computed here, [repo] repo file, [web] search text only, [recall] unverified memory, [assumed] chosen here, [sim] MuJoCo run (body_physics.py)",
+ "concept": "Two bistable servo-driven pins with a tapered nose and a hardened bush. Parking B: one pin on the fixed body goes up into a bush in the B drum flange. Parking A: B is pinned first, then two seam pins on rotor B go down into two lugs on rotor A (A is locked to B, not to the fixed body). A bistable detent holds each pin at both ends with no power. The pins are retracted in flight.",
+ "why_not_body2": "body2 had a flat 4 mm pin in a notch, match-drilled: 0.858 deg worst-case A-to-B error against the 0.573 deg slot clearance [calc], and a spring pin that held rotor A against the fixed pole disc while the A rotor flange had no free layer for it.",
+ "pin": {
+  "d_mm": 6.0,
+  "land_len_mm": 4.0,
+  "nose_len_mm": 6.0,
+  "nose_half_angle_deg": 15.0,
+  "tip_d_mm": 2.8,
+  "stroke_default_mm": 9.0,
+  "material": "17-4PH H1025",
+  "yield_MPa": 1000.0,
+  "yield_prov": "[recall] 17-4PH H1025 yield about 1000 MPa; certificate not seen",
+  "bush": {
+   "od_mm": 8.0,
+   "bore_mm": 6.014,
+   "funnel_mouth_d_mm": 8.0,
+   "funnel_half_angle_deg": 30.0,
+   "material": "hardened steel [assumed]"
+  },
+  "detent_N": 8.0,
+  "compliant_link": {
+   "k_N_per_mm": 1.0,
+   "preload_N": 5.0
+  },
+  "prov": "[assumed] sizes chosen here; strengths [calc]"
+ },
+ "B": {
+  "role": "parks rotor B against the fixed body",
+  "pin_on": "fixed body F (bracket under the deck, z -17.5..7)",
+  "bush_in": "B drum flange",
+  "r_mm": 33.0,
+  "az_deg": 90.0,
+  "stroke_mm": 8.5,
+  "direction": "pin moves up (+z) to engage",
+  "fail_state": "stays as it was (bistable detent); pin retracted in flight",
+  "servo": {
+   "pin": "B park pin",
+   "stroke_mm": 8.5,
+   "horn_radius_mm": 6.0,
+   "swing_deg": 90.19894407862206,
+   "force_N_stall": 38.333333333333336,
+   "force_eff_N": 30.66666666666667,
+   "margin_over_detent_friction": 3.228070175438597
+  },
+  "capacity_N": 2609.938512213059,
+  "lever_mm": 8.125,
+  "capture_deg": 4.514212931333759,
+  "coast_after_cut_deg": 3.2551686977279193
+ },
+ "A_seam": {
+  "role": "parks rotor A against rotor B",
+  "pins": 2,
+  "az_deg": [
+   143.0,
+   323.0
+  ],
+  "r_mm": 121.0,
+  "pin_on": "rotor B (bracket plate z -52..-50, boss z -50..-43)",
+  "lug_on": "rotor A (lug z -73.0..-63.0, 16 mm wide)",
+  "tip_retracted_z_mm": -55.0,
+  "tip_engaged_z_mm": -73.0,
+  "stroke_mm": 18.0,
+  "direction": "pin moves down (-z) to engage",
+  "lug_half_width_deg": 3.7881507116087487,
+  "servo": {
+   "pin": "seam pin",
+   "stroke_mm": 18.0,
+   "horn_radius_mm": 11.0,
+   "swing_deg": 109.80639754483083,
+   "force_N_stall": 20.90909090909091,
+   "force_eff_N": 16.72727272727273,
+   "margin_over_detent_friction": 1.7607655502392348
+  },
+  "capacity_N": 1325.359400733194,
+  "lever_mm": 16.0,
+  "capture_deg": 1.2311489812728433,
+  "coast_after_cut_deg": 3.8173199933725472,
+  "open_item": "the horn drawn in park_parts.py has radius 8 mm; the 18 mm stroke needs 11 mm (calcs.json park_servo, 110 deg swing); the margin over detent plus friction is then only 1.76 [calc]"
+ },
+ "servos": {
+  "model": "SCS0009-class bus servo",
+  "mass_g": 14.0,
+  "stall_Nm": 0.23,
+  "backlash_deg": 1.0,
+  "count": 3,
+  "ids": "B park servo on the fixed-body bus; the two seam servos on rotor B's bus [assumed]",
+  "prov": "[assumed] SCS0009 class, [recall] 0.23 N m"
+ },
+ "alignment_budget": {
+  "slot_clearance_deg": 0.5729577951308232,
+  "slot_gap_mm": 1.5,
+  "v3_B": {
+   "worst": 0.29074056711597146,
+   "rss": 0.1393059553966235
+  },
+  "v3_A_absolute": {
+   "worst": 0.405910871389743,
+   "rss": 0.1471084480626412
+  },
+  "v3_seam_A_to_B": {
+   "worst": 0.11517030427377155,
+   "rss": 0.04727310316060024
+  },
+  "body2_flat_pin": {
+   "A": {
+    "play_deg": 0.26043536142310153,
+    "notch_pos_deg": 0.13021768071155077,
+    "pin_pos_deg": 0.13021768071155077,
+    "worst": 0.5208707228462031,
+    "rss": 0.3189668732319585
+   },
+   "B": {
+    "play_deg": 0.16851699856788918,
+    "notch_pos_deg": 0.08425849928394459,
+    "pin_pos_deg": 0.08425849928394459,
+    "worst": 0.33703399713577836,
+    "rss": 0.20639032973832602
+   },
+   "relative": {
+    "worst": 0.8579047199819814,
+    "rss": 0.37991687831533255
+   }
+  },
+  "terms_B": {
+   "land play (bore 6.014 on land O6: radial 0.007)": 0.012153650199744735,
+   "bush position in flange / lug": 0.08681178714103382,
+   "pin axis position on the bracket": 0.08681178714103382,
+   "bush concentricity to its seat": 0.03472471485641353,
+   "guide tilt (play 0.02 mm over 5.5 mm of guide, lever 8.1 mm)": 0.05114003460671811,
+   "shell slot position to the bush (jig, +-0.05 mm at R 150)": 0.019098593171027443
+  },
+  "terms_seam": {
+   "land play (bore 6.014 on land O6: radial 0.007)": 0.003314631872657655,
+   "bush position in flange / lug": 0.023675941947554683,
+   "pin axis position on the bracket": 0.023675941947554683,
+   "bush concentricity to its seat": 0.009470376779021872,
+   "guide tilt (play 0.02 mm over 9.0 mm of guide, lever 16.0 mm)": 0.016836225384927773,
+   "shell slot position to the bush (jig, +-0.05 mm at R 150)": 0.019098593171027443,
+   "second shell slot position to the lug (jig, +-0.05 mm at R 150)": 0.019098593171027443
+  },
+  "tolerances": {
+   "hole_pos": 0.05,
+   "bush_conc": 0.02,
+   "pin_play": 0.014,
+   "guide_play": 0.02,
+   "axis_pos": 0.05
+  },
+  "prov": "[calc] worst-case sum and root-sum-square of the terms; tolerances [assumed], none measured"
+ },
+ "sequence": {
+  "park_B": [
+   "ESC brakes from hover to below 2 rad/s (50 A cap, about 1.4 s from hover [calc])",
+   "index search at about 1 rad/s, at most 6.3 s for one turn [calc]",
+   "creep 0.1 to 0.3 rad/s, B pin pressed on the flange face with 5 N",
+   "motor torque cut 0.15 deg before the bush (firmware cx_esc.c)",
+   "pin drops into the funnel; hold with the motor off"
+  ],
+  "park_A": [
+   "B already pinned",
+   "same for A with the two seam pins, creep at the lug (only +-3.8 deg of the lug can be pressed)",
+   "both seam pins down, A locked to B"
+  ],
+  "unpark": [
+   "command the pin out before any torque",
+   "bistable detent holds it retracted without power"
+  ],
+  "creep": {
+   "rad_s": 0.3,
+   "torque_cap_Nm": 0.47,
+   "cut_deg": 0.15,
+   "plant_cap_Nm": 1.0
+  },
+  "prov": "[calc] times; [repo] cut angle and torque caps (firmware cx_esc.c)"
+ },
+ "coast_catch": {
+  "B": {
+   "released_rad_s": 4.0,
+   "with_SF1p5_rad_s": 2.0,
+   "pin_capacity_N": 2609.938512213059
+  },
+  "A": {
+   "released_rad_s": 8.0,
+   "with_SF1p5_rad_s": 4.0,
+   "pin_capacity_N": 1325.359400733194
+  },
+  "brake_time_s": 1.3940553754230458,
+  "brake_energy_J": 596.7977030909942,
+  "hover_rad_s": {
+   "A": 185.3998284431978,
+   "B": 217.4174482502395,
+   "prov": "[sim] body_mass_loop.json"
+  },
+  "note": "a rotor cannot be caught by the pin from hover with the motor released: brake with the ESC to the limit first [sim]",
+  "prov": "[sim] T4, grid 0.3 / 1 / 2 / 4 / 8 / 16 / 40 rad/s"
+ },
+ "loads": {
+  "creep_cap_Nm": 0.47,
+  "plant_cap_Nm": 1.0,
+  "pin_loads": [
+   {
+    "case": "ESC creep torque cap (0.47 N m)",
+    "torque_Nm": 0.47,
+    "B_N": 14.24242424242424,
+    "seam_N_each_two_pins": 1.9421487603305785
+   },
+   {
+    "case": "T3 disturbance (0.3 N m, arm contact or wind)",
+    "torque_Nm": 0.3,
+    "B_N": 9.09090909090909,
+    "seam_N_each_two_pins": 1.2396694214876034
+   },
+   {
+    "case": "ESC plant cap while pinned (1.0 N m, repo cx_esc.c park_torque limit)",
+    "torque_Nm": 1.0,
+    "B_N": 30.3030303030303,
+    "seam_N_each_two_pins": 4.132231404958678
+   }
+  ],
+  "capacity_N": {
+   "B": 2609.938512213059,
+   "seam": 1325.359400733194
+  },
+  "F4_note": "BMS cut-off in flight (physics A6.2): the 0.34 to 6.5 kN loads in that report are the arm lock bolts; the park pins are retracted in flight. If a pin were engaged in a drop, 6.5 kN is 2.5x (B) and 4.9x (seam) the pin yield load; the pin is the fuse [calc]"
+ },
+ "telemetry": {
+  "field": {
+   "name": "theta_mech",
+   "width_bits": 16,
+   "lsb_deg": 0.0054931640625,
+   "rate_Hz": 500,
+   "frame_bytes_old": 16,
+   "frame_bytes_new": 20
+  },
+  "why": "the existing angle14 is electrical (14 pole pairs); the park needs the mechanical angle",
+  "prov": "[assumed] field layout, [repo] frame 16 bytes today"
+ },
+ "sim": {
+  "T3": {
+   "T3 rotor B caught from offsets of -5.0 to +5.0 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+    "ok": true,
+    "detail": "worst excursion 0.3025 deg, worst final 0.0413 deg (0.792 mm at R = 150; clearance 1.5 mm)"
+   },
+   "T3 rotor B pin is engaged at the end of every trial": {
+    "ok": true,
+    "detail": "pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = engaged, tip in the bush)"
+   },
+   "T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin pressed on the surface, torque cut 0.15 deg early: ends in the bush within 0.573 deg": {
+    "ok": true,
+    "detail": "final [0.0825, 0.211, 0.1806, 0.1482] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s; pin q [-0.5, -0.5, -0.5, -0.5] mm"
+   },
+   "T3 rotor A caught from offsets of -3.0 to +3.0 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+    "ok": true,
+    "detail": "worst excursion 0.3200 deg, worst final 0.1037 deg (0.838 mm at R = 150; clearance 1.5 mm); B itself moved at most 0.3163 deg"
+   },
+   "T3 rotor A pin is engaged at the end of every trial": {
+    "ok": true,
+    "detail": "pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = engaged, tip in the bush)"
+   },
+   "T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 3 deg out with the pin pressed on the surface, torque cut 0.15 deg early: ends in the bush within 0.573 deg": {
+    "ok": true,
+    "detail": "final [0.1308, 0.199, 0.1492, 0.1022] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s; pin q [-0.5, -0.5, -0.5, -0.5] mm"
+   },
+   "T3": {
+    "B": {
+     "offsets": [
+      {
+       "offset": -5.0,
+       "exc": 0.3024599838826422,
+       "final": 0.041237839074484896,
+       "rel": null
+      },
+      {
+       "offset": -3.0,
+       "exc": 0.30253358567188054,
+       "final": 0.04126722494165963,
+       "rel": null
+      },
+      {
+       "offset": -1.0,
+       "exc": 0.30253346778750306,
+       "final": 0.041267181240999914,
+       "rel": null
+      },
+      {
+       "offset": -0.2,
+       "exc": 0.3025346613844592,
+       "final": 0.04126719570386129,
+       "rel": null
+      },
+      {
+       "offset": 0.2,
+       "exc": 0.3021945613031688,
+       "final": 0.04120037002883379,
+       "rel": null
+      },
+      {
+       "offset": 1.0,
+       "exc": 0.302196040063351,
+       "final": 0.04119966067722127,
+       "rel": null
+      },
+      {
+       "offset": 3.0,
+       "exc": 0.3021961798072821,
+       "final": 0.04119953596723862,
+       "rel": null
+      },
+      {
+       "offset": 5.0,
+       "exc": 0.30212467664854864,
+       "final": 0.041209318632474685,
+       "rel": null
+      }
+     ],
+     "coast": [
+      {
+       "w": 0.1,
+       "final": 0.08253512538118793
+      },
+      {
+       "w": 0.2,
+       "final": 0.21097129254972596
+      },
+      {
+       "w": 0.3,
+       "final": 0.18058092669552617
+      },
+      {
+       "w": 0.5,
+       "final": 0.14819116813938835
+      }
+     ]
+    },
+    "A": {
+     "offsets": [
+      {
+       "offset": -3.0,
+       "exc": 0.3195828057758634,
+       "final": 0.10331646756941668,
+       "rel": 0.0036712240411223562
+      },
+      {
+       "offset": -1.5,
+       "exc": 0.3199961900769864,
+       "final": 0.10332741908034522,
+       "rel": 0.0038542654006198176
+      },
+      {
+       "offset": -0.5,
+       "exc": 0.31944819779045464,
+       "final": 0.10348694901141889,
+       "rel": 0.0038542832699517103
+      },
+      {
+       "offset": -0.2,
+       "exc": 0.3194945008100262,
+       "final": 0.10357108738272312,
+       "rel": 0.003854254637772331
+      },
+      {
+       "offset": 0.2,
+       "exc": 0.31902717976684286,
+       "final": 0.10362683616037836,
+       "rel": 0.003668753383153034
+      },
+      {
+       "offset": 0.5,
+       "exc": 0.3190441846334029,
+       "final": 0.1036765156919636,
+       "rel": 0.003668790174762959
+      },
+      {
+       "offset": 1.5,
+       "exc": 0.31906884259437873,
+       "final": 0.1037360634607952,
+       "rel": 0.0036688491803876233
+      },
+      {
+       "offset": 3.0,
+       "exc": 0.3195305637566893,
+       "final": 0.10363773436369542,
+       "rel": 0.004088265388690377
+      }
+     ],
+     "coast": [
+      {
+       "w": 0.1,
+       "final": 0.1307818384278662
+      },
+      {
+       "w": 0.2,
+       "final": 0.19902422609825185
+      },
+      {
+       "w": 0.3,
+       "final": 0.14924071000860492
+      },
+      {
+       "w": 0.5,
+       "final": 0.10224302960778565
+      }
+     ]
+    }
+   }
+  },
+  "T4": {
+   "T4 rotor B: a rotor coasting with the motor released is caught by the pin only up to 4.0 rad/s (38 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 217 rad/s": {
+    "ok": true,
+    "detail": "caught at 4.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (2610 N) or the lead-in kicking the pin out"
+   },
+   "T4 rotor A: a rotor coasting with the motor released is caught by the pin only up to 8.0 rad/s (76 rpm), so braking to that speed with the ESC alive is part of the park sequence; hover speed is 185 rad/s": {
+    "ok": true,
+    "detail": "caught at 8.0 rad/s, not above (grid 0.3, 1, 2, 4, 8, 16, 40 rad/s); the failure above is the pin (1325 N) or the lead-in kicking the pin out"
+   },
+   "T4": {
+    "B": {
+     "rows": [
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 0.3,
+       "final_deg": 0.051938494273628066,
+       "peak_N": 36.89302609952025,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 1.0,
+       "final_deg": 0.11491542579264546,
+       "peak_N": 176.82354104994462,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 2.0,
+       "final_deg": -0.11458336834488136,
+       "peak_N": 672.1000459207842,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 4.0,
+       "final_deg": 0.20148455261681875,
+       "peak_N": 2135.9930555422993,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 8.0,
+       "final_deg": -0.04108917810822277,
+       "peak_N": 4376.523589549772,
+       "caught": false
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 16.0,
+       "final_deg": -0.17909154323456278,
+       "peak_N": 8609.53451510759,
+       "caught": false
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 40.0,
+       "final_deg": 0.14542164818442416,
+       "peak_N": 20557.874386162574,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 0.3,
+       "final_deg": 0.037299264256915876,
+       "peak_N": 34.137639341990486,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 1.0,
+       "final_deg": -0.12427618892897385,
+       "peak_N": 168.430343535983,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 2.0,
+       "final_deg": 0.1617233955533095,
+       "peak_N": 653.1902455619066,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 4.0,
+       "final_deg": -0.21661114459814712,
+       "peak_N": 2110.7799818277895,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 8.0,
+       "final_deg": -0.03974688560975892,
+       "peak_N": 4356.621147722945,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 16.0,
+       "final_deg": 0.21212505167048334,
+       "peak_N": 8497.338873951647,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 40.0,
+       "final_deg": -0.053611377784136494,
+       "peak_N": 20600.571418633357,
+       "caught": false
+      }
+     ],
+     "w_catch_released": 4.0,
+     "w_catch_sf15": 2.0,
+     "pin_capacity_N": 2609.938512213059,
+     "coast_to_catchable_s": 55.6499999999975,
+     "coast_to_stop_s": 77.87000000000293,
+     "brake_time_s": 1.3940553754230458,
+     "brake_energy_J": 596.7977030909942
+    },
+    "A": {
+     "rows": [
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 0.3,
+       "final_deg": -2.523037546510807,
+       "peak_N": 3.4922542520185154,
+       "caught": false
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 1.0,
+       "final_deg": -0.1187574784023866,
+       "peak_N": 176.90299924502065,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 2.0,
+       "final_deg": -0.19715410927295807,
+       "peak_N": 261.70528402427016,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 4.0,
+       "final_deg": 0.2183895090685155,
+       "peak_N": 489.352174132941,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 8.0,
+       "final_deg": -0.16847659105644652,
+       "peak_N": 902.8667048786014,
+       "caught": true
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 16.0,
+       "final_deg": 98.39742973335052,
+       "peak_N": 1851.2226772856573,
+       "caught": false
+      },
+      {
+       "mode": "released (ESC off, high impedance)",
+       "w0": 40.0,
+       "final_deg": 140.1585808733936,
+       "peak_N": 4785.226386980853,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 0.3,
+       "final_deg": -2.5872662561965,
+       "peak_N": 3.4915439836440076,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 1.0,
+       "final_deg": 0.05422091651132632,
+       "peak_N": 175.66501685656306,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 2.0,
+       "final_deg": 0.19617118041790604,
+       "peak_N": 244.48299416558686,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 4.0,
+       "final_deg": -0.14185804963065607,
+       "peak_N": 370.165629769343,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 8.0,
+       "final_deg": 0.23293656296075937,
+       "peak_N": 889.903390898354,
+       "caught": true
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 16.0,
+       "final_deg": 154.2206374106915,
+       "peak_N": 503.65406433733557,
+       "caught": false
+      },
+      {
+       "mode": "windings shorted (dynamic brake, ESC low side on)",
+       "w0": 40.0,
+       "final_deg": 70.02107661216311,
+       "peak_N": 3348.201785686706,
+       "caught": false
+      }
+     ],
+     "w_catch_released": 8.0,
+     "w_catch_sf15": 4.0,
+     "pin_capacity_N": 1325.359400733194,
+     "coast_to_catchable_s": 35.050000000001596,
+     "coast_to_stop_s": 77.65000000000282,
+     "brake_time_s": 1.3940553754230458,
+     "brake_energy_J": 508.9112794710712
+    }
+   }
+  },
+  "model_limits": [
+   "the bistable detent is not modelled (friction 0.5 N); the servo holds the pin in the runs",
+   "contact is soft: 0.3 deg excursion is partly model compliance",
+   "A at 0.3 rad/s stalls short when the seam pin friction is the only hold (powered creep needed)"
+  ]
+ },
+ "pin_loads_file": "out/calcs.json park_pin",
+ "generated": "2026-12-06"
+}

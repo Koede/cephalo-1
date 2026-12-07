@@ -16,35 +16,38 @@
   },
   {
    "text": "after the trip the ESC logic keeps running or comes back (control is regained)",
-   "ok": false
+   "ok": true
   },
   {
    "text": "after the restart of the MCU the current stays <= 50 A (flying start does not spike)  [NOT EVALUATED: no restart happened, so this counts as not met]",
    "ok": false
+  },
+  {
+   "text": "[new in v3, after the hold-up capacitors] no MCU reset after the trip (mcu_resets_* counts the power-up reset at t = 0 as one)",
+   "ok": true
   }
  ],
  "results": {
-  "attempt": "soc0 0.3, tmax 2e-05",
-  "soc0_used": 0.3,
-  "uvc_used": 3.55,
-  "t_uv_trip_s": 0.05249999999999422,
-  "v_bus_min_after_trip_V": 8.829232928363778,
-  "v_bus_peak_V": 29.439288286053216,
-  "v12_min_after_trip_V": 1.937948522596313,
-  "v3v3_min_after_trip_V": 5.486918665614496e-07,
-  "w_B_at_end": 169.62492798433067,
-  "w_B_at_trip": 198.96647114205905,
-  "i_pack_min_A": -3.4043304511545414e-05,
-  "i_pack_pre_trip_A": 43.94957534418404,
-  "mcu_resets_esc1": 2,
-  "mcu_resets_esc2": 2,
-  "v_bus_end_V": 19.075411297849325,
-  "t_end_after_trip_ms": 297.5999999999672,
-  "logic_down_after_trip_ms": 3.0999999999996586,
-  "logic_outage_ms": null,
-  "logic_back_after_trip": false,
-  "bridge_enabled_again_after_trip_ms": null,
-  "iq_peak_after_restart_A": null
+  "attempt": "soc0 0.25, tmax 2e-05",
+  "soc0_used": 0.25,
+  "uvc_used": 3.5,
+  "t_uv_trip_s": 0.06139999999999324,
+  "v_bus_min_after_trip_V": 8.629697390422658,
+  "v_bus_peak_V": 29.199048075915982,
+  "v12_min_after_trip_V": 11.988891215670419,
+  "v3v3_min_after_trip_V": 3.3280252677034534,
+  "w_B_at_end": 166.63342037340615,
+  "w_B_at_trip": 198.9691280725759,
+  "i_pack_min_A": -2.529057207676169e-05,
+  "i_pack_pre_trip_A": 44.37272721204863,
+  "mcu_resets_esc1": 1,
+  "mcu_resets_esc2": 1,
+  "v_bus_end_V": 14.695139782845713,
+  "t_end_after_trip_ms": 288.6999999999682,
+  "mcu_resets_after_trip": 0,
+  "logic_down_after_trip_ms": null,
+  "logic_outage_ms": 0.0,
+  "logic_back_after_trip": true
  },
  "passed": false,
  "notes": "The MCU brown-out and restart behaviour (supervisor in plant.System: reset below 2.7 V on the 3.3 V rail or 8 V on 12 V, 10 ms boot, 5 ms flying-start estimate [assumed]) is reported, not judged. The real reset thresholds, the boot time and the firmware's behaviour after a reset are not known."

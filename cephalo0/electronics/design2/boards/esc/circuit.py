@@ -8,6 +8,14 @@ Changes against design/boards/esc (each is a line in cephalo0-power2.md):
   * TIM1 break (PA6) is the net BRK_N = AND(FAULT_N, OC_N): a low from either forces all six gate signals low in hardware.
   * Winding NTC input NTC_W on PB14 (ADC1_IN5), 10 k pull-up to V3V3, 2-pin motor-harness connector J6.
   * BOOT0 (PB8) pulled low; analog supply V3V3A through a ferrite bead; encoder A, B, index with series R and RC filter.
+design2 v3 (stage 7, 2026-12-06):
+  * HOLD-UP for the logic supply (S9: the hard BMS trip at hover made the bus collapse in about 3 ms and reset both MCUs).  VBUS -> 4.7 ohm -> Schottky diode -> VHU; the 12 V logic buck U7 takes its input and its
+    enable divider from VHU, not from VBUS.  VHU carries two 100 uF 50 V cans (body3: beside the ESC housing, wired to the pads of J7) and a 1 uF ceramic.  While the bus holds, VHU follows it (minus the drop);
+    when the bus collapses the diode blocks and the cans carry the logic until VHU reaches the buck dropout (about 13.8 V).
+  * Mechanical angle (park): the encoder SPI already reads the absolute 14-bit angle of the AS5047P class chip and the index input exists; no new pin.  The CAN frame grows by 4 bytes (see hw_interface_changes_avionics.json).
+  * Box 58.5 x 49.9 x 14.6 mm (board 55.5 x 46.9 mm), see make_pcb.py.
+  * CRYSTAL: the stage 6 board had no crystal (PF0 and PF1 open).  v3 adds Y1 8 MHz with two 10 pF load capacitors (C50, C51) on PF0 / PF1, as the firmware assumes (firmware/hw_interface_changes.json CLK1).
+  * Park (body3): the box is 16.4 mm high, not 14.6, because the stage 6 height check ignored the bottom side (see make_pcb.py and cephalo0-power2.md, section v3).
 Unchanged: bus bank 4 x 100 uF + 8 x 22 uF, bus TVS, 12 x 80 V MOSFET, 3 half-bridge drivers with bootstrap, 3 low-side shunts 2 x 2 mohm, INA240 class amplifiers,
 12 V buck (gate drive and logic) and 3.3 V buck (see S3x sag test for the ride-through).
 Nets: VBUS/GND, PH_A/B/C, SN_A/B/C (low-side source above the shunt), V12, V3V3, V3V3A, ISNS_A/B/C (amplifier outputs), IA/IB/IC (filtered, at the ADC), BRK_N, OC_N, FAULT_N.
@@ -24,7 +32,7 @@ import lib.avparts  # noqa: F401  (registers the real-pin MCU blocks and the des
 from _builder import Sheet
 from mcunets import mcu_nets
 
-OUTLINE_MM = (48.5, 41.0)      # board outline inside the body2 box 51.5 x 44 x 12 minus a 1.5 mm wall all round [wall assumed]; the v1 reserved outline was 40 x 34
+OUTLINE_MM = (55.5, 46.9)      # v3: board outline inside the body3 box 58.5 x 49.9 x 14.6 mm minus 1.5 mm walls (body3 changes_for_others.md item 5); body2 box 48.5 x 41 inside; v1 reserved 40 x 34
 
 # over-current window: shunt 2 x 2 mohm in parallel = 1.0 mohm, amplifier gain 20 V/V -> 0.02 V/A around V3V3/2
 I_TRIP = 60.0                 # A, [assumed] 20 percent above the 50 A peak phase current of the motor [repo body_spec.json]
@@ -38,7 +46,7 @@ def build(avg=False, lite=False):
     avg = avg or lite
     c = Circuit("esc", "Cephalo-0 ESC v2 (FOC, 50 A phase peak, 12 x 80 V MOSFET, CAN FD)", rev="B",
                 comment="One per rotor. design2. Candidate parts [recall]; no datasheet read in this session.")
-    c.power("VBUS", "V12", "V3V3", "PH_A", "PH_B", "PH_C")
+    c.power("VBUS", "V12", "V3V3", "PH_A", "PH_B", "PH_C", "VHU")
     if not avg:
         c.power("V3V3A")
     if avg:
@@ -134,10 +142,17 @@ def build(avg=False, lite=False):
     s.add("CONN2", "J6", "MOTOR NTC", {"1": "NTC_WJ", "2": "GND"}, spec="two small pads or JST-SH: winding NTC, ground")
     # ------------------------------------------------------------------ supplies
     s.section("4  Supplies: 12 V buck for gate drive and logic, 3.3 V buck for the MCU")
-    s.add("BUCK_IC", "U7", "12V buck", {"VIN": "VBUS", "EN": "EN12", "BST": "BST12", "SW": "SW12", "FB": "FB12", "GND": "GND"},
+    s.add("R_PWR", f"R{rn}", "4R7 2W", {"1": "VBUS", "2": "VHU_R"}, spec="hold-up charge resistor 4.7 ohm, pulse-rated 2512 (2 W class): limits the charge of the 200 uF to 6.4 A at a 30 V step, 1 ms time constant, 90 mJ in the resistor per step [calc]; a 0603 is not pulse-rated for this [recall]"); rn += 1
+    s.add("D_SCHOTTKY_HU", "D7", "hold-up diode", {"K": "VHU", "A": "VHU_R"}, spec="Schottky diode 60 V, 1 A, SMA or SOD-123F class, reverse leakage under 1 mA at 100 C: blocks the hold-up capacitors from the collapsing bus")
+    for k in range(2):
+        s.add("CP", f"C{47 + k}", "100u 50V", {"+": "VHU", "-": "GND"}, params={"C": 100e-6, "ESR": 0.3, "ESL": 10e-9}, footprint="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+              spec="OFF-BOARD aluminium electrolytic 100 uF 50 V radial 8 x 12 mm, 105 C, in the ESC housing bay beside the board (body3 changes_for_others.md item 4), wired to the pads of J7; ESR about 0.3 ohm at 20 C [assumed]; 43.3 V bus peak (S4) is 87 % of the rating")
+    s.add("CMLCC", "C49", "1u 50V X7R", {"1": "VHU", "2": "GND"}, params={"C": 0.7e-6, "ESR": 5e-3, "ESL": 1.5e-9}, spec="1 uF 50 V ceramic at the buck input")
+    s.add("CONN2", "J7", "HOLD-UP CAP", {"1": "VHU", "2": "GND"}, spec="two solder pads for the two off-board hold-up cans (VHU, GND), 22 AWG leads 30 mm")
+    s.add("BUCK_IC", "U7", "12V buck", {"VIN": "VHU", "EN": "EN12", "BST": "BST12", "SW": "SW12", "FB": "FB12", "GND": "GND"},
           params={"VREF": 0.8, "DIV": 15.0, "ILIM": 0.9, "TSS": 1e-3}, mfr="Texas Instruments", mpn="LMR36006", tag="[recall]",
           spec="synchronous buck, input 60 V class (>= 42 V), 0.6 A or more, adjustable, 400 kHz class, enable pin with divider")
-    s.add("R", f"R{rn}", "100k", {"1": "VBUS", "2": "EN12"}, spec="enable divider top: turn-on at 21 V on VBUS"); rn += 1
+    s.add("R", f"R{rn}", "100k", {"1": "VHU", "2": "EN12"}, spec="enable divider top, from VHU (v3): turn-on at 21 V on VHU, i.e. about 22 V on the bus (diode and resistor drop)"); rn += 1
     s.add("R", f"R{rn}", "6k04", {"1": "EN12", "2": "GND"}, spec="enable divider bottom"); rn += 1
     s.add("R", f"R{rn}", "133k", {"1": "V12", "2": "EN12"}, spec="enable hysteresis: feeds V12 back to EN, turn-off at about 13 V on VBUS. Needed so the buck does not chatter while the precharge resistor feeds the bus (found in sim S1)"); rn += 1
     s.add("C", "C25", "100n 25V", {"1": "BST12", "2": "SW12"})
@@ -167,7 +182,7 @@ def build(avg=False, lite=False):
     # ------------------------------------------------------------------ MCU and interfaces
     s.section("5  Motor-control MCU STM32G431CB, encoder, CAN FD link, SWD")
     nets, nc = mcu_nets("MCU_ESC2", "ESC", {"VDD": "V3V3", "VSS": "GND", "VDDA": "V3V3A", "VSSA": "GND", "VREF+": "V3V3A", "VBAT": "V3V3"},
-                        extra={"PB8": "BOOT0"})
+                        extra={"PB8": "BOOT0", "PF0": "XIN", "PF1": "XOUT"})
     # connector-side nets of the encoder lines differ from the MCU-side nets (series resistors)
     s.add("MCU_ESC2", "U9", "STM32G431CBT6", nets, nc=nc, mfr="STMicroelectronics", mpn="STM32G431CBT6", tag="[recall] (symbol and pin numbers from the KiCad library)",
           spec="Cortex-M4F 170 MHz, 128 KB flash, advanced timer TIM1 with 3 complementary pairs and break input, 2 ADC, 1 FDCAN, LQFP48 7x7 [kicad-lib description]")
@@ -177,6 +192,9 @@ def build(avg=False, lite=False):
     s.add("C", "C35", "100n", {"1": "V3V3", "2": "GND"}, spec="MCU supply decoupling")
     s.add("R", f"R{rn}", "10k", {"1": "V3V3", "2": "NRST"}, spec="reset pull-up"); rn += 1
     s.add("C", "C42", "100n", {"1": "NRST", "2": "GND"}, spec="reset filter")
+    s.add("XTAL", "Y1", "8 MHz", {"1": "XIN", "2": "XOUT"}, spec="v3: 8 MHz crystal on PF0 / PF1 (HSE), 3.2 x 2.5 mm, load capacitance 8 pF class [assumed]; the stage 6 board had NO crystal (PF0, PF1 open): the firmware assumes an 8 MHz HSE for the 170 MHz PLL and the FDCAN clock (firmware/hw_interface_changes.json CLK1); the internal 16 MHz RC is too inaccurate for 1 and 4 Mbit/s CAN FD [recall]")
+    s.add("C", "C50", "10p", {"1": "XIN", "2": "GND"}, spec="crystal load capacitor: 2 x (8 pF load - about 3 pF stray) = 10 pF each [assumed values, check against the crystal chosen]")
+    s.add("C", "C51", "10p", {"1": "XOUT", "2": "GND"}, spec="crystal load capacitor")
     s.add("R", f"R{rn}", "10k", {"1": "BOOT0", "2": "GND"}, spec="BOOT0 (PB8) pulled low: boots from flash (hw_interface.json boot_modes ESC: CAN FD and SWD flash)"); rn += 1
     s.add("CONN5", "J4", "SWD", {"1": "V3V3", "2": "SWDIO", "3": "SWCLK", "4": "NRST", "5": "GND"}, spec="SWD header, 1.27 mm Cortex debug class or 5-pin 2.54 mm")
     for sig in ("SCK", "MOSI", "CS"):

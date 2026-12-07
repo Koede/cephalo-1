@@ -45,9 +45,9 @@
   },
   {
    "check": "B: pins and bushes against segments (they sit in bores)",
-   "value": 16.948,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -472,9 +472,9 @@
   },
   {
    "check": "deploy A: ball -> propeller, all joints together: arm and hardware against body or eye",
-   "value": 0.029,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -486,9 +486,9 @@
   },
   {
    "check": "deploy A: ball -> propeller, root-end joint first: arm and hardware against body or eye",
-   "value": 0.389,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -500,9 +500,9 @@
   },
   {
    "check": "deploy A: ball -> propeller, tip-end joint first: arm and hardware against body or eye",
-   "value": 0.029,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -514,9 +514,9 @@
   },
   {
    "check": "deploy A: ball -> leg, all joints together: arm and hardware against body or eye",
-   "value": 0.047,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -528,9 +528,9 @@
   },
   {
    "check": "deploy A: ball -> leg, root-end joint first: arm and hardware against body or eye",
-   "value": 0.047,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -542,9 +542,9 @@
   },
   {
    "check": "deploy A: ball -> leg, tip-end joint first: arm and hardware against body or eye",
-   "value": 0.047,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -640,15 +640,43 @@
   },
   {
    "check": "rotor A: swept ring against the fixed body, the other rotor and its arms",
-   "value": 1138.094,
+   "value": 780.207,
    "unit": "mm3",
    "ok": false,
+   "open": false
+  },
+  {
+   "check": "rotor A: EXACT swept ring (solid, not hull) against the fixed body, the other rotor and its arms [rev 6.1 new line]",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "rotor A: EXACT swept ring, smallest clearance to the fixed body, the other rotor and its arms (limit 1.0) [rev 6.1 new line]",
+   "value": 2.89,
+   "unit": "mm",
+   "ok": true,
    "open": false
   },
   {
    "check": "rotor B: swept ring against the fixed body, the other rotor and its arms",
    "value": 0.0,
    "unit": "mm3",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "rotor B: EXACT swept ring (solid, not hull) against the fixed body, the other rotor and its arms [rev 6.1 new line]",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "rotor B: EXACT swept ring, smallest clearance to the fixed body, the other rotor and its arms (limit 1.0) [rev 6.1 new line]",
+   "value": 1.397,
+   "unit": "mm",
    "ok": true,
    "open": false
   },
@@ -828,8 +856,8 @@
    "open": false
   },
   {
-   "check": "A: OPEN: the coupler lug slot in segment 2 breaks through the skin where the coupler enters from the skin side late in the leg swing; notch volume 66 mm3 (wall 0.00 mm). A flush hinge cannot be driven through 135 deg from the body without it",
-   "value": 66.474,
+   "check": "A: OPEN: the coupler lug slot in segment 2 breaks through the skin where the coupler enters from the skin side late in the leg swing; notch volume 67 mm3 (wall 0.00 mm). A flush hinge cannot be driven through 135 deg from the body without it",
+   "value": 66.583,
    "unit": "mm3",
    "ok": false,
    "open": true
@@ -850,16 +878,16 @@
   },
   {
    "check": "A: coupler plate, swept over the whole leg swing, against the body parts (slit cut in the slot floor)",
-   "value": 75.511,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
    "check": "A: bolt L2 (+y) extended in ball mode: against every segment (it sits in the bores)",
-   "value": 7.767,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -871,9 +899,9 @@
   },
   {
    "check": "A: bolt L2 extended in propeller mode (second bore): against every segment",
-   "value": 7.767,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -913,14 +941,14 @@
   },
   {
    "check": "B: pins, bushes, lever pin and stop insert sit in their bores, no overlap with any segment",
-   "value": 16.948,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
    "check": "B: lock bores (and stop insert), wall to the skin and the palm face (limit 1.2)",
-   "value": 2.443,
+   "value": 1.356,
    "unit": "mm",
    "ok": true,
    "open": false
@@ -962,9 +990,9 @@
   },
   {
    "check": "B: bolt L0 (+y) extended in ball mode: against every segment (it sits in the bores)",
-   "value": 0.6,
+   "value": 0.0,
    "unit": "mm3",
-   "ok": false,
+   "ok": true,
    "open": false
   },
   {
@@ -1062,6 +1090,20 @@
    "check": "B: bolt L1 (-y) retracted: against the body parts",
    "value": 0.0,
    "unit": "mm3",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "B: L0 and L0n steel inserts (on segment 0) against segments 1 to 6 swept through the 87 deg propeller swing [rev 6.1 new line]",
+   "value": 0.0,
+   "unit": "mm3",
+   "ok": true,
+   "open": false
+  },
+  {
+   "check": "B: L0 insert, stowed gap to segment 1 (running clearance of the hinge, limit 0.3) [rev 6.1 new line]",
+   "value": 0.435,
+   "unit": "mm",
    "ok": true,
    "open": false
   },

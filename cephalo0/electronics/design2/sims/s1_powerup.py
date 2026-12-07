@@ -10,8 +10,8 @@ import time
 from common_sim import *
 from plant import PowerTrain
 
-def run_once(tmax, tstop=0.15, dt=100e-6, soc0=0.9, bms_params=None, pack=None):
-    pt = PowerTrain(n_esc=2, bms=True, soc0=soc0, bms_params=bms_params, pack=pack, tmax=tmax)
+def run_once(tmax, tstop=0.15, dt=100e-6, soc0=0.9, bms_params=None, pack=None, method=""):
+    pt = PowerTrain(n_esc=2, bms=True, soc0=soc0, bms_params=bms_params, pack=pack, tmax=tmax, extra_lines=([f".options method={method}"] if method else []))
     rows = []
     t0 = time.time()
     n = int(round(tstop / dt))
@@ -25,15 +25,18 @@ def run_once(tmax, tstop=0.15, dt=100e-6, soc0=0.9, bms_params=None, pack=None):
     return rows, wall
 
 
-ATTEMPTS = (20e-6, 10e-6, 15e-6, 30e-6, 5e-6)          # ngspice maximum time step; the behavioural models make the step control fragile (a run can diverge at one limit and pass at another)
+# ngspice maximum time step and integration method; the behavioural models make the step control fragile (a run can diverge at one limit and pass at another).
+# v3 (stage 7): with the 200 uF hold-up bank on the ESC the five trapezoidal attempts of stage 6 all stop at 0.105 to 0.146 s (trouble at the BMS bus capacitor, 12 uF with 1.5 nH,
+# about 21 ms after the main switch closes; the stage 6 ESC netlist also stops at 20 us there).  Gear integration with a 50 us step completes; the method is recorded in the json.
+ATTEMPTS = ((20e-6, ""), (10e-6, ""), (50e-6, "gear"), (20e-6, "gear"), (15e-6, ""), (30e-6, ""), (5e-6, ""))
 
 
 def run(tstop=0.15, dt=100e-6, soc0=0.9, bms_params=None, pack=None):
     last = None
-    for k, tmax in enumerate(ATTEMPTS):
+    for k, (tmax, method) in enumerate(ATTEMPTS):
         try:
-            rows, wall = run_once(tmax, tstop, dt, soc0, bms_params, pack)
-            run.attempt = f"tmax {tmax * 1e6:g} us (attempt {k + 1})"
+            rows, wall = run_once(tmax, tstop, dt, soc0, bms_params, pack, method)
+            run.attempt = f"tmax {tmax * 1e6:g} us{', ' + method if method else ''} (attempt {k + 1})"
             return rows, wall
         except RuntimeError as e:
             last = str(e)[-200:]

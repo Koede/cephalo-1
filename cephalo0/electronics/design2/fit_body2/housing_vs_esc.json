@@ -4,6 +4,7 @@
   "closest": "B:cross_torque_tube arm 0 box az 315",
   "far_top_corner_radius_mm": 140.31,
   "margin_to_inner_shell_148.3_mm": 7.99,
+  "margin_to_inner_shell_148.8_body3_mm": 8.49,
   "gap_to_tray_z29.5_mm": 6.5
  },
  "v2_needed_58.5x49.9x14.6": {
@@ -11,7 +12,16 @@
   "closest": "B:cross_torque_tube arm 0 box az 315",
   "far_top_corner_radius_mm": 147.13,
   "margin_to_inner_shell_148.3_mm": 1.17,
+  "margin_to_inner_shell_148.8_body3_mm": 1.67,
   "gap_to_tray_z29.5_mm": 3.9
+ },
+ "v3_recommended_58.5x49.9x16.4": {
+  "min_distance_housing_to_box_mm": 29.07,
+  "closest": "B:cross_torque_tube arm 0 box az 315",
+  "far_top_corner_radius_mm": 147.45,
+  "margin_to_inner_shell_148.3_mm": 0.85,
+  "margin_to_inner_shell_148.8_body3_mm": 1.35,
+  "gap_to_tray_z29.5_mm": 2.1
  },
  "note": "[calc] vertex-to-box distance on the clipped housing solids (an upper bound on the true minimum distance by the mesh spacing); the tray height 29.5 is from body_checks.py (BD.Z_TRAY[0]) [repo] and is not re-derived here"
 }

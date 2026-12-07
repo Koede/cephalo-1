@@ -29,4 +29,4 @@
    lost motion 0.05 mm: the leg can fall back by up to 0.44 deg
    lost motion 0.10 mm: the leg can fall back by up to 0.88 deg
    lost motion 0.30 mm: the leg can fall back by up to 2.63 deg
-   the S2 model (phys6/s2_play.py) moves the A leg by 2.7 deg at 0.02 mm and 3.7 deg at 0.3 mm (end angle -131.6 / -130.6 against -134.3 deg rigid); the kinematics allow 0.18 and 2.6 deg: the sim is 40 % above at 0.3 mm and 15 times above at 0.02 mm
+   the S2 model (phys6/s2_play.py, rev 6.1 equality) ends the A leg at 0.0 mm: -134.33, 0.02 mm: -134.21, 0.05 mm: -134.07, 0.1 mm: -133.85, 0.3 mm: -132.97, 0.86 mm: -130.62 deg; shift from the rigid case 0.02 mm: 0.12, 0.05 mm: 0.26, 0.1 mm: 0.48, 0.3 mm: 1.36, 0.86 mm: 3.71 deg; the kinematics allow play / 2 / 0.114 mm per deg (0.09 deg at 0.02 mm, 1.32 deg at 0.3 mm)
