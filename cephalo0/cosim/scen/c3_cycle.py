@@ -136,5 +136,5 @@ def run_phase_cb(w, S, name, until, timeout, cb):
     S.data.setdefault("marks", {})[name] = dict(t=w.t_us * 1e-6, ok=bool(ok), dt=dt, state=hz(w)); return ok, dt
 
 if __name__ == "__main__":
-    tag = os.environ.get("FWTAG", "p2")          # firmware build: "" = frozen snapshot, p2 = snapshot + patches/p2_range_flow_judged_in_height_control.diff (take-off from the ground needs it, see disagreement D4)
+    tag = os.environ.get("FWTAG", "")            # stage 7: "" = the live firmware/ (P2 and P3 are accepted into it); "p2" = the stage 6 frozen snapshot + patch P2 (needs the old libraries)
     main(tag="C3_cycle" + ("_" + tag if tag else ""), fw_tag=tag)

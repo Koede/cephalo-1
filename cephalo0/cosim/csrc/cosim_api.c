@@ -103,6 +103,8 @@ void cx_set_param(void *m, int key, float v) {
   flight_t *f = (flight_t *)m;
   if (key == 0) f->cp.t_spool = v; else if (key == 1) f->cfg.hover_z_m = v;
   else if (key == 2) { const int r = (int)v; if (r >= 0 && r < CTRL_GAINS_COUNT) { f->cfg.gain_row = (uint8_t)r; f->cp.kith = CTRL_GAINS[r].kith; f->cp.kiv = CTRL_GAINS[r].kiv; } }   /* integral gain row */
+  else if (key == 9) { f->cp.kgyro *= v; }                 /* stage 7 experiment: scale the gyroscopic cross-feed (0 = the v2 controller without it) */
+  else if (key == 10) { if (v >= 500.0f) f->tasks[4].period_us = (uint32_t)v; }          /* stage 7 experiment: period of the steering task in us (10000 in the firmware) */
   else if (key == 3) { f->cfg.cg_trim_on = v != 0.0f; f->cp.trim_rate = v != 0.0f ? 0.05f : 0.0f; }                  /* CG trim estimator on or off */
   else if (key == 4) fsm_set_esc_loss_policy((uint8_t)v);                                                            /* ESC link lost policy row */
 #else
@@ -164,6 +166,8 @@ void cx_set_reset_cause(void *m, int c) { H(m)->reset_cause = (uint8_t)c; }
 /* flight: read the ESC link / fault internals that the harness checks.  out: [0] fault_active mask, [1] fsm state, [2] arms_at, [3] sq.state, [4] sq.fail, [5] sq.fail_step, [6] n_rej, [7] pack_v_f, [8] n_ctrl */
 #if ROLE == 3
 /* sensor board: internals for diagnosis (read only).  out[8]: range_m, pkt.range, pkt.acc0..2, pkt.gyro2, range_valid, flags */
+/* stage 7: harness access to the sensor board configuration (keys: 0 flow_rad_per_count, 1 flow_window_n, 2 squal_min).  The real board would carry these in its config page. */
+void cx_sb_cfg_set(void *m, int key, float v) { sboard_t *s = (sboard_t *)m; if (key == 0) s->cfg.flow_rad_per_count = v; else if (key == 1) s->cfg.flow_window_n = (uint8_t)v; else if (key == 2) s->cfg.squal_min = (uint8_t)v; }
 void cx_sb_dbg(void *m, float *o) { sboard_t *s = (sboard_t *)m; o[0] = s->range_m; o[1] = s->pkt.range; o[2] = s->pkt.acc[0]; o[3] = s->pkt.acc[1]; o[4] = s->pkt.acc[2]; o[5] = s->pkt.gyro[2]; o[6] = s->range_valid ? 1.0f : 0.0f; o[7] = (float)s->flags; }
 #endif
 #if ROLE == 0
@@ -171,7 +175,7 @@ void cx_sb_dbg(void *m, float *o) { sboard_t *s = (sboard_t *)m; o[0] = s->range
 void cx_ctrl_dbg(void *m, float *o) { flight_t *f = (flight_t *)m; const ctrl_state *s = &f->cs; const ctrl_in *in = &f->cin;
   o[0] = s->th[0]; o[1] = s->th[1]; o[2] = s->v[0]; o[3] = s->v[1]; o[4] = s->pos[0]; o[5] = s->pos[1]; o[6] = s->z; o[7] = s->vz; o[8] = s->iz; o[9] = s->sc; o[10] = s->z_cmd;
   o[11] = in->rng; o[12] = in->rng_valid ? 1.0f : 0.0f; o[13] = in->flow[0]; o[14] = in->flow[1]; o[15] = in->flow_valid ? 1.0f : 0.0f; o[16] = in->accel[0]; o[17] = in->accel[1]; o[18] = in->accel[2];
-  o[19] = in->gyro[0]; o[20] = in->gyro[1]; o[21] = in->gyro[2]; o[22] = (float)s->near_flag; o[23] = (float)s->mode; o[24] = s->iv[0]; o[25] = s->iv[1]; }
+  o[19] = in->gyro[0]; o[20] = in->gyro[1]; o[21] = in->gyro[2]; o[22] = (float)s->near_flag; o[23] = (float)s->mode; o[24] = s->iv[0]; o[25] = s->iv[1]; o[26] = s->psi; o[27] = s->ir; o[28] = f->cout.diag[7]; }
 void cx_flight_info(void *m, float *out) { flight_t *f = (flight_t *)m; out[0] = (float)f->fault_active; out[1] = (float)f->fsm.state; out[2] = (float)f->arms_at; out[3] = (float)f->sq.state; out[4] = (float)f->sq.fail; out[5] = (float)f->sq.fail_step; out[6] = (float)f->fsm.n_rej; out[7] = f->pack_v_f; out[8] = (float)f->n_ctrl;
   out[9] = (float)f->rm[0].n_ok; out[10] = (float)f->rm[0].n_retry; out[11] = (float)f->rm[0].n_fail; out[12] = (float)f->rm[1].n_ok; out[13] = (float)f->rm[1].n_retry; out[14] = (float)f->rm[1].n_fail;
   out[15] = (float)f->rm[0].link_ok; out[16] = (float)f->rm[1].link_ok; out[17] = (float)f->n_tel_rx; out[18] = (float)f->n_cmd_tx; out[19] = f->tel[0].omega; out[20] = f->tel[1].omega; out[21] = (float)f->tel[0].state; out[22] = (float)f->tel[1].state; out[23] = (float)f->tel[0].fault_bits; out[24] = (float)f->tel[1].fault_bits; }

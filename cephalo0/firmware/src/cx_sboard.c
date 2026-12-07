@@ -4,7 +4,7 @@
 
 void sb_default_cfg(sb_cfg *c) {
   memset(c, 0, sizeof *c);
-  c->flow_rad_per_count = 0.0209f; c->squal_min = 30; c->range_max_m = 4.0f; c->imu_odr_code = 5; c->tof_ready_level = false; c->axis_sign[0] = c->axis_sign[1] = 1.0f;
+  c->flow_rad_per_count = 0.0209f; c->flow_window_n = 4; c->squal_min = 30; c->range_max_m = 4.0f; c->imu_odr_code = 5; c->tof_ready_level = false; c->axis_sign[0] = c->axis_sign[1] = 1.0f;
 }
 /* ---------------- flow sensor ---------------- */
 bool flow_init(hal_t *h) {
@@ -42,7 +42,7 @@ bool tof_read(hal_t *h, bool ready_level, uint16_t *mm, uint8_t *status) {
 /* ---------------- derived values ---------------- */
 float sb_range_agl(float r, const float a[3]) {
   const float n = cx_sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
-  return n > 1.0f ? r * cx_clampf(cx_absf(a[2]) / n, 0.0f, 1.0f) : r;                                          /* the sensor looks along body z: cos(tilt) = az / |a| (the accelerometer reads gravity when the robot hovers without acceleration) */
+  return n > 1.0f ? r * cx_clampf(cx_absf(a[2]) / n, 0.0f, 1.0f) : r;                                          /* on the GROUND only: the sensor looks along body z and the accelerometer reads gravity.  Not used in flight (stage 7, D6) */
 }
 void sb_flow_velocity(const sb_cfg *c, const float counts[2], float dt, const float g[3], float h, float v[2]) {
   const float k = c->flow_rad_per_count / (dt > 1e-4f ? dt : 1e-4f);
@@ -69,12 +69,14 @@ void sb_task_imu(void *ctx) {
   if (imu_read_dev(h, CX_SPI_SB_IMU2, &m) && cx_isfinite(m.acc[2])) {
     s->n_imu_ok++; s->imu_fail_run = 0; s->flags |= SB_F_IMU_OK;
     for (int i = 0; i < 3; ++i) { s->pkt.gyro[i] = m.gyr[i]; s->pkt.acc[i] = m.acc[i]; }
+    s->gacc[0] += m.gyr[0]; s->gacc[1] += m.gyr[1]; s->gacc_n++;
     s->pkt.valid = (uint8_t)(s->pkt.valid | SENS_V_GYRO | SENS_V_ACC);
   } else {
     s->n_imu_fail++; if (s->imu_fail_run < 255u) s->imu_fail_run++;
     if (s->imu_fail_run > 5u) { s->flags = (uint8_t)(s->flags & ~SB_F_IMU_OK); s->pkt.valid = (uint8_t)(s->pkt.valid & ~(SENS_V_GYRO | SENS_V_ACC)); }
   }
   s->pkt.t_us = hal_time_us(h);
+  s->pkt.valid = (uint8_t)((s->pkt.valid & (uint8_t)~(unsigned)(SENS_V_FLOW_HW | SENS_V_TOF_HW)) | ((s->flags & SB_F_FLOW_OK) ? SENS_V_FLOW_HW : 0u) | ((s->flags & SB_F_TOF_OK) ? SENS_V_TOF_HW : 0u));   /* stage 7 (D9): the packet says whether the two sensors answered at boot */
   if (!s->stream_on) return;
   uint8_t pl[SENS_PAYLOAD_LEN]; const size_t n = sens_payload(pl, (uint8_t)s->n_tx, &s->pkt);
   if (ring_slave_stream(&s->link, RING_CMD_SENSOR_STREAM, pl, (uint8_t)n)) s->n_tx++; else s->n_tx_skipped++;      /* the bus is busy with a request or its reply: this ms is skipped, the next packet carries the newer data */
@@ -86,8 +88,23 @@ void sb_task_flow(void *ctx) {
   const uint32_t now = hal_time_us(h); const float dt = s->flow_acc_us ? (float)(uint32_t)(now - s->flow_acc_us) * 1e-6f : 0.02f; s->flow_acc_us = now;
   const float counts[2] = { (float)dx, (float)dy }; float v[2];
   sb_flow_velocity(&s->cfg, counts, dt, s->pkt.gyro, s->range_valid ? s->range_m : 0.0f, v);
+  (void)v;
+  /* stage 7: a window of the last N reads.  The gyro is the mean over each read interval (summed at 1 kHz in sb_task_imu), not the sample at the instant of the read. */
+  const uint8_t nw = (uint8_t)(s->cfg.flow_window_n < 1u ? 1u : (s->cfg.flow_window_n > SB_FLOW_WIN_MAX ? SB_FLOW_WIN_MAX : s->cfg.flow_window_n));
+  const float gn = s->gacc_n ? 1.0f / (float)s->gacc_n : 0.0f;
+  s->win_cnt[s->win_idx][0] = counts[0]; s->win_cnt[s->win_idx][1] = counts[1]; s->win_gyro[s->win_idx][0] = s->gacc[0] * gn; s->win_gyro[s->win_idx][1] = s->gacc[1] * gn; s->win_dt[s->win_idx] = dt;
+  s->win_idx = (uint8_t)((s->win_idx + 1u) % SB_FLOW_WIN_MAX); if (s->win_n < nw) s->win_n++;
+  s->gacc[0] = s->gacc[1] = 0.0f; s->gacc_n = 0;
   const bool ok = q >= s->cfg.squal_min && s->range_valid && (s->pkt.valid & SENS_V_GYRO);
-  if (ok) { s->pkt.flow[0] = v[0]; s->pkt.flow[1] = v[1]; s->pkt.valid |= SENS_V_FLOW; } else s->pkt.valid = (uint8_t)(s->pkt.valid & ~SENS_V_FLOW);
+  if (!ok) { s->win_n = 0; s->pkt.valid = (uint8_t)(s->pkt.valid & ~SENS_V_FLOW); return; }              /* a gap restarts the window */
+  float cs[2] = { 0.0f, 0.0f }, gs[3] = { 0.0f, 0.0f, 0.0f }, T = 0.0f;
+  for (uint8_t i = 0; i < s->win_n; ++i) {
+    const uint8_t k = (uint8_t)((s->win_idx + SB_FLOW_WIN_MAX - 1u - i) % SB_FLOW_WIN_MAX);
+    cs[0] += s->win_cnt[k][0]; cs[1] += s->win_cnt[k][1]; gs[0] += s->win_gyro[k][0] * s->win_dt[k]; gs[1] += s->win_gyro[k][1] * s->win_dt[k]; T += s->win_dt[k];
+  }
+  gs[0] /= T; gs[1] /= T;
+  sb_flow_velocity(&s->cfg, cs, T, gs, s->range_m, v);
+  s->pkt.flow[0] = v[0]; s->pkt.flow[1] = v[1]; s->pkt.valid |= SENS_V_FLOW;
 }
 void sb_task_range(void *ctx) {
   sboard_t *s = (sboard_t *)ctx; hal_t *h = &s->hal; uint16_t mm; uint8_t st;
@@ -96,7 +113,7 @@ void sb_task_range(void *ctx) {
   s->n_tof++;
   const float r = (float)mm * 0.001f; s->range_valid = st == 0 && r > 0.02f && r < s->cfg.range_max_m;      /* status 0 = range valid [recall: RangeStatus 9 in the vendor API after the mapping, 0 here: the raw register differs, UNPROVEN] */
   if (!s->range_valid) { s->n_tof_bad++; s->pkt.valid = (uint8_t)(s->pkt.valid & ~SENS_V_RANGE); return; }
-  s->range_m = sb_range_agl(r, s->pkt.acc); s->pkt.range = s->range_m; s->pkt.valid |= SENS_V_RANGE;
+  s->range_m = r; s->pkt.range = r; s->pkt.valid |= SENS_V_RANGE;        /* slant range: the flight board applies its attitude estimate (ctrl_tilt_cos) */
 }
 void sb_init(sboard_t *s, const sb_cfg *c) {
   const sb_cfg cfg = *c; memset(((uint8_t *)s) + sizeof(hal_t), 0, sizeof *s - sizeof(hal_t));

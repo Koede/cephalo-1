@@ -10,7 +10,7 @@ commands (from the flight GPIO), supply rail voltages, and test faults.
 import os, sys, math, json, time, hashlib
 import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PHYS = os.path.join(HERE, "snap", "physics")
+PHYS = os.path.join(os.path.dirname(HERE), "physics")      # stage 7: the live physics/ plant (rev 6 arms, 16 deg blades); stage 6 used the frozen copy snap/physics (rev 5, 18 deg)
 if PHYS not in sys.path: sys.path.insert(0, PHYS)
 import mujoco
 import plant as PL
@@ -23,11 +23,15 @@ class CPlant(PL.RobotPlant):
     """the snapshot plant with one extra method: a single physics step with the rotor torque given from outside (the plant's own ESC model is bypassed).  Nothing else changed."""
     aero_on = True
     def phys(self, tau):
+        """one physics step (200 us) with the rotor torque given from outside.  Same body as RobotPlant.step() (servo tick every 5th step, stage 6 stow detents, external force, aero every `aero_every` steps), minus the plant's own ESC."""
         d, m = self.d, self.m
         if self.nstep % 5 == 0: self._servo_tick(5 * self.dt)
         for g in "AB":
             r = self.rotor[g]; d.ctrl[r["act"]] = tau[g] * self.faults["esc_gain"][g]; self.last_tau[g] = tau[g]
         d.xfrc_applied[self.bF, :3] = self.ext_force; d.xfrc_applied[self.bF, 3:] = self.ext_torque
+        for (da_, qa_, Th_, qs_, qe_, k_, j_) in self.detent_dofs:
+            q_ = float(d.qpos[qa_]); aq = abs(q_)
+            d.qfrc_applied[da_] = -Th_ * q_ / qs_ if aq <= qs_ else (-Th_ * math.copysign(1.0, q_) * (qe_ - aq) / (qe_ - qs_) if aq < qe_ else 0.0)
         if self.aero is not None and self.aero_on and self.nstep % self.aero_every == 0:
             self.aero_out = self.aero.apply(d, d.qvel[self.d_adr("hingeA")], d.qvel[self.d_adr("hingeB")], self.wind, dt=self.aero_every * self.dt, z_floor=0.0)
         mujoco.mj_step(m, d); self.t += self.dt; self.nstep += 1
@@ -60,18 +64,22 @@ CPlant.foot_force = lambda self, k: self.foot_forces()[k]
 
 ARMS_OF = [[0, 2], [1, 3]]           # rotor board A carries arms 0 and 2, board B arms 1 and 3; bus 0 = first arm, bus 1 = second
 SWING_J = {"A": 2, "B": 0}           # joint index of the swing hinge in the plant (a<k>_j2 for group A, a<k>_j0 for group B; as s2_standup.py jl)
-SWING_T = {"A": dict(stow=0.0, prop=-60.0, leg=-130.6), "B": dict(stow=0.0, prop=-84.0, leg=-151.0)}   # deg.  stow / prop: firmware table [seq_tables_gen.h].  leg: the pose where the plant stops [sim physics S2 q_end_deg: A -130.6, B -149.8 to -152.2], NOT the table value (-134 / -156), which is never reached
 
 class World:
-    LEG_TOL_DEG = 3.0        # switch window around the end stop (harness assumption).  History: run 1 window 3 deg around the table value -134 / -156 -> LOCK fault at step 9 (arms stop short); run 2 window 6 deg around the table value -> B arm 3 still outside (6.4 deg); run 3 (this) window 3 deg around the stop of physics S2
-    def __init__(self, seed=1, soc0=0.9, aero=True, mu=0.6, xml=None, incidence_deg=18.0, scs_res="web", ring_ber=0.0, sensor_ber=0.0, can_ber=0.0, servo_ber=0.0,
-                 enc_latency_us=10.0, apply_delay_us=50.0, esc_exec_us=0.0, esc_jitter_us=0.0, ring_delay_us=1.0, adc_offset_a=0.1, pack_kw=None, t_spool=7.0, gyro_bias=None, servo_return_us=300.0, flow_rad_per_count_true=None,
-                 fw_tag="", record_every_us=2000, start_aero_off=True, hover_z=None, logic_power_w=6.0, extra_mass_kg=0.0, dead_time_us=0.5):
-        self.seed = seed; self.rng = np.random.default_rng(seed)
+    # Hall bolt-in switch: the plant `in_jaw` flag (x < 0.4 mm) is a lock-sense threshold of the physics folder and reads NOT in at x = 0.4 to 0.6 mm of bolt play under hover load (stage 7 finding, D2b).  A Hall switch with an
+    # operate distance of about 3 mm [body3 pose_sense.json, assumed] and a magnet in the bolt tail reads 'in' over the first part of the 8 to 9 mm travel: operate below 1.2 mm, release above 1.8 mm [assumed, bench value].
+    HALL_IN_MM = 1.2; HALL_OUT_MM = 1.8
+    def __init__(self, seed=1, soc0=0.9, aero=True, mu=0.6, xml=None, incidence_deg=-1.0, scs_res="web", ring_ber=0.0, sensor_ber=0.0, can_ber=0.0, servo_ber=0.0,
+                 enc_latency_us=10.0, apply_delay_us=50.0, esc_exec_us=0.0, esc_jitter_us=0.0, ring_delay_us=1.0, adc_offset_a=0.1, pack_kw=None, t_spool=7.0, gyro_bias=None, servo_return_us=300.0, flow_rad_per_count_true=None, flow_rad_per_count_fw=None, flow_window_n=None,
+                 fw_tag="", flow_min_m=0.08, flow_delay_n=None, sensor_opts=None, record_every_us=2000, start_aero_off=True, hover_z=None, logic_power_w=6.0, extra_mass_kg=0.0, dead_time_us=0.5):
+        self.seed = seed; self.rng = np.random.default_rng(seed); self.hall_state = {}
         kw = dict(aero=aero, mu=mu, incidence_deg=incidence_deg)
         if xml: kw["xml"] = xml
         if gyro_bias is not None: kw["gyro_bias"] = gyro_bias
         if extra_mass_kg: kw["extra_mass_kg"] = extra_mass_kg
+        so = dict(flow_min_m=flow_min_m)
+        if flow_delay_n is not None: so["flow_delay_n"] = flow_delay_n
+        so.update(sensor_opts or {}); kw["sensor_opts"] = so
         self.p = CPlant(**kw); self.p.reset(seed, mu=mu)
         self.p.aero_on = not (aero and start_aero_off)
         self.aero_enabled = aero
@@ -110,7 +118,9 @@ class World:
         self.pack_i = 0.0; self.v12 = 12.0
         self.esc_reset_until = [0.0, 0.0]; self.esc_resets = [0, 0]
         self.temp = [dict(Tw=25.0, Ts=25.0), dict(Tw=25.0, Ts=25.0)]
-        self.flow_k_fw = 0.0209; self.flow_k_true = flow_rad_per_count_true or self.flow_k_fw; self.flow_res = [0.0, 0.0]
+        self.flow_k_fw = flow_rad_per_count_fw or 0.0209; self.flow_k_true = flow_rad_per_count_true or self.flow_k_fw; self.flow_res = [0.0, 0.0]
+        self.sb.lib.cx_sb_cfg_set(self.sb.p, 0, self.flow_k_fw)
+        if flow_window_n is not None: self.sb.lib.cx_sb_cfg_set(self.sb.p, 1, flow_window_n)
         self.imu2_rng = np.random.default_rng(seed + 40)
         self.events = []; self.rec = []; self.rec_every = record_every_us; self.next_rec = 0.0
         self.mass = float(self.p.m.body_subtreemass[0]) + 0.0
@@ -193,34 +203,32 @@ class World:
             self.ro[r].adc("RO_ADC_VIN", vin / 0.008862)
         self.v12 = min(12.0, max(0.0, (self.pack.v_term - 1.0))) if self.pack.closed else 0.0
         if int(t / 1000) != int((t - 200) / 1000):
-            lm = self.lock_bits()
+            lm = self.hall_bits()                                  # open drain, active low: the pin is LOW when the bolt is in the jaw (body3)
             for r in (0, 1):
-                for kk in range(6): self.ro[r].gpio_in("RO_LOCK%d" % (kk + 1), (lm[r] >> kk) & 1)
+                for kk in range(6): self.ro[r].gpio_in("RO_LOCK%d" % (kk + 1), 0 if (lm[r] >> kk) & 1 else 1)
             for g, nm in (("A", "A"), ("B", "B")):
                 pin_in = s["rotor"][g]["pin_in"]
                 self.fl.gpio_in("FC_PARK_%s_IN" % nm, pin_in); self.fl.gpio_in("FC_PARK_%s_OUT" % nm, not pin_in)
-    def lock_bits(self):
-        """lock sense switches, three bits per arm (stow, prop, legs) as the firmware reads them from RO_LOCK1..6.  The plant has bolt position sensors only (in the jaw = x below 0.4 mm); the repo
-        proposes one switch per bolt (rev 5 E5) and does not say how the three pose bits come from them.  The definition made HERE [harness assumption, see the disagreement table]:
-          A arm (bolt L2, swing j2):   stow = L2 in and |j2| < 3 deg;  prop = L2 in and j2 within 5 deg of -62 deg [sim S3: -64.4 at 200 rpm, -60.5 at hover];  leg = j2 within 3 deg of the stop -130.6 deg [sim S2]
-          B arm (bolts L0 L0n L1, body hinge j0, knuckle j1): stow = L0 L0n L1 in, |j0| < 3, |j1| < 3;  prop = L0 L0n L1 in, |j0| < 3, j1 within 5 deg of -87.6 [sim S3];  leg = j0 within 3 deg of the stop -151 [sim S2: -149.8 to -152.2]"""
-        out = [0, 0]; p = self.p; d = p.d; lk = self.sens["lock"]
+    def hall_bits(self):
+        """the Hall bolt-in switches, one per bolt, as the rotor board pins LOCK1..6 carry them [body3 pose_sense.json]: bit i = 1 when the bolt is in the jaw (the plant bolt position sensor, x below 0.4 mm).
+        Rotor A: arm slot 0 L2 on LOCK1 (bit 0), slot 1 L2 on LOCK4 (bit 3).  Rotor B: L0 L0n L1 of slot 0 on bits 0..2, of slot 1 on bits 3..5.  The pose bits are NOT made here any more: the rotor
+        firmware computes them from these inputs and the servo positions (stage 7, D2; the harness definition of stage 6 is gone)."""
+        out = [0, 0]; lk = self.sens["lock"]
         for r in (0, 1):
             m = 0
             for b in (0, 1):
-                k = ARMS_OF[r][b]; ang = lambda j: math.degrees(d.qpos[p.q_adr(f"a{k}_j{j}")])
-                if r == 0:
-                    sw = ang(2); L2 = lk[f"a{k}.L2"]["in_jaw"]
-                    if L2 and abs(sw) < 3.0: m |= 1 << (3 * b)
-                    if L2 and abs(sw + 62.0) < 5.0: m |= 2 << (3 * b)
-                    if abs(sw - SWING_T["A"]["leg"]) < self.LEG_TOL_DEG: m |= 4 << (3 * b)
-                else:
-                    j0 = ang(0); j1 = ang(1); allin = lk[f"a{k}.L0"]["in_jaw"] and lk[f"a{k}.L0n"]["in_jaw"] and lk[f"a{k}.L1"]["in_jaw"]
-                    if allin and abs(j0) < 3.0 and abs(j1) < 3.0: m |= 1 << (3 * b)
-                    if allin and abs(j0) < 3.0 and abs(j1 + 87.6) < 5.0: m |= 2 << (3 * b)
-                    if abs(j0 - SWING_T["B"]["leg"]) < self.LEG_TOL_DEG: m |= 4 << (3 * b)
+                k = ARMS_OF[r][b]
+                names = ("L2",) if r == 0 else ("L0", "L0n", "L1")
+                for n_i, nm in enumerate(names):
+                    key = (k, nm); x = lk[f"a{k}.{nm}"]["x_mm"]; was = self.hall_state.get(key, x < self.HALL_IN_MM)
+                    now = (x < self.HALL_OUT_MM) if was else (x < self.HALL_IN_MM)             # hysteresis: operate below HALL_IN_MM, release above HALL_OUT_MM
+                    self.hall_state[key] = now
+                    if now: m |= 1 << (3 * b + n_i)
             out[r] = m
         return out
+    def lock_bits(self):
+        """the six pose bits per rotor board as the rotor FIRMWARE has them (debounced, lock_db), for the traces; the flight computer reads the same bits over the ring"""
+        return [int(self.ro[r].telemetry()[2]) for r in (0, 1)]
 
     # ------------------------------------------------------------------ one ESC window (100 us)
     def esc_window(self, k, now_us):

@@ -5,7 +5,7 @@ from common import *
 from cs import world, fw
 import numpy as np
 
-CUP = os.path.join(HERE, "snap", "physics", "mjcf", "cephalo0_phys_cup.xml")
+CUP = os.path.join(os.path.dirname(HERE), "physics", "mjcf", "cephalo0_phys_cup.xml")
 R_BALL = 0.15; STAGE_MAX_DEG = math.degrees(0.86552)
 
 def make_world(seed=1, **kw):

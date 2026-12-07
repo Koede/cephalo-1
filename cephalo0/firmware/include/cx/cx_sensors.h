@@ -19,7 +19,7 @@ float fc_iin(hal_t *h);                                                 /* ADC_I
 
 /* sensor board packet (ring frame addr 49, cmd 0x10), payload 42 bytes after the seq byte: gyro2 3 f32, accel2 3 f32, flow vx vy f32, quality u8, range f32, valid u8, time u32 */
 typedef struct { float gyro[3], acc[3], flow[2], range; uint8_t quality, valid; uint32_t t_us; } sens_pkt;
-enum { SENS_V_GYRO = 1, SENS_V_ACC = 2, SENS_V_FLOW = 4, SENS_V_RANGE = 8 };
+enum { SENS_V_GYRO = 1, SENS_V_ACC = 2, SENS_V_FLOW = 4, SENS_V_RANGE = 8, SENS_V_FLOW_HW = 16, SENS_V_TOF_HW = 32 };   /* bits 4 and 5 (stage 7, D9): the flow sensor and the ToF ranger answered at boot (hardware present), not valid at this moment: the range is invalid in the launch cup by design */
 typedef struct { ring_parser p; ring_frame f; sens_pkt last; bool fresh; uint32_t n_ok, n_bad; uint32_t last_us; hal_t *h; uint8_t uart; } sens_rx;
 void sens_rx_init(sens_rx *s, hal_t *h, uint8_t uart);
 void sens_rx_poll(sens_rx *s);

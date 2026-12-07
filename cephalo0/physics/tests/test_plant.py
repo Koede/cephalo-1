@@ -90,6 +90,21 @@ if os.path.exists(f):
     if "mj_fixed16_vs_study_thrust_pct" in d:       # added after the line above failed in the first stage 6 run
         e2 = d["mj_fixed16_vs_study_thrust_pct"]
         test("(information, added in stage 6) the same comparison with the study chord in AeroMJ (fixed 16.0 deg, horizontal chord): %+.1f %% A, %+.1f %% B. The CAD frames are therefore not the cause of the A difference; the rev 6 radii or the coaxial wake coupling may be (not isolated)" % (e2[0], e2[1]), True)
+    # stage 7 (cause of the +7.4 % on A, criterion NOT changed): the study Pair takes its blade radii from cephalo3_mockup.json (A root 0.1214 m, B root 0.1467 m); AeroMJ takes the rev 6 CAD radii (A 0.1010 m, B 0.1321 m).
+    # Put the rev 6 radii into the study Pair and the difference on A falls from +7.4 % to +4.9 % (B -0.8 % to -0.3 %): the radii explain 2.5 points.  The other 4.9 points are not isolated: rotor A sits in the
+    # wake of B (kappa 0 gives 33.8 N on A instead of 19.1 N), so a 1 % difference in the B ring inflow between the two codes is several % on A.
+    try:
+        import numpy as _np, math as _m
+        sys.path.insert(0, os.path.join(PHYS, "..", "flight")); import aero as _aero, aero_mj as _amj
+        _P = _aero.Pair(n_sub=2, kappa=0.7, pitch_deg=16.0, tip_scale=_aero.HINGE_SCALE, polar=_amj.plan_polar())
+        for _g, _r in (("A", _P.A), ("B", _P.B)):
+            _r0, _R, _zp = _amj.RADII[_g]; _n = len(_amj.BLADE[_g]); _r.r0 = _r0; _r.R = _R; _r.n_seg = _n; _r.Lseg = (_R - _r0) / _n; _r.dr1 = _r.Lseg / 2
+            _k = _np.arange(_n * 2); _r.r_strip = _r0 + (_k + 0.5) * _r.dr1; _r.chord_strip = _np.array([_r.chord(_x) for _x in _r.r_strip]); _r.nring = len(_k); _r.z_plane = _zp
+            _r.r_seg = _r0 + _r.Lseg * (_np.arange(_n) + 0.5); _r.area = _m.pi * (_R ** 2 - _r0 ** 2)
+        _oA, _oB = _P.hover(d["hover_rad_s"][0], d["hover_rad_s"][1])
+        test("(information, stage 7) the study Pair with the rev 6 CAD radii of AeroMJ: AeroMJ thrust is %+.1f %% A, %+.1f %% B above it (was %+.1f / %+.1f %% with the mock-up radii): the radii explain about 2.5 points of the A difference, the rest is not isolated (A sits in the wake of B)" % (100 * (d["T_A_N"] / _oA["T"] - 1), 100 * (d["T_B_N"] / _oB["T"] - 1), e[0], e[1]), True)
+    except Exception as _ex:
+        test("(information, stage 7) radii comparison could not run: %r" % (_ex,), True)
     # CRITERION CHANGED for rev 6 (stage 6): the stage 5 target was the body2 mass loop at 18 deg incidence (1658 / 1900 rpm).  The rev 6 arms have 16.0 deg of CAD incidence, so the
     # target is the independent rev 6 engineer's value from rev6/phys6/out/inc_sweep.json (1744 / 2045 rpm, free air, 5.26 kg) with the same 5 % limit.  The old comparison is printed as information.
     test("AeroMJ hover speeds at 5.26 kg within 5 % of the rev 6 engineer's trim at 16 deg CAD incidence (1744 / 2045 rpm)  [criterion changed from the body2 mass loop 1658 / 1900]", abs(d["hover_rpm"][0] / 1744 - 1) < 0.05 and abs(d["hover_rpm"][1] / 2045 - 1) < 0.05, f"{d['hover_rpm'][0]:.0f} / {d['hover_rpm'][1]:.0f} rpm; against the stage 5 body2 loop: {100*(d['hover_rpm'][0]/1658-1):+.1f} % / {100*(d['hover_rpm'][1]/1900-1):+.1f} %")

@@ -1,4 +1,4 @@
-/* Propeller-mode flight controller v2: line-by-line C port of cephalo0/physics/flight2/controller.py (controller_spec.md, version 2), float32, one call per 2 ms tick.
+/* Propeller-mode flight controller v3: line-by-line C port of cephalo0/physics/flight2/controller.py (controller_spec.md, version 3: rev 6 hover speeds, gyroscopic cross-feed, CG-trim estimator), float32, one call per 2 ms tick.
    No allocation, no libm.  Every constant lives in ctrl_params, filled by ctrl_params_set().  The integral gains kith and kiv are rows of a parameter table
    (CTRL_GAINS), because the physics engineer chooses their final values later: both sets are built and both are tested.
    The steering output is a CENTRE OF GRAVITY SHIFT in body axes (m); ctrl_stage_angles() turns it into the two stage servo angles with the real stage geometry
@@ -7,10 +7,10 @@
 #include "cx_types.h"
 
 enum { CTRL_SPOOL = 0, CTRL_LIFT = 1, CTRL_FLY = 2, CTRL_LAND = 3, CTRL_LANDED = 4 };
-enum { CTRL_GAINS_REF = 0, CTRL_GAINS_INTEG = 1, CTRL_GAINS_COUNT = 2 };      /* rows of CTRL_GAINS */
+enum { CTRL_GAINS_REF = 0, CTRL_GAINS_INTEG = 1, CTRL_GAINS_MID = 2, CTRL_GAINS_COUNT = 3 };      /* rows of CTRL_GAINS: 0 = the v2 values (kept as the old reference), 1 = v3 delivered, 2 = v3 intermediate (stage 7: the flight default) */
 
-typedef struct { const char *name; float kith, kiv; } ctrl_gain_row;
-extern const ctrl_gain_row CTRL_GAINS[CTRL_GAINS_COUNT];                      /* REF: kith 0.25 kiv 0.1 (flight2/controller.py).  INTEG: kith 0.5 kiv 0.2 (S4 CG sweep, tried on the 2 mm case only) */
+typedef struct { const char *name; float kith, kiv, int_th_max; } ctrl_gain_row;
+extern const ctrl_gain_row CTRL_GAINS[CTRL_GAINS_COUNT];                      /* 0 "v2": kith 0.25 kiv 0.1 clamp 0.06.  1 "v3": 0.5 / 0.2 / 0.23 (the controller set cmdnom of physics stage 6, the reference file of the v3 vectors).  2 "mid": 0.35 / 0.14 / 0.23 (physics A5.1: 10 of 11 written checks against 9 of 11) */
 
 typedef struct {
   float g, m_total, cg_max;                    /* vehicle mass (kg) and CG shift limit each way (m) */
@@ -24,6 +24,8 @@ typedef struct {
   float cal_t, t_spool, sc_spool, sc_start, lift_rate, lift_detect, z_ramp, land_rate, land_target, z_min_cmd;
   float near_enter, near_exit, land_cut_range, land_cut_time, dt;
   float trim_rate, trim_max;                   /* CG-trim estimator (0 = off): see ctrl_update */
+  float kgyro, hz0, i_a_mast, i_b_mast;        /* v3 gyroscopic cross-feed: gain (1 = cancel, 0 = off), nominal spin momentum (N m s) for kgyro_cmd = 0, rotor inertias about the mast (kg m2) */
+  int kgyro_cmd;                               /* 1: Hz from the rotor speeds commanded in the previous tick (default), 0: hz0 x collective of the previous tick */
 } ctrl_params;
 
 typedef struct {
@@ -35,6 +37,7 @@ typedef struct {
   int cal_n; float cal_g[3], cal_a[2]; int cal_done;
   uint32_t n_mode;                       /* ticks since the last mode change (exact time base, see cx_ctrl.c) */
   float trim[2];                         /* CG trim estimate (m, body axes), added to the command; 0 unless trim_rate > 0 or loaded by ctrl_set_trim */
+  float om_prev[2], sc_prev;             /* v3: rotor speed commands and collective of the previous tick (gyroscopic cross-feed) */
 } ctrl_state;
 
 typedef struct {
@@ -56,3 +59,5 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
 /* CG shift command (m) -> servo angles (rad) of stage X (axis 45 deg) and stage Y (axis 135 deg), clamped to the servo travel (controller.stage_angles) */
 void ctrl_stage_angles(const ctrl_params *p, float cg_x, float cg_y, float *ax, float *ay);
 void ctrl_set_trim(ctrl_state *s, float tx, float ty);
+/* cos of the tilt of the body axis from the controller's own attitude estimate (observer tilt per axis, second order), clamped to 0.5 .. 1: multiplies the slant range of the sensor board to give the height (stage 7, D6) */
+float ctrl_tilt_cos(const ctrl_state *s);

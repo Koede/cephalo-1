@@ -19,8 +19,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); FW_DIR = os.path.abspath(os.path.join(HERE, ".."))
 REPO = os.path.abspath(os.path.join(FW_DIR, ".."))
 ap = argparse.ArgumentParser()
-ap.add_argument("--physics", default=os.path.join(REPO, "physics")); ap.add_argument("--actuators", default=os.path.join(REPO, "rev5", "arms_actuators.json"))
-ap.add_argument("--label", default="rev5"); ap.add_argument("--no-dropin", action="store_true")
+ap.add_argument("--physics", default=os.path.join(REPO, "physics")); ap.add_argument("--actuators", default=os.path.join(REPO, "rev6", "arms_actuators.json"))      # stage 7: physics/ is on the rev 6 arms, so the rev 6 actuator file is the default
+ap.add_argument("--label", default="rev6"); ap.add_argument("--no-dropin", action="store_true", default=True)     # stage 7: no separate drop-in step, the tables are generated from physics/ (rev 6) directly
 ap.add_argument("--lib", default=os.path.join(FW_DIR, "build", "host", "lib", "libcx_flight.so"))
 args = ap.parse_args()
 PHYS = os.path.abspath(args.physics)
@@ -40,7 +40,7 @@ r = subprocess.run([sys.executable, GEN, "--physics", PHYS, "--actuators", args.
 CHECK(r.returncode == 0, "gen_sequences.py failed: %s" % r.stderr[-400:])
 if r.returncode: print("tests: %d checks, %d failed" % (NCHK[0], NCHK[1])); sys.exit(1)
 D = json.load(open(dump_path)); S = D["sequences"]; CPD = D["counts_per_deg"]; HOME = D["home"]; LIM = D["lim"]; SELH = D["sel_home"]
-if args.label == "rev5":
+if args.label == "rev6":
     r = subprocess.run([sys.executable, GEN, "--check"], capture_output=True, text=True)
     CHECK(r.returncode == 0, "the generated files on disk differ from a regeneration: %s" % r.stdout.strip())
 
@@ -338,7 +338,7 @@ for name in S:
             CHECK(any(abs(deg - v) < 0.1 for v in SELG[GROUP[s["arm"]]].values()), "%s: selector goal %.1f deg of arm %d is in SEL_GOALS of group %s" % (name, deg, s["arm"], GROUP[s["arm"]]))
 
 # ================================================================================================================== the firmware's own conversion functions against fwtables.py
-if os.path.exists(args.lib) and args.label == "rev5":
+if os.path.exists(args.lib) and args.label == "rev6":
     lib = ctypes.CDLL(args.lib)
     crank = lib.seq_crank_deg_for_swing; crank.restype = ctypes.c_float; crank.argtypes = [ctypes.c_bool, ctypes.c_float]
     swing = lib.seq_swing_for_crank_deg; swing.restype = ctypes.c_float; swing.argtypes = [ctypes.c_bool, ctypes.c_float]
@@ -354,7 +354,7 @@ if os.path.exists(args.lib) and args.label == "rev5":
     CHECK(worst["swing"] < 0.02, "C seq_swing_for_crank_deg against fwtables.swing_for_crank_deg: worst %.4f deg" % worst["swing"])
     CHECK(worst["winch"] <= 1.01, "C seq_winch_counts_for_swing against the plant formula (counts): worst %.2f" % worst["winch"])
     say("C conversions against fwtables.py: crank %.4f deg, swing %.4f deg, winch %.2f counts (worst of 82 points)" % (worst["crank"], worst["swing"], worst["winch"]))
-elif args.label == "rev5": SKIP("libcx_flight.so not built (%s): the C conversion functions were not compared" % args.lib)
+elif args.label == "rev6": SKIP("libcx_flight.so not built (%s): the C conversion functions were not compared" % args.lib)
 
 # ================================================================================================================== rev 6 drop-in
 def dropin():
@@ -386,7 +386,24 @@ def dropin():
     CHECK(c3.returncode == 0, "rev 6: every host test passes with the regenerated table: %s\n%s" % (tail, c3.stdout[-1500:] if c3.returncode else ""))
     say("rev 6 drop-in: tables regenerated from rev6/phys6, firmware rebuilt, %s" % (tail[0].strip() if tail else "ctest ran"))
     shutil.rmtree(tmp, ignore_errors=True)
-if args.label == "rev5" and not args.no_dropin: dropin()
+if args.label == "rev6" and not args.no_dropin: dropin()
+
+# ---- stage 7: the pose windows of the rotor firmware against rev6/pose_table.json (body3 pose_sense.json) -------------------------------------------------------------------------------------
+def pose_windows():
+    pt = json.load(open(os.path.join(REPO, "rev6", "pose_table.json")))
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "cx_rotor.c")).read()
+    def win(name, which):                                              # `q->name = (pose_win){ SQ_HOME_X - off, lo, hi }` inside the A (which=0) or B (which=1) branch
+        body = src.split("if (!b) {")[1]; a_part, b_part = body.split("} else {")[0], body.split("} else {")[1].split("\n}\n")[0]
+        m = re.search(r"q->%s = \(pose_win\)\{ SQ_HOME_(CRANK|WINCH)\s*([-+]\s*\d+)?, (\d+), (\d+) \}" % name, a_part if which == 0 else b_part)
+        return (m.group(1), int(m.group(2).replace(" ", "")) if m.group(2) else 0, int(m.group(3)), int(m.group(4))) if m else None
+    A, B = pt["arms"]["0"]["poses"], pt["arms"]["1"]["poses"]
+    w = win("crank_prop", 0); CHECK(w and w[1] == A["propeller"]["servo_goal"]["crank_counts"] and w[2] >= A["propeller"]["lock_window_crank_counts"] and w[2] < A["propeller"]["lock_window_crank_counts"] + 1, "pose A propeller crank window %r against the table %r +- %r" % (w, A["propeller"]["servo_goal"]["crank_counts"], A["propeller"]["lock_window_crank_counts"]))
+    w = win("crank_leg", 0); CHECK(w and w[1] == A["leg_end"]["servo_goal"]["crank_counts"] and w[2] >= A["leg_end"]["lock_window_crank_counts"] and w[2] < A["leg_end"]["lock_window_crank_counts"] + 1, "pose A leg crank window %r against the table" % (w,))
+    w = win("crank_leg", 1); CHECK(w and w[1] == B["leg_end"]["servo_goal"]["crank_counts"] and w[2] >= B["leg_end"]["lock_window_crank_counts"] and w[2] < B["leg_end"]["lock_window_crank_counts"] + 1, "pose B leg crank window %r against the table" % (w,))
+    w = win("winch_prop", 1); CHECK(w and w[1] == B["propeller"]["servo_goal"]["winch_counts"], "pose B propeller winch centre %r against the table %r (the window is [assumed], OPEN for the arm engineer)" % (w, B["propeller"]["servo_goal"]["winch_counts"]))
+    CHECK(B["stowed"]["servo_goal"]["crank_counts"] == 0 and A["stowed"]["servo_goal"]["crank_counts"] == 0, "pose: both stowed poses are the home counts")
+    say("pose windows of cx_rotor.c match rev6/pose_table.json (A prop, A leg, B leg, B winch)")
+if args.label == "rev6": pose_windows()
 
 print("tests: %d checks, %d failed, %d skipped [%s]" % (NCHK[0], NCHK[1], NCHK[2], args.label))
 sys.exit(1 if NCHK[1] else 0)

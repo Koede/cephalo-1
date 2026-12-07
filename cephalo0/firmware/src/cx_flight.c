@@ -7,6 +7,8 @@
 #define LOCK_PROP 0x12u
 #define LOCK_LEGS 0x24u
 #define ST_STATUS_LEN 33
+#define CX_NEAR_ENTER_M 0.09f   /* belly height below which the horizontal loop is open (attitude hold only).  The reference controller has 0.12 / 0.15 [flight2/controller.py, the v3 vectors]; the flight board uses the 80 mm minimum tracking range of the PMW3901 [web https://docs.px4.io/v1.16/en/sensor/pmw3901.html, search snippet] plus 10 mm */
+#define CX_NEAR_EXIT_M 0.11f    /* hysteresis 20 mm */
 #define CX_TRIM_RATE 0.05f      /* CG-trim transfer rate, 1/s of the integrator content [assumed, tuned on the idealised plant in tests/test_ctrl.c] */
 
 static uint32_t now_ms(flight_t *f) { return hal_time_us(&f->hal) / 1000u; }
@@ -22,6 +24,7 @@ void flight_init(flight_t *f) {
   att_init(&f->att, 1000.0f);
   ctrl_params_set(&f->cp, f->cfg.gain_row); ctrl_init(&f->cs);               /* the integral gain row comes from the configuration (default 0, the reference row) */
   if (f->cfg.cg_trim_on) f->cp.trim_rate = CX_TRIM_RATE;
+  f->cp.near_enter = CX_NEAR_ENTER_M; f->cp.near_exit = CX_NEAR_EXIT_M;     /* stage 7 (D14): the flow sensor tracks from 80 mm [web, PMW3901] */
   fsm_set_esc_loss_policy(f->cfg.esc_loss_row);                                  /* D4 */
   fsm_init(&f->fsm);
   ring_master_init(&f->rm[0], h, CX_UART_FC_RING_A, CXP_FC_RINGA_DE); ring_master_init(&f->rm[1], h, CX_UART_FC_RING_B, CXP_FC_RINGB_DE);
@@ -181,7 +184,7 @@ void flight_task_ctrl(void *ctx) {
     ctrl_in *in = &f->cin; const bool sens_fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 5000u;
     pick_imu(f, in->gyro, in->accel, now);
     in->flow_valid = sens_fresh && (f->sens.last.valid & SENS_V_FLOW); in->rng_valid = sens_fresh && (f->sens.last.valid & SENS_V_RANGE);
-    in->flow[0] = f->sens.last.flow[0]; in->flow[1] = f->sens.last.flow[1]; in->rng = f->sens.last.range;
+    in->flow[0] = f->sens.last.flow[0]; in->flow[1] = f->sens.last.flow[1]; in->rng = f->sens.last.range * ctrl_tilt_cos(&f->cs);   /* slant range of the sensor board x cos(tilt) from the controller's attitude estimate (D6) */
     in->cmd_pos[0] = in->cmd_pos[1] = 0.0f; in->cmd_z = f->cfg.hover_z_m; in->cmd_psi = 0.0f; in->cmd_land = (s == S_PROP_LAND);
     ctrl_update(&f->cp, &f->cs, in, &f->cout); f->n_ctrl++;
     wa = f->cout.om_a; wb = f->cout.om_b; f->d_cmd[0] = f->cout.d_x; f->d_cmd[1] = f->cout.d_y;
@@ -318,6 +321,7 @@ void flight_event(flight_t *f, fsm_event e) { lg(f, LOG_CMD, (uint16_t)e); feed(
 static void fill_guard(flight_t *f) {
   fsm_guard_in *g = &f->gi; const uint32_t now = hal_time_us(&f->hal);
   g->selftest_ok = f->selftest_done && (f->selftest_bits & ST_REQUIRED) == ST_REQUIRED;
+  { const bool fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 200000u; g->sensors_hw_bad = fresh && (f->sens.last.valid & (SENS_V_FLOW_HW | SENS_V_TOF_HW)) != (SENS_V_FLOW_HW | SENS_V_TOF_HW); }   /* a board that answers and says its flow sensor or ranger is missing: no take-off (D9) */
   g->armsw_ok = hal_gpio_read(&f->hal, CXP_FC_ARMSW_RD); g->estop_ok = hal_gpio_read(&f->hal, CXP_FC_ESTOP_RD);
   g->pack_v = f->pack_v_f; g->tilt_deg = f->att.tilt_rad * 57.29578f;
   for (int i = 0; i < 2; ++i) { g->esc_link[i] = esc_speed_ok(f, i); g->ring_link[i] = f->rm[i].link_ok && f->rstat_valid[i] && (uint32_t)(now - f->rstat_us[i]) < 200000u;
@@ -352,7 +356,10 @@ static uint32_t detect_faults(flight_t *f) {
   if (f->radio_seen && motors && (uint32_t)(now - f->radio.last_us) > (uint32_t)f->cfg.radio_timeout_ms * 1000u) m |= 1u << F_RADIO_LOSS;
   if (f->imu_hot) m |= 1u << F_FC_TEMP;
   for (int i = 0; i < 2; ++i) if (f->rstat_valid[i] && ((f->rstat[i][3] & (ROTOR_FL_BUSA_ERR | ROTOR_FL_BUSB_ERR)) || (f->rstat[i][1] & 0x0F))) { if (motors) m |= 1u << F_SERVO_FAULT; }
-  if (fsm_is_air(s)) {
+  /* P3 (cosim D4, D5): range and flow are judged only when the controller is in height control (FLY, LAND), or when the open-loop LIFT has lasted 10 s (collective 0.88 + 0.02 x 10 = 1.08, past the hover value 1.0).
+     On the ground the belly range is below the sensor minimum and the flow is invalid, so judging them in SPOOL and LIFT aborted every take-off 11 ms after CMD_TAKEOFF (D4); a range sensor that never turns valid
+     must not let the open-loop climb run on (D5). */
+  if (fsm_is_air(s) && (f->cs.mode >= CTRL_FLY || (f->cs.mode == CTRL_LIFT && f->cs.t_mode > 10.0f))) {
     const bool fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 200000u;
     if (!fresh || !(f->sens.last.valid & SENS_V_RANGE)) m |= 1u << F_RANGE_LOSS;
     if (!fresh || !(f->sens.last.valid & SENS_V_FLOW)) m |= 1u << F_FLOW_LOSS;
@@ -450,6 +457,8 @@ void flight_selftest(flight_t *f) {
   if (f->rstat_valid[0]) b |= ST_ROT_A;
   if (f->rstat_valid[1]) b |= ST_ROT_B;
   if (f->sens.n_ok) b |= ST_SENSOR;
+  if (f->sens.n_ok && (f->sens.last.valid & SENS_V_FLOW_HW)) b |= ST_FLOW_HW;
+  if (f->sens.n_ok && (f->sens.last.valid & SENS_V_TOF_HW)) b |= ST_TOF_HW;
   if (fsm_check_tables() == 0) b |= ST_FSM_TABLE;
   { uint8_t t[8]; if (hal_flash_read(h, 0, t, 8)) b |= ST_FLASH; }
   f->selftest_bits = (uint16_t)b; f->selftest_done = true;

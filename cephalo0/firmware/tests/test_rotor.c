@@ -3,6 +3,7 @@
 #include "sim_wire.h"
 #include "servo_sim.h"
 #include "cx/cx_rotor.h"
+#include "cx/seq_tables_gen.h"
 
 typedef struct { hal_t mh; ring_master m; rotor_t r; servo_sim sv[6]; uint8_t fuse_level[4]; } rrig;
 static void rig_pump(rrig *g, uint32_t us) {                       /* 10 us steps: the master side, the wire, the rotor and the six servo simulators */
@@ -37,6 +38,7 @@ static uint8_t xact(rrig *g, uint8_t cmd, const uint8_t *a, uint8_t n, ring_resu
 }
 static void test_status_and_locks(void) {
   rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64];
+  g.r.cfg.pose_mode = false; g.r.cfg.lock_active_high = true;           /* CHANGED TEST (stage 7): this test checks the raw debounce, the default is now the body3 pose bits with active-low Hall switches (test_pose below) */
   CHECK(xact(&g, RING_CMD_STATUS, 0, 0, &res, d) == RING_ST_OK); CHECK(res.len == 33);
   CHECK(d[0] == 0 && d[2] == 0);                                         /* all fuses off at boot, no locks */
   CHECK_NEAR((float)cx_get_u16(d + 4), 2500.0f, 15.0f);                  /* VIN in 10 mV */
@@ -57,38 +59,45 @@ static uint32_t wait_free(rrig *g, uint32_t max_ms) { const uint32_t t0 = hal_ti
 /* the current budget (firmware 0.2): replaces the one-big-servo rule.  Stall currents [repo arms_actuators.json]: winch STS3215 2.7 A, crank STS3250 4.2 A, selector SCS0009 0.9 A; budget 11.0 A. */
 static void test_budget(void) {
   rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64];
-  CHECK(g.r.cfg.budget_mA == ROTOR_BUDGET_MA && ROTOR_BUDGET_MA == 11000);
+  CHECK(g.r.cfg.budget_mA == ROTOR_BUDGET_MA && ROTOR_BUDGET_MA == 8500);      /* CHANGED TEST (stage 7, D5 of the board engineer): 8500 mA counted at the torque limits, was 11000 mA at the stall currents */
   CHECK(move(&g, 0, 1, 2400, 2000) != RING_ST_OK);                         /* moving an unpowered servo is refused */
   const uint8_t all = 0x0F; CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &all, 1, &res, d) == RING_ST_OK && d[0] == 0x0F);
   rig_pump(&g, 20000);                                                   /* servo polling starts */
   CHECK(g.r.st_valid[0] && g.r.st_valid[3]);
   const uint32_t t0 = hal_time_us(&g.mh);
-  CHECK(move(&g, 0, 1, 2400, 2000) == RING_ST_OK);                         /* winch STS3215: 352 counts at 2000 counts/s = 176 ms; 2.7 A */
-  CHECK(g.r.move_mA_sum == 2700 && g.r.move_mask == 0x01);
-  CHECK(move(&g, 0, 2, 2600, 2000) == RING_ST_OK);                         /* crank on the same bus: 6.9 A, allowed now (the 0.1 rule refused it) */
-  CHECK(move(&g, 1, 1, 2600, 2000) == RING_ST_OK);                         /* winch of the other arm: 9.6 A */
-  CHECK(g.r.move_mA_sum == 9600);
-  CHECK(move(&g, 1, 2, 2600, 2000) == RING_ST_BUSY);                       /* second crank: 13.8 A, over the 11.0 A budget */
-  CHECK(g.r.move_denied == 1 && g.r.move_mask == 0x0B);
-  CHECK(move(&g, 0, 3, 2200, 1000) == RING_ST_OK);                         /* selector SCS0009: 10.5 A */
-  CHECK(move(&g, 1, 3, 2200, 1000) == RING_ST_BUSY);                       /* 11.4 A: refused */
-  CHECK(move(&g, 0, 1, 2450, 2000) == RING_ST_OK && g.r.move_mA_sum == 10500);   /* re-targeting a moving servo does not count its current twice */
+  /* torque limits of the board engineer: crank 796 permille = 3.40 A, winch 204 permille = 0.74 A (I = I0 + (Is - I0) x limit) */
+  CHECK(move9(&g, 0, 1, 2400, 2000, 0, 204) == RING_ST_OK);                /* winch of arm slot 0 */
+  CHECK(g.r.move_mA_sum == 742 && g.r.move_mask == 0x01);
+  CHECK(move9(&g, 0, 2, 2600, 2000, 0, 796) == RING_ST_OK);                /* its crank: 4.15 A, one arm swing */
+  CHECK(g.r.move_mA_sum == 742 + 3404);
+  CHECK(move9(&g, 1, 1, 2600, 2000, 0, 204) == RING_ST_OK);                /* winch of the other arm */
+  CHECK(move9(&g, 1, 2, 2600, 2000, 0, 796) == RING_ST_OK);                /* second crank: both arms at their limits 8.29 A, inside 8.5 A (the stall-sum budget refused this, D1) */
+  CHECK(g.r.move_mA_sum == 2u * (742u + 3404u) && g.r.move_denied == 0 && g.r.move_mask == 0x1B);
+  CHECK(move9(&g, 0, 3, 200, 1000, 0, 0) == RING_ST_OK && g.r.move_mA_sum == 2u * (742u + 3404u));       /* the selector is on the 6 V branch: moves, not counted */
+  CHECK(move9(&g, 0, 1, 2450, 2000, 0, 204) == RING_ST_OK && g.r.move_mA_sum == 2u * (742u + 3404u));      /* re-targeting a moving servo does not count its current twice */
+  wait_free(&g, 800);
+  CHECK(move(&g, 0, 1, 2400, 2000) == RING_ST_OK && move(&g, 0, 2, 2600, 2000) == RING_ST_OK);          /* no limit sent (the 6 byte form): the winch holds its last limit 204 until a new one comes... */
+  wait_free(&g, 800);
+  CHECK(move(&g, 0, 2, 2500, 2000) == RING_ST_OK && move(&g, 1, 2, 2500, 2000) == RING_ST_OK);           /* ... and the cranks keep 796: both together 6.81 A */
+  CHECK(g.r.move_mA_sum == 2u * 3404u);
+  CHECK(move9(&g, 1, 1, 2500, 2000, 0, 204) == RING_ST_OK && move9(&g, 0, 1, 2500, 2000, 0, 1000) == RING_ST_BUSY);    /* 6.81 + 0.74 = 7.55 A fits; a winch with no torque limit counts at its stall current 2.7 A: 10.25 A > 8.5 A, refused */
+  CHECK(g.r.move_denied == 1);
+  wait_free(&g, 800);
+  CHECK(move9(&g, 0, 2, 2600, 2000, 0, 796) == RING_ST_OK && move9(&g, 0, 1, 2600, 2000, 0, 204) == RING_ST_OK && move9(&g, 1, 2, 2600, 2000, 0, 796) == RING_ST_OK && move9(&g, 1, 1, 2600, 2000, 0, 204) == RING_ST_OK);
   CHECK(xact(&g, RING_CMD_STATUS, 0, 0, &res, d) == RING_ST_OK && d[8] == g.r.move_mask && (d[3] & ROTOR_FL_MOVING));
   const uint32_t t_free = wait_free(&g, 800);
-  cxt_puts("  budget: three moves of up to 402 counts at 2000 counts/s released after "); cxt_puti((long)(t_free / 1000)); cxt_puts(" ms (ideal 201 ms), peak "); cxt_puti((long)g.r.move_mA_peak); cxt_puts(" mA\n");
-  CHECK(g.r.move_mask == 0 && t_free > 150000u && t_free < 600000u);
+  cxt_puts("  budget: four moves of up to 402 counts at 2000 counts/s released after "); cxt_puti((long)(t_free / 1000)); cxt_puts(" ms (ideal 201 ms), peak "); cxt_puti((long)g.r.move_mA_peak); cxt_puts(" mA\n");
+  CHECK(g.r.move_mask == 0 && t_free > 60000u && t_free < 600000u);
   CHECK(g.r.move_mA_peak <= ROTOR_BUDGET_MA);                              /* the budget was never exceeded */
-  CHECK(g.sv[0].pos > 2440 && g.sv[0].pos < 2460);
-  CHECK(move(&g, 1, 2, 2600, 2000) == RING_ST_OK);                         /* now it fits */
   (void)t0;
   /* the old rule is the budget 4200 mA */
   wait_free(&g, 800); g.r.cfg.budget_mA = 4200;
-  CHECK(move(&g, 0, 2, 2300, 2000) == RING_ST_OK);                         /* 4.2 A: the single crank is allowed */
-  CHECK(move(&g, 0, 1, 2300, 2000) == RING_ST_BUSY);                       /* winch beside it: 6.9 A > 4.2 A */
+  CHECK(move9(&g, 0, 2, 2300, 2000, 0, 1000) == RING_ST_OK);               /* 4.2 A: the single crank at stall is allowed */
+  CHECK(move9(&g, 0, 1, 2300, 2000, 0, 1000) == RING_ST_BUSY);             /* winch beside it at stall: 6.9 A > 4.2 A */
   CHECK(move(&g, 1, 2, 2300, 2000) == RING_ST_BUSY);
   wait_free(&g, 800); g.r.cfg.budget_mA = 1000;
-  CHECK(move(&g, 0, 2, 2400, 2000) == RING_ST_OK);                         /* a single servo is always allowed, even over the budget */
-  CHECK(move(&g, 0, 3, 2200, 1000) == RING_ST_BUSY);
+  CHECK(move9(&g, 0, 2, 2400, 2000, 0, 1000) == RING_ST_OK);               /* a single servo is always allowed, even over the budget */
+  CHECK(move9(&g, 0, 1, 2200, 1000, 0, 1000) == RING_ST_BUSY);
   wait_free(&g, 800); g.r.cfg.budget_mA = ROTOR_BUDGET_MA;
   /* a stuck servo never arrives: its share is released by the time-out of the move */
   g.sv[1].torque = false; g.r.cfg.big_move_max_us = 400000u;
@@ -182,4 +191,39 @@ static void test_relay(void) {
   uint8_t st = RING_ST_BUSY; for (int k = 0; k < 20 && st == RING_ST_BUSY; ++k) { st = xact(&g, RING_CMD_RELAY, a, (uint8_t)(n + 1u), &res, d); rig_pump(&g, 700); }   /* BUSY while a poll owns the bus: the master retries */
   CHECK(st == RING_ST_OK);
 }
-void run_rotor(void) { test_status_and_locks(); test_budget(); test_move9(); test_shed(); test_duplicate_and_loss(); test_relay(); }
+/* body3 pose bits: Hall bolt-in (active low, open wire = not in) + servo position windows of rev6/pose_table.json.  Every case drives the pins and the servo simulators, then reads the bits over the ring. */
+static void set_hall(rrig *g, uint8_t in_mask) { const uint16_t pins[6] = { CXP_RO_LOCK1, CXP_RO_LOCK2, CXP_RO_LOCK3, CXP_RO_LOCK4, CXP_RO_LOCK5, CXP_RO_LOCK6 }; for (int i = 0; i < 6; ++i) g->r.hal.gpio_in[pins[i]] = ((in_mask >> i) & 1) ? 0 : 1; }
+static uint8_t pose_read(rrig *g) { ring_result res; uint8_t d[8]; rig_pump(g, 40000); CHECK(xact(g, RING_CMD_LOCK_STATE, 0, 0, &res, d) == RING_ST_OK); return d[0]; }
+static void test_pose(void) {
+  rrig g; rig_init_r(&g, false); ring_result res; uint8_t d[64];
+  CHECK(g.r.cfg.pose_mode && !g.r.cfg.lock_active_high);                 /* defaults of stage 7: pose bits, Hall switches active low */
+  const uint8_t all = 0x0F; CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &all, 1, &res, d) == RING_ST_OK);
+  set_hall(&g, 0); rig_pump(&g, 30000);
+  /* servo 1 = winch of the first arm slot, 2 = its crank; 4 and 5 the second slot (ids 1 and 2 on bus B).  A rotor: Hall bit 0 = L2 of arm 0, bit 3 = L2 of arm 2 */
+  g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK; g.sv[0].pos = g.sv[0].goal = SQ_HOME_WINCH; g.sv[4].pos = g.sv[4].goal = SQ_HOME_CRANK; g.sv[3].pos = g.sv[3].goal = SQ_HOME_WINCH;
+  CHECK(pose_read(&g) == 0);                                              /* crank at home but no bolt: no stow bit (open wire reads bolt not in) */
+  set_hall(&g, 0x01); CHECK(pose_read(&g) == 0x01);                       /* L2 of arm 0 in: stow bit of slot 0 only */
+  set_hall(&g, 0x09); CHECK(pose_read(&g) == 0x09);                       /* both: the mask 0x09 the flight computer expects for STOWED */
+  g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK + 13; CHECK(pose_read(&g) == 0x08);       /* 13 counts off home: outside the window of 12, stow bit of slot 0 drops */
+  g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK - 888; g.sv[4].pos = g.sv[4].goal = SQ_HOME_CRANK - 888;
+  CHECK(pose_read(&g) == 0x12);                                           /* propeller: crank -888 counts, bolt in: mask 0x12 */
+  g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK - 888 - 26; CHECK(pose_read(&g) == 0x10);  /* 26 counts off: outside 25, prop bit of slot 0 drops */
+  set_hall(&g, 0); g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK - 2000; g.sv[4].pos = g.sv[4].goal = SQ_HOME_CRANK - 2000 + 300;
+  CHECK(pose_read(&g) == 0x24);                                           /* legs: no bolt needed; the wide window (329) holds 300 counts off the table value */
+  g.sv[4].pos = g.sv[4].goal = SQ_HOME_CRANK - 2000 + 330; CHECK(pose_read(&g) == 0x04);
+  /* no servo reply (12 V off): every bit drops, the stand-up faults instead of walking on */
+  g.sv[1].pos = g.sv[1].goal = SQ_HOME_CRANK - 2000; set_hall(&g, 0x09); const uint8_t off = 0x00; CHECK(xact(&g, RING_CMD_EFUSE_ENABLE, &off, 1, &res, d) == RING_ST_OK); CHECK(pose_read(&g) == 0);
+  /* chatter: the servo position is the mean of 3 reads and a bit needs 5 equal ms; one wrong read does not move a bit */
+  CHECK(rotor_pose_arm(&g.r.cfg.pose, 1, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH) == 0x01 && rotor_pose_arm(&g.r.cfg.pose, 1, false, SQ_HOME_CRANK, true, 0) == 0);
+  /* B rotor window of the propeller pose: bolts L0 L0n L1 all in, crank home, winch inside [table 1528 -60, +260] */
+  rotor_cfg cb; rotor_default_cfg(&cb, true);
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 1528) == 0x02);
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 1528 + 206) == 0x02);      /* the deploy payout goal (cord slack) is inside */
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 1528 - 61) == 0);
+  CHECK(rotor_pose_arm(&cb.pose, 3, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 1528) == 0);              /* one bolt out: no prop bit */
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH) == 0x01);                   /* stowed: all three bolts, crank and winch at home */
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 13) == 0x01);              /* the 0.2 mm slack the sequence leaves (13 counts) is inside the stow window */
+  CHECK(rotor_pose_arm(&cb.pose, 7, true, SQ_HOME_CRANK, true, SQ_HOME_WINCH + 41) == 0);
+  CHECK(rotor_pose_arm(&cb.pose, 0, true, SQ_HOME_CRANK - 2054 + 250, true, 705) == 0x04);                /* B leg window 253 */
+}
+void run_rotor(void) { test_pose(); test_status_and_locks(); test_budget(); test_move9(); test_shed(); test_duplicate_and_loss(); test_relay(); }

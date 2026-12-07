@@ -12,7 +12,7 @@ typedef enum { F_BATT_WARN = 0, F_BATT_CRIT, F_BMS_ALERT, F_ESC_LINK, F_ESC_FAUL
                F_FC_TEMP, F_SERVO_FAULT, F_RANGE_LOSS, F_FLOW_LOSS, F_BARO_FAIL, F_KILL_LINE, F_WDG_RESET, F_COUNT } fsm_fault;
 typedef enum { ACT_NONE = 0, ACT_LAND, ACT_HOLD, ACT_KILL } fsm_action;
 /* guard reasons (what blocked a command) */
-enum { GR_OK = 0, GR_NOT_SELFTEST, GR_BATT_LOW, GR_TILT, GR_LINK, GR_LOCK, GR_FAULT_LATCHED, GR_ARMSW, GR_NOT_STOPPED, GR_STATE, GR_TOO_HIGH_SPEED };
+enum { GR_OK = 0, GR_NOT_SELFTEST, GR_BATT_LOW, GR_TILT, GR_LINK, GR_LOCK, GR_FAULT_LATCHED, GR_ARMSW, GR_NOT_STOPPED, GR_STATE, GR_TOO_HIGH_SPEED, GR_SENSORS };
 
 uint8_t fsm_next(fsm_state s, fsm_event e);                       /* the transition table: a state, X_IGN or X_REJ */
 fsm_action fsm_fault_action(fsm_fault f, fsm_state s);            /* the fault matrix */
@@ -32,7 +32,7 @@ bool fsm_motors_allowed(fsm_state s);                             /* MOTOR_EN ma
 /* guard inputs, evaluated by the caller each tick */
 /* esc_at_deploy_speed: the rotor turns at the speed that the deploy sequence left it at (200 rpm, inside the rpm window of the table).  TAKEOFF and STOW accept stopped OR at deploy speed (firmware 0.2). */
 typedef struct {
-  bool selftest_ok, armsw_ok, estop_ok; float pack_v, tilt_deg; bool esc_link[2], ring_link[2]; bool esc_stopped[2]; bool esc_at_deploy_speed[2]; bool locks_ok_for_target; bool fault_latched;
+  bool sensors_hw_bad; bool selftest_ok, armsw_ok, estop_ok; float pack_v, tilt_deg; bool esc_link[2], ring_link[2]; bool esc_stopped[2]; bool esc_at_deploy_speed[2]; bool locks_ok_for_target; bool fault_latched;
   float batt_takeoff_min_v, batt_deploy_min_v, tilt_max_deg; uint8_t seq_target;      /* seq_target: 1 stowed, 2 prop, 3 legs: the lock pattern the guard checked */
 } fsm_guard_in;
 uint8_t fsm_guard(const fsm_guard_in *g, fsm_state s, fsm_event e);   /* GR_OK, or the reason the command is refused */

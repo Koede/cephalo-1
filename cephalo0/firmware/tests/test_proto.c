@@ -165,4 +165,33 @@ static void test_can(void) {
   for (int i = 0; i < 200000; ++i) { for (int k = 0; k < 16; ++k) f.data[k] = (uint8_t)cxt_rand(); f.id = 0x100u + (cxt_rand() & 0x1Fu); f.len = (uint8_t)(cxt_rand() % 20u); if (can_unpack_cmd(&f, 16, &d)) acc++; }
   CHECK(acc > 0);
 }
-void run_proto(void) { test_ring_golden(); test_ring_fuzz(); test_ring_link(); test_feetech(); test_can(); }
+/* D15 (stage 7): the reply budget of the ring master.  The master reads the bytes first and tests its 400 us only afterwards, at the poll.  A slave that answers D us after the request therefore passes
+   without a retry as long as the reply is complete at the first poll later than 400 us after the end of the request: the real budget is 400 us + one poll period of the ring task.  Measured here for three poll periods;
+   the cosim C5 showed the same (first retry between 200 and 250 us of one-way delay = 510 to 610 us after the request). */
+static uint32_t ring_budget_us(uint32_t poll_us) {
+  uint32_t last_ok = 0;
+  for (uint32_t d = 0; d <= 1500; d += 10) {
+    static hal_t hm, hs; hal_host_init(&hm); hal_host_init(&hs); ring_master m; ring_slave s; slave_ctx ctx; memset(&ctx, 0, sizeof ctx);
+    ring_master_init(&m, &hm, CX_UART_FC_RING_A, CXP_FC_RINGA_DE); ring_slave_init(&s, &hs, CX_UART_RO_RING, CXP_RO_RS485_DE, RING_ADDR_ROTOR_A, slave_handler, &ctx);
+    wire_cfg clean = {0, 0, 0}; ring_master_send(&m, RING_ADDR_ROTOR_A, RING_CMD_STATUS, 0, 0);
+    uint32_t t_end_req = 0; bool done = false; ring_result r;
+    for (uint32_t t = 0; t < 4000 && !done; t += 10) {
+      hal_host_advance(&hm, 10); hal_host_advance(&hs, 10);
+      if (t % poll_us == 0) ring_master_poll(&m);
+      if (!t_end_req && hm.uart[CX_UART_FC_RING_A].wt == hm.uart[CX_UART_FC_RING_A].wh && m.st == RM_WAIT) t_end_req = t;      /* the master is in RM_WAIT: the request has left */
+      if (t_end_req && t >= t_end_req + d) ring_slave_poll(&s);
+      wire_pump(&hm, CX_UART_FC_RING_A, &hs, CX_UART_RO_RING, &clean);
+      if (ring_master_take(&m, &r)) done = r.ok;
+    }
+    if (done && m.n_retry == 0) last_ok = d; else if (d > last_ok + 200u) break;
+  }
+  return last_ok;
+}
+static void test_ring_budget(void) {
+  const uint32_t b10 = ring_budget_us(10), b100 = ring_budget_us(100), b250 = ring_budget_us(250);
+  cxt_puts("  ring master reply budget (slave delay accepted without a retry): poll 10 us -> "); cxt_puti((long)b10); cxt_puts(" us, poll 100 us -> "); cxt_puti((long)b100); cxt_puts(" us, poll 250 us -> "); cxt_puti((long)b250); cxt_puts(" us\n");
+  CHECK(b10 >= 300u && b10 <= 420u);                                         /* the 400 us of the comment, less the time the reply frame needs to arrive */
+  CHECK(b100 >= b10 + 90u && b100 <= b10 + 110u);                            /* one poll period more (the budget is tested at the poll) */
+  CHECK(b250 >= b10 + 90u && b250 <= b10 + 260u);                            /* the phase of the poll against the end of the request rounds it: 480 us at a 250 us period */
+}
+void run_proto(void) { test_ring_golden(); test_ring_fuzz(); test_ring_link(); test_ring_budget(); test_feetech(); test_can(); }

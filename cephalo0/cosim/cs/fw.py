@@ -2,7 +2,7 @@
 only the HAL is the host HAL of the firmware (src/hal_host.c), which the harness fills (ADC codes, bytes, frames, GPIO levels) and drains (bytes, frames, GPIO outputs)."""
 import ctypes as C, os, re
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INC = os.path.join(HERE, "snap", "firmware", "include", "cx")
+INC = os.path.join(os.path.dirname(HERE), "firmware", "include", "cx")      # stage 7: the live firmware/ (stage 6 used the frozen copy snap/firmware)
 
 def parse_enum(header, prefix):
     txt = open(os.path.join(INC, header)).read()
@@ -54,6 +54,7 @@ def load(role, tag=""):
     lib.cx_flash_get.argtypes = [C.c_void_p, C.c_char_p, C.c_int]; lib.cx_flash_get.restype = C.c_int
     lib.cx_flash_put.argtypes = [C.c_void_p, C.c_char_p, C.c_int]
     lib.cx_set_reset_cause.argtypes = [C.c_void_p, C.c_int]
+    if role == "sboard": lib.cx_sb_cfg_set.argtypes = [C.c_void_p, C.c_int, C.c_float]
     if role == "flight": lib.cx_flight_info.argtypes = [C.c_void_p, C.POINTER(C.c_float)]
     _libs[key] = lib
     return lib
@@ -100,7 +101,7 @@ class Inst:
         self.lib.cx_sb_dbg(self.p, self._sdbg); return list(self._sdbg[:8])
     def ctrl_dbg(self):
         if not hasattr(self, '_dbg'): self._dbg = (C.c_float * 32)(); self.lib.cx_ctrl_dbg.argtypes = [C.c_void_p, C.POINTER(C.c_float)]
-        self.lib.cx_ctrl_dbg(self.p, self._dbg); return list(self._dbg[:26])
+        self.lib.cx_ctrl_dbg(self.p, self._dbg); return list(self._dbg[:29])
     def pwm(self): en = self.lib.cx_pwm_get(self.p, self._ccr); return en, (self._ccr[0], self._ccr[1], self._ccr[2])
     def hal_stats(self): self.lib.cx_hal_stats(self.p, self._u32); return list(self._u32[:8])
     def set_raw(self, ia, ib, ic, vbus, ang, idx, err): self.lib.cx_esc_set_raw(self.p, ia, ib, ic, vbus, ang, idx, err)

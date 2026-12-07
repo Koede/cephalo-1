@@ -27,6 +27,7 @@ typedef struct {
   bool big_endian_words;       /* SCS series words are big endian, STS series little endian [recall: End = 1 / 0 in the SCServo SDK] */
   uint16_t counts_per_rev;     /* position counts: STS 4096; SCS 1024 over about 300 deg [recall]; the repo table says 4096 for the SCS0009: DISCREPANCY, see the note */
   float stall_current_a;       /* [repo rev5/arms_actuators.json] */
+  float noload_current_a;      /* [repo rev6/arms_actuators.json no_load_current_A], for the current at a torque limit */
   bool big;                    /* draws more than 1 A at stall: takes part in the serialisation rule */
   float supply_v;
 } ft_model_info;

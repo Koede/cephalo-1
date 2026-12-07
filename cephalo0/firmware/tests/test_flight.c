@@ -85,7 +85,7 @@ static void dither(flight_t *f, int i, float gz) { f->hal.imu_gyr[0] = ((i >> 1)
 static void run_ms(flight_t *f, int ms, float gz, fsm_state hold) { for (int i = 0; i < ms * 4; ++i) { dither(f, i, gz); f->radio.last_us = hal_time_us(&f->hal); f->fsm.state = hold; flight_step(f, 250); } }   /* the state is held: no ESC or rotor board is attached, so the fault matrix would leave it */
 static void test_cfg_v2(void) {
   hal_t h; hal_host_init(&h); cx_cfg c, d; cfg_defaults(&c);
-  CHECK(c.version == 2 && c.gain_row == 0 && c.esc_loss_row == 0 && c.cg_trim_on == 0 && c.cg_trim_x == 0.0f && (c.flags & CFG_F_WINDING_NTC) == 0);
+  CHECK(c.version == 2 && c.gain_row == CTRL_GAINS_MID && c.esc_loss_row == 0 && c.cg_trim_on == 0 && c.cg_trim_x == 0.0f && (c.flags & CFG_F_WINDING_NTC) != 0);     /* CHANGED TEST (stage 7, D13): on by default */
   c.gain_row = 1; c.esc_loss_row = 1; c.cg_trim_on = 1; c.cg_trim_x = 0.0015f; c.cg_trim_y = -0.0010f; c.flags = CFG_F_WINDING_NTC;
   CHECK(cfg_save(&h, &c) && cfg_load(&h, &d) && d.gain_row == 1 && d.esc_loss_row == 1 && d.cg_trim_on == 1 && d.cg_trim_x == 0.0015f && d.cg_trim_y == -0.0010f && d.flags == CFG_F_WINDING_NTC);
   /* a version 1 block (older size, version field 1) is not accepted: the defaults load */
@@ -96,7 +96,7 @@ static void test_cfg_v2(void) {
   static flight_t f; hal_host_init(&f.hal); CHECK(cfg_save(&f.hal, &c)); flight_init(&f);
   CHECK(f.cp.kith == 0.5f && f.cp.kiv == 0.2f && f.cp.trim_rate > 0.0f && fsm_esc_loss_policy() == FSM_ESC_LOSS_LAND);
   hal_host_init(&f.hal); flight_init(&f);
-  CHECK(f.cp.kith == 0.25f && f.cp.kiv == 0.1f && f.cp.trim_rate == 0.0f && fsm_esc_loss_policy() == FSM_ESC_LOSS_KILL);
+  CHECK(f.cp.kith == 0.35f && f.cp.kiv == 0.14f && f.cp.trim_rate == 0.0f && fsm_esc_loss_policy() == FSM_ESC_LOSS_KILL);
 }
 static void test_cal_trim(void) {
   static flight_t f; hal_host_init(&f.hal); flight_init(&f);

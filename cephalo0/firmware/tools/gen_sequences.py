@@ -13,7 +13,7 @@ Inputs (read only):
   physics/s2_standup.py   prepare(), stand_up(), sit_down(): leg angles (LEG), over-centre -1.5 deg, crank speed 40 dps
   physics/s7_faults.py    the detection rules of the fault tests (docstring; numbers are checked to be present)
   physics/plant.py        selector goals SEL_GOALS, the servo register defaults (acc 2000 dps2, torque 100 %), COUNT_DEG
-  rev5/arms_actuators.json  stall currents, torques, travel, position resolution of the six servos per arm
+  rev6/arms_actuators.json  stall currents, torques, travel, position resolution of the six servos per arm
 
 Everything that is not in these files is marked [assumed] or [recall] in the output comments.  Servo register scaling (speed in counts/s, ACC in 100 counts/s2, torque in permille) is [recall] of the
 Feetech STS documentation: no datasheet was read.  The home counts (where the stowed pose sits in the servo's 0 to 4095 turn) are [assumed]: the real values come from assembly and a bench calibration."""
@@ -25,7 +25,7 @@ REPO = os.path.abspath(os.path.join(FW, ".."))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--physics", default=os.path.join(REPO, "physics"))
-ap.add_argument("--actuators", default=os.path.join(REPO, "rev5", "arms_actuators.json"))
+ap.add_argument("--actuators", default=os.path.join(REPO, "rev6", "arms_actuators.json"))      # stage 7: rev 6 (physics/ is on the rev 6 arms)
 ap.add_argument("--out-dir", default=FW)
 ap.add_argument("--check", action="store_true")
 ap.add_argument("--dump-json", default=None)
@@ -142,6 +142,9 @@ CRANK_ACC = int(round(PL.get("ACC_DEFAULT", 2000.0) / (360.0 / 4096.0) / 100.0))
 assert re.search(r"self\.acc = 2000\.0", SRC["plant.py"]), "plant.py servo acc default changed"
 TORQUE_PERMILLE = 1000 if re.search(r"self\.torque_frac = 1\.0", SRC["plant.py"]) else None
 assert TORQUE_PERMILLE == 1000
+# stage 7, D1/D5: torque limits of the board engineer (electronics/design2/hw_interface_power_v3.json answers D5, torque limits of body3 rev 6.1): crank 3.9 N m, winch 0.60 N m.  Permille of the stall torque.
+# The selector (SCS0009) stays at 100 percent; it is on the 6 V branch and does not count in the 12 V budget.
+TQ = dict(sel=1000, crank=int(round(3.9 / SERVO["crank"]["stall_Nm"] * 1000)), winch=int(round(0.60 / SERVO["winch"]["stall_Nm"] * 1000)))
 
 def c_counts(deg, home): return int(round(home + deg * COUNTS_PER_DEG))
 def dps_to_cps(dps): return int(round(dps * COUNTS_PER_DEG))
@@ -170,12 +173,12 @@ def sel_step(S, k, name, guard, line, group=None):
     g = GROUP[k]
     if name == "retract" and g == "B": name = "L1"          # the return sequence sends 90 deg to every arm: for the B arms that is bolt L1 (s3_deploy.py ret())
     deg = sel_deg(g, name)
-    S.add("SELECT", arm=k, servo=SV["sel"], group=group or G(), pos=c_counts(deg, SEL_HOME), speed=0, acc=0, torque=TORQUE_PERMILLE, wait_ms=SEL_WAIT, guard=guard, mon=MON_SEL,
+    S.add("SELECT", arm=k, servo=SV["sel"], group=group or G(), pos=c_counts(deg, SEL_HOME), speed=0, acc=0, torque=TQ["sel"], wait_ms=SEL_WAIT, guard=guard, mon=MON_SEL,
           why="R.selector(%d, %.0f): group %s %s [repo plant.py SEL_GOALS]" % (k, deg, g, name), line=line)
 
 def swing_step(S, k, swing_deg, group, speed_dps, guard="NONE", line=0, extra_deg=0.0, hold_ms=500, tol_deg=0.35, loads=None):
     g = GROUP[k]; goal = FWT.crank_deg_for_swing(g, swing_deg) + extra_deg
-    S.add("SWING", arm=k, servo=SV["crank"], group=group, pos=c_counts(goal, HOME["crank"]), speed=dps_to_cps(speed_dps), acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=hold_ms,
+    S.add("SWING", arm=k, servo=SV["crank"], group=group, pos=c_counts(goal, HOME["crank"]), speed=dps_to_cps(speed_dps), acc=CRANK_ACC, torque=TQ["crank"], wait_ms=hold_ms,
           guard=guard, mon=MON_BIG, flags=FLAGS["FOLLOW_CRANK"] | (FLAGS["OVER_CENTRE"] if extra_deg else 0), aux=dps_to_cps(WINCH_FOLLOW_DPS), aux2=int(round(SLACK_MM * 100)), load_max=(loads or (400, 272))[0], load_max2=(loads or (400, 272))[1],
           why="seq.swing: crank goal %.3f deg for a swing of %.1f deg at %.0f dps, winch follows the measured crank at %.0f dps with %.1f mm slack [sim seq.py:%d]" % (goal, swing_deg, speed_dps, WINCH_FOLLOW_DPS, SLACK_MM, WINCH_FOLLOW_LINE), line=line)
 
@@ -194,7 +197,7 @@ D.add("SYS", group=G(), pos=SYS.index("SPOOL"), speed=int(SPOOL_DEPLOY["rpm"]), 
 pg = G()
 for k in range(4):
     g = GROUP[k]
-    D.add("MOVE", arm=k, servo=SV["winch"], group=pg, pos=c_counts(PAY[g] * MM_DEG, HOME["winch"]), speed=dps_to_cps(PAY_SPEED_DPS), acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800,
+    D.add("MOVE", arm=k, servo=SV["winch"], group=pg, pos=c_counts(PAY[g] * MM_DEG, HOME["winch"]), speed=dps_to_cps(PAY_SPEED_DPS), acc=CRANK_ACC, torque=TQ["winch"], wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800,
           why="payout %.1f mm of cord = %.1f deg at %.0f dps, all four winches in one command [sim s3_deploy.py PAY, MM_DEG]" % (PAY[g], PAY[g] * MM_DEG, PAY_SPEED_DPS))
 for k in (1, 3): sel_step(D, k, "locked", "LOCK_PROP_SET", 0)
 D.add("END", group=G())
@@ -206,11 +209,11 @@ R_.add("SYS", group=G(), pos=SYS.index("BRAKE"), torque=int(round(3.6 * 10)), sp
 pk = SEQ["park"]
 R_.add("SYS", group=G(), pos=SYS.index("PARK"), speed=int(round(pk["creep"] * 1000)), aux=int(round(pk["fast"] * 1000)), acc=int(round(pk["release_deg"] * 10)), aux2=int(round(pk["cut_deg"] * 100)), guard="PARKED", wait_ms=300, flags=FLAGS["DELEGATED"],
        why="seq.park: creep %.2f rad/s, fast %.1f rad/s, release %.0f deg, cut %.2f deg; pins in; then 0.3 s [sim seq.py park defaults]" % (pk["creep"], pk["fast"], pk["release_deg"], pk["cut_deg"]))
-for k in (0, 2): R_.add("HOLD_MOVE", arm=k, servo=SV["crank"], group=G(), speed=dps_to_cps(40.0), acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=50, flags=FLAGS["HOLD_CURRENT"], why="crank servo takes hold of the exit hinge at its present angle BEFORE the bolt leaves the bore [sim s3_deploy.py ret()]")
+for k in (0, 2): R_.add("HOLD_MOVE", arm=k, servo=SV["crank"], group=G(), speed=dps_to_cps(40.0), acc=CRANK_ACC, torque=TQ["crank"], wait_ms=50, flags=FLAGS["HOLD_CURRENT"], why="crank servo takes hold of the exit hinge at its present angle BEFORE the bolt leaves the bore [sim s3_deploy.py ret()]")
 for k in range(4): sel_step(R_, k, "retract", "LOCK_STOW_CLEAR" if False else "NONE", 0)
 pg = G()
-for k in (1, 3): R_.add("MOVE", arm=k, servo=SV["winch"], group=pg, pos=c_counts(0.0, HOME["winch"]), speed=dps_to_cps(RET_REEL_DPS), acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800, why="reel-in to home at %.0f dps [sim s3_deploy.py ret()]" % RET_REEL_DPS)
-for k in (0, 2): R_.add("REEL", arm=k, servo=SV["winch"], group=pg, speed=dps_to_cps(RET_REEL_DPS), acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800, flags=FLAGS["FOLLOW_CRANK"],
+for k in (1, 3): R_.add("MOVE", arm=k, servo=SV["winch"], group=pg, pos=c_counts(0.0, HOME["winch"]), speed=dps_to_cps(RET_REEL_DPS), acc=CRANK_ACC, torque=TQ["winch"], wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800, why="reel-in to home at %.0f dps [sim s3_deploy.py ret()]" % RET_REEL_DPS)
+for k in (0, 2): R_.add("REEL", arm=k, servo=SV["winch"], group=pg, speed=dps_to_cps(RET_REEL_DPS), acc=CRANK_ACC, torque=TQ["winch"], wait_ms=500, guard="ARRIVED", mon=MON_BIG, load_max=800, flags=FLAGS["FOLLOW_CRANK"],
        why="reel-in to the cord length of the swing at the MEASURED crank angle: FW.winch_deg_for_swing(swing_for_crank_deg(measured)) [sim s3_deploy.py ret()]")
 for k in (0, 2): swing_step(R_, k, 0.0, G(), sw["crank_speed"], guard="ARRIVED", line=0, hold_ms=int(sw["hold"] * 1000), loads=LEG_LOADS)
 for k in range(4): sel_step(R_, k, "locked", "LOCK_STOW_SET", 0)
@@ -231,7 +234,7 @@ U.add("END", group=G())
 Dn = Seq("sit_down", "physics/s2_standup.py sit_down()"); seqs.append(Dn)
 g0 = G()
 for k in ks4():
-    for r in ("crank", "winch"): Dn.add("HOLD_MOVE", arm=k, servo=SV[r], group=g0, speed=0, acc=CRANK_ACC, torque=TORQUE_PERMILLE, wait_ms=0, flags=FLAGS["HOLD_CURRENT"], why="servos on, goal = present position (sit_down in run_variant) [sim s2_standup.py]")
+    for r in ("crank", "winch"): Dn.add("HOLD_MOVE", arm=k, servo=SV[r], group=g0, speed=0, acc=CRANK_ACC, torque=TQ[r], wait_ms=0, flags=FLAGS["HOLD_CURRENT"], why="servos on, goal = present position (sit_down in run_variant) [sim s2_standup.py]")
 Dn.add("WAIT", group=G(), wait_ms=300, why="R.advance(0.3) [sim s2_standup.py]")
 pg = G()
 for k in ks4(): swing_step(Dn, k, 0.0, pg, STAND_SPEED, guard="ARRIVED", line=0, hold_ms=int(sm["hold"] * 1000), loads=LEG_LOADS)
@@ -293,12 +296,14 @@ H.append("#define SQ_PAY_A_MM %.1ff      /* cord payout of the A and B arms afte
 MM_PER_COUNT = FWT.SPOOL_MM * 2.0 * math.pi / 4096.0                       # cord per count: spool radius x angle of one count.  (0.0153, the rounded value in arms_actuators.json, was 0.26 % off: 6 counts at the end of the A leg swing)
 H.append("#define SQ_MM_PER_COUNT %.8ff    /* cord per count on the %.0f mm spool = radius x 2 pi / 4096 [sim physics/fwtables.py SPOOL_MM; the repo file rounds it to 0.0153] */" % (MM_PER_COUNT, FWT.SPOOL_MM))
 for r in SERVO: H.append("#define SQ_STALL_MA_%s %d     /* stall current of the %s [repo arms_actuators.json] */" % (r.upper(), STALL_MA[r], SERVO[r]["model"]))
+for r in SERVO: H.append("#define SQ_NOLOAD_MA_%s %d     /* no-load current of the %s [repo arms_actuators.json] */" % (r.upper(), int(round(SERVO[r]["noload_A"] * 1000)), SERVO[r]["model"]))
+for r in SERVO: H.append("#define SQ_TQ_%s %d     /* torque limit written with every move, permille of the stall torque %.2f N m [board engineer D5: crank 3.9 N m, winch 0.60 N m; selector unlimited] */" % (r.upper(), TQ[r], SERVO[r]["stall_Nm"]))
 # current budget: power note numbers
-H.append("""/* rotor current budget (mA of servo current at 12 V, summed over the servos that move at the same time at their STALL current, the worst case).
-   Derivation [calc from the power design cephalo0-power.md]: ring rating 2 A [assumed there], 3 V+ rings, design margin 20 percent [assumed] -> 1.6 A x 3 = 4.8 A ring side;
-   one stalled STS3250 (4.2 A) draws 1.83 A at 29.6 V [sim, cephalo0-power.md], 0.436 A per A of servo current -> 4.8 / 0.436 = 11.0 A of servo current.
-   The old rule 'one big servo at a time' is the budget 4200 mA (the largest single servo). */
-#define SQ_BUDGET_MA 11000""")
+H.append("""/* rotor current budget: mA of servo current on the 12 V rail of one rotor board, summed over the servos that move at the same time, each counted at the TORQUE LIMIT it is sent (not its stall current):
+   I = I_noload + (I_stall - I_noload) x torque limit / stall torque, crank 3.9 N m = 3.40 A, winch 0.60 N m = 0.74 A, one arm swing 4.15 A, two arms 8.29 A [board engineer D5,
+   electronics/design2/hw_interface_power_v3.json, calc s_budget].  8.5 A = 1.03 x two arms at their limits, 0.71 x the 12 V buck (12 A), 0.94 x the I12_HI flag (9 A).  The stall sum of two arms (13.8 A) is NOT allowed.
+   The selector servo is on the 6 V branch (its own 2 A eFuse) and is not counted here.  Stand-up only with a loaded pack of at least 26.4 V [board engineer sequencing constraint 1]. */
+#define SQ_BUDGET_MA 8500""")
 for k, v in LIM.items(): H.append("#define SQ_LIM_%s %d" % (k.upper(), v))
 H.append("""/* linkage tables of the arm groups: crank angle (deg relative to stowed, plant joint sign) against the swing of the exit hinge (deg, <= 0) [sim physics/fwtables.py = rev5 linkage].
    Both are sampled at the same %d points.  Winch lever: cord path growth per rad of swing at the swing hinge (mm) [repo rev5 cord_points]. */""" % len(TAB["A"]["phis"]))

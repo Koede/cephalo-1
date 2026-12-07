@@ -107,7 +107,8 @@ void ring_master_poll(ring_master *m) {
       return;
     }
   }
-  if ((uint32_t)(now - m->t_mark_us) > 400u + (m->parser.n ? 700u : 0u)) {      /* 200 us reply budget [interface file], 400 us before the retry; a started frame gets its own time */
+  if ((uint32_t)(now - m->t_mark_us) > 400u + (m->parser.n ? 700u : 0u)) {      /* 200 us reply budget [interface file], 400 us before the retry; a started frame gets its own time.  The test runs at the ring task, AFTER the received bytes are read (stage 7, D15): a reply that is complete at the first poll later than 400 us is accepted, so the budget
+       is 400 us + the poll period of the ring task (measured by tests/test_proto.c test_ring_budget: 380 / 480 / 480 us for poll periods of 10 / 100 / 250 us).  The cosim C5 shows the same (first retry at 510 to 610 us after the request) */
     if (m->tries == 0) { m->tries = 1; m->n_retry++; ring_start_tx(m); return; }   /* retry once with the same seq */
     m->n_fail++; m->consecutive_fail++; if (m->consecutive_fail >= 5) m->link_ok = false;
     m->last.ok = false; m->last.addr = m->cur_addr; m->last.cmd = m->cur_cmd; m->last.status = 0xFF; m->last.len = 0; m->result_ready = true;

@@ -21,11 +21,14 @@ struct plant {
   uint8_t lock_low[NB], lock_high[NB]; uint16_t vin; uint8_t flags[NB]; bool link[NB]; float pack_v, wind[2]; bool wind_valid;
   uint8_t st[NB][33]; bool st_valid[NB]; uint32_t st_n[NB]; uint32_t next_status_us;
   int force_busy[NB]; int force_status[NB]; bool pend_on[NB]; seq_act pend_a[NB]; uint32_t pend_at[NB];
-  uint32_t peak_mA[NB], denied, n_acts, n_follow; uint32_t budget_mA;
+  uint32_t peak_mA[NB], denied, n_acts, n_follow; uint32_t budget_mA; uint16_t tlim[NB][6];
   uint8_t ops[48]; int nops; bool pins_out;
   seq_t q; seq_in in; void (*hook)(plant *);
 };
 static const int STALL[4] = { 0, SQ_STALL_MA_WINCH, SQ_STALL_MA_CRANK, SQ_STALL_MA_SEL };
+static const int NOLOAD[4] = { 0, SQ_NOLOAD_MA_WINCH, SQ_NOLOAD_MA_CRANK, 0 };
+/* CHANGED TEST (stage 7): current of a servo at the torque limit it was last sent (I0 + (Is - I0) x limit), the selector is on the 6 V branch and counts 0 [board engineer D5] */
+static uint32_t cur_ma(const plant *p, int b, int s) { const int id = (s % 3) + 1; if (id == SQ_SV_SEL) return 0u; const uint32_t t = p->tlim[b][s] ? p->tlim[b][s] : 1000u; return (uint32_t)NOLOAD[id] + (uint32_t)(STALL[id] - NOLOAD[id]) * t / 1000u; }
 static int fabs_i(int v) { return v < 0 ? -v : v; }
 static uint16_t sel0(void) { return seq_sel_counts(0.0f); }
 static int slot_s(uint8_t bus, uint8_t id) { return bus * 3 + (id - 1); }
@@ -104,8 +107,9 @@ static uint8_t accept(plant *p, int b, const seq_act *a) {
   if (p->force_busy[b] > 0) { p->force_busy[b]--; p->denied++; return RING_ST_BUSY; }
   const int s = slot_s(a->bus, a->id);
   if (a->kind == SA_TORQUE) { p->tq[b][s] = a->on; if (a->on) p->goal[b][s] = (int)p->pos[b][s]; return RING_ST_OK; }
-  uint32_t others = 0; for (int i = 0; i < 6; ++i) if (i != s && servo_moving(p, b, i)) others += (uint32_t)STALL[(i % 3) + 1];
-  if (others && others + (uint32_t)STALL[a->id] > p->budget_mA) { p->denied++; return RING_ST_BUSY; }
+  uint32_t others = 0; for (int i = 0; i < 6; ++i) if (i != s && servo_moving(p, b, i)) others += cur_ma(p, b, i);
+  if (a->torque) p->tlim[b][s] = a->torque;
+  if (others && others + cur_ma(p, b, s) > p->budget_mA) { p->denied++; return RING_ST_BUSY; }
   p->tq[b][s] = true;                                                    /* a move turns the torque on (the rotor board does that: see servo_move in cx_rotor.c) */
   p->goal[b][s] = a->pos; p->spd[b][s] = a->speed ? a->speed : 3000; p->acc[b][s] = a->acc; if (a->sys == 0xFE) p->n_follow++;
   return RING_ST_OK;
@@ -124,7 +128,7 @@ static void sys_op(plant *p, const seq_act *a) {
 static void tick(plant *p) {                                              /* 1 ms */
   p->t_us += 1000u; servo_tick(p, 0.001f); esc_tick(p, 0.001f);
   for (int b = 0; b < NB; ++b) for (int s = 0; s < 6; ++s) if (p->tq[b][s]) { /* budget accounting */ }
-  for (int b = 0; b < NB; ++b) { uint32_t sum = 0; for (int s = 0; s < 6; ++s) if (servo_moving(p, b, s)) sum += (uint32_t)STALL[(s % 3) + 1]; if (sum > p->peak_mA[b]) p->peak_mA[b] = sum; }
+  for (int b = 0; b < NB; ++b) { uint32_t sum = 0; for (int s = 0; s < 6; ++s) if (servo_moving(p, b, s)) sum += cur_ma(p, b, s); if (sum > p->peak_mA[b]) p->peak_mA[b] = sum; }
   if ((int32_t)(p->t_us - p->next_status_us) >= 0) { refresh_status(p); p->next_status_us = p->t_us + 20000u; }
   if (p->hook) p->hook(p);
   if (p->q.state != SQS_RUN) return;
@@ -223,7 +227,7 @@ static void test_standup_sitdown(void) {
   /* the serialised variant (one moving servo per board at a time, no winch beside a crank) is slower: the deploy moves four winches at the end, two per board */
   plant_init(&P, 0); start(&P, SQ_SEQ_DEPLOY_PROP); const uint32_t par = run(&P, 120000);
   plant_init(&P, 0); P.q.serial_only = true; start(&P, SQ_SEQ_DEPLOY_PROP); ms = run(&P, 240000); say("deploy prop, serialised", ms, &P.q);
-  CHECK(P.q.state == SQS_DONE && ms > par && P.peak_mA[0] <= 6900u);
+  CHECK(P.q.state == SQS_DONE && ms > par && P.peak_mA[0] <= 4200u);        /* CHANGED TEST (stage 7): serialised = one servo at a time, the largest single servo is the crank at its limit 3.4 A or the winch (the old bound was the stall pair 6.9 A) */
   /* sit down from the legs pose; the torque-free servos get a HOLD_MOVE at their present position first */
   plant_init(&P, 2); for (int b = 0; b < NB; ++b) for (int s = 0; s < 6; ++s) P.tq[b][s] = false;
   start(&P, SQ_SEQ_SIT_DOWN); ms = run(&P, 120000); say("sit down", ms, &P.q);
@@ -231,17 +235,17 @@ static void test_standup_sitdown(void) {
   CHECK(P.denied == 0 && P.peak_mA[0] <= SQ_BUDGET_MA && P.peak_mA[1] <= SQ_BUDGET_MA);
 }
 static void test_budget_pairs(void) {
-  /* with the full budget the winch of an arm moves together with its crank (2.7 + 4.2 = 6.9 A) and a second pair on the same board waits (13.8 A) */
-  plant_init(&P, 0); start(&P, SQ_SEQ_STAND_UP); run(&P, 120000);
-  CHECK(P.peak_mA[0] > 6000u && P.peak_mA[0] <= SQ_BUDGET_MA);                                          /* a crank and a winch together */
-  /* a bigger budget lets two pairs of one board run together: shorter time */
+  /* CHANGED TEST (stage 7, D1 and D5): the budget counts the torque limits, 8.5 A.  An arm swing is a crank (3.40 A) and its winch (0.74 A) = 4.15 A, two arms of one board 8.29 A: they run together, no BUSY. */
   plant_init(&P, 0); start(&P, SQ_SEQ_STAND_UP); const uint32_t a = run(&P, 120000);
-  plant_init(&P, 0); P.q.budget_mA = 14000u; P.budget_mA = 14000u; start(&P, SQ_SEQ_STAND_UP); const uint32_t b = run(&P, 120000);
-  CHECK(P.q.state == SQS_DONE && b < a && P.peak_mA[0] > SQ_BUDGET_MA && P.denied == 0);
-  cxt_puts("  stand up with 11.0 A: "); cxt_puti((long)a); cxt_puts(" ms, with 14.0 A: "); cxt_puti((long)b); cxt_puts(" ms\n");
+  CHECK(P.q.state == SQS_DONE && P.denied == 0);
+  CHECK(P.peak_mA[0] > 8000u && P.peak_mA[0] <= SQ_BUDGET_MA);                                          /* two arms together at their limits: 8.29 A */
+  /* the old budget (11.0 A of stall currents) cannot run two arms together at the limits either: with 4.15 A per arm it has room for two arms but the stall sum is not what is sent any more */
+  plant_init(&P, 0); P.q.budget_mA = 4500u; P.budget_mA = 4500u; start(&P, SQ_SEQ_STAND_UP); const uint32_t b = run(&P, 120000);
+  CHECK(P.q.state == SQS_DONE && b > a && P.peak_mA[0] <= 4500u && P.denied == 0);                      /* a budget of one arm: the arms of a board go one after the other, slower */
+  cxt_puts("  stand up with 8.5 A: "); cxt_puti((long)a); cxt_puts(" ms, with 4.5 A (one arm at a time): "); cxt_puti((long)b); cxt_puts(" ms\n");
   /* a rotor board that refuses with BUSY (its own budget is lower than the one of the sequencer): the sequencer retries and the sequence still finishes */
-  plant_init(&P, 0); P.budget_mA = 7000u; start(&P, SQ_SEQ_STAND_UP); run(&P, 240000);
-  CHECK(P.q.state == SQS_DONE); cxt_puts("  stand up, rotor budget 7.0 A against 11.0 A of the sequencer: busy replies "); cxt_puti((long)P.denied); cxt_puts(", retries "); cxt_puti((long)P.q.n_busy); cxt_puts("\n");
+  plant_init(&P, 0); P.budget_mA = 8000u; start(&P, SQ_SEQ_STAND_UP); run(&P, 240000);
+  CHECK(P.q.state == SQS_DONE); cxt_puts("  stand up, rotor budget 8.0 A against 8.5 A of the sequencer (two arms at their limits need 8.29 A): busy replies "); cxt_puti((long)P.denied); cxt_puts(", retries "); cxt_puti((long)P.q.n_busy); cxt_puts("\n");
 }
 
 /* ---------------- guards ---------------- */

@@ -81,6 +81,11 @@ class State:
 def clamp(x, lo, hi):
     return lo if x < lo else (hi if x > hi else x)
 
+CAL_BIAS_MAX = 0.05     # rad/s: a consumer MEMS zero-rate offset is below 3 deg/s [assumed].  The in-line average in the spool is taken while the rotors speed up and the body yaws (S4: 0.9 rad/s, stage 7 hover run: mean 0.49 rad/s):
+                        # above the limit it is motion, not bias, and the bias stays 0.  With the wrong bias the yaw loop holds r - bias = 0 = a steady spin at the bias error.  firmware/src/cx_ctrl.c has the same rule.
+def bias_ok(b):
+    return 0.0 if (b > CAL_BIAS_MAX or b < -CAL_BIAS_MAX) else b
+
 def calibrate(s, gyro_mean, accel_mean):
     """Power-on calibration, called ONCE with the mean of about 1 s of IMU samples taken at rest in ball mode before the deployment (rotors stopped, ball on the floor).
     gyro_mean = (p, q, r) rad/s, accel_mean = (ax, ay, az) m/s2.  Sets the three gyro biases and the initial tilt.  The in-line average in update() is only a fall-back:
@@ -104,7 +109,7 @@ def update(s, gyro, flow, flow_valid, rng, rng_valid, accel, cmd, dt=DT):
         s.cal_a[0] += accel[0]; s.cal_a[1] += accel[1]
         if s.t_mode + dt >= CAL_T:
             n = float(s.cal_n)
-            s.b[0] = s.cal_g[1] / n; s.b[1] = -s.cal_g[0] / n; s.gyro_bias_r = s.cal_g[2] / n
+            s.b[0] = bias_ok(s.cal_g[1] / n); s.b[1] = bias_ok(-s.cal_g[0] / n); s.gyro_bias_r = bias_ok(s.cal_g[2] / n)      # stage 7: an in-line average above CAL_BIAS_MAX is motion, not bias
             s.th[0] = -s.cal_a[0] / n / G; s.th[1] = -(s.cal_a[1] / n) / G      # axis 1 uses -phi, a_y = g phi
     # --- 0b. near-floor flag with hysteresis (range sensor): below NEAR_ENTER the flow sensor is unusable and the vehicle may be touching the floor
     if rng_valid:
