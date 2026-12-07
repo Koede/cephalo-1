@@ -125,7 +125,7 @@ class RobotPlant:
         #   aero_opts   dict for AeroMJ: kappa (coax wake factor, 0.7), enable_ground (True), inc_offset_deg (0), inflow ("dynamic" | "static" | "none"), kmin
         #   sensor_opts dict, also settable at run time as plant.sopt[...]: gyro_noise / accel_noise (scale, 1.0 = 0.004 rad/s and 0.15 m/s2 per sample), flow_delay_n (flow samples of delay, 2 = 40 ms),
         #               flow_noise (scale), flow_scale (1.03), range_drop (probability that a 30 Hz range sample is reported invalid), range_burst (None or (period s, duration s) of range outages)
-        self.sopt = dict(gyro_noise=1.0, accel_noise=1.0, flow_delay_n=2, flow_noise=1.0, flow_scale=1.03, range_drop=0.0, range_burst=None)
+        self.sopt = dict(gyro_noise=1.0, accel_noise=1.0, flow_delay_n=2, flow_noise=1.0, flow_scale=1.03, range_drop=0.0, range_burst=None, flow_min_m=0.10)      # stage 7: flow_min_m = lowest belly height at which the flow is valid (default 0.10 as in stage 6; the co-simulation sets 0.08, the 80 mm minimum tracking range of the PMW3901 [web docs.px4.io PMW3901 page])
         if sensor_opts: self.sopt.update(sensor_opts)
         self.aero = aero_mj.AeroMJ(self.m, incidence_deg=incidence_deg, polar=polar, **(aero_opts or {})) if aero else None
         self.reset(0)
@@ -433,7 +433,7 @@ class RobotPlant:
         if not hasattr(self, "_t_baro") or t - self._t_baro >= 0.02 - 1e-12:
             self._t_baro = t
             self.baro_hold = 101325.0 * (1 - 2.2557e-5 * zc) ** 5.2559 + self.rng.normal(0, 1.0)             # 1 Pa [assumed BMP388 class, recall]
-        out["flow"] = dict(v_body=self.flow_hold, valid=bool(0.10 < belly < 4.0), rate_Hz=50, delay_s=0.04)
+        out["flow"] = dict(v_body=self.flow_hold, valid=bool(self.sopt["flow_min_m"] < belly < 4.0), rate_Hz=50, delay_s=0.04)
         out["range"] = dict(m=self.range_hold, valid=getattr(self, "range_ok", True), rate_Hz=30, delay_s=0.03)
         out["baro"] = dict(Pa=self.baro_hold, rate_Hz=50)
         # ---- rotor encoders (14 bit, index at hinge angle 0 = park notch), ESC telemetry

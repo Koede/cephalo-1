@@ -16,14 +16,18 @@ typedef struct {
   uint8_t imu_odr_code;           /* 5 = 2 kHz: the stream is 1 kHz, the IMU is polled, not interrupt driven */
   bool tof_ready_level;           /* level of GPIO__TIO_HV_STATUS bit 0 that means 'new data' [assumed: 0 with the default interrupt polarity] */
   float axis_sign[2];             /* sign of the flow axes against the body x and y [assumed +1] */
+  uint8_t flow_window_n;          /* stage 7 (cosim D8): the velocity is computed from the counts of the last N reads (20 ms each) and the mean gyro over the same window.  One count is k h / dt = 1.05 m/s at 1 m height for a single 20 ms read at 0.0209 rad per count (a pulse train of 0 and 1.05 m/s); a window of N reads divides the step by N.  1 = the stage 6 behaviour, at most SB_FLOW_WIN_MAX */
 } sb_cfg;
+#define SB_FLOW_WIN_MAX 8
 typedef struct {
   hal_t hal;                      /* first member */
   sb_cfg cfg; cx_task tasks[4]; ring_slave link;
   uint8_t flags; bool stream_on;
   sens_pkt pkt;                   /* latest values: gyro and accel every ms, flow every 20 ms, range every 33 ms */
   float flow_acc[2]; uint32_t flow_acc_us;         /* counts accumulated since the last 50 Hz update */
-  float range_m, cos_tilt; bool range_valid;
+  float win_cnt[SB_FLOW_WIN_MAX][2], win_gyro[SB_FLOW_WIN_MAX][2], win_dt[SB_FLOW_WIN_MAX]; uint8_t win_n, win_idx;     /* ring of the last reads: counts, gyro x and y (rad/s, mean over the read interval), interval (s) */
+  float gacc[2]; uint32_t gacc_n;                  /* gyro x and y summed over the IMU reads since the last flow read */
+  float range_m; bool range_valid;                 /* range_m is the SLANT range along the sensor axis (stage 7: no tilt correction here, see sb_range_agl) */
   uint32_t n_tx, n_tx_skipped, n_imu_fail, n_imu_ok, n_flow, n_flow_bad, n_tof, n_tof_bad, n_cmd; uint8_t imu_fail_run; uint32_t t_init_us;
 } sboard_t;
 void sb_default_cfg(sb_cfg *c);
@@ -42,5 +46,5 @@ enum { TOF_REG_MODEL_ID = 0x010F, TOF_REG_FW_STATUS = 0x00E5, TOF_REG_MODE_START
 bool tof_init(hal_t *h);                            /* model id, boot wait, start back-to-back ranging.  NOT INCLUDED: the 91 byte default configuration block of the vendor API */
 bool tof_read(hal_t *h, bool ready_level, uint16_t *mm, uint8_t *status);   /* false when no new data; clears the interrupt after a read */
 /* the physics of the two derived values, pure functions (tests) */
-float sb_range_agl(float range_m, const float acc[3]);                       /* tilt-corrected height: range x cos(tilt of the sensor axis), from the accelerometer */
+float sb_range_agl(float range_m, const float acc[3]);                       /* REMOVED FROM THE FLOW OF DATA in stage 7 (cosim D6): the accelerometer reads thrust, not gravity, in propeller flight (the thrust is along the body axis whatever the tilt), so z over norm is 1 at any tilt.  Kept as a tested pure function for the ground (ball mode).  The flight board corrects the range with its own attitude estimate: ctrl_tilt_cos() */
 void sb_flow_velocity(const sb_cfg *c, const float counts[2], float dt_s, const float gyro[3], float height_m, float v[2]);   /* rotation-compensated velocity (m/s) */

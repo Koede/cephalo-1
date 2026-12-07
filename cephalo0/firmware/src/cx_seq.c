@@ -50,7 +50,13 @@ static uint16_t sel_goal_from_step(int16_t pos) { return seq_sel_counts((float)(
 /* ---------------- helpers ---------------- */
 static uint8_t board_of(uint8_t arm) { return (arm == 1u || arm == 3u) ? 1u : 0u; }
 static uint8_t slot_of(uint8_t arm) { return (uint8_t)(arm / 2u); }
-static uint16_t stall_ma(uint8_t id) { return id == SQ_SV_CRANK ? SQ_STALL_MA_CRANK : id == SQ_SV_WINCH ? SQ_STALL_MA_WINCH : SQ_STALL_MA_SEL; }
+/* servo current at a torque limit [board engineer D5]: I = I_noload + (I_stall - I_noload) x limit / stall torque.  The selector is on the 6 V branch and does not count in the 12 V budget of the rotor board. */
+static uint16_t lim_ma(uint8_t id, uint16_t tq) {
+  if (id == SQ_SV_SEL) return 0u;
+  const uint32_t is = id == SQ_SV_CRANK ? SQ_STALL_MA_CRANK : SQ_STALL_MA_WINCH, i0 = id == SQ_SV_CRANK ? SQ_NOLOAD_MA_CRANK : SQ_NOLOAD_MA_WINCH, t = (tq == 0u || tq > 1000u) ? 1000u : tq;
+  return (uint16_t)(i0 + (is - i0) * t / 1000u);
+}
+static uint16_t stall_ma(const seq_step *s) { return (uint16_t)(lim_ma(s->servo, s->torque) + (s->op == SQ_OP_SWING ? lim_ma(SQ_SV_WINCH, SQ_TQ_WINCH) : 0u)); }
 static uint8_t srv(uint8_t bus, uint8_t id) { return (uint8_t)(bus * 3u + (uint8_t)(id - 1u)); }
 static bool st_ok(const seq_in *in, uint8_t b) { return in->rvalid[b] && in->rstat[b] != 0; }
 static uint16_t st_pos(const seq_in *in, uint8_t b, uint8_t bus, uint8_t id) { return cx_get_u16(in->rstat[b] + 9u + (size_t)srv(bus, id) * 4u); }
@@ -219,7 +225,7 @@ void seq_update(seq_t *q, const seq_in *in) {
   /* current accounting: members in flight */
   q->cur_mA[0] = q->cur_mA[1] = 0;
   for (uint8_t m = 0; m < n; ++m) {
-    if (q->ms[m] == M_SENT || q->ms[m] == M_MOVE) { const seq_step *s = step_of(q, m); if (s->arm == 255 || !is_mover(s->op)) continue; q->cur_mA[board_of(s->arm)] = (uint16_t)(q->cur_mA[board_of(s->arm)] + stall_ma(s->servo) + (s->op == SQ_OP_SWING ? SQ_STALL_MA_WINCH : 0u)); }
+    if (q->ms[m] == M_SENT || q->ms[m] == M_MOVE) { const seq_step *s = step_of(q, m); if (s->arm == 255 || !is_mover(s->op)) continue; q->cur_mA[board_of(s->arm)] = (uint16_t)(q->cur_mA[board_of(s->arm)] + stall_ma(s)); }
   }
   bool all = true; for (uint8_t m = 0; m < n; ++m) if (q->ms[m] != M_DONE) all = false;
   if (all && q->state == SQS_RUN) { q->n_steps_done = (uint32_t)(q->n_steps_done + n); open_group(q, q->gend); }
@@ -241,7 +247,7 @@ bool seq_next(seq_t *q, const seq_in *in, uint8_t idle_mask, seq_act *a) {
     const float rel = ((float)st_pos(in, b, bus, SQ_SV_CRANK) - (float)SQ_HOME_CRANK) / SQ_COUNTS_PER_DEG;
     const uint16_t w = seq_winch_counts_for_swing(b == 1u, seq_swing_for_crank_deg(b == 1u, rel), (float)s->aux2 * 0.01f);
     if (q->wgoal[m] != 0xFFFFu && iabs((int32_t)w - (int32_t)q->wgoal[m]) < 2) continue;
-    seq_act x; memset(&x, 0, sizeof x); fill_move(&x, s, w, SQ_SV_WINCH, s->aux, false); x.torque = 1000u; x.acc = s->acc; x.pos = w;
+    seq_act x; memset(&x, 0, sizeof x); fill_move(&x, s, w, SQ_SV_WINCH, s->aux, false); x.torque = SQ_TQ_WINCH; x.acc = s->acc; x.pos = w;
     *a = x; a->sys = 0xFE; a->a0 = m; return true;                                                 /* sys = 0xFE tags a follow update of member m */
   }
   /* 2. the first pending member that the budget and the ring master allow */
@@ -260,8 +266,8 @@ bool seq_next(seq_t *q, const seq_in *in, uint8_t idle_mask, seq_act *a) {
     const uint8_t b = board_of(s->arm), bus = slot_of(s->arm);
     if (!(((uint32_t)idle_mask >> b) & 1u) || (int32_t)(now - q->retry_at[m]) < 0 || q->pend_valid[b] || q->fol_pend[b]) continue;
     if (!in->rlink[b]) { fail(q, SQE_LINK, m); return false; }
-    uint16_t want = (uint16_t)(stall_ma(s->servo) + (s->op == SQ_OP_SWING ? SQ_STALL_MA_WINCH : 0u));
-    if (s->op == SQ_OP_TORQUE || s->op == SQ_OP_SELECT) want = (uint16_t)(s->op == SQ_OP_SELECT ? SQ_STALL_MA_SEL : 0u);
+    uint16_t want = (uint16_t)(stall_ma(s));
+    if (s->op == SQ_OP_TORQUE || s->op == SQ_OP_SELECT) want = 0u;                    /* the selector is on the 6 V branch, a torque switch draws nothing */
     if (q->cur_mA[b] && (uint32_t)q->cur_mA[b] + want > (q->serial_only ? 1u : q->budget_mA)) continue;       /* does not fit now: wait for a member that is running on this board */
     if (q->serial_only && q->cur_mA[b] && want) continue;
     if (s->op == SQ_OP_TORQUE) { a->kind = SA_TORQUE; a->board = b; a->bus = bus; a->id = s->servo; a->on = s->pos != 0; a->pos = m; q->ms[m] = M_SENT; q->t0[m] = now; q->pend_valid[b] = true; q->pend_member[b] = m; return true; }
@@ -293,7 +299,7 @@ void seq_ack(seq_t *q, uint8_t board, uint8_t status, bool link_ok) {
   if (q->state != SQS_RUN) return;
   if (!link_ok) { fail(q, SQE_LINK, m); return; }
   if (status == RING_ST_OK) { const seq_step *s = step_of(q, m); q->ms[m] = (s->op == SQ_OP_TORQUE) ? M_GUARD : M_MOVE; if (s->op == SQ_OP_TORQUE) { q->t_done[m] = q->t0[m]; q->t_guard[m] = q->t0[m]; } return; }
-  if (status == RING_ST_BUSY) { if (++q->busy_retries[m] < 200u) { q->n_busy++; q->ms[m] = M_PEND; q->retry_at[m] = (uint32_t)(q->t0[m] + 20000u); const seq_step *s = step_of(q, m); const uint8_t b = board_of(s->arm); uint16_t w = (uint16_t)(stall_ma(s->servo) + (s->op == SQ_OP_SWING ? SQ_STALL_MA_WINCH : 0u)); if (q->cur_mA[b] >= w) q->cur_mA[b] = (uint16_t)(q->cur_mA[b] - w); return; } fail(q, SQE_TIMEOUT, m); return; }
+  if (status == RING_ST_BUSY) { if (++q->busy_retries[m] < 200u) { q->n_busy++; q->ms[m] = M_PEND; q->retry_at[m] = (uint32_t)(q->t0[m] + 20000u); const seq_step *s = step_of(q, m); const uint8_t b = board_of(s->arm); uint16_t w = (uint16_t)(stall_ma(s)); if (q->cur_mA[b] >= w) q->cur_mA[b] = (uint16_t)(q->cur_mA[b] - w); return; } fail(q, SQE_TIMEOUT, m); return; }
   if (status == RING_ST_SHED) { fail(q, SQE_SHED, m); return; }
   fail(q, SQE_REFUSED, m);
 }

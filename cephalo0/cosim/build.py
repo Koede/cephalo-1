@@ -5,10 +5,11 @@ Optional: python3 build.py --defs CX_SCS0009_RES=0 --tag repoRes   builds with a
 import os, subprocess, sys, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 def build(defs=(), tag="", patch=None):
-    root = os.path.join(HERE, "snap/firmware")
+    FW = os.path.join(os.path.dirname(HERE), "firmware")      # stage 7: the live firmware/ folder (stage 6 built from the frozen copy snap/firmware)
+    root = FW
     if patch:                                   # copy of the snapshot with a diff applied (the original firmware/ is never touched, and neither is snap/firmware)
         import shutil, tempfile
-        root = os.path.join(HERE, "build", "src_" + tag); shutil.rmtree(root, ignore_errors=True); shutil.copytree(os.path.join(HERE, "snap/firmware"), root)
+        root = os.path.join(HERE, "build", "src_" + tag); shutil.rmtree(root, ignore_errors=True); shutil.copytree(FW, root, ignore=shutil.ignore_patterns("build", "vendor", "tests", "figures", "python", "tools", "targets"))
         r = subprocess.run(["patch", "-p1", "-d", root, "-i", os.path.abspath(patch)], capture_output=True, text=True); print(r.stdout, r.stderr)
         if r.returncode: sys.exit(1)
     src = [f for f in sorted(glob.glob(os.path.join(root, "src/*.c"))) if not f.endswith("cx_api.c")]

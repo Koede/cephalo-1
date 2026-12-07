@@ -1,5 +1,6 @@
 #include <string.h>
 #include "cx/cx_rotor.h"
+#include "cx/seq_tables_gen.h"
 
 static const uint8_t EF_PIN[4] = { CXP_RO_EN_12A, CXP_RO_EN_12B, CXP_RO_EN_6A, CXP_RO_EN_6B };
 static const uint8_t EF_FLT[4] = { CXP_RO_FLT_12A, CXP_RO_FLT_12B, CXP_RO_FLT_6A, CXP_RO_FLT_6B };
@@ -15,13 +16,45 @@ void rotor_default_cfg(rotor_cfg *c, bool b) {
   c->addr = b ? RING_ADDR_ROTOR_B : RING_ADDR_ROTOR_A;
   c->vin_shed_x10mV = 2000; c->vin_resume_x10mV = 2200; c->resume_hold_us = 100000u; c->stagger_us = 50000u;
   c->budget_mA = ROTOR_BUDGET_MA; c->ring_hold_us = 500000u; c->ring_loss_us = 2000000u; c->efuse_fault_us = 2000u; c->big_move_min_us = 30000u; c->big_move_max_us = 3000000u;
-  c->flt_active_low = true; c->en_active_high = true; c->lock_active_high = true; c->vin_mV_per_lsb_x1000 = 8862;
+  c->flt_active_low = true; c->en_active_high = true; c->lock_active_high = false; c->pose_mode = true; c->vin_mV_per_lsb_x1000 = 8862;
+  /* pose windows [repo rev6/pose_table.json via body3/pose_sense.json]: home counts crank 2400 and winch 300 are [assumed] (SQ_HOME_*), the offsets are the table.  Windows round UP to whole counts.
+     B propeller winch window is NOT in the table (arm engineer: open).  [assumed] 60 counts (0.9 mm of cord) below and 260 above the table value 1528: the deploy payout goes 206 counts past it (cord slack) */
+  rotor_pose_cfg *q = &c->pose;
+  q->crank_stow = (pose_win){ SQ_HOME_CRANK, 12, 12 }; q->winch_stow = (pose_win){ SQ_HOME_WINCH, 12, 12 };
+  if (!b) {
+    q->hall_stow = q->hall_prop = 0x1; q->crank_prop = (pose_win){ SQ_HOME_CRANK - 888, 25, 25 }; q->crank_leg = (pose_win){ SQ_HOME_CRANK - 2000, 329, 329 };
+    q->winch_in_stow = false; q->winch_in_prop = false;
+  } else {
+    q->hall_stow = q->hall_prop = 0x7; q->crank_prop = (pose_win){ SQ_HOME_CRANK, 12, 12 }; q->crank_leg = (pose_win){ SQ_HOME_CRANK - 2054, 253, 253 };
+    q->winch_prop = (pose_win){ SQ_HOME_WINCH + 1528, 60, 260 }; q->winch_in_stow = true; q->winch_in_prop = true;
+    q->winch_stow = (pose_win){ SQ_HOME_WINCH, 12, 40 };           /* [assumed] the table gives no stowed winch window.  The sequence leaves 0.2 mm of cord slack = 13 counts at home, so +-12 (as the crank) would never set the stow bit: 12 below, 40 above (0.6 mm) */
+  }
+}
+static bool in_win(const pose_win *w, uint16_t v) { const int32_t d = (int32_t)v - (int32_t)w->c; return d >= -(int32_t)w->lo && d <= (int32_t)w->hi; }
+uint8_t rotor_pose_arm(const rotor_pose_cfg *pc, uint8_t hall3, bool crank_ok, uint16_t crank, bool winch_ok, uint16_t winch) {
+  uint8_t m = 0;
+  if (!crank_ok) return 0;                                     /* no servo reply (12 V off, bus fault): all three bits drop, the stand-up faults */
+  const bool w_ok_stow = !pc->winch_in_stow || (winch_ok && in_win(&pc->winch_stow, winch));
+  const bool w_ok_prop = !pc->winch_in_prop || (winch_ok && in_win(&pc->winch_prop, winch));
+  if ((hall3 & pc->hall_stow) == pc->hall_stow && in_win(&pc->crank_stow, crank) && w_ok_stow) m |= 1u;
+  if ((hall3 & pc->hall_prop) == pc->hall_prop && in_win(&pc->crank_prop, crank) && w_ok_prop) m |= 2u;
+  if (in_win(&pc->crank_leg, crank)) m |= 4u;                  /* no bolt in the leg pose: the toggle holds it, a wide window near dead centre */
+  return m;
 }
 
-static uint16_t stall_mA(const rotor_t *r, uint8_t s) { return (uint16_t)(ft_model((ft_model_t)r->cfg.servo[s].model)->stall_current_a * 1000.0f + 0.5f); }
+/* current at a torque limit of tq permille of the stall torque: I = I_noload + (I_stall - I_noload) x tq / 1000 [board engineer D5, hw_interface_power_v3.json]; tq 0 or 1000: the stall current */
+static uint16_t limit_mA(const rotor_t *r, uint8_t s, uint16_t tq) {
+  const ft_model_info *m = ft_model((ft_model_t)r->cfg.servo[s].model); const float i0 = m->noload_current_a * 1000.0f, is = m->stall_current_a * 1000.0f;
+  const float f = (tq == 0u || tq >= 1000u) ? 1.0f : (float)tq / 1000.0f; return (uint16_t)(i0 + (is - i0) * f + 0.5f);
+}
+static bool on_12v(const rotor_t *r, uint8_t s) { return (r->cfg.servo[s].efuse & EF_12V_MASK) != 0; }
 static int8_t find_servo(const rotor_t *r, uint8_t bus, uint8_t id) {
   for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].bus == bus && r->cfg.servo[i].id == id) return (int8_t)i;
   return -1;
+}
+static void pos_push(rotor_t *r, uint8_t s) {
+  uint16_t *h = r->pos_hist[s]; h[2] = h[1]; h[1] = h[0]; h[0] = (uint16_t)r->st[s].pos; if (r->pos_n[s] < 3u) r->pos_n[s]++;
+  r->pos_f[s] = (uint16_t)(((uint32_t)h[0] + (r->pos_n[s] > 1u ? h[1] : h[0]) + (r->pos_n[s] > 2u ? h[2] : h[0])) / 3u);
 }
 static void ef_apply(rotor_t *r) {
   uint8_t eff = (uint8_t)(r->ef_req & ~r->ef_fault & 0x0Fu);
@@ -31,7 +64,7 @@ static void ef_apply(rotor_t *r) {
 }
 static void budget_sum(rotor_t *r) {
   uint16_t sum = 0; uint8_t mask = 0;
-  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->move_mA[i]) { sum = (uint16_t)(sum + r->move_mA[i]); mask = (uint8_t)(mask | (1u << i)); }
+  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->move_mA[i]) { if (on_12v(r, i)) sum = (uint16_t)(sum + r->move_mA[i]); mask = (uint8_t)(mask | (1u << i)); }   /* 6 V servos are moving but do not count in the 12 V budget */
   r->move_mA_sum = sum; r->move_mask = mask; if (sum > r->move_mA_peak) r->move_mA_peak = sum;
 }
 static void move_release(rotor_t *r, uint8_t s) { r->move_mA[s] = 0; budget_sum(r); }
@@ -40,7 +73,7 @@ static void shed_now(rotor_t *r) {
   if (!r->shed) { r->shed = true; r->shed_events++; r->shed_since_us = hal_time_us(&r->hal); r->stagger_idx = 0; r->vin_ok_timing = false; r->flags |= ROTOR_FL_SHED; }
   ef_apply(r);                                   /* the pins go low in this call: this is the fast path */
   move_release_fuse(r, EF_12V_MASK);
-  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].efuse & EF_12V_MASK) { r->pend[i] = 0; r->st_valid[i] = false; }
+  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (r->cfg.servo[i].efuse & EF_12V_MASK) { r->pend[i] = 0; r->st_valid[i] = false; r->pos_n[i] = 0; }
 }
 
 uint8_t rotor_status_block(const rotor_t *r, uint8_t *o) {
@@ -69,9 +102,11 @@ static uint8_t servo_move(rotor_t *r, const uint8_t *a, uint8_t n) {
   if (tq > 1000u) return RING_ST_BAD_ARG;
   if (r->cfg.servo[s].efuse & r->ef_eff) { /* powered */ } else return (r->shed && (r->cfg.servo[s].efuse & EF_12V_MASK)) ? RING_ST_SHED : RING_ST_BAD_ARG;   /* unpowered servo */
   const uint32_t now = hal_time_us(&r->hal);
-  const uint32_t budget = r->cfg.budget_mA ? r->cfg.budget_mA : ROTOR_BUDGET_MA; const uint16_t mine = stall_mA(r, (uint8_t)s);
-  uint32_t others = 0; for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (i != (uint8_t)s) others += r->move_mA[i];
-  if (others && others + mine > budget) { r->move_denied++; return RING_ST_BUSY; }              /* over the budget (a single servo is always allowed) */
+  const uint32_t budget = r->cfg.budget_mA ? r->cfg.budget_mA : ROTOR_BUDGET_MA;
+  const uint16_t tq_eff = tq ? tq : (r->torque_limit[s] ? r->torque_limit[s] : 1000u);      /* the limit this move runs with: the one sent now, else the one written last, else none (stall) */
+  const uint16_t mine = limit_mA(r, (uint8_t)s, tq_eff);
+  uint32_t others = 0; for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (i != (uint8_t)s && on_12v(r, i)) others += r->move_mA[i];
+  if (on_12v(r, (uint8_t)s) && others && others + mine > budget) { r->move_denied++; return RING_ST_BUSY; }              /* over the budget (a single servo is always allowed) */              /* over the budget (a single servo is always allowed) */
   /* time the move: distance / speed, bounded.  speed is in counts per second [recall: Feetech speed unit is steps/s], 0 means the servo's maximum */
   const int32_t dist = (int32_t)pos - (int32_t)(r->st_valid[s] ? r->st[s].pos : r->goal[s]);
   const uint32_t d = (uint32_t)(dist < 0 ? -dist : dist);
@@ -213,20 +248,34 @@ static void queue_write_packet(rotor_t *r, uint8_t s, uint8_t b) {
 }
 void rotor_task_slow(void *ctx) {
   rotor_t *r = (rotor_t *)ctx; const rotor_cfg *c = &r->cfg; const uint32_t now = hal_time_us(&r->hal);
-  /* lock inputs: 5 equal samples at 1 kHz change the debounced state */
+  /* Hall inputs (active low unless lock_active_high), then the pose bits, then 5 equal samples at 1 kHz change a debounced bit */
+  uint8_t hall = 0;
+  for (uint8_t i = 0; i < ROTOR_NLOCK; ++i) { const bool lv = hal_gpio_read(&r->hal, LOCK_PIN[i]); if (c->lock_active_high ? lv : !lv) hall = (uint8_t)(hall | (1u << i)); }
+  r->hall_raw = hall;
+  uint8_t want = hall;
+  if (c->pose_mode) {
+    want = 0;
+    for (uint8_t p = 0; p < 2; ++p) {
+      const uint8_t sw = (uint8_t)(3u * p), sc = (uint8_t)(3u * p + 1u);       /* winch id 1, crank id 2 of the bus of the arm slot */
+      const uint8_t m = rotor_pose_arm(&c->pose, (uint8_t)(((uint32_t)hall >> (3u * p)) & 7u), r->st_valid[sc] && r->pos_n[sc] >= 3u, r->pos_f[sc], r->st_valid[sw] && r->pos_n[sw] >= 3u, r->pos_f[sw]);
+      want = (uint8_t)(want | (m << (3u * p)));
+    }
+  }
   for (uint8_t i = 0; i < ROTOR_NLOCK; ++i) {
-    const bool lv = hal_gpio_read(&r->hal, LOCK_PIN[i]); const bool locked = c->lock_active_high ? lv : !lv; const bool cur = ((uint32_t)r->lock_db >> i) & 1u;
+    const bool locked = ((uint32_t)want >> i) & 1u; const bool cur = ((uint32_t)r->lock_db >> i) & 1u;
     if (locked == cur) r->lock_cnt[i] = 0;
     else if (++r->lock_cnt[i] >= 5u) { r->lock_cnt[i] = 0; r->lock_db = (uint8_t)(r->lock_db ^ (1u << i)); }
   }
+  /* a servo without 12 V / 6 V power cannot report: its cached state is not valid (stage 7: the pose bits must drop when a fuse is off, not keep the last position) */
+  for (uint8_t i = 0; i < ROTOR_NSERVO; ++i) if (!(r->ef_eff & c->servo[i].efuse)) { r->st_valid[i] = false; r->pos_n[i] = 0; }
   /* servo buses */
   for (uint8_t b = 0; b < 2; ++b) {
     ft_bus *bus = &r->bus[b];
     if (!ft_bus_idle(bus)) continue;
     if (r->bus_cur_kind[b] == K_POLL && r->bus_cur[b] >= 0) {                   /* finish a poll */
       const int8_t s = r->bus_cur[b];
-      if (bus->reply_ready && bus->reply.nparam >= 8 && ft_decode_state((ft_model_t)c->servo[s].model, bus->reply.params, bus->reply.nparam, &r->st[s])) { r->st_valid[s] = true; r->flags = (uint8_t)(r->flags & ~(b ? ROTOR_FL_BUSB_ERR : ROTOR_FL_BUSA_ERR)); }
-      else if (bus->timed_out) { r->st_valid[s] = false; if (r->ef_eff & c->servo[s].efuse) r->flags = (uint8_t)(r->flags | (b ? ROTOR_FL_BUSB_ERR : ROTOR_FL_BUSA_ERR)); }
+      if (bus->reply_ready && bus->reply.nparam >= 8 && ft_decode_state((ft_model_t)c->servo[s].model, bus->reply.params, bus->reply.nparam, &r->st[s])) { r->st_valid[s] = true; pos_push(r, (uint8_t)s); r->flags = (uint8_t)(r->flags & ~(b ? ROTOR_FL_BUSB_ERR : ROTOR_FL_BUSA_ERR)); }
+      else if (bus->timed_out) { r->st_valid[s] = false; r->pos_n[s] = 0; if (r->ef_eff & c->servo[s].efuse) r->flags = (uint8_t)(r->flags | (b ? ROTOR_FL_BUSB_ERR : ROTOR_FL_BUSA_ERR)); }
       r->bus_cur_kind[b] = K_NONE; r->bus_cur[b] = -1;
     } else { r->bus_cur_kind[b] = K_NONE; r->bus_cur[b] = -1; }
     /* pending writes first (powered servos only), then the round-robin poll */

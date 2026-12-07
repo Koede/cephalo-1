@@ -29,12 +29,11 @@ CR = [("C2-1", "FSM reaches LEGS within 40 s, no fault", 0), ("C2-2", "belly lif
 REF = dict(lift=45.3, feet=[24.6, 1.1, 24.7, 1.2], crank=3.70)
 STALL_CRANK = 4.90; STALL_WINCH = 2.94 / 0.010; WEIGHT = 5.26 * 9.81
 
-def main(tag="C2_standup", leg_tol=None, mu=0.6):
+def main(tag="C2_standup", mu=0.6):
     S = Scn(tag, "stand-up and sit-down by the firmware sequencer", CR)
     w = world.World(aero=False, extra_mass_kg=0.25, mu=mu, record_every_us=10000)
-    if leg_tol: w.LEG_TOL_DEG = leg_tol
     w.add_arm_extras(); w.add_contact_extras()
-    S.data["mass_kg"] = w.mass; S.data["leg_tol_deg"] = w.LEG_TOL_DEG
+    S.data["mass_kg"] = w.mass
     w.run(1.5); w.operator("CMD_ARM"); w.run(0.5)
     z0 = w.truth()["pos"][2] * 1e3 - 150.0; i0 = len(w.rec); t_cmd = w.t_us * 1e-6
     w.operator("CMD_LEGS")

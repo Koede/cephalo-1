@@ -2,9 +2,9 @@
 #include "cx/cx_feetech.h"
 
 static const ft_model_info MODELS[FT_MODEL_COUNT] = {
-  { "STS3215", false, 4096, 2.7f, true, 12.0f },
-  { "STS3250", false, 4096, 4.2f, true, 12.0f },
-  { "SCS0009", true, CX_SCS0009_RES == CX_SCS0009_RES_WEB ? 1024 : 4096, 0.9f, false, 6.0f },
+  { "STS3215", false, 4096, 2.7f, 0.24f, true, 12.0f },
+  { "STS3250", false, 4096, 4.2f, 0.30f, true, 12.0f },
+  { "SCS0009", true, CX_SCS0009_RES == CX_SCS0009_RES_WEB ? 1024 : 4096, 0.9f, 0.10f, false, 6.0f },
 };
 const ft_model_info *ft_model(ft_model_t m) { return &MODELS[(unsigned)m < FT_MODEL_COUNT ? (unsigned)m : 0u]; }
 

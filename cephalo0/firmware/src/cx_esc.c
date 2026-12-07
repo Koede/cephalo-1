@@ -10,6 +10,7 @@
 
 void esc_default_cfg(esc_cfg *c, bool rotor_b) {
   memset(c, 0, sizeof *c);
+  c->winding_ntc = true;                                                  /* stage 7 (D13): PB14 = ADC1_IN5, net NTC_W, divider R40 10k / NTC / R41 1k / C39 100n, accepted by the board engineer [hw_interface_power_v3.json answers D1] */
   c->r = 0.0425f; c->l = 60e-6f; c->ke_mech = 0.0525f; c->pole_pairs = 14.0f; c->i_bw_hz = 500.0f;
   c->inertia = rotor_b ? 0.02425f : 0.02779f; c->speed_bw_hz = 6.0f;     /* [repo power JSON speed_loop_bandwidth_Hz 6.0] */
   c->i_max = 45.0f; c->i_break_sw = 55.0f; c->tq_pos_max = 3.6f; c->tq_neg_max = 3.0f; c->m_max = 0.96f;

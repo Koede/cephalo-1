@@ -10,6 +10,7 @@ typedef struct {
   uint16_t ccr_pend[3]; bool en_pend; bool locked; double th_m_acc;
   float t_fet_c, t_wind_c; bool index_pending; float vbus_ripple;
   float last_iq_peak, max_iq;
+  float enc_zero_err;                                   /* stage 7 (D16): the encoder reads th_e + enc_zero_err: the d axis of the rotor is not where the encoder zero is (rad, electrical) */
 } mplant;
 static inline void mplant_init(mplant *m, const esc_cfg *c, float vbus) {
   memset(m, 0, sizeof *m); m->r = c->r; m->l = c->l; m->lambda = c->ke_mech / c->pole_pairs; m->pp = c->pole_pairs; m->j = c->inertia;
@@ -24,7 +25,7 @@ static inline void mplant_sample(mplant *m, esc_t *e) {
   cx_esc_raw *r = &e->hal.esc;
   r->ia = code_from_current(ia); r->ib = code_from_current(ib); r->ic = code_from_current(ic);
   r->vbus = (uint16_t)(m->vbus / 0.0088623046875f + 0.5f);
-  float t = fmodf(m->th_e, 6.2831853f); if (t < 0) t += 6.2831853f;
+  float t = fmodf(m->th_e + m->enc_zero_err, 6.2831853f); if (t < 0) t += 6.2831853f;
   r->angle14 = (uint16_t)((uint32_t)(t / 6.2831853f * 16384.0f) & 0x3FFFu); r->enc_error = false;
   if (m->index_pending) { r->index_edge = true; m->index_pending = false; }
   e->hal.adc[CXP_ESC_ADC_NTC] = code_from_temp(m->t_fet_c, 3380.0f);

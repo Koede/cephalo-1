@@ -71,8 +71,9 @@ static void test_range_and_flow(void) {
   srig g; rig(&g, true, true, true); pump(&g, 100000);
   CHECK((g.rx.last.valid & SENS_V_RANGE) && g.rx.last.range > 0.0f);
   CHECK_NEAR(g.rx.last.range, 1.0f, 0.01f);                                   /* level: no tilt correction */
-  /* tilt of the sensor axis by 30 deg: the accelerometer reads gravity along a tilted axis, the height is range x cos */
-  g.s.hal.imu_acc[0] = 9.80665f * 0.5f; g.s.hal.imu_acc[2] = 9.80665f * 0.8660254f; pump(&g, 100000); CHECK_NEAR(g.rx.last.range, 0.866f, 0.01f);
+  /* stage 7 (CHANGED TEST, cosim D6): the board sends the SLANT range.  The old test tilted the accelerometer vector and expected range x cos; in propeller flight the accelerometer reads thrust along the body axis
+     at any tilt, so that correction was 1 whatever the attitude.  The flight board applies its own attitude estimate (test_ctrl: ctrl_tilt_cos). */
+  g.s.hal.imu_acc[0] = 9.80665f * 0.5f; g.s.hal.imu_acc[2] = 9.80665f * 0.8660254f; pump(&g, 100000); CHECK_NEAR(g.rx.last.range, 1.0f, 0.01f);
   g.s.hal.imu_acc[0] = 0.0f; g.s.hal.imu_acc[2] = 9.80665f;
   /* range out of the window or a bad status invalidates the bit and the flow velocity that needs the height */
   g.s.hal.tof_range_mm = 6000; pump(&g, 100000); CHECK(!(g.rx.last.valid & SENS_V_RANGE) && !(g.rx.last.valid & SENS_V_FLOW)); g.s.hal.tof_range_mm = 1000;
@@ -83,6 +84,17 @@ static void test_range_and_flow(void) {
   CHECK((g.rx.last.valid & SENS_V_FLOW)); CHECK_NEAR(g.rx.last.flow[0], v_exp_x, 0.6f); CHECK_NEAR(g.rx.last.flow[1], v_exp_y, 0.3f);
   /* low surface quality invalidates the velocity */
   g.s.hal.flow_squal = 5; g.s.hal.flow_dx = 10; pump(&g, 40000); CHECK(!(g.rx.last.valid & SENS_V_FLOW)); g.s.hal.flow_squal = 80;
+  /* stage 7 (D8): window of the last N reads.  A steady 0.25 counts per read (one count every fourth read, 0.26 m/s at 1 m) is a pulse train of 0 and 1.05 m/s for a one-read window and a steady value for N = 4. */
+  { float vmin1 = 1e9f, vmax1 = -1e9f, vmin4 = 1e9f, vmax4 = -1e9f;
+    for (int pass = 0; pass < 2; ++pass) {
+      srig q; rig(&q, true, true, true); q.s.cfg.flow_window_n = pass ? 4 : 1; q.s.win_n = 0; pump(&q, 100000);
+      for (int k = 0; k < 40; ++k) {
+        q.s.hal.flow_dx = (k % 4 == 0) ? 1 : 0; pump(&q, 20000);
+        if (k > 8) { const float v = q.rx.last.flow[0]; if (pass == 0) { if (v < vmin1) vmin1 = v; if (v > vmax1) vmax1 = v; } else { if (v < vmin4) vmin4 = v; if (v > vmax4) vmax4 = v; } }
+      }
+    }
+    cxt_puts("  flow window: one-read window spans "); cxt_putf(vmin1); cxt_puts(" to "); cxt_putf(vmax1); cxt_puts(" m/s, four-read window "); cxt_putf(vmin4); cxt_puts(" to "); cxt_putf(vmax4); cxt_puts(" m/s\n");
+    CHECK(vmax1 - vmin1 > 0.8f); CHECK(vmax4 - vmin4 < 0.4f * (vmax1 - vmin1) + 0.01f); CHECK_NEAR(0.5f * (vmax4 + vmin4), 0.25f * 0.0209f / 0.02f, 0.2f); }
 }
 static void test_physics(void) {
   sb_cfg c; sb_default_cfg(&c); float v[2], counts[2] = { 0, 0 }, g[3] = { 0.0f, 0.3f, 0.0f };

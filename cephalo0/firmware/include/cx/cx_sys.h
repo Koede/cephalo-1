@@ -44,5 +44,5 @@ bool cfg_load(hal_t *h, cx_cfg *c);                             /* false: defaul
 bool cfg_save(hal_t *h, cx_cfg *c);
 
 /* self test bits */
-enum { ST_IMU = 1, ST_BARO = 2, ST_BMS = 4, ST_VBUS = 8, ST_CFG = 16, ST_ESC_A = 32, ST_ESC_B = 64, ST_ROT_A = 128, ST_ROT_B = 256, ST_SENSOR = 512, ST_FSM_TABLE = 1024, ST_FLASH = 2048 };
+enum { ST_IMU = 1, ST_BARO = 2, ST_BMS = 4, ST_VBUS = 8, ST_CFG = 16, ST_ESC_A = 32, ST_ESC_B = 64, ST_ROT_A = 128, ST_ROT_B = 256, ST_SENSOR = 512, ST_FSM_TABLE = 1024, ST_FLASH = 2048, ST_FLOW_HW = 4096, ST_TOF_HW = 8192 };      /* ST_FLOW_HW, ST_TOF_HW (stage 7, D9): the sensor board reports its flow sensor and ranger present; they do not stop arming (ball mode needs neither), they stop take-off */
 #define ST_REQUIRED (ST_IMU | ST_BMS | ST_VBUS | ST_ESC_A | ST_ESC_B | ST_ROT_A | ST_ROT_B | ST_FSM_TABLE | ST_FLASH)   /* baro, sensor board and a bad cfg do not stop arming */

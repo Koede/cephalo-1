@@ -90,6 +90,7 @@ static void test_guards_and_walk(void) {
   CHECK(fsm_feed(&f, E_STEP_DONE, &g, 6) == S_PROP_READY);
   g.pack_v = 29.0f; CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 7) == S_PROP_READY && f.last_guard == GR_BATT_LOW);   /* 29 V is enough to deploy (28) and not enough to take off (30) */
   g.pack_v = 33.0f; g.esc_stopped[0] = false; CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 7) == S_PROP_READY && f.last_guard == GR_NOT_STOPPED); g.esc_stopped[0] = true;
+  g.sensors_hw_bad = true; CHECK(fsm_feed(&f, E_CMD_TAKEOFF, &g, 7) == S_PROP_READY && f.last_guard == GR_SENSORS); g.sensors_hw_bad = false;      /* stage 7 (D9): the sensor board says its flow sensor or ranger is missing: no take-off */
   {                                                                      /* firmware 0.2: the deploy sequence leaves the rotors at 200 rpm; take-off and stow accept 'stopped OR at deploy speed' */
     fsm_t f2 = f; fsm_guard_in g2 = g; g2.esc_stopped[0] = g2.esc_stopped[1] = false;
     CHECK(fsm_feed(&f2, E_CMD_TAKEOFF, &g2, 7) == S_PROP_READY && f2.last_guard == GR_NOT_STOPPED);                       /* turning at some other speed: refused */

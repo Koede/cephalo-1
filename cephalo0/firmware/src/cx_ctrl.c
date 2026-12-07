@@ -3,8 +3,9 @@
 #include <string.h>
 
 const ctrl_gain_row CTRL_GAINS[CTRL_GAINS_COUNT] = {
-  { "ref", 0.25f, 0.10f },            /* flight2/controller.py GAINS: kith 0.25 N m/(rad s), kiv 0.1 1/s^2 */
-  { "integ", 0.50f, 0.20f },          /* S4 gain sweep out/S4_cg_gain_sweep.json: 2 mm CG error 1.03 / 0.47 m rms -> 0.59 / 0.36 m rms; not run through take-off, tap, draught, landing */
+  { "v2", 0.25f, 0.10f, 0.06f },      /* the stage 5 / controller v2 values [repo physics/archive_stage5/flight2]: kith 0.25 N m/(rad s), kiv 0.1 1/s2, integrator clamp 0.06 N m */
+  { "v3", 0.50f, 0.20f, 0.23f },      /* controller v3 as delivered (physics set cmdnom, physics/flight2/controller.py GAINS): clamp 0.23 N m = CG_MAX x M x g */
+  { "mid", 0.35f, 0.14f, 0.23f },     /* physics A5.1: 10 of 11 written checks (v3 row 9 of 11, v2 row 9 of 11), the 3 mm CG case passes with 1.8 deg to spare */
 };
 
 void ctrl_params_set_masses(ctrl_params *p, float m_total, float m_slide_x, float m_slide_y) {
@@ -17,12 +18,14 @@ void ctrl_params_ref(ctrl_params *p) {
   /* [repo body2/body_spec.json steering x_slides_mass_g 695.2, y_slides_mass_g 605.7; flight2/identified.json stageX/Y_mass_kg 0.69519 / 0.60569; mass 5.26 kg].
      The reference file rounds the quotients to 0.13217 and 0.11515; the quotient of the masses is used here and tests/test_ctrl.c checks the difference. */
   ctrl_params_set_masses(p, 5.26f, 0.69519f, 0.60569f);
-  p->om_a0 = 170.18f; p->om_b0 = 196.63f; p->om_max = 215.0f; p->om_min = 0.0f;
-  p->mix01 = -10.3745f; p->mix11 = 17.4483f;
+  /* v3 [repo physics/flight2/controller.py, flight_params.json v3, rev 6 CAD blade frames, 16.0 deg]: hover speeds 1744.2 / 2045.4 rpm, clamp 245 rad/s (2340 rpm), yaw column of the inverse Jacobian */
+  p->om_a0 = 182.648f; p->om_b0 = 214.191f; p->om_max = 245.0f; p->om_min = 0.0f;
+  p->mix01 = -11.0334f; p->mix11 = 18.7356f;
+  p->kgyro = 1.0f; p->hz0 = -0.1163f; p->i_a_mast = 0.027752f; p->i_b_mast = 0.024210f; p->kgyro_cmd = 1;
   p->obs_l[0] = 11.3399f; p->obs_l[1] = 18.2824f; p->obs_l[2] = -22.5466f; p->kd = 0.109f; p->obs_z_l[0] = 6.0f; p->obs_z_l[1] = 9.0f;
-  p->kp_pos = 0.4f; p->v_pos_max = 0.4f; p->kv = 0.4f; p->kiv = CTRL_GAINS[CTRL_GAINS_REF].kiv;
+  p->kp_pos = 0.4f; p->v_pos_max = 0.4f; p->kv = 0.4f; p->kiv = CTRL_GAINS[CTRL_GAINS_INTEG].kiv;
   p->tilt_max = 6.0f * (CX_PI_F / 180.0f); p->iv_max = 3.0f * (CX_PI_F / 180.0f);
-  p->kth = 0.8f; p->kith = CTRL_GAINS[CTRL_GAINS_REF].kith; p->tilt_int_fast = 1.06f; p->kq = 0.12f; p->int_th_max = 0.06f;
+  p->kth = 0.8f; p->kith = CTRL_GAINS[CTRL_GAINS_INTEG].kith; p->tilt_int_fast = 1.06f; p->kq = 0.12f; p->int_th_max = CTRL_GAINS[CTRL_GAINS_INTEG].int_th_max;
   p->kz = 1.8f; p->kvz = 2.6f; p->kiz = 1.2f; p->az_max = 3.0f; p->iz_max = 0.30f * 9.81f; p->vz_max = 1.0f;
   p->kpsi = 1.0f; p->r_max = 1.0f; p->kr = 0.05f; p->kir = 0.10f; p->nz_max = 0.50f; p->int_r_max = 0.14f;
   p->cal_t = 1.0f; p->t_spool = 7.0f; p->sc_spool = 0.88f; p->sc_start = 0.12f; p->lift_rate = 0.02f; p->lift_detect = 0.03f; p->z_ramp = 0.25f; p->land_rate = 0.30f;
@@ -31,17 +34,24 @@ void ctrl_params_ref(ctrl_params *p) {
 }
 void ctrl_params_set(ctrl_params *p, int row) {
   ctrl_params_ref(p);
-  if (row < 0 || row >= CTRL_GAINS_COUNT) row = CTRL_GAINS_REF;
-  p->kith = CTRL_GAINS[row].kith; p->kiv = CTRL_GAINS[row].kiv;
+  if (row < 0 || row >= CTRL_GAINS_COUNT) row = CTRL_GAINS_MID;
+  p->kith = CTRL_GAINS[row].kith; p->kiv = CTRL_GAINS[row].kiv; p->int_th_max = CTRL_GAINS[row].int_th_max;
 }
-void ctrl_params_flight(ctrl_params *p) { ctrl_params_set(p, CTRL_GAINS_REF); }
+void ctrl_params_flight(ctrl_params *p) { ctrl_params_set(p, CTRL_GAINS_MID); }
 
 static float floorf_i(float x) { const int32_t i = (int32_t)x; return (float)(((float)i > x) ? i - 1 : i); }
+
+/* The in-line average in the spool is taken while the rotors speed up and the body still yaws (S4: up to 0.9 rad/s; the stage 7 hover run measured a mean of 0.49 rad/s).  A gyro zero-rate offset of a
+   consumer MEMS part is below 0.05 rad/s (3 deg/s) [assumed, ICM-42688 class: +-0.5 deg/s initial; the plant carries 0.006 / -0.008 / 0.004 rad/s], so a larger average is motion, not bias, and is not used (0).
+   With the wrong bias the yaw loop holds r - bias = 0, that is a steady spin of the body at the bias error, and the horizontal loop does not hold.  physics/flight2/controller.py has the same rule. */
+#define CTRL_CAL_BIAS_MAX 0.05f
+static float bias_ok(float b) { return (b > CTRL_CAL_BIAS_MAX || b < -CTRL_CAL_BIAS_MAX) ? 0.0f : b; }
 
 void ctrl_calibrate(ctrl_state *s, const float gm[3], const float am[3], float g) {
   s->b[0] = gm[1]; s->b[1] = -gm[0]; s->gyro_bias_r = gm[2];
   s->th[0] = -am[0] / g; s->th[1] = -am[1] / g; s->cal_done = 1;
 }
+float ctrl_tilt_cos(const ctrl_state *s) { return cx_clampf(1.0f - 0.5f * (s->th[0] * s->th[0] + s->th[1] * s->th[1]), 0.5f, 1.0f); }
 void ctrl_set_trim(ctrl_state *s, float tx, float ty) { s->trim[0] = tx; s->trim[1] = ty; }
 void ctrl_stage_angles(const ctrl_params *p, float cg_x, float cg_y, float *ax, float *ay) {
   const float r2 = 1.41421356f;
@@ -67,7 +77,7 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
     s->cal_a[0] += in->accel[0]; s->cal_a[1] += in->accel[1];
     if (s->t_mode + dt >= p->cal_t - 0.25f * dt) {
       const float n = (float)s->cal_n;
-      s->b[0] = s->cal_g[1] / n; s->b[1] = -s->cal_g[0] / n; s->gyro_bias_r = s->cal_g[2] / n;
+      s->b[0] = bias_ok(s->cal_g[1] / n); s->b[1] = bias_ok(-s->cal_g[0] / n); s->gyro_bias_r = bias_ok(s->cal_g[2] / n);   /* stage 7: an in-line average is only a bias if it is a plausible one, see bias_ok */
       s->th[0] = -s->cal_a[0] / n / G; s->th[1] = -(s->cal_a[1] / n) / G;
     }
   }
@@ -106,7 +116,11 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
       th_cmd = cx_clampf(p->kv * ev / G + s->iv[i], -p->tilt_max, p->tilt_max);
     } else { th_cmd = 0.0f; s->iv[i] = 0.0f; }
     const float eth = th_cmd - s->th[i];
-    const float n_cmd = p->kth * eth + s->ith[i] - p->kq * rates[i];
+    float n_cmd = p->kth * eth + s->ith[i] - p->kq * rates[i];
+    if (p->kgyro != 0.0f) {                  /* v3 gyroscopic cross-feed: the net spin momentum Hz of the two rotors couples pitch and roll (physics A1).  Hz from the speeds commanded in the previous tick (kgyro_cmd 1) or hz0 x collective */
+      const float hz = p->kgyro_cmd ? (p->i_a_mast * s->om_prev[0] - p->i_b_mast * s->om_prev[1]) : p->hz0 * s->sc_prev;
+      n_cmd += p->kgyro * (i == 0 ? hz * (rates[1] - s->b[1]) : -hz * (rates[0] - s->b[0]));
+    }
     /* CG shift (m) that gives that gravity moment: the thrust line is fixed to the body, torque = weight x shift.  trim: learned static CG compensation (0 unless enabled) */
     const float d = n_cmd / (p->m_total * G) + s->trim[i];
     const float d_sat = cx_clampf(d, -p->cg_max, p->cg_max);
@@ -134,7 +148,7 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
   float sc = 0.0f, a_cmd = 0.0f;
   if (s->mode == CTRL_SPOOL) {
     sc = p->sc_start + (p->sc_spool - p->sc_start) * cx_clampf((s->t_mode - p->cal_t) / p->t_spool, 0.0f, 1.0f);
-    if (s->t_mode >= p->cal_t + p->t_spool - 0.25f * dt) { s->mode = CTRL_LIFT; s->t_mode = 0.0f; s->n_mode = 0; s->sc = p->sc_spool; }
+    if (s->t_mode >= p->cal_t + p->t_spool - 0.25f * dt) { s->mode = CTRL_LIFT; s->t_mode = 0.0f; s->n_mode = 0; s->sc = p->sc_spool; s->psi = 0.0f; }   /* stage 7 (D7): the heading reference is the heading at the end of the spool-up.  The body yaws by up to 170 deg while the rotors spin up (reaction of the speed ramps, no yaw authority at low speed); a reference taken at the start would be a 170 deg turn at hover start */
     a_cmd = 0.0f;
   } else if (s->mode == CTRL_LIFT) {
     s->sc += p->lift_rate * dt;
@@ -171,8 +185,10 @@ void ctrl_update(const ctrl_params *p, ctrl_state *s, const ctrl_in *in, ctrl_ou
   if (s->mode == CTRL_LANDED) { n_z = 0.0f; s->ir = 0.0f; }
   /* 5. mixer */
   const float dA = p->mix01 * n_z, dB = p->mix11 * n_z;
+  s->sc_prev = sc;
   out->om_a = cx_clampf(p->om_a0 * sc + dA, p->om_min, p->om_max);
   out->om_b = cx_clampf(p->om_b0 * sc + dB, p->om_min, p->om_max);
+  s->om_prev[0] = out->om_a; s->om_prev[1] = out->om_b;
   out->d_x = d_out[0]; out->d_y = d_out[1];
   out->diag[0] = s->th[0]; out->diag[1] = s->th[1]; out->diag[2] = s->v[0]; out->diag[3] = s->v[1];
   out->diag[4] = s->z; out->diag[5] = s->vz; out->diag[6] = a_cmd; out->diag[7] = n_z;

@@ -100,6 +100,7 @@ uint8_t fsm_guard(const fsm_guard_in *g, fsm_state s, fsm_event e) {
       if (!g->esc_link[0] || !g->esc_link[1] || !g->ring_link[0] || !g->ring_link[1]) return GR_LINK;
       if (g->pack_v < g->batt_takeoff_min_v) return GR_BATT_LOW;    /* the landing threshold is about 27 V (BMS trip kills the ESC logic in 3.2 ms): do not start without the energy for a flight */
       if (g->tilt_deg > g->tilt_max_deg) return GR_TILT;
+      if (g->sensors_hw_bad) return GR_SENSORS;                      /* stage 7 (D9): the sensor board reports the flow sensor or the ranger missing: take-off would end in RANGE_LOSS after 10 s of climb (P3) */
       if (!g->locks_ok_for_target) return GR_LOCK;
       if (!(g->esc_stopped[0] || g->esc_at_deploy_speed[0]) || !(g->esc_stopped[1] || g->esc_at_deploy_speed[1])) return GR_NOT_STOPPED;   /* stopped, or at the 200 rpm the deploy sequence leaves them at (the controller starts there) */
       return GR_OK;

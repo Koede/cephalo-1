@@ -21,7 +21,7 @@ enum { CX_SPI_FC_IMU1 = 0, CX_SPI_ESC_ENC = 0, CX_SPI_SB_IMU2 = 0, CX_SPI_SB_FLO
 enum { CX_I2C_FC_BARO = 0, CX_I2C_FC_BMS = 1, CX_I2C_SB_TOF = 0 };
 enum { CX_UART_SB_LINK = 0 };
 enum { CX_CAP_FC_IMU1_INT = 0, CX_CAP_FC_ROT_IDX_A = 1, CX_CAP_FC_ROT_IDX_B = 2 };
-/* the winding NTC has no pin in hw_interface.json (finding, see the note): a virtual ADC channel is used until the board assigns a pin */
+/* the winding NTC: virtual channel number of the HAL.  Stage 7 (D13): the board engineer assigned PB14 = ADC1_IN5 (net NTC_W, hw_interface_power_v3.json answers D1, accepted as requested); hal_stm32.c maps the channel to it */
 #define CX_ADC_ESC_NTC_WINDING 90
 
 #define CX_UART_DE_SOFT 1u      /* driver enable is a GPIO the firmware must set with hal_uart_set_dir (RS-485 rings, servo buses) */

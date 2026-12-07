@@ -1,5 +1,6 @@
 #include <string.h>
 #include "cx/cx_sys.h"
+#include "cx/cx_ctrl.h"
 #include "cx/cx_crc.h"
 
 void log_init(cx_log *l) { memset(l, 0, sizeof *l); l->flash_page = CX_LOG_PAGE; }
@@ -29,9 +30,9 @@ void cfg_defaults(cx_cfg *c) {
   memset(c, 0, sizeof *c);
   c->magic = CX_CFG_MAGIC; c->version = CX_CFG_VERSION; c->size = sizeof *c;
   c->batt_warn_v = 30.0f; c->batt_crit_v = 27.5f;               /* land by about 27 V: the BMS trip (about 24 V) kills the ESC logic in 3.2 ms [repo brief], margin [assumed] */
-  c->takeoff_min_v = 30.0f; c->deploy_min_v = 28.0f; c->tilt_ground_max_deg = 10.0f; c->tilt_fault_deg = 45.0f; c->winding_abort_c = 130.0f; c->hover_z_m = 1.0f;
+  c->takeoff_min_v = 30.0f; c->deploy_min_v = 28.0f; c->tilt_ground_max_deg = 10.0f; c->tilt_fault_deg = 45.0f; c->winding_abort_c = 130.0f; c->flags = CFG_F_WINDING_NTC;       /* D13: the ESC boards have the winding NTC on PB14 */ c->hover_z_m = 1.0f;
   c->radio_timeout_ms = 500; c->esc_timeout_ms = 20; c->ring_fail_n = 5;
-  c->spindown_a = 4.0f; c->spindown_b = 2.0f; c->park_creep = 0.3f; c->gain_row = 0; c->esc_loss_row = 0; c->cg_trim_on = 0;        /* catch speeds [repo body_spec park: 4 rad/s A, 2 rad/s B] */
+  c->spindown_a = 4.0f; c->spindown_b = 2.0f; c->park_creep = 0.3f; c->gain_row = CTRL_GAINS_MID; c->esc_loss_row = 0; c->cg_trim_on = 0;        /* catch speeds [repo body_spec park: 4 rad/s A, 2 rad/s B] */
 }
 static uint32_t cfg_crc(const cx_cfg *c) { return cx_crc32((const uint8_t *)c, sizeof *c - sizeof c->crc); }
 bool cfg_load(hal_t *h, cx_cfg *out) {

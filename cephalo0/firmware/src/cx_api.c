@@ -124,7 +124,7 @@ int cx_telemetry(void *m, float *o, int n) {
 #else
   rotor_t *r = (rotor_t *)m;
   v[k++] = (float)r->ef_eff; v[k++] = (float)r->ef_fault; v[k++] = (float)r->lock_db; v[k++] = (float)r->flags; v[k++] = (float)r->vin_code; v[k++] = (float)r->shed_events; v[k++] = (float)r->move_mask; v[k++] = (float)r->n_servo_tx;
-  v[k++] = (float)r->ring.n_frames; v[k++] = (float)r->ring.n_dup; v[k++] = (float)r->move_denied; v[k++] = (float)r->move_grants; v[k++] = (float)r->move_mA_peak;
+  v[k++] = (float)r->ring.n_frames; v[k++] = (float)r->ring.n_dup; v[k++] = (float)r->move_denied; v[k++] = (float)r->move_grants; v[k++] = (float)r->move_mA_peak; v[k++] = (float)r->hall_raw; v[k++] = (float)r->pos_f[1]; v[k++] = (float)r->pos_f[4];
 #endif
   const int c = n < k ? n : k; for (int i = 0; i < c; ++i) o[i] = v[i];
   return c;

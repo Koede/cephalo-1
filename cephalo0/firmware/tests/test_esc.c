@@ -89,6 +89,26 @@ static void test_speed_loop(void) {
   cxt_puts("  brake from hover to 0.5 rad/s: "); cxt_putf(t_stop); cxt_puts(" s (body2 finds 1.2 s at 50 A; this ESC limits the torque to 3.0 N m)\n");
   CHECK(t_stop > 0.5f && t_stop < 4.0f);
 }
+/* D16 (stage 7): the electrical zero of the encoder.  The firmware applies enc_offset_counts (14 bit electrical angle, 16384 per turn) to the encoder word before the Park transform.  The co-simulation circuit model (BLDC_EXT) needed
+   118 electrical degrees of offset against the harness motor to give the same torque; this test shows what such a zero error does to the speed loop and that enc_offset_counts removes it. */
+static float spin_with_zero_error(float err_deg, int32_t offset_counts, float ms) {
+  rig r; rig_init(&r, false, 29.6f); r.e.cfg.enc_offset_counts = (uint32_t)offset_counts & 0x3FFFu; r.m.enc_zero_err = err_deg * 0.017453293f;
+  rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM);
+  for (int k = 0; k < (int)(ms * 10.0f); ++k) { if (k % 20 == 0) esc_send(&r.e, ESC_MODE_SPEED, 100.0f, 3.6f, ESC_FLAG_ARM, r.seq++); rig_tick(&r); }
+  return r.m.w_m;
+}
+static void test_enc_offset(void) {
+  const float w0 = spin_with_zero_error(0.0f, 0, 400.0f);
+  const int32_t c118 = (int32_t)(118.0f / 360.0f * 16384.0f + 0.5f);                    /* 5370 counts */
+  const float w_bad = spin_with_zero_error(118.0f, 0, 400.0f);                           /* encoder zero 118 degrees off, no compensation */
+  const float w_fix = spin_with_zero_error(118.0f, -c118, 400.0f);                       /* the same error, enc_offset_counts = -118 degrees */
+  const float w_90 = spin_with_zero_error(30.0f, 0, 400.0f);
+  cxt_puts("  encoder zero error: speed after 0.4 s at 100 rad/s demand: no error "); cxt_putf(w0); cxt_puts(", 118 deg uncompensated "); cxt_putf(w_bad); cxt_puts(", 118 deg with enc_offset "); cxt_putf(w_fix); cxt_puts(", 30 deg uncompensated "); cxt_putf(w_90); cxt_puts(" rad/s\n");
+  CHECK(w0 > 40.0f);                                                                       /* 0.4 s into the 4.5 s spin-up of test_speed_loop */
+  CHECK(w_bad < 0.0f);                                                                   /* cos(118 deg) < 0: the torque is reversed, the speed loop cannot start the rotor */
+  CHECK(fabsf(w_fix - w0) < 0.05f * w0);                                                 /* enc_offset_counts repairs it */
+  CHECK(w_90 > 0.4f * w0);                                                               /* 30 deg: the torque falls to cos(30) = 0.87 and the id coupling slows the start-up, it still runs */
+}
 static void test_protection(void) {
   rig r; rig_init(&r, false, 29.6f);
   rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM); rig_run_ms(&r, 20, ESC_MODE_SPEED, 20.0f, 3.6f, ESC_FLAG_ARM);
@@ -130,7 +150,7 @@ static void test_protection(void) {
   CHECK(r.e.derate < 0.8f && r.e.state == ESC_ST_RUN);
   r.m.t_wind_c = 152.0f; rig_run_ms(&r, 10, ESC_MODE_SPEED, 20.0f, 3.6f, ESC_FLAG_ARM); CHECK(r.e.state == ESC_ST_FAULT && (r.e.fault_bits & ESC_F_OVERTEMP));
   /* D1: without the flag (no pin on the board) the virtual winding channel is never read: 152 C on it changes nothing, and the default of esc_cfg is off */
-  { esc_cfg dc; esc_default_cfg(&dc, false); CHECK(!dc.winding_ntc); }
+  { esc_cfg dc; esc_default_cfg(&dc, false); CHECK(dc.winding_ntc);        /* CHANGED TEST (stage 7, D13): the pin is assigned (PB14), the sensor is on by default */ }
   g_wind_ntc = false; rig_init(&r, false, 29.6f); r.m.t_wind_c = 152.0f;
   rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM); rig_run_ms(&r, 30, ESC_MODE_SPEED, 20.0f, 3.6f, ESC_FLAG_ARM);
   { esc_telem t; CHECK(last_telem(&r, &t)); CHECK(t.temp_c < 60.0f && !(t.fault_bits & ESC_F_WINDING) && !(t.fault_bits & ESC_F_OVERTEMP)); }
@@ -169,4 +189,4 @@ static void test_ntc(void) {
   for (float t = 0.0f; t <= 150.0f; t += 10.0f) CHECK_NEAR(cx_ntc_celsius(code_from_temp(t, 3380.0f), 3380.0f), t, 0.6f);
   CHECK_NEAR(cx_logf(2.718281828f), 1.0f, 1e-4f); CHECK_NEAR(cx_logf(0.1f), -2.302585f, 1e-4f);
 }
-void run_esc(void) { test_ntc(); test_current_step(); test_voltage_limit(); test_speed_loop(); test_protection(); test_park(); }
+void run_esc(void) { test_ntc(); test_current_step(); test_voltage_limit(); test_speed_loop(); test_enc_offset(); test_protection(); test_park(); }
