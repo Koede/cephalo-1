@@ -1,7 +1,7 @@
 # Cephalo-2 baseline (2026-11-15)
 
 Forest named the current design **Cephalo-2** and chose hand3 on all eight arms. Cephalo-1 (rev 4 and everything simulated and rendered so far) stays as it is: its videos and sims show the robot they were made for.
-3D model (rotatable, standing / flying, X-ray turret): artifact "Cephalo-2 3D model". Belly-rotor deployment video: `cephalo2_belly_rotor_deploy.mp4` (`rotor_video.py`, kinematic). Code: `claude/code/cephalo2_model.py` (GLBs from the CAD), `claude/code/cephalo2_viewer.py` (page).
+3D model (rotatable, standing / flying, belly-rotor modes, X-ray turret): artifact "Cephalo-2 3D model", https://claude.ai/artifact/SPqoBRrp9agsN8gzNMH6zB (2026-12-03: hand3 S3 on all arms, coupler rev B.7 on every tip, the four rotor modes now loaded; `C2_HANDS=s3 python3 cephalo2_model.py`, `python3 cephalo2_model.py rotor`, `python3 cephalo2_viewer.py`). 2026-12-03b: hand picker per arm (hand3 S3 / revolver tool hand O1 / wheel hand / empty) and the belly rotor with its accepted drives (`scabbard_drive.py`: turret r 92, stow lift 185, belts, lead screws, two STS3215); build with `python3 cephalo2_hands.py` then `python3 cephalo2_viewer.py`. Belly-rotor deployment video: `cephalo2_belly_rotor_deploy.mp4` (`rotor_video.py`, kinematic). Code: `claude/code/cephalo2_model.py` (GLBs from the CAD), `claude/code/cephalo2_viewer.py` (page).
 
 ## What it is
 | System | Cephalo-2 | Source |
@@ -44,3 +44,9 @@ What this says:
 1. Port the belly rotor and the eight hands into the full-robot sim (`body4h.py`): rotor as the central lift, hub pad as the belly contact, hand3 masses and thrust on all arms, the blade-leg take-off and landing above.
 2. Re-run the day mission as Cephalo-2 and render it.
 3. Trace the 12.81 / 13.20 kg difference; check the bayonet's end-mount on the tip bay.
+
+## hand3 finger check (2026-12-11)
+Re-ran `hand3_cam_s3_check.py`, `hand3_multidigit_check.py`, `hand3_hub_v3_check.py` and the new `curl_range_s3.py` (all four S3 fingers curling together, every layout, same solids as the viewer).
+- Pass: cam sleeve stroke clear at 0 and 30 % curl; flight gap 1.0 mm to every static part; stage 2 keys land on every root in all 4 layouts; winch self-locking, screw torque margin 2.2, winch leg SF 2.06 at 110 N.
+- **Curl range: clear to 75 % with all four fingers, in every layout** (fingertips meet at 80 %); one finger alone clear to 85 % (hits the heel at 90 %). The winch stroke (11.1 mm) reaches 100 %, and the curl N20s have no encoder or stop, so nothing keeps an empty curl from driving fingers into each other or the heel (N20 stall ≈ 2.2 × the 110 N design nut load; leg SF ≈ 0.9 there). Needs a limit: open decision.
+- Viewer: hand3 was decimated to 3000 triangles per colour per hand (fingers up to 6 mm off the CAD). Now one full-resolution hand (`cephalo2_hand3.glb`, 140 k triangles) placed per arm, with grip-layout and curl (0–75 %) controls.
