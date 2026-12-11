@@ -1,0 +1,234 @@
+{
+ "R_mm": 150.0,
+ "tags": "[CAD]=manifold3d mesh (256-seg sphere, inscribed so ~0.04 pct low), [calc]=closed form",
+ "lune": {
+  "volume_mm3_CAD": 1766520.0029023748,
+  "volume_mm3_calc": 1767145.8676442585,
+  "volume_cm3_calc": 1767.1458676442585,
+  "volume_ratio_CAD_over_calc": 0.9996458330048792,
+  "curved_face_area_mm2_CAD": 35336.11854101969,
+  "curved_face_area_mm2_calc": 35342.917352885175,
+  "top_quarter_disc_area_mm2_CAD": 17669.684366328253,
+  "top_quarter_disc_area_mm2_calc": 17671.458676442588,
+  "each_meridian_face_area_mm2_CAD": [
+   17669.684366328256,
+   17669.684366328256
+  ],
+  "each_meridian_face_area_mm2_calc": 17671.458676442588,
+  "total_surface_mm2_CAD": 88345.17164000447,
+  "centroid_mm_CAD": [
+   56.2430378555105,
+   56.24303785551058,
+   -56.243037855510735
+  ],
+  "centroid_mm_calc": [
+   56.25,
+   56.25,
+   -56.25
+  ],
+  "centroid_horizontal_from_axis_mm_calc": 79.5495128834866,
+  "note": "a lune of the lower hemisphere split in 4 is exactly an octant of the ball: centroid (3R/8, 3R/8, -3R/8)",
+  "solid_PETG_mass_g_assumed": 2243.480403686016
+ },
+ "pole_contact": {
+  "sag_of_curved_face_vs_distance_from_pole_mm_calc": {
+   "2": 0.0133,
+   "5": 0.0834,
+   "10": 0.3337,
+   "15": 0.7519,
+   "20": 1.3393,
+   "30": 3.0306,
+   "50": 8.5786
+  },
+  "distance_from_pole_at_sag_mm_calc": {
+   "0.1": 5.48,
+   "0.25": 8.66,
+   "0.5": 12.24,
+   "1.0": 17.29,
+   "2.0": 24.41
+  },
+  "hertz_patch_R150_sphere_on_floor": {
+   "W=2.0kg;PETG on hard floor, E*=1.1 GPa [assumed from E_PETG~2.1 GPa recall]": {
+    "F_N": 4.905,
+    "patch_radius_mm": 0.7945714380019218,
+    "patch_width_mm": 1.5891428760038435
+   },
+   "W=2.0kg;TPU/rubber tip pad, E*=30 MPa [assumed]": {
+    "F_N": 4.905,
+    "patch_radius_mm": 2.639713295311205,
+    "patch_width_mm": 5.27942659062241
+   },
+   "W=5.0kg;PETG on hard floor, E*=1.1 GPa [assumed from E_PETG~2.1 GPa recall]": {
+    "F_N": 12.262500000000001,
+    "patch_radius_mm": 1.0783993544777821,
+    "patch_width_mm": 2.1567987089555642
+   },
+   "W=5.0kg;TPU/rubber tip pad, E*=30 MPa [assumed]": {
+    "F_N": 12.262500000000001,
+    "patch_radius_mm": 3.582642135776264,
+    "patch_width_mm": 7.165284271552528
+   }
+  },
+  "round_tip_contact_width_mm_calc": {
+   "rho=3;delta=0.3": 2.62,
+   "rho=3;delta=0.5": 3.32,
+   "rho=3;delta=1.0": 4.47,
+   "rho=5;delta=0.3": 3.41,
+   "rho=5;delta=0.5": 4.36,
+   "rho=5;delta=1.0": 6.0,
+   "rho=8;delta=0.3": 4.34,
+   "rho=8;delta=0.5": 5.57,
+   "rho=8;delta=1.0": 7.75
+  },
+  "flat_toe_pad_cut_calc": {
+   "c=1.0": {
+    "sector_radius_mm": 17.291616465790582,
+    "area_mm2": 234.83405085583703,
+    "centroid_from_spine_mm": 10.378616291254756,
+    "height_lost_mm": 1.0
+   },
+   "c=2.0": {
+    "sector_radius_mm": 24.413111231467404,
+    "area_mm2": 468.09730538487906,
+    "centroid_from_spine_mm": 14.653014913232267,
+    "height_lost_mm": 2.0
+   },
+   "c=3.0": {
+    "sector_radius_mm": 29.8496231131986,
+    "area_mm2": 699.7897635871266,
+    "centroid_from_spine_mm": 17.916068479968647,
+    "height_lost_mm": 3.0
+   }
+  },
+  "tilt_scan_CAD_mesh (top moves toward the named side; mesh vertex spacing ~3.7 mm limits position accuracy)": {
+   "outboard": [
+    {
+     "alpha_deg": 0,
+     "lowest_point_offset_along_bisector_mm": 6.494670349540755e-15,
+     "lowest_point_offset_sideways_mm": 6.494670349540755e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 2,
+     "lowest_point_offset_along_bisector_mm": 5.20909921089732,
+     "lowest_point_offset_sideways_mm": 1.3976112538383124e-16,
+     "pole_above_lowest_mm": 0.09138124736901432
+    },
+    {
+     "alpha_deg": 5,
+     "lowest_point_offset_along_bisector_mm": 13.055872210319485,
+     "lowest_point_offset_sideways_mm": 2.607645747856299,
+     "pole_above_lowest_mm": 0.5481220996243223
+    },
+    {
+     "alpha_deg": 10,
+     "lowest_point_offset_along_bisector_mm": 26.3578769292386,
+     "lowest_point_offset_sideways_mm": -7.843431635954843e-16,
+     "pole_above_lowest_mm": 2.2785136731852162
+    },
+    {
+     "alpha_deg": 20,
+     "lowest_point_offset_along_bisector_mm": 51.54512046282526,
+     "lowest_point_offset_sideways_mm": 2.6625155498208684,
+     "pole_above_lowest_mm": 9.022272973687848
+    }
+   ],
+   "inboard": [
+    {
+     "alpha_deg": 0,
+     "lowest_point_offset_along_bisector_mm": 6.494670349540755e-15,
+     "lowest_point_offset_sideways_mm": 6.494670349540755e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 2,
+     "lowest_point_offset_along_bisector_mm": 6.490713971843935e-15,
+     "lowest_point_offset_sideways_mm": 6.4946703495407546e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 5,
+     "lowest_point_offset_along_bisector_mm": 6.469956168066163e-15,
+     "lowest_point_offset_sideways_mm": 6.4946703495407546e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 10,
+     "lowest_point_offset_along_bisector_mm": 6.3960017134862425e-15,
+     "lowest_point_offset_sideways_mm": 6.4946703495407546e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 20,
+     "lowest_point_offset_along_bisector_mm": 6.102993801900484e-15,
+     "lowest_point_offset_sideways_mm": 6.4946703495407546e-15,
+     "pole_above_lowest_mm": 0.0
+    }
+   ],
+   "sideways": [
+    {
+     "alpha_deg": 0,
+     "lowest_point_offset_along_bisector_mm": 6.494670349540755e-15,
+     "lowest_point_offset_sideways_mm": 6.494670349540755e-15,
+     "pole_above_lowest_mm": 0.0
+    },
+    {
+     "alpha_deg": 2,
+     "lowest_point_offset_along_bisector_mm": 2.6029903755571793,
+     "lowest_point_offset_sideways_mm": -2.6029815078882645,
+     "pole_above_lowest_mm": 0.04568930282596284
+    },
+    {
+     "alpha_deg": 5,
+     "lowest_point_offset_along_bisector_mm": 7.802700012787905,
+     "lowest_point_offset_sideways_mm": -7.808431362724073,
+     "pole_above_lowest_mm": 0.275163610254765
+    },
+    {
+     "alpha_deg": 10,
+     "lowest_point_offset_along_bisector_mm": 12.983612492757558,
+     "lowest_point_offset_sideways_mm": -12.982249026692838,
+     "pole_above_lowest_mm": 1.14365150503437
+    },
+    {
+     "alpha_deg": 20,
+     "lowest_point_offset_along_bisector_mm": 25.77193874305165,
+     "lowest_point_offset_sideways_mm": -25.75518912949841,
+     "pole_above_lowest_mm": 4.590307330587933
+    }
+   ]
+  },
+  "reading": "The pole is not a needle.  At 1 mm above the pole the lune is already a 90-deg sector of radius 17 mm.  The pole is where the R=150 outer face is tangent to the floor, at the corner of the lune.  Upright on a hard floor the contact is a point on a 150 mm sphere (Hertz patch ~2 mm wide for PETG at 12 N).  Lean the claw outboard and the contact rolls out along the curved face (a 150 mm rocker foot); lean it inboard or sideways and it rocks on the pole corner / meridian edges."
+ },
+ "hollow_shell_PETG_1.27_g_cm3_assumed": {
+  "wall=1.2": {
+   "closed_shell_volume_mm3": 104008.69405389257,
+   "closed_shell_mass_g": 132.09104144844358,
+   "open_top_shell_volume_mm3": 83571.63238431995,
+   "open_top_shell_mass_g": 106.13597312808635,
+   "closed_shell_calc_area_x_wall_mass_g": 134.6380415793668
+  },
+  "wall=1.6": {
+   "closed_shell_volume_mm3": 137796.97643208745,
+   "closed_shell_mass_g": 175.00216006875107,
+   "open_top_shell_volume_mm3": 110884.3779547249,
+   "open_top_shell_mass_g": 140.82316000250063,
+   "closed_shell_calc_area_x_wall_mass_g": 179.51738877248908
+  },
+  "wall=2.0": {
+   "closed_shell_volume_mm3": 171148.9968619057,
+   "closed_shell_mass_g": 217.35922601462025,
+   "open_top_shell_volume_mm3": 137926.84752315521,
+   "open_top_shell_mass_g": 175.16709635440714,
+   "closed_shell_calc_area_x_wall_mass_g": 224.39673596561136
+  },
+  "wall=3.0": {
+   "closed_shell_volume_mm3": 252637.6451524419,
+   "closed_shell_mass_g": 320.84980934360124,
+   "open_top_shell_volume_mm3": 204358.26812865093,
+   "open_top_shell_mass_g": 259.5350005233867,
+   "closed_shell_calc_area_x_wall_mass_g": 336.59510394841703
+  }
+ },
+ "hollow_shell_note": "wall and density are [assumed]; solid walls 100 pct infill; no ribs, no leg-attach block, no tip insert, no pocket walls counted.  Four claws = 4 x the figure."
+}

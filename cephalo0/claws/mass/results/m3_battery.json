@@ -1,0 +1,549 @@
+{
+ "note": "Runtime of the no-flight claw tetrapod on the repo pack (8S 2.7 Ah, 79.92 Wh nominal). Pack-model time: repo OCV table, 40 mohm [assumed in repo], from SOC 1.00 to the 26.4 V cut-off under load. '80 pct' = repo flight usable fraction (63.9 Wh), '90 pct' = repo ball-idle usable fraction. Two servo-power models: A = repo linear current law (conservative); B = copper-loss law of a chopper-driven motor held at torque (my derivation, not measured). The truth is between and needs one bench measurement of a servo holding a known lever load.",
+ "constants": {
+  "servo": {
+   "STS3215": {
+    "tau_st": 2.94,
+    "I_st": 2.7,
+    "I_nl": 0.24,
+    "mass_g": 55.0
+   },
+   "STS3250": {
+    "tau_st": 4.9,
+    "I_st": 4.2,
+    "I_nl": 0.3,
+    "mass_g": 74.5
+   }
+  },
+  "I_Q_A": 0.06,
+  "eta_buck": 0.92,
+  "eta_5V": 0.88,
+  "eta_gear": 0.65,
+  "V_servo": 12.0,
+  "n_servo": 12,
+  "n_lock": 4,
+  "P_elec_idle_W": 8.993379446640315,
+  "P_elec_active_W": 11.463735177865614,
+  "P_av_idle_W": 7.8433794466403155,
+  "P_av_active_W": 10.313735177865613,
+  "P_bms_W": 0.15,
+  "P_powerboard_q_W": 0.3,
+  "P_board_overhead_W": 0.7,
+  "P_servo_enabled_unloaded_total_W": 9.391304347826088,
+  "continuous_fraction_of_stall": 0.3333333333333333,
+  "continuous_torque_Nm": {
+   "STS3215": 0.98,
+   "STS3250": 1.6333333333333333
+  },
+  "walk_duty": 0.3,
+  "walk_motion_torque_factor": 2.0,
+  "walk_omega_rad_s": 1.0,
+  "prov": "[repo] actuators.json/servos.py servo numbers; [repo] power_budget.py fixed loads; [assumed] duty 0.30, motion factor 2, omega 1 rad/s"
+ },
+ "law_check": {
+  "A_current_at_3p9Nm_STS3250_A": 3.404081632653061,
+  "repo_value_3p9Nm_STS3250_A": 3.4040816326530607,
+  "A_current_at_0p6Nm_STS3215_A": 0.7420408163265306,
+  "repo_value_0p6Nm_STS3215_A": 0.7420408163265306
+ },
+ "idle": {
+  "servos_enabled_unloaded": {
+   "P_W": 18.384683794466405,
+   "min_pack_model": 262.81666666666666,
+   "h_pack_model": 4.380277777777778,
+   "Wh_terminal": 80.53002187635641,
+   "I_pack_start_A": 0.5475200870326269,
+   "min_80pct": 208.66064615996518,
+   "min_90pct": 234.74322692996077
+  },
+  "servos_torque_off": {
+   "P_W": 8.993379446640315,
+   "min_pack_model": 537.7833333333333,
+   "h_pack_model": 8.963055555555554,
+   "Wh_terminal": 80.60815961245905,
+   "I_pack_start_A": 0.26774544498726627,
+   "min_80pct": 426.5537802291981,
+   "min_90pct": 479.8730027578478
+  },
+  "today_ball_idle_W": 16.38713438735178
+ },
+ "today_legs_stand_W": 18.857490118576706,
+ "today_legs_stand_time": {
+  "P_W": 18.857490118576706,
+  "min_pack_model": 256.21666666666664,
+  "h_pack_model": 4.270277777777777,
+  "Wh_terminal": 80.52672099801516,
+  "I_pack_start_A": 0.5616103084559398,
+  "min_80pct": 203.4289810509279,
+  "min_90pct": 228.8576036822938
+ },
+ "grid": {
+  "STS3215|0.5|A": {
+   "P_servo_hold_each_W": 7.900408163265305,
+   "P_servo_move_each_W": 12.920816326530613,
+   "I_servo_hold_each_A_at_12V": 0.6583673469387754,
+   "P_stand_W": 114.51253730741307,
+   "P_walk_W": 134.157612728886,
+   "I_12V_rail_stand_total_A": 7.900408163265305,
+   "I_12V_per_rotor_board_stand_A": 3.9502040816326525,
+   "tau_over_continuous": 0.5102040816326531,
+   "tau_over_stall": 0.17006802721088435,
+   "stand": {
+    "P_W": 114.51253730741307,
+    "min_pack_model": 41.78333333333333,
+    "h_pack_model": 0.6963888888888888,
+    "Wh_terminal": 79.74525861935888,
+    "I_pack_start_A": 3.4220522311405155,
+    "min_80pct": 33.49991267507845,
+    "min_90pct": 37.68740175946324
+   },
+   "walk": {
+    "P_W": 134.157612728886,
+    "min_pack_model": 35.583333333333336,
+    "h_pack_model": 0.5930555555555556,
+    "Wh_terminal": 79.56291754893793,
+    "I_pack_start_A": 4.011947669433891,
+    "min_80pct": 28.59442652540598,
+    "min_90pct": 32.16872984108172
+   }
+  },
+  "STS3215|0.5|B": {
+   "P_servo_hold_each_W": 1.657109537692628,
+   "P_servo_move_each_W": 6.00689968923205,
+   "I_servo_hold_each_A_at_12V": 0.13809246147438567,
+   "P_stand_W": 33.07820740863902,
+   "P_walk_W": 50.09912539292372,
+   "I_12V_rail_stand_total_A": 1.6571095376926277,
+   "I_12V_per_rotor_board_stand_A": 0.8285547688463138,
+   "tau_over_continuous": 0.5102040816326531,
+   "tau_over_stall": 0.17006802721088435,
+   "stand": {
+    "P_W": 33.07820740863902,
+    "min_pack_model": 145.85,
+    "h_pack_model": 2.430833333333333,
+    "Wh_terminal": 80.40760917584308,
+    "I_pack_start_A": 0.9856269591888456,
+    "min_80pct": 115.97242718171339,
+    "min_90pct": 130.46898057942755
+   },
+   "walk": {
+    "P_W": 50.09912539292372,
+    "min_pack_model": 96.13333333333334,
+    "h_pack_model": 1.6022222222222224,
+    "Wh_terminal": 80.26993201843895,
+    "I_pack_start_A": 1.4937015226928807,
+    "min_80pct": 76.57139660449724,
+    "min_90pct": 86.14282118005937
+   }
+  },
+  "STS3215|1.0|A": {
+   "P_servo_hold_each_W": 12.920816326530613,
+   "P_servo_move_each_W": 22.961632653061223,
+   "I_servo_hold_each_A_at_12V": 1.076734693877551,
+   "P_stand_W": 179.9961220456562,
+   "P_walk_W": 219.28627288860204,
+   "I_12V_rail_stand_total_A": 12.920816326530613,
+   "I_12V_per_rotor_board_stand_A": 6.460408163265306,
+   "tau_over_continuous": 1.0204081632653061,
+   "tau_over_stall": 0.3401360544217687,
+   "stand": {
+    "P_W": 179.9961220456562,
+    "min_pack_model": 26.4,
+    "h_pack_model": 0.44,
+    "Wh_terminal": 79.19829370008917,
+    "I_pack_start_A": 5.391634251238742,
+    "min_80pct": 21.312459159686533,
+    "min_90pct": 23.976516554647347
+   },
+   "walk": {
+    "P_W": 219.28627288860204,
+    "min_pack_model": 21.583333333333332,
+    "h_pack_model": 0.3597222222222222,
+    "Wh_terminal": 78.88214538631692,
+    "I_pack_start_A": 6.577887410718031,
+    "min_80pct": 17.493844687436404,
+    "min_90pct": 19.68057527336595
+   }
+  },
+  "STS3215|1.0|B": {
+   "P_servo_hold_each_W": 4.4684381507705115,
+   "P_servo_move_each_W": 18.790675680005123,
+   "I_servo_hold_each_A_at_12V": 0.37236984589754263,
+   "P_stand_W": 69.74771105748098,
+   "P_walk_W": 125.79124921535553,
+   "I_12V_rail_stand_total_A": 4.4684381507705115,
+   "I_12V_per_rotor_board_stand_A": 2.2342190753852558,
+   "tau_over_continuous": 1.0204081632653061,
+   "tau_over_stall": 0.3401360544217687,
+   "stand": {
+    "P_W": 69.74771105748098,
+    "min_pack_model": 68.91666666666667,
+    "h_pack_model": 1.1486111111111112,
+    "Wh_terminal": 80.11299589519183,
+    "I_pack_start_A": 2.0809800648420307,
+    "min_80pct": 55.00051459521756,
+    "min_90pct": 61.87557891961975
+   },
+   "walk": {
+    "P_W": 125.79124921535553,
+    "min_pack_model": 37.983333333333334,
+    "h_pack_model": 0.6330555555555556,
+    "Wh_terminal": 79.63284915605537,
+    "I_pack_start_A": 3.7606232351195423,
+    "min_80pct": 30.496238998568707,
+    "min_90pct": 34.308268873389785
+   }
+  },
+  "STS3215|2.0|A": {
+   "P_servo_hold_each_W": 22.961632653061223,
+   "P_servo_move_each_W": 32.400000000000006,
+   "I_servo_hold_each_A_at_12V": 1.913469387755102,
+   "P_stand_W": 310.96329152214236,
+   "P_walk_W": 347.8960333145115,
+   "I_12V_rail_stand_total_A": 22.96163265306122,
+   "I_12V_per_rotor_board_stand_A": 11.48081632653061,
+   "tau_over_continuous": 2.0408163265306123,
+   "tau_over_stall": 0.6802721088435374,
+   "stand": {
+    "P_W": 310.96329152214236,
+    "min_pack_model": 15.066666666666666,
+    "h_pack_model": 0.2511111111111111,
+    "Wh_terminal": 78.0863376488925,
+    "I_pack_start_A": 9.3591377956324,
+    "min_80pct": 12.336375722106235,
+    "min_90pct": 13.878422687369511
+   },
+   "walk": {
+    "P_W": 347.8960333145115,
+    "min_pack_model": 13.416666666666666,
+    "h_pack_model": 0.2236111111111111,
+    "Wh_terminal": 77.79341856060668,
+    "I_pack_start_A": 10.484921929439572,
+    "min_80pct": 11.026742568610903,
+    "min_90pct": 12.405085389687262
+   }
+  },
+  "STS3215|2.0|B": {
+   "P_servo_hold_each_W": 15.713752603082048,
+   "P_servo_move_each_W": 37.64307692307692,
+   "I_servo_hold_each_A_at_12V": 1.3094793835901706,
+   "P_stand_W": 216.42572565284883,
+   "P_walk_W": 302.23612516587224,
+   "I_12V_rail_stand_total_A": 15.713752603082048,
+   "I_12V_per_rotor_board_stand_A": 7.856876301541024,
+   "tau_over_continuous": 2.0408163265306123,
+   "tau_over_stall": 0.6802721088435374,
+   "stand": {
+    "P_W": 216.42572565284883,
+    "min_pack_model": 21.866666666666667,
+    "h_pack_model": 0.36444444444444446,
+    "Wh_terminal": 78.87515334903975,
+    "I_pack_start_A": 6.49140654796696,
+    "min_80pct": 17.72506474647694,
+    "min_90pct": 19.94069783978655
+   },
+   "walk": {
+    "P_W": 302.23612516587224,
+    "min_pack_model": 15.516666666666667,
+    "h_pack_model": 0.2586111111111111,
+    "Wh_terminal": 78.1616201470622,
+    "I_pack_start_A": 9.093566768718997,
+    "min_80pct": 12.692592581031311,
+    "min_90pct": 14.279166653660221
+   }
+  },
+  "STS3250|0.5|A": {
+   "P_servo_hold_each_W": 8.375510204081632,
+   "P_servo_move_each_W": 13.151020408163266,
+   "I_servo_hold_each_A_at_12V": 0.6979591836734693,
+   "P_stand_W": 120.7095204484956,
+   "P_walk_W": 139.39629950794543,
+   "I_12V_rail_stand_total_A": 8.375510204081632,
+   "I_12V_per_rotor_board_stand_A": 4.187755102040816,
+   "tau_over_continuous": 0.30612244897959184,
+   "tau_over_stall": 0.1020408163265306,
+   "stand": {
+    "P_W": 120.7095204484956,
+    "min_pack_model": 39.61666666666667,
+    "h_pack_model": 0.6602777777777777,
+    "Wh_terminal": 79.70181391835422,
+    "I_pack_start_A": 3.608042838496228,
+    "min_80pct": 31.780094774188214,
+    "min_90pct": 35.752606620961735
+   },
+   "walk": {
+    "P_W": 139.39629950794543,
+    "min_pack_model": 34.233333333333334,
+    "h_pack_model": 0.5705555555555556,
+    "Wh_terminal": 79.53333310814563,
+    "I_pack_start_A": 4.16939444973341,
+    "min_80pct": 27.519812315974313,
+    "min_90pct": 30.959788855471093
+   }
+  },
+  "STS3250|0.5|B": {
+   "P_servo_hold_each_W": 1.2447813411078716,
+   "P_servo_move_each_W": 4.357586902893025,
+   "I_servo_hold_each_A_at_12V": 0.10373177842565597,
+   "P_stand_W": 27.7000135401422,
+   "P_walk_W": 39.880557042779756,
+   "I_12V_rail_stand_total_A": 1.2447813411078716,
+   "I_12V_per_rotor_board_stand_A": 0.6223906705539358,
+   "tau_over_continuous": 0.30612244897959184,
+   "tau_over_stall": 0.1020408163265306,
+   "stand": {
+    "P_W": 27.7000135401422,
+    "min_pack_model": 174.26666666666668,
+    "h_pack_model": 2.9044444444444446,
+    "Wh_terminal": 80.45315043771772,
+    "I_pack_start_A": 0.8252158568022416,
+    "min_80pct": 138.48946299036024,
+    "min_90pct": 155.80064586415523
+   },
+   "walk": {
+    "P_W": 39.880557042779756,
+    "min_pack_model": 120.9,
+    "h_pack_model": 2.015,
+    "Wh_terminal": 80.35932244119417,
+    "I_pack_start_A": 1.188603218667783,
+    "min_80pct": 96.19123413659851,
+    "min_90pct": 108.21513840367331
+   }
+  },
+  "STS3250|1.0|A": {
+   "P_servo_hold_each_W": 13.151020408163266,
+   "P_servo_move_each_W": 22.70204081632653,
+   "I_servo_hold_each_A_at_12V": 1.0959183673469388,
+   "P_stand_W": 182.99878397999515,
+   "P_walk_W": 220.37234209889485,
+   "I_12V_rail_stand_total_A": 13.151020408163268,
+   "I_12V_per_rotor_board_stand_A": 6.575510204081634,
+   "tau_over_continuous": 0.6122448979591837,
+   "tau_over_stall": 0.2040816326530612,
+   "stand": {
+    "P_W": 182.99878397999515,
+    "min_pack_model": 25.966666666666665,
+    "h_pack_model": 0.43277777777777776,
+    "Wh_terminal": 79.19780706689576,
+    "I_pack_start_A": 5.482171191032936,
+    "min_80pct": 20.9627622466571,
+    "min_90pct": 23.583107527489233
+   },
+   "walk": {
+    "P_W": 220.37234209889485,
+    "min_pack_model": 21.466666666666665,
+    "h_pack_model": 0.35777777777777775,
+    "Wh_terminal": 78.84432683982637,
+    "I_pack_start_A": 6.610726496770791,
+    "min_80pct": 17.40762912198154,
+    "min_90pct": 19.583582762229227
+   }
+  },
+  "STS3250|1.0|B": {
+   "P_servo_hold_each_W": 2.8191253644314864,
+   "P_servo_move_each_W": 12.193424534649024,
+   "I_servo_hold_each_A_at_12V": 0.23492711370262387,
+   "P_stand_W": 48.2349355834937,
+   "P_walk_W": 84.91697581477972,
+   "I_12V_rail_stand_total_A": 2.819125364431487,
+   "I_12V_per_rotor_board_stand_A": 1.4095626822157434,
+   "tau_over_continuous": 0.6122448979591837,
+   "tau_over_stall": 0.2040816326530612,
+   "stand": {
+    "P_W": 48.2349355834937,
+    "min_pack_model": 99.86666666666666,
+    "h_pack_model": 1.6644444444444444,
+    "Wh_terminal": 80.28437056007444,
+    "I_pack_start_A": 1.4380253649256325,
+    "min_80pct": 79.53073749543388,
+    "min_90pct": 89.4720796823631
+   },
+   "walk": {
+    "P_W": 84.91697581477972,
+    "min_pack_model": 56.516666666666666,
+    "h_pack_model": 0.9419444444444445,
+    "Wh_terminal": 79.98707360775599,
+    "I_pack_start_A": 2.534940857764134,
+    "min_80pct": 45.17541943989391,
+    "min_90pct": 50.82234686988064
+   }
+  },
+  "STS3250|2.0|A": {
+   "P_servo_hold_each_W": 22.70204081632653,
+   "P_servo_move_each_W": 41.80408163265306,
+   "I_servo_hold_each_A_at_12V": 1.8918367346938776,
+   "P_stand_W": 307.57731104299427,
+   "P_walk_W": 382.32442728079366,
+   "I_12V_rail_stand_total_A": 22.70204081632653,
+   "I_12V_per_rotor_board_stand_A": 11.351020408163265,
+   "tau_over_continuous": 1.2244897959183674,
+   "tau_over_stall": 0.4081632653061224,
+   "stand": {
+    "P_W": 307.57731104299427,
+    "min_pack_model": 15.25,
+    "h_pack_model": 0.25416666666666665,
+    "Wh_terminal": 78.17589989009485,
+    "I_pack_start_A": 9.256080721911175,
+    "min_80pct": 12.472181341957853,
+    "min_90pct": 14.031204009702583
+   },
+   "walk": {
+    "P_W": 382.32442728079366,
+    "min_pack_model": 12.166666666666666,
+    "h_pack_model": 0.20277777777777778,
+    "Wh_terminal": 77.52689775416076,
+    "I_pack_start_A": 11.537162867929762,
+    "min_80pct": 10.033782113489124,
+    "min_90pct": 11.288004877675263
+   }
+  },
+  "STS3250|2.0|B": {
+   "P_servo_hold_each_W": 9.116501457725947,
+   "P_servo_move_each_W": 40.45985198474994,
+   "I_servo_hold_each_A_at_12V": 0.7597084548104956,
+   "P_stand_W": 130.3746237568997,
+   "P_walk_W": 253.02251712351529,
+   "I_12V_rail_stand_total_A": 9.116501457725947,
+   "I_12V_per_rotor_board_stand_A": 4.558250728862974,
+   "tau_over_continuous": 1.2244897959183674,
+   "tau_over_stall": 0.4081632653061224,
+   "stand": {
+    "P_W": 130.3746237568997,
+    "min_pack_model": 36.63333333333333,
+    "h_pack_model": 0.6105555555555555,
+    "Wh_terminal": 79.60095083823633,
+    "I_pack_start_A": 3.8982883884307817,
+    "min_80pct": 29.424130934813018,
+    "min_90pct": 33.10214730166464
+   },
+   "walk": {
+    "P_W": 253.02251712351529,
+    "min_pack_model": 18.633333333333333,
+    "h_pack_model": 0.31055555555555553,
+    "Wh_terminal": 78.57754837335747,
+    "I_pack_start_A": 7.599179108586007,
+    "min_80pct": 15.1613383805179,
+    "min_90pct": 17.056505678082637
+   }
+  }
+ },
+ "walk_sensitivity_planned_1Nm_STS3215": {
+  "duty 0.15|A": {
+   "P_walk_W": 199.64119746712913,
+   "min_pack_model": 23.75
+  },
+  "duty 0.15|B": {
+   "P_walk_W": 97.76948013641825,
+   "min_pack_model": 49.016666666666666
+  },
+  "duty 0.30 (brief)|A": {
+   "P_walk_W": 219.28627288860204,
+   "min_pack_model": 21.583333333333332
+  },
+  "duty 0.30 (brief)|B": {
+   "P_walk_W": 125.79124921535553,
+   "min_pack_model": 37.983333333333334
+  },
+  "duty 0.60|A": {
+   "P_walk_W": 258.57642373154795,
+   "min_pack_model": 18.233333333333334
+  },
+  "duty 0.60|B": {
+   "P_walk_W": 181.83478737323006,
+   "min_pack_model": 26.133333333333333
+  },
+  "motion torque x1.5|A": {
+   "P_walk_W": 199.64119746712913,
+   "min_pack_model": 23.75
+  },
+  "motion torque x1.5|B": {
+   "P_walk_W": 97.11256321635013,
+   "min_pack_model": 49.35
+  },
+  "motion torque x2 (used)|A": {
+   "P_walk_W": 219.28627288860204,
+   "min_pack_model": 21.583333333333332
+  },
+  "motion torque x2 (used)|B": {
+   "P_walk_W": 125.79124921535553,
+   "min_pack_model": 37.983333333333334
+  },
+  "motion torque x3|A": {
+   "P_walk_W": 256.2190146809712,
+   "min_pack_model": 18.4
+  },
+  "motion torque x3|B": {
+   "P_walk_W": 199.56151494911472,
+   "min_pack_model": 23.766666666666666
+  },
+  "motion = stall level, reading 2|A": {
+   "P_walk_W": 256.2190146809712,
+   "min_pack_model": 18.4
+  },
+  "motion = stall level, reading 2|B": {
+   "P_walk_W": 199.56151494911472,
+   "min_pack_model": 23.766666666666666
+  }
+ },
+ "rotor_board_supply_check_STS3215": {
+  "rows": {
+   "0.5|A": {
+    "I_per_rotor_board_12V_A": 3.9502040816326525,
+    "budget_8p5A_ok": true,
+    "flag_9A_ok": true,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 1.9751020408163262
+   },
+   "0.5|B": {
+    "I_per_rotor_board_12V_A": 0.8285547688463138,
+    "budget_8p5A_ok": true,
+    "flag_9A_ok": true,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 0.4142773844231569
+   },
+   "1.0|A": {
+    "I_per_rotor_board_12V_A": 6.460408163265306,
+    "budget_8p5A_ok": true,
+    "flag_9A_ok": true,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 3.230204081632653
+   },
+   "1.0|B": {
+    "I_per_rotor_board_12V_A": 2.2342190753852558,
+    "budget_8p5A_ok": true,
+    "flag_9A_ok": true,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 1.1171095376926279
+   },
+   "2.0|A": {
+    "I_per_rotor_board_12V_A": 11.48081632653061,
+    "budget_8p5A_ok": false,
+    "flag_9A_ok": false,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 5.740408163265305
+   },
+   "2.0|B": {
+    "I_per_rotor_board_12V_A": 7.856876301541024,
+    "budget_8p5A_ok": true,
+    "flag_9A_ok": true,
+    "buck_12A_ok": true,
+    "per_leg_bus_A": 3.928438150770512
+   }
+  },
+  "repo_limits_A": {
+   "budget": 8.5,
+   "I12_HI_flag": 9.0,
+   "buck": 12.0,
+   "arm_efuse_each_bus": 5.0
+  },
+  "prov": "[repo] hw_interface_power_v3.json current_budget/limits; each board feeds 2 legs x 3 servos = 6 servos"
+ },
+ "all_stalled_worst_case": {
+  "P_bus_W": 434.07243083003954,
+  "I_pack_A_at_26p4V": 16.442137531440892,
+  "I_12V_total_A": 32.400000000000006,
+  "repo_bms_ocd_A": 110,
+  "repo_pack_continuous_A": 80,
+  "prov": "[calc] 12 x 2.7 A x 12 V / 0.92 + electronics; BMS trip numbers [repo, assumed there]"
+ }
+}
