@@ -1,0 +1,158 @@
+{
+ "torque_with_horizontal_force_at_attach_point": [
+  {
+   "M": 2,
+   "F": 4.905,
+   "shoulder_vertical": 0.468995171588124,
+   "elbow_vertical": 0.04258721557281464,
+   "shoulder_with_H_mu0.2": 0.5401511253654744,
+   "elbow_with_H_mu0.2": 0.09089203585806345,
+   "shoulder_over_cont_mu0.2": 0.5511746177198719,
+   "shoulder_over_stall_mu0.2": 0.18372487257329062,
+   "shoulder_with_H_mu0.4": 0.6113070791428247,
+   "elbow_with_H_mu0.4": 0.1391968561433123,
+   "shoulder_over_cont_mu0.4": 0.6237827338192089,
+   "shoulder_over_stall_mu0.4": 0.2079275779397363
+  },
+  {
+   "M": 3,
+   "F": 7.3575,
+   "shoulder_vertical": 0.7034927573821859,
+   "elbow_vertical": 0.06388082335922196,
+   "shoulder_with_H_mu0.2": 0.8102266880482115,
+   "elbow_with_H_mu0.2": 0.13633805378709515,
+   "shoulder_over_cont_mu0.2": 0.8267619265798077,
+   "shoulder_over_stall_mu0.2": 0.2755873088599359,
+   "shoulder_with_H_mu0.4": 0.916960618714237,
+   "elbow_with_H_mu0.4": 0.20879528421496837,
+   "shoulder_over_cont_mu0.4": 0.9356741007288132,
+   "shoulder_over_stall_mu0.4": 0.3118913669096044
+  },
+  {
+   "M": 4,
+   "F": 9.81,
+   "shoulder_vertical": 0.937990343176248,
+   "elbow_vertical": 0.08517443114562928,
+   "shoulder_with_H_mu0.2": 1.0803022507309488,
+   "elbow_with_H_mu0.2": 0.1817840717161269,
+   "shoulder_over_cont_mu0.2": 1.1023492354397437,
+   "shoulder_over_stall_mu0.2": 0.36744974514658124,
+   "shoulder_with_H_mu0.4": 1.2226141582856493,
+   "elbow_with_H_mu0.4": 0.2783937122866246,
+   "shoulder_over_cont_mu0.4": 1.2475654676384178,
+   "shoulder_over_stall_mu0.4": 0.4158551558794726
+  },
+  {
+   "M": 5,
+   "F": 12.262500000000001,
+   "shoulder_vertical": 1.1724879289703098,
+   "elbow_vertical": 0.1064680389320366,
+   "shoulder_with_H_mu0.2": 1.3503778134136857,
+   "elbow_with_H_mu0.2": 0.22723008964515867,
+   "shoulder_over_cont_mu0.2": 1.3779365442996794,
+   "shoulder_over_stall_mu0.2": 0.45931218143322644,
+   "shoulder_with_H_mu0.4": 1.528267697857062,
+   "elbow_with_H_mu0.4": 0.34799214035828074,
+   "shoulder_over_cont_mu0.4": 1.5594568345480224,
+   "shoulder_over_stall_mu0.4": 0.5198189448493408
+  }
+ ],
+ "lever_vertical_distance_shoulder_to_attach_mm": 72.53410170983727,
+ "lever_vertical_distance_elbow_to_attach_mm": 49.24038765061041,
+ "shoulder_peak_over_polar_path_Nm_with_sliding_friction_(mu_assumed)": {
+  "M4_mu0.0": 1.3243500000000001,
+  "M4_mu0.3": 1.3660972316527813,
+  "M4_mu0.5": 1.4515713733771816,
+  "M5_mu0.0": 1.6554375000000001,
+  "M5_mu0.3": 1.7076215395659764,
+  "M5_mu0.5": 1.8144642167214773
+ },
+ "link_headings_deg": {
+  "upper_closed": 191.34726729289568,
+  "upper_stance": 345.0,
+  "lower_closed": 159.25808351218856,
+  "lower_stance": 280.0
+ },
+ "parallelogram_shoulder_best_offset": {
+  "best_offset_direction_deg_mod180": 178.0,
+  "min_sin": 0.2249510543438652,
+  "min_angle_deg": 13.000000000000012
+ },
+ "parallelogram_elbow_best_offset": {
+  "best_offset_direction_deg_mod180": 129.5,
+  "min_sin": 0.49242356010346716,
+  "min_angle_deg": 29.500000000000004
+ },
+ "vertical_offset_shoulder_min_sin": 0.19675505503924184,
+ "bar_force_5kg_if_spacing_14mm_perp_N": 13.13839285714286,
+ "bar_force_5kg_at_best_offset_14mm_N": 58.40556246986609,
+ "standing_battery_8_servos_geometry_torques": {
+  "M2_lawA": {
+   "P_W": 58.83697732770025,
+   "minutes_pack_model": 81.78333333333333,
+   "minutes_80pct": 65.19981437241424
+  },
+  "M2_lawB": {
+   "P_W": 21.335181133094856,
+   "minutes_pack_model": 226.4,
+   "minutes_80pct": 179.80442612926302
+  },
+  "M3_lawA": {
+   "P_W": 70.00372686111558,
+   "minutes_pack_model": 68.66666666666667,
+   "minutes_80pct": 54.7993681480813
+  },
+  "M3_lawB": {
+   "P_W": 25.853070592941684,
+   "minutes_pack_model": 186.75,
+   "minutes_80pct": 148.3831479981854
+  },
+  "M4_lawA": {
+   "P_W": 81.17047639453094,
+   "minutes_pack_model": 59.15,
+   "minutes_80pct": 47.26053326771495
+  },
+  "M4_lawB": {
+   "P_W": 32.17811583672726,
+   "minutes_pack_model": 149.95,
+   "minutes_80pct": 119.21642707313237
+  },
+  "M5_lawA": {
+   "P_W": 92.33722592794626,
+   "minutes_pack_model": 51.93333333333333,
+   "minutes_80pct": 41.54510774444839
+  },
+  "M5_lawB": {
+   "P_W": 40.31031686445155,
+   "minutes_pack_model": 119.6,
+   "minutes_80pct": 95.16571186725139
+  }
+ },
+ "mass_agent_12x1Nm_lawA": {
+  "P_W": 179.9923868677906,
+  "minutes_pack_model": 26.4
+ },
+ "mass_agent_12x1Nm_lawB": {
+  "P_W": 69.74397587961536,
+  "minutes_pack_model": 68.91666666666667
+ },
+ "idle_check": {
+  "P_W": 18.381304347826088,
+  "note": "camera-off electronics 8.99 W + 12 x 12 V x 0.06 A / 0.92"
+ },
+ "csv_rows": 12926,
+ "closed_hollow_lune_shell_own_build": {
+  "w1.2": {
+   "solid_cm3": 1766.5200019900335,
+   "closed_shell_g": 132.09104144844295
+  },
+  "w2.0": {
+   "solid_cm3": 1766.5200019900335,
+   "closed_shell_g": 217.35922601462013
+  },
+  "w3.0": {
+   "solid_cm3": 1766.5200019900335,
+   "closed_shell_g": 320.8498093436011
+  }
+ }
+}
