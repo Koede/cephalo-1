@@ -122,7 +122,7 @@ rows = [
     ("extra pieces per leg", "3 (+7 screws)", "9 (+10)", "9 (+10)", "15 (+8)"),
     ("holding power added", f"+{a['hold_power_W']['four_servos_copper_only']:.0f} to +{a['hold_power_W']['four_servos_linear_law']:.0f} W", "0", "0", "0"),
     ("wrist pin min a_c (CAD scan; record 15)", f"{scan['a_wrist_servo']['min_a_c_zero_collision_mm']} mm", f"{scan['b_gt2_belt_20T']['min_a_c_zero_collision_mm']} mm", f"{scan['b_chain25_9T']['min_a_c_zero_collision_mm']} mm", f"{scan['c_two_set_parallelogram']['min_a_c_zero_collision_mm']} mm"),
-    ("closed ball, wrist parts vs claw (mm3)", f"{wr('a_wrist_servo', ('S3_servo','S3_horn','S3_claw_plate','wrist_pin')):.0f} at a_c 15", "0 at a_c 15", "0.7 at a_c 20", "0 at a_c 15"),
+    ("closed ball, wrist parts vs claw (mm3)", f"{wr('a_wrist_servo', ('S3_servo','S3_horn','S3_claw_plate','wrist_pin')):.0f} at a_c 15", "0 at a_c 15", "2.9 at a_c 20\n(wrist 0.7 + chain 2.2)", "0 at a_c 15"),
     ("closed ball, two stages in one layer", "n/a", "no crossing", "no crossing", f"{cf['c_two_set_parallelogram']['self_collisions_mm3'].get('bar_A1 x bar_A2',0)+cf['c_two_set_parallelogram']['self_collisions_mm3'].get('bar_B1 x bar_B2',0):.0f} mm3 crossing:\nneeds 4 bar layers"),
     ("verdict", "works, heavy on power;\nbody does not fit the corner", "FAILS the load (4.7 x)", "CHOSEN", "strong and light, but packaging\nnot solved"),
 ]
@@ -135,6 +135,6 @@ for (r, c), cell in tbl.get_celld().items():
     if r == 0: cell.set_facecolor("#dfe6ee"); cell.set_text_props(weight="bold")
     elif c == 0: cell.set_facecolor("#f1f1f1"); cell.set_text_props(ha="left")
     elif rows[r - 1][0] == "verdict": cell.set_facecolor(colors["verdict"][c - 1])
-ax.set_title("Claw-orientation mechanisms evaluated on the CAD leg over the full pop-out and stance sweep (record: shoulder 153.7, elbow 32.9 deg; this CAD geometry: shoulder 135.2, elbow 10.5 deg)\n[calc + CAD; belt 27 N / 516 N [web: Phidgets, minibearings]; chain WLL 623 N [web: Zoro RS25]; servo [repo]; friction 0.4 and all part sizes [assumed]]", fontsize=10)
+ax.set_title("Claw-orientation mechanisms evaluated on the CAD leg over the full pop-out and stance sweep (record: shoulder 153.7, elbow 32.9 deg; this CAD geometry: shoulder 131.8, elbow 17.4 deg; corrected by the independent check)\n[calc + CAD; belt 27 N / 516 N [web: Phidgets, minibearings]; chain WLL 623 N [web: Zoro RS25]; servo [repo]; friction 0.4 and all part sizes [assumed]]", fontsize=10)
 fig.tight_layout(); fig.savefig(FIG + "/leg4_mechanism_comparison.png", dpi=140); plt.close(fig)
 print("figures written")

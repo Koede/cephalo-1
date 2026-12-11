@@ -1,0 +1,223 @@
+{
+ "sweeps": {
+  "GEO_default(P0=128,a_c=15,z=-9)": {
+   "h1_range": [
+    209.83583856335184,
+    344.99999999999994
+   ],
+   "shoulder_travel": 135.1641614366481,
+   "h2_range": [
+    134.3133507492818,
+    280.0
+   ],
+   "link2_abs_travel": 145.6866492507182,
+   "elbow_rel_range": [
+    -75.52248781407005,
+    -64.99999999999994
+   ],
+   "elbow_travel": 10.522487814070104,
+   "monotonic": true,
+   "reach_ok": true,
+   "E_closed": [
+    49.929101663840484,
+    -44.77649866821929
+   ],
+   "A_stance": [
+    223.61573324936268,
+    -72.53410170983727
+   ],
+   "foot_radius": 208.61573324936268,
+   "dome_base_height": 213.53410170983727,
+   "toggle_margin_single_bar_deg_shoulder": 22.41791928167595,
+   "toggle_margin_single_bar_deg_elbow": 17.156675374640898
+  },
+  "GEO_CH_chosen(P0=128,a_c=20,z=-11.5)": {
+   "h1_range": [
+    213.2250876543809,
+    344.99999999999994
+   ],
+   "shoulder_travel": 131.77491234561904,
+   "h2_range": [
+    130.8632556755739,
+    280.0
+   ],
+   "link2_abs_travel": 149.1367443244261,
+   "elbow_rel_range": [
+    -82.361831978807,
+    -64.99999999999994
+   ],
+   "elbow_travel": 17.36183197880706,
+   "monotonic": true,
+   "reach_ok": true,
+   "E_closed": [
+    52.7127971571674,
+    -49.31366025861575
+   ],
+   "A_stance": [
+    223.61573324936268,
+    -72.53410170983727
+   ],
+   "foot_radius": 203.61573324936268,
+   "dome_base_height": 211.03410170983727,
+   "toggle_margin_single_bar_deg_shoulder": 24.11254382719048,
+   "toggle_margin_single_bar_deg_elbow": 15.431627837786948
+  },
+  "record(P0=150,a_c=15,z=0)": {
+   "h1_range": [
+    191.34726738253136,
+    344.99999999999994
+   ],
+   "shoulder_travel": 153.6527326174686,
+   "h2_range": [
+    159.25808351926545,
+    280.0
+   ],
+   "link2_abs_travel": 120.74191648073455,
+   "elbow_rel_range": [
+    -32.0891838632659,
+    -64.99999999999994
+   ],
+   "elbow_travel": 32.91081613673404,
+   "monotonic": true,
+   "reach_ok": true,
+   "E_closed": [
+    61.75925925925925,
+    -17.707955091578924
+   ],
+   "A_stance": [
+    245.61573324936268,
+    -72.53410170983727
+   ],
+   "foot_radius": 230.61573324936268,
+   "dome_base_height": 222.53410170983727,
+   "toggle_margin_single_bar_deg_shoulder": 13.173633691265707,
+   "toggle_margin_single_bar_deg_elbow": 29.629041759632727
+  }
+ },
+ "single_offset_GEO_default": {
+  "shoulder": [
+   7.4,
+   0.3810703763502748,
+   22.400000000000045
+  ],
+  "elbow": [
+   117.15,
+   0.29487429991797887,
+   17.150000000000013
+  ]
+ },
+ "single_offset_GEO_CH": {
+  "shoulder": [
+   9.1,
+   0.4083304603813864,
+   24.10000000000009
+  ],
+  "elbow": [
+   115.45,
+   0.2657791588468486,
+   15.413255675573895
+  ]
+ },
+ "two_sets_levers": {
+  "stage1_max_lever_min": 11.317280063819025,
+  "stage1_sumsq_min": 255.99999999999994,
+  "stage1_sumsq_max": 256.00000000000006,
+  "stage2_max_lever_min": 11.321660974996682,
+  "analytic": 11.31370849898476
+ },
+ "wrist_moment_GEO_Nm": {
+  "3": 0.636834789,
+  "4": 0.8119432890000001,
+  "5": 0.9870517890000001
+ },
+ "wrist_moment_GEO_CH_Nm": {
+  "3": 0.656601939,
+  "4": 0.8415204390000001,
+  "5": 1.0264389390000002
+ },
+ "parallelogram_bar_force_N_4kg_two_sets": 50.74645556250001,
+ "single_offset_bar_force_N_at_16mm": 133.16819861078508,
+ "chain_links": {
+  "stage1": {
+   "exact_links": 37.34645669291339,
+   "links_even_up": 38,
+   "C_for_that": 92.07499999999999,
+   "extra_chain_len_mm": 4.149999999999977,
+   "links_even_down": 36,
+   "C_for_down": 85.725,
+   "centre_short_mm": 4.275000000000006
+  },
+  "stage2": {
+   "exact_links": 24.748031496062993,
+   "links_even_up": 26,
+   "C_for_that": 53.974999999999994,
+   "extra_chain_len_mm": 7.949999999999989,
+   "links_even_down": 24,
+   "C_for_down": 47.625,
+   "centre_short_mm": 2.375
+  }
+ },
+ "chain_pitch_dia_mm": 18.566157941035605,
+ "chain_OD_mm": 21.256481613536852,
+ "stage2_free_span_between_sprocket_OD_mm": 28.743518386463148,
+ "chordal_deviation_mm_peak": 0.025123535352810977,
+ "chordal_deviation_deg_at_pitch_radius": 0.15506412761707813,
+ "roller_slack_deg_per_0p3mm_stage": 1.8516199106475901,
+ "chain_dT_N_4kg_mu0.4": 90.65100508921564,
+ "chain_axle_sum_N": 130.65100508921563,
+ "link1_compression_N": 130.65100508921563,
+ "link1_Pcr_N": 355.38698975116,
+ "link1_SF_buckling": 2.720124422376103,
+ "link2_Pcr_N": 213.18345506353015,
+ "link2_SF_buckling": 1.6317016077905935,
+ "link2_Pcr_N_fixed_pinned_K0p7": 435.06827563985746,
+ "stud_sigma_aligned_MPa": 257.84254067042576,
+ "stud_sigma_vector_closed_MPa": 176.9121376134651,
+ "stud_sigma_vector_standing_MPa": 149.47355425655354,
+ "wrist_pin_lug_reaction_N_if_chain_internal": 12.38086128687742,
+ "wrist_pin_axle_N_build_algebraic_sum": 143.03186637609306,
+ "wrist_pin_torque_Nm_through_sprocket_hub": 0.8415204390000001,
+ "wrist_pin_torsion_shear_MPa_4mm": 66.9660687898559,
+ "tangential_force_at_pin_surface_N": 420.7602195,
+ "static_torques_chosen_geometry": {
+  "3": {
+   "shoulder_vert": 0.7034927573821859,
+   "shoulder_mu": 0.916960618714237,
+   "elbow_mu": 0.20879528421496837
+  },
+  "4": {
+   "shoulder_vert": 0.937990343176248,
+   "shoulder_mu": 1.2226141582856493,
+   "elbow_mu": 0.2783937122866246
+  },
+  "5": {
+   "shoulder_vert": 1.1724879289703098,
+   "shoulder_mu": 1.528267697857062,
+   "elbow_mu": 0.34799214035828074
+  }
+ },
+ "standup_peak_Nm_chosen_geo": {
+  "M4_mu0.0": 1.05948,
+  "M4_mu0.5": 1.2937701120629996,
+  "M5_mu0.0": 1.3243500000000001,
+  "M5_mu0.5": 1.6172126400787494
+ },
+ "standup_peak_Nm_record_geo": {
+  "M4_mu0.0": 1.3243500000000001,
+  "M4_mu0.5": 1.4515925021197627,
+  "M5_mu0.0": 1.6554375000000001,
+  "M5_mu0.5": 1.8144906276497033
+ },
+ "gt2": {
+  "pitch_dia": 12.732395447351628,
+  "dT_N_GEO": 127.53975359269673,
+  "ratio_27N": 4.7236945775072865,
+  "belt_teeth_stage1": 110.0,
+  "belt_teeth_stage2": 70.0
+ },
+ "stance_chosen": {
+  "foot_radius": 203.61573324936268,
+  "dome_base_height": 211.03410170983727
+ },
+ "note": "CG model of the build not reproduced (see verdicts); tip angle uses CG height from the build only"
+}
