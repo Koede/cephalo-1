@@ -1,0 +1,480 @@
+{
+ "tags": "[CAD] manifold3d, [calc] arithmetic, [repo] repo files, [web] public listings, [assumed] planning values",
+ "sweep": {
+  "n_steps": 401,
+  "shoulder_heading_deg": [
+   209.83583856335184,
+   344.99999999999994
+  ],
+  "shoulder_travel_deg": 135.1641614366481,
+  "link2_heading_deg": [
+   134.3133507492818,
+   280.0
+  ],
+  "link2_abs_travel_deg": 145.6866492507182,
+  "elbow_relative_deg": [
+   -75.52248781407005,
+   -64.99999999999994
+  ],
+  "elbow_travel_deg": 10.522487814070104,
+  "monotonic_h1": true,
+  "monotonic_h2": true,
+  "note": "record (pin at the rim, z_pin 0): shoulder 153.7 deg, elbow 32.9 deg [calc g3]; here pin 22 mm inboard (u 128) and wrist pin 9 mm below the claw top (a_c 15 geometry GEO), same chain lengths"
+ },
+ "geometry_changes_vs_record": {
+  "shoulder_pin_u_mm": 128.0,
+  "record_u_mm": 150.0,
+  "a_c_chain_mm": 20.0,
+  "a_c_record_mm": 15.0,
+  "wrist_pin_below_claw_top_mm": [
+   9.0,
+   11.5
+  ],
+  "record_below_mm": 0.0,
+  "why": "the shoulder servo (45.2 x 24.7 x 35, horn 11 mm from the end) must hold the leg stack to one side of the radial plane (body 7.5 to 42.5 mm off-plane in the chain layout, 17 to 52 mm in the others) and the rim is a sphere: the body corner at u+11, t=42.5..52, z=12.35 has r = sqrt((u+11)^2 + t^2 + 12.35^2), which must stay <= 147.5, so u <= 129 (chain) or 126 (others); u=128 used; the wrist pin sits 9 to 11.5 mm below the claw top so the pulley flange or sprocket (r 8 to 10.6) stays under the dome base plate; the 9T sprocket needs a_c >= 21 (CAD scan, 19 gives 21 mm3, 21 gives 0)"
+ },
+ "stance_new": {
+  "default_geo": {
+   "label": "a/b-gt2/c layout: shoulder pin u=128, a_c=15, pin 9 mm below the claw top",
+   "geometry": {
+    "P0": [
+     128.0,
+     0.0
+    ],
+    "a_c": 15.0,
+    "z_pin": -9.0
+   },
+   "foot_radius_mm": 208.61573324936268,
+   "dome_base_height_mm": 213.53410170983727,
+   "closed_elbow_uz": [
+    49.929101663840484,
+    -44.77649866821929
+   ],
+   "closed_elbow_depth_below_dome_base_mm": 44.77649866821929,
+   "stance_elbow_uz": [
+    214.93332436601617,
+    -23.293714059226865
+   ],
+   "stance_attach_uz": [
+    223.61573324936268,
+    -72.53410170983727
+   ],
+   "cg_height_4kg_mm": 215.55457077923106,
+   "tip_angle_4kg_deg": 34.38557551100112,
+   "overall_width_mm": 717.2314664987254,
+   "note": "dome CG 45 mm above its base [assumed], leg masses 0.295 kg each [assumed], tip angle of the 4-foot square support with the same CG model as the earlier study (record 36.2 deg at foot radius 230.6)"
+  },
+  "chain_geo": {
+   "label": "chain layout (chosen): shoulder pin u=128, a_c=20, pin 11.5 mm below the claw top",
+   "geometry": {
+    "P0": [
+     128.0,
+     0.0
+    ],
+    "a_c": 20.0,
+    "z_pin": -11.5
+   },
+   "foot_radius_mm": 203.61573324936268,
+   "dome_base_height_mm": 211.03410170983727,
+   "closed_elbow_uz": [
+    52.7127971571674,
+    -49.31366025861575
+   ],
+   "closed_elbow_depth_below_dome_base_mm": 49.31366025861575,
+   "stance_elbow_uz": [
+    214.93332436601617,
+    -23.293714059226865
+   ],
+   "stance_attach_uz": [
+    223.61573324936268,
+    -72.53410170983727
+   ],
+   "cg_height_4kg_mm": 212.55457077923106,
+   "tip_angle_4kg_deg": 34.11253015984278,
+   "overall_width_mm": 707.2314664987254,
+   "note": "dome CG 45 mm above its base [assumed], leg masses 0.295 kg each [assumed], tip angle of the 4-foot square support with the same CG model as the earlier study (record 36.2 deg at foot radius 230.6)"
+  },
+  "record": {
+   "foot_radius_mm": 230.62,
+   "dome_base_height_mm": 222.53,
+   "tip_angle_4kg_deg": 36.2,
+   "shoulder_pin_u_mm": 150.0,
+   "a_c_mm": 15.0
+  }
+ },
+ "wrist_load": {
+  "3kg": {
+   "F_foot_vertical_N": 7.3575,
+   "F_foot_horizontal_N": 2.943,
+   "wrist_moment_from_attach_offset_Nm": 0.1103625,
+   "wrist_moment_claw_weight_Nm": 0.11153579539103796,
+   "wrist_moment_from_friction_Nm": 0.414963,
+   "wrist_moment_total_Nm": 0.636861295391038,
+   "wrist_moment_vertical_only_Nm": 0.22189829539103795,
+   "foot_arm_mm": 141.0
+  },
+  "4kg": {
+   "F_foot_vertical_N": 9.81,
+   "F_foot_horizontal_N": 3.9240000000000004,
+   "wrist_moment_from_attach_offset_Nm": 0.14715,
+   "wrist_moment_claw_weight_Nm": 0.11153579539103796,
+   "wrist_moment_from_friction_Nm": 0.5532840000000001,
+   "wrist_moment_total_Nm": 0.8119697953910381,
+   "wrist_moment_vertical_only_Nm": 0.258685795391038,
+   "foot_arm_mm": 141.0
+  },
+  "5kg": {
+   "F_foot_vertical_N": 12.262500000000001,
+   "F_foot_horizontal_N": 4.905000000000001,
+   "wrist_moment_from_attach_offset_Nm": 0.18393750000000003,
+   "wrist_moment_claw_weight_Nm": 0.11153579539103796,
+   "wrist_moment_from_friction_Nm": 0.6916050000000001,
+   "wrist_moment_total_Nm": 0.9870782953910382,
+   "wrist_moment_vertical_only_Nm": 0.295473295391038,
+   "foot_arm_mm": 141.0
+  },
+  "claw": {
+   "volume_mm3": 142002.98018042976,
+   "mass_shell_g": 180.34378482914582,
+   "mass_used_g": 192.34378482914582,
+   "cg_bisector_mm": 74.11083629117351,
+   "cg_z_mm": -69.54820361489305
+  },
+  "note": "moment about the wrist pin held by the orientation mechanism: vertical foot force a_c inboard of the pin + claw weight (cg beyond the pin) + horizontal foot force x arm from pin to pole, all taken as adding (worst case); friction 0.4 [assumed, as the earlier study]; claw = open-top 2 mm PETG shell + tip block + attach block + 12 g cap/hardware [assumed]"
+ },
+ "wrist_load_chain_geometry": {
+  "3kg": {
+   "F_foot_vertical_N": 7.3575,
+   "F_foot_horizontal_N": 2.943,
+   "wrist_moment_from_attach_offset_Nm": 0.14715,
+   "wrist_moment_claw_weight_Nm": 0.10193924776649949,
+   "wrist_moment_from_friction_Nm": 0.4076055,
+   "wrist_moment_total_Nm": 0.6566947477664995,
+   "wrist_moment_vertical_only_Nm": 0.2490892477664995,
+   "foot_arm_mm": 138.5
+  },
+  "4kg": {
+   "F_foot_vertical_N": 9.81,
+   "F_foot_horizontal_N": 3.9240000000000004,
+   "wrist_moment_from_attach_offset_Nm": 0.1962,
+   "wrist_moment_claw_weight_Nm": 0.10193924776649949,
+   "wrist_moment_from_friction_Nm": 0.543474,
+   "wrist_moment_total_Nm": 0.8416132477664995,
+   "wrist_moment_vertical_only_Nm": 0.29813924776649947,
+   "foot_arm_mm": 138.5
+  },
+  "5kg": {
+   "F_foot_vertical_N": 12.262500000000001,
+   "F_foot_horizontal_N": 4.905000000000001,
+   "wrist_moment_from_attach_offset_Nm": 0.24525000000000002,
+   "wrist_moment_claw_weight_Nm": 0.10193924776649949,
+   "wrist_moment_from_friction_Nm": 0.6793425000000002,
+   "wrist_moment_total_Nm": 1.0265317477664997,
+   "wrist_moment_vertical_only_Nm": 0.3471892477664995,
+   "foot_arm_mm": 138.5
+  },
+  "claw": {
+   "volume_mm3": 145756.75776034468,
+   "mass_shell_g": 185.11108235563776,
+   "mass_used_g": 197.11108235563776,
+   "cg_bisector_mm": 72.7182972383288,
+   "cg_z_mm": -68.14480937332756
+  }
+ },
+ "a_wrist_servo": {
+  "servos_total": 12,
+  "extra_servos": 4,
+  "extra_servo_mass_g": 220.0,
+  "wrist_command_deg": [
+   225.6866492507182,
+   80.0
+  ],
+  "wrist_travel_deg": 145.6866492507182,
+  "singularities": "none (a servo has no toggle)",
+  "orientation_error_deg": {
+   "kinematic": 0.0,
+   "servo_backlash_deg": 0.5,
+   "servo_resolution_deg": 0.0879,
+   "source": "[repo] actuators.json backlash 0.5 deg, 0.0879 deg/count; position droop under load not known, bench needed"
+  },
+  "torque_Nm": {
+   "at_4kg": 0.8119697953910381,
+   "at_5kg": 0.9870782953910382,
+   "vs_continuous_0p98": 0.8285406075418756,
+   "vs_stall_2p94": 0.27618020251395853,
+   "vs_continuous_at_5kg": 1.0072227503990185
+  },
+  "hold_power_W": {
+   "per_servo_linear_law": 11.032839578212055,
+   "four_servos_linear_law": 44.13135831284822,
+   "per_servo_copper_only": 2.471326338045097,
+   "four_servos_copper_only": 9.885305352180389,
+   "note": "two power laws of the earlier study: current linear in torque between no-load 0.24 A and stall 2.7 A at 12 V [repo], or copper loss only (I = I_stall tau/tau_stall, R = 12/2.7 ohm)"
+  },
+  "min_attach_offset_for_body_in_corner_mm": null
+ },
+ "b_belt_chain": {
+  "gt2_20T": {
+   "name": "GT2 2 mm pitch, 6 mm wide, 20T pulleys",
+   "kind": "belt",
+   "pitch_mm": 2.0,
+   "teeth": 20,
+   "pitch_diameter_mm": 12.732395447351628,
+   "pitch_radius_mm": 6.366197723675814,
+   "wrap_angle_deg": {
+    "min": 180.0,
+    "max": 180.0,
+    "why": "equal pulleys: open belt, parallel spans, 180 deg on both pulleys for any joint angle"
+   },
+   "teeth_in_mesh": 10.0,
+   "loops": {
+    "stage1_shoulder_elbow": {
+     "centre_distance_mm": 90.0,
+     "loop_pitch_length_mm": 220.0,
+     "teeth_or_links": 110.0,
+     "centre_distance_for_that_loop_mm": 90.0,
+     "centre_distance_error_mm": 0.0,
+     "exact_links_needed": null
+    },
+    "stage2_elbow_wrist": {
+     "centre_distance_mm": 50.0,
+     "loop_pitch_length_mm": 140.0,
+     "teeth_or_links": 70.0,
+     "centre_distance_for_that_loop_mm": 50.0,
+     "centre_distance_error_mm": 0.0,
+     "exact_links_needed": null
+    }
+   },
+   "load_difference_N": {
+    "4kg_vertical_only": 40.63426971942586,
+    "4kg_friction_0.4": 127.54391720686463,
+    "5kg_friction_0.4": 155.04989606592105
+   },
+   "rating_N": 27.0,
+   "rating_src": "[web] Phidgets lists 27 N working tension, https://www.phidgets.com/?prodid=816; 1/15 of break rule, minibearings",
+   "ratio_to_rating": {
+    "4kg_vertical_only": 1.504972952571328,
+    "4kg_friction_0.4": 4.723848785439431,
+    "5kg_friction_0.4": 5.742588743182261
+   },
+   "preload_to_keep_slack_side_taut_N": 63.77195860343232,
+   "tight_side_N": 127.54391720686463,
+   "break_N": 516.0,
+   "tight_over_break": 0.24717813412183068,
+   "break_src": "[web] 516 N, https://www.minibearings.com.au/store/partslist/beltstiming2000mmpitchgt6mmwide/ (1/15 of break advised there)"
+  },
+  "gt2_40T": {
+   "name": "GT2 6 mm, 40T pulleys (needs a_c >= ~30)",
+   "kind": "belt",
+   "pitch_mm": 2.0,
+   "teeth": 40,
+   "pitch_diameter_mm": 25.464790894703256,
+   "pitch_radius_mm": 12.732395447351628,
+   "wrap_angle_deg": {
+    "min": 180.0,
+    "max": 180.0,
+    "why": "equal pulleys: open belt, parallel spans, 180 deg on both pulleys for any joint angle"
+   },
+   "teeth_in_mesh": 20.0,
+   "loops": {
+    "stage1_shoulder_elbow": {
+     "centre_distance_mm": 90.0,
+     "loop_pitch_length_mm": 260.0,
+     "teeth_or_links": 130.0,
+     "centre_distance_for_that_loop_mm": 90.0,
+     "centre_distance_error_mm": 0.0,
+     "exact_links_needed": null
+    },
+    "stage2_elbow_wrist": {
+     "centre_distance_mm": 50.0,
+     "loop_pitch_length_mm": 180.0,
+     "teeth_or_links": 90.0,
+     "centre_distance_for_that_loop_mm": 50.0,
+     "centre_distance_error_mm": 0.0,
+     "exact_links_needed": null
+    }
+   },
+   "load_difference_N": {
+    "4kg_vertical_only": 20.31713485971293,
+    "4kg_friction_0.4": 63.77195860343232,
+    "5kg_friction_0.4": 77.52494803296052
+   },
+   "rating_N": 27.0,
+   "rating_src": "[web] as above",
+   "ratio_to_rating": {
+    "4kg_vertical_only": 0.752486476285664,
+    "4kg_friction_0.4": 2.3619243927197155,
+    "5kg_friction_0.4": 2.8712943715911305
+   },
+   "preload_to_keep_slack_side_taut_N": 31.88597930171616,
+   "tight_side_N": 63.77195860343232,
+   "break_N": 516.0,
+   "tight_over_break": 0.12358906706091534
+  },
+  "chain_25_9T": {
+   "name": "ANSI 25 chain 6.35 mm pitch, 9T sprockets",
+   "kind": "chain",
+   "pitch_mm": 6.35,
+   "teeth": 9,
+   "pitch_diameter_mm": 18.566157941035605,
+   "pitch_radius_mm": 9.283078970517803,
+   "wrap_angle_deg": {
+    "min": 180.0,
+    "max": 180.0,
+    "why": "equal pulleys: open belt, parallel spans, 180 deg on both pulleys for any joint angle"
+   },
+   "teeth_in_mesh": 4.5,
+   "loops": {
+    "stage1_shoulder_elbow": {
+     "centre_distance_mm": 90.0,
+     "loop_pitch_length_mm": 241.29999999999998,
+     "teeth_or_links": 38,
+     "centre_distance_for_that_loop_mm": 92.07499999999999,
+     "centre_distance_error_mm": 2.0749999999999886,
+     "exact_links_needed": 37.34645669291339
+    },
+    "stage2_elbow_wrist": {
+     "centre_distance_mm": 50.0,
+     "loop_pitch_length_mm": 165.1,
+     "teeth_or_links": 26,
+     "centre_distance_for_that_loop_mm": 53.974999999999994,
+     "centre_distance_error_mm": 3.9749999999999943,
+     "exact_links_needed": 24.748031496062993
+    }
+   },
+   "load_difference_N": {
+    "4kg_vertical_only": 32.11641834711975,
+    "4kg_friction_0.4": 90.6610027168125,
+    "5kg_friction_0.4": 110.58095606281807
+   },
+   "rating_N": 623.0,
+   "rating_src": "[web] working load limit 140 lbf = 623 N, Zoro listing of Tsubaki RS25; tensile 875 to 1050 lbf",
+   "ratio_to_rating": {
+    "4kg_vertical_only": 0.05155123330195786,
+    "4kg_friction_0.4": 0.1455232788391854,
+    "5kg_friction_0.4": 0.17749752177017347
+   },
+   "preload_to_keep_slack_side_taut_N": 45.33050135840625,
+   "tight_side_N": 90.6610027168125,
+   "break_N": 3892.0000000000005,
+   "tight_over_break": 0.023294193914905573,
+   "mass_per_m_g": 133.93700787401573,
+   "chain_mass_per_leg_g": 54.431999999999995
+  },
+  "servos_total": 8,
+  "extra_servos": 0,
+  "singularities": "none, wrap 180 deg at every joint angle",
+  "orientation_error_deg": {
+   "kinematic": 0.0,
+   "gt2_stretch_est": null,
+   "note": "kinematically exact (equal pulleys); real error = elastic stretch + tooth/roller play over the pulley radius",
+   "gt2_stretch_stage1_deg": 2.951730655358867,
+   "gt2_stretch_stage2_deg": 1.6398503640882593,
+   "gt2_stretch_total_deg": 4.591581019447126,
+   "gt2_EA_assumed_N": 35000.0,
+   "chain_slack_est_deg": 3.7032398212951803
+  }
+ },
+ "c_parallelogram": {
+  "single_offset": {
+   "stage1_shoulder": {
+    "best_offset_direction_deg_mod180": 7.4,
+    "min_abs_sin": 0.3810703763502748,
+    "min_angle_to_toggle_deg": 22.400000000000045,
+    "sweep_heading_deg": [
+     209.83583856335184,
+     344.99999999999994
+    ]
+   },
+   "stage2_elbow": {
+    "best_offset_direction_deg_mod180": 117.2,
+    "min_abs_sin": 0.2942630309102975,
+    "min_angle_to_toggle_deg": 17.113350749281793,
+    "sweep_heading_deg": [
+     134.3133507492818,
+     280.0
+    ]
+   },
+   "record_geometry_pin_at_rim": {
+    "stage1_min_abs_sin": 0.22745473258864254,
+    "stage1_min_angle_deg": 13.14726738253134,
+    "stage2_min_abs_sin": 0.49394186658423095,
+    "stage2_min_angle_deg": 29.599999999999998,
+    "note": "reproduces the skeptic's 13 deg / 29.5 deg for the record geometry"
+   },
+   "verdict": "A single fixed offset can sit between the sweeps (best direction 7.4 deg, never closer than 22.4 deg to the toggle at the shoulder stage, 17.1 deg at the elbow stage), so the exact toggle is avoided, BUT the lever is only 0.38 x offset (shoulder) / 0.29 x offset (elbow): the bar carries 2.6 x the ideal force; with 16 mm offset that is 133 N against a 10 x 4 PETG bar that buckles at 130 N; it would need an offset of 42 mm for the same force as the two-set pair. So a plain double parallelogram does not work, and no single offset choice rescues it.",
+   "bar_force_4kg_N_at_s16_stage1": 133.17254596902305,
+   "bar_force_ratio_vs_ideal": 2.624187189719553,
+   "offset_needed_for_50N_mm": 42.026838964583206
+  },
+  "two_sets_90deg": {
+   "offset_mm": 16.0,
+   "chosen_offsets_uz": {
+    "stage1": [
+     [
+      0.0,
+      -16.0
+     ],
+     [
+      -16.0,
+      0.0
+     ]
+    ],
+    "stage2": [
+     [
+      16.0,
+      0.0
+     ],
+     [
+      0.0,
+      -16.0
+     ]
+    ]
+   },
+   "min_lever_mm": {
+    "stage1_either_bar_max": 11.317280063819025,
+    "stage2_either_bar_max": 11.321660974996682,
+    "analytic_min": 11.31370849898476
+   },
+   "sum_of_squares_check": {
+    "stage1_min": 255.99999999999994,
+    "stage1_max": 256.00000000000006,
+    "expected": 256.0
+   },
+   "bar_force_max_N_4kg": {
+    "stage1": 50.74808353323083,
+    "stage2": 50.74797005194181,
+    "analytic": 50.74811221193988
+   },
+   "bar_force_max_N_5kg": 61.692393461939886,
+   "toggle": "none: sum of squared levers = s^2 at every angle; either bar alone is 0 at a toggle but the other is then at its full lever s",
+   "statically_indeterminate": "yes: two bars load one plate; they share in proportion to lever and stiffness; needs close pin fits (0.1 mm radial) or one bar goes slack"
+  },
+  "servos_total": 8,
+  "extra_servos": 0,
+  "kinematic_residual_bar_length_mm": 2.842170943040401e-14,
+  "orientation_error_deg": {
+   "kinematic": 0.0,
+   "pin_play_stage1_deg": 2.0257117113534893,
+   "pin_play_stage2_deg": 2.0257117113534893,
+   "note": "play 0.2 mm per pin x 2 pins per bar / minimum lever 11.3 mm [assumed clearance]; one-sided under load, so it is a offset not a wobble; stage errors add (two stages)",
+   "total_two_stages_deg": 4.0514234227069785
+  },
+  "bar_section_mm": [
+   10.0,
+   4.0
+  ],
+  "bar_buckling_N": {
+   "stage1_L90": 129.97009910899567,
+   "stage2_L50": 421.103121113146
+  },
+  "bar_buckling_safety": {
+   "stage1_4kg": 2.5610838884957836,
+   "stage2_4kg": 8.297930354300606,
+   "stage1_5kg": 2.1067443134489277
+  },
+  "bar_tension_MPa_4kg": 1.268702088330771,
+  "bar_pin_bearing_MPa_4kg": 3.171755220826927,
+  "pin_shear_MPa_4kg": 4.038404173377052
+ }
+}
