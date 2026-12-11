@@ -73,3 +73,10 @@ Variants come from the `R2_OVERRIDE` hook in toolhand_r2_cad.py (`n`, `pitch`, `
 - E magazine in the arm, through the connector: does not fit. A 3-tool magazine reaches 28 mm from the arm axis; the tip bay face is dia 40 (20 mm). It would also move the shared coupler pin board.
 - Screw feed from the barrel (earlier idea): dropped. The cartridge only reaches the barrel after 45 of the 69 mm stroke, so a barrel thread can feed the last 24 mm only.
 The widest reach (44.3 mm) is set by the rear plate and the selector motor, not by the feed.
+
+## Plunger rethink: central linear extender (2026-12-11)
+Forest: make the feed "like the linear extender", in the centre of the cylinder magazine, pushing from inside. `toolhand_r2_plunger_study.py` slices the real R2 meshes and checks a central column by boolean.
+- **Clearance maths.** A column of r 5.7 on the cylinder axis is free only z 5.2..81.5 (rear plate below, bulkhead above); above that the housing, barrel bearing, spindle and the as-built 150/210 deg spin motors (11.6 mm from the axis) are in the way. The arm path (radial, station side) hits the selector worm (z 3.4..12.6), so the worm has to move off the station azimuth. Spin motors at 100/220/340 deg stay 14 mm or more from the axis (and balance the gear side force).
+- **Free circle** between the chamber walls is r 5.86: rotating sleeve (r 4.8..5.7, 5 slits), stationary slotted tube (r 3.7..4.6), screw dia 4 or a belt loop.
+- **Arm** parks below the wheel (z 5.3), so the cylinder and wheel go up 3.1 mm and the stroke is 83 mm.
+- L1 central screw, 2 mm lead: self-locks (mu > 0.14), 42 N at stall, 2.7 s per stroke. L2 central belt: 0.9 s, 8 N hold is 20 % of stall (0.64x heat guideline), no self-lock, belt cannot be tensioned inside the tube. L3 bought micro actuator (PQ12 class): does not fit.
