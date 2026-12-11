@@ -48,7 +48,7 @@ class Timeline:
             ct = ct1
             add("arm up: screw lifts the arm to tool %d's flange" % k, rise, k, lambda u, c=ct: dict(ct=c, s=0.0, spin=0.0, rpm=0.0, arm=C.ARM_PARK_TOP + (C.ARM_TOP0 - C.ARM_PARK_TOP) * ss(u)))
             add("feed: arm pushes tool %d into the barrel" % k, push, k, lambda u, c=ct: dict(ct=c, s=C.STROKE * ss(u), spin=0.0, rpm=0.0, arm=C.ARM_TOP0 + C.STROKE * ss(u)))
-            add("spin: three N20 pinions drive the barrel (tool %d working)" % k, 1.60, k, lambda u, c=ct: dict(ct=c, s=C.STROKE, spin=720.0 * u, rpm=75.0, arm=C.ARM_TOP0 + C.STROKE))
+            add("spin: five N20 pinions drive the barrel (tool %d working)" % k, 1.60, k, lambda u, c=ct: dict(ct=c, s=C.STROKE, spin=720.0 * u, rpm=75.0, arm=C.ARM_TOP0 + C.STROKE))
             add("pull-back: arm retracts, magnets bring tool %d home" % k, push, k, lambda u, c=ct: dict(ct=c, s=C.STROKE * (1 - ss(u)), spin=0.0, rpm=0.0, arm=C.ARM_TOP0 + C.STROKE * (1 - ss(u))))
             add("arm down: arm parks under the wheel", rise, -1, lambda u, c=ct: dict(ct=c, s=0.0, spin=0.0, rpm=0.0, arm=C.ARM_TOP0 - (C.ARM_TOP0 - C.ARM_PARK_TOP) * ss(u)))
         add("selector: turn back to the start", 0.49 + 0.10, -1, lambda u, a=ct: dict(ct=a * (1 - ss(u)), s=0.0, spin=0.0, rpm=0.0, arm=C.ARM_PARK_TOP))
@@ -137,7 +137,7 @@ def plots(chk, path):
     L = chk["loads"]; Lk = lambda p: [x for k_, x in L.items() if k_.startswith(p)][0]; fig, ax = plt.subplots(2, 2, figsize=(15, 10.5), dpi=110)
     # 1: spin torque-speed
     Ts_ = Lk("spin: barrel stall torque")[0]
-    W0 = Lk("spin: no-load barrel speed"); a = ax[0, 0]; T = np.linspace(0, Ts_, 50); a.plot(T, W0 * (1 - T / Ts_), color="#1d6fb8", lw=2.2, label="3 x N20 150:1 at 12 V (stall %.2f N m at 0.95 efficiency)" % Ts_)
+    W0 = Lk("spin: no-load barrel speed"); a = ax[0, 0]; T = np.linspace(0, Ts_, 50); a.plot(T, W0 * (1 - T / Ts_), color="#1d6fb8", lw=2.2, label="5 x N20 75:1 at 12 V (stall %.2f N m at 0.95 efficiency)" % Ts_)
     for nm, Tq, rpm, c in (("drill", 0.15, 100, "#2f9a63"), ("screw", 0.30, 60, "#e0a33a"), ("seat", 1.00, 40, "#d2542d")):
         a.plot([Tq], [rpm], "o", color=c, ms=9); a.annotate("%s: wanted %d rpm at %.2f N m (line gives %.0f)" % (nm, rpm, Tq, W0 * (1 - Tq / Ts_)), (Tq, rpm), (8, -14), textcoords="offset points", fontsize=9)
     a.axvline(1.9, color="#888", ls="--"); a.text(1.88, 5, "coupler design twist 1.9 N m", rotation=90, ha="right", fontsize=9, color="#555")
@@ -150,14 +150,14 @@ def plots(chk, path):
             ("feed arm root bending at motor stall (needs the limit)", L["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"][2] / 30.0),
             ("feed gear tooth z10, motor stall (30 MPa)", L["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] / 30.0),
             ("pinion shaft bending (est. 200 MPa steel)", L["spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)"][1] / 200.0),
-            ("gearbox torque, seat move, 2 of 3 pinions sharing (20 kg mm)", L["spin: gearbox torque at the seat move / 20 kg mm limit, with 3 / 2 / 1 pinions carrying the load"][1]),
+            ("gearbox torque, seat move, 4 of 5 pinions sharing (20 kg mm)", Lk("spin: gearbox torque at the seat move")[1]),
             ("selector gearbox at stall (20 kg mm)", L["selector: gearbox torque at stall / 20 kg mm limit"]),
             ("feed advance heat (4.8x the heat at 25 % torque; limit set at 4x, transient)", L["feed: advance under the 8 N push + 2 N friction: share of stall thrust, motor current (A), heat (W), heat / continuous guideline (x)"][3] / 4.0),
             ("selector sleeve strips at the 40 % current limit (30 MPa)", Lk("selector: sleeve strips")[1] / 30.0),
             ("selector tooth where a slit crosses the worm, 40 % limit (30 MPa)", Lk("selector: wheel torque path")[1] / 30.0),
             ("selector tooth where a slit crosses the worm, motor stall (30 MPa)", Lk("selector: wheel torque path")[0] / 30.0),
             ("feed 10 N advance vs lowest screw buckling load", 10.0 / Lk("feed: screw buckling")[0]),
-            ("12 V pin, all five motors stalled (5.2 A)", L["12 V pin: all 5 N20 stalled (A) / rating 5.2 A"][0] / 5.2),
+            ("12 V pin, all seven motors stalled (5.2 A)", Lk("12 V pin: all")[0] / 5.2),
             ("coupler twist at spin stall (1.9 N m)", Ts_ / 1.9),
             ("selector chamber error vs bore tolerance", 2.3 / 2.4),
             ("selector chamber error vs arm slit tolerance", 2.3 / chk["3c chamber angle error the arm slits tolerate, + / - side (deg); the bulkhead bore tolerates 2.4"]["1"]),
@@ -188,7 +188,7 @@ def plots(chk, path):
     a.set_yticks(range(len(ks))); a.set_yticklabels(ks, fontsize=8.5)
     for i, k in enumerate(ks): a.text(g[k] + 0.02, i, "%.2f" % g[k], va="center", fontsize=8)
     a.set(xlabel="minimum gap (mm)", title="Tightest 14 clearances (all sweeps: no overlap)"); a.grid(alpha=.3, axis="x")
-    fig.suptitle("R2-lite revolver tool hand (3 spin N20, central lead-screw feed): drive loads, margins, mass and clearances (CAD checks)", fontsize=14)
+    fig.suptitle("R2-lite revolver tool hand (5 spin N20, central lead-screw feed): drive loads, margins, mass and clearances (CAD checks)", fontsize=14)
     fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(path); plt.close(fig)
 
 

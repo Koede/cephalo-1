@@ -8,7 +8,7 @@ Shrinks rev 1 (toolhand_revolver_cad.py) as chosen on the shrink-study card:
   * feed: Pololu N20 30:1 (encoder) standing on the rear plate, a printed spur train in the plate (z10 - z10 - z10 - z12) turns a 2 mm-lead printed screw on the
     cylinder axis inside a stationary slotted tube; the nut carries an arm that goes out through slits in the rotating sleeve, the wheel and the chamber's
     inner wall and pushes the cartridge flange from behind.  The cylinder turns on the tube.  The arm parks under the wheel for a turn.
-  * spin: three Pololu N20 150:1 (0/120/240 deg: no net side force; chosen 2026-12-11 for screw-driving torque) turning a printed z42 m0.8 ring gear on the barrel through 8 mm wide z12 pinions (3.5:1)
+  * spin: five Pololu N20 75:1 (every 72 deg: no net side force; chosen 2026-12-11 for drill speed and screw-driving torque) turning a printed z42 m0.8 ring gear on the barrel through z12 pinions (3.5:1)
   * controller: Seeed XIAO RP2040 + 3 dual drivers + hall switches (boxes only)
 Same frame as rev 1: z = tool axis, z = 0 = bottom face of the coupler's hand base, cylinder axis at x = -E.  mm, g.
 Gears and the worm are modelled to the tip circle (as rev 1's gears); outboard bearings are 683ZZ (3 x 7 x 3), barrel bearings 6704-2RS.
@@ -51,7 +51,7 @@ P = dict(
     # worm / wheel
     worm_pd=8.0, wheel_z=15, wheel_m=1.0, wheel_zc=10.7, wheel_t=5.0,
     # spin ring gear
-    ring_z=42, pin_z=12, g_m=0.8, g_b=8.0,
+    ring_z=42, pin_z=12, g_m=0.8, g_b=6.0,
     # N20 outline (Pololu 12 V HPCB): body 12 x 10, length 25.6 (no encoder) / 32.5 (encoder), 3 mm D shaft 9 mm long, gearbox 9 mm
     n20=dict(w=12.0, h=10.0, L=25.6, L_spin=26.0, L_enc=32.5, shaft_r=1.5, shaft_L=9.0),
 )
@@ -67,7 +67,7 @@ STROKE = Z_SP0 - P["z_cyl0"]                                   # 69.0
 RING_PD = P["ring_z"] * P["g_m"]; RING_OD = RING_PD + 2 * P["g_m"]
 PIN_PD = P["pin_z"] * P["g_m"]; PIN_OD = PIN_PD + 2 * P["g_m"]
 MOTOR_R = (RING_PD + PIN_PD) / 2                               # pinion centre radius 21.6
-MOTOR_ANG = tuple(P.get("motor_ang", (0.0, 120.0, 240.0)))             # three motors, 120 deg apart: no net gear side force on the barrel bearings
+MOTOR_ANG = tuple(P.get("motor_ang", (0.0, 72.0, 144.0, 216.0, 288.0)))   # five motors, 72 deg apart: no net gear side force on the barrel bearings
 XW = CX - (P["wheel_z"] * P["wheel_m"] + P["worm_pd"]) / 2    # worm axis x (11.5 from the cylinder axis, on the -x side: the +x side is the arm's path)
 ZW = P["wheel_zc"]                                             # worm and wheel mid-plane height
 Y_SEL = 7.4                                                    # selector motor face (|y|); the selector subassembly is built toward +y and mirrored to -y
@@ -81,13 +81,13 @@ GA, GI1, GI2, GB = _gc(_D[0]), _gc(_D[1]), _gc(_D[2]), _gc(_D[3])
 FEED_D = _D[3]                                                 # 31 mm: the motor stands outside the chamber envelope (r 23.06)
 FEED_MOTOR_FACE = 10.0                                         # motor gearbox face z (shaft 9 long reaches z 1.0, 0.2 above the pocket floor, inside the gear bore)
 ARM_TOP0 = P["z_cyl0"] - P["neck_L"] - P["flange_L"] - P["arm_gap"]   # arm top (push face) when it touches the stored flange (s = 0)
-Z_FRONT = Z_SP0 + 31.2                                         # front barrel bearing / cage plate bottom (8 mm pinions + a 1.4 mm printed hub under the pinion bearing)
-Z_RGEAR = (Z_SP0 + 21.6, Z_SP0 + 29.6)                         # ring gear and pinion z range
+Z_FRONT = Z_SP0 + 28.0                                         # front barrel bearing / cage plate bottom
+Z_RGEAR = (Z_SP0 + 21.6, Z_SP0 + 27.6)                         # ring gear and pinion z range
 Z_TUBE_TOP = Z_SP0 + 21.0
 Z_MOTOR_BOT = Z_SP0 - 4.6
 Z_MOTOR_TOP = Z_MOTOR_BOT + P["n20"]["L_spin"]                # Z_SP0 + 21.4 (150:1 gearbox, 26 mm)
 LUG_AZ = (100.0, 180.0, 220.0)
-PIN_STUB_TOP = Z_FRONT + 2.4                                    # printed pinion stub tip inside the pinion bearing; the steel shaft ends at Z_MOTOR_TOP + shaft_L = Z_SP0 + 30.4
+PIN_STUB_TOP = Z_MOTOR_TOP + P["n20"]["shaft_L"]               # shaft tip (Z_SP0 + 30.4)
 
 
 def post_xy(a):
@@ -325,6 +325,7 @@ def housing():
         m += rbox(a, 14.5, MOTOR_R - 5.2, -3.0, 3.0, zs, zs + bw)                    # tie web seat -> sleeve
         m += motor_tube(a)
     m -= cyl(bo, zs - 1, zs + bw, n=96)
+    m -= cyl(P["col_r"][1] + 0.7, BH[1] - 1, Z_COL_TOP + 0.5, (CX, 0), 48)                 # keep-out around the stationary column (the 144 / 216 deg motor feet reach it)
     return m
 
 
@@ -379,9 +380,8 @@ def worm():
 
 def pinion(a):
     x, y = motor_xy(a)
-    z_sh = Z_MOTOR_TOP + P["n20"]["shaft_L"]                                                       # steel shaft tip
-    m = cyl(PIN_OD / 2, Z_RGEAR[0], Z_RGEAR[1], (x, y), 48) + cyl(3.0, Z_RGEAR[1] - 0.01, Z_FRONT - 0.2, (x, y), 24) + cyl(1.5, Z_FRONT - 0.3, PIN_STUB_TOP, (x, y), 16)   # gear, hub, stub for the pinion bearing
-    return m - cyl(1.5, Z_RGEAR[0] - 1, z_sh, (x, y), 16)
+    m = cyl(PIN_OD / 2, Z_RGEAR[0], Z_RGEAR[1], (x, y), 48)
+    return m - cyl(1.5, Z_RGEAR[0] - 1, Z_RGEAR[1] + 1, (x, y), 16)
 
 
 def n20_body(kind, **kw):
@@ -396,7 +396,7 @@ def n20_body(kind, **kw):
     else:
         a = kw["a"]; x, y = motor_xy(a)
         body = box(-n["h"] / 2, n["h"] / 2, -n["w"] / 2, n["w"] / 2, Z_MOTOR_BOT, Z_MOTOR_TOP).rotate([0, 0, a]).translate([x, y, 0])
-        m = body + cyl(n["shaft_r"], Z_MOTOR_TOP - 0.01, Z_MOTOR_TOP + n["shaft_L"], (x, y), 16)
+        m = body + cyl(n["shaft_r"], Z_MOTOR_TOP - 0.01, PIN_STUB_TOP, (x, y), 16)
     return m
 
 
@@ -585,7 +585,7 @@ def assembly(phi=0.0, sel=0, s=0.0, spin=0.0, arm=None):
     return out
 
 
-BOUGHT_MASS = {"hw_motor_sel": 10.5, "hw_motor_feed": 10.5, "hw_motor_spin_0": 9.5, "hw_motor_spin_1": 9.5, "hw_motor_spin_2": 9.5,
+BOUGHT_MASS = {"hw_motor_sel": 10.5, "hw_motor_feed": 10.5, "hw_motor_spin_0": 9.5, "hw_motor_spin_1": 9.5, "hw_motor_spin_2": 9.5, "hw_motor_spin_3": 9.5, "hw_motor_spin_4": 9.5,
                "hw_brg_barrel_rear": 5.0, "hw_brg_barrel_front": 5.0, "hw_brg_worm": 0.5, "hw_brg_screw_top": 0.5,
                "hw_brg_pinion_0": 0.5, "hw_brg_pinion_1": 0.5, "hw_brg_pinion_2": 0.5, "hw_brg_pinion_3": 0.5, "hw_pin_idler_0": 0.2, "hw_pin_idler_1": 0.2,
                "hw_xiao": 3.0, "hw_driver_0": 1.6, "hw_driver_1": 1.6, "hw_driver_2": 1.6}

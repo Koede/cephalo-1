@@ -15,11 +15,12 @@ from toolhand_revolver_checks import bb_hit, ov, group, rest, gap, centroid
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = C.P
 TOL = 0.01
+NM = len(C.MOTOR_ANG)
 ALLOWED = {frozenset(p) for p in [
     ("worm", "hw_motor_sel"), ("worm", "hw_brg_worm"), ("worm", "cylinder"),
     ("feed_screw", "feed_idler_0"), ("feed_idler_0", "feed_idler_1"), ("feed_idler_1", "feed_gear_b"), ("feed_gear_b", "hw_motor_feed"),
     ("feed_idler_0", "hw_pin_idler_0"), ("feed_idler_1", "hw_pin_idler_1"), ("feed_screw", "hw_brg_screw_top"),
-] + [(f"pinion_{i}", f"hw_motor_spin_{i}") for i in range(3)] + [(f"pinion_{i}", "spindle") for i in range(3)] + [(f"hw_brg_pinion_{i}", f"hw_motor_spin_{i}") for i in range(3)]}
+] + [(f"pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)] + [(f"pinion_{i}", "spindle") for i in range(NM)] + [(f"hw_brg_pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)]}
 
 
 def pair_overlaps(asm, moving=None):
@@ -67,8 +68,8 @@ def mass_props(asm, table):
 
 KG = 0.0980665
 NM = len(C.MOTOR_ANG)
-SPIN = 150                                                        # spin motors: Pololu 12 V HPCB N20 150:1 (pololu.com/product/3042/specs: 220 rpm, 1.8 kg cm, 0.75 A)
-N20 = {30: (1100, 0.39), 100: (330, 1.3), 150: (220, 1.8)}      # ratio -> (no-load rpm, stall kg cm), Pololu 12 V HPCB
+SPIN = 75                                                         # spin motors: Pololu 12 V HPCB N20 75:1 (pololu.com/product/3040/specs: 450 rpm, 1.0 kg cm, 0.75 A, 26 mm)
+N20 = {30: (1100, 0.39), 75: (450, 1.0), 100: (330, 1.3), 150: (220, 1.8)}      # ratio -> (no-load rpm, stall kg cm), Pololu 12 V HPCB
 R_WIRE = 12.0 / 0.75                                              # ohm from the 0.75 A stall current at 12 V
 
 
@@ -133,7 +134,7 @@ def loads(m_g, com):
     res["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] = round(lewis(Ts(30) / (P["gA_z"] * P["g1_m"] / 2 / 1000), P["g1_b"], P["g1_m"], 0.2), 1)
     res["feed: screw thread shear at stall, 2.5 turns of a 2-start 1 mm pitch thread, depth 0.5 (MPa)"] = round(F_stall / (math.pi * 3.5 * 5.0 * 0.5), 2)
     res["feed: gearbox torque at stall / 20 kg mm limit"] = round(Ts(30) / (20e-3 * g), 2)
-    # --- spin: three N20 150:1, z12 -> z42 m0.8
+    # --- spin: five N20 75:1, z12 -> z42 m0.8
     ratio = P["ring_z"] / P["pin_z"]; eta_g = 0.85; eta_pk = 0.95
     pin_r = C.PIN_PD / 2 / 1000; ring_r = C.RING_PD / 2 / 1000
     T_barrel_stall = NM * Ts(SPIN) * ratio * eta_pk                  # peak (stall) torque with the high efficiency 0.95 (design twist for the coupler)
@@ -145,10 +146,10 @@ def loads(m_g, com):
         w = N20[SPIN][0] / ratio * max(0.0, 1 - T / T_stall85)
         Tm = T / (NM * ratio * eta_g); share = Tm / Ts(SPIN); I = share * 0.75 + 0.065
         res["spin %s: speed (rpm, wanted %d), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)" % (nm, rpm)] = [round(w, 1), rpm, bool(w >= rpm), round(share, 2), round(I, 2), round(I ** 2 * R_WIRE, 2), round(I ** 2 / (0.25 * 0.75) ** 2, 1)]
-    res["spin: pinion z12 m0.8 b8 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
+    res["spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
     res["spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)"] = [round(F_t, 1), round(math.hypot(F_t, F_t * math.tan(math.radians(20))) * 5.0 * 4.0 / 9.0 / (math.pi * 3.0 ** 3 / 32), 1)]
     res["spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)"] = round(Ts(SPIN) * 1000 / 1.2 / 12.0, 1)
-    res["spin: gearbox torque at the seat move / 20 kg mm limit, with 3 / 2 / 1 pinions carrying the load"] = [round(1.0 / (n * ratio * eta_g) / (20e-3 * g), 2) for n in (3, 2, 1)]
+    res["spin: gearbox torque at the seat move / 20 kg mm limit, with %d / %d / %d pinions carrying the load" % (NM, NM - 1, NM - 2)] = [round(1.0 / (n * ratio * eta_g) / (20e-3 * g), 2) for n in (NM, NM - 1, NM - 2)]
     res["spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)"] = round(Ts(SPIN) / (20e-3 * g), 2)
     res["printed allowable used (MPa)"] = 30.0
     # --- pull-back: the arm only pushes; two 3 x 1.5 N52 magnets (arm head, cartridge flange, opposite poles) bring the cartridge home
@@ -292,17 +293,17 @@ def main():
         "screw to column wall": gap(A["feed_screw"][0], A["feed_base"][0]),
         "ring gear to housing tubes": gap(A["spindle"][0], A["housing"][0]),
         "ring gear to housing_top plate": gap(A["spindle"][0], A["housing_top"][0]),
-        "pinion to housing_top": min(gap(A["pinion_%d" % i][0], A["housing_top"][0]) for i in range(3)),
-        "pinion to housing tube": min(gap(A["pinion_%d" % i][0], A["housing"][0]) for i in range(3)),
+        "pinion to housing_top": min(gap(A["pinion_%d" % i][0], A["housing_top"][0]) for i in range(NM)),
+        "pinion to housing tube": min(gap(A["pinion_%d" % i][0], A["housing"][0]) for i in range(NM)),
         "feed motor to ring gear": gap(A["hw_motor_feed"][0], A["spindle"][0]),
-        "feed motor to spin motors": min(gap(A["hw_motor_feed"][0], A["hw_motor_spin_%d" % i][0]) for i in range(3)),
+        "feed motor to spin motors": min(gap(A["hw_motor_feed"][0], A["hw_motor_spin_%d" % i][0]) for i in range(NM)),
         "feed motor to housing_top": gap(A["hw_motor_feed"][0], A["housing_top"][0]),
         "feed motor to housing": gap(A["hw_motor_feed"][0], A["housing"][0]),
         "feed motor to bulkhead": gap(A["hw_motor_feed"][0], A["bulkhead"][0]),
         "feed motor to selector motor": gap(A["hw_motor_feed"][0], A["hw_motor_sel"][0]),
         "feed motor to worm tower (rear plate)": gap(A["hw_motor_feed"][0], A["rear_plate"][0]),
-        "selector motor to spin motors": min(gap(A["hw_motor_sel"][0], A["hw_motor_spin_%d" % i][0]) for i in range(3)),
-        "spin motors to rail": min(gap(A["hw_motor_spin_%d" % i][0], A["rail"][0]) for i in range(3)),
+        "selector motor to spin motors": min(gap(A["hw_motor_sel"][0], A["hw_motor_spin_%d" % i][0]) for i in range(NM)),
+        "spin motors to rail": min(gap(A["hw_motor_spin_%d" % i][0], A["rail"][0]) for i in range(NM)),
         "deployed tool to housing_top": gap(D["cart0"][0], D["housing_top"][0]),
         "xiao to cylinder": gap(A["hw_xiao"][0], cyl),
     }
