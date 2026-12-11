@@ -10,6 +10,9 @@ PNG renders and caches are left out.
 - `coupler-revB.md`: the hand/arm coupler, rev B.1 fixes and the rev B.2 optimisation.
   Code: `handmount_b.py` (geometry, checks, STLs), `coupler_opt.py`, `coupler_hand3_fit.py`, `coupler_viewer.py`.
   STLs: `handmount_b_stl/`. Live viewer: https://claude.ai/artifact/Cp2PWLZZN2RphhcBBLhQCe
+- `toolhand_barrel_study.md` and `toolhand_revolver/`: the revolver tool hand (five tools stored in a turning cylinder,
+  fed one at a time into a spinning barrel). CAD: `toolhand-revolver-cad.md`. Animated tool-change sim with loads and
+  collision checks: `toolhand-revolver-sim.md`; live viewer: https://claude.ai/artifact/M5rmje8QkFt6QnivjuH71M
 - `wheelhand.md`: the wheel hand (`wheelhand.py`, `wheelhand_sizing.py`, STLs in `wheelhand_stl/`).
 - `scabbard-drive.md`: the belly rotor drives (`scabbard_drive.py`).
 - `battery-packs.md`: flight battery bays, capacity, CG and sag thrust-to-weight (`battery_bay.py`), with the pack
