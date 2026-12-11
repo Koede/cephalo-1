@@ -1,0 +1,372 @@
+{
+ "tags": "[repo] cephalo0/arms/actuators.json (mass, stall, current, backlash); [web] STS3250 body 45.22 x 24.72 x 35 mm, 74.5 g (openelab.io Feetech STS3250-C001 listing; one vendor, not a datasheet); [calc]; [CAD]; [assumed] where marked",
+ "servo_data": {
+  "STS3215": {
+   "name": "STS3215",
+   "mass_g": 55.0,
+   "stall": 2.94,
+   "I_st": 2.7,
+   "I_nl": 0.24,
+   "cont": 0.98
+  },
+  "STS3250": {
+   "name": "STS3250",
+   "mass_g": 74.5,
+   "stall": 4.9,
+   "I_st": 4.2,
+   "I_nl": 0.3,
+   "cont": 1.6333333333333335
+  },
+  "repo_note": "continuous = stall / 3 is a repo convention, not a datasheet value",
+  "dimensions_STS3250": "NOT in cephalo0/arms/actuators.json (mass 74.5 g, torque, current only). [web] one vendor lists 45.22 x 24.72 x 35 mm = the STS3215 box (45.2 x 24.7 x 35 [repo]); not a datasheet"
+ },
+ "static_torques_new_geometry": {
+  "3kg_4legs": {
+   "F_foot_N": 7.3575,
+   "shoulder_vertical_Nm": 0.7226890601380489,
+   "shoulder_mu0p4_Nm": 0.9489836583163217,
+   "elbow_mu0p4_Nm": 0.22508131638373602
+  },
+  "3kg_3legs": {
+   "F_foot_N": 9.81,
+   "shoulder_vertical_Nm": 0.9635854135173986,
+   "shoulder_mu0p4_Nm": 1.2653115444217624,
+   "elbow_mu0p4_Nm": 0.3001084218449814
+  },
+  "4kg_4legs": {
+   "F_foot_N": 9.81,
+   "shoulder_vertical_Nm": 0.9635854135173986,
+   "shoulder_mu0p4_Nm": 1.2653115444217624,
+   "elbow_mu0p4_Nm": 0.3001084218449814
+  },
+  "4kg_3legs": {
+   "F_foot_N": 13.08,
+   "shoulder_vertical_Nm": 1.2847805513565316,
+   "shoulder_mu0p4_Nm": 1.6870820592290166,
+   "elbow_mu0p4_Nm": 0.4001445624599752
+  },
+  "5kg_4legs": {
+   "F_foot_N": 12.262500000000001,
+   "shoulder_vertical_Nm": 1.2044817668967482,
+   "shoulder_mu0p4_Nm": 1.5816394305272028,
+   "elbow_mu0p4_Nm": 0.37513552730622673
+  },
+  "5kg_3legs": {
+   "F_foot_N": 16.35,
+   "shoulder_vertical_Nm": 1.6059756891956645,
+   "shoulder_mu0p4_Nm": 2.1088525740362707,
+   "elbow_mu0p4_Nm": 0.500180703074969
+  }
+ },
+ "standup_peak_shoulder_Nm": {
+  "4kg_mu0.0": 1.05948,
+  "4kg_mu0.5": 1.3407430771478532,
+  "5kg_mu0.0": 1.3243500000000001,
+  "5kg_mu0.5": 1.6759288464348165
+ },
+ "opt_ii_limit_mass": {
+  "shoulder_torque_4kg_Nm": 1.2653115444217624,
+  "ratio_to_continuous": 1.2911342290017984,
+  "mass_for_continuous_4legs_kg": 3.098051240646358,
+  "mass_for_continuous_3legs_kg": 2.3235384304847684,
+  "stance_over_stall": 0.4303780763339328,
+  "standup_peak_over_stall_mu0p5_4kg": 0.45603506025437185,
+  "planned_mass_kg": "3.91 planned [earlier mass study, calc], +0.077 chain net, + tensioners and wrist screws (v6): about 4.0 kg",
+  "note": "the stance sits at 1.25 x the repo continuous figure; a hold duty limit has no number to hang on: the repo has no thermal data for a held STS3215 (stall/3 is a convention); the bench measurement of one servo holding the lever load decides it. A mass limit of about 3.2 kg is below the planned mass, so (ii) means 'run it hot and measure'"
+ },
+ "opt_i_sts3250_fit": {
+  "max_shoulder_pin_u_mm": {
+   "STS3215_box": 129.7264053951949,
+   "STS3250_web_box": 129.72537586465478,
+   "hypothetical_plus2mm_box_assumed": 128.62242376431823
+  },
+  "pin_u_used_mm": 128.0,
+  "rim_r_mm": 147.5,
+  "note": "max u so the body (t -42.5 .. -7.5, horn 11 mm from the end) stays inside r = 147.5 [CAD bisection]; the 35 mm side is assumed along t as in the earlier CAD (repo gives only the box)",
+  "web_box": {
+   "pin_u_mm": 128.0,
+   "foot_radius_mm": 206.22481279484185,
+   "dome_base_height_mm": 215.39249003678992,
+   "tip_angle_4kg_deg": 34.033957514754945,
+   "shoulder_travel_deg": 129.19889753210944,
+   "elbow_travel_deg": 22.532149236619944,
+   "closed_ball_raw_mm3": {
+    "vs_dome": 388.6,
+    "vs_own_claw": 153.4,
+    "vs_other_claws": 46.1,
+    "vs_other_legs": 0.0,
+    "outside_R150": 0.0
+   },
+   "same_as_STS3215_by_construction": true
+  },
+  "plus2mm_assumed": {
+   "pin_u_mm": 128.0,
+   "foot_radius_mm": 206.22481279484185,
+   "dome_base_height_mm": 215.39249003678992,
+   "tip_angle_4kg_deg": 34.033957514754945,
+   "shoulder_travel_deg": 129.19889753210944,
+   "elbow_travel_deg": 22.532149236619944,
+   "closed_ball_raw_mm3": {
+    "vs_dome": 388.6,
+    "vs_own_claw": 153.4,
+    "vs_other_claws": 46.1,
+    "vs_other_legs": 0.0,
+    "outside_R150": 0.0
+   },
+   "same_as_STS3215_by_construction": false
+  },
+  "pop_out": "web box = the STS3215 box: pocket, closed-ball and 7 + 12 pose collisions are identical to the STS3215 numbers in v5 (not recomputed, the solid is the same); the hypothetical +2 mm box moves the pin inboard as shown and was run in the closed ball only"
+ },
+ "opt_i_sts3250_torque": {
+  "shoulder_4kg_over_continuous": 0.7746805374010789,
+  "shoulder_4kg_3legs_over_continuous": 1.0329073832014386,
+  "shoulder_5kg_over_continuous": 0.9683506717513486,
+  "standup_peak_over_stall_4kg_mu0p5": 0.27362103615262306,
+  "mass_added_per_leg_g": 19.5,
+  "mass_added_four_legs_g": 78.0
+ },
+ "battery_stand_4kg": {
+  "A_linear_repo_law": {
+   "STS3215_all_held": {
+    "P_W": 94.90577742067248,
+    "minutes_at_80pct": 40.42072152252771,
+    "hours": 0.6736786920421285
+   },
+   "STS3250_shoulder_held": {
+    "P_W": 95.30679970098903,
+    "minutes_at_80pct": 40.25064331228605,
+    "hours": 0.6708440552047675
+   },
+   "STS3215_shoulder_locked_elbow_held": {
+    "P_W": 32.5667341671617,
+    "minutes_at_80pct": 117.79381930989413,
+    "hours": 1.9632303218315688
+   },
+   "STS3215_both_locked": {
+    "P_W": 8.9934,
+    "minutes_at_80pct": 426.5528053906199,
+    "hours": 7.109213423176998
+   },
+   "per_servo_hold_W": {
+    "S3215_shoulder": 15.584760813377695,
+    "S3250_shoulder": 15.685016383456833,
+    "S3215_elbow": 5.893333541790425
+   }
+  },
+  "B_copper_only": {
+   "STS3215_all_held": {
+    "P_W": 34.34901070184662,
+    "minutes_at_80pct": 111.68181911549976,
+    "hours": 1.861363651924996
+   },
+   "STS3250_shoulder_held": {
+    "P_W": 23.786723845353396,
+    "minutes_at_80pct": 161.2731549304707,
+    "hours": 2.687885915507845
+   },
+   "STS3215_shoulder_locked_elbow_held": {
+    "P_W": 10.343813300725643,
+    "minutes_at_80pct": 370.8651624378105,
+    "hours": 6.181086040630175
+   },
+   "STS3215_both_locked": {
+    "P_W": 8.9934,
+    "minutes_at_80pct": 426.5528053906199,
+    "hours": 7.109213423176998
+   },
+   "per_servo_hold_W": {
+    "S3215_shoulder": 6.001299350280246,
+    "S3250_shoulder": 3.3607276361569376,
+    "S3215_elbow": 0.33760332518141095
+   }
+  }
+ },
+ "battery_note": "P = 8.99 W torque-off electronics [calc, earlier m3_battery] + 4 shoulders + 4 elbows held; time = 63.9 Wh / P (simple division, no pack model); wrist servos do not exist here (chain). Laws A and B differ 2.5 times at the servo; the earlier note quoted 47 to 119 min on 12 servos at 1 N m, this is the 8-servo chain leg at the new torques. Lock servos draw nothing while the bolt holds [assumed, SCS0009 idle current not in the repo]",
+ "lock_tab_angle_sweep": {
+  "90": {
+   "max_vs_dome_mm3": 312.1602995163804,
+   "max_vs_own_claw_mm3": 0.0,
+   "closed_outside_R150_mm3": 0.0,
+   "stance_hole_uz": [
+    133.69401899225545,
+    21.2503681783595
+   ],
+   "closed_tab_uz": [
+    140.86941218466688,
+    -17.84315639176957
+   ],
+   "closed_tab_r_from_ball_centre_mm": 141.9949630067022
+  },
+  "120": {
+   "max_vs_dome_mm3": 313.43784932431754,
+   "max_vs_own_claw_mm3": 98.8051226070403,
+   "closed_outside_R150_mm3": 123.07018874198148,
+   "stance_hole_uz": [
+    122.30598100774455,
+    21.250368178359505
+   ],
+   "closed_tab_uz": [
+    148.06681607957933,
+    -9.017920626637675
+   ],
+   "closed_tab_r_from_ball_centre_mm": 148.3411774133275
+  },
+  "150": {
+   "max_vs_dome_mm3": 315.83199579283297,
+   "max_vs_own_claw_mm3": 26.038576141045446,
+   "closed_outside_R150_mm3": 201.00580212319093,
+   "stance_hole_uz": [
+    112.44365081389594,
+    15.556349186104036
+   ],
+   "closed_tab_uz": [
+    149.8873328113046,
+    2.2236596878097514
+   ],
+   "closed_tab_r_from_ball_centre_mm": 149.90382650117365
+  },
+  "180": {
+   "max_vs_dome_mm3": 222.4622048943719,
+   "max_vs_own_claw_mm3": 0.0,
+   "closed_outside_R150_mm3": 40.07916936399229,
+   "stance_hole_uz": [
+    106.74963182164049,
+    5.694018992255457
+   ],
+   "closed_tab_uz": [
+    145.84315639176958,
+    12.869412184666896
+   ],
+   "closed_tab_r_from_ball_centre_mm": 146.40986317968137
+  },
+  "210": {
+   "max_vs_dome_mm3": 276.5358797135946,
+   "max_vs_own_claw_mm3": 0.0,
+   "closed_outside_R150_mm3": 0.0,
+   "stance_hole_uz": [
+    106.74963182164049,
+    -5.694018992255443
+   ],
+   "closed_tab_uz": [
+    137.01792062663768,
+    20.066816079579308
+   ],
+   "closed_tab_r_from_ball_centre_mm": 138.47955690432883
+  },
+  "240": {
+   "max_vs_dome_mm3": 276.5993435719867,
+   "max_vs_own_claw_mm3": 0.0,
+   "closed_outside_R150_mm3": 0.0,
+   "stance_hole_uz": [
+    112.44365081389597,
+    -15.556349186104054
+   ],
+   "closed_tab_uz": [
+    125.77634031219024,
+    21.887332811304574
+   ],
+   "closed_tab_r_from_ball_centre_mm": 127.66653093086184
+  },
+  "270": {
+   "max_vs_dome_mm3": 276.7597211434761,
+   "max_vs_own_claw_mm3": 0.0,
+   "closed_outside_R150_mm3": 0.0,
+   "stance_hole_uz": [
+    122.30598100774453,
+    -21.2503681783595
+   ],
+   "closed_tab_uz": [
+    115.1305878153331,
+    17.84315639176957
+   ],
+   "closed_tab_r_from_ball_centre_mm": 116.50506633071917
+  }
+ },
+ "lock_choice_alpha_deg": 90,
+ "opt_iii_lock": {
+  "device": "cam-driven lock bolt: 3 mm steel pin in a dome housing slides along t through a 3.2 mm hole in a 5 mm tab on link 1 at the stance angle; an SCS0009-class servo turns a cam with rise angle under 8 deg (self-locking) [repo: LK lock bolts of the arm design, 14 g, 0.23 N m stall, 12 mm bolt stroke]",
+  "tab_radius_mm": 22.0,
+  "tab_angle_to_link1_deg": 90,
+  "bolt_force_N": {
+   "kg4": 57.51416111008011,
+   "kg4_3legs": 76.68554814677348,
+   "kg5": 71.89270138760013
+  },
+  "bolt_shear_MPa_single": 10.848785823351585,
+  "bolt_shear_safety_vs_260MPa": 23.96581555148413,
+  "bearing_on_PETG_tab_MPa": 5.112369876451566,
+  "bearing_safety_vs_19MPa": 3.7164760099845653,
+  "mass_per_leg_g": {
+   "SCS0009_repo": 14.0,
+   "bolt_steel": 1.4,
+   "tab_bracket_cam_petg": 5.0,
+   "total": 20.4
+  },
+  "mass_four_legs_g": 81.6,
+  "adds": [
+   "4 extra bus servos (IDs, cables, 5 V supply and fault line each) and a lock-sense input (position read-back, as the repo uses for its park pin)",
+   "a tab and a housing per leg, a relief for the tab sweep (volumes above)",
+   "holds ONE stance angle only; any other shoulder angle needs the servo to hold",
+   "the elbow is not locked (it holds 0.28 N m = 0.29 of continuous, fine for the servo, but it keeps drawing power)",
+   "the foot has to be unloaded to release the bolt (load on the bolt = friction jam): unlock needs the dome lifted first; not designed"
+  ],
+  "alternatives": {
+   "ratchet_pawl": "one-way: shoulder torque keeps one sign in stance (vertical 0.94, friction +/- 0.28, so 0.66 to 1.22 N m): a ratchet would hold, but it still needs a release servo and a 2 N m-class ratchet wheel on the horn: bigger than the bolt",
+   "over_centre_crank_rocker": "repo precedent (arm0_SL STS3250 crank 9.79 mm, hinge torque per crank torque 1.02 to 8): self-locking at the dead centre, but it replaces the direct horn drive and the 129 deg shoulder travel needs a long coupler in the dome: not sketched",
+   "worm_gear": "self-locking, but 1:20+ speed ratio, not available in a 35 mm servo footprint and the repo has none"
+  }
+ },
+ "shaft_loads_4kg": [
+  {
+   "t": 0.0,
+   "S2_radial_N": 181.22951114609478,
+   "S2_bending_moment_Nm": 2.6812193006559935,
+   "arms_from_servo_face_mm": [
+    16.3,
+    13.1
+   ],
+   "S1_radial_N_chain_through_link1": 131.0,
+   "S1_arm_mm": 3.0,
+   "S1_bending_moment_Nm": 0.393
+  },
+  {
+   "t": 0.5,
+   "S2_radial_N": 162.95906359493605,
+   "S2_bending_moment_Nm": 2.4178829485201274,
+   "arms_from_servo_face_mm": [
+    16.3,
+    13.1
+   ],
+   "S1_radial_N_chain_through_link1": 131.0,
+   "S1_arm_mm": 3.0,
+   "S1_bending_moment_Nm": 0.393
+  },
+  {
+   "t": 1.0,
+   "S2_radial_N": 140.77249738686785,
+   "S2_bending_moment_Nm": 2.0993404791183807,
+   "arms_from_servo_face_mm": [
+    16.3,
+    13.1
+   ],
+   "S1_radial_N_chain_through_link1": 131.0,
+   "S1_arm_mm": 3.0,
+   "S1_bending_moment_Nm": 0.393
+  }
+ ],
+ "shaft_load_note": "NO radial or axial load rating for the STS series is in cephalo0/arms/actuators.json or the repo: these are reported numbers, not a pass. Chain pull per stage = tight 111 N + slack 20 N = 131 N [calc, earlier]; link 1 passes that compression into the shoulder horn (arm about 5 mm from the servo face), and the elbow stud passes both stages into the elbow horn (arms about 13 and 16 mm from the servo face) so the ELBOW shaft carries the larger bending moment. Mitigation not drawn: bridge the stud end to link 1, or carry link 1's pivot on a pin through the dome lug.",
+ "recommendation": {
+  "choice": "(iii) mechanical stance hold at the shoulder (cam-driven lock bolt), keep STS3215",
+  "why": [
+   "the shoulder holds 1.27 N m at 4 kg = 1.29 x the repo continuous figure; the lock takes the holding duty to zero; the STS3250 only moves the ratio to 0.77 and still holds",
+   "battery: standing 4 kg on servo torque is 40 min (law A) to 112 min (law B); the STS3250 changes that to 40 / 161 min only; the shoulder lock gives 118 / 371 min and locking the elbow too 7.1 h",
+   "mass: the lock (+82 g) costs about what the STS3250 does (+78 g)",
+   "the STS3250 is a drop-in on the web body size, so it stays the fallback if the bench says the STS3215 cannot do the 3-leg walking load (1.63 N m = 1.66 x continuous)"
+  ],
+  "open_risks": [
+   "the lock holds one angle; walking gaits have no design",
+   "release under load",
+   "SCS0009 size is [assumed] in the sketch (repo has no dimensions)"
+  ]
+ }
+}
