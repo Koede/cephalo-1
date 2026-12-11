@@ -64,3 +64,12 @@ electronics board design (off-the-shelf boards only).
 
 Files: toolhand_r2_cad.py, toolhand_r2_checks.py/.json, toolhand_r2_coupler_fit.py/.json, toolhand_r2_render.py + toolhand_r2_1..4.png,
 toolhand_r2_viewer.py + _viewer_template.html + toolhand_r2_site/ (viewer), toolhand_r2_plots.png, toolhand_r2_parts.json, toolhand_r2_stl/.
+
+## Further minimisation study (2026-12-11): toolhand_r2_min_study.py -> toolhand_r2_min_study.png
+Variants come from the `R2_OVERRIDE` hook in toolhand_r2_cad.py (`n`, `pitch`, `ch_r`, `motor_ang`; default build unchanged, 287.5 g) via toolhand_r2_variant_export.py.
+- B R2-lite (3 spin motors at 110/180/250 deg, printed parts lightened 20 %, est.): 273 g CAD, about 251 g; collision-free (static, turn sweep, feed sweep at 3 mm steps; spin sweep not rerun). Seat 1.0 N m takes 88 % of stall per motor (8 W each), side force on the barrel bearings 48 N (same as 4 motors; only a 120 deg layout cancels it, and that collides with the carriage side).
+- C = B + 4 chambers: 258 g CAD, about 238 g; 4 tools; rear plate overlaps the electronics boxes (needs rework).
+- D cartridge spins in its own chamber (concept, not checked): about 244 g, reach 47.6 mm, tip 128 mm, 3 pinions give 0.61 N m stall (no 1.0 N m seat). Needs the chamber bore wider than the gear (pitch 21 mm).
+- E magazine in the arm, through the connector: does not fit. A 3-tool magazine reaches 28 mm from the arm axis; the tip bay face is dia 40 (20 mm). It would also move the shared coupler pin board.
+- Screw feed from the barrel (earlier idea): dropped. The cartridge only reaches the barrel after 45 of the 69 mm stroke, so a barrel thread can feed the last 24 mm only.
+The widest reach (44.3 mm) is set by the rear plate and the selector motor, not by the feed.

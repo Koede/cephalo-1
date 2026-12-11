@@ -44,6 +44,9 @@ P = dict(
     # N20 outline (Pololu 12 V HPCB): body 12 x 10, length 25.6 (no encoder) / 32.5 (encoder), 3 mm D shaft 9 mm long, gearbox 9 mm
     n20=dict(w=12.0, h=10.0, L=25.6, L_enc=32.5, shaft_r=1.5, shaft_L=9.0),
 )
+if os.environ.get("R2_OVERRIDE"):                                # study variants only (toolhand_r2_min_study.py); the default build is unchanged
+    P.update(json.loads(os.environ["R2_OVERRIDE"]))
+ANG = 360.0 / P["n"]                                            # chamber spacing (72 deg for 5)
 E = P["pitch"] / (2 * math.sin(math.pi / P["n"]))
 CX = -E
 Z_CYL1 = P["z_cyl0"] + P["ch_L"]                               # 81
@@ -53,7 +56,7 @@ STROKE = Z_SP0 - P["z_cyl0"]                                   # 69
 RING_PD = P["ring_z"] * P["g_m"]; RING_OD = RING_PD + 2 * P["g_m"]
 PIN_PD = P["pin_z"] * P["g_m"]; PIN_OD = PIN_PD + 2 * P["g_m"]
 MOTOR_R = (RING_PD + PIN_PD) / 2                               # pinion centre radius 21.6
-MOTOR_ANG = (90.0, 150.0, 210.0, 270.0)                        # the +x side stays free for the carriage
+MOTOR_ANG = tuple(P.get("motor_ang", (90.0, 150.0, 210.0, 270.0)))   # the +x side stays free for the carriage
 XW = CX + (P["wheel_z"] * P["wheel_m"] + P["worm_pd"]) / 2    # worm axis x (11.5 from the cylinder axis)
 ZW = P["wheel_zc"]                                             # worm and wheel mid-plane height
 Y_SEL = 7.4                                                    # selector motor face (y), body toward +y
@@ -117,21 +120,21 @@ def cylinder():
     parts.append(cyl(P["hub_r"], wz0, wz1 + 0.01, (CX, 0), 48))
     for zw in (z0, (z0 + z1) / 2 - P["web_t"] / 2, z1 - P["web_t"]):
         for k in range(P["n"]):
-            a = 72.0 * k + 36.0
+            a = ANG * k + ANG / 2
             sp = box(0.0, E * math.cos(math.radians(36.0)) + 1.0, -1.6, 1.6, zw, zw + P["web_t"]).rotate([0, 0, a]).translate([CX, 0, 0])
             parts.append(sp)
     for k in range(P["n"]):
-        parts.append(place_cart(cyl(P["ch_r"] + P["ch_wall"], z0, z1), 72 * k))
+        parts.append(place_cart(cyl(P["ch_r"] + P["ch_wall"], z0, z1), ANG * k))
     m = mf.Manifold.batch_boolean(parts, mf.OpType.Add)
     cut = [cyl(1.55, wz0 - 1, 40.0, (CX, 0), 24)]                     # pin bore (steel pin d3)
     for k in range(P["n"]):
         bore = cyl(P["ch_r"], z0 - 1, z1 + 1, n=64) + box(5.0, 40.0, -P["slot_w"] / 2, P["slot_w"] / 2, z0 - 1, z1 + 1)
         for s in (1, -1):
             lo = s * (P["ch_r"] - P["rib_h"]); bore -= box(-P["rib_w"] / 2, P["rib_w"] / 2, min(lo, s * (P["ch_r"] + 0.5)), max(lo, s * (P["ch_r"] + 0.5)), z0 - 2, z1 + 2)
-        cut.append(place_cart(bore, 72 * k))
+        cut.append(place_cart(bore, ANG * k))
         zm = (z0 + z1) / 2
         for za, zb in ((z0 + P["web_t"] + 2.0, zm - P["web_t"] / 2 - 2.0), (zm + P["web_t"] / 2 + 2.0, z1 - P["web_t"] - 2.0)):
-            cut.append(place_cart(box(-P["ch_r"] - 3, -3.0, -4.5, 4.5, za, zb), 72 * k))
+            cut.append(place_cart(box(-P["ch_r"] - 3, -3.0, -4.5, 4.5, za, zb), ANG * k))
     return m - mf.Manifold.batch_boolean(cut, mf.OpType.Add)
 
 
@@ -227,7 +230,7 @@ def bulkhead():
     for a in P["post_ang"]:
         m -= cyl(P["post_r"] + 0.05, z0 - 1, z1 + 1, post_xy(a), 24)
     for k in range(1, 5):
-        a = math.radians(72.0 * k)
+        a = math.radians(ANG * k)
         m -= cyl(4.0, z0 - 1, z1 + 1, (CX + E * math.cos(a), E * math.sin(a)), 32)
     for a in MOTOR_ANG:                                                              # wire slot under each spin motor
         m -= rbox(a, MOTOR_R - 3.0, MOTOR_R + 3.0, -2.0, 2.0, z0 - 1, z1 + 1)
@@ -484,13 +487,13 @@ def assembly(phi=0.0, sel=0, s=0.0, spin=0.0):
     B = base(); out = {}
     for n, (m, mat, kind) in B["fixed"].items():
         out[n] = (m, "fixed")
-    cyl_turn = phi - 72.0 * sel
+    cyl_turn = phi - ANG * sel
     out["cylinder"] = (B["cyl"].translate([-CX, 0, 0]).rotate([0, 0, cyl_turn]).translate([CX, 0, 0]), "cylinder")
     out["carriage"] = (B["car"].translate([0, 0, finger_z(s)]), "carriage")
     out["spindle"] = (B["sp"].rotate([0, 0, spin]), "barrel")
     for k in range(P["n"]):
         c = B["carts"][k] + B["tools"][k]
-        theta = 72.0 * k + cyl_turn
+        theta = ANG * k + cyl_turn
         if k == sel and abs(phi % 360.0) < 1e-6 and s > 0:
             zr = P["z_cyl0"] + s
             rot = spin if s >= STROKE - 1e-6 else 0.0
