@@ -48,7 +48,7 @@ ax = fig.add_subplot(gs[0]); k, sol = draw_pose(ax, ENVF, 1.0)
 zf = kin(1.0, GEO_NEW, DP_NEW)["A_s"][1] - (R + GEO_NEW["z_pin"]); P0, E, A = k["P0"], k["E"], k["A"]
 note(ax, "dome shell (2 mm skin, base plate,\nS1 pocket + slot)", (-60, 1.0), (-160, 120)); note(ax, "S1 shoulder servo\n(STS3215 box)", (P0[0] - 20, 8), (-10, 75))
 note(ax, f"link 1: {DP_NEW['L1']:.1f} mm (C0 92.075, 38 links)", (P0[0] + 45, -12), (150, 118), "#0b6b5c"); note(ax, "S2 elbow servo", (E[0] - 8, E[1] + 20), (20, -70), "#3b4a63")
-note(ax, f"link 2: {DP_NEW['L2']:.1f} mm (C0 53.975, 26 links)", (E[0] + 4, E[1] - 25), (60, -130), "#2a9d8b")
+note(ax, f"link 2: {DP_NEW['L2']:.1f} mm (C0 53.975, 26 links)", (E[0] + 4, E[1] - 25), (170, -120), "#2a9d8b")
 note(ax, "tensioner shoes (purple) inside both\nchain loops; bulged strands at the new state", (0.5 * (P0[0] + E[0]) + 5, 0.5 * (P0[1] + E[1]) + 3), (60, 40), "#7b3fa0")
 note(ax, "wrist: sprocket W bolted to the claw wall\n(3 x M2), pin carries force only", (A[0], A[1]), (A[0] + 40, A[1] + 70), "#c0392b")
 note(ax, "claw: open-top 2 mm PETG shell", (A[0] + 70, A[1] - 90), (A[0] + 15, A[1] - 150), "#b86a0c")
@@ -63,7 +63,7 @@ fig.text(0.02, 0.02, f"CLOSED BALL, raw volumes before any relief [CAD, mm3]: ou
          f"Relief needed per leg: dome slot {F5['relief_needed_mm3']['dome_slot_and_pockets']:.0f}, own groove {F5['relief_needed_mm3']['own_claw_groove']:.0f}, neighbour windows {F5['relief_needed_mm3']['neighbour_claw_windows_each']:.0f} each, skin notch {F5['relief_needed_mm3']['dome_skin_notch']:.0f}.\n"
          "Chain drawn with the 5.84 mm plate height [web], sprockets 21.2 mm, layers 3.2 mm (the real chain is wider than the layer: not modelled).  Dotted = R150.", fontsize=8.5)
 fig.suptitle("Cephalo-3 leg, new link lengths (chain-taut 92.0 / 53.9 mm), tensioners and wrist joint [CAD manifold3d, mm]", fontsize=11); fig.tight_layout(rect=[0, 0.06, 1, 0.95])
-fig.savefig(FIG2 + "/fig1_standing_and_closed_ball.png", dpi=130); plt.close(fig); print("fig1", flush=True)
+fig.text(0.5, 0.915, "CHECKED, CORRECTIONS: tip angle ~33.5 deg (not 34.0); chain drawn 3.2 mm wide, real ANSI-25 is 4.7-7.9 mm, so 'fits' is unproven.", ha="center", va="center", fontsize=7.5, color="#b00020", weight="bold"); fig.savefig(FIG2 + "/fig1_standing_and_closed_ball.png", dpi=130); plt.close(fig); print("fig1", flush=True)
 
 # ============================================================ FIGURE 2 tensioner detail
 def stage_panel(ax, C, d_new, d_wrn, link_w, sz, ttl):
@@ -118,7 +118,7 @@ ax.text(0.0, 0.02, "Collisions added by the shoes, raw [CAD, mm3, max over the 7
         "Shoe vs links, servos, sprockets, stud: 0 mm3 at all 7 poses.  Take-up: slotted S2 mount on link 1 and slotted horn screws of link 2, +0.5 mm each (not drawn).\n"
         "Rejected: eccentric/slotted sprockets (0.45 mm centre-distance swing over the sweep), leaf-spring slipper (stress), idler (same bulge law, more parts).", transform=ax.transAxes, fontsize=7.8, va="bottom")
 fig.suptitle("Tensioners for both chain stages: double-acting inner slipper (PETG pads, one coil spring) on the link plate, inside the loop [CAD + calc]", fontsize=11); fig.tight_layout(rect=[0, 0, 1, 0.96])
-fig.savefig(FIG2 + "/fig2_tensioners_both_stages.png", dpi=130); plt.close(fig); print("fig2", flush=True)
+fig.text(0.5, 0.004, 'CHECKED, CORRECTIONS: loaded pad stroke is 4.56/6.57 mm (stage 1) and 3.49/4.60 mm (stage 2) new/worn, 1.41x the values shown; 13.4 mm at foot is NEW only (worn 25.6 mm).', ha="center", va="bottom", fontsize=7.5, color="#b00020", weight="bold"); fig.savefig(FIG2 + "/fig2_tensioners_both_stages.png", dpi=130); plt.close(fig); print("fig2", flush=True)
 
 # ============================================================ FIGURE 3 wrist torque joint
 envw = Env(DP_NEW, GEO_NEW, tb=PLATE_H); sol, pts = v3_wrist.build_wrist(envw); k0 = kin(0.0, GEO_NEW, DP_NEW); A0 = k0["A"]; zA = float(A0[1])
@@ -155,7 +155,7 @@ txt = (f"torque 0.84 N m at 4 kg, mu 0.4 [calc]\n  (vertical only {tq4['wrist_mo
        f"link 2 on its bush: bearing {v3['pin_and_link2']['bearing_link2_on_bush_MPa']['with_bush_5p2']:.1f} MPa, safety {v3['pin_and_link2']['bearing_safety_vs_19']['with_bush']:.1f} (19 MPa)")
 ax.text(-15.5, -14.5, txt, fontsize=7.6, va="top", family="monospace"); ax.set_xticks([]); ax.set_yticks([])
 fig.suptitle("Wrist torque joint: sprocket bolted to the claw wall, pin free of torque [CAD section + calc; screws M2 and PETG allowables 19 to 44 MPa; hole clearances 0.1 mm are below FDM tolerance]", fontsize=10); fig.tight_layout(rect=[0, 0, 1, 0.95])
-fig.savefig(FIG2 + "/fig3_wrist_joint_section.png", dpi=130); plt.close(fig); print("fig3", flush=True)
+fig.text(0.5, 0.004, 'CHECKED, CORRECTIONS: one M2 screw breaks out of the top of the claw block (raise it to >=8 mm); PETG bearing safety 1.4 at 2 mm length (0.94 on two screws).', ha="center", va="bottom", fontsize=7.5, color="#b00020", weight="bold"); fig.savefig(FIG2 + "/fig3_wrist_joint_section.png", dpi=130); plt.close(fig); print("fig3", flush=True)
 
 # ============================================================ FIGURE 4 before/after table
 def row(lab, f): return [lab] + [f(V5[n]) for n in ("old_model", "new_len_old_band", "final", "final_clear0p5")]
@@ -190,7 +190,7 @@ for (r, c), cell in tbl.get_celld().items():
     elif c == 3: cell.set_facecolor("#e3f2e1")
 ax.set_title("Before and after: stance and collision numbers. Raw volumes are reported first; the relief is the volume that must be cut; the residual after the relief is small only because the relief is built from the sampled poses (12 poses not in the set are the real test).\n"
              "The 'after' columns use the plate-height chain envelope, which is larger than the earlier roller-width band and adds volume. [CAD manifold3d, 96-facet spheres, mm3]", fontsize=8.8)
-fig.tight_layout(); fig.savefig(FIG2 + "/fig4_before_after_table.png", dpi=130); plt.close(fig); print("fig4", flush=True)
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.text(0.5, 0.004, 'CHECKED, CORRECTIONS: tip-angle row is ~0.55 deg too high (claw CG sign error); chain drawn 3.2 mm wide, so the collision rows are lower bounds.', ha="center", va="bottom", fontsize=7.5, color="#b00020", weight="bold"); fig.savefig(FIG2 + "/fig4_before_after_table.png", dpi=130); plt.close(fig); print("fig4", flush=True)
 
 # ============================================================ FIGURE 5 shoulder servo options + lock sketch
 envl = Env(DP_NEW, GEO_NEW, tb=PLATE_H, tens=dict(d1=dn[0], d2=dn[1]), lock=v4["lock_choice_alpha_deg"])
@@ -238,4 +238,4 @@ sl_ = v4["shaft_loads_4kg"]
 ax.set_title("B  shoulder servo options at 4 kg, friction 0.4 [assumed]; servo figures [repo]; stall/3 is a repo convention, not a datasheet value.\n"
              f"Radial shaft load, NO limit in the repo (reported, not a pass): shoulder shaft {sl_[0]['S1_radial_N_chain_through_link1']:.0f} N, bending about {sl_[0]['S1_bending_moment_Nm']:.2f} N m;\n"
              f"elbow shaft {sl_[2]['S2_radial_N']:.0f} to {sl_[0]['S2_radial_N']:.0f} N, bending about {sl_[2]['S2_bending_moment_Nm']:.1f} to {sl_[0]['S2_bending_moment_Nm']:.1f} N m (servo stall torque 2.94 N m).", fontsize=8)
-fig.tight_layout(); fig.savefig(FIG2 + "/fig5_shoulder_servo_options.png", dpi=130); plt.close(fig); print("fig5", flush=True)
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.text(0.5, 0.004, 'CHECKED, CORRECTIONS: the 7.1 h needs an elbow lock that was never designed (shoulder lock only: 118 or 371 min); lock parts are a sketch; STS3250 ratios 0.81 / 1.07.', ha="center", va="bottom", fontsize=7.5, color="#b00020", weight="bold"); fig.savefig(FIG2 + "/fig5_shoulder_servo_options.png", dpi=130); plt.close(fig); print("fig5", flush=True)
