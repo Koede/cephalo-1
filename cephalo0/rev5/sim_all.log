@@ -1,0 +1,54 @@
+== propeller cycle, arm A
+  [A] t=  0.40  stowed hold: max |q| 0.014 deg, cord tension 0.0 N
+  [A] t=  0.90  exit-hinge bolt retracted: x = L2 8.0 mm
+  [A] t=  3.38  crank deployed the exit hinge to -59.99 deg (stop at -60.1); crank torque peak 0.26 N m
+  [A] t=  3.98  latch L2 extended in the propeller bore: bolt x 0.00 mm
+  [A] t=  5.88  200 rpm, cord taut: cord tension 76.8 N, max |q| 58.54 deg: j2 -58.5, j3 -11.9, j4 0.0, j5 0.1, j6 0.1, j7 -12.6, j8 -11.8, j9 -2.9
+  [A] t= 13.88  cord paid out to -29.0 mm: swing at -60.12 deg (stop -60.1)
+  [A] t= 14.38  deployed q: j2 -60.1, j3 -12.5, j4 -12.5, j5 -12.5, j6 -12.5, j7 -8.4, j8 -5.4, j9 -1.9
+  [A] t= 18.63  hover 1575 rpm: cord T 0.00 N, slack 3.8 mm; bolt F max {'L2': 0.0}
+  [A] t= 20.67  2060 rpm: cord T 0.00 N, slack 3.9 mm
+  [A] t= 25.77  rest: q j2 -60.1, j3 -12.5, j4 -12.5, j5 -12.5, j6 -12.5, j7 -2.6, j8 -1.0, j9 -0.2
+  [A] t= 27.04  cord reeled in (all bolts as is): q j2 -59.1, j3 -0.1, j4 0.0, j5 0.0, j6 0.0, j7 -1.0, j8 -0.2, j9 0.0
+  [A] t= 35.04  cord paid out again: q j2 -60.1, j3 -12.5, j4 -12.5, j5 -12.5, j6 -12.5, j7 -2.6, j8 -1.0, j9 -0.2
+  [A] stowed again: max |q| 0.09 deg, last segment max radius 149.38 mm (skin 150), bolt x {'L2': -5.714141207629165e-16}
+   (5 s)
+== propeller cycle, arm B
+  [B] t=  0.40  stowed hold: max |q| 0.130 deg, cord tension 0.0 N
+  [B] t=  0.90  exit-hinge bolt retracted: x = L0 0.0 mm, L0n 0.0 mm, L1 8.0 mm
+  [B] t=  2.40  200 rpm, cord taut: cord tension 40.0 N, max |q| 4.09 deg: j0 -0.8, j1 -4.1, j2 0.0, j3 0.1, j4 0.1, j5 -3.2, j6 -0.4
+  [B] t= 10.40  cord paid out to -26.6 mm: swing at -84.13 deg (stop -84.1)
+  [B] t= 10.90  deployed q: j0 -0.7, j1 -84.1, j2 -12.5, j3 -12.5, j4 -12.5, j5 -4.5, j6 -1.6
+  [B] t= 11.50  latch L1 extended: bolt x 0.00 mm
+  [B] t= 16.15  hover 1805 rpm: cord T 0.00 N, slack 4.0 mm; bolt F max {'L0': 1047.200213237205, 'L0n': 806.7951355772157, 'L1': 0.0}
+  [B] t= 17.80  2060 rpm: cord T 0.00 N, slack 4.0 mm
+  [B] t= 22.89  rest: q j0 -0.7, j1 -84.1, j2 -12.5, j3 -12.5, j4 -12.5, j5 -1.1, j6 -0.2
+  [B] t= 23.99  cord reeled in (all bolts as is): q j0 -0.7, j1 -82.3, j2 0.0, j3 0.0, j4 0.0, j5 -0.6, j6 -0.1
+  [B] t= 31.99  cord paid out again: q j0 -0.7, j1 -84.1, j2 -12.5, j3 -12.5, j4 -12.5, j5 -1.1, j6 -0.2
+  [B] stowed again: max |q| 0.09 deg, last segment max radius 149.66 mm (skin 150), bolt x {'L0': 1.9336378936251546e-14, 'L0n': -1.150094716206104e-14, 'L1': 6.868638069336537e-10}
+   (10 s)
+== leg swing, arm A
+  [A-leg] t=  6.64  end pose: q j2 -134.0, j3 -2.7, j4 0.0, j5 0.0, j6 0.0, j7 -2.7, j8 -1.1, j9 -0.2
+  [A-leg] t=  6.64  swing end -134.0 deg (target -134.0); crank torque peak 0.29 N m; winch force peak 48.5 N
+  [A-leg] t=  7.64  servo unpowered 1 s: swing -133.94 deg
+  [A-leg] t= 18.64  leg pose knuckles, cord paid out 16 mm: j3 -12.5, j4 -12.5, j5 -12.5, j6 -12.5, j7 -1.5, j8 -0.8, j9 -0.2
+  [A-leg] t= 18.64  leg pose knuckles, cord taut: j3 0.2, j4 0.2, j5 0.3, j6 0.3, j7 -2.7, j8 -1.1, j9 -0.2
+   (12 s)
+== leg swing, arm B
+  [B-leg] t=  6.76  end pose: q j0 -155.9, j1 -1.9, j2 0.0, j3 0.0, j4 0.0, j5 -1.1, j6 -0.2
+  [B-leg] t=  6.76  swing end -155.9 deg (target -156.0); crank torque peak 1.10 N m; winch force peak 48.4 N
+  [B-leg] t=  7.76  servo unpowered 1 s: swing -155.95 deg
+  [B-leg] t= 18.76  leg pose knuckles, cord paid out 16 mm: j2 -12.5, j3 -12.5, j4 -12.5, j5 -0.3, j6 -0.1
+  [B-leg] t= 18.76  leg pose knuckles, cord taut: j2 0.2, j3 0.3, j4 0.3, j5 -1.1, j6 -0.2
+   (14 s)
+== stance, arm A
+  [A-stance] t=  8.34  body lifted 55.6 mm, foot F 12.0 N (share 11.6 N), crank tau peak 2.47 N m, first foot contact at swing -111.24184329784045; unpowered sag 0.24 mm
+   (16 s)
+== stance, arm B
+  [B-stance] t=  8.46  body lifted 55.8 mm, foot F 12.2 N (share 11.6 N), crank tau peak 2.82 N m, first foot contact at swing -130.48575877456327; unpowered sag 0.52 mm
+   (17 s)
+   lock gap 0.30 mm: A exit hinge -60.12 deg bolt {'L2': 0.0}; B j0 -2.288395031364186 deg bolts {'L0': 1047.200213237205, 'L0n': 806.7951355772157, 'L1': 0.0}
+   lock gap 0.05 mm: A exit hinge -60.13 deg bolt {'L2': 13.52641897465939}; B j0 -1.6917811878191353 deg bolts {'L0': 1042.9148045729596, 'L0n': 809.0256954459246, 'L1': 0.0}
+   lock gap 0.00 mm: A exit hinge -60.13 deg bolt {'L2': 35.27844400728017}; B j0 -1.5780132853160356 deg bolts {'L0': 1045.90677245322, 'L0n': 807.3590111936256, 'L1': 0.0}
+   crank backlash 0.5 deg: arm A: swing error 0.066 deg at the stowed end, 0.051 deg at the leg end, 0.46 deg mid-swing
+   crank backlash 0.5 deg: arm B: swing error 0.070 deg at the stowed end, 0.090 deg at the leg end, 0.49 deg mid-swing

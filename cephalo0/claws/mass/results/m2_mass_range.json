@@ -1,0 +1,356 @@
+{
+ "note": "Mass accounting of the no-flight claw tetrapod (ball closed -> four lower lunes pop out on legs). Raw = sum of rows. Margin factor as in body3 (1.05 on drawn masses [repo]); high uses 1.08 [repo, flight study margin on a coarse list]. No flight ballast.",
+ "today": {
+  "raw_g": 5140.06,
+  "sum_of_rows_today_g": 5140.1,
+  "closed_loop_kg": 5.421076617831963,
+  "check_sum_groups_g": 5140.0599999999995
+ },
+ "rows": [
+  {
+   "item": "pack 8S 2.7 Ah (79.9 Wh)",
+   "action": "stays",
+   "today_g": 531.0,
+   "low": 531.0,
+   "planned": 531.0,
+   "high": 531.0,
+   "prov": "[CAD] body3 pack 531 g, scaled from a 590 g 6S listing [web]",
+   "depends": "pack size; a smaller pack is not studied (runtime is set by servo holding, section M3)"
+  },
+  {
+   "item": "BMS board",
+   "action": "stays",
+   "today_g": 20.0,
+   "low": 20.0,
+   "planned": 20.0,
+   "high": 20.0,
+   "prov": "[CAD] body3 bms 20 g [assumed there]",
+   "depends": ""
+  },
+  {
+   "item": "controller board, radio/compute, power board, sensor board, IMU boards, ribs",
+   "action": "stays",
+   "today_g": 97.3,
+   "low": 97.3,
+   "planned": 97.3,
+   "high": 97.3,
+   "prov": "[CAD] body3: flight_controller 12 + radio_compute 25 + power_board 45 + sensor_board 8 + sleeve + 3 ribs (masses [assumed] there)",
+   "depends": ""
+  },
+  {
+   "item": "eye (lens, camera, bracket)",
+   "action": "stays",
+   "today_g": 16.6,
+   "low": 16.6,
+   "planned": 16.6,
+   "high": 16.6,
+   "prov": "[CAD] body3 eye_lens 4.94 + eye_camera 10 + camera_bracket 1.65",
+   "depends": ""
+  },
+  {
+   "item": "upper dome shell (1.2 mm PETG, eye pocket) and its seam rim",
+   "action": "stays",
+   "today_g": 249.9,
+   "low": 249.9,
+   "planned": 249.9,
+   "high": 249.9,
+   "prov": "[CAD] body3 shell_upper 241.54 + seam_upper_lower_rim 8.36",
+   "depends": "the dome now ends in a flat base at the equator; seam trim differs a little [assumed no change]"
+  },
+  {
+   "item": "deck (2 mm Al disc r 68, outriggers)",
+   "action": "stays",
+   "today_g": 74.7,
+   "low": 74.7,
+   "planned": 74.7,
+   "high": 74.7,
+   "prov": "[CAD] body3 deck 74.69",
+   "depends": "becomes the core of the dome base"
+  },
+  {
+   "item": "fixed-body ribs and pads lump + fasteners lump",
+   "action": "stays",
+   "today_g": 65.0,
+   "low": 65.0,
+   "planned": 65.0,
+   "high": 65.0,
+   "prov": "[CAD] body3 lumps 40 + 25 (not drawn)",
+   "depends": ""
+  },
+  {
+   "item": "CG trim cups and steel fill",
+   "action": "stays",
+   "today_g": 20.3,
+   "low": 20.3,
+   "planned": 20.3,
+   "high": 20.3,
+   "prov": "[CAD] body3 ballast_cup/fill x2",
+   "depends": "CG of the new layout is not known; re-trim"
+  },
+  {
+   "item": "two rotor boards (12 V servo supply and bus, 4 servo buses)",
+   "action": "stays (re-used as servo supply)",
+   "today_g": 64.0,
+   "low": 64.0,
+   "planned": 64.0,
+   "high": 64.0,
+   "prov": "[CAD] body3 rotor_board_A/B 30 g each [assumed there] + screws",
+   "depends": "stand-alone, no rotor, no ring input (see M3 list)"
+  },
+  {
+   "item": "CG steering stage (X'/Y' rods, carriage, tray, 2 x STS3215)",
+   "action": "optional",
+   "today_g": 323.5,
+   "low": 0.0,
+   "planned": 323.5,
+   "high": 323.5,
+   "prov": "[CAD] body3 stage 323.5 g incl. 2 x 55 g servos, rods, tray, cranks, pack lock lump",
+   "depends": "kept only if the closed ball must roll by moving its own CG: Forest to decide (question Q1). Low = removed"
+  },
+  {
+   "item": "wiring harness lump (today)",
+   "action": "stays",
+   "today_g": 70.0,
+   "low": 70.0,
+   "planned": 70.0,
+   "high": 70.0,
+   "prov": "[CAD] body3 harness_and_connectors 70 g lump (includes slip-ring and motor-phase leads that go away; kept as the base)",
+   "depends": ""
+  },
+  {
+   "item": "rotor A cap structure (shell 1.2 mm with slots, hub, spokes, pole disc, ribs, fasteners)",
+   "action": "goes away",
+   "today_g": 271.3,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group rotor_A_cap = 271.3 g removed",
+   "depends": "replaced by the claws"
+  },
+  {
+   "item": "rotor B band structure (shell, hub, spokes, ring, ribs, fasteners)",
+   "action": "goes away",
+   "today_g": 267.0,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group rotor_B_band = 267.0 g removed",
+   "depends": "replaced by the claws"
+  },
+  {
+   "item": "arm blade segments (4 x lens-plate segment lumps, propeller grade)",
+   "action": "goes away",
+   "today_g": 828.9,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group arm_segments_blade = 828.9 g removed",
+   "depends": "no blades"
+  },
+  {
+   "item": "arm servos (4 x STS3250 74.5, 4 x STS3215 55, 4 x SCS0009 14)",
+   "action": "goes away",
+   "today_g": 574.0,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group arm_servos = 574.0 g removed",
+   "depends": "re-bought as 3 per leg below (could be re-used: same models)"
+  },
+  {
+   "item": "arm lock hardware (bolts, housings, doublers, CFRP straps, torque tubes)",
+   "action": "goes away",
+   "today_g": 181.7,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group arm_lock_hardware = 181.7 g removed",
+   "depends": "no propeller / stow bolts"
+  },
+  {
+   "item": "arm cord, winch spool, springs, stop pads",
+   "action": "goes away",
+   "today_g": 38.6,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group arm_cord_springs_pads = 38.6 g removed",
+   "depends": "no cord-driven curl"
+  },
+  {
+   "item": "two drive motors with bearings, encoders, stator sleeves (2 x RO80 class 352 g)",
+   "action": "goes away",
+   "today_g": 926.1,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group drive_motors_and_bearings = 926.1 g removed",
+   "depends": "no rotors"
+  },
+  {
+   "item": "two ESC boards, housings, plates, hold-up caps",
+   "action": "goes away",
+   "today_g": 141.6,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group esc_boards = 141.6 g removed",
+   "depends": "no rotors"
+  },
+  {
+   "item": "slip rings (drum + brush, 2 pairs) and arm crank/coupler links",
+   "action": "goes away",
+   "today_g": 156.0,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group couplers_and_slip_rings = 156.0 g removed",
+   "depends": "no rotor, no coupler"
+  },
+  {
+   "item": "park / lock hardware (B pin, 2 seam pins, servos, bushes, flange)",
+   "action": "goes away",
+   "today_g": 120.2,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 group park_lock_hardware = 120.2 g removed",
+   "depends": "no rotors to park"
+  },
+  {
+   "item": "mast (Al tube OD 30 / ID 24, rotor axis)",
+   "action": "goes away",
+   "today_g": 102.4,
+   "low": 0,
+   "planned": 0,
+   "high": 0,
+   "prov": "[CAD] body3 mast 102.4 g removed",
+   "depends": "its job (wire bore, sensor-board holder) is taken by the dome base; a short stub may be kept [assumed not]"
+  },
+  {
+   "item": "4 claws: hollow 90 deg lunes, R 150, closed shell",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 528.4,
+   "planned": 909.4,
+   "high": 1274.7,
+   "prov": "[calc] manifold3d: 132.1 g (1.2 mm wall, today's wall [repo]) / 217.4 g (2 mm [assumed]) / 318.7 g (2 mm + 5 % infill) each, PETG 1.27 [repo]; planned adds a 10 g tip pad [assumed] each",
+   "depends": "wall thickness and infill; solid lunes would be 2243 g EACH (negative result)"
+  },
+  {
+   "item": "leg servos",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 440.0,
+   "planned": 660.0,
+   "high": 894.0,
+   "prov": "[repo] STS3215 55 g (2.94 N m stall at 12 V); STS3250 74.5 g (4.90 N m); low = 2 per leg, planned = 3 per leg [assumed brief], high = 3 STS3250 per leg",
+   "depends": "servos per leg (geometry agent) and joint torque: at 1 N m an STS3215 is at 102 % of the repo's continuous figure stall/3 = 0.98 N m; at 2 N m it needs the STS3250 and is still above its 1.63"
+  },
+  {
+   "item": "claw locks: 1 SCS0009 (6 V) per claw + latch hardware",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 56.0,
+   "planned": 80.0,
+   "high": 112.0,
+   "prov": "[repo] SCS0009 14 g, 0.23 N m; latch hardware 0 / 6 / 14 g each [assumed]",
+   "depends": "how the closed ball keeps four lunes shut and what pops them out (question Q2); this row has no drive of its own: the leg servos pop the claws out"
+  },
+  {
+   "item": "leg links (thigh + shank per leg, 4 legs)",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 140.0,
+   "planned": 280.0,
+   "high": 440.0,
+   "prov": "[assumed] per leg 250 / 300 / 400 mm of tube at 0.14 / 0.22 / 0.27 g/mm (CFRP-or-thin-Al / 20 x 10 x 1.5 Al tube / heavier Al) = 35 / 66 (70 used) / 108 (110 used) g",
+   "depends": "leg length and tube section: the geometry agent chooses; reach is not checked here"
+  },
+  {
+   "item": "joint hardware (servo bracket, horn, output bearing, screws) per servo",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 64.0,
+   "planned": 144.0,
+   "high": 216.0,
+   "prov": "[assumed] 8 / 12 / 18 g per servo joint",
+   "depends": "number of joints; bracket stiffness"
+  },
+  {
+   "item": "dome base: rim spider / plate that carries the 4 hip servos out to r 150",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 0.0,
+   "planned": 75.0,
+   "high": 180.0,
+   "prov": "[assumed] 0 (deck only) / 75 g (4 Al outriggers + rim ring + servo plates) / 180 g (full 2 mm PETG disc R 150: pi 150^2 x 2 mm x 1.27 g/cm3 = 180 g [calc])",
+   "depends": "how the legs attach at the rim"
+  },
+  {
+   "item": "added leg wiring (3-wire servo bus + connectors, 4 legs)",
+   "action": "added",
+   "today_g": 0.0,
+   "low": 24.0,
+   "planned": 40.0,
+   "high": 80.0,
+   "prov": "[assumed] 6 / 10 / 20 g per leg",
+   "depends": "number of joints crossed, flex cable choice"
+  }
+ ],
+ "removed_total_g": 3607.81,
+ "kept_total_g": {
+  "low": 1208.8,
+  "planned": 1532.3,
+  "high": 1532.3
+ },
+ "added_total_g": {
+  "low": 1252.4,
+  "planned": 2188.4,
+  "high": 3196.7
+ },
+ "raw_total_g": {
+  "low": 2461.2,
+  "planned": 3720.7,
+  "high": 4729.0
+ },
+ "margin": {
+  "low": 1.05,
+  "planned": 1.05,
+  "high": 1.08
+ },
+ "total_with_margin_g": {
+  "low": 2584.2599999999998,
+  "planned": 3906.735,
+  "high": 5107.320000000001
+ },
+ "change_vs_today_closed_loop_pct": {
+  "low": -52.32939539169406,
+  "planned": -27.93433342835854,
+  "high": -5.787717827117556
+ },
+ "foot_load_N_each_static": {
+  "low": 6.3378976499999995,
+  "planned": 9.581267587500001,
+  "high": 12.525702300000003
+ },
+ "foot_load_today_N": 13.295190405232889,
+ "sensitivity_of_planned_g": {
+  "CG steering stage removed": -339.7065,
+  "3 STS3250 per leg instead of 3 STS3215": 245.70000000000002,
+  "2 servos per leg instead of 3 (STS3215)": -281.40000000000003,
+  "claw wall 1.2 mm instead of 2 mm": -358.1263751779371,
+  "claw wall 2.5 mm instead of 2 mm": 219.1235740179305,
+  "claw 2 mm + 5 % infill": 425.4854470676718,
+  "claw 2 mm + 10 % infill": 850.9708941353435,
+  "leg links 110 g/leg instead of 70": 168.0,
+  "dome base full 2 mm PETG disc (180 g) instead of 75 g": 110.25,
+  "margin 1.08 instead of 1.05": 111.621
+ },
+ "scenarios": {
+  "low": "2 servos per leg (8 STS3215); 1.2 mm closed lunes; light links; no CG stage; no dome base beyond the deck",
+  "planned": "3 STS3215 per leg [brief]; 2 mm closed lunes + 10 g pad; CG stage kept; 75 g dome spider",
+  "high": "3 STS3250 per leg; 2 mm lunes + 5 % infill; heavy links; full disc dome base; margin 1.08"
+ },
+ "provenance": "[CAD]/[repo] for what stays or goes (body3 list); [calc] claw shells; [assumed] every added row other than servo masses"
+}

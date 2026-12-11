@@ -1,0 +1,64 @@
+* SLIPRING12: 12 circuits.  PARAMS RC contact resistance per brush (ohm), NB brushes per ring in parallel,
+*   SIGR rms contact-resistance noise per brush (ohm), DTN noise sample time (s), CX ring-ring and CG ring-ground capacitance (F).
+*   Contact noise is white resistance noise: v = i * (RC + n(t)) / NB.  No wear, no temperature, no bounce.
+.subckt SLIPRING12 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10 in11 in12 out1 out2 out3 out4 out5 out6 out7 out8 out9 out10 out11 out12 gnd PARAMS: RC=0.03 NB=2 SIGR=0.01 DTN=2u CX=20p CG=30p
+Vs1 in1 m1 0
+Vn1 nr1 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc1 m1 out1 V = I(Vs1)*((({RC})+V(nr1))/({NB}))
+Cg1 out1 gnd {CG}
+Cx1 out1 out2 {CX}
+Vs2 in2 m2 0
+Vn2 nr2 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc2 m2 out2 V = I(Vs2)*((({RC})+V(nr2))/({NB}))
+Cg2 out2 gnd {CG}
+Cx2 out2 out3 {CX}
+Vs3 in3 m3 0
+Vn3 nr3 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc3 m3 out3 V = I(Vs3)*((({RC})+V(nr3))/({NB}))
+Cg3 out3 gnd {CG}
+Cx3 out3 out4 {CX}
+Vs4 in4 m4 0
+Vn4 nr4 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc4 m4 out4 V = I(Vs4)*((({RC})+V(nr4))/({NB}))
+Cg4 out4 gnd {CG}
+Cx4 out4 out5 {CX}
+Vs5 in5 m5 0
+Vn5 nr5 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc5 m5 out5 V = I(Vs5)*((({RC})+V(nr5))/({NB}))
+Cg5 out5 gnd {CG}
+Cx5 out5 out6 {CX}
+Vs6 in6 m6 0
+Vn6 nr6 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc6 m6 out6 V = I(Vs6)*((({RC})+V(nr6))/({NB}))
+Cg6 out6 gnd {CG}
+Cx6 out6 out7 {CX}
+Vs7 in7 m7 0
+Vn7 nr7 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc7 m7 out7 V = I(Vs7)*((({RC})+V(nr7))/({NB}))
+Cg7 out7 gnd {CG}
+Cx7 out7 out8 {CX}
+Vs8 in8 m8 0
+Vn8 nr8 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc8 m8 out8 V = I(Vs8)*((({RC})+V(nr8))/({NB}))
+Cg8 out8 gnd {CG}
+Cx8 out8 out9 {CX}
+Vs9 in9 m9 0
+Vn9 nr9 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc9 m9 out9 V = I(Vs9)*((({RC})+V(nr9))/({NB}))
+Cg9 out9 gnd {CG}
+Cx9 out9 out10 {CX}
+Vs10 in10 m10 0
+Vn10 nr10 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc10 m10 out10 V = I(Vs10)*((({RC})+V(nr10))/({NB}))
+Cg10 out10 gnd {CG}
+Cx10 out10 out11 {CX}
+Vs11 in11 m11 0
+Vn11 nr11 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc11 m11 out11 V = I(Vs11)*((({RC})+V(nr11))/({NB}))
+Cg11 out11 gnd {CG}
+Cx11 out11 out12 {CX}
+Vs12 in12 m12 0
+Vn12 nr12 0 DC 0 TRNOISE({SIGR} {DTN} 0 0 0 0 0)
+Bc12 m12 out12 V = I(Vs12)*((({RC})+V(nr12))/({NB}))
+Cg12 out12 gnd {CG}
+.ends SLIPRING12

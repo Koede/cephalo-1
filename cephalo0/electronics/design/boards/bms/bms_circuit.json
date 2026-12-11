@@ -1,0 +1,896 @@
+{
+ "name": "bms",
+ "title": "Cephalo-0 BMS and discharge switch (8S, 100 A fuse, 4 x 80 V FET per position)",
+ "parts": {
+  "J1": {
+   "type": "CONN2",
+   "value": "PACK+ / PACK-",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "nets": {
+    "1": "CELL8",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "power pads, 8 AWG silicone leads soldered, 100 A",
+   "dnp": false
+  },
+  "J2": {
+   "type": "CONN9",
+   "value": "CELLS",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical",
+   "nets": {
+    "1": "CELL0",
+    "2": "CELL1",
+    "3": "CELL2",
+    "4": "CELL3",
+    "5": "CELL4",
+    "6": "CELL5",
+    "7": "CELL6",
+    "8": "CELL7",
+    "9": "CELL8"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "balance connector, 9 pins, JST-XH class, pin 1 = cells minus",
+   "dnp": false
+  },
+  "F1": {
+   "type": "FUSE",
+   "value": "100A",
+   "footprint": "Fuse:Fuse_1812_4532Metric",
+   "nets": {
+    "1": "CELL8",
+    "2": "BATP"
+   },
+   "params": {
+    "RF": 0.0006,
+    "IR": 100.0,
+    "I2T": 800.0
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "fast fuse, 100 A, 58 V DC or more, SMD or strap, blows within 30 ms at 200 A (class value, [assumed])",
+   "dnp": false
+  },
+  "U1": {
+   "type": "CELL_MON",
+   "value": "cell monitor",
+   "footprint": "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm",
+   "nets": {
+    "VC0": "CELL0",
+    "VSS": "CELL0",
+    "CS": "CS",
+    "DSG": "DSG",
+    "CHG": "CHG",
+    "PDSG": "PDSG",
+    "PACK": "PACKP",
+    "DFETOFF": "DFETOFF",
+    "ALERT": "ALERT",
+    "SCL": "SCL",
+    "SDA": "SDA",
+    "REG": "V3V3B",
+    "SRP": "SRP_F",
+    "SRN": "SRN_F",
+    "VC1": "VC1",
+    "VC2": "VC2",
+    "VC3": "VC3",
+    "VC4": "VC4",
+    "VC5": "VC5",
+    "VC6": "VC6",
+    "VC7": "VC7",
+    "VC8": "VC8"
+   },
+   "params": {
+    "NS": 8,
+    "RSNS": 0.0005,
+    "UVC": 2.8,
+    "OVC": 4.3,
+    "OCD": 110.0,
+    "TUV": 0.1,
+    "TOCD": 0.05,
+    "SCD": 300.0,
+    "OCC": 70.0,
+    "TOCC": 0.01,
+    "VDRV": 10.0,
+    "VPRE": 1.5,
+    "TPRE0": 0.001
+   },
+   "mpn": "BQ76952",
+   "tag": "[recall]",
+   "spec": "3 to 16 series cell monitor and protector, high-side NFET drivers with charge pump, pre-discharge driver, I2C, current sense +-200 mV",
+   "dnp": false
+  },
+  "R1": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL1",
+    "2": "VC1"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C1": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC1",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R2": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL2",
+    "2": "VC2"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C2": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC2",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R3": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL3",
+    "2": "VC3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C3": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC3",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R4": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL4",
+    "2": "VC4"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C4": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC4",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R5": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL5",
+    "2": "VC5"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C5": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC5",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R6": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL6",
+    "2": "VC6"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C6": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC6",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R7": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL7",
+    "2": "VC7"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C7": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC7",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R8": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL8",
+    "2": "VC8"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "cell tap filter, 100 ohm 1 %, also sets the balancing current",
+   "dnp": false
+  },
+  "C8": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "VC8",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R9": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SRP_F",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "current sense filter 100 ohm 1 %",
+   "dnp": false
+  },
+  "R10": {
+   "type": "R",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CELL0",
+    "2": "SRN_F"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "current sense filter 100 ohm 1 %",
+   "dnp": false
+  },
+  "C9": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "SRP_F",
+    "2": "SRN_F"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "C10": {
+   "type": "C",
+   "value": "1u 10V",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3B",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R11": {
+   "type": "R",
+   "value": "4k7",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3B",
+    "2": "SCL"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R12": {
+   "type": "R",
+   "value": "4k7",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3B",
+    "2": "SDA"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R13": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3B",
+    "2": "TEMP_FET"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "RT1": {
+   "type": "NTC",
+   "value": "10k NTC",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "TEMP_FET",
+    "2": "CELL0"
+   },
+   "params": {},
+   "mpn": "NCP18XH103F03RB",
+   "tag": "[recall]",
+   "spec": "NTC 10k 0603, B 3380, on the FET field",
+   "dnp": false
+  },
+  "J3": {
+   "type": "CONN8",
+   "value": "HOST",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+   "nets": {
+    "1": "SCL",
+    "2": "SDA",
+    "3": "ALERT",
+    "4": "DFETOFF",
+    "5": "TEMP_FET",
+    "6": "V3V3B",
+    "7": "CELL0",
+    "8": "CELL0"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "host link: I2C, alert output, host forced discharge-off input (logic high = off), FET temperature, 3.3 V reference, ground",
+   "dnp": false
+  },
+  "R20": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "DSG",
+    "2": "GD1"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q1": {
+   "type": "NMOS_PWR2",
+   "value": "DSG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GD1",
+    "D": "BATP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R21": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "DSG",
+    "2": "GD2"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q2": {
+   "type": "NMOS_PWR2",
+   "value": "DSG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GD2",
+    "D": "BATP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R22": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "DSG",
+    "2": "GD3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q3": {
+   "type": "NMOS_PWR2",
+   "value": "DSG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GD3",
+    "D": "BATP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R23": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "DSG",
+    "2": "GD4"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q4": {
+   "type": "NMOS_PWR2",
+   "value": "DSG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GD4",
+    "D": "BATP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R30": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CHG",
+    "2": "GC1"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q5": {
+   "type": "NMOS_PWR2",
+   "value": "CHG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GC1",
+    "D": "PACKP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R31": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CHG",
+    "2": "GC2"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q6": {
+   "type": "NMOS_PWR2",
+   "value": "CHG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GC2",
+    "D": "PACKP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R32": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CHG",
+    "2": "GC3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q7": {
+   "type": "NMOS_PWR2",
+   "value": "CHG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GC3",
+    "D": "PACKP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R33": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CHG",
+    "2": "GC4"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor 10 ohm per FET",
+   "dnp": false
+  },
+  "Q8": {
+   "type": "NMOS_PWR2",
+   "value": "CHG FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GC4",
+    "D": "PACKP",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "R40": {
+   "type": "R_PWR",
+   "value": "47R 1W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "BATP",
+    "2": "PRE_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "precharge resistor 47 ohm, 1 W, pulse rated 0.3 J",
+   "dnp": false
+  },
+  "R41": {
+   "type": "R_PWR",
+   "value": "47R 1W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "BATP",
+    "2": "PRE_N"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "precharge resistor 47 ohm, 1 W, pulse rated 0.3 J (R40 and R41 in parallel = 23.5 ohm)",
+   "dnp": false
+  },
+  "R42": {
+   "type": "R",
+   "value": "10R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PDSG",
+    "2": "GP"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "gate resistor",
+   "dnp": false
+  },
+  "Q9": {
+   "type": "NMOS_PWR2",
+   "value": "PRE FET",
+   "footprint": "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+   "nets": {
+    "G": "GP",
+    "D": "PRE_N",
+    "S": "CS"
+   },
+   "params": {},
+   "mpn": "BSC030N08NS5",
+   "tag": "[recall]",
+   "spec": "N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",
+   "dnp": false
+  },
+  "RS1": {
+   "type": "R_PWR",
+   "value": "1m 3W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "CELL0",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR (RS1 and RS2 in parallel = 0.5 mohm)",
+   "dnp": false
+  },
+  "RS2": {
+   "type": "R_PWR",
+   "value": "1m 3W",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "nets": {
+    "1": "CELL0",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR",
+   "dnp": false
+  },
+  "D1": {
+   "type": "D_TVS36",
+   "value": "SMCJ36A",
+   "footprint": "Diode_SMD:D_SMC",
+   "nets": {
+    "K": "PACKP",
+    "A": "GND"
+   },
+   "params": {},
+   "mpn": "SMCJ36A",
+   "tag": "[recall]",
+   "spec": "TVS 36 V stand-off, 1.5 kW SMC class, clamp about 58 V at 26 A",
+   "dnp": false
+  },
+  "C20": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "PACKP",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.2e-05,
+    "ESR": 0.004,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias",
+   "dnp": false
+  },
+  "C21": {
+   "type": "CMLCC",
+   "value": "22u 50V X7R",
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "nets": {
+    "1": "PACKP",
+    "2": "GND"
+   },
+   "params": {
+    "C": 1.2e-05,
+    "ESR": 0.004,
+    "ESL": 1.5e-09
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias",
+   "dnp": false
+  },
+  "J4": {
+   "type": "CONN2",
+   "value": "BUS OUT",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "nets": {
+    "1": "PACKP",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "power pads, 8 AWG silicone leads soldered, 100 A",
+   "dnp": false
+  },
+  "TP1": {
+   "type": "TESTPOINT",
+   "value": "PACKP",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "PACKP"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP2": {
+   "type": "TESTPOINT",
+   "value": "CS",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "CS"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP3": {
+   "type": "TESTPOINT",
+   "value": "BATP",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "BATP"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP4": {
+   "type": "TESTPOINT",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  }
+ }
+}

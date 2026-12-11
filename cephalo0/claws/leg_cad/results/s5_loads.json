@@ -1,0 +1,279 @@
+{
+ "tags": "[calc]; servo figures [repo]; PETG allowables 19 to 44 MPa [repo cephalo0-review-mech-elec.md, web]; sections [assumed]",
+ "servo_torques": {
+  "4kg": {
+   "shoulder_stance_vertical_Nm": 0.937990343176248,
+   "shoulder_stance_mu0p4_Nm": 1.2226141582856493,
+   "shoulder_standup_peak_Nm": {
+    "mu0": 1.3243500000000001,
+    "mu0p3": 1.3660972316527813,
+    "mu0p5": 1.4515713733771816
+   },
+   "elbow_stance_mu0p4_Nm": 0.2783937122866246,
+   "S1_STS3215": {
+    "stance_over_continuous": 1.2475654676384178,
+    "standup_peak_over_stall": 0.4937317596521026,
+    "enough_continuous": false
+   },
+   "S1_STS3250": {
+    "stance_over_continuous": 0.7485392805830505,
+    "standup_peak_over_stall": 0.29623905579126153
+   },
+   "S2_STS3215": {
+    "stance_over_continuous": 0.28407521661900464,
+    "peak_over_stall": 0.09469173887300156
+   }
+  },
+  "5kg": {
+   "shoulder_stance_vertical_Nm": 1.1724879289703098,
+   "shoulder_stance_mu0p4_Nm": 1.528267697857062,
+   "shoulder_standup_peak_Nm": {
+    "mu0": 1.6554375000000001,
+    "mu0p3": 1.7076215395659764,
+    "mu0p5": 1.8144642167214773
+   },
+   "elbow_stance_mu0p4_Nm": 0.34799214035828074,
+   "S1_STS3215": {
+    "stance_over_continuous": 1.5594568345480224,
+    "standup_peak_over_stall": 0.6171646995651283,
+    "enough_continuous": false
+   },
+   "S1_STS3250": {
+    "stance_over_continuous": 0.9356741007288133,
+    "standup_peak_over_stall": 0.37029881973907697
+   },
+   "S2_STS3215": {
+    "stance_over_continuous": 0.35509402077375585,
+    "peak_over_stall": 0.11836467359125195
+   }
+  }
+ },
+ "servo_verdict": "S1 (shoulder): NOT enough on the repo's continuous convention at 4 kg with foot friction (1.22 N m vs 0.98, 1.25 x) and at 5 kg (1.53, 1.56 x); enough at 3 kg (0.92) and for the stand-up peak against stall (49 to 62 percent of 2.94). The STS3250 (stall 4.9, stall/3 = 1.63) is enough at 4 kg (0.75 x) and 5 kg (0.94 x).  S2 (elbow): 0.28 N m at 4 kg = 0.28 of the continuous figure, fine.  The chain drive adds no servo: the wrist moment goes into the chain and the dome.",
+ "link1_5x14": {
+  "kg4_standup_mu0p5": {
+   "stress_MPa": 8.887171673737848,
+   "safety_19": 2.137913016370123,
+   "safety_44": 4.9509564589623904
+  },
+  "kg5_standup_mu0p5": {
+   "stress_MPa": 11.10896459217231,
+   "safety_19": 1.7103304130960988,
+   "safety_44": 3.960765167169913
+  },
+  "kg4_with_SCF2_at_horn_screws": {
+   "stress_MPa": 17.774343347475696,
+   "safety_19": 1.0689565081850616,
+   "safety_44": 2.4754782294811952
+  },
+  "kg5_with_SCF2": {
+   "stress_MPa": 22.21792918434462,
+   "safety_19": 0.8551652065480494,
+   "safety_44": 1.9803825835849564
+  },
+  "horn_screw_load_N_each": {
+   "kg4": 42.69327568756416,
+   "kg5": 53.36659460945521
+  },
+  "horn_screw_bearing_on_PETG_MPa": {
+   "kg4": 4.269327568756416,
+   "kg5": 5.336659460945521
+  },
+  "note": "section 14 mm in-plane x 5 mm; M = shoulder torque at the horn; 4 M2 screws on an 8.5 mm radius [assumed]; SCF 2 at the screw holes [assumed]"
+ },
+ "link2_3x12": {
+  "kg4": {
+   "stress_MPa": 3.86657933731423,
+   "safety_19": 4.913904084843534,
+   "safety_44": 11.3795673543745
+  },
+  "kg5": {
+   "stress_MPa": 4.833224171642789,
+   "safety_19": 3.931123267874826,
+   "safety_44": 9.103653883499597
+  },
+  "kg5_net_section_at_wrist_bore": {
+   "stress_MPa": 11.439583838207785,
+   "safety_19": 1.660899580677114,
+   "safety_44": 3.84629376577858
+  }
+ },
+ "chain_and_pins": {
+  "chain": {
+   "load_difference_N": {
+    "kg4": 90.6610027168125,
+    "kg5": 110.58095606281807
+   },
+   "tight_side_N": {
+    "kg4": 110.6610027168125,
+    "kg5": 130.58095606281807
+   },
+   "working_load_limit_N": 623.0,
+   "safety_on_WLL": {
+    "kg4": 5.629806207289579,
+    "kg5": 4.770986664397646
+   },
+   "tensile_N": [
+    3892.0000000000005,
+    4670.400000000001
+   ],
+   "safety_on_tensile_low": {
+    "kg4": 35.170474733179844,
+    "kg5": 29.80526500455159
+   },
+   "tooth_load_N_per_engaged_tooth": 20.146889492625,
+   "slack_preload_N": 20.0,
+   "src": "[web] RS25/ANSI 25: working load 140 lbf, tensile 875 to 1050 lbf (Zoro, Motion listings); 0.09 lb/ft"
+  },
+  "pins": {
+   "wrist_pin": {
+    "axle_force_N": 143.04289754636238,
+    "shear_MPa_double_shear": 5.69149605467278,
+    "bearing_on_PETG_lug_MPa": 1.3969032963511951,
+    "safety_bearing_vs_19MPa": 13.601514184717919,
+    "supported": "both ends (two lugs)",
+    "pin": "4 mm shoulder screw M3 thread, stainless A2-70 [assumed: yield 450 MPa, shear 0.58 x]"
+   },
+   "elbow_stud": {
+    "note": "screwed into the S2 horn, cantilevered, carries both chain stages (worst case aligned): stage-1 and stage-2 axle forces each tight + slack",
+    "bending_moment_Nmm": 1620.1964336884753,
+    "bending_stress_MPa": 257.8622712013811,
+    "bending_stress_5kg_MPa": 297.1747233119725,
+    "safety_vs_yield450": 1.7451176471201029,
+    "safety_5kg": 1.5142606847069975,
+    "lever_mm": [
+     4.6,
+     7.800000000000001
+    ],
+    "verdict": "marginal: a 4 mm cantilever stud under two chain pulls leaves SF 1.7 (4 kg) to 1.4 (5 kg) on yield before thread-root notch; support the free end (bridge plate) or use a 5 mm stud",
+    "safety_with_5mm_stud_4kg": 3.4084329045314505
+   }
+  }
+ },
+ "where_not_enough": [
+  "S1 STS3215 continuous at 4 kg with friction 1.25 x, at 5 kg 1.56 x (use STS3250 for the shoulder, +19.5 g per leg)",
+  "GT2 6 mm belt: 4.7 x its 27 N working tension at 4 kg with friction (1.5 x even vertical only) - rejected for the wrist",
+  "elbow stud 4 mm cantilever: SF 1.7 to 1.4 on yield, no margin for a drop",
+  "link 1 printed 5 x 14 PETG: SF 2.1 (4 kg) / 1.7 (5 kg) at the lowest allowable 19 MPa without stress concentration, about 1.0 with SCF 2 at the screw holes: print link 1 on edge (44 MPa) or make it 7 mm / aluminium",
+  "orientation error of the chain drive is about 3.7 deg (0.3 mm roller play per stage [assumed]) = 9 mm at the foot; no bench number",
+  "no impact / drop load, no fatigue, no creep of the PETG lugs under the 130 N axle load was checked"
+ ],
+ "mass_vs_options_per_leg_g": {
+  "a_wrist_servo": {
+   "servo_g": 55.0,
+   "claw_plate_and_pin_g": 1.7463349562961161,
+   "total_g": 56.74633495629612
+  },
+  "b_gt2_belt_20T": {
+   "pulleys_alu_g": 10.3258313166076,
+   "belts_g": 3.319890526927827,
+   "pins_g": 7.3609462513011765,
+   "tensioners_g": 6.0,
+   "total_g": 27.006668094836602
+  },
+  "b_chain25_9T": {
+   "sprockets_alu_g": 8.329495995786779,
+   "chains_g": 54.4,
+   "pins_g": 5.476544010968071,
+   "tensioners_g": 6.0,
+   "total_g": 74.20604000675485
+  },
+  "c_two_set_parallelogram": {
+   "bars_petg_g": 15.237223415081287,
+   "plates_petg_g": 5.365096264703844,
+   "pins_steel_g": 7.459092201318524,
+   "nuts_g": 2.8,
+   "total_g": 30.861411881103656
+  }
+ },
+ "mass_four_legs_g": {
+  "a_wrist_servo": 226.98533982518447,
+  "b_gt2_belt_20T": 108.02667237934641,
+  "b_chain25_9T": 296.8241600270194,
+  "c_two_set_parallelogram": 123.44564752441462
+ },
+ "mass_vs_planned_3p91kg": {
+  "planned_included_12_servos_g": 220.0,
+  "chain_instead_of_wrist_servo_net_g": 76.82416002701939,
+  "note": "the earlier 'planned' 3.91 kg [calc from 284 parts] already carried 12 servos (3 per leg), i.e. a wrist servo; the chain drive replaces 4 x 55 g and adds 4 x 74 g: net +77 g, and no wrist hold power"
+ },
+ "relief_summary": {
+  "dome_slot_and_pockets": {
+   "volume_mm3": 607.0162923490377,
+   "bbox_leg_frame": {
+    "u": [
+     108.07466239567947,
+     149.93452677917406
+    ],
+    "t": [
+     -7.000000000000014,
+     10.40000000000002
+    ],
+    "z": [
+     0.0,
+     6.086815463804151
+    ],
+    "size_mm": [
+     41.859864383494596,
+     17.400000000000034,
+     6.086815463804151
+    ]
+   }
+  },
+  "own_claw_groove": {
+   "volume_mm3": 192.19940321254924,
+   "bbox_claw_frame_world45": {
+    "u": [
+     6.868549720881988,
+     45.328427124746185
+    ],
+    "t": [
+     -42.5,
+     7.200000000000026
+    ],
+    "z": [
+     -58.115510156317015,
+     0.0
+    ],
+    "size_mm": [
+     38.4598774038642,
+     49.700000000000024,
+     58.115510156317015
+    ]
+   }
+  },
+  "neighbour_claw_windows_each": {
+   "volume_mm3": 60.2175437524924,
+   "bbox": {
+    "u": [
+     36.74409787422225,
+     42.499999999999986
+    ],
+    "t": [
+     36.74409787422225,
+     42.499999999999986
+    ],
+    "z": [
+     -53.7973483011598,
+     -41.23965076233711
+    ],
+    "size_mm": [
+     5.755902125777737,
+     5.755902125777737,
+     12.557697538822694
+    ]
+   }
+  },
+  "record_values": {
+   "dome_slot_mm3": 5815,
+   "claw_groove_mm3": 34457,
+   "groove_deep_mm": 28,
+   "slot_width_mm": 10.6,
+   "note": "earlier 14 x 24 mm envelope [assumed]"
+  }
+ },
+ "wrist_load_chain_geometry_Nm": {
+  "3kg": 0.6566947477664995,
+  "4kg": 0.8416132477664995,
+  "5kg": 1.0265317477664997
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "arm1_stop_reached_s_after_fault": 0.39999999999906777,
+ "arm1_limit_peaks_N": {
+  "a1_limit_j1": 0.4197530658273267,
+  "a1_limit_j0": 0.0
+ },
+ "winch_moved_deg": 67.32421875,
+ "arm1_q_deg_after_14s": {
+  "0": -0.6555016457503999,
+  "1": -87.55919665930215,
+  "2": -12.509881918271061,
+  "3": -12.508626272120946,
+  "4": -11.605518198972712,
+  "5": -4.078691954004224,
+  "6": -1.457554342815837
+ },
+ "cord_peak_N": {
+  "0": 0.0,
+  "1": 68.75683908999508,
+  "2": 0.0,
+  "3": 66.92732807851375
+ },
+ "stand_side_force_rms_N": 0.27300886758117016,
+ "stand_side_force_peak_N": 1.8507246324742883,
+ "detect_s": 0.001999999999995339,
+ "abort": {
+  "ok": true,
+  "t_s": 0.3399999999992076,
+  "torque_peak": 1.8738463714578721,
+  "pin_peak": 23.80660695323788,
+  "cord_peak": 6.650642240580984
+ },
+ "payout": true,
+ "q_end_deg": {
+  "0": {
+   "2": -64.41767120094704,
+   "3": -12.523083950668147,
+   "4": -12.546442597813972,
+   "5": -12.54113739934702,
+   "6": -12.528499252365178,
+   "7": -4.869387348865523,
+   "8": -2.063202168197554,
+   "9": -0.41841869256867686
+  },
+  "1": {
+   "0": -0.05141821003618545,
+   "1": -87.56317873264922,
+   "2": -12.516418112791653,
+   "3": -12.514605887034437,
+   "4": -11.885587007564956,
+   "5": -1.7906743770816682,
+   "6": -0.3535258783229736
+  },
+  "2": {
+   "2": -64.41746827783949,
+   "3": -12.52307450044326,
+   "4": -12.546355401341144,
+   "5": -12.54115157343081,
+   "6": -12.528504282794566,
+   "7": -4.86163070224173,
+   "8": -2.0591447799792673,
+   "9": -0.4174073521165917
+  },
+  "3": {
+   "0": -0.05843687375685182,
+   "1": -87.56557503979194,
+   "2": -12.520829666974791,
+   "3": -12.523308856258343,
+   "4": -12.517731081305547,
+   "5": -1.795397577272296,
+   "6": -0.35426497746672675
+  }
+ },
+ "checks": [
+  {
+   "label": "F1a the dead winch is visible: supply current below 0.05 A with the goal more than 5 deg away, within 0.1 s",
+   "ok": true,
+   "detail": "detected after 0.001999999999995339 s"
+  },
+  {
+   "label": "F1b pin below 2.1 kN, cord below 235 N on every arm",
+   "ok": true,
+   "detail": "pin 81 N, cord 69 N"
+  },
+  {
+   "label": "F1c rotors spun down under 5 rpm within 20 s, ESC torque below 3.6 N m",
+   "ok": true,
+   "detail": "0.3 s, torque peak 1.87 N m"
+  }
+ ],
+ "events": [
+  "t=  0.850s  arm 0: L2 retracted (True) in 0.35 s, x = 8.00 mm",
+  "t=  3.350s  arm 0: crank swing done (True) in 2.50 s, q2 -63.97 deg, crank torque peak 0.66 N m, winch force peak 29 N",
+  "t=  3.700s  arm 0: L2 extended (True) in 0.35 s, bolt x -0.000 mm, in jaw True",
+  "t=  4.450s  arm 2: L2 retracted (True) in 0.35 s, x = 8.00 mm",
+  "t=  6.930s  arm 2: crank swing done (True) in 2.48 s, q2 -63.97 deg, crank torque peak 0.66 N m, winch force peak 29 N",
+  "t=  7.280s  arm 2: L2 extended (True) in 0.35 s, bolt x -0.000 mm, in jaw True",
+  "t=  8.030s  arm 1: L1 retracted (True), x = 8.00 mm, L0 -0.00 mm",
+  "t=  8.380s  arm 3: L1 retracted (True), x = 8.00 mm, L0 -0.00 mm",
+  "t=  8.780s  park pins pulled: A -9.50 mm, B 10.50 mm",
+  "t= 10.120s  200 rpm, cord taut: max joint deviation 12.6 deg (arm 0 j7), cord tension 76, 32, 76, 32 N",
+  "t= 10.722s  FAULT: winch servo a1.winch dies (no drive, no hold)",
+  "t= 19.060s  cord paid out: driven joints at their stops True, tail knuckles at their stops False after 8.9 s; swing hinges a0 -64.3, a1 -87.6, a2 -64.3, a3 -87.6",
+  "t= 19.410s  arm 1: L1 extended (True), x = 0.001 mm in jaw True",
+  "t= 19.760s  arm 3: L1 extended (True), x = 0.002 mm in jaw True",
+  "t= 19.760s  after 14 s: arm 1 joints j0 -0.7, j1 -87.6, j2 -12.5, j3 -12.5, j4 -11.6, j5 -4.1, j6 -1.5 deg; cord T max 0:0, 1:69, 2:0, 3:67 N; stand side force rms 0.3 N peak 1.9 N; winch position change detected after 0.001999999999995339 s",
+  "t= 20.100s  abort: spool down True in 0.3 s, torque peak 1.87 N m, pin peak 24 N, cord peak 7 N",
+  "t= 20.100s  dead winch: arm 1 swing hinge reaches its stop 0.39999999999906777 s after the fault (the healthy arm 3 took about 1.1 s), stop load peaks {'a1_limit_j1': 0.4197530658273267, 'a1_limit_j0': 0.0}, winch position moved 67 deg while 'dead'"
+ ],
+ "wall_s": 63.345237016677856
+}

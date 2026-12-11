@@ -1,0 +1,1126 @@
+{
+ "tags": "[calc] sizing, [CAD] collision volumes (raw, no relief), assumptions [assumed] as listed",
+ "assumptions": {
+  "play_per_stage_mm": 0.3,
+  "residual_after_slot_take_up_mm": 0.15,
+  "stretch_fraction_per_service_interval": 0.002,
+  "T_new_N": 20.0,
+  "spring_wire_d_mm": 0.4,
+  "spring_mean_D_mm": 3.2,
+  "G_MPa": 81000.0,
+  "wire_allow_MPa": 900.0,
+  "notes": {
+   "play_per_stage_mm": "[assumed, task brief] roller/pin play in chain length per stage",
+   "residual_after_slot_take_up_mm": "[assumed] chain-length slack left when the slotted joints are set by feel to 0.075 mm inside C0 (2 x 0.075)",
+   "stretch_fraction_per_service_interval": "[assumed] 0.2 percent of chain length between re-settings of the slots (wear-out limits of lubricated ANSI chain are quoted at 2 to 3 percent [recall]; this printed leg is unlubricated, 0.15 of the chain's working load, a few hundred cycles)",
+   "T_new_N": "[assumed] slack-side tension kept from the earlier note (20 N) so the 131 N axle load of the earlier loads stays valid",
+   "spring": "music wire 0.40 mm, mean coil 3.2 mm, G 81 GPa, allowable shear 900 MPa (about 0.45 of 2000 MPa tensile) [assumed catalogue-class spring]"
+  }
+ },
+ "sizing": {
+  "stage1": {
+   "chain_length_mm": 241.29999999999998,
+   "chord_mm": 92.0,
+   "stretch_0.2pct": {
+    "slack_total_mm": 0.9325999999999999,
+    "delta_per_pad_bow_mm": 4.637257694208961,
+    "delta_single_strand_mm": 6.566356348082225
+   },
+   "stretch_0.5pct": {
+    "slack_total_mm": 1.6564999999999999,
+    "delta_per_pad_bow_mm": 6.186355915692588,
+    "delta_single_strand_mm": 8.768409095297708
+   },
+   "stretch_1pct": {
+    "slack_total_mm": 2.8629999999999995,
+    "delta_per_pad_bow_mm": 8.146244414606024,
+    "delta_single_strand_mm": 11.564912115965253
+   },
+   "slack_new_mm": 0.44999999999999996,
+   "delta_new_each_mm": 3.2191079898008814,
+   "slack_worn_mm": 0.9325999999999999,
+   "delta_worn_each_mm": 4.637257694208961,
+   "spring": {
+    "rate_N_per_mm": 0.4187040097473715,
+    "rate_limit_tension_N_per_mm": 0.4187040097473715,
+    "rate_limit_stress_N_per_mm": 0.4935532217619439,
+    "active_coils": 18.892000233703655,
+    "F_at_new_N": 2.7923951117817354,
+    "F_at_worn_N": 1.60482517646631,
+    "F_retracted_stop_N": 5.488101958060595,
+    "shear_stress_at_retracted_MPa": 827.3524211026357,
+    "allowable_MPa": 900.0,
+    "ok_stress": true,
+    "tension_new_N": 20.0,
+    "tension_worn_N": 8.0,
+    "pad_stroke_mm_from_retracted": 4.637257694208961,
+    "spring_length_change_mm": 9.274515388417923,
+    "preload_deflection_each_pad_at_new_mm": 3.2191079898008814,
+    "free_length_estimate_mm": 20.431315481899386,
+    "note": "free length estimate: stroke 2 x worn delta + 2 mm head clearance + solid height + 1 mm"
+   },
+   "pad_force_on_strand_N": {
+    "new": 2.7923951117817354,
+    "worn": 1.60482517646631
+   },
+   "load_reversal": {
+    "note": "when the load flips, the strand under the pad becomes the tight strand (about 111 N at 4 kg): the pads are pushed back to the retracted stop; the other strand takes the slack. The spring shoe does NOT remove the play: the orientation slop is the whole loop slack (play + stretch + residual) / pitch radius",
+    "orientation_slop_deg": {
+     "new": 2.777429865971385,
+     "worn": 5.756069095566475,
+     "play_only": 1.8516199106475901
+    }
+   }
+  },
+  "stage2": {
+   "chain_length_mm": 165.1,
+   "chord_mm": 53.9,
+   "stretch_0.2pct": {
+    "slack_total_mm": 0.7802,
+    "delta_per_pad_bow_mm": 3.248267153806751,
+    "delta_single_strand_mm": 4.60201781939183
+   },
+   "stretch_0.5pct": {
+    "slack_total_mm": 1.2755,
+    "delta_per_pad_bow_mm": 4.158009591814924,
+    "delta_single_strand_mm": 5.897580017473266
+   },
+   "stretch_1pct": {
+    "slack_total_mm": 2.101,
+    "delta_per_pad_bow_mm": 5.346668360998273,
+    "delta_single_strand_mm": 7.597729940580935
+   },
+   "slack_new_mm": 0.44999999999999996,
+   "delta_new_each_mm": 2.4650367644317175,
+   "slack_worn_mm": 0.7802,
+   "delta_worn_each_mm": 3.248267153806751,
+   "spring": {
+    "rate_N_per_mm": 0.47190472584195103,
+    "rate_limit_tension_N_per_mm": 1.1036720813542291,
+    "rate_limit_stress_N_per_mm": 0.47190472584195103,
+    "active_coils": 16.762189096299167,
+    "F_at_new_N": 3.6434723538944556,
+    "F_at_worn_N": 2.9042521095562357,
+    "F_retracted_stop_N": 5.969997350913415,
+    "shear_stress_at_retracted_MPa": 900.0000000000001,
+    "allowable_MPa": 900.0,
+    "ok_stress": false,
+    "tension_new_N": 20.0,
+    "tension_worn_N": 12.135096190305482,
+    "pad_stroke_mm_from_retracted": 3.248267153806751,
+    "spring_length_change_mm": 6.496534307613502,
+    "preload_deflection_each_pad_at_new_mm": 2.4650367644317175,
+    "free_length_estimate_mm": 16.80140994613317,
+    "note": "free length estimate: stroke 2 x worn delta + 2 mm head clearance + solid height + 1 mm"
+   },
+   "pad_force_on_strand_N": {
+    "new": 3.6434723538944556,
+    "worn": 2.9042521095562357
+   },
+   "load_reversal": {
+    "note": "when the load flips, the strand under the pad becomes the tight strand (about 111 N at 4 kg): the pads are pushed back to the retracted stop; the other strand takes the slack. The spring shoe does NOT remove the play: the orientation slop is the whole loop slack (play + stretch + residual) / pitch radius",
+    "orientation_slop_deg": {
+     "new": 2.777429865971385,
+     "worn": 4.815446180957499,
+     "play_only": 1.8516199106475901
+    }
+   }
+  }
+ },
+ "totals": {
+  "orientation_slop_two_stages_deg_new": 5.55485973194277,
+  "orientation_slop_two_stages_deg_worn": 10.571515276523975,
+  "earlier_note_deg": 3.7,
+  "in_mm_at_foot_new": 13.427656965525857
+ },
+ "alternatives": {
+  "eccentric_on_elbow_stud": {
+   "e_mm": 0.5,
+   "stage2_change_with_pose_mm": 0.0,
+   "stage1_change_best_phase_mm": 0.00759612324293818,
+   "stage1_change_worst_phase_mm": 0.19536337198067621,
+   "elbow_travel_deg": 22.532149236619944,
+   "verdict": "one angle sets BOTH stages (stud rides with link 2: stage 2 constant, stage 1 changes by e (1 - cos) over the elbow travel); but with one offset circle the two take-ups cannot be set independently, and a rigid take-up cannot absorb the 0.3 mm play: rejected as the only device, usable as the slot alternative"
+  },
+  "slotted_shoulder_sprocket": {
+   "note": "moving the dome-fixed sprocket off the P0 axis: the offset turns relative to link 1 through the shoulder travel",
+   "shoulder_travel_deg": 129.19889753210944,
+   "centre_change_for_e_0p25_mm": 0.4516655830510384,
+   "verdict": "REJECTED: a 0.25 mm offset changes stage 1 centre distance by about 0.45 mm through the sweep"
+  },
+  "slotted_wrist_sprocket": {
+   "note": "same for the wrist sprocket and link 2",
+   "link2_abs_travel_deg": 151.73104676872939,
+   "centre_change_for_e_0p25_mm": 0.4848626245678128,
+   "verdict": "REJECTED for the same reason"
+  },
+  "slotted_link_joints": {
+   "note": "slot the S2 servo mount on link 1 (stage 1) and the horn screws of link 2 (stage 2): the link length itself changes, so the centre distance is the same in every pose",
+   "travel_mm": 0.5,
+   "clamp_check": "4 x M2 at 8.5 mm radius carry 131 N axial chain load by friction only along the slot: 4 x (0.3 x 300 N preload) = 360 N, safety 2.7 [assumed preload 300 N, mu 0.3]; add a serrated or dowelled face if that margin is too thin"
+  },
+  "leaf_spring_slipper": {
+   "note": "0.4 x 6 mm steel leaf, 24 mm long along the span: rate 0.9 N/mm, stress at 3 N about 1100 MPa: too stiff and too highly stressed for the 2.5 mm travel; rejected",
+   "rate_N_per_mm": 1.388888888888889
+  },
+  "idler_sprocket": {
+   "note": "same bulge law (chain length taken up = 2 d^2 / C per strand) with an extra sprocket, arm, pin and spring: same free-span use, more parts; rejected"
+  }
+ },
+ "deflections_used_mm": {
+  "new": [
+   3.2191079898008814,
+   2.4650367644317175
+  ],
+  "worn": [
+   4.637257694208961,
+   3.248267153806751
+  ]
+ },
+ "named_pose_raw_mm3": {
+  "no_tensioner": [
+   {
+    "t": 0.0,
+    "h1": 215.80110246789056,
+    "h2": 128.26895323127061,
+    "claw_out_mm": 0.0,
+    "claw_down_mm": -4.618527782440651e-14,
+    "vs_dome": 388.6130027259337,
+    "vs_own_claw": 153.41446538763537,
+    "vs_other_claws": 46.138145611447186,
+    "vs_other_legs": 0.0,
+    "outside_R150": 0.0,
+    "label": "closed"
+   },
+   {
+    "t": 0.08,
+    "h1": 226.23453025366592,
+    "h2": 140.33424038683955,
+    "claw_out_mm": 2.8716538101953546,
+    "claw_down_mm": 20.535508974821227,
+    "vs_dome": 348.5530738407526,
+    "vs_own_claw": 18.551466813141534,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "claw released"
+   },
+   {
+    "t": 0.22,
+    "h1": 244.45671290304531,
+    "h2": 161.467680594819,
+    "claw_out_mm": 17.225265533201835,
+    "claw_down_mm": 54.37634825830904,
+    "vs_dome": 325.0946392126469,
+    "vs_own_claw": 18.53525595400859,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "swinging down"
+   },
+   {
+    "t": 0.45,
+    "h1": 274.28754787634773,
+    "h2": 196.25561477750685,
+    "claw_out_mm": 63.132895730559,
+    "claw_down_mm": 95.33038404373856,
+    "vs_dome": 318.05264689574364,
+    "vs_own_claw": 18.535255954008704,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "elbow opening"
+   },
+   {
+    "t": 0.65,
+    "h1": 300.11142296931394,
+    "h2": 226.59874419297321,
+    "claw_out_mm": 117.1199802350807,
+    "claw_down_mm": 107.24629349886183,
+    "vs_dome": 329.29758080341315,
+    "vs_own_claw": 18.535255954009294,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "dropped, near floor"
+   },
+   {
+    "t": 0.85,
+    "h1": 325.8138719309445,
+    "h2": 257.0577785845504,
+    "claw_out_mm": 172.03203598342793,
+    "claw_down_mm": 92.72399350751311,
+    "vs_dome": 383.4287293931566,
+    "vs_own_claw": 20.330092894703046,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "almost standing"
+   },
+   {
+    "t": 1.0,
+    "h1": 345.0,
+    "h2": 280.0,
+    "claw_out_mm": 206.22481279484185,
+    "claw_down_mm": 65.39249003678994,
+    "vs_dome": 463.0979260822781,
+    "vs_own_claw": 73.6279267721309,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "standing"
+   }
+  ],
+  "shoe_new": [
+   {
+    "t": 0.0,
+    "h1": 215.80110246789056,
+    "h2": 128.26895323127061,
+    "claw_out_mm": 0.0,
+    "claw_down_mm": -4.618527782440651e-14,
+    "vs_dome": 401.9368897746355,
+    "vs_own_claw": 153.41446538763537,
+    "vs_other_claws": 46.138145611447186,
+    "vs_other_legs": 0.0,
+    "outside_R150": 0.0,
+    "label": "closed"
+   },
+   {
+    "t": 0.08,
+    "h1": 226.23453025366592,
+    "h2": 140.33424038683955,
+    "claw_out_mm": 2.8716538101953546,
+    "claw_down_mm": 20.535508974821227,
+    "vs_dome": 355.6823432075475,
+    "vs_own_claw": 18.551466813141538,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "claw released"
+   },
+   {
+    "t": 0.22,
+    "h1": 244.45671290304531,
+    "h2": 161.467680594819,
+    "claw_out_mm": 17.225265533201835,
+    "claw_down_mm": 54.37634825830904,
+    "vs_dome": 327.83398053193275,
+    "vs_own_claw": 18.53525595400859,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "swinging down"
+   },
+   {
+    "t": 0.45,
+    "h1": 274.28754787634773,
+    "h2": 196.25561477750685,
+    "claw_out_mm": 63.132895730559,
+    "claw_down_mm": 95.33038404373856,
+    "vs_dome": 318.33126406164683,
+    "vs_own_claw": 18.53525595400877,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "elbow opening"
+   },
+   {
+    "t": 0.65,
+    "h1": 300.11142296931394,
+    "h2": 226.59874419297321,
+    "claw_out_mm": 117.1199802350807,
+    "claw_down_mm": 107.24629349886183,
+    "vs_dome": 332.4899595337704,
+    "vs_own_claw": 18.535255954009294,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "dropped, near floor"
+   },
+   {
+    "t": 0.85,
+    "h1": 325.8138719309445,
+    "h2": 257.0577785845504,
+    "claw_out_mm": 172.03203598342793,
+    "claw_down_mm": 92.72399350751311,
+    "vs_dome": 393.51420120630155,
+    "vs_own_claw": 23.679765508730693,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "almost standing"
+   },
+   {
+    "t": 1.0,
+    "h1": 345.0,
+    "h2": 280.0,
+    "claw_out_mm": 206.22481279484185,
+    "claw_down_mm": 65.39249003678994,
+    "vs_dome": 471.68574779081655,
+    "vs_own_claw": 90.31232135634133,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "standing"
+   }
+  ],
+  "shoe_worn": [
+   {
+    "t": 0.0,
+    "h1": 215.80110246789056,
+    "h2": 128.26895323127061,
+    "claw_out_mm": 0.0,
+    "claw_down_mm": -4.618527782440651e-14,
+    "vs_dome": 408.66059338917495,
+    "vs_own_claw": 153.41446538763537,
+    "vs_other_claws": 46.138145611447186,
+    "vs_other_legs": 0.0,
+    "outside_R150": 0.0,
+    "label": "closed"
+   },
+   {
+    "t": 0.08,
+    "h1": 226.23453025366592,
+    "h2": 140.33424038683955,
+    "claw_out_mm": 2.8716538101953546,
+    "claw_down_mm": 20.535508974821227,
+    "vs_dome": 359.11953886335766,
+    "vs_own_claw": 18.551466813141538,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "claw released"
+   },
+   {
+    "t": 0.22,
+    "h1": 244.45671290304531,
+    "h2": 161.467680594819,
+    "claw_out_mm": 17.225265533201835,
+    "claw_down_mm": 54.37634825830904,
+    "vs_dome": 329.00970394158776,
+    "vs_own_claw": 18.53525595400859,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "swinging down"
+   },
+   {
+    "t": 0.45,
+    "h1": 274.28754787634773,
+    "h2": 196.25561477750685,
+    "claw_out_mm": 63.132895730559,
+    "claw_down_mm": 95.33038404373856,
+    "vs_dome": 318.40374729945364,
+    "vs_own_claw": 18.53525595400876,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "elbow opening"
+   },
+   {
+    "t": 0.65,
+    "h1": 300.11142296931394,
+    "h2": 226.59874419297321,
+    "claw_out_mm": 117.1199802350807,
+    "claw_down_mm": 107.24629349886183,
+    "vs_dome": 334.0444942931902,
+    "vs_own_claw": 18.535255954009294,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "dropped, near floor"
+   },
+   {
+    "t": 0.85,
+    "h1": 325.8138719309445,
+    "h2": 257.0577785845504,
+    "claw_out_mm": 172.03203598342793,
+    "claw_down_mm": 92.72399350751311,
+    "vs_dome": 397.18640735032665,
+    "vs_own_claw": 25.107910311608407,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "almost standing"
+   },
+   {
+    "t": 1.0,
+    "h1": 345.0,
+    "h2": 280.0,
+    "claw_out_mm": 206.22481279484185,
+    "claw_down_mm": 65.39249003678994,
+    "vs_dome": 475.25149862257706,
+    "vs_own_claw": 94.49293583486305,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "label": "standing"
+   }
+  ]
+ },
+ "named_pose_by_part_raw_mm3": {
+  "no_tensioner": {
+   "0.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 156.89258804742124
+    },
+    "S2_servo": {
+     "own_claw": 134.87920943362664,
+     "dome": 0.0
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 101.32933701234772
+    },
+    "belt2": {
+     "own_claw": 18.53525595400858,
+     "dome": 11.478536169593715
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663847,
+     "dome": 0.0
+    }
+   },
+   "0.08": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 140.39033190774447
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 89.25020043643708
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663852,
+     "dome": 0.0
+    }
+   },
+   "0.22": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 127.27515831744968
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 78.90693939862642
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663849,
+     "dome": 0.0
+    }
+   },
+   "0.45": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 123.92546948050244
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 75.21463591867025
+    },
+    "belt2": {
+     "own_claw": 18.53525595400864,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664178,
+     "dome": 0.0
+    }
+   },
+   "0.65": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 129.5711228166301
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 80.81391649021234
+    },
+    "belt2": {
+     "own_claw": 18.53525595400932,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664116,
+     "dome": 0.0
+    }
+   },
+   "0.85": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 160.56723044558495
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 103.94895745100087
+    },
+    "belt2": {
+     "own_claw": 20.330092894703046,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663949,
+     "dome": 0.0
+    }
+   },
+   "1.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 264.59214284860803
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 79.5932417370989
+    },
+    "belt2": {
+     "own_claw": 73.62792677213058,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664944,
+     "dome": 0.0
+    }
+   }
+  },
+  "shoe_new": {
+   "0.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 156.89258804742124
+    },
+    "S2_servo": {
+     "own_claw": 134.87920943362664,
+     "dome": 0.0
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 101.32933701234772
+    },
+    "belt2": {
+     "own_claw": 18.53525595400858,
+     "dome": 11.478536169593715
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663847,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 76.77329916469598
+    }
+   },
+   "0.08": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 140.39033190774447
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 89.25020043643708
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663852,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 58.59455511007572
+    }
+   },
+   "0.22": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 127.27515831744968
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 78.90693939862642
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663849,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 43.83986081622265
+    }
+   },
+   "0.45": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 123.92546948050244
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 75.21463591867025
+    },
+    "belt2": {
+     "own_claw": 18.53525595400864,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664178,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 65.39764786082488
+    }
+   },
+   "0.65": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 129.5711228166301
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 80.81391649021234
+    },
+    "belt2": {
+     "own_claw": 18.53525595400932,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664116,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 46.398847392635716
+    }
+   },
+   "0.85": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 160.56723044558495
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 103.94895745100087
+    },
+    "belt2": {
+     "own_claw": 20.330092894703046,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663949,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 76.14502461140073
+    },
+    "bulge2": {
+     "own_claw": 12.932495322972295,
+     "dome": 0.0
+    }
+   },
+   "1.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 264.59214284860803
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 79.5932417370989
+    },
+    "belt2": {
+     "own_claw": 73.62792677213058,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664944,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 50.036463678881475
+    },
+    "bulge2": {
+     "own_claw": 88.51437745415035,
+     "dome": 0.0
+    }
+   }
+  },
+  "shoe_worn": {
+   "0.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 156.89258804742124
+    },
+    "S2_servo": {
+     "own_claw": 134.87920943362664,
+     "dome": 0.0
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 101.32933701234772
+    },
+    "belt2": {
+     "own_claw": 18.53525595400858,
+     "dome": 11.478536169593715
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663847,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 83.49700277923552
+    }
+   },
+   "0.08": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 140.39033190774447
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 89.25020043643708
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663852,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 62.03175076588583
+    }
+   },
+   "0.22": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 127.27515831744968
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 78.90693939862642
+    },
+    "belt2": {
+     "own_claw": 18.53525595400859,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663849,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 45.015584225877646
+    }
+   },
+   "0.45": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 123.92546948050244
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 75.21463591867025
+    },
+    "belt2": {
+     "own_claw": 18.53525595400864,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664178,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 65.47013109863161
+    }
+   },
+   "0.65": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 129.5711228166301
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 80.81391649021234
+    },
+    "belt2": {
+     "own_claw": 18.53525595400932,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664116,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 47.9533821520555
+    }
+   },
+   "0.85": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 160.56723044558495
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 103.94895745100087
+    },
+    "belt2": {
+     "own_claw": 20.330092894703046,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128663949,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 79.8172307554258
+    },
+    "bulge2": {
+     "own_claw": 14.36064012584989,
+     "dome": 0.0
+    }
+   },
+   "1.0": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.91254149657091
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 264.59214284860803
+    },
+    "belt1": {
+     "own_claw": 0.0,
+     "dome": 79.5932417370989
+    },
+    "belt2": {
+     "own_claw": 73.62792677213058,
+     "dome": 0.0
+    },
+    "pulley_W": {
+     "own_claw": 0.6835707128664944,
+     "dome": 0.0
+    },
+    "bulge1": {
+     "own_claw": 0.0,
+     "dome": 53.60221451064191
+    },
+    "bulge2": {
+     "own_claw": 92.69499193267094,
+     "dome": 0.0
+    }
+   }
+  }
+ },
+ "tensioner_self_collisions_mm3": {
+  "shoe_new": {
+   "0.0": {},
+   "0.08": {},
+   "0.22": {},
+   "0.45": {},
+   "0.65": {},
+   "0.85": {},
+   "1.0": {}
+  },
+  "shoe_worn": {
+   "0.0": {},
+   "0.08": {},
+   "0.22": {},
+   "0.45": {},
+   "0.65": {},
+   "0.85": {},
+   "1.0": {}
+  }
+ },
+ "added_by_tensioner_vs_baseline_mm3": {
+  "shoe_new": [
+   {
+    "vs_dome": 13.3,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.0
+   },
+   {
+    "vs_dome": 7.1,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.08
+   },
+   {
+    "vs_dome": 2.7,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.22
+   },
+   {
+    "vs_dome": 0.3,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.45
+   },
+   {
+    "vs_dome": 3.2,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.65
+   },
+   {
+    "vs_dome": 10.1,
+    "vs_own_claw": 3.3,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.85
+   },
+   {
+    "vs_dome": 8.6,
+    "vs_own_claw": 16.7,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 1.0
+   }
+  ],
+  "shoe_worn": [
+   {
+    "vs_dome": 20.0,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.0
+   },
+   {
+    "vs_dome": 10.6,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.08
+   },
+   {
+    "vs_dome": 3.9,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.22
+   },
+   {
+    "vs_dome": 0.4,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.45
+   },
+   {
+    "vs_dome": 4.7,
+    "vs_own_claw": 0.0,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.65
+   },
+   {
+    "vs_dome": 13.8,
+    "vs_own_claw": 4.8,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 0.85
+   },
+   {
+    "vs_dome": 12.2,
+    "vs_own_claw": 20.9,
+    "vs_other_claws": 0.0,
+    "vs_other_legs": 0.0,
+    "t": 1.0
+   }
+  ]
+ },
+ "outside_R150_closed": {
+  "no_tensioner": 0.0,
+  "shoe_new": 0.0,
+  "shoe_worn": 0.0
+ }
+}

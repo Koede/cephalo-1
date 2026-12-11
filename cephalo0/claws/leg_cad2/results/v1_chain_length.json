@@ -1,0 +1,420 @@
+{
+ "tags": "[calc] arithmetic, [CAD] manifold3d closed-ball fit, ANSI 25 dims [web] (roller 3.30, inside width 3.18, plate 0.76 x 5.84 mm: mcmaster.com/products/ansi-25-roller-chain-links/, motion.com/products/sku/00151076, zoro.com/resourcehub/roller-chain-size-chart/)",
+ "pitch_radius_mm": 9.283078970517803,
+ "sprocket_tip_radius_mm": 10.6,
+ "stage1_links": [
+  {
+   "N": 34,
+   "C0_mm": 79.375,
+   "for_stage1_90": -10.625,
+   "chain_excess_length_if_C_is_90_mm": -21.25
+  },
+  {
+   "N": 35,
+   "C0_mm": 82.55,
+   "for_stage1_90": -7.450000000000003,
+   "chain_excess_length_if_C_is_90_mm": -14.900000000000006
+  },
+  {
+   "N": 36,
+   "C0_mm": 85.725,
+   "for_stage1_90": -4.275000000000006,
+   "chain_excess_length_if_C_is_90_mm": -8.550000000000011
+  },
+  {
+   "N": 37,
+   "C0_mm": 88.89999999999999,
+   "for_stage1_90": -1.1000000000000085,
+   "chain_excess_length_if_C_is_90_mm": -2.200000000000017
+  },
+  {
+   "N": 38,
+   "C0_mm": 92.07499999999999,
+   "for_stage1_90": 2.0749999999999886,
+   "chain_excess_length_if_C_is_90_mm": 4.149999999999977
+  },
+  {
+   "N": 39,
+   "C0_mm": 95.25,
+   "for_stage1_90": 5.25,
+   "chain_excess_length_if_C_is_90_mm": 10.5
+  },
+  {
+   "N": 40,
+   "C0_mm": 98.425,
+   "for_stage1_90": 8.424999999999997,
+   "chain_excess_length_if_C_is_90_mm": 16.849999999999994
+  },
+  {
+   "N": 41,
+   "C0_mm": 101.6,
+   "for_stage1_90": 11.599999999999994,
+   "chain_excess_length_if_C_is_90_mm": 23.19999999999999
+  },
+  {
+   "N": 42,
+   "C0_mm": 104.77499999999999,
+   "for_stage1_90": 14.774999999999991,
+   "chain_excess_length_if_C_is_90_mm": 29.549999999999983
+  },
+  {
+   "N": 43,
+   "C0_mm": 107.94999999999999,
+   "for_stage1_90": 17.94999999999999,
+   "chain_excess_length_if_C_is_90_mm": 35.89999999999998
+  }
+ ],
+ "stage2_links": [
+  {
+   "N": 22,
+   "C0_mm": 41.275,
+   "minus_50_mm": -8.725000000000001,
+   "chain_excess_length_if_C_is_50_mm": -17.450000000000003
+  },
+  {
+   "N": 23,
+   "C0_mm": 44.449999999999996,
+   "minus_50_mm": -5.550000000000004,
+   "chain_excess_length_if_C_is_50_mm": -11.100000000000009
+  },
+  {
+   "N": 24,
+   "C0_mm": 47.625,
+   "minus_50_mm": -2.375,
+   "chain_excess_length_if_C_is_50_mm": -4.75
+  },
+  {
+   "N": 25,
+   "C0_mm": 50.8,
+   "minus_50_mm": 0.7999999999999972,
+   "chain_excess_length_if_C_is_50_mm": 1.5999999999999943
+  },
+  {
+   "N": 26,
+   "C0_mm": 53.974999999999994,
+   "minus_50_mm": 3.9749999999999943,
+   "chain_excess_length_if_C_is_50_mm": 7.949999999999989
+  },
+  {
+   "N": 27,
+   "C0_mm": 57.15,
+   "minus_50_mm": 7.149999999999999,
+   "chain_excess_length_if_C_is_50_mm": 14.299999999999997
+  },
+  {
+   "N": 28,
+   "C0_mm": 60.324999999999996,
+   "minus_50_mm": 10.324999999999996,
+   "chain_excess_length_if_C_is_50_mm": 20.64999999999999
+  }
+ ],
+ "old_numbers_reproduced": {
+  "stage1_38_links_excess_chain_mm": 4.149999999999977,
+  "stage2_26_links_excess_chain_mm": 7.949999999999989,
+  "stage2_24_links_centre_short_mm": 2.375,
+  "stage2_exact_links": 24.748031496062993
+ },
+ "options": {
+  "O0_old_lengths_90_50_for_reference": {
+   "label": "old L1 90, L2 50 (38 / 26 links leave 4.15 / 7.95 mm chain slack)",
+   "N1": 38,
+   "N2": 26,
+   "L1_mm": 90.0,
+   "L2_mm": 50.0,
+   "C0_stage1": 92.07499999999999,
+   "C0_stage2": 53.974999999999994,
+   "slack_at_nominal_mm": {
+    "stage1": 4.149999999999977,
+    "stage2": 7.949999999999989
+   },
+   "extra": "no change; chain 4.15 and 7.95 mm too long, no adjustment: rejected",
+   "stance": {
+    "foot_radius_mm": 203.61573324936268,
+    "dome_base_height_mm": 211.03410170983727,
+    "tip_angle_4kg_deg": 34.11253015984278,
+    "shoulder_travel_deg": 131.77491234561904,
+    "elbow_travel_deg": 17.36183197880706,
+    "closed_elbow_depth_below_dome_base_mm": 49.31366025861575,
+    "monotonic": true
+   },
+   "free_span_stage2_between_sprocket_tips_mm": 28.8,
+   "free_span_stage1_mm": 68.8,
+   "closed_ball_mm3": {
+    "band_roller_3.3": {
+     "vs_dome": 341.7,
+     "vs_own_claw": 162.8,
+     "vs_other_claws": 60.2,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "band_plate_5.84": {
+     "vs_dome": 399.1,
+     "vs_own_claw": 179.2,
+     "vs_other_claws": 60.2,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "A1_resolve_38_26": {
+   "label": "A1: re-solve links to 38 / 26 links: L1 92.0, L2 53.9 (C0 - 0.075 mm)",
+   "N1": 38,
+   "N2": 26,
+   "L1_mm": 92.0,
+   "L2_mm": 53.9,
+   "C0_stage1": 92.07499999999999,
+   "C0_stage2": 53.974999999999994,
+   "slack_at_nominal_mm": {
+    "stage1": 0.14999999999997726,
+    "stage2": 0.14999999999999147
+   },
+   "extra": "even link counts only, no offset link; slotted take-up of +0.5 mm per joint",
+   "stance": {
+    "foot_radius_mm": 206.22481279484185,
+    "dome_base_height_mm": 215.39249003678992,
+    "tip_angle_4kg_deg": 34.033957514754945,
+    "shoulder_travel_deg": 129.19889753210944,
+    "elbow_travel_deg": 22.532149236619944,
+    "closed_elbow_depth_below_dome_base_mm": 53.81754186315246,
+    "monotonic": true
+   },
+   "free_span_stage2_between_sprocket_tips_mm": 32.7,
+   "free_span_stage1_mm": 70.8,
+   "closed_ball_mm3": {
+    "band_roller_3.3": {
+     "vs_dome": 333.1,
+     "vs_own_claw": 137.0,
+     "vs_other_claws": 46.1,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "band_plate_5.84": {
+     "vs_dome": 388.6,
+     "vs_own_claw": 153.4,
+     "vs_other_claws": 46.1,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "A2_resolve_38_24": {
+   "label": "A2: re-solve links to 38 / 24 links: L1 92.0, L2 47.55",
+   "N1": 38,
+   "N2": 24,
+   "L1_mm": 92.0,
+   "L2_mm": 47.55,
+   "C0_stage1": 92.07499999999999,
+   "C0_stage2": 47.625,
+   "slack_at_nominal_mm": {
+    "stage1": 0.14999999999997726,
+    "stage2": 0.15000000000000568
+   },
+   "extra": "even link counts only; shorter stage 2",
+   "stance": {
+    "foot_radius_mm": 205.12214686665683,
+    "dome_base_height_mm": 209.1389608051624,
+    "tip_angle_4kg_deg": 34.500217510874506,
+    "shoulder_travel_deg": 133.16792299644516,
+    "elbow_travel_deg": 17.967087087280447,
+    "closed_elbow_depth_below_dome_base_mm": 48.523700276183895,
+    "monotonic": true
+   },
+   "free_span_stage2_between_sprocket_tips_mm": 26.349999999999998,
+   "free_span_stage1_mm": 70.8,
+   "closed_ball_mm3": {
+    "band_roller_3.3": {
+     "vs_dome": 347.0,
+     "vs_own_claw": 315.8,
+     "vs_other_claws": 161.6,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "band_plate_5.84": {
+     "vs_dome": 405.7,
+     "vs_own_claw": 332.2,
+     "vs_other_claws": 161.6,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "B1_offset_links_37_25": {
+   "label": "B1: offset (half) links, 37 / 25 links: L1 88.825, L2 50.725",
+   "N1": 37,
+   "N2": 25,
+   "L1_mm": 88.825,
+   "L2_mm": 50.725,
+   "C0_stage1": 88.89999999999999,
+   "C0_stage2": 50.8,
+   "slack_at_nominal_mm": {
+    "stage1": 0.14999999999997726,
+    "stage2": 0.14999999999999147
+   },
+   "extra": "two offset links: strength derated [recall: commonly quoted 20 to 35 percent, not checked], pins/plates of a different design, one more part per stage",
+   "stance": {
+    "foot_radius_mm": 202.60666533228152,
+    "dome_base_height_mm": 211.44397495277565,
+    "tip_angle_4kg_deg": 33.93774032542803,
+    "shoulder_travel_deg": 131.4125106917671,
+    "elbow_travel_deg": 16.49106794757361,
+    "closed_elbow_depth_below_dome_base_mm": 49.13884852899556,
+    "monotonic": true
+   },
+   "free_span_stage2_between_sprocket_tips_mm": 29.525000000000002,
+   "free_span_stage1_mm": 67.625,
+   "closed_ball_mm3": {
+    "band_roller_3.3": {
+     "vs_dome": 340.3,
+     "vs_own_claw": 111.1,
+     "vs_other_claws": 31.1,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "band_plate_5.84": {
+     "vs_dome": 397.5,
+     "vs_own_claw": 127.6,
+     "vs_other_claws": 31.1,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "B2_offset_link_38_25": {
+   "label": "B2: one offset link, 38 / 25 links: L1 92.0, L2 50.725",
+   "N1": 38,
+   "N2": 25,
+   "L1_mm": 92.0,
+   "L2_mm": 50.725,
+   "C0_stage1": 92.07499999999999,
+   "C0_stage2": 50.8,
+   "slack_at_nominal_mm": {
+    "stage1": 0.14999999999997726,
+    "stage2": 0.14999999999999147
+   },
+   "extra": "one offset link on stage 2 only",
+   "stance": {
+    "foot_radius_mm": 205.67347983074933,
+    "dome_base_height_mm": 212.26572542097617,
+    "tip_angle_4kg_deg": 34.265070310059976,
+    "shoulder_travel_deg": 131.18015763122966,
+    "elbow_travel_deg": 20.334125894522572,
+    "closed_elbow_depth_below_dome_base_mm": 51.20566951049473,
+    "monotonic": true
+   },
+   "free_span_stage2_between_sprocket_tips_mm": 29.525000000000002,
+   "free_span_stage1_mm": 70.8,
+   "closed_ball_mm3": {
+    "band_roller_3.3": {
+     "vs_dome": 339.5,
+     "vs_own_claw": 217.8,
+     "vs_other_claws": 95.6,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "band_plate_5.84": {
+     "vs_dome": 396.5,
+     "vs_own_claw": 234.3,
+     "vs_other_claws": 95.6,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  }
+ },
+ "tooth_count_table": [
+  {
+   "z": 8,
+   "pitch_radius_mm": 8.29667482696499,
+   "tip_diameter_mm": 19.140256121069154,
+   "C0_even_N": [
+    [
+     24,
+     50.8
+    ],
+    [
+     36,
+     88.89999999999999
+    ],
+    [
+     38,
+     95.25
+    ]
+   ],
+   "span_stage2_at_C54_mm": 34.75974387893085
+  },
+  {
+   "z": 9,
+   "pitch_radius_mm": 9.283078970517803,
+   "tip_diameter_mm": 21.256481613536852,
+   "C0_even_N": [
+    [
+     24,
+     47.625
+    ],
+    [
+     26,
+     53.974999999999994
+    ],
+    [
+     38,
+     92.07499999999999
+    ]
+   ],
+   "span_stage2_at_C54_mm": 32.64351838646314
+  },
+  {
+   "z": 10,
+   "pitch_radius_mm": 10.274515828561833,
+   "tip_diameter_mm": 23.353290461062862,
+   "C0_even_N": [
+    [
+     26,
+     50.8
+    ],
+    [
+     38,
+     88.89999999999999
+    ]
+   ],
+   "span_stage2_at_C54_mm": 30.546709538937137
+  },
+  {
+   "z": 11,
+   "pitch_radius_mm": 11.26955306690741,
+   "tip_diameter_mm": 25.436113966946735,
+   "C0_even_N": [
+    [
+     26,
+     47.625
+    ],
+    [
+     28,
+     53.974999999999994
+    ]
+   ],
+   "span_stage2_at_C54_mm": 28.463886033053264
+  }
+ ],
+ "tooth_count_note": "z = 10 on stage 2 gives C0 = 50.8 with N = 26 and keeps L2 near 50, but the 23.4 mm tip diameter (vs 21.2) needs the wrist pin further out (the 9T needed a_c >= 21, CAD scan) and shrinks the stage-2 free span to 27.4 mm; z = 8 gives 16.6 mm pitch diameter. Not run in CAD.",
+ "sliding_centre_only": {
+  "note": "slotted joints alone: take-up +0.5 mm of C absorbs 1.0 mm of chain length (tolerance and the designed slack), but not the 0.3 mm roller play and not wear; with C fixed the slack must then be taken by a spring shoe whose bulge is sqrt(S L / 2) per strand (see v2): 0.3 mm of slack on a 54 mm strand is a 2.84 mm bulge"
+ },
+ "chordal_rise_mm": 0.5598381637493759,
+ "chordal_note": "9-tooth sprocket: strand height varies by RP (1 - cos 20 deg) = 0.56 mm with sprocket phase [calc]; its effect on chain length for equal sprockets in this 1:1 drive was NOT modelled; the 0.3 mm roller play and the spring shoe are the only allowances",
+ "decision": {
+  "choice": "A1: N1 = 38 links (C0 92.075), N2 = 26 links (C0 53.975); links printed 0.5 mm short (L1 91.5, L2 53.4), take-up by slotted joints to the chain-taut position L1 92.0, L2 53.9 (0.075 mm inside C0), springs then take the play",
+  "why": [
+   "no offset link and no new tooth count: even link counts, same 9T sprockets, the sprocket and wrist-offset design is unchanged",
+   "the chain can only be as short as the centre distance allows, so every option takes the longer chain and moves the links outward by 2.0 mm (stage 1) and 3.9 mm (stage 2)",
+   "A1 lengthens link 2 by 3.9 mm: free span between sprocket tips 32.7 mm (A2 shrinks it to 26.4 mm, worse for the tensioner) and the stance stays about the same (foot radius +2.6 mm, dome base +4.4 mm, tip angle -0.08 deg)",
+   "B (offset links) keeps the old lengths but adds a weaker link type [recall] and one more fitting; kept as the fallback"
+  ],
+  "numbers": {
+   "L1_taut": 92.0,
+   "L2_taut": 53.9,
+   "printed_L1": 91.49999999999999,
+   "printed_L2": 53.39999999999999,
+   "slot_travel_each_joint_mm": 0.5
+  }
+ }
+}

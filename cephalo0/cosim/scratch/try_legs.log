@@ -1,0 +1,9 @@
+state DISARMED
+state BALL
+t=2.000 state=DEPLOY_LEGS sq_state=1.0 fail=NONE step=0.0 z=150.0
+t=14.999 state=DEPLOY_LEGS sq_state=3.0 fail=LOCK step=9.0 z=194.5
+t=15.007 state=HOLD_FAULT sq_state=3.0 fail=LOCK step=9.0 z=194.5
+wall 40.64084577560425 state HOLD_FAULT
+z end mm 194.5115660451648 tilt 16.096241666896702
+servo stats {(0, 0): (13507, 13507, 0), (0, 1): (13507, 13507, 0), (1, 0): (13507, 13507, 0), (1, 1): (13507, 13507, 0)}
+ring stats [({'bytes': [12274, 34272], 'corrupt': 0, 'dropped': 0, 'collisions': 0, 'cut_lost': 0}, 0.03101546908681413), ({'bytes': [12210, 34240], 'corrupt': 0, 'dropped': 0, 'collisions': 0, 'cut_lost': 0}, 0.030951500431455253)]

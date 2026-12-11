@@ -1,0 +1,922 @@
+{
+ "tags": "[calc] closed-form or script, [CAD] manifold3d, [repo] servo numbers from arms/actuators.json (STS3215 2.94 N m stall 55 g 2.7 A 4.72 rad/s; STS3250 4.9 N m 74.5 g 4.2 A 5.24 rad/s; SCS0009 0.23 N m 14 g), [assumed] see text",
+ "design_point": {
+  "theta1": 15.0,
+  "phi2": 80.0,
+  "L1": 90.0,
+  "L2": 50.0
+ },
+ "claw_shell_2mm_open_top": {
+  "volume_mm3": 137821.84764627647,
+  "mass_g": 175.03374651077112,
+  "cg_xyz_mm": [
+   53.54102122599045,
+   53.54102122598961,
+   -68.64273508669807
+  ],
+  "cg_below_top_mm": 68.64273508669807,
+  "note": "open top = the flat quarter-disc face is left to the leg block; PETG 1.27 g/cm3 [assumed], wall 2 mm [assumed]"
+ },
+ "claw_mass_used_kg": 0.20003374651077113,
+ "stance": {
+  "shoulder_pin_uz": [
+   150.0,
+   0.0
+  ],
+  "elbow_uz": [
+   236.93332436601617,
+   -23.293714059226865
+  ],
+  "attach_uz": [
+   245.61573324936268,
+   -72.53410170983727
+  ],
+  "pole_uz": [
+   230.61573324936268,
+   -222.53410170983727
+  ],
+  "foot_radius_mm": 230.61573324936268,
+  "dome_base_height_above_floor_mm": 222.53410170983727,
+  "claw_top_below_dome_base_mm": 72.53410170983727,
+  "belly_clearance_rule_60mm_met": true,
+  "belly_clearance_mm": 222.53410170983727,
+  "reach_shoulder_to_attach_mm": 120.01485056302948,
+  "upper_link_heading_deg": -14.999999999999996,
+  "lower_link_heading_deg": -80.00000000000001,
+  "elbow_turn_deg": -65.00000000000001,
+  "elbow_interior_angle_deg": 114.99999999999999,
+  "overall_radius_to_claw_outer_edge_mm": 380.6157332493627,
+  "floor_line_z_mm": -222.53410170983727
+ },
+ "closed": {
+  "elbow_uz": [
+   61.75925925925925,
+   -17.707955091578935
+  ],
+  "bulge_below_dome_base_mm": 17.707955091578935,
+  "chord_mm": 135.0,
+  "L1_plus_L2_mm": 140.0,
+  "L1_minus_L2_mm": 40.0,
+  "upper_link_heading_deg": -168.65273261746862,
+  "lower_link_heading_deg": 159.25808351926545,
+  "elbow_turn_deg": -32.08918386326593,
+  "elbow_interior_angle_deg": 147.91081613673407
+ },
+ "joint_ranges_deg": {
+  "shoulder_J1": {
+   "closed": 191.34726738253138,
+   "stance": 345.0,
+   "travel_ccw_through_bottom": 153.65273261746862,
+   "note": "heading of the upper link, ccw from +u; sweeps down through straight-down"
+  },
+  "elbow_J2": {
+   "closed_turn": -32.08918386326593,
+   "stance_turn": -65.00000000000001,
+   "travel": 32.910816136734084,
+   "note": "turn of the lower link relative to the upper link, negative = clockwise = out-and-over-then-down"
+  }
+ },
+ "pop_out_polar_path": [
+  {
+   "t": 0.0,
+   "A": [
+    15.0,
+    1.6532731788489267e-14
+   ],
+   "E": [
+    61.75925925925925,
+    -17.707955091578924
+   ],
+   "q1_deg": 191.34726738253136,
+   "q2_deg": -32.08918386326593,
+   "elbow_below_claw_top_mm": 17.707955091578942
+  },
+  {
+   "t": 0.05,
+   "A": [
+    16.790551115358284,
+    -16.68845700506923
+   ],
+   "E": [
+    65.0564795618465,
+    -29.742197894120043
+   ],
+   "q1_deg": 199.29723618026094,
+   "q2_deg": -34.4310837611896,
+   "elbow_below_claw_top_mm": 13.053740889050815
+  },
+  {
+   "t": 0.1,
+   "A": [
+    20.62438046038875,
+    -32.93319876629112
+   ],
+   "E": [
+    69.94794581658124,
+    -41.1298993557605
+   ],
+   "q1_deg": 207.1936197296593,
+   "q2_deg": -36.62893438163832,
+   "elbow_below_claw_top_mm": 8.19670058946938
+  },
+  {
+   "t": 0.15000000000000002,
+   "A": [
+    26.419218505139455,
+    -48.486538067326656
+   ],
+   "E": [
+    76.31712514437392,
+    -51.68011177435808
+   ],
+   "q1_deg": 215.04526903675807,
+   "q2_deg": -38.70732775495992,
+   "elbow_below_claw_top_mm": 3.193573707031426
+  },
+  {
+   "t": 0.2,
+   "A": [
+    34.06308808610909,
+    -63.11431354629653
+   ],
+   "E": [
+    84.02709406158728,
+    -61.21744589609524
+   ],
+   "q1_deg": 222.8587924993634,
+   "q2_deg": -40.68462054663513,
+   "elbow_below_claw_top_mm": -1.896867650201287
+  },
+  {
+   "t": 0.25,
+   "A": [
+    43.41638404894891,
+    -76.59941183051842
+   ],
+   "E": [
+    92.9219429614228,
+    -69.58516655653652
+   ],
+   "q1_deg": 230.63927784892942,
+   "q2_deg": -42.57494501973085,
+   "elbow_below_claw_top_mm": -7.014245273981899
+  },
+  {
+   "t": 0.30000000000000004,
+   "A": [
+    54.31436510260954,
+    -88.74498348198071
+   ],
+   "E": [
+    102.82888032325235,
+    -76.64780145863251
+   ],
+   "q1_deg": 238.39074007605572,
+   "q2_deg": -44.38945604215834,
+   "elbow_below_claw_top_mm": -12.097182023348196
+  },
+  {
+   "t": 0.35000000000000003,
+   "A": [
+    66.57001416930466,
+    -99.37730522454902
+   ],
+   "E": [
+    113.56082902945522,
+    -82.2932975337567
+   ],
+   "q1_deg": 246.11641266840786,
+   "q2_deg": -46.137141448774514,
+   "elbow_below_claw_top_mm": -17.08400769079232
+  },
+  {
+   "t": 0.4,
+   "A": [
+    79.9772181307898,
+    -108.34824702175816
+   ],
+   "E": [
+    124.91937799971782,
+    -86.43472913174983
+   ],
+   "q1_deg": 253.81894436661295,
+   "q2_deg": -47.82536922646747,
+   "elbow_below_claw_top_mm": -21.913517890008322
+  },
+  {
+   "t": 0.45,
+   "A": [
+    94.31421332258466,
+    -115.53730926854003
+   ],
+   "E": [
+    136.6979863269172,
+    -89.01155224037561
+   ],
+   "q1_deg": 261.5005364050272,
+   "q2_deg": -49.46026899552581,
+   "elbow_below_claw_top_mm": -26.52575702816442
+  },
+  {
+   "t": 0.5,
+   "A": [
+    109.347239478175,
+    -120.8532025387669
+   ],
+   "E": [
+    148.6853544223572,
+    -89.99039786002272
+   ],
+   "q1_deg": 269.1630408662247,
+   "q2_deg": -51.0470052708184,
+   "elbow_below_claw_top_mm": -30.86280467874417
+  },
+  {
+   "t": 0.55,
+   "A": [
+    124.83434212419141,
+    -124.23494987378251
+   ],
+   "E": [
+    160.66888621303855,
+    -89.36540083820603
+   ],
+   "q1_deg": 276.80803282433374,
+   "q2_deg": -52.58997780991325,
+   "elbow_below_claw_top_mm": -34.86954903557648
+  },
+  {
+   "t": 0.6000000000000001,
+   "A": [
+    140.52926170871814,
+    -125.65249938119905
+   ],
+   "E": [
+    172.4381723436671,
+    -87.15806573046405
+   ],
+   "q1_deg": 284.4368643404428,
+   "q2_deg": -54.09297150048623,
+   "elbow_below_claw_top_mm": -38.494433650735004
+  },
+  {
+   "t": 0.65,
+   "A": [
+    156.18534702583722,
+    -125.10684281154673
+   ],
+   "E": [
+    183.78842868660627,
+    -83.41667751049619
+   ],
+   "q1_deg": 292.05070559572863,
+   "q2_deg": -55.559270499884875,
+   "elbow_below_claw_top_mm": -41.69016530105054
+  },
+  {
+   "t": 0.7000000000000001,
+   "A": [
+    171.55943078170182,
+    -122.62964366567027
+   ],
+   "E": [
+    194.523828318634,
+    -78.21527160249975
+   ],
+   "q1_deg": 299.65057671923734,
+   "q2_deg": -56.99174652422812,
+   "elbow_below_claw_top_mm": -44.41437206317052
+  },
+  {
+   "t": 0.75,
+   "A": [
+    186.41560641625261,
+    -118.28238613230731
+   ],
+   "E": [
+    204.4606690426521,
+    -71.65218438698649
+   ],
+   "q1_deg": 307.2373727598673,
+   "q2_deg": -58.39292810070461,
+   "elbow_below_claw_top_mm": -46.63020174532082
+  },
+  {
+   "t": 0.8,
+   "A": [
+    200.52884751988944,
+    -112.15506364075172
+   ],
+   "E": [
+    213.43032280329442,
+    -63.84821179226454
+   ],
+   "q1_deg": 314.8118835244695,
+   "q2_deg": -59.76505557110053,
+   "elbow_below_claw_top_mm": -48.30685184848718
+  },
+  {
+   "t": 0.8500000000000001,
+   "A": [
+    213.68841432071162,
+    -104.36443292096482
+   ],
+   "E": [
+    221.28191810299276,
+    -54.94440964791808
+   ],
+   "q1_deg": 322.37480951491733,
+   "q2_deg": -61.1101252735251,
+   "elbow_below_claw_top_mm": -49.42002327304674
+  },
+  {
+   "t": 0.9,
+   "A": [
+    225.700995705916,
+    -95.05186608322956
+   ],
+   "E": [
+    227.88471181408858,
+    -45.09957500505266
+   ],
+   "q1_deg": 329.9267748615384,
+   "q2_deg": -62.42992539600942,
+   "elbow_below_claw_top_mm": -49.9522910781769
+  },
+  {
+   "t": 0.9500000000000001,
+   "A": [
+    236.39354000810695,
+    -84.38083926062426
+   ],
+   "E": [
+    233.13011259106113,
+    -34.48745250953595
+   ],
+   "q1_deg": 337.4683379159637,
+   "q2_deg": -63.726065343877934,
+   "elbow_below_claw_top_mm": -49.89338675108831
+  },
+  {
+   "t": 1.0,
+   "A": [
+    245.61573324936262,
+    -72.53410170983736
+   ],
+   "E": [
+    236.9333243660161,
+    -23.293714059226964
+   ],
+   "q1_deg": 344.99999999999994,
+   "q2_deg": -64.99999999999994,
+   "elbow_below_claw_top_mm": -49.240387650610394
+  }
+ ],
+ "mass_sweep": [
+  {
+   "M_kg": 2.0,
+   "F_foot_N": 4.905,
+   "shoulder_stance_Nm": 0.468995171588124,
+   "elbow_stance_Nm": 0.04258721557281464,
+   "shoulder_standup_peak_Nm": 0.6621750000000001,
+   "elbow_standup_peak_Nm": 0.24507344930972053,
+   "peak_at_t": 0.0,
+   "STS3215_shoulder_peak_over_stall": 0.22522959183673472,
+   "STS3215_shoulder_stance_over_continuous": 0.4785665016205347,
+   "STS3215_elbow_peak_over_stall": 0.08335831609174167,
+   "STS3215_hold_current_shoulder_A": 0.6324245313288384,
+   "STS3215_hold_current_elbow_A": 0.27563420078541634,
+   "STS3215_hold_power_8_servos_W": 43.58681914148423,
+   "STS3250_shoulder_peak_over_stall": 0.13513775510204082,
+   "STS3250_shoulder_stance_over_continuous": 0.28713990097232084,
+   "STS3250_elbow_peak_over_stall": 0.050014989655045,
+   "STS3250_hold_current_shoulder_A": 0.6732818712640171,
+   "STS3250_hold_current_elbow_A": 0.33389594708856674,
+   "STS3250_hold_power_8_servos_W": 48.34453528092403,
+   "m_dome_incl_shoulder_servos_kg": 0.8199999999999998,
+   "m_legs_each_kg": 0.29503374651077113,
+   "cg_height_above_floor_mm": 178.11794581394562,
+   "tip_angle_deg": 42.474622244775006
+  },
+  {
+   "M_kg": 3.0,
+   "F_foot_N": 7.3575,
+   "shoulder_stance_Nm": 0.7034927573821859,
+   "elbow_stance_Nm": 0.06388082335922196,
+   "shoulder_standup_peak_Nm": 0.9932625,
+   "elbow_standup_peak_Nm": 0.3676101739645808,
+   "peak_at_t": 0.0,
+   "STS3215_shoulder_peak_over_stall": 0.33784438775510206,
+   "STS3215_shoulder_stance_over_continuous": 0.717849752430802,
+   "STS3215_elbow_peak_over_stall": 0.12503747413761251,
+   "STS3215_hold_current_shoulder_A": 0.8286367969932575,
+   "STS3215_hold_current_elbow_A": 0.2934513011781245,
+   "STS3215_hold_power_8_servos_W": 53.860228712226345,
+   "STS3250_shoulder_peak_over_stall": 0.20270663265306121,
+   "STS3250_shoulder_stance_over_continuous": 0.4307098514584812,
+   "STS3250_elbow_peak_over_stall": 0.0750224844825675,
+   "STS3250_hold_current_shoulder_A": 0.8599228068960254,
+   "STS3250_hold_current_elbow_A": 0.35084392063285014,
+   "STS3250_hold_power_8_servos_W": 58.116802921386025,
+   "m_dome_incl_shoulder_servos_kg": 1.8199999999999998,
+   "m_legs_each_kg": 0.29503374651077113,
+   "cg_height_above_floor_mm": 207.92333111257616,
+   "tip_angle_deg": 38.106352959699464
+  },
+  {
+   "M_kg": 4.0,
+   "F_foot_N": 9.81,
+   "shoulder_stance_Nm": 0.937990343176248,
+   "elbow_stance_Nm": 0.08517443114562928,
+   "shoulder_standup_peak_Nm": 1.3243500000000001,
+   "elbow_standup_peak_Nm": 0.49014689861944105,
+   "peak_at_t": 0.0,
+   "STS3215_shoulder_peak_over_stall": 0.45045918367346943,
+   "STS3215_shoulder_stance_over_continuous": 0.9571330032410694,
+   "STS3215_elbow_peak_over_stall": 0.16671663218348334,
+   "STS3215_hold_current_shoulder_A": 1.024849062657677,
+   "STS3215_hold_current_elbow_A": 0.3112684015708327,
+   "STS3215_hold_power_8_servos_W": 64.13363828296846,
+   "STS3250_shoulder_peak_over_stall": 0.27027551020408164,
+   "STS3250_shoulder_stance_over_continuous": 0.5742798019446417,
+   "STS3250_elbow_peak_over_stall": 0.10002997931009,
+   "STS3250_hold_current_shoulder_A": 1.046563742528034,
+   "STS3250_hold_current_elbow_A": 0.36779189417713354,
+   "STS3250_hold_power_8_servos_W": 67.88907056184806,
+   "m_dome_incl_shoulder_servos_kg": 2.82,
+   "m_legs_each_kg": 0.29503374651077113,
+   "cg_height_above_floor_mm": 222.82602376189143,
+   "tip_angle_deg": 36.19764781754039
+  },
+  {
+   "M_kg": 5.0,
+   "F_foot_N": 12.262500000000001,
+   "shoulder_stance_Nm": 1.1724879289703098,
+   "elbow_stance_Nm": 0.1064680389320366,
+   "shoulder_standup_peak_Nm": 1.6554375000000001,
+   "elbow_standup_peak_Nm": 0.6126836232743014,
+   "peak_at_t": 0.0,
+   "STS3215_shoulder_peak_over_stall": 0.5630739795918368,
+   "STS3215_shoulder_stance_over_continuous": 1.1964162540513366,
+   "STS3215_elbow_peak_over_stall": 0.2083957902293542,
+   "STS3215_hold_current_shoulder_A": 1.221061328322096,
+   "STS3215_hold_current_elbow_A": 0.3290855019635408,
+   "STS3215_hold_power_8_servos_W": 74.40704785371057,
+   "STS3250_shoulder_peak_over_stall": 0.33784438775510206,
+   "STS3250_shoulder_stance_over_continuous": 0.717849752430802,
+   "STS3250_elbow_peak_over_stall": 0.12503747413761251,
+   "STS3250_hold_current_shoulder_A": 1.2332046781600425,
+   "STS3250_hold_current_elbow_A": 0.3847398677214169,
+   "STS3250_hold_power_8_servos_W": 77.66133820231005,
+   "m_dome_incl_shoulder_servos_kg": 3.82,
+   "m_legs_each_kg": 0.29503374651077113,
+   "cg_height_above_floor_mm": 231.76763935148063,
+   "tip_angle_deg": 35.12992756385138
+  }
+ ],
+ "mass_sweep_note": "Static, vertical foot force W/4 at the pole, no friction, claw held upright by the bars so the foot force acts at the attach point: tau1 = F (A_u - P0_u), tau2 = F (A_u - E_u) (virtual work).  Leg weights are not subtracted (conservative).  Continuous = stall/3 (repo convention).  Hold current = linear in torque between the repo no-load and stall currents at 12 V [calc from repo]. Leg masses per leg: claw shell + 25 g, links 40 g, elbow servo 55 g [assumed]; the dome carries the rest.",
+ "loads_5kg": {
+  "F_foot_N": 12.262500000000001,
+  "wrist_moment_from_attach_offset_Nm": 0.18393750000000003,
+  "bar_force_for_that_moment_N": 13.13839285714286,
+  "sideways_foot_force_N_at_mu0p4": 4.905000000000001,
+  "moment_of_side_force_about_attach_Nm": 0.7357500000000002,
+  "bar_force_for_it_N": 52.553571428571445,
+  "link_bending_stress_MPa": 5.024948267015614,
+  "link_section_mm": "14 x 10",
+  "PETG_yield_MPa_recall": 50.0
+ },
+ "sweep": {
+  "grid": "theta1 -10..65 step 5, phi2 in {70,80,90}, L1 40..200 step 10, L2 40..220 step 10; 25 mm clearance not imposed; tip angle at 4 kg with the g3_sweep CG model (z_dome +45 mm)",
+  "constraints": "chain closes in the ball (|L1-L2| <= 135 <= L1+L2); elbow in the closed ball at least 12 mm from the axis; fold bulge <= 40 mm; elbow dips <= 30 mm into the claw on the pop-out; claw top >= 10 mm below the dome base; elbow bend >= 40 deg",
+  "n_total": 12926,
+  "n_pass": 396,
+  "best_all": [
+   {
+    "th1": -10,
+    "ph2": 70,
+    "L1": 110,
+    "L2": 40,
+    "bend": 80.0,
+    "rho_f": 257.01,
+    "H": 168.49,
+    "drop": 18.49,
+    "reach": 123.4,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 187.38,
+    "tip": 44.12,
+    "tau1_stand": 1.2,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": -5,
+    "ph2": 70,
+    "L1": 110,
+    "L2": 40,
+    "bend": 75.0,
+    "rho_f": 258.26,
+    "H": 178.0,
+    "drop": 28.0,
+    "reach": 126.4,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 194.08,
+    "tip": 43.26,
+    "tau1_stand": 1.21,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": -10,
+    "ph2": 80,
+    "L1": 110,
+    "L2": 40,
+    "bend": 90.0,
+    "rho_f": 250.28,
+    "H": 170.29,
+    "drop": 20.29,
+    "reach": 117.05,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 188.78,
+    "tip": 43.15,
+    "tau1_stand": 1.13,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": -10,
+    "ph2": 70,
+    "L1": 100,
+    "L2": 40,
+    "bend": 80.0,
+    "rho_f": 247.16,
+    "H": 170.22,
+    "drop": 20.22,
+    "reach": 113.97,
+    "hfold": 16.61,
+    "dip_max": 16.61,
+    "Eu_closed": 51.39,
+    "hcg": 188.6,
+    "tip": 42.82,
+    "tau1_stand": 1.1,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 0,
+    "ph2": 70,
+    "L1": 110,
+    "L2": 40,
+    "bend": 70.0,
+    "rho_f": 258.68,
+    "H": 187.59,
+    "drop": 37.59,
+    "reach": 129.27,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 200.84,
+    "tip": 42.32,
+    "tau1_stand": 1.21,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": -5,
+    "ph2": 80,
+    "L1": 110,
+    "L2": 40,
+    "bend": 85.0,
+    "rho_f": 251.53,
+    "H": 179.8,
+    "drop": 29.8,
+    "reach": 120.28,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 195.49,
+    "tip": 42.3,
+    "tau1_stand": 1.14,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   }
+  ],
+  "best_sketch_like_theta1_ge15_phi2_ge80": [
+   {
+    "th1": 15,
+    "ph2": 80,
+    "L1": 110,
+    "L2": 40,
+    "bend": 65.0,
+    "rho_f": 248.2,
+    "H": 217.86,
+    "drop": 67.86,
+    "reach": 131.98,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 222.32,
+    "tip": 38.29,
+    "tau1_stand": 1.11,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 15,
+    "ph2": 90,
+    "L1": 110,
+    "L2": 40,
+    "bend": 75.0,
+    "rho_f": 241.25,
+    "H": 218.47,
+    "drop": 68.47,
+    "reach": 126.4,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 222.8,
+    "tip": 37.44,
+    "tau1_stand": 1.04,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 15,
+    "ph2": 80,
+    "L1": 100,
+    "L2": 40,
+    "bend": 65.0,
+    "rho_f": 238.54,
+    "H": 215.27,
+    "drop": 65.27,
+    "reach": 122.4,
+    "hfold": 16.61,
+    "dip_max": 16.61,
+    "Eu_closed": 51.39,
+    "hcg": 220.5,
+    "tip": 37.42,
+    "tau1_stand": 1.02,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 20,
+    "ph2": 80,
+    "L1": 110,
+    "L2": 40,
+    "bend": 60.0,
+    "rho_f": 245.31,
+    "H": 227.02,
+    "drop": 77.02,
+    "reach": 134.54,
+    "hfold": 27.95,
+    "dip_max": 27.95,
+    "Eu_closed": 43.61,
+    "hcg": 228.78,
+    "tip": 37.17,
+    "tau1_stand": 1.08,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 15,
+    "ph2": 90,
+    "L1": 100,
+    "L2": 40,
+    "bend": 75.0,
+    "rho_f": 231.59,
+    "H": 215.88,
+    "drop": 65.88,
+    "reach": 116.92,
+    "hfold": 16.61,
+    "dip_max": 16.61,
+    "Eu_closed": 51.39,
+    "hcg": 220.97,
+    "tip": 36.54,
+    "tau1_stand": 0.95,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   },
+   {
+    "th1": 20,
+    "ph2": 80,
+    "L1": 100,
+    "L2": 40,
+    "bend": 60.0,
+    "rho_f": 235.92,
+    "H": 223.59,
+    "drop": 73.59,
+    "reach": 124.9,
+    "hfold": 16.61,
+    "dip_max": 16.61,
+    "Eu_closed": 51.39,
+    "hcg": 226.36,
+    "tip": 36.39,
+    "tau1_stand": 0.99,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.39
+   }
+  ],
+  "best_with_L2_ge_50": [
+   {
+    "th1": -10,
+    "ph2": 70,
+    "L1": 90,
+    "L2": 50,
+    "bend": 80.0,
+    "rho_f": 240.73,
+    "H": 181.36,
+    "drop": 31.36,
+    "reach": 110.28,
+    "hfold": 17.71,
+    "dip_max": 17.71,
+    "Eu_closed": 61.76,
+    "hcg": 197.16,
+    "tip": 40.81,
+    "tau1_stand": 1.04,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.49
+   },
+   {
+    "th1": -5,
+    "ph2": 70,
+    "L1": 90,
+    "L2": 50,
+    "bend": 75.0,
+    "rho_f": 241.76,
+    "H": 189.14,
+    "drop": 39.14,
+    "reach": 113.71,
+    "hfold": 17.71,
+    "dip_max": 17.71,
+    "Eu_closed": 61.76,
+    "hcg": 202.64,
+    "tip": 40.15,
+    "tau1_stand": 1.05,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.49
+   },
+   {
+    "th1": -10,
+    "ph2": 80,
+    "L1": 90,
+    "L2": 50,
+    "bend": 90.0,
+    "rho_f": 232.32,
+    "H": 183.61,
+    "drop": 33.61,
+    "reach": 102.96,
+    "hfold": 17.71,
+    "dip_max": 17.71,
+    "Eu_closed": 61.76,
+    "hcg": 198.92,
+    "tip": 39.55,
+    "tau1_stand": 0.96,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.49
+   },
+   {
+    "th1": 0,
+    "ph2": 70,
+    "L1": 90,
+    "L2": 50,
+    "bend": 70.0,
+    "rho_f": 242.1,
+    "H": 196.98,
+    "drop": 46.98,
+    "reach": 116.95,
+    "hfold": 17.71,
+    "dip_max": 17.71,
+    "Eu_closed": 61.76,
+    "hcg": 208.17,
+    "tip": 39.43,
+    "tau1_stand": 1.05,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.49
+   },
+   {
+    "th1": -5,
+    "ph2": 80,
+    "L1": 90,
+    "L2": 50,
+    "bend": 85.0,
+    "rho_f": 233.34,
+    "H": 191.4,
+    "drop": 41.4,
+    "reach": 106.7,
+    "hfold": 17.71,
+    "dip_max": 17.71,
+    "Eu_closed": 61.76,
+    "hcg": 204.4,
+    "tip": 38.91,
+    "tau1_stand": 0.96,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.49
+   },
+   {
+    "th1": -10,
+    "ph2": 70,
+    "L1": 80,
+    "L2": 60,
+    "bend": 80.0,
+    "rho_f": 234.31,
+    "H": 192.49,
+    "drop": 42.49,
+    "reach": 108.01,
+    "hfold": 18.34,
+    "dip_max": 18.34,
+    "Eu_closed": 72.13,
+    "hcg": 205.71,
+    "tip": 38.85,
+    "tau1_stand": 0.97,
+    "tau1_peak": 1.32,
+    "tau2_peak": 0.59
+   }
+  ],
+  "best_tip_vs_allowed_bulge": {
+   "20": [
+    {
+     "th1": -10,
+     "ph2": 70,
+     "L1": 100,
+     "L2": 40,
+     "bend": 80.0,
+     "rho_f": 247.16,
+     "H": 170.22,
+     "drop": 20.22,
+     "reach": 113.97,
+     "hfold": 16.61,
+     "dip_max": 16.61,
+     "Eu_closed": 51.39,
+     "hcg": 188.6,
+     "tip": 42.82,
+     "tau1_stand": 1.1,
+     "tau1_peak": 1.32,
+     "tau2_peak": 0.39
+    }
+   ],
+   "30": [
+    {
+     "th1": -10,
+     "ph2": 70,
+     "L1": 110,
+     "L2": 40,
+     "bend": 80.0,
+     "rho_f": 257.01,
+     "H": 168.49,
+     "drop": 18.49,
+     "reach": 123.4,
+     "hfold": 27.95,
+     "dip_max": 27.95,
+     "Eu_closed": 43.61,
+     "hcg": 187.38,
+     "tip": 44.12,
+     "tau1_stand": 1.2,
+     "tau1_peak": 1.32,
+     "tau2_peak": 0.39
+    }
+   ],
+   "40": [
+    {
+     "th1": -10,
+     "ph2": 70,
+     "L1": 140,
+     "L2": 40,
+     "bend": 80.0,
+     "rho_f": 286.55,
+     "H": 163.28,
+     "drop": 13.28,
+     "reach": 152.13,
+     "hfold": 39.99,
+     "dip_max": 39.99,
+     "Eu_closed": 15.83,
+     "hcg": 183.7,
+     "tip": 47.8,
+     "tau1_stand": 1.49,
+     "tau1_peak": 1.49,
+     "tau2_peak": 0.39
+    }
+   ]
+  }
+ },
+ "alternative_low_stance": {
+  "params": {
+   "theta1": -10.0,
+   "phi2": 70.0,
+   "L1": 110.0,
+   "L2": 40.0
+  },
+  "foot_radius_mm": 257.00965856436966,
+  "H": 168.486405288074,
+  "drop": 18.486405288073996,
+  "tip_angle_deg_4kg": 44.66850311592841,
+  "fold_bulge_mm": 27.95361016018601,
+  "note": "upper link 10 deg UP, 40 mm stub lower link: the leg is nearly one 110 mm link; not the sketch's near-vertical lower link"
+ }
+}

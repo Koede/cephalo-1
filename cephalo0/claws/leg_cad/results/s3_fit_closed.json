@@ -1,0 +1,853 @@
+{
+ "tags": "[CAD] manifold3d; closed ball = all four claws at zero translation; collision volumes in mm3 (< 0.5 mm3 is tessellation noise); parts are [assumed] sizes as listed in s1_lib.py",
+ "closed_ball_fit": {
+  "a_wrist_servo": {
+   "totals": {
+    "own_claw": 1335.4809431354658,
+    "dome": 1218.7672244556704,
+    "other_claws": 1037.8390120380855,
+    "other_legs": 12068.559881028194,
+    "outside_R150": 0.0,
+    "self": 1392.6542506457047
+   },
+   "self_collisions_mm3": {
+    "link2 x S3_servo": 1355.1462442696477,
+    "S3_horn x wrist_pin": 37.50800637605695
+   },
+   "rows": {
+    "S1_servo": {
+     "volume_mm3": 39075.4,
+     "group": "dome",
+     "vs_own_claw": 9.81,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S1_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 118.91,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link1": {
+     "volume_mm3": 7065.76,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 172.9,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_servo": {
+     "volume_mm3": 39075.4,
+     "group": "leg",
+     "vs_own_claw": 1049.16,
+     "vs_dome": 0.0,
+     "vs_other_claws": 821.37,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link2": {
+     "volume_mm3": 2049.77,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 383.18,
+     "outside_R150": 0.0
+    },
+    "S3_servo": {
+     "volume_mm3": 39075.4,
+     "group": "leg",
+     "vs_own_claw": 276.51,
+     "vs_dome": 910.03,
+     "vs_other_claws": 216.47,
+     "vs_other_legs": 10490.91,
+     "outside_R150": 0.0
+    },
+    "S3_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 16.93,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 616.89,
+     "outside_R150": 0.0
+    },
+    "S3_claw_plate": {
+     "volume_mm3": 718.18,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 471.3,
+     "outside_R150": 0.0
+    },
+    "wrist_pin": {
+     "volume_mm3": 106.27,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 106.27,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "b_gt2_belt_20T": {
+   "totals": {
+    "own_claw": 1058.9715651316365,
+    "dome": 342.6169804937454,
+    "other_claws": 821.3710508878688,
+    "other_legs": 0.0,
+    "outside_R150": 0.0,
+    "self": 112.52401912817085
+   },
+   "self_collisions_mm3": {
+    "pulley_W x wrist_pin": 112.52401912817085
+   },
+   "rows": {
+    "S1_servo": {
+     "volume_mm3": 39075.4,
+     "group": "dome",
+     "vs_own_claw": 9.81,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S1_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 118.91,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link1": {
+     "volume_mm3": 7065.76,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 172.9,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_servo": {
+     "volume_mm3": 39075.4,
+     "group": "leg",
+     "vs_own_claw": 1049.16,
+     "vs_dome": 0.0,
+     "vs_other_claws": 821.37,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link2": {
+     "volume_mm3": 2049.77,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "belt1": {
+     "volume_mm3": 1846.23,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 50.81,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_E1": {
+     "volume_mm3": 1676.33,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_E2": {
+     "volume_mm3": 1676.33,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "belt2": {
+     "volume_mm3": 1171.85,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "elbow_stud": {
+     "volume_mm3": 312.57,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_W": {
+     "volume_mm3": 1800.38,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "wrist_pin": {
+     "volume_mm3": 312.57,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_S": {
+     "volume_mm3": 1800.38,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "lug_S": {
+     "volume_mm3": 312.57,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "b_chain25_9T": {
+   "totals": {
+    "own_claw": 163.45438795555046,
+    "dome": 359.7766741207179,
+    "other_claws": 60.21754375249236,
+    "other_legs": 0.0,
+    "outside_R150": 0.0,
+    "self": 40.00854013446074
+   },
+   "self_collisions_mm3": {
+    "pulley_W x wrist_pin": 40.00854013446074
+   },
+   "rows": {
+    "S1_servo": {
+     "volume_mm3": 39075.4,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S1_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 118.91,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link1": {
+     "volume_mm3": 7055.81,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 181.13,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_servo": {
+     "volume_mm3": 39075.4,
+     "group": "leg",
+     "vs_own_claw": 160.68,
+     "vs_dome": 0.0,
+     "vs_other_claws": 60.22,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link2": {
+     "volume_mm3": 2054.66,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "belt1": {
+     "volume_mm3": 2510.73,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 59.73,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_E1": {
+     "volume_mm3": 1079.73,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_E2": {
+     "volume_mm3": 1079.73,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "belt2": {
+     "volume_mm3": 1668.82,
+     "group": "leg",
+     "vs_own_claw": 2.09,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "elbow_stud": {
+     "volume_mm3": 167.54,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_W": {
+     "volume_mm3": 1123.84,
+     "group": "claw",
+     "vs_own_claw": 0.68,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "wrist_pin": {
+     "volume_mm3": 217.55,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "pulley_S": {
+     "volume_mm3": 1123.84,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "lug_S": {
+     "volume_mm3": 312.57,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  },
+  "c_two_set_parallelogram": {
+   "totals": {
+    "own_claw": 1058.9715651316365,
+    "dome": 438.5771701432907,
+    "other_claws": 821.3710508878688,
+    "other_legs": 0.0,
+    "outside_R150": 0.0,
+    "self": 483.9684874670679
+   },
+   "self_collisions_mm3": {
+    "bar_A1 x bar_A2": 107.14170345206604,
+    "bar_A1 x bar_pins": 10.87627041549434,
+    "bar_B1 x bar_B2": 315.93983843143155,
+    "bar_B2 x bar_pins": 50.01067516807598
+   },
+   "rows": {
+    "S1_servo": {
+     "volume_mm3": 39075.4,
+     "group": "dome",
+     "vs_own_claw": 9.81,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S1_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 118.91,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link1": {
+     "volume_mm3": 7065.76,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 172.9,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_servo": {
+     "volume_mm3": 39075.4,
+     "group": "leg",
+     "vs_own_claw": 1049.16,
+     "vs_dome": 0.0,
+     "vs_other_claws": 821.37,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "S2_horn": {
+     "volume_mm3": 937.7,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "link2": {
+     "volume_mm3": 2049.77,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "bar_A1": {
+     "volume_mm3": 3802.28,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "bar_B1": {
+     "volume_mm3": 3802.28,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 78.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "bar_A2": {
+     "volume_mm3": 2196.63,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "bar_B2": {
+     "volume_mm3": 2196.63,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "elbow_plate": {
+     "volume_mm3": 1725.22,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "bar_pins": {
+     "volume_mm3": 950.2,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 68.76,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "elbow_stud": {
+     "volume_mm3": 187.54,
+     "group": "leg",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "wrist_plate": {
+     "volume_mm3": 1222.06,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "wrist_pin": {
+     "volume_mm3": 312.57,
+     "group": "claw",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    },
+    "dome_lug_plate": {
+     "volume_mm3": 1277.2,
+     "group": "dome",
+     "vs_own_claw": 0.0,
+     "vs_dome": 0.0,
+     "vs_other_claws": 0.0,
+     "vs_other_legs": 0.0,
+     "outside_R150": 0.0
+    }
+   }
+  }
+ },
+ "a_c_scan": {
+  "a_wrist_servo": {
+   "own_claw_collision_by_a_c": [
+    [
+     15,
+     276.5
+    ],
+    [
+     17,
+     315.4
+    ],
+    [
+     19,
+     324.6
+    ],
+    [
+     21,
+     327.0
+    ],
+    [
+     24,
+     330.5
+    ],
+    [
+     28,
+     307.6
+    ],
+    [
+     32,
+     69.2
+    ],
+    [
+     36,
+     0.0
+    ],
+    [
+     40,
+     0.0
+    ],
+    [
+     50,
+     0.0
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "min_a_c_zero_collision_mm": 36,
+   "parts": [
+    "S3_servo",
+    "S3_horn",
+    "S3_claw_plate",
+    "wrist_pin"
+   ]
+  },
+  "b_gt2_belt_20T": {
+   "own_claw_collision_by_a_c": [
+    [
+     15,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     21,
+     0.0
+    ],
+    [
+     24,
+     0.0
+    ],
+    [
+     28,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ],
+    [
+     36,
+     0.0
+    ],
+    [
+     40,
+     0.0
+    ],
+    [
+     50,
+     0.0
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "min_a_c_zero_collision_mm": 15,
+   "parts": [
+    "pulley_W",
+    "belt2",
+    "wrist_pin"
+   ]
+  },
+  "b_chain25_9T": {
+   "own_claw_collision_by_a_c": [
+    [
+     15,
+     35.4
+    ],
+    [
+     17,
+     69.8
+    ],
+    [
+     19,
+     20.6
+    ],
+    [
+     21,
+     0.0
+    ],
+    [
+     24,
+     0.0
+    ],
+    [
+     28,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ],
+    [
+     36,
+     0.0
+    ],
+    [
+     40,
+     0.0
+    ],
+    [
+     50,
+     0.0
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "min_a_c_zero_collision_mm": 21,
+   "parts": [
+    "pulley_W",
+    "belt2",
+    "wrist_pin"
+   ]
+  },
+  "c_two_set_parallelogram": {
+   "own_claw_collision_by_a_c": [
+    [
+     15,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     21,
+     0.0
+    ],
+    [
+     24,
+     0.0
+    ],
+    [
+     28,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ],
+    [
+     36,
+     0.0
+    ],
+    [
+     40,
+     0.0
+    ],
+    [
+     50,
+     0.0
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "min_a_c_zero_collision_mm": 15,
+   "parts": [
+    "wrist_plate",
+    "bar_A2",
+    "bar_B2",
+    "wrist_pin"
+   ]
+  }
+ },
+ "extra_mass_per_leg_g": {
+  "a_wrist_servo": {
+   "servo_g": 55.0,
+   "claw_plate_and_pin_g": 1.7463349562961161,
+   "total_g": 56.74633495629612
+  },
+  "b_gt2_belt_20T": {
+   "pulleys_alu_g": 10.3258313166076,
+   "belts_g": 3.319890526927827,
+   "pins_g": 7.3609462513011765,
+   "tensioners_g": 6.0,
+   "total_g": 27.006668094836602
+  },
+  "b_chain25_9T": {
+   "sprockets_alu_g": 8.329495995786779,
+   "chains_g": 54.4,
+   "pins_g": 5.476544010968071,
+   "tensioners_g": 6.0,
+   "total_g": 74.20604000675485
+  },
+  "c_two_set_parallelogram": {
+   "bars_petg_g": 15.237223415081287,
+   "plates_petg_g": 5.365096264703844,
+   "pins_steel_g": 7.459092201318524,
+   "nuts_g": 2.8,
+   "total_g": 30.861411881103656
+  }
+ },
+ "extra_mass_four_legs_g": {
+  "a_wrist_servo": 226.98533982518447,
+  "b_gt2_belt_20T": 108.02667237934641,
+  "b_chain25_9T": 296.8241600270194,
+  "c_two_set_parallelogram": 123.44564752441462
+ },
+ "parts_count_extra_per_leg": {
+  "a_wrist_servo": {
+   "pieces": 3,
+   "list": "1 servo, 1 claw bracket on the horn, 1 horn screw set (+ 4 M2 screws, 1 servo cable through 3 joints)",
+   "plus_fasteners": 7,
+   "extra_servos": 1
+  },
+  "b_gt2_belt_20T": {
+   "pieces": 9,
+   "list": "4 pulleys (S fixed to the dome lug, E1/E2 free cluster on the elbow stud, W fixed to the claw), 2 belts, 2 tensioners (eccentric bushing), 1 dome lug",
+   "plus_fasteners": 10,
+   "extra_servos": 0
+  },
+  "b_chain25_9T": {
+   "pieces": 9,
+   "list": "4 sprockets, 2 chains, 2 tensioners (spring idler), 1 dome lug (chain links 38 and 26 do not equal C = 90 and 50: +2.1 / +4.0 mm slack to take up)",
+   "plus_fasteners": 10,
+   "extra_servos": 0
+  },
+  "c_two_set_parallelogram": {
+   "pieces": 15,
+   "list": "4 bars, 8 bar pins, elbow plate, wrist plate, dome lug plate",
+   "plus_fasteners": 8,
+   "extra_servos": 0
+  }
+ }
+}

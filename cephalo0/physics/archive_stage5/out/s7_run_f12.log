@@ -1,0 +1,42 @@
+== f1
+  t=  0.850s  arm 0: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  3.270s  arm 0: crank swing done (True) in 2.42 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  3.620s  arm 0: L2 extended (True) in 0.35 s, bolt x 0.000 mm, in jaw True
+  t=  4.370s  arm 2: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  6.770s  arm 2: crank swing done (True) in 2.40 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  7.120s  arm 2: L2 extended (True) in 0.35 s, bolt x 0.000 mm, in jaw True
+  t=  7.870s  arm 1: L1 retracted (True), x = 8.00 mm, L0 0.00 mm
+  t=  8.220s  arm 3: L1 retracted (True), x = 8.00 mm, L0 -0.00 mm
+  t=  8.620s  park pins pulled: A -9.50 mm, B 10.50 mm
+  t=  9.960s  200 rpm, cord taut: max joint deviation 12.6 deg (arm 2 j7), cord tension 80, 54, 80, 54 N
+  t= 10.562s  FAULT: winch servo a1.winch dies (no drive, no hold)
+  t= 16.840s  cord paid out: driven joints at their stops True, tail knuckles at their stops False after 6.9 s; swing hinges a0 -61.2, a1 -84.1, a2 -61.2, a3 -84.1
+  t= 17.190s  arm 1: L1 extended (True), x = 0.002 mm in jaw True
+  t= 17.540s  arm 3: L1 extended (True), x = 0.001 mm in jaw True
+  t= 17.540s  after 14 s: arm 1 joints j0 -0.7, j1 -84.1, j2 -12.5, j3 -12.5, j4 -12.3, j5 -4.3, j6 -1.5 deg; cord T max 0:0, 1:69, 2:0, 3:68 N; stand side force rms 0.2 N peak 1.0 N; winch position change detected after None s
+  t= 17.880s  abort: spool down True in 0.3 s, torque peak 1.88 N m, pin peak 21 N, cord peak 5 N
+FAIL  [S7_F1] F1a the dead winch is visible: position frozen (< 0.2 deg in 1 s) while the goal is > 5 deg away, within 1.5 s  detected after None s
+PASS  [S7_F1] F1b pin below 2.1 kN, cord below 235 N on every arm  pin 99 N, cord 69 N
+PASS  [S7_F1] F1c rotors spun down under 5 rpm within 20 s, ESC torque below 3.6 N m  0.3 s, torque peak 1.88 N m
+   f1: 52 s wall
+== f2
+  t=  0.850s  arm 0: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  3.270s  arm 0: crank swing done (True) in 2.42 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  3.270s  FAULT: bolt a0.L2 jams retracted
+  t=  3.620s  arm 0: L2 extended (True) in 0.35 s, bolt x 8.000 mm, in jaw False
+  t=  4.370s  arm 2: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  6.770s  arm 2: crank swing done (True) in 2.40 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  7.120s  arm 2: L2 extended (True) in 0.35 s, bolt x 0.000 mm, in jaw True
+  t=  7.870s  arm 1: L1 retracted (True), x = 8.00 mm, L0 0.00 mm
+  t=  8.220s  arm 3: L1 retracted (True), x = 8.00 mm, L0 -0.00 mm
+  t=  8.620s  park pins pulled: A -9.50 mm, B 10.50 mm
+  t=  9.960s  200 rpm, cord taut: max joint deviation 12.6 deg (arm 2 j7), cord tension 72, 54, 80, 54 N
+  t= 11.640s  cord paid out: driven joints at their stops False, tail knuckles at their stops False after 1.7 s; swing hinges a0 -63.0, a1 -84.1, a2 -61.1, a3 -84.1
+  t= 11.990s  arm 1: L1 extended (True), x = 0.001 mm in jaw True
+  t= 12.340s  arm 3: L1 extended (True), x = 0.002 mm in jaw True
+  t= 12.340s  lock sense of a0.L2 with the selector at 0 deg: x 8.00 mm, in_jaw False
+  t= 17.900s  hover speed: A 1625 rpm B 1878 rpm, torque 2.68 / -2.73 N m, iq 34.0 / -34.7 A, bus 18.2 / 21.1 A, thrust 28.3 + 36.0 N, stand Fz -12.4 N
+  t= 27.400s  max speed: A 1873 rpm B 2060 rpm, torque 3.60 / -3.29 N m (ESC limit 3.6, reached 2060: False)
+PASS  [S7_F2] F2a lock sense shows the failure: x > 2 mm and in_jaw False with the selector at 0 deg  x 8.00 mm, in_jaw False, selector 0.0 deg
+PASS  [S7_F2] F2b (information) exit hinge of arm 0 at hover speed against arm 2 with its bolt in  a0 j2 -60.81 deg, a2 j2 -60.51 deg (stop at -60), 200 rpm: -63.42 deg, a0 pin j2 1326 N vs a2 1313 N, limit load a0 0 N vs a2 0 N
+   f2: 76 s wall

@@ -1,0 +1,66 @@
+* power2.lib : behavioural models added by design2 (Cephalo-0 electronics reconciliation).  None is a vendor model.  Every number is [assumed] generic.
+* Style follows power_ext.lib and avionics.lib (smooth tanh switching, I-sources onto 1 F nodes as integrators, 1 V = 1 unit of the quantity).
+
+* ---- COMP2_OD : dual comparator, open-drain outputs, rail-to-rail inputs (class of a fast 3.3 V comparator).  An output pulls to ground (RON) while V(inp) < V(inn) (LM339 convention).
+*      GAIN = steepness of the transition in 1/V (100 = a 10 mV wide soft transition, the default of every board; a real comparator is 100 dB, i.e. tens of microvolts, so GAIN up to 1e4 is the better fidelity).
+*      Propagation delay TPD through an RC (the delay is a first-order lag, not a pure delay).  Supply current IQ for the pair.
+.subckt COMP2_OD inp1 inn1 out1 inp2 inn2 out2 vcc gnd PARAMS: RON=40 TPD=100n IQ=2m GAIN=100
+Bs1 s1 gnd V = 0.5-0.5*tanh((V(inp1,gnd)-V(inn1,gnd))*{GAIN})
+Rd1 s1 d1 1k
+Cd1 d1 gnd {TPD/1k}
+Bo1 out1 gnd I = V(d1,gnd)*V(out1,gnd)/({RON})
+Bs2 s2 gnd V = 0.5-0.5*tanh((V(inp2,gnd)-V(inn2,gnd))*{GAIN})
+Rd2 s2 d2 1k
+Cd2 d2 gnd {TPD/1k}
+Bo2 out2 gnd I = V(d2,gnd)*V(out2,gnd)/({RON})
+Ri1 inp1 gnd 1e9
+Ri2 inn1 gnd 1e9
+Ri3 inp2 gnd 1e9
+Ri4 inn2 gnd 1e9
+Rq vcc gnd {3.3/IQ}
+Co1 out1 gnd 3p
+Co2 out2 gnd 3p
+.ends COMP2_OD
+
+* ---- COMPREF_PP : nano-power comparator with an internal reference on the inverting input (class of a comparator with a 1.2 V reference), push-pull output.
+*      out = VCC when V(in) > VREF, else 0.  Output resistance 50 ohm.  Hysteresis is made outside with a resistor from OUT to IN.  TPD is a first-order lag.
+.subckt COMPREF_PP in out vcc gnd PARAMS: VREF=1.242 TPD=2u IQ=1u
+Bs s gnd V = 0.5+0.5*tanh((V(in,gnd)-({VREF}))*100)
+Rd s d 1k
+Cd d gnd {TPD/1k}
+Bo oi gnd V = V(vcc,gnd)*V(d,gnd)
+Ro oi out 50
+Ri in gnd 1e9
+Rq vcc gnd {3.3/IQ}
+Co out gnd 3p
+.ends COMPREF_PP
+
+* ---- SIM_ILOAD : constant supply-current load of the logic that the simulation variant leaves out (MCU, transceivers, comparators).  Falls to zero below 2.5 V (brown-out of the logic).
+.subckt SIM_ILOAD v gnd PARAMS: IDD=45m
+Bl v gnd I = ({IDD})*min(1,max(0,V(v,gnd))/2.5)
+.ends SIM_ILOAD
+
+* ---- EFUSE_DV : hot-swap eFuse with output dV/dt control (class of a 4.5 to 60 V eFuse with a dVdT pin and reverse-current blocking).
+*      Same latch and overload timer as EFUSE.  When enabled the output follows a ramp node rp that starts at the present output voltage and rises at DVDT (V/s) up to the input;
+*      the output is an ideal series source tracking the ramp, so the inrush is C * DVDT.  Reverse blocking: the switch is off while V(vin) < V(vout) - 0.3 V, and the ramp
+*      restarts from the present output voltage when the input returns (soft start after a ring dropout).  RON series drop, ILIM by the steep extra resistance KLIM as in EFUSE.
+.subckt EFUSE_DV vin vout en gnd flt PARAMS: RON=15m ILIM=10 KLIM=50 TTRIP=20m VEN=1.2 DVDT=3k
+Vs vin a 0
+Ben enb 0 V = max(0,min(1,(V(en,gnd)-({VEN}))/0.1+0.5))*max(0,min(1,(V(vin,gnd)-V(vout,gnd)+0.35)/0.1))
+Bt 0 s I = u(I(Vs)-({ILIM*1.02}))/({TTRIP}) - 0.5*V(s) - 1e3*(1-V(enb))*V(s)
+Cs s 0 1
+Rs s 0 1e12
+Bl 0 l I = V(enb)*1e5*min(1,u(V(s)-0.98)+u(V(l)-1m)*u(time-2u))*(1-V(l)) - 1e5*(1-V(enb))*max(0,V(l))
+Cl l 0 1
+Rl l 0 1e12
+Br 0 rp I = V(enb)*({DVDT})*(0.5+0.5*tanh((V(vin,gnd)-V(rp))*300)) - 1e3*(1-V(enb))*(V(rp)-V(vout,gnd))
+Cr rp 0 1
+Rr rp 0 1e12
+Bpass a vout V = I(Vs)*({RON}+({KLIM})*max(0,I(Vs)/({ILIM})-1)+1e9*exp(-30*V(enb)*(1-min(1,max(0,V(l)))))) + V(enb)*(1-min(1,max(0,V(l))))*max(0,V(a,gnd)-V(rp))
+Bflt flt gnd V = 3.3*min(1,max(0,V(l)))
+Ren en gnd 1e8
+Rlk vout gnd 1e7
+.ends EFUSE_DV
+
+* ---- NMOS_LL30 : generic logic-level 30 V N-MOSFET in a SOT-223 class package.  [assumed] Vto 1.6 V, Kp 5 A/V2: Rds(on) = 1/(Kp (Vgs-Vto)) + Rd + Rs = 94 mohm at Vgs 4.5 V and 143 mohm at 3.3 V.  Not a vendor model.
+.model NMOS_LL30 VDMOS(Vto=1.6 Kp=5 Rd=15m Rs=10m Rg=3 Cgdmax=150p Cgdmin=20p Cgs=500p Cjo=200p Vj=0.8 M=0.5 Is=1e-10 N=1.1 Rb=10m Tt=30n Fc=0.5)

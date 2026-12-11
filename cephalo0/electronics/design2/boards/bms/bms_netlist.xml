@@ -1,0 +1,1322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/user/cephalo-1/cephalo0/electronics/design2/boards/bms/bms.kicad_sch</source>
+    <date>Sun Dec  6 14:06:28 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cephalo-0 BMS and discharge switch (8S, 100 A fuse, 4 x 80 V FET per position)</title>
+        <company>Cephalo-0</company>
+        <rev>A</rev>
+        <date/>
+        <source>bms.kicad_sch</source>
+        <comment number="1" value="Rides on the pack. Candidate parts are [recall] tagged in the BOM; no datasheet was read."/>
+        <comment number="2" value="generated from the Python circuit description (lib/circuit.py)"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43333dd2-2037-575e-aa92-cec75e5745a1</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a33643ec-2b68-5f85-9959-7080d442b8a8</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4ce1fc2-0a89-5e28-98ce-759140f4c276</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef29a48c-87b2-5e1c-848b-716d826bce2e</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f7dbb283-317b-5bbc-8e74-1bc1dc6b626a</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6eb2018d-c9dc-54f4-af6c-d5efa0ba1a3f</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1bf2175-b8b6-5ec9-b3a3-925c001fbf86</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5f1fdb1-687d-5834-810a-8d20749da59a</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93475896-108f-579c-b1cd-ceef94e5d106</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>1u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94181665-ed86-582b-adac-64dd8859f306</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>22u 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ea2da24-995e-5548-a1af-975bd6e91db1</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>22u 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>849d9c76-b71a-58d7-97c4-8bf7774c7f8d</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SMCJ36A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="Spec">TVS 36 V stand-off, 1.5 kW SMC class, clamp about 58 V at 26 A</field>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Spec" value="TVS 36 V stand-off, 1.5 kW SMC class, clamp about 58 V at 26 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Zener diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18f36eed-a250-5598-ade4-ff76eeb6816f</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>100A</value>
+      <footprint>Fuse:Fuse_1812_4532Metric</footprint>
+      <fields>
+        <field name="Spec">fast fuse, 100 A, 58 V DC or more, SMD or strap, blows within 30 ms at 200 A (class value, [assumed])</field>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="Spec" value="fast fuse, 100 A, 58 V DC or more, SMD or strap, blows within 30 ms at 200 A (class value, [assumed])"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>335712ec-0f02-5d87-90cc-5cad341255ca</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>PACK+ / PACK-</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">power pads, 8 AWG silicone leads soldered, 100 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="power pads, 8 AWG silicone leads soldered, 100 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88b31e70-6c8c-55ad-9346-43c6e6b89fdd</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>CELLS</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">balance connector, 9 pins, JST-XH class, pin 1 = cells minus</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x09" description="Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="balance connector, 9 pins, JST-XH class, pin 1 = cells minus"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60709ace-31de-5026-a36e-692817cd454c</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>HOST</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">host link: I2C, alert output, host forced discharge-off input (logic high = off), FET temperature, 3.3 V reference, ground</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x08" description="Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="host link: I2C, alert output, host forced discharge-off input (logic high = off), FET temperature, 3.3 V reference, ground"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8926ba2-dbb0-5b71-98ef-b2347aa3da49</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>BUS OUT</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">power pads, 8 AWG silicone leads soldered, 100 A</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="power pads, 8 AWG silicone leads soldered, 100 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>732dde7b-6486-5942-ac96-48dcaa5fd2c1</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>DSG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce2eb516-bb2e-562b-a935-e4a107994f55</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>DSG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b42fdb48-ba02-52e5-a63c-98ebc1bc09fe</tstamps>
+    </comp>
+    <comp ref="Q3">
+      <value>DSG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec4ef701-2d16-5af1-975d-299db5142ece</tstamps>
+    </comp>
+    <comp ref="Q4">
+      <value>DSG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>10173e74-66e6-5385-8b0d-15ba237aa830</tstamps>
+    </comp>
+    <comp ref="Q5">
+      <value>CHG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db8d4360-b0b7-55c1-9cb1-32ba533d0529</tstamps>
+    </comp>
+    <comp ref="Q6">
+      <value>CHG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e10ead05-4708-56a2-8d82-82eafcb921be</tstamps>
+    </comp>
+    <comp ref="Q7">
+      <value>CHG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8db8a60-19b1-5f62-a72c-d6bbad8cd898</tstamps>
+    </comp>
+    <comp ref="Q8">
+      <value>CHG FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc0e1cf4-ea39-5e4f-ac1f-cffd6bf12199</tstamps>
+    </comp>
+    <comp ref="Q9">
+      <value>PRE FET</value>
+      <footprint>Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm</footprint>
+      <fields>
+        <field name="Spec">N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated</field>
+      </fields>
+      <libsource lib="Device" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Spec" value="N-MOSFET 80 V, Rds(on) &lt;= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="N-MOSFET transistor, gate/drain/source"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b63075aa-9485-582b-a3a8-c22fd2f588b1</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1f4a15c-f032-5336-8f3a-d568d5576c61</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>553d316a-1af0-5993-aa8f-65061299778b</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cf181126-cd3f-5b5f-bba6-5d0bfa189c87</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5576158b-38de-5d46-abeb-a2c5b62e7c7d</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c19357d-5220-574f-92ea-fb2a0784b30d</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07ebe252-0a07-5463-85cb-c5af9dcccecd</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d7335d17-d5e3-5d5f-8448-658d68b93c2e</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">cell tap filter, 100 ohm 1 %, also sets the balancing current</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="cell tap filter, 100 ohm 1 %, also sets the balancing current"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9cb16754-3abc-5f3d-b300-6b07d1124f3d</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">current sense filter 100 ohm 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current sense filter 100 ohm 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79f5fa5c-cc13-5f1a-86f8-dcc4feb5c841</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">current sense filter 100 ohm 1 %</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current sense filter 100 ohm 1 %"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4787318c-b53a-510a-a518-108b50ed60de</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70ef51b1-3419-5921-91a7-7a2ace6ca56c</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c12a1a3-ecda-5072-b489-9bb9eca7a334</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>636aa310-1e5c-55fd-8d74-331c480ed96e</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c81ad06-4a68-5057-baa0-be75ead9717f</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a12c97e8-a708-56e7-9ff1-627b313db615</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57745023-64c1-55c1-91c9-f8c98e9178d8</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd2220d8-709d-5add-8696-7ac195034876</tstamps>
+    </comp>
+    <comp ref="R30">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d48d9a89-59a1-5070-b8d5-0fb96aaefe21</tstamps>
+    </comp>
+    <comp ref="R31">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2eee7c39-7cca-5035-ac54-1025593a3fe8</tstamps>
+    </comp>
+    <comp ref="R32">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>abc0759a-fbd6-5b16-847e-c5a54fb5ec65</tstamps>
+    </comp>
+    <comp ref="R33">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor 10 ohm per FET</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor 10 ohm per FET"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>27cbdb0d-d9db-5881-8f68-8589dc96ede3</tstamps>
+    </comp>
+    <comp ref="R40">
+      <value>68R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76909ef1-f16c-5bad-ab00-7e3be9f4b918</tstamps>
+    </comp>
+    <comp ref="R41">
+      <value>68R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13cf1874-b960-525a-a37f-29f089cda581</tstamps>
+    </comp>
+    <comp ref="R42">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">gate resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="gate resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>231d50d9-8ad3-5427-ba5a-e1a71263edcf</tstamps>
+    </comp>
+    <comp ref="R43">
+      <value>68R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="precharge resistor 68 ohm, 1 W, pulse rated 0.3 J [assumed]; three in parallel = 22.7 ohm (v1: two 47 ohm = 23.5 ohm, 0.28 J each at 33.6 V, no margin at full charge)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd782dc7-83e7-53fa-89fa-5690e5762653</tstamps>
+    </comp>
+    <comp ref="RS1">
+      <value>1m 3W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR (RS1 and RS2 in parallel = 0.5 mohm)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR (RS1 and RS2 in parallel = 0.5 mohm)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60c98ff6-8e45-56e3-8e84-29da40dd1fe2</tstamps>
+    </comp>
+    <comp ref="RS2">
+      <value>1m 3W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Spec">current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1aa76157-cff3-5ab3-83ea-5ee2260a73a7</tstamps>
+    </comp>
+    <comp ref="RT1">
+      <value>10k NTC</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">NTC 10k 0603, B 3380, on the FET field</field>
+      </fields>
+      <libsource lib="Device" part="Thermistor_NTC" description="Temperature dependent resistor, negative temperature coefficient"/>
+      <property name="Spec" value="NTC 10k 0603, B 3380, on the FET field"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="Temperature dependent resistor, negative temperature coefficient"/>
+      <property name="ki_keywords" value="thermistor NTC resistor sensor RTD"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07d97bd2-cb5f-52bb-8a53-407273d201a2</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>PACKP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c99b9daf-1f19-5fc9-b869-cc3f131443f3</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>CS</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>839ad5cc-f076-5aa5-aba8-0f031bf5332c</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>BATP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>430fe45e-39af-5f15-acec-82e3763e7fa5</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>54cea5a8-82e9-5cc9-9b80-40e40e31cbbc</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>cell monitor</value>
+      <footprint>Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm</footprint>
+      <fields>
+        <field name="Spec">3 to 16 series cell monitor and protector, high-side NFET drivers with charge pump, pre-discharge driver, I2C, current sense +-200 mV</field>
+      </fields>
+      <libsource lib="Cephalo0" part="CELL_MON" description="pack monitor and protector"/>
+      <property name="Spec" value="3 to 16 series cell monitor and protector, high-side NFET drivers with charge pump, pre-discharge driver, I2C, current sense +-200 mV"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms.kicad_sch"/>
+      <property name="ki_description" value="pack monitor and protector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38adcbf1-1be9-5fa1-a571-43b2e1b69142</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Cephalo0" part="CELL_MON">
+      <description>pack monitor and protector</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CELL_MON</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VC0" type="input"/>
+        <pin num="2" name="VC1" type="input"/>
+        <pin num="3" name="VC2" type="input"/>
+        <pin num="4" name="VC3" type="input"/>
+        <pin num="5" name="VC4" type="input"/>
+        <pin num="6" name="VC5" type="input"/>
+        <pin num="7" name="VC6" type="input"/>
+        <pin num="8" name="VC7" type="input"/>
+        <pin num="9" name="VC8" type="input"/>
+        <pin num="10" name="SRP" type="input"/>
+        <pin num="11" name="SRN" type="input"/>
+        <pin num="12" name="CS" type="passive"/>
+        <pin num="13" name="DSG" type="output"/>
+        <pin num="14" name="CHG" type="output"/>
+        <pin num="15" name="PDSG" type="output"/>
+        <pin num="16" name="PACK" type="input"/>
+        <pin num="17" name="DFETOFF" type="input"/>
+        <pin num="18" name="ALERT" type="output"/>
+        <pin num="19" name="SCL" type="bidirectional"/>
+        <pin num="20" name="SDA" type="bidirectional"/>
+        <pin num="21" name="REG" type="power_out"/>
+        <pin num="22" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x08">
+      <description>Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x08</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x09">
+      <description>Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x09</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <description>Fuse</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_NMOS_GDS">
+      <description>N-MOSFET transistor, gate/drain/source</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS_GDS</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Thermistor_NTC">
+      <description>Temperature dependent resistor, negative temperature coefficient</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*NTC*</fp>
+        <fp>*Thermistor*</fp>
+        <fp>PIN?ARRAY*</fp>
+        <fp>bornier*</fp>
+        <fp>*Terminal?Block*</fp>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TH</field>
+        <field name="Value">Thermistor_NTC</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Cephalo0">
+      <uri>/home/user/cephalo-1/cephalo0/electronics/design2/boards/bms/Cephalo0.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ALERT">
+      <node ref="J3" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="ALERT" pintype="output"/>
+    </net>
+    <net code="2" name="/BATP">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+      <node ref="R43" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/CELL0">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J3" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="J3" pin="8" pinfunction="Pin_8" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="RS1" pin="1" pintype="passive"/>
+      <node ref="RS2" pin="1" pintype="passive"/>
+      <node ref="RT1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VC0" pintype="input"/>
+      <node ref="U1" pin="22" pinfunction="VSS" pintype="power_in"/>
+    </net>
+    <net code="4" name="/CELL1">
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/CELL2">
+      <node ref="J2" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/CELL3">
+      <node ref="J2" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/CELL4">
+      <node ref="J2" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/CELL5">
+      <node ref="J2" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/CELL6">
+      <node ref="J2" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/CELL7">
+      <node ref="J2" pin="8" pinfunction="Pin_8" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/CELL8">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="Pin_9" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="/CHG">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="CHG" pintype="output"/>
+    </net>
+    <net code="13" name="/CS">
+      <node ref="Q1" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q4" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q5" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q6" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q7" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q8" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q9" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="CS" pintype="passive"/>
+    </net>
+    <net code="14" name="/DFETOFF">
+      <node ref="J3" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="DFETOFF" pintype="input"/>
+    </net>
+    <net code="15" name="/DSG">
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="DSG" pintype="output"/>
+    </net>
+    <net code="16" name="/GC1">
+      <node ref="Q5" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="/GC2">
+      <node ref="Q6" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+    </net>
+    <net code="18" name="/GC3">
+      <node ref="Q7" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+    </net>
+    <net code="19" name="/GC4">
+      <node ref="Q8" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+    </net>
+    <net code="20" name="/GD1">
+      <node ref="Q1" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+    </net>
+    <net code="21" name="/GD2">
+      <node ref="Q2" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+    </net>
+    <net code="22" name="/GD3">
+      <node ref="Q3" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+    </net>
+    <net code="23" name="/GD4">
+      <node ref="Q4" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+    </net>
+    <net code="24" name="/GP">
+      <node ref="Q9" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R42" pin="2" pintype="passive"/>
+    </net>
+    <net code="25" name="/PACKP">
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="Q5" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q6" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q7" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="Q8" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="PACK" pintype="input"/>
+    </net>
+    <net code="26" name="/PDSG">
+      <node ref="R42" pin="1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="PDSG" pintype="output"/>
+    </net>
+    <net code="27" name="/PRE_N">
+      <node ref="Q9" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R43" pin="2" pintype="passive"/>
+    </net>
+    <net code="28" name="/SCL">
+      <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="SCL" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="/SDA">
+      <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/SRN_F">
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="SRN" pintype="input"/>
+    </net>
+    <net code="31" name="/SRP_F">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="SRP" pintype="input"/>
+    </net>
+    <net code="32" name="/TEMP_FET">
+      <node ref="J3" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="RT1" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/V3V3B">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="REG" pintype="power_out"/>
+    </net>
+    <net code="34" name="/VC1">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="VC1" pintype="input"/>
+    </net>
+    <net code="35" name="/VC2">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VC2" pintype="input"/>
+    </net>
+    <net code="36" name="/VC3">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="VC3" pintype="input"/>
+    </net>
+    <net code="37" name="/VC4">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VC4" pintype="input"/>
+    </net>
+    <net code="38" name="/VC5">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="VC5" pintype="input"/>
+    </net>
+    <net code="39" name="/VC6">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VC6" pintype="input"/>
+    </net>
+    <net code="40" name="/VC7">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="VC7" pintype="input"/>
+    </net>
+    <net code="41" name="/VC8">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="VC8" pintype="input"/>
+    </net>
+    <net code="42" name="GND">
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="RS1" pin="2" pintype="passive"/>
+      <node ref="RS2" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

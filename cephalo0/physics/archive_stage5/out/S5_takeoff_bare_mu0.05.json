@@ -1,0 +1,55 @@
+{
+ "1": {
+  "t_lift_s": 9.159999999978652,
+  "z_end": 1.0177118587517107,
+  "lifted": true,
+  "seed": 1,
+  "mu": 0.05,
+  "incidence": 18.0,
+  "tilt_max_lift_deg": 13.077162382130156,
+  "blade_zmin_after_lift_mm": 77.59196745167306,
+  "drift_3s_m": 10.048175166417595,
+  "z_reach_s": 14.121999999967088,
+  "hover_last8": {
+   "x_rms": 1.6833053448146948,
+   "y_rms": 0.46294619286638433,
+   "x_std": 0.22030916820958885,
+   "y_std": 0.4214515678571739,
+   "x_mean": -1.6688261605944814,
+   "y_mean": -0.1915665770436207,
+   "xy_max": 1.9304619441752304,
+   "xy_end": 1.3231287327837689,
+   "tilt_max_deg": 1.3169999689092537,
+   "tilt_rms_deg": 0.704709754104738,
+   "z_mean": 1.0163908516521356,
+   "z_err_rms": 0.01683280937168486,
+   "steer_max_deg": 15.99609375,
+   "steer_frac_max": 0.3225627407745479,
+   "torque_max": 2.8906493755042115,
+   "torque_mean_A": 2.7405833942515176,
+   "torque_mean_B": 2.7453359056405557,
+   "ibus_max": 22.285350780453513,
+   "ibus_mean": 39.68412634120392,
+   "rpm_A": 1624.5301324700145,
+   "rpm_B": 1862.1294672577228,
+   "yaw_end_deg": 1.0237299197117875,
+   "yaw_rate_rms": 0.0,
+   "pin_max_N": {
+    "a0_j2": 1325.5513727919754,
+    "a0_j3": 1194.6833289592555,
+    "a1_j1": 1243.9745179521265,
+    "a1_j2": 1069.611009353817,
+    "a1_j3": 872.3954123207269
+   }
+  },
+  "rotor_A_rpm_mode": 1659.1846440929885,
+  "torque_peak_Nm": 3.1565390156745416,
+  "checks": [
+   {
+    "label": "T1 bare floor mu 0.05 seed 1: lifts, tilt below 12 deg, drift below 0.5 m (information: the flight study says it topples)",
+    "ok": false,
+    "detail": "lifted True, tilt max 13.1 deg, drift 10.048175166417595, z end 1.02 m, rolled to 5.0, 2.5 m"
+   }
+  ]
+ }
+}

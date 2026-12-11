@@ -1,0 +1,64 @@
+{
+ "t_lift_s": 10.719999999975016,
+ "z_end": 0.28053635893926443,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": null,
+ "tilt_max_lift_deg": 60.4272789120146,
+ "blade_zmin_after_lift_mm": 4.813664208420769,
+ "drift_3s_m": 9.153098167416841,
+ "z_reach_s": null,
+ "hover_last8": {
+  "x_rms": 8.181323548254317,
+  "y_rms": 6.7555417584812725,
+  "x_std": 7.703388504970977,
+  "y_std": 4.93945432830198,
+  "x_mean": 2.755333109208692,
+  "y_mean": -4.608593645484822,
+  "xy_max": 15.653988455473101,
+  "xy_end": 14.221854745779222,
+  "tilt_max_deg": 60.4272789120146,
+  "tilt_rms_deg": 33.050248898345664,
+  "z_mean": 0.1836650601688212,
+  "z_err_rms": 0.8230204402958393,
+  "steer_max_deg": 45.0,
+  "steer_frac_max": 0.9074292487723545,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 3.2413708041824933,
+  "torque_mean_B": 3.248524222611346,
+  "ibus_max": 34.790982946753125,
+  "ibus_mean": 56.100069927634415,
+  "rpm_A": 1843.1011524785777,
+  "rpm_B": 2328.9044500793757,
+  "yaw_end_deg": -90.75165422238757,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 1946.1926688446006,
+   "a0_j3": 1693.4483533642863,
+   "a1_j1": 2192.4862416659807,
+   "a1_j2": 1886.3236331949886,
+   "a1_j3": 1538.8597264103366
+  }
+ },
+ "rotor_A_rpm_mode": 1979.9097197441456,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": false,
+   "detail": "lift at 10.719999999975016, 0.9 m at None s, z end 0.28 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 60.4 deg, blade tip height min 4.813664208420769 mm, drift 9.153098167416841"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 8.181/6.756 m, tilt 60.4 deg, stage 91 %, torque 3.60 N m, bus 34.8 A"
+  }
+ ],
+ "events": []
+}
