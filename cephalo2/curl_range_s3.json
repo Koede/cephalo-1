@@ -1,0 +1,84 @@
+{
+ "fold_max_deg": [
+  90.0,
+  90.0,
+  85.0
+ ],
+ "winch_reaches_curl": 1.0,
+ "layouts": {
+  "2 + 2": {
+   "first_contact_curl": 0.8,
+   "clear_to": 0.75,
+   "hits": {
+    "finger 0 x finger 1": 0.18,
+    "finger 0 x finger 3": 8.84,
+    "finger 1 x finger 2": 8.84,
+    "finger 2 x finger 3": 0.18
+   },
+   "root_az": [
+    0.0,
+    120.0,
+    180.0,
+    300.0
+   ]
+  },
+  "cross": {
+   "first_contact_curl": 0.8,
+   "clear_to": 0.75,
+   "hits": {
+    "finger 0 x finger 1": 1.32,
+    "finger 0 x finger 3": 1.32,
+    "finger 1 x finger 2": 1.32,
+    "finger 2 x finger 3": 1.32
+   },
+   "root_az": [
+    0.0,
+    90.0,
+    180.0,
+    270.0
+   ]
+  },
+  "3 + 1": {
+   "first_contact_curl": 0.8,
+   "clear_to": 0.75,
+   "hits": {
+    "finger 0 x finger 1": 8.84,
+    "finger 0 x finger 2": 0.18,
+    "finger 0 x finger 3": 0.18,
+    "finger 1 x finger 2": 8.84,
+    "finger 2 x finger 3": 0.18
+   },
+   "root_az": [
+    0.0,
+    60.0,
+    120.0,
+    240.0
+   ]
+  },
+  "one side": {
+   "first_contact_curl": 0.8,
+   "clear_to": 0.75,
+   "hits": {
+    "finger 0 x finger 1": 8.84,
+    "finger 0 x finger 2": 0.18,
+    "finger 1 x finger 2": 8.84,
+    "finger 1 x finger 3": 0.18,
+    "finger 2 x finger 3": 8.84
+   },
+   "root_az": [
+    0.0,
+    60.0,
+    120.0,
+    180.0
+   ]
+  }
+ },
+ "solo (cross, finger 0)": {
+  "first_contact_curl": 0.9,
+  "clear_to": 0.85,
+  "hits": {
+   "finger 0 x heel": 73.56
+  }
+ },
+ "safe_curl_all_layouts": 0.75
+}

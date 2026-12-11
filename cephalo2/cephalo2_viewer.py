@@ -3,7 +3,7 @@ Rev 2026-12-03b: hand picker per arm (hand3 S3 / revolver tool hand / wheel hand
 in its four modes, coupler rev B.7 on every tip.  Run python3 cephalo2_hands.py first (it writes the GLBs and cephalo2_tips.json)."""
 import os, json, base64
 
-REV = "2026-12-03b"
+REV = "2026-12-11"
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,8 +61,10 @@ HTML = r"""<!DOCTYPE html>
   <button data-p="mix">Mix</button>
  </div>
  <div id="arms"></div>
+ <div class="row"><span>hand3 grip layout</span><select id="h3lay"></select></div>
+ <div class="row"><span>hand3 curl <b id="curlv">0 %</b></span><input type="range" id="curl" min="0" max="5" step="1" value="0" style="width:130px"></div>
  <label><input type="checkbox" id="toolout"> Tool hand: feed tool 1 out (90 mm)</label>
- <div class="note">The wheel stance is not solved yet: on these arms the servos cannot carry the robot on four wheels (wheelhand.md).</div>
+ <div class="note">hand3 is drawn from its full CAD: every finger's phalanges, pads, return bands and dowels, its root, winch screw and nut slider (the slider drops as the finger curls), and the cam sleeve at the chosen layout. The curl stops at 75 %: at 80 % the fingertips meet in every layout (curl_range_s3.py). The wheel stance is not solved yet: on these arms the servos cannot carry the robot on four wheels (wheelhand.md).</div>
 </div>
 <div id="panel" class="panel">
  <h2>Parts</h2>
@@ -71,7 +73,7 @@ HTML = r"""<!DOCTYPE html>
  <ul style="padding-left:16px;margin:4px 0">
   <li><b>Arms</b>: rev 4 tentacles, 8 servo joints each, clutches, winch line, a camera in every tip bay.</li>
   <li><b>Coupler rev B.7</b> on every tip (orange: arm socket, nose ring and collar, locked; dark: the shared hand base with 3 motor bullets). Push the hand in, turn the collar 60°. The arm's ESC drives the hand's motor through the bullets, so motor hands swap.</li>
-  <li><b>hand3 S3</b>: four fingers that are also a 9 in rotor, hub v3, a self-locking winch per finger, cam sleeve for four grip layouts.</li>
+  <li><b>hand3 S3</b>: four fingers that are also a 9 in rotor, hub v3, a self-locking winch per finger, cam sleeve for four grip layouts. Drawn at full CAD resolution; use the grip-layout and curl controls in the Hands panel.</li>
   <li><b>Revolver tool hand (O1)</b>: five tool cartridges in a revolver cylinder, fed 90 mm out into a spinning barrel (selector, feed and spin servos). 347 g. Clocked 93° on the coupler. The study's decision is still open.</li>
   <li><b>Wheel hand</b>: Ø120 wheel on a T-Motor F60 through a 36:1 two-stage planetary, 289 g, run by the arm's ESC in wheel mode.</li>
   <li><b>Belly rotor</b>: 4-blade 22 in Scabbard rotor with its accepted drives (Nov 16): elevator on two GT2 loops, fold ring on three T8 lead screws, two STS3215, turret r 92, stow lift 185 mm. Four modes: stowed in the turret, tripod legs at 60°, dock / centaur bars, propeller.</li>
@@ -98,7 +100,7 @@ renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg') || '#e9edf1');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => scene.background.set(css('--bg')));
 const cam = new THREE.PerspectiveCamera(38, 1, 0.01, 50);
-const controls = new OrbitControls(cam, canvas); controls.enableDamping = true;
+const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; window.C2VIEW = {cam, controls};
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b2a8, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(1.2, 2.5, 1.0); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left:-1, right:1, top:1, bottom:-1, near:0.1, far:6}); scene.add(sun);
@@ -123,22 +125,47 @@ function tag(root, gname){
   return root;
 }
 const POSES = ['stand', 'flight'], MODES = ['stowed', 'legs', 'bars', 'propeller'];
-const bare = {}, rotors = {}, hand3 = {stand:[], flight:[]};
+const bare = {}, rotors = {};
 let toolProto = {}, wheelProto = null;
-const slots = {stand:[], flight:[]};                                      // per pose, per arm: a group at the connector frame
+const H3 = window.TIPS.hand3, MM = 1;
+const h3proto = {};                                                       // kind -> Group of meshes (hand3 frame)
+const slots = {stand:[], flight:[]}, h3s = {stand:[], flight:[]}, h3r = {stand:[], flight:[]};
+function mat(a){ const m = new THREE.Matrix4(); m.fromArray(a.flat()).transpose(); return m; }
+function fixed(m){ const g = new THREE.Group(); g.matrixAutoUpdate = false; g.matrix.copy(m); return g; }
 async function loadAll(){
   for (const m of MODES){ rotors[m] = tag(await parseKey('rotor_' + m)); rotors[m].visible = false; world.add(rotors[m]); }
+  const h = await parseKey('hand3'); const meshes = []; h.traverse(o => { if (o.isMesh) meshes.push(o); });
+  for (const o of meshes){ const k = (o.name || o.parent.name).split('|')[0]; (h3proto[k] = h3proto[k] || new THREE.Group()).add(o); o.position.set(0,0,0); o.rotation.set(0,0,0); o.scale.set(1,1,1); }
   for (const p of POSES){
     bare[p] = tag(await parseKey('bare_' + p)); bare[p].visible = false; world.add(bare[p]);
-    const h = await parseKey('hand3_' + p); const per = [...Array(8)].map(() => new THREE.Group());
-    const meshes = []; h.traverse(o => { if (o.isMesh) meshes.push(o); });
-    for (const o of meshes){ const nm = o.name || o.parent.name; const i = +((nm.match(/\|a(\d)\|/) || [0, 0])[1]); per[i].add(o); }
-    for (let i = 0; i < 8; i++){ tag(per[i], 'hands'); per[i].visible = false; world.add(per[i]); hand3[p].push(per[i]); }
-    for (let i = 0; i < 8; i++){ const s = new THREE.Group(); s.matrixAutoUpdate = false; s.matrix.fromArray(window.TIPS[p][i].flat()).transpose(); world.add(s); slots[p].push(s); }
+    for (let i = 0; i < 8; i++){
+      const s = fixed(mat(window.TIPS[p].tips[i])); world.add(s); slots[p].push(s);
+      const a = fixed(mat(window.TIPS[p].h3[i].static)); a.add(h3proto.static.clone(true)); tag(a, 'hands'); world.add(a); h3s[p].push(a);
+      const r = fixed(mat(window.TIPS[p].h3[i].rotor)); world.add(r); h3r[p].push(r);
+    }
   }
   for (const st of ['parked', 'out']) toolProto[st] = await parseKey('toolhand_' + st);
   wheelProto = await parseKey('wheelhand');
+  const sel = document.getElementById('h3lay');
+  H3.layouts.forEach((l, k) => { const o = document.createElement('option'); o.value = k; o.textContent = l.name; sel.appendChild(o); });
   document.getElementById('load').style.display = 'none';
+}
+let h3lay = H3.layouts.findIndex(l => l.name === 'cross'), h3curl = 0;
+function buildRotor(p, i){
+  const r = h3r[p][i]; r.clear();
+  const L = H3.layouts[h3lay], c = H3.curls[h3curl], fk = 'finger' + String(Math.round(c * 100)).padStart(2, '0');
+  r.add(h3proto.hub.clone(true));
+  const sl = h3proto.sleeve.clone(true); sl.position.z = L.dz; r.add(sl);
+  for (const az of L.az){
+    const a = az * Math.PI / 180;
+    for (const k of ['root', fk]){ const g = h3proto[k].clone(true); g.rotation.z = a; r.add(g); }
+    const s = h3proto.slider.clone(true); s.rotation.z = a; s.position.z = -c * H3.stroke; r.add(s);
+  }
+  if (window.TIPS[p].h3[i].disc && h3curl === 0){                          // the 9 in rotor disc: only with straight fingers
+    const t = new THREE.Mesh(new THREE.TorusGeometry(H3.disc.r, 0.0012, 4, 64), new THREE.MeshStandardMaterial({color:0x595e66}));
+    t.position.z = H3.disc.z; r.add(t);
+  }
+  tag(r, 'hands');
 }
 const KINDS = {hand3:'hand3 S3', tool:'Revolver tool hand', wheel:'Wheel hand', none:'(empty socket)'};
 let pose = 'stand', rmode = 'stowed', xray = false, spin = false, toolOut = false;
@@ -150,21 +177,22 @@ function buildSlot(p, i){
   if (k === 'wheel') s.add(tag(wheelProto.clone(true), 'hands'));
 }
 function refreshHands(){
-  for (const g of ['hands']) groups[g] = [];
-  for (const p of POSES) for (let i = 0; i < 8; i++){ tag(hand3[p][i], 'hands'); buildSlot(p, i); }
+  groups['hands'] = [];
+  for (const p of POSES) for (let i = 0; i < 8; i++){ tag(h3s[p][i], 'hands'); buildRotor(p, i); buildSlot(p, i); }
+  document.getElementById('curlv').textContent = Math.round(H3.curls[h3curl] * 100) + ' %';
   update();
 }
 const box3 = new THREE.Box3();
 function update(){
   for (const p of POSES){
     bare[p].visible = p === pose;
-    for (let i = 0; i < 8; i++){ hand3[p][i].visible = p === pose && loadout[i] === 'hand3'; slots[p][i].visible = p === pose; }
+    for (let i = 0; i < 8; i++){ const on = p === pose && loadout[i] === 'hand3'; h3s[p][i].visible = on; h3r[p][i].visible = on; slots[p][i].visible = p === pose; }
   }
   for (const m of MODES) rotors[m].visible = m === rmode;
   applyGroups(); setX(xray);
   let y = -0.62;
   if (pose === 'stand'){ scene.updateMatrixWorld(true); box3.makeEmpty(); box3.expandByObject(bare.stand); box3.expandByObject(rotors[rmode]);
-    for (let i = 0; i < 8; i++){ if (loadout[i] === 'hand3') box3.expandByObject(hand3.stand[i]); else box3.expandByObject(slots.stand[i]); }
+    for (let i = 0; i < 8; i++){ if (loadout[i] === 'hand3'){ box3.expandByObject(h3s.stand[i]); box3.expandByObject(h3r.stand[i]); } else box3.expandByObject(slots.stand[i]); }
     y = box3.min.y; }
   ground.position.y = y; grid.position.y = y + 0.0005;
   document.getElementById('b-stand').classList.toggle('on', pose === 'stand');
@@ -179,7 +207,7 @@ function setX(on){
 }
 function reset(){ if (pose === 'stand'){ cam.position.set(0.95, 0.55, 1.05); controls.target.set(0, -0.02, 0); } else { cam.position.set(1.25, 0.85, 1.4); controls.target.set(0, 0.12, 0); } controls.update(); }
 const hidden = {};
-function applyGroups(){ for (const g in groups) for (const o of groups[g]) o.visible = !hidden[g]; }
+function applyGroups(){ for (const g in groups) for (const o of groups[g]) if (o.isMesh) o.visible = !hidden[g]; }
 const PRESETS = {hand3:Array(8).fill('hand3'), wheels:[0,1,2,3,4,5,6,7].map(i => i % 2 ? 'hand3' : 'wheel'),
   tool:[0,1,2,3,4,5,6,7].map(i => i === 0 ? 'tool' : 'hand3'), mix:['wheel','tool','hand3','hand3','wheel','tool','hand3','hand3']};
 const SW = {"turret shell":"#eeeeea","arms":"#3866c7","hands":"#2a2b2f","bayonet connectors":"#f28c26","belly rotor":"#2a2b2f","rotor drives":"#386bc7","scabbard cage":"#c7ccd3","cameras":"#d83020","body":"#8c9299"};
@@ -200,6 +228,9 @@ async function main(){
     arms.appendChild(r);
   }
   document.querySelectorAll('.presets button').forEach(b => b.onclick = () => { loadout = PRESETS[b.dataset.p].slice(); refreshHands(); });
+  document.getElementById('h3lay').value = h3lay;
+  document.getElementById('h3lay').onchange = e => { h3lay = +e.target.value; refreshHands(); };
+  document.getElementById('curl').oninput = e => { h3curl = +e.target.value; refreshHands(); };
   document.getElementById('toolout').onchange = e => { toolOut = e.target.checked; refreshHands(); };
   refreshHands(); reset();
 }
@@ -223,7 +254,7 @@ if __name__ == "__main__":
         if f not in keep: os.remove(os.path.join("cephalo2_site", f))
     tips = json.load(open("cephalo2_tips.json"))
     open("cephalo2_site/index.html", "w").write(HTML.replace("REV", REV).replace("TIPS_JSON", json.dumps(tips)))
-    keys = [f"{k}_{p}" for k in ("bare", "hand3") for p in ("stand", "flight")] + [f"rotor_{m}" for m in ("stowed", "legs", "bars", "propeller")] \
+    keys = [f"bare_{p}" for p in ("stand", "flight")] + ["hand3"] + [f"rotor_{m}" for m in ("stowed", "legs", "bars", "propeller")] \
         + ["toolhand_parked", "toolhand_out", "wheelhand"]
     for k in keys:
         data = base64.b64encode(open(f"cephalo2_{k}.glb", "rb").read()).decode()
