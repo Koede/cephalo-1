@@ -83,6 +83,16 @@ def main():
     runs.append(cur)
     run = max(runs, key=len); delta = run[len(run) // 2]
     acc = [r for r in rows if r[0] == delta][0][2]
+    names_gone = [n for n in A if n == "cylinder" or n.startswith("cart") or n == "rail"]
+    others2 = mf.Manifold.batch_boolean([m for n, (m, g) in A.items() if n != "rear_plate" and n not in names_gone] + [raised], mf.OpType.Add)
+    acc2 = []
+    for az in HB.P["hand_screw_az"]:
+        x, y = screw_xy(az, delta); h = 0.0
+        for z in np.arange(3.0, 60.0, 1.0):
+            if (C.cyl(3.0, z, z + 1.0, (x, y), 24) ^ others2).volume() > 0.01:
+                break
+            h = z + 1.0 - 3.0
+        acc2.append(h)
     # plate with its screw holes, and the screws, at that clocking
     holes = mf.Manifold.batch_boolean([screw_hole(*screw_xy(az, delta)) for az in HB.P["hand_screw_az"]], mf.OpType.Add)
     plate = plate0 - holes
@@ -99,7 +109,8 @@ def main():
     res["clocking chosen DELTA (deg)"] = delta
     res["DELTA built into the CAD (toolhand_r2_cad.DELTA)"] = C.DELTA
     res["free run of equally good clockings (deg)"] = [run[0], run[-1]]
-    res["free driver access above each screw head at DELTA (mm, az 50/170/240/355)"] = acc
+    res["free driver access above each screw head at DELTA, everything fitted (mm, az 50/170/240/355)"] = acc
+    res["free driver access with the cylinder, cartridges and rail lifted off (mm)"] = acc2
     res["screws x plate (mm3, must be ~0: countersunk seats)"] = v(screws, plate)
     res["screws x other tool-hand parts (mm3)"] = v(screws, others)
     res["screw shank into the hand base inserts (mm)"] = 5.0
@@ -134,7 +145,8 @@ def main():
     res["worst working bending at the coupler (N m): 5 N side load at the tip + hand weight, arm flat"] = round(M, 2)
     res["coupler rev B design load (N m)"] = 9.4
     res["coupler stresses at that load"] = HB.stresses(M, 5.0 + m0 * 1e-3 * 9.81)
-    res["coupler twist at spin stall (N m) / rev B design twist (N m)"] = [1.52, 1.9]
+    _tw = [v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "toolhand_r2_checks.json")))["loads"].items() if k.startswith("spin: barrel stall torque")][0][0]   # from the checks (run them first)
+    res["coupler twist at spin stall (N m) / rev B design twist (N m)"] = [_tw, 1.9]
     res["all fit checks pass"] = bool(res["screws x plate (mm3, must be ~0: countersunk seats)"] < 0.05 and res["screws x other tool-hand parts (mm3)"] < 0.01
                                      and res["tool hand x hand base (mm3)"] < 0.01 and max(res["tool hand x collar locked / open (mm3)"]) < 0.01
                                      and max(res["tool hand x arm socket / nose ring (mm3)"]) < 0.01)
