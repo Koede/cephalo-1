@@ -1,0 +1,197 @@
+{
+ "options": [
+  {
+   "key": "A",
+   "name": "A  now: 3 x N20 100:1",
+   "n": 3,
+   "stall85": 1.14,
+   "stall95": 1.27,
+   "no_load_rpm": 94.3,
+   "at_0p3": {
+    "speed": 69.4,
+    "share": 0.26,
+    "amps": 0.26,
+    "heat_W": 1.1
+   },
+   "at_1p0": {
+    "speed": 11.4,
+    "share": 0.88,
+    "amps": 0.72,
+    "heat_W": 8.4
+   },
+   "at_1p5": {
+    "speed": 0.0,
+    "share": 1.32,
+    "amps": 1.05,
+    "heat_W": 17.8
+   },
+   "gearbox_stall_over_limit": 0.65,
+   "pinion_b": 6.0,
+   "pinion_stress_stall": 27.7,
+   "pinion_stress_1p0": 24.3,
+   "coupler_stall_over_design": 0.6,
+   "mass_delta_g": 0.0,
+   "tip_delta_mm": 0.0,
+   "note": "built",
+   "stall_pin_A": 2.25,
+   "screws": {
+    "M2": "yes",
+    "M2.5": "yes",
+    "M3 / wood": "at the limit",
+    "M4 (stretch)": "no"
+   }
+  },
+  {
+   "key": "B",
+   "name": "B  3 x N20 150:1, pinion b 8",
+   "n": 3,
+   "stall85": 1.58,
+   "stall95": 1.76,
+   "no_load_rpm": 62.9,
+   "at_0p3": {
+    "speed": 50.9,
+    "share": 0.19,
+    "amps": 0.21,
+    "heat_W": 0.7
+   },
+   "at_1p0": {
+    "speed": 23.0,
+    "share": 0.63,
+    "amps": 0.54,
+    "heat_W": 4.7
+   },
+   "at_1p5": {
+    "speed": 3.0,
+    "share": 0.95,
+    "amps": 0.78,
+    "heat_W": 9.7
+   },
+   "gearbox_stall_over_limit": 0.9,
+   "pinion_b": 8.0,
+   "pinion_stress_stall": 28.7,
+   "pinion_stress_1p0": 18.2,
+   "coupler_stall_over_design": 0.83,
+   "mass_delta_g": 0.6,
+   "tip_delta_mm": 2.0,
+   "note": "same motors size/layout; pinion and ring 2 mm wider (stress 38 -> 29 MPa at stall)",
+   "stall_pin_A": 2.25,
+   "screws": {
+    "M2": "yes",
+    "M2.5": "yes",
+    "M3 / wood": "yes",
+    "M4 (stretch)": "no"
+   }
+  },
+  {
+   "key": "C",
+   "name": "C  4 x N20 150:1 at 90 deg, b 8",
+   "n": 4,
+   "stall85": 2.1,
+   "stall95": 2.35,
+   "no_load_rpm": 62.9,
+   "at_0p3": {
+    "speed": 53.9,
+    "share": 0.14,
+    "amps": 0.17,
+    "heat_W": 0.5
+   },
+   "at_1p0": {
+    "speed": 32.9,
+    "share": 0.48,
+    "amps": 0.42,
+    "heat_W": 2.8
+   },
+   "at_1p5": {
+    "speed": 18.0,
+    "share": 0.71,
+    "amps": 0.6,
+    "heat_W": 5.8
+   },
+   "gearbox_stall_over_limit": 0.9,
+   "pinion_b": 8.0,
+   "pinion_stress_stall": 28.7,
+   "pinion_stress_1p0": 13.7,
+   "coupler_stall_over_design": 1.11,
+   "mass_delta_g": 12.6,
+   "tip_delta_mm": 2.0,
+   "note": "back to four motors; the coupler is then the limit (needs reinforcing or a 75 % current limit)",
+   "stall_pin_A": 3.0,
+   "screws": {
+    "M2": "yes",
+    "M2.5": "yes",
+    "M3 / wood": "yes",
+    "M4 (stretch)": "no"
+   }
+  },
+  {
+   "key": "E",
+   "name": "E  ST3215-HS servo 1:1",
+   "n": 1,
+   "stall85": 1.96,
+   "stall95": 1.96,
+   "no_load_rpm": 106.0,
+   "at_0p3": {
+    "speed": 89.8,
+    "share": 0.15,
+    "amps": 0.37,
+    "heat_W": null
+   },
+   "at_1p0": {
+    "speed": 51.9,
+    "share": 0.51,
+    "amps": 1.22,
+    "heat_W": null
+   },
+   "at_1p5": {
+    "speed": 24.9,
+    "share": 0.77,
+    "amps": 1.84,
+    "heat_W": null
+   },
+   "gearbox_stall_over_limit": null,
+   "pinion_b": null,
+   "pinion_stress_stall": null,
+   "pinion_stress_1p0": null,
+   "coupler_stall_over_design": 1.03,
+   "mass_delta_g": 30.0,
+   "tip_delta_mm": 0.0,
+   "note": "proven rev 1 part, 68 g, box 45 x 25 x 35: reach +1 mm; mass and height changes are estimates (shrink study)",
+   "stall_pin_A": 2.4,
+   "screws": {
+    "M2": "yes",
+    "M2.5": "yes",
+    "M3 / wood": "yes",
+    "M4 (stretch)": "no"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "key": "D",
+   "name": "D  3 x 20D 100:1 (Pololu 3478)",
+   "n": 3,
+   "stall85": 5.3,
+   "note": "gearbox limit 5 kg cm, 46 g and 20 mm dia each: +110 g, does not fit the 12 mm slots, pinion would see 100 N",
+   "mass_delta_g": 110.0
+  }
+ ],
+ "targets": [
+  [
+   "M2",
+   0.25
+  ],
+  [
+   "M2.5",
+   0.5
+  ],
+  [
+   "M3 / wood",
+   1.0
+  ],
+  [
+   "M4 (stretch)",
+   2.4
+  ]
+ ],
+ "eta": 0.85
+}
