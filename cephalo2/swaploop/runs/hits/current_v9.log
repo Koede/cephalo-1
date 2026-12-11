@@ -1,0 +1,71 @@
+robot 13.278 kg  W 130.3 N  hand T 23.12 N  rotor 69.5 N  packs 2 soc 1.0
+mid: sim 20.2 s in 40 s wall
+battery 2 pack(s), start 100 %: end 92 %, used 0.77 Ah
+{
+ "prog": "hits",
+ "soc0": 1.0,
+ "robot_kg": 13.2784752,
+ "hand_T": 23.12,
+ "load_frac_6_8": [
+  0.438,
+  0.329
+ ],
+ "min_V": 22.949506764169886,
+ "peak_pack_A": 225.67444549326348,
+ "fan_ratio_max": 0.9999941156448788,
+ "fan_ratio_air_mean": 0.33392588656397315,
+ "hover_fan_N": 7.703552545994609,
+ "hover_rotor_N": 69.49999999999909,
+ "hover_pack_A": 175.0099922515695,
+ "tilt_max": 40.24538970264158,
+ "tilt_max_air": 15.994473659920835,
+ "servo_max": 1.0,
+ "sat_max": 1,
+ "z_max": 0.7423874245444558,
+ "air_s": 11.620000000024522,
+ "soc_end": 0.9231442102022617,
+ "refused": false,
+ "t_end": 20.200000000006277,
+ "hits": [
+  [
+   0,
+   8.009999999999206,
+   2,
+   "side"
+  ],
+  [
+   1,
+   9.800000000002983,
+   6,
+   "radial"
+  ]
+ ]
+}
+
+[monitor4] c2fly_hits_BELLYscabbard_HAND_ARMS0-1-2-3-4-5-6-7_HAND_K10.22_HAND_T23.12_J1STS3250_PACKS2_PROPxl_SOC1.0_TAKEOFFv7: 1 run(s), 20.2 s simulated | packs 2, belly scabbard, prop xl | min pack 22.77 V, max 226 A
+  OVER  2.21  tip_Nm          11.05 N m  at   9.81 s arm6                     over 0.04 s  spigot-pod coupler bending (5 N m design target for the undrawn tip bay, est.)
+  OVER  1.85  bus_1s_A        18.54 A    at  15.87 s                          over 1.97 s  12 V buck, 1 s average (est.)
+  OVER  1.85  pigtail          1.85      at  16.99 s arm0 j5                  over 0.71 s  servo lead current / rating (3 A Molex 5264 pigtail; STS3250 on its own 5 A lead)
+  OVER  1.55  bus_A           23.21 A    at  15.49 s bus 1 (arms 2+3)         over 1.44 s  12 V buck, peak (one per arm pair, est.)
+  OVER  1.50  gear             1.50      at   9.81 s arm6 j4                  over 0.01 s  gear-train load / strip limit (3 x stall, est.)
+  OVER  1.49  thermal          1.49      at  17.68 s arm0 j5                  over 7.59 s  servo rms torque over 10 s / rated (heating)
+  LIM   1.00  servo            1.00      at   8.02 s arm2 j3                               servo torque / stall
+  near  0.99  trunk_1s_A       9.94 A    at  15.79 s                                       arm power trunk 18 AWG, 1 s average (est.)
+  near  0.96  belly_ceil       0.96      at  13.17 s                                       rotor (MN605-S) thrust / its ceiling at the loaded pack voltage
+  near  0.93  prop_ceil        0.93      at  15.00 s arm1                                  claw-prop / hand-prop thrust / its ceiling at the loaded pack voltage
+  near  0.88  belly_A         87.81 A    at  13.17 s                                       rotor ESC T-Motor FLAME 100A 14S
+  near  0.87  cell_low         0.87      at  13.17 s                                       cell voltage under load (3.3 V/cell -> 1.0)
+  ok    0.81  esc_A           36.52 A    at  15.00 s arm1                                  claw-prop ESC (hand arms scaled to their 60 A controller)
+  ok    0.75  pack_conn_A    113.19 A    at   4.39 s                                       pack connector XT150 (per pack)
+  ok    0.65  trunk_A         13.01 A    at  16.26 s arm7                                  arm power trunk 18 AWG, short peaks (est.)
+  ok    0.65  pack_A         113.19 A    at   4.39 s                                       pack current per pack (35 C sustained, est.)
+  ok    0.59  belly_lead_A    87.81 A    at  13.17 s                                       belly lead XT150
+  ok    0.57  tap_A            5.72 A    at  16.70 s arm2 j4+j5                            2-servo power tap (JST VH)
+  ok    0.48  joint_F        404.51 N    at  15.72 s arm1 j7                               joint radial force (6800 C0; 623 C0 is 220 N)
+  ok    0.29  link_MPa         5.73 MPa  at   8.02 s arm2 j0                               link cradle bending stress (printed PETG, est.)
+  ok    0.26  rail74_A         1.28 A    at   0.00 s                                       7.4 V rail buck (est.)
+  ok    0.00  bus_V            0.00 V    at   0.00 s                                       12 V bus overvoltage above 12 V (regeneration; limit 12.6 V)
+  ok    0.00  hand_sw_A        0.00 A    at   0.00 s                                       hand 12 V switch, continuous (Pololu #2811; 7.2 A max)
+  ok    0.00  pogo_A           0.00 A    at   0.00 s                                       hand connector spring pin (derated)
+  ok    0.00  slip             0.00      at   0.00 s arm0 j0                               clutch slip / travel (1 = hard stop)
+  -> /home/user/cephalo-1/cephalo2/swaploop/runs/hits/mon_current_v9/c2fly_hits_BELLYscabbard_HAND_ARMS0-1-2-3-4-5-6-7_HAND_K10.22_HAND_T23.12_J1STS3250_PACKS2_PROPxl_SOC1.0_TAKEOFFv7.json | 6 channel(s) over their rating

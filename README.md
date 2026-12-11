@@ -29,6 +29,8 @@ in [DESIGN.md](DESIGN.md).
   MuJoCo full-robot sims, clutch part generators and renderers. See its own README.
 - `cephalo2/`: Cephalo-2, the current Octopus Drone robot built on the rev 4 arms (hand3, hand/arm coupler rev B.2,
   belly rotor, turret cameras, wheel hand). Code, design notes, check results and STLs. See its own README.
+- `cephalo3/`: Cephalo-3, a concept mockup from Forest's sketch of 2026-12-03: a ball whose segmented arms stow flush in
+  slots and deploy as rotor blades or legs. Parametric model, checks, pictures and a concept note (`cephalo3-concept.md`).
 
 ## Regenerating the main design
 
