@@ -93,11 +93,12 @@
   "ring_z": 42,
   "pin_z": 12,
   "g_m": 0.8,
-  "g_b": 6.0,
+  "g_b": 8.0,
   "n20": {
    "w": 12.0,
    "h": 10.0,
    "L": 25.6,
+   "L_spin": 26.0,
    "L_enc": 32.5,
    "shaft_r": 1.5,
    "shaft_L": 9.0
@@ -113,7 +114,7 @@
    86.7
   ],
   "z_sp0": 91.7,
-  "z_front": 119.30000000000001
+  "z_front": 122.9
  },
  "parts": [
   {
@@ -155,15 +156,15 @@
    "part": "housing",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 7.47,
-   "mass_g": 8.97
+   "volume_cm3": 7.56,
+   "mass_g": 9.07
   },
   {
    "part": "housing_top",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 4.99,
-   "mass_g": 5.98
+   "volume_cm3": 5.25,
+   "mass_g": 6.3
   },
   {
    "part": "cap",
@@ -267,15 +268,15 @@
    "part": "hw_motor_spin_0",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.13,
+   "volume_cm3": 3.18,
    "mass_g": 9.5
   },
   {
    "part": "pinion_0",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.78,
+   "mass_g": 0.94
   },
   {
    "part": "hw_brg_pinion_0",
@@ -288,15 +289,15 @@
    "part": "hw_motor_spin_1",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.13,
+   "volume_cm3": 3.18,
    "mass_g": 9.5
   },
   {
    "part": "pinion_1",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.78,
+   "mass_g": 0.94
   },
   {
    "part": "hw_brg_pinion_1",
@@ -309,15 +310,15 @@
    "part": "hw_motor_spin_2",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.13,
+   "volume_cm3": 3.18,
    "mass_g": 9.5
   },
   {
    "part": "pinion_2",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.78,
+   "mass_g": 0.94
   },
   {
    "part": "hw_brg_pinion_2",
@@ -393,8 +394,8 @@
    "part": "spindle",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 7.68,
-   "mass_g": 9.21
+   "volume_cm3": 9.35,
+   "mass_g": 11.22
   },
   {
    "part": "cartridge0",
@@ -467,7 +468,7 @@
    "mass_g": 4.6
   },
   {
-   "part": "magnets (spare-bit cartridge 6x3, cylinder home, barrel 0/180, arm park; 6 pull-back 3x1.5 N52 in the arm head and five flanges) (est.)",
+   "part": "magnets (spare-bit cartridge 6x3, cylinder home, barrel 0 only (the keyed cartridge only turns back into its chamber at 0), arm park; 6 pull-back 3x1.5 N52 in the arm head and five flanges) (est.)",
    "kind": "bought",
    "material": "bought",
    "volume_cm3": 0.0,
@@ -488,7 +489,7 @@
    "mass_g": 5.0
   }
  ],
- "total_mass_g": 257.2,
+ "total_mass_g": 260.4,
  "stl": [
   "rear_plate.stl",
   "feed_base.stl",

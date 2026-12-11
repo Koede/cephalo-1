@@ -7,12 +7,12 @@ Every motor is a Pololu 12 V HPCB micro metal gearmotor (12 x 10 mm, 3 mm D shaf
 
 | | rev 1 (built) | R2 first build | **R2-lite (this)** |
 |---|---|---|---|
-| mass | 347 g | 287.5 g | **257.2 g** (solid about 261 g before the lightening pockets; 254.2 g before the review fixes added a home-stop rail, a thicker flange and a bigger arm head) |
-| tool tip above the hand base | 205 mm | 147 mm | **149.7 mm** (cylinder raised 2.7 mm for the arm park) |
+| mass | 347 g | 287.5 g | **260.4 g** (254.2 g before the review fixes added a home-stop rail, a thicker flange and a bigger arm head; 257.2 g before the torque upgrade to 150:1 spin motors with 8 mm pinions) |
+| tool tip above the hand base | 205 mm | 147 mm | **149.7 mm** (cylinder raised 2.7 mm for the arm park; tools stick out 3.6 mm less beyond the front plate after the torque upgrade) |
 | widest reach from the tool axis | 54 mm | 44.3 mm | **52.3 mm** (selector motor now points to -y) |
-| body top (without tools) | 202 mm | 122.1 mm | 124.8 mm |
+| body top (without tools) | 202 mm | 122.1 mm | 128.4 mm |
 | feed | belt carriage on two rods, outside | same | **lead screw on the cylinder axis, arm through slits** |
-| spin motors | 1 servo | 4 N20 | **3 N20 at 0/120/240 deg (no net gear side force)** |
+| spin motors | 1 servo | 4 N20 | **3 N20 150:1 at 0/120/240 deg (no net gear side force)** |
 
 ## How the central feed works
 - **Column**: a stationary slotted printed tube (r 3.7..4.6) on the cylinder axis, part of `feed_base`, with a 683ZZ in its top.
@@ -34,11 +34,11 @@ Static overlaps with the arm parked and with the arm at the stored flange; cylin
 
 ## Loads (same file, "loads")
 - **Feed**: screw lead angle 10.3 deg, self-locks only above friction 0.18 (a dry printed pair is about 0.25; a lubricated one may back-drive, so keep the hall/encoder check and do not count on a zero hold current). Gear A and the screw foot ride on the plate pocket floor, so the collar friction (mu 0.2, r 4) counts: **thrust at motor stall is 18.3 N, not the 36.7 N the thread alone gives**. Advance under the 8 N push plus 2 N friction takes 55 % of stall (0.41 A, 4.8x the heat at 25 % torque, short move). **The printed 3.0 mm core buckles at 12.9 N (E 2 GPa), 19 N (3 GPa) or 32 N (5 GPa) over its 78 mm free length at full stroke**, so the feed needs a software current cap of about 12 N (66 % of stall, 0.49 A): thin margin over the 10 N advance. Bench-test a printed screw; fallbacks are a thicker core or a bought T4x2 lead screw in the same envelope, or hanging the screw from the top bearing so it is in tension. Arm root bending 15 MPa at the 12 N cap (23 MPa at stall; allowed 30). Feed gear tooth z10 19 MPa at stall (z10 and z12 gears undercut at full addendum: profile shift or stub teeth are open).
-- **Spin, three motors**: barrel stall torque 1.27 N m (coupler design twist 1.9), no-load 94 rpm. Drill 0.15 N m gives 82 rpm (100 wanted, misses), screw 0.30 N m gives 69 (60 wanted, ok), seat 1.0 N m gives 11 rpm (40 wanted, misses) with each motor at 88 % of stall (0.72 A, 8 W: short moves only; speed, current and heat now use the same 0.85 efficiency). Two of three pinions sharing the seat move: 0.86 of the gearbox limit. Net gear side force on the barrel bearings is zero only for equal sharing; with pinion shares 1 / 0.8 / 0.8 it is 5.7 N, 1 / 1 / 0.5 gives 14 N, one pinion alone 28 N (6704s are rated far above).
+- **Spin, three motors (150:1 since 2026-12-11, Forest chose B on the torque study)**: Pololu 12 V HPCB N20 150.58:1, 220 rpm, 1.8 kg cm, 0.75 A, 9.5 g, 26 mm long. Barrel stall torque 1.76 N m at efficiency 0.95 (1.58 at 0.85; coupler design twist 1.9), no-load 63 rpm. Drill 0.15 N m gives 57 rpm (100 wanted, misses), screw 0.30 N m gives 51 (60 wanted, misses), **seat 1.0 N m gives 23 rpm with each motor at 63 % of stall (0.54 A, 4.7 W)**: an M3 or wood screw is seated with margin, M4 (2.4 N m) is out of reach of any option studied (`toolhand_r2_torque_study.*`). The pinion and ring are 8 mm wide (pinion tooth 28.7 of 30 MPa at one-motor stall), with a 1.4 mm printed hub and stub carrying the pinion bearing, so the front plate moved up 3.6 mm; gearbox stall is 0.90 of the 0.196 N m limit; twist at stall 0.93 of the coupler design twist. Speed, current and heat use the same 0.85 efficiency. Two of three pinions sharing the seat move: 0.86 of the gearbox limit. Net gear side force on the barrel bearings is zero only for equal sharing; with pinion shares 1 / 0.8 / 0.8 it is 5.7 N, 1 / 1 / 0.5 gives 14 N, one pinion alone 28 N (6704s are rated far above).
 - **Selector wheel torque path (review finding)**: the five 3.8 mm slits cut the wheel into sectors and leave five 3.0 x 1.2 mm sleeve strips, 11.5 mm long, between wheel and first web. Bending in a strip is 51 MPa at motor stall, 21 MPa at a 40 % current limit, 5 MPa at the 0.02 N m the cylinder needs. With a slit centred on the worm only 2.2 of its 6 mm face is engaged (59 MPa at stall, 24 MPa at 40 %). **The selector needs a software current limit of 40 % of stall (0.30 A).** The wheel has no real teeth in the CAD, so the worm engagement across a slit is a hand calculation, not a collision check.
-- **Tooth stress**: spin pinion at one-motor stall 27.7 MPa vs 30 allowable (tightest), ring 15.4, selector wheel 25.8.
+- **Tooth stress**: spin pinion at one-motor stall 28.7 MPa vs 30 allowable (tightest), ring 16.0, selector wheel 25.8.
 - **12 V pin**: all five motors stalled 3.75 A of 5.2; typical screw driving about 0.8 A.
-- **Coupler**: 5 N side load at the tip plus hand weight 0.95 N m (design 9.4); spin stall twist 1.27 of 1.9.
+- **Coupler**: 5 N side load at the tip plus hand weight 0.95 N m (design 9.4); spin stall twist 1.76 of 1.9.
 - **Lightened parts**: spindle tube wall 2.1 mm shear 1.3 MPa; ring-gear web (2 mm) shear 0.7 MPa.
 
 ## Lightening (toolhand_r2_lighten.py)

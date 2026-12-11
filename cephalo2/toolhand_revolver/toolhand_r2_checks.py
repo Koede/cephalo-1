@@ -67,6 +67,7 @@ def mass_props(asm, table):
 
 KG = 0.0980665
 NM = len(C.MOTOR_ANG)
+SPIN = 150                                                        # spin motors: Pololu 12 V HPCB N20 150:1 (pololu.com/product/3042/specs: 220 rpm, 1.8 kg cm, 0.75 A)
 N20 = {30: (1100, 0.39), 100: (330, 1.3), 150: (220, 1.8)}      # ratio -> (no-load rpm, stall kg cm), Pololu 12 V HPCB
 R_WIRE = 12.0 / 0.75                                              # ohm from the 0.75 A stall current at 12 V
 
@@ -132,23 +133,23 @@ def loads(m_g, com):
     res["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] = round(lewis(Ts(30) / (P["gA_z"] * P["g1_m"] / 2 / 1000), P["g1_b"], P["g1_m"], 0.2), 1)
     res["feed: screw thread shear at stall, 2.5 turns of a 2-start 1 mm pitch thread, depth 0.5 (MPa)"] = round(F_stall / (math.pi * 3.5 * 5.0 * 0.5), 2)
     res["feed: gearbox torque at stall / 20 kg mm limit"] = round(Ts(30) / (20e-3 * g), 2)
-    # --- spin: three N20 100:1, z12 -> z42 m0.8
+    # --- spin: three N20 150:1, z12 -> z42 m0.8
     ratio = P["ring_z"] / P["pin_z"]; eta_g = 0.85; eta_pk = 0.95
     pin_r = C.PIN_PD / 2 / 1000; ring_r = C.RING_PD / 2 / 1000
-    T_barrel_stall = NM * Ts(100) * ratio * eta_pk                  # peak (stall) torque with the high efficiency 0.95 (design twist for the coupler)
-    T_stall85 = NM * Ts(100) * ratio * eta_g                         # eta 0.85: used for speed, current and heat so that the three rows agree
-    F_t = Ts(100) / pin_r
-    res["spin: barrel stall torque, %d N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives %.2f)" % (NM, NM * Ts(100) * ratio * eta_g)] = [round(T_barrel_stall, 2), 1.9]
-    res["spin: no-load barrel speed (rpm)"] = round(N20[100][0] / ratio, 1)
+    T_barrel_stall = NM * Ts(SPIN) * ratio * eta_pk                  # peak (stall) torque with the high efficiency 0.95 (design twist for the coupler)
+    T_stall85 = NM * Ts(SPIN) * ratio * eta_g                         # eta 0.85: used for speed, current and heat so that the three rows agree
+    F_t = Ts(SPIN) / pin_r
+    res["spin: barrel stall torque, %d N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives %.2f)" % (NM, NM * Ts(SPIN) * ratio * eta_g)] = [round(T_barrel_stall, 2), 1.9]
+    res["spin: no-load barrel speed (rpm)"] = round(N20[SPIN][0] / ratio, 1)
     for nm, T, rpm in (("drill 0.15 N m", 0.15, 100), ("screw 0.30 N m", 0.30, 60), ("seat 1.00 N m", 1.00, 40)):
-        w = N20[100][0] / ratio * max(0.0, 1 - T / T_stall85)
-        Tm = T / (NM * ratio * eta_g); share = Tm / Ts(100); I = share * 0.75 + 0.065
+        w = N20[SPIN][0] / ratio * max(0.0, 1 - T / T_stall85)
+        Tm = T / (NM * ratio * eta_g); share = Tm / Ts(SPIN); I = share * 0.75 + 0.065
         res["spin %s: speed (rpm, wanted %d), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)" % (nm, rpm)] = [round(w, 1), rpm, bool(w >= rpm), round(share, 2), round(I, 2), round(I ** 2 * R_WIRE, 2), round(I ** 2 / (0.25 * 0.75) ** 2, 1)]
-    res["spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
+    res["spin: pinion z12 m0.8 b8 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
     res["spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)"] = [round(F_t, 1), round(math.hypot(F_t, F_t * math.tan(math.radians(20))) * 5.0 * 4.0 / 9.0 / (math.pi * 3.0 ** 3 / 32), 1)]
-    res["spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)"] = round(Ts(100) * 1000 / 1.2 / 12.0, 1)
+    res["spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)"] = round(Ts(SPIN) * 1000 / 1.2 / 12.0, 1)
     res["spin: gearbox torque at the seat move / 20 kg mm limit, with 3 / 2 / 1 pinions carrying the load"] = [round(1.0 / (n * ratio * eta_g) / (20e-3 * g), 2) for n in (3, 2, 1)]
-    res["spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)"] = round(Ts(100) / (20e-3 * g), 2)
+    res["spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)"] = round(Ts(SPIN) / (20e-3 * g), 2)
     res["printed allowable used (MPa)"] = 30.0
     # --- pull-back: the arm only pushes; two 3 x 1.5 N52 magnets (arm head, cartridge flange, opposite poles) bring the cartridge home
     gap_m = P["arm_gap"] + 0.2                                       # arm face 0.2 + both magnets recessed 0.1
@@ -181,7 +182,7 @@ def loads(m_g, com):
     Mf = 5.0 * (tip_z - zf); Rr = Mf / (zf - zr); Rf = 5.0 + Rr
     res["barrel bearing loads from 5 N at the tip, rear / front (N)"] = [round(Rr, 1), round(Rf, 1)]
     zm = (C.Z_RGEAR[0] + C.Z_RGEAR[1]) / 2
-    for nm, Tq in (("one-motor-stall pinions (all at stall)", Ts(100)), ("1.0 N m seat move", 1.0 / (NM * ratio * eta_g))):
+    for nm, Tq in (("one-motor-stall pinions (all at stall)", Ts(SPIN)), ("1.0 N m seat move", 1.0 / (NM * ratio * eta_g))):
         Ft = Tq / pin_r; Fr = Ft * math.tan(math.radians(20)); fx = fy = 0.0
         for a in C.MOTOR_ANG:                                    # pinion at azimuth a pushes the ring: tangential (CCW) + radial (inward) components
             ar = math.radians(a); tx, ty = -math.sin(ar), math.cos(ar); rx, ry = -math.cos(ar), -math.sin(ar)
@@ -189,7 +190,7 @@ def loads(m_g, com):
         Fn = math.hypot(fx, fy); Rr2 = Fn * (C.Z_FRONT + 2.0 - zm) / (C.Z_FRONT - C.Z_SP0); Rf2 = Fn - Rr2
         res["barrel bearing loads from the gear forces (%d pinions at %s deg), %s: net force (N), rear, front bearing (N)" % (NM, "/".join("%g" % a for a in C.MOTOR_ANG), nm)] = [round(Fn, 1), round(Rr2, 1), round(Rf2, 1)]
     # unequal sharing: the equal case sums to zero by symmetry, so the check that matters is one pinion working harder than the others
-    Ft = Ts(100) / pin_r; Fr = Ft * math.tan(math.radians(20))
+    Ft = Ts(SPIN) / pin_r; Fr = Ft * math.tan(math.radians(20))
     for shares in ((1.0, 0.8, 0.8), (1.0, 1.0, 0.5), (1.0, 0.0, 0.0)):
         fx = fy = 0.0
         for a, sh in zip(C.MOTOR_ANG, shares):

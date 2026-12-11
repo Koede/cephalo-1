@@ -41,8 +41,8 @@
   "deployed arm to cartridge flange (push gap, should be 0.2)": 0.2,
   "screw to column wall": 0.2,
   "ring gear to housing tubes": 0.6,
-  "ring gear to housing_top plate": 0.4,
-  "pinion to housing_top": 0.4,
+  "ring gear to housing_top plate": 1.6,
+  "pinion to housing_top": 0.5,
   "pinion to housing tube": 0.6,
   "feed motor to ring gear": 10.0,
   "feed motor to spin motors": 10.0,
@@ -53,7 +53,7 @@
   "feed motor to worm tower (rear plate)": 0.2,
   "selector motor to spin motors": 10.0,
   "spin motors to rail": 10.0,
-  "deployed tool to housing_top": 7.32,
+  "deployed tool to housing_top": 8.49,
   "xiao to cylinder": 9.08
  },
  "5b worm crest to rear plate (mm)": 0.72,
@@ -64,20 +64,20 @@
   "0.75": 12,
   "1.0": 12
  },
- "mass (g)": 257.2,
+ "mass (g)": 260.4,
  "centre of mass, parked (x, y, z mm)": [
-  -8.7,
+  -8.5,
   0.5,
-  53.4
+  54.5
  ],
  "centre of mass, tool 0 out (x, y, z mm)": [
-  -8.7,
+  -8.5,
   0.5,
-  60.7
+  61.7
  ],
  "tool tip from the hand base (mm)": 149.7,
  "widest reach from the axis (mm)": 52.3,
- "body top (mm, without tools)": 124.8,
+ "body top (mm, without tools)": 128.4,
  "loads": {
   "selector: worm mu 0.050: forward efficiency, backdrive efficiency (0 = self-locks, needs lead angle < atan(mu))": [
    0.71,
@@ -168,53 +168,53 @@
   "feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)": 19.1,
   "feed: screw thread shear at stall, 2.5 turns of a 2-start 1 mm pitch thread, depth 0.5 (MPa)": 0.66,
   "feed: gearbox torque at stall / 20 kg mm limit": 0.19,
-  "spin: barrel stall torque, 3 N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives 1.14)": [
-   1.27,
+  "spin: barrel stall torque, 3 N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives 1.58)": [
+   1.76,
    1.9
   ],
-  "spin: no-load barrel speed (rpm)": 94.3,
+  "spin: no-load barrel speed (rpm)": 62.9,
   "spin drill 0.15 N m: speed (rpm, wanted 100), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
-   81.9,
+   56.9,
    100,
    false,
-   0.13,
-   0.16,
-   0.43,
-   0.8
+   0.1,
+   0.14,
+   0.3,
+   0.5
   ],
   "spin screw 0.30 N m: speed (rpm, wanted 60), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
-   69.4,
+   50.9,
    60,
-   true,
-   0.26,
-   0.26,
-   1.1,
-   2.0
+   false,
+   0.19,
+   0.21,
+   0.69,
+   1.2
   ],
   "spin seat 1.00 N m: speed (rpm, wanted 40), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
-   11.4,
+   23.0,
    40,
    false,
-   0.88,
-   0.72,
-   8.39,
-   14.9
+   0.63,
+   0.54,
+   4.68,
+   8.3
   ],
-  "spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36": [
-   27.7,
-   15.4
+  "spin: pinion z12 m0.8 b8 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36": [
+   28.7,
+   16.0
   ],
   "spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)": [
-   26.6,
-   23.7
+   36.8,
+   32.8
   ],
-  "spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)": 8.9,
+  "spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)": 12.3,
   "spin: gearbox torque at the seat move / 20 kg mm limit, with 3 / 2 / 1 pinions carrying the load": [
    0.57,
    0.86,
    1.71
   ],
-  "spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)": 0.65,
+  "spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)": 0.9,
   "printed allowable used (MPa)": 30.0,
   "pull-back: magnet pair force, face to face / at the 0.4 mm gap of the ready position (N, est.)": [
    3.5,
@@ -229,30 +229,30 @@
    0.55
   ],
   "lightening: spindle tube (wall 2.1 mm, mean r 8.8) shear at spin stall / bending from 5 N at the tip (MPa)": [
-   1.26,
-   0.33
+   1.74,
+   0.29
   ],
-  "lightening: ring gear web (2 mm at r 10.2..13.2) shear at spin stall (MPa)": 0.74,
+  "lightening: ring gear web (2 mm at r 10.2..13.2) shear at spin stall (MPa)": 1.02,
   "barrel ribs: shear / bearing at the R2 spin stall (MPa)": [
-   1.59,
-   3.18
+   2.2,
+   4.4
   ],
-  "hex shank bearing in the cartridge at the R2 spin stall, corner contact arm 1.86 mm (MPa)": 8.9,
+  "hex shank bearing in the cartridge at the R2 spin stall, corner contact arm 1.86 mm (MPa)": 12.33,
   "12 V pin: all 5 N20 stalled (A) / rating 5.2 A": [
    3.75,
    5.2
   ],
   "12 V pin: all spin motors stalled + feed and selector idle (A)": 2.38,
   "12 V pin: typical screw-driving (3 spin motors at 20 % + feed idle, screw self-locks + selector idle) (A)": 0.78,
-  "coupler: moment, arm flat, hand weight (N m)": 0.155,
+  "coupler: moment, arm flat, hand weight (N m)": 0.16,
   "coupler: moment from 5 N side load at the tip (N m)": 0.79,
   "coupler: twist at R2 spin stall (N m) / design twist 1.9": [
-   1.27,
-   0.67
+   1.76,
+   0.93
   ],
   "barrel bearing loads from 5 N at the tip, rear / front (N)": [
-   5.1,
-   10.1
+   4.0,
+   9.0
   ],
   "barrel bearing loads from the gear forces (3 pinions at 0/120/240 deg), one-motor-stall pinions (all at stall): net force (N), rear, front bearing (N)": [
    0.0,
@@ -265,19 +265,19 @@
    0.0
   ],
   "barrel bearing loads, pinion shares (1.0, 0.8, 0.8) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
-   5.7,
-   1.1,
-   4.5
+   7.8,
+   1.9,
+   5.9
   ],
   "barrel bearing loads, pinion shares (1.0, 1.0, 0.5) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
-   14.1,
-   2.8,
-   11.4
+   19.6,
+   4.8,
+   14.8
   ],
   "barrel bearing loads, pinion shares (1.0, 0.0, 0.0) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
-   28.3,
-   5.5,
-   22.7
+   39.1,
+   9.5,
+   29.6
   ],
   "home stop: lower rail 0.3 mm under the flange; magnet pair force at that gap (N, est.) vs the 0.3 N chamber friction": [
    1.2
