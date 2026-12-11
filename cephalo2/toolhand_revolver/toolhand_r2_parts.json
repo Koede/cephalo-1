@@ -1,0 +1,504 @@
+{
+ "params": {
+  "cart_r": 7.5,
+  "cart_L": 24.0,
+  "groove_w": 3.0,
+  "groove_d": 1.5,
+  "neck_r": 5.0,
+  "neck_L": 4.0,
+  "flange_L": 2.0,
+  "hex_af": 6.45,
+  "hex_depth": 16.0,
+  "mag_r": 3.1,
+  "mag_h": 3.0,
+  "n": 5,
+  "pitch": 17.0,
+  "ch_r": 7.8,
+  "ch_wall": 0.8,
+  "rib_w": 2.4,
+  "rib_h": 1.5,
+  "slot_w": 7.0,
+  "ch_L": 61.0,
+  "hub_r": 4.5,
+  "pin_r": 2.0,
+  "web_t": 2.0,
+  "z_cyl0": 20.0,
+  "finger_t": 3.0,
+  "finger_w": 5.0,
+  "finger_tip_r": 5.5,
+  "finger_x1": 12.5,
+  "rail_r": [
+   20.0,
+   22.5
+  ],
+  "rail_gap_y": 3.5,
+  "car_x": [
+   12.5,
+   28.0
+  ],
+  "car_y": 11.0,
+  "car_up": 14.0,
+  "rod_x": 24.0,
+  "rod_y": 8.2,
+  "rod_r": 1.5,
+  "belt_x": 20.5,
+  "belt_t": 1.4,
+  "belt_w": 3.0,
+  "pulley_pd": 10.19,
+  "pulley_z_up": 19.0,
+  "roller_z": 9.6,
+  "post_r": 2.0,
+  "post_R": 25.5,
+  "post_ang": [
+   100.0,
+   180.0,
+   260.0
+  ],
+  "sp_bore": 7.7,
+  "sp_journal": 10.0,
+  "lip_r": 6.3,
+  "brg": [
+   10.0,
+   13.5,
+   4.0
+  ],
+  "spacer_r": 11.5,
+  "plate_t": 3.0,
+  "worm_pd": 8.0,
+  "wheel_z": 15,
+  "wheel_m": 1.0,
+  "wheel_zc": 8.0,
+  "wheel_t": 5.0,
+  "ring_z": 42,
+  "pin_z": 12,
+  "g_m": 0.8,
+  "g_b": 6.0,
+  "n20": {
+   "w": 12.0,
+   "h": 10.0,
+   "L": 25.6,
+   "L_enc": 32.5,
+   "shaft_r": 1.5,
+   "shaft_L": 9.0
+  }
+ },
+ "E": 14.46106374198468,
+ "stroke": 69.0,
+ "z": {
+  "z_cyl0": 20.0,
+  "Z_CYL1": 81.0,
+  "bulkhead": [
+   81.5,
+   84.0
+  ],
+  "z_sp0": 89.0,
+  "z_front": 116.6
+ },
+ "parts": [
+  {
+   "part": "rear_plate",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 15.19,
+   "mass_g": 18.23
+  },
+  {
+   "part": "rail",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 1.16,
+   "mass_g": 1.39
+  },
+  {
+   "part": "bulkhead",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 5.01,
+   "mass_g": 6.02
+  },
+  {
+   "part": "housing",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 9.14,
+   "mass_g": 10.97
+  },
+  {
+   "part": "housing_top",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 11.15,
+   "mass_g": 13.39
+  },
+  {
+   "part": "cap",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.59,
+   "mass_g": 0.71
+  },
+  {
+   "part": "worm",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.58,
+   "mass_g": 0.69
+  },
+  {
+   "part": "pulley",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.46,
+   "mass_g": 0.55
+  },
+  {
+   "part": "roller",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.4,
+   "mass_g": 0.48
+  },
+  {
+   "part": "hw_motor_sel",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.96,
+   "mass_g": 10.5
+  },
+  {
+   "part": "hw_motor_feed",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.13,
+   "mass_g": 9.5
+  },
+  {
+   "part": "hw_belt",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.83,
+   "mass_g": 1.3
+  },
+  {
+   "part": "hw_axle_roller",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.08,
+   "mass_g": 0.65
+  },
+  {
+   "part": "hw_pin_cyl",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.27,
+   "mass_g": 2.14
+  },
+  {
+   "part": "hw_brg_barrel_rear",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 1.03,
+   "mass_g": 5.0
+  },
+  {
+   "part": "hw_brg_barrel_front",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 1.03,
+   "mass_g": 5.0
+  },
+  {
+   "part": "hw_brg_worm",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_brg_pulley",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_motor_spin_0",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.13,
+   "mass_g": 9.5
+  },
+  {
+   "part": "pinion_0",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.55,
+   "mass_g": 0.66
+  },
+  {
+   "part": "hw_brg_pinion_0",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_motor_spin_1",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.13,
+   "mass_g": 9.5
+  },
+  {
+   "part": "pinion_1",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.55,
+   "mass_g": 0.66
+  },
+  {
+   "part": "hw_brg_pinion_1",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_motor_spin_2",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.13,
+   "mass_g": 9.5
+  },
+  {
+   "part": "pinion_2",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.55,
+   "mass_g": 0.66
+  },
+  {
+   "part": "hw_brg_pinion_2",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_motor_spin_3",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 3.13,
+   "mass_g": 9.5
+  },
+  {
+   "part": "pinion_3",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.55,
+   "mass_g": 0.66
+  },
+  {
+   "part": "hw_brg_pinion_3",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.09,
+   "mass_g": 0.5
+  },
+  {
+   "part": "hw_xiao",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 1.47,
+   "mass_g": 3.0
+  },
+  {
+   "part": "hw_driver_0",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.58,
+   "mass_g": 1.6
+  },
+  {
+   "part": "hw_driver_1",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.58,
+   "mass_g": 1.6
+  },
+  {
+   "part": "hw_driver_2",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.58,
+   "mass_g": 1.6
+  },
+  {
+   "part": "hw_rod_0",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.78,
+   "mass_g": 6.09
+  },
+  {
+   "part": "hw_rod_1",
+   "kind": "bought",
+   "material": "carbon",
+   "volume_cm3": 0.64,
+   "mass_g": 0.99
+  },
+  {
+   "part": "hw_post_0",
+   "kind": "bought",
+   "material": "carbon",
+   "volume_cm3": 1.03,
+   "mass_g": 1.6
+  },
+  {
+   "part": "hw_post_1",
+   "kind": "bought",
+   "material": "carbon",
+   "volume_cm3": 1.03,
+   "mass_g": 1.6
+  },
+  {
+   "part": "hw_post_2",
+   "kind": "bought",
+   "material": "carbon",
+   "volume_cm3": 1.03,
+   "mass_g": 1.6
+  },
+  {
+   "part": "cylinder",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 16.1,
+   "mass_g": 19.33
+  },
+  {
+   "part": "carriage",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.65,
+   "mass_g": 4.38
+  },
+  {
+   "part": "spindle",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 10.26,
+   "mass_g": 12.31
+  },
+  {
+   "part": "cartridge0",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.72,
+   "mass_g": 4.46
+  },
+  {
+   "part": "tool0: bit holder + Phillips insert bit",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 22.0
+  },
+  {
+   "part": "cartridge1",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.72,
+   "mass_g": 4.46
+  },
+  {
+   "part": "tool1: 1/4 in square drive + socket (short)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 17.0
+  },
+  {
+   "part": "cartridge2",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.72,
+   "mass_g": 4.46
+  },
+  {
+   "part": "tool2: mini keyless chuck + drill",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 18.0
+  },
+  {
+   "part": "cartridge3",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.72,
+   "mass_g": 4.46
+  },
+  {
+   "part": "tool3: magnet poker with hook / pry tip",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 6.5
+  },
+  {
+   "part": "cartridge4",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 3.72,
+   "mass_g": 4.46
+  },
+  {
+   "part": "tool4: spare insert bit in a magnetic cartridge",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 4.6
+  },
+  {
+   "part": "magnets (spare-bit cartridge 6x3, cylinder home, barrel 0/180, carriage park) (est.)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 1.2
+  },
+  {
+   "part": "hall switches x4 + wiring + zip ties (est.)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 5.0
+  },
+  {
+   "part": "screws and inserts: 4 x M3x8 DIN 7991, M2 / M1.6 (est.)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 5.0
+  }
+ ],
+ "total_mass_g": 287.5,
+ "stl": [
+  "rear_plate.stl",
+  "rail.stl",
+  "bulkhead.stl",
+  "housing.stl",
+  "housing_top.stl",
+  "cap.stl",
+  "worm.stl",
+  "pulley.stl",
+  "roller.stl",
+  "pinion_0.stl",
+  "pinion_1.stl",
+  "pinion_2.stl",
+  "pinion_3.stl",
+  "cylinder.stl",
+  "carriage.stl",
+  "spindle.stl",
+  "cartridge_x5.stl"
+ ]
+}
