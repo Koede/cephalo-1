@@ -20,13 +20,12 @@ def colour(n, sel):
     if n.startswith("cart"):
         return COL["tool_on"] if int(n[4:]) == sel else COL["tool"]
     if n.startswith("hw_motor"): return COL["servo"]
-    if n in ("rail", "carriage"): return COL["feed"]
+    if n in ("rail", "rail_low", "carriage", "feed_base"): return COL["feed"]
     if n == "cylinder": return COL["cyl"]
     if n == "spindle": return COL["barrel"]
-    if n in ("worm", "pulley", "roller") or n.startswith("pinion"): return COL["gear"]
-    if n.startswith(("hw_brg", "hw_rod", "hw_axle", "hw_pin")): return COL["steel"]
+    if n in ("worm", "feed_screw", "feed_gear_b") or n.startswith(("pinion", "feed_idler")): return COL["gear"]
+    if n.startswith(("hw_brg", "hw_pin")): return COL["steel"]
     if n.startswith(("hw_post", "hw_xiao", "hw_driver")): return COL["belt"]
-    if n == "hw_belt": return COL["belt"]
     if n.startswith("coupler"): return COL["coupler"]
     return COL["frame"]
 
@@ -72,15 +71,15 @@ def parts_at(**kw):
 if __name__ == "__main__":
     park = parts_at()
     shot(park, -1, [260, -260, 200], [-3, 0, 72], "toolhand_r2_1.png",
-         "R2 parked: five tools in the cylinder, barrel empty; N20 gearmotors (blue) on the coupler rev B.7 hand base")
+         "R2-lite parked: five tools in the cylinder, barrel empty (N20 gearmotors blue)")
     out = parts_at(sel=2, s=C.STROKE)
     shot(out, 2, [-280, 240, 230], [-3, 0, 85], "toolhand_r2_2.png",
-         "R2 chuck fed into the barrel (red); belt carriage at the top of its 69 mm stroke")
+         "R2-lite chuck fed into the barrel (red) by the lead-screw arm (69 mm stroke)")
     half = C.box(-200, 200, -200, 0.0, -100, 400)                                     # keep y < 0: section on the tool axis
     mid = parts_at(sel=0, s=35.0)
     shot(mid, 0, [30, 260, 120], [-3, 0, 80], "toolhand_r2_3.png",
-         "Section on the tool axis, cartridge half way: finger in its neck, bulkhead, barrel on two 6704 bearings", cut=half)
+         "Section on the tool axis, cartridge half way: screw, nut and arm inside the cylinder, bulkhead, barrel on two 6704 bearings", cut=half)
     zcut = C.box(-200, 200, -200, 200, -100, 90.0)
-    low = {n: m for n, m in parts_at(phi=36.0).items() if n not in ("cylinder", "bulkhead", "housing", "housing_top", "cap")}
-    shot(low, -1, [120, -120, 150], [-5, 0, 30], "toolhand_r2_4.png",
-         "Rear plate level: selector N20 + printed worm under the cylinder, belt roller, XIAO and drivers (cylinder hidden)", cut=zcut)
+    low = {n: m for n, m in parts_at(phi=36.0).items() if n not in ("cylinder", "bulkhead", "housing", "housing_top", "cap", "spindle", "rail", "rail_low") and not n.startswith(("cart", "hw_post", "pinion", "hw_motor_spin", "hw_brg_pinion", "hw_brg_barrel"))}
+    shot(low, -1, [-150, 170, 150], [-14, 4, 12], "toolhand_r2_4.png",
+         "Rear plate level: selector N20 + worm, feed gear train and feed N20, XIAO and drivers (cylinder hidden)", cut=zcut)
