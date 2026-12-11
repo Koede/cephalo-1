@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>R2 revolver tool hand (all N20)</title>
+<meta name="claude:search" content="A rotatable 3D model of the shrunk all-N20 robot tool hand: five tools in a revolver cylinder, one fed into a spinning barrel. Play the illustrative tool change, hide part groups, cut a section on the tool axis, and open the design plots of drive loads, margins, mass and clearances. Looks like a dark CAD viewer.">
+<style>
+html,body{margin:0;height:100%;background:#15171b;color:#e6e6e6;font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0}
+.pane{position:fixed;background:rgba(20,22,26,.9);border:1px solid #333;border-radius:10px;padding:10px 12px;box-sizing:border-box}
+#ui{left:10px;top:10px;width:320px;max-width:calc(100vw - 20px);max-height:calc(100vh - 76px);overflow:auto}
+#hud{right:10px;top:10px;width:290px}
+#bar{left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center}
+#bar input{flex:1}
+h1{font-size:15px;margin:0 0 6px}
+button{background:#2a2e35;color:#eee;border:1px solid #444;border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer}
+button.on{background:#d2542d;border-color:#d2542d}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#phase{font-size:14px;color:#f0c27a;font-weight:600;margin-bottom:6px;min-height:2.8em}
+table{width:100%;border-collapse:collapse}
+td{padding:2px 0}td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.meter{height:5px;background:#2a2e35;border-radius:3px;margin:1px 0 4px}.meter i{display:block;height:100%;border-radius:3px;background:#39a0e0}
+.note{color:#999;margin:8px 0 0;font-size:12px}
+.lbl{color:#aaa;font-size:12px}
+@media (max-width:760px){#hud{top:auto;bottom:58px;right:10px;left:10px;width:auto;max-height:36vh;overflow:auto;padding:6px 10px}#ui{width:auto;right:10px;max-height:40vh;overflow:auto;padding:6px 10px}#bar{padding:6px}.collapsed #tab{display:none}}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="pl" style="display:none;position:fixed;inset:0;background:rgba(15,16,19,.96);z-index:5;overflow:auto;padding:10px"><button id="plx" style="position:fixed;right:14px;top:10px">close</button><img src="plots.png" alt="R2 drive loads, margins, mass and clearances" style="width:100%;max-width:1500px;display:block;margin:30px auto 0;background:#fff;border-radius:8px"></div>
+<div id="ui" class="pane"><h1><button id="uit" style="float:right;padding:1px 8px">–</button>R2 tool hand (N20 gearmotors): tool change</h1><div id="uib">
+<div class="lbl">Jump to</div>
+<div class="row" id="jumps"></div>
+<div class="lbl" style="margin-top:10px">Show</div>
+<div class="row">
+ <button data-g="housing" class="on g">barrel housing</button><button data-g="frame" class="on g">plate, posts, rail</button><button data-g="servos" class="on g">N20 motors + electronics</button>
+ <button data-g="feed" class="on g">feed (belt carriage)</button><button data-g="cylinder" class="on g">cylinder</button><button data-g="barrel" class="on g">barrel + gears</button>
+ <button data-g="tools" class="on g">tools</button><button data-g="coupler" class="on g">coupler</button>
+</div>
+<div class="row"><button id="cut">section on the tool axis</button><button id="cam">camera: whole hand</button><button id="plt">design plots</button></div>
+<p class="note">Real CAD solids from toolhand_r2_cad.py, posed by the same kinematics as the collision sweeps (all checked: no overlaps; tightest gap 0.2 mm, belt at park). The timing is illustrative, not a dynamic sim.
+A 30:1 N20 turns a printed worm (15:1) under the cylinder; a 100:1 N20 drives a GT2 belt to the carriage that pushes the cartridge 69 mm into the barrel; four 100:1 N20 pinions turn the barrel through a printed ring gear (3.5:1).</p>
+</div></div>
+<div id="hud" class="pane"><div id="phase" style="cursor:pointer">…</div><table id="tab"></table></div>
+<div id="bar" class="pane"><button id="play">❚❚</button><button id="spd">0.5×</button><input id="t" type="range" min="0" max="1000" value="0"><span id="tt" style="width:56px;text-align:right">0.00 s</span></div>
+<script src="sim_data.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const D = window.SIM, cv = document.getElementById('c');
+const R = new THREE.WebGLRenderer({canvas:cv, antialias:true}); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.localClippingEnabled = true;
+const S = new THREE.Scene(); S.background = new THREE.Color('#15171b');
+const cam = new THREE.PerspectiveCamera(32, 1, 1, 8000);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true;
+S.add(new THREE.HemisphereLight(0xffffff, 0x303038, 1.15));
+const d1 = new THREE.DirectionalLight(0xffffff, 1.7); d1.position.set(220, 300, 180); S.add(d1);
+const d2 = new THREE.DirectionalLight(0xbcd0ff, 0.6); d2.position.set(-200, -60, -160); S.add(d2);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; S.add(root);      // tool axis (CAD z) -> screen up
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0); let clipOn = false;  // world z = -CAD y: keeps CAD y < 0
+const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+const F = b64(D.frames, Float32Array), NP = D.names.length;
+const objs = [], groups = {};
+D.parts.forEach((p, i) => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(b64(p.v, Float32Array), 3)); g.setIndex(new THREE.BufferAttribute(b64(p.t, Uint32Array), 1));
+  g.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({color:p.c, metalness:p.metal ? 0.6 : 0.1, roughness:p.metal ? 0.35 : 0.65, side:THREE.DoubleSide, clippingPlanes:[]});
+  const o = new THREE.Mesh(g, m); o.matrixAutoUpdate = false; o.userData.name = p.n; root.add(o); objs.push(o); (groups[p.g] ||= []).push(o);
+});
+const mat = new THREE.Matrix4();
+function pose(f) {
+  for (let j = 0; j < NP; j++) {
+    const k = (f * NP + j) * 12;
+    mat.set(F[k], F[k + 1], F[k + 2], F[k + 3], F[k + 4], F[k + 5], F[k + 6], F[k + 7], F[k + 8], F[k + 9], F[k + 10], F[k + 11], 0, 0, 0, 1);
+    objs[j].matrix.copy(mat); objs[j].matrixWorldNeedsUpdate = true;
+  }
+}
+const tab = document.getElementById('tab'), ph = document.getElementById('phase');
+const col = v => v > 0.8 ? '#e04b39' : v > 0.45 ? '#e0a33a' : '#39a0e0';
+function meter(v) { return `<div class="meter"><i style="width:${Math.min(100, 100 * v)}%;background:${col(v)}"></i></div>`; }
+const toolMesh = objs.filter(o => /^(tool|cart)\d$/.test(o.userData.name));
+function hud(f) {
+  const h = D.hud[f]; ph.textContent = h.ph;
+  for (const o of toolMesh) o.material.emissive.set(+o.userData.name.slice(-1) === h.k ? 0x8a1a08 : 0x000000);
+  tab.innerHTML =
+    `<tr><td>cylinder turn</td><td>${h.cyl.toFixed(0)}°</td></tr>` +
+    `<tr><td>feed stroke</td><td>${h.s.toFixed(1)} / ${D.meta.stroke} mm</td></tr><tr><td colspan=2>${meter(h.s / D.meta.stroke).replace(col(h.s / D.meta.stroke), '#2f9a63')}</td></tr>` +
+    `<tr><td>barrel</td><td>${h.spin.toFixed(0)}°, ${h.rpm.toFixed(0)} rpm</td></tr>` +
+    `<tr><td colspan=2 class="lbl" style="padding-top:6px">As built: ${D.meta.mass} g, tool tip ${D.meta.tip} mm, widest reach ${D.meta.reach} mm, body top ${D.meta.top} mm</td></tr>`;
+}
+const narrow = innerWidth < 760, uib = document.getElementById('uib'), hudEl = document.getElementById('hud');
+const setUi = open => { uib.style.display = open ? '' : 'none'; document.getElementById('uit').textContent = open ? '–' : '+'; };
+setUi(!narrow); if (narrow) hudEl.classList.add('collapsed');
+document.getElementById('uit').onclick = () => setUi(uib.style.display === 'none');
+ph.onclick = () => hudEl.classList.toggle('collapsed');
+const J = document.getElementById('jumps');
+for (const [n, t] of D.marks) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { T = t + 0.005; }; J.appendChild(b); }
+document.querySelectorAll('button.g').forEach(b => b.onclick = () => { b.classList.toggle('on'); for (const o of groups[b.dataset.g] || []) o.visible = b.classList.contains('on'); });
+document.getElementById('plt').onclick = () => { document.getElementById('pl').style.display = 'block'; };
+document.getElementById('plx').onclick = () => { document.getElementById('pl').style.display = 'none'; };
+document.getElementById('cut').onclick = e => { clipOn = !clipOn; e.target.classList.toggle('on', clipOn); for (const o of objs) { o.material.clippingPlanes = clipOn ? [clip] : []; o.material.needsUpdate = true; } view(); };
+let close = false;
+function fit(hw, hh, cy, dir) {
+  const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+  const d = 1.12 * Math.max(hh / t, hw / (t * cam.aspect)) + hw;
+  ctl.target.set(0, cy, 0); cam.position.copy(dir).multiplyScalar(d).add(ctl.target); cam.updateProjectionMatrix();
+}
+const view = () => {
+  const dir = clipOn ? new THREE.Vector3(-0.2, 0.15, -1).normalize() : new THREE.Vector3(-0.66, 0.3, -0.69).normalize();   // world -z = CAD +y: the cut face
+  close ? fit(40, 50, 105, dir) : fit(60, 85, 75, dir);
+};
+document.getElementById('cam').onclick = e => { close = !close; e.target.textContent = close ? 'camera: barrel close-up' : 'camera: whole hand'; view(); };
+let T = 0, playing = true, spd = 0.5, last = performance.now();
+const tin = document.getElementById('t'), tt = document.getElementById('tt'), TEND = D.nf / D.fps;
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? '❚❚' : '▶'; };
+const SP = [1, 0.5, 0.25, 0.1];
+document.getElementById('spd').onclick = e => { spd = SP[(SP.indexOf(spd) + 1) % SP.length]; e.target.textContent = spd + '×'; };
+tin.oninput = () => { T = tin.value / 1000 * TEND; };
+function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', () => { size(); view(); }); size(); view();
+let lastF = -1;
+(function loop(now) {
+  const dt = Math.min(Math.max((now - last) / 1000, 0), 0.1); last = now;
+  if (playing) T += dt * spd;
+  T = ((T % TEND) + TEND) % TEND;
+  const f = Math.max(0, Math.min(D.nf - 1, Math.floor(T * D.fps)));
+  if (f !== lastF) { pose(f); hud(f); lastF = f; }
+  if (playing || document.activeElement !== tin) tin.value = Math.round(T / TEND * 1000);
+  tt.textContent = T.toFixed(2) + ' s';
+  ctl.update(); R.render(S, cam); requestAnimationFrame(loop);
+})(performance.now());
+</script>
+</body></html>
