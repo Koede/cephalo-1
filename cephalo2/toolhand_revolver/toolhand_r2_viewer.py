@@ -134,19 +134,18 @@ def pose(name, x):
 def plots(chk, path):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    L = chk["loads"]; fig, ax = plt.subplots(2, 2, figsize=(15, 10.5), dpi=110)
+    L = chk["loads"]; Lk = lambda p: [x for k_, x in L.items() if k_.startswith(p)][0]; fig, ax = plt.subplots(2, 2, figsize=(15, 10.5), dpi=110)
     # 1: spin torque-speed
-    Ts_ = L["spin: barrel stall torque, 3 N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives 1.14)"][0]
-    a = ax[0, 0]; T = np.linspace(0, Ts_, 50); a.plot(T, 94.3 * (1 - T / Ts_), color="#1d6fb8", lw=2.2, label="3 x N20 100:1 at 12 V (stall %.2f N m at 0.95 efficiency)" % Ts_)
+    Ts_ = Lk("spin: barrel stall torque")[0]
+    W0 = Lk("spin: no-load barrel speed"); a = ax[0, 0]; T = np.linspace(0, Ts_, 50); a.plot(T, W0 * (1 - T / Ts_), color="#1d6fb8", lw=2.2, label="3 x N20 150:1 at 12 V (stall %.2f N m at 0.95 efficiency)" % Ts_)
     for nm, Tq, rpm, c in (("drill", 0.15, 100, "#2f9a63"), ("screw", 0.30, 60, "#e0a33a"), ("seat", 1.00, 40, "#d2542d")):
-        a.plot([Tq], [rpm], "o", color=c, ms=9); a.annotate("%s: wanted %d rpm at %.2f N m (line gives %.0f)" % (nm, rpm, Tq, 94.3 * (1 - Tq / Ts_)), (Tq, rpm), (8, -14), textcoords="offset points", fontsize=9)
+        a.plot([Tq], [rpm], "o", color=c, ms=9); a.annotate("%s: wanted %d rpm at %.2f N m (line gives %.0f)" % (nm, rpm, Tq, W0 * (1 - Tq / Ts_)), (Tq, rpm), (8, -14), textcoords="offset points", fontsize=9)
     a.axvline(1.9, color="#888", ls="--"); a.text(1.88, 5, "coupler design twist 1.9 N m", rotation=90, ha="right", fontsize=9, color="#555")
     a.set(xlabel="barrel torque (N m)", ylabel="barrel speed (rpm)", title="Spin: torque-speed line and working points", xlim=(0, 2.0), ylim=(0, 105)); a.legend(loc="lower left", fontsize=9); a.grid(alpha=.3)
     # 2: margins (load / allowable), lower is better
     a = ax[0, 1]
-    Lk = lambda p: [x for k_, x in L.items() if k_.startswith(p)][0]
     rows = [("selector wheel tooth, motor stall (30 MPa)", L["selector: wheel tooth stress at motor stall, z15 m1 b5, Y 0.222 (MPa)"] / 30.0),
-            ("spin pinion tooth, one motor stall (30 MPa)", L["spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"][0] / 30.0),
+            ("spin pinion tooth, one motor stall (30 MPa)", Lk("spin: pinion z12 m0.8 b")[0] / 30.0),
             ("feed arm root bending at the 15 N current limit (30 MPa)", L["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"][1] / 30.0),
             ("feed arm root bending at motor stall (needs the limit)", L["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"][2] / 30.0),
             ("feed gear tooth z10, motor stall (30 MPa)", L["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] / 30.0),
