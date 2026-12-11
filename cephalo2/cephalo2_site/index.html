@@ -80,7 +80,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
 "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from 'three'; window.THREE_RC = THREE;
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 window.C2GLB = window.C2GLB || {};
@@ -93,11 +93,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg') || '#e9edf1');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => scene.background.set(css('--bg')));
-const cam = new THREE.PerspectiveCamera(38, 1, 0.01, 50);
-const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; window.C2VIEW = {cam, controls};
+const cam = new THREE.PerspectiveCamera(38, 1, 0.003, 30);      // near 3 mm: zooming onto a finger no longer slices it open
+const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.minDistance = 0.03; window.C2VIEW = {cam, controls, renderer, scene};
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b2a8, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(1.2, 2.5, 1.0); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left:-1, right:1, top:1, bottom:-1, near:0.1, far:6}); scene.add(sun);
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left:-1, right:1, top:1, bottom:-1, near:0.1, far:6}); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.0015; scene.add(sun);
 const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-1.5, 0.8, -1); scene.add(fill);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({opacity:0.18}));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -113,6 +113,15 @@ async function parseKey(key){
 const groups = {};
 function tag(root, gname){
   root.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; o.material.side = THREE.DoubleSide;
+    // parts that sit flush on another part (pads, inserts, pins, roots on the hub) share faces with it; a depth offset makes the
+    // seated part win every pixel instead of flickering patches (z-fighting). Small parts win over the big part they sit on.
+    const nm = (o.name || o.parent.name || '').toLowerCase(), col = nm.split('|')[1] || '';
+    let u = 0;
+    if (/^(tpu|brass|steel|alu|bell|band|root|lift)$/.test(col) || /^root\|/.test(nm)) u = 6;
+    else if (/^slider\|/.test(nm)) u = 5;
+    else { o.geometry.computeBoundingBox(); const d = o.geometry.boundingBox.getSize(new THREE.Vector3()).length() * (o.parent.scale ? o.parent.scale.x : 1);
+      u = Math.max(0, Math.min(4, Math.round(2 * Math.log10(0.5 / Math.max(d, 1e-4))))); }
+    if (u){ o.material = o.material.clone(); o.material.polygonOffset = true; o.material.polygonOffsetFactor = 0; o.material.polygonOffsetUnits = -u; }
     const g = gname || ((o.name || o.parent.name || '').split('|')[0] || 'body').replace(/_/g, ' ');
     o.userData.group = g; (groups[g] = groups[g] || []).push(o);
     if (g === 'turret shell' && !o.material.transparent) o.userData.shell = true; } });
