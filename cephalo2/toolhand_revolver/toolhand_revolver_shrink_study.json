@@ -1,0 +1,1020 @@
+{
+ "question": "How do we shrink the revolver tool hand with printed custom parts and small stock motors?",
+ "recommended": "R3",
+ "requirements": {
+  "spin_work_points": [
+   {
+    "name": "drill 2 mm",
+    "Nm": 0.15,
+    "rpm": 100
+   },
+   {
+    "name": "drive a screw",
+    "Nm": 0.3,
+    "rpm": 60
+   },
+   {
+    "name": "seat the screw",
+    "Nm": 1.0,
+    "rpm": 40
+   }
+  ],
+  "seat_torque_Nm": 1.0,
+  "torque_margin": 1.25,
+  "push_N": 8.0,
+  "pull_N": 15.0,
+  "pin_current_A": 5.2,
+  "mass_cap_g": 350,
+  "mass_target_g": 335,
+  "change_target_s": 1.0,
+  "coupler_twist_Nm": 1.9,
+  "arm_continuous_Nm": 1.0
+ },
+ "spin": {
+  "ST3215": {
+   "label": "ST3215-HS 1:1 (R0, R1, R3)",
+   "stall_Nm": 1.96,
+   "rpm0": 106.0,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 97.9
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 89.8
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 51.9
+    }
+   ],
+   "continuous_Nm": 0.65,
+   "n": 1,
+   "current_stall_A": 2.4
+  },
+  "N20x2_150_5": {
+   "label": "2x N20 150:1 + 5:1 ring",
+   "stall_Nm": 1.50041745,
+   "rpm0": 44.0,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 39.6,
+     "gearbox_frac_of_stall": 0.1,
+     "gearbox_frac_of_limit": 0.09
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 35.2,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.18
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 14.7,
+     "gearbox_frac_of_stall": 0.67,
+     "gearbox_frac_of_limit": 0.6
+    }
+   ],
+   "n": 2,
+   "ratio": 150,
+   "stage": 5.0,
+   "continuous_Nm": 0.3751043625,
+   "gearbox_stall_over_limit": 0.8996926605504587,
+   "current_stall_A": 1.5
+  },
+  "N20x4_100_3.5": {
+   "label": "4x N20 100:1 + 3.5:1 ring (R2)",
+   "stall_Nm": 1.5170887549999998,
+   "rpm0": 94.28571428571429,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 85.0,
+     "gearbox_frac_of_stall": 0.1,
+     "gearbox_frac_of_limit": 0.06
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 75.6,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.13
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 32.1,
+     "gearbox_frac_of_stall": 0.66,
+     "gearbox_frac_of_limit": 0.43
+    }
+   ],
+   "n": 4,
+   "ratio": 100,
+   "stage": 3.5,
+   "continuous_Nm": 0.37927218874999996,
+   "gearbox_stall_over_limit": 0.6497780326197757,
+   "current_stall_A": 3.0,
+   "torque_margin": 1.5170887549999998
+  },
+  "N20x2_100_3.5": {
+   "label": "2x N20 100:1 + 3.5:1 ring",
+   "stall_Nm": 0.7585443774999999,
+   "rpm0": 94.28571428571429,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 75.6,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.13
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 57.0,
+     "gearbox_frac_of_stall": 0.4,
+     "gearbox_frac_of_limit": 0.26
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 0.0,
+     "gearbox_frac_of_stall": 1.32,
+     "gearbox_frac_of_limit": 0.86
+    }
+   ],
+   "n": 2,
+   "ratio": 100,
+   "stage": 3.5,
+   "continuous_Nm": 0.18963609437499998,
+   "gearbox_stall_over_limit": 0.6497780326197757,
+   "current_stall_A": 1.5
+  }
+ },
+ "decisions": [
+  {
+   "decision": "Cylinder selector",
+   "options": [
+    {
+     "key": "S0",
+     "name": "STS3032 direct (as built)",
+     "height_mm": 28.5,
+     "mass_g": 20.0,
+     "stall_Nm": 0.44,
+     "turn_144_s": 0.31,
+     "holds_unpowered": "no (servo holds)",
+     "verdict": "Works; 28.5 mm of the stack"
+    },
+    {
+     "key": "S1",
+     "name": "N20 30:1 + printed 1-start worm, wheel z15 (15:1)",
+     "height_mm": 6.0,
+     "mass_g": 14.5,
+     "stall_Nm": 0.218,
+     "turn_144_s": 0.49,
+     "holds_unpowered": "yes (efficiency ~0.38 < 0.5 self-locks)",
+     "verdict": "Recommended: -22 mm of height, needs a home sensor"
+    },
+    {
+     "key": "S2",
+     "name": "N20 + printed 5-slot Geneva",
+     "height_mm": 8.0,
+     "mass_g": 13.5,
+     "stall_Nm": null,
+     "turn_144_s": 0.85,
+     "holds_unpowered": "yes (the wheel locks)",
+     "verdict": "Positive indexing, but one direction only: up to 4 steps (288 deg) for a change"
+    }
+   ]
+  },
+  {
+   "decision": "Feed (cartridge push, 8 N work push, 15 N pull)",
+   "options": [
+    {
+     "key": "F0",
+     "name": "STS3032 + z30/z15 gears + 30T pulley (as built)",
+     "mass_g": 30.9,
+     "stall_N": 92.1,
+     "v_mm_s": 222,
+     "hold_8N": "1.04x rated torque: hot",
+     "verdict": "Works; servo and pulley set the top of the body"
+    },
+    {
+     "key": "F1",
+     "name": "N20 100:1 + 16T GT2 on the shaft, printed latch",
+     "mass_g": 13.5,
+     "stall_N": 25.0,
+     "v_mm_s": 176,
+     "hold_8N": "32% of stall: use the latch for the work push",
+     "verdict": "Recommended: the motor lies beside the barrel, no gears"
+    },
+    {
+     "key": "F2",
+     "name": "N20 + printed 2 mm lead screw",
+     "mass_g": 13.5,
+     "stall_N": null,
+     "v_mm_s": 31.2,
+     "hold_8N": "self-locking",
+     "verdict": "Killed: 2.2 s per stroke, target change time is 1 s"
+    }
+   ]
+  }
+ ],
+ "shared_checks": {
+  "worm lead angle (deg) / printed efficiency at mu 0.2 / self-locking if < 0.5": [
+   7.1,
+   0.37,
+   true
+  ],
+  "cylinder turn load est. (N m) vs worm stall output (N m)": [
+   0.02,
+   0.215
+  ],
+  "worm tooth stress at motor stall, wheel z15 m1 b5 (MPa, est.)": 25.8,
+  "R2 ring-gear tooth stress at one N20 stall, pinion z12 m0.8 b8 (MPa)": 20.7,
+  "R1/R3 z18 m1.5 b14 gear tooth stress at ST3215-HS stall 1.96 N m (MPa); z16 b10 would give 48": 28.8,
+  "printed allowable used (MPa)": 30.0,
+  "N20 gearbox limit (N m) / 150:1 stall (N m) / 210:1 stall (N m)": [
+   0.196,
+   0.177,
+   0.245
+  ],
+  "ratios 210:1 and up stall above the gearbox limit": "so the study uses 150:1 and lower",
+  "feed belt force: 8 N push + moving mass (N)": 8.5,
+  "12 V pin rating (A)": 5.2,
+  "twist at the coupler in the seat move (N m)": "unchanged: 1.0 N m seat torque is reacted by the hand, same as rev 1 (1.02 of 1.9)"
+ },
+ "short_tools": {
+  "prot_mm": [
+   34.0,
+   30.0,
+   34.0,
+   30.0,
+   22.0
+  ],
+  "long_prot_mm": [
+   55.0,
+   38.0,
+   55.0,
+   40.0,
+   22.0
+  ],
+  "chamber_L": [
+   61.0,
+   82.0
+  ],
+  "stroke_mm": [
+   69.0,
+   90.0
+  ]
+ },
+ "options": [
+  {
+   "key": "R0",
+   "name": "Revolver as built (rev 1)",
+   "short": "As built",
+   "principle": "Five chambers, a STS3032 turns the cylinder, a belt carriage driven by a second STS3032 pushes the cartridge 90 mm, an ST3215-HS spins the barrel 1:1.",
+   "mass_g": 346.7,
+   "mass_groups": {
+    "printed": 106.40000000000002,
+    "servo / motor": 108.0,
+    "electronics": 6.0,
+    "hardware": 46.3,
+    "tools": 80.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     12.8,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     21.0,
+     77.0
+    ],
+    [
+     "printed",
+     "C-rail",
+     3.1,
+     77.0
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     119.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     14.0,
+     96.0
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     155.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     141.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     7.2,
+     136.0
+    ],
+    [
+     "printed",
+     "feed gears z30/z15",
+     4.9,
+     134.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     4.4,
+     81.0
+    ],
+    [
+     "printed",
+     "-",
+     0.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     77.0
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     158.0
+    ],
+    [
+     "servo / motor",
+     "selector servo STS3032",
+     20.0,
+     18.0
+    ],
+    [
+     "servo / motor",
+     "feed servo STS3032",
+     20.0,
+     188.0
+    ],
+    [
+     "electronics",
+     "6 V buck + wiring",
+     6.0,
+     20.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     134.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     12.1,
+     63.0
+    ],
+    [
+     "hardware",
+     "guide rods",
+     7.5,
+     63.0
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     6.9,
+     77.0
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.8,
+     63.0
+    ],
+    [
+     "tools",
+     "five tools",
+     80.0,
+     107.0
+    ]
+   ],
+   "tool_tip_z": 205.0,
+   "env_len": 202.0,
+   "env_r": 53.6,
+   "stroke": 90.0,
+   "chamber_L": 82.0,
+   "com_z": 105.07,
+   "moment_Nm": 0.36,
+   "change_s": [
+    1.374,
+    1.374
+   ],
+   "park_to_tool_s": 0.84,
+   "feed_s": 0.53,
+   "turn_s": 0.31,
+   "pin_stall_A": 3.73,
+   "motors": [
+    "ST3215-HS spin (1:1 gears)",
+    "STS3032 selector",
+    "STS3032 feed (2:1 gears, belt)"
+   ],
+   "kill": [],
+   "risk": "3.5 mm of mass margin; body 202 mm, 54 mm reach.",
+   "pros": [
+    "Built, sim-checked, 0 collisions",
+    "All servos on one bus, position feedback"
+   ],
+   "cons": [
+    "202 mm long: the feed servo and pulley sit above the barrel",
+    "54 mm reach (spin servo)",
+    "347 g, 3 g under the cap"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R1",
+   "name": "Tuck: same servos, short tools",
+   "short": "Tuck",
+   "principle": "Keep the three servos and the belt. Shorten the tools (the cartridge holds the bit directly), move the feed servo down beside the barrel, shrink the spin gear to z18 and put the servo beside the barrel, shaft up.",
+   "mass_g": 316.61,
+   "mass_groups": {
+    "printed": 96.70707317073172,
+    "servo / motor": 108.0,
+    "electronics": 6.0,
+    "hardware": 41.900000000000006,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     12.8,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     15.621951219512194,
+     66.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     66.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     98.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.439024390243903,
+     85.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     134.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     120.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     6.9,
+     142.0
+    ],
+    [
+     "printed",
+     "feed gears z30/z15",
+     4.9,
+     113.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     70.5
+    ],
+    [
+     "printed",
+     "-",
+     0.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     66.5
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     117.5
+    ],
+    [
+     "servo / motor",
+     "selector servo STS3032",
+     20.0,
+     18.0
+    ],
+    [
+     "servo / motor",
+     "feed servo STS3032",
+     20.0,
+     119.0
+    ],
+    [
+     "electronics",
+     "6 V buck + wiring",
+     6.0,
+     20.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     113.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     12.1,
+     52.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     52.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     66.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     52.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     96.5
+    ]
+   ],
+   "tool_tip_z": 163.0,
+   "env_len": 149.0,
+   "env_r": 51.26,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 86.09,
+   "moment_Nm": 0.27,
+   "change_s": [
+    1.1514244833068366,
+    1.1514244833068366
+   ],
+   "park_to_tool_s": 0.73,
+   "feed_s": 0.42,
+   "turn_s": 0.31,
+   "pin_stall_A": 3.73,
+   "motors": [
+    "ST3215-HS spin (z18 gears)",
+    "STS3032 selector",
+    "STS3032 feed (2:1 gears, belt)"
+   ],
+   "kill": [],
+   "risk": "Shorter tools: bits must reach (est. 34 mm out of the cartridge). The z18 gear stress limit keeps the reach at 51 mm.",
+   "pros": [
+    "No new electronics: same bus and servos",
+    "Shorter by 42 mm from tools alone",
+    "Smallest redesign: CAD edits only"
+   ],
+   "cons": [
+    "Still three servos: selector servo is 28 mm of the stack",
+    "Reach only 51 mm: the ST3215-HS box sets it, and the gear stress stops a tighter tuck",
+    "Tools are shorter (shorter reach for deep screws)"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R2",
+   "name": "Micro-motors everywhere (printed worm and ring gear)",
+   "short": "All N20",
+   "principle": "Six Pololu N20 gearmotors. A printed worm and wheel turn the cylinder, a 16T GT2 pulley sits right on the feed motor, four motors turn a printed ring gear on the barrel. Short tools.",
+   "mass_g": 259.85,
+   "mass_groups": {
+    "printed": 92.0509756097561,
+    "servo / motor": 59.0,
+    "electronics": 10.0,
+    "hardware": 34.8,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     10.0,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     18.621951219512194,
+     44.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     44.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     76.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.182926829268293,
+     63.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     112.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     98.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     5.2,
+     110.0
+    ],
+    [
+     "printed",
+     "latch + pulley seat",
+     1.0,
+     91.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     48.5
+    ],
+    [
+     "printed",
+     "worm",
+     1.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     44.5
+    ],
+    [
+     "servo / motor",
+     "4x N20 100:1 (spin)",
+     38.0,
+     92.0
+    ],
+    [
+     "servo / motor",
+     "selector N20 30:1 + enc",
+     10.5,
+     6.5
+    ],
+    [
+     "servo / motor",
+     "feed N20 100:1 + enc",
+     10.5,
+     97.0
+    ],
+    [
+     "electronics",
+     "XIAO RP2040, 4 drivers, hall + AS5600, wiring",
+     10.0,
+     88.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     91.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     5.0,
+     41.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     41.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     44.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     41.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     74.5
+    ]
+   ],
+   "tool_tip_z": 141.0,
+   "env_len": 116.0,
+   "env_r": 40.96,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 66.2,
+   "moment_Nm": 0.17,
+   "change_s": [
+    1.6672199643493761,
+    1.6672199643493761
+   ],
+   "park_to_tool_s": 1.08,
+   "feed_s": 0.59,
+   "turn_s": 0.49,
+   "pin_stall_A": 4.5,
+   "motors": [
+    "4x N20 100:1 spin (3.5:1 printed ring gear)",
+    "N20 30:1 selector (printed worm)",
+    "N20 100:1 feed (16T GT2 on the shaft)",
+    "XIAO RP2040 + 4 drivers + hall + AS5600"
+   ],
+   "kill": [],
+   "risk": "Six motors and a custom controller board: the whole hand moves from servo bus to PWM control. Seat torque runs the spin gearboxes at 66% of stall.",
+   "pros": [
+    "Shortest and slimmest: 41 mm reach",
+    "Lightest wiring-free motion train, all printed gears",
+    "Worm self-locks the cylinder"
+   ],
+   "cons": [
+    "Spin: 4 motors, seat torque at 66% of gearbox stall (short bursts only)",
+    "Needs barrel angle sensing (AS5600) and a motor-control board",
+    "Printed worm and ring gear accuracy; backlash reaches the cartridge entry (needs the front pin to locate)"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R3",
+   "name": "Hybrid: keep the ST3215-HS for spin, N20 for the rest",
+   "short": "Hybrid",
+   "principle": "N20 + printed worm turns the cylinder, N20 + 16T pulley feeds. The proven ST3215-HS keeps the spin job, tucked beside the barrel. Short tools.",
+   "mass_g": 288.55,
+   "mass_groups": {
+    "printed": 93.7509756097561,
+    "servo / motor": 89.0,
+    "electronics": 7.0,
+    "hardware": 34.8,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     10.0,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     18.621951219512194,
+     44.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     44.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     76.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.182926829268293,
+     63.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     112.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     98.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     6.9,
+     120.0
+    ],
+    [
+     "printed",
+     "latch + pulley seat",
+     1.0,
+     91.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     48.5
+    ],
+    [
+     "printed",
+     "worm",
+     1.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     44.5
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     95.5
+    ],
+    [
+     "servo / motor",
+     "selector N20 30:1 + enc",
+     10.5,
+     6.5
+    ],
+    [
+     "servo / motor",
+     "feed N20 100:1 + enc",
+     10.5,
+     97.0
+    ],
+    [
+     "electronics",
+     "XIAO RP2040, 2 drivers, hall, wiring",
+     7.0,
+     88.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     91.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     5.0,
+     41.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     41.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     44.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     41.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     74.5
+    ]
+   ],
+   "tool_tip_z": 141.0,
+   "env_len": 127.0,
+   "env_r": 51.26,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 69.97,
+   "moment_Nm": 0.2,
+   "change_s": [
+    1.6672199643493761,
+    1.6672199643493761
+   ],
+   "park_to_tool_s": 1.08,
+   "feed_s": 0.59,
+   "turn_s": 0.49,
+   "pin_stall_A": 3.9,
+   "motors": [
+    "ST3215-HS spin (z18 gears)",
+    "N20 30:1 selector (printed worm)",
+    "N20 100:1 feed (16T GT2 on the shaft)",
+    "XIAO RP2040 + 2 drivers + hall"
+   ],
+   "kill": [],
+   "risk": "N20s need a small controller that bridges to the servo bus; reach stays at 51 mm because of the ST3215-HS.",
+   "pros": [
+    "Same tool tip height as R2 (141 mm)",
+    "Keeps the 1.96 N m / 106 rpm spin that the sim was run against",
+    "Only two N20s and a driver board to add",
+    "No 6 V buck needed"
+   ],
+   "cons": [
+    "Reach 51 mm (spin servo), not 41",
+    "Mixed bus: a small MCU bridges the N20 loops",
+    "Worm and latch are new printed parts to tune"
+   ],
+   "sketch_overlaps": []
+  }
+ ]
+}

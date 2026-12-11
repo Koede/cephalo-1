@@ -1,0 +1,1166 @@
+<title>Revolver shrink study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: control strip and option tabs over a full-width 3D view, numbers panel beside it (stacks on phones). */
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --ink:#1b222c; --muted:#5b6574; --line:#d6dbe2; --accent:#1f6f4a; --kill:#a33a2e; --grid:#c9ced6;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --head:"Space Grotesk","Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1a2029;--ink:#e6e9ee;--muted:#9aa4b2;--line:#2c3541;--accent:#5cc58f;--kill:#ec7a6c;--grid:#2c3541;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1a2029;--ink:#e6e9ee;--muted:#9aa4b2;--line:#2c3541;--accent:#5cc58f;--kill:#ec7a6c;--grid:#2c3541;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--head);font-size:1.5rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tabs button.killed{color:var(--kill)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.main{grid-template-columns:1fr}}
+#view{position:relative;height:520px;max-height:70vh;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.panel h2{font-family:var(--head);font-size:1.1rem;margin:0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid currentColor}
+.tag.rec{color:var(--accent)} .tag.kill{color:var(--kill)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-variant-numeric:tabular-nums}
+dt{color:var(--muted)} dd{margin:0}
+ul{margin:0;padding-left:18px} li{margin:2px 0}
+.kills li{color:var(--kill)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.parts{font-size:12px;color:var(--muted)}
+.shared{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.shared h2{font-family:var(--head);font-size:1.05rem;margin:0 0 8px}
+.shared dl{grid-template-columns:minmax(0,1fr) auto}
+.shared h3{font-size:.95rem;margin:12px 0 4px}
+.shared table{border-collapse:collapse;width:100%;font-size:13px}
+.shared td,.shared th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<div class="wrap">
+  <h1>Shrinking the revolver tool hand</h1>
+  <p class="sub">Four ways to make the built revolver (347 g, 202 mm long, 54 mm reach) smaller with printed gears, a worm and pulley seats around small stock motors. Sketches to one scale in mm, z = 0 at the coupler's hand base. These are design-study blocks, not CAD. Masses marked est. are estimates.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Options"></div>
+  <div class="main">
+    <div id="view"><span class="hint">Drag to turn, scroll or pinch to zoom</span></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="shared" id="shared"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const SCENES = [{"key": "R0", "name": "Revolver as built (rev 1)", "prims": [{"t": "cyl", "p0": [0.0, 0.0, -8.3], "p1": [0.0, 0.0, 0.0], "r": 20.6, "c": "#8a8f98", "label": "coupler hand base (rev B.7)"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 0.0], "p1": [-7.23053187099234, 0.0, 3.0], "r": 30.0, "c": "#8a8f98", "label": "rear plate"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 36.0], "p1": [-14.46106374198468, 0.0, 118.0], "r": 23.06106374198468, "c": "#b9c2cc", "label": "revolver cylinder, 5 chambers"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 37.0], "p1": [-9.992349288972044, 13.753288904374106, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 61.0], "p1": [-9.992349288972044, 13.753288904374106, 99.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 37.0], "p1": [-26.160310065989655, 8.500000000000002, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 61.0], "p1": [-26.160310065989655, 8.500000000000002, 116.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 37.0], "p1": [-26.160310065989655, -8.499999999999998, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 61.0], "p1": [-26.160310065989655, -8.499999999999998, 101.0], "r": 4.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 37.0], "p1": [-9.992349288972047, -13.753288904374108, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 61.0], "p1": [-9.992349288972047, -13.753288904374108, 83.0], "r": 3.6, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 118.0], "p1": [-7.23053187099234, 0.0, 120.5], "r": 23.06106374198468, "c": "#b9c2cc", "label": "bulkhead"}, {"t": "cyl", "p0": [0.0, 0.0, 126.0], "p1": [0.0, 0.0, 156.0], "r": 10.5, "c": "#3d7fd1", "label": "spinning barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 126.5], "p1": [0.0, 0.0, 150.5], "r": 7.2, "c": "#e0522f", "label": "cartridge in barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 150.5], "p1": [0.0, 0.0, 205.0], "r": 5.0, "c": "#e0522f", "label": "tool out"}, {"t": "cyl", "p0": [-19.062740450158334, 26.097405454823512, 36.0], "p1": [-19.062740450158334, 26.097405454823512, 120.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-40.96106374198468, 3.245314017740486e-15, 36.0], "p1": [-40.96106374198468, 3.245314017740486e-15, 120.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-19.062740450158334, -26.097405454823512, 36.0], "p1": [-19.062740450158334, -26.097405454823512, 120.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "box", "c": [21.0, 0.0, 85.0], "s": [6.0, 14.0, 98.0], "col": "#2e9c6a", "label": "belt carriage rail"}, {"t": "box", "c": [-14.46106374198468, 0.0, 17.75], "s": [23.2, 12.1, 28.5], "col": "#2f3a4a", "label": "selector servo STS3032"}, {"t": "box", "c": [34.0, 0.0, 188.0], "s": [12.1, 23.2, 28.5], "col": "#2f3a4a", "label": "feed servo STS3032 (2:1 gears to a 30T GT2 pulley)"}, {"t": "cyl", "p0": [21.0, -6.0, 161.0], "p1": [21.0, 6.0, 161.0], "r": 9.55, "c": "#2e9c6a", "label": "GT2 pulley 30T"}, {"t": "cyl", "p0": [0.0, 0.0, 131.0], "p1": [0.0, 0.0, 141.0], "r": 16.5, "c": "#7a4fc9", "label": "spin gear m1.5 z20"}, {"t": "box", "c": [10.250000000000002, -30.0, 158.5], "s": [45.2, 24.7, 35.0], "col": "#2f3a4a", "label": "spin servo ST3215-HS (shaft down)"}]}, {"key": "R1", "name": "Tuck: same servos, short tools", "prims": [{"t": "cyl", "p0": [0.0, 0.0, -8.3], "p1": [0.0, 0.0, 0.0], "r": 20.6, "c": "#8a8f98", "label": "coupler hand base (rev B.7)"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 0.0], "p1": [-7.23053187099234, 0.0, 3.0], "r": 30.0, "c": "#8a8f98", "label": "rear plate"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 36.0], "p1": [-14.46106374198468, 0.0, 97.0], "r": 23.06106374198468, "c": "#b9c2cc", "label": "revolver cylinder, 5 chambers"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 37.0], "p1": [-9.992349288972044, 13.753288904374106, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 61.0], "p1": [-9.992349288972044, 13.753288904374106, 91.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 37.0], "p1": [-26.160310065989655, 8.500000000000002, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 61.0], "p1": [-26.160310065989655, 8.500000000000002, 95.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 37.0], "p1": [-26.160310065989655, -8.499999999999998, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 61.0], "p1": [-26.160310065989655, -8.499999999999998, 91.0], "r": 4.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 37.0], "p1": [-9.992349288972047, -13.753288904374108, 61.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 61.0], "p1": [-9.992349288972047, -13.753288904374108, 83.0], "r": 3.6, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 97.0], "p1": [-7.23053187099234, 0.0, 99.5], "r": 23.06106374198468, "c": "#b9c2cc", "label": "bulkhead"}, {"t": "cyl", "p0": [0.0, 0.0, 105.0], "p1": [0.0, 0.0, 135.0], "r": 10.5, "c": "#3d7fd1", "label": "spinning barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 105.5], "p1": [0.0, 0.0, 129.5], "r": 7.2, "c": "#e0522f", "label": "cartridge in barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 129.5], "p1": [0.0, 0.0, 163.0], "r": 5.0, "c": "#e0522f", "label": "tool out"}, {"t": "cyl", "p0": [-18.71544409482447, 24.127789948799098, 36.0], "p1": [-18.71544409482447, 24.127789948799098, 99.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-38.96106374198468, 3.0003846579110155e-15, 36.0], "p1": [-38.96106374198468, 3.0003846579110155e-15, 99.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-18.715444094824473, -24.127789948799098, 36.0], "p1": [-18.715444094824473, -24.127789948799098, 99.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "box", "c": [21.0, 0.0, 74.5], "s": [6.0, 14.0, 77.0], "col": "#2e9c6a", "label": "belt carriage rail"}, {"t": "box", "c": [-14.46106374198468, 0.0, 17.75], "s": [23.2, 12.1, 28.5], "col": "#2f3a4a", "label": "selector servo STS3032"}, {"t": "box", "c": [36.0, 0.0, 119.25], "s": [12.1, 23.2, 28.5], "col": "#2f3a4a", "label": "feed servo STS3032 (2:1 gears to a 30T GT2 pulley)"}, {"t": "cyl", "p0": [21.0, -6.0, 123.0], "p1": [21.0, 6.0, 123.0], "r": 9.55, "c": "#2e9c6a", "label": "GT2 pulley 30T"}, {"t": "cyl", "p0": [0.0, 0.0, 135.0], "p1": [0.0, 0.0, 149.0], "r": 15.0, "c": "#7a4fc9", "label": "spin gear m1.5 z18 b14, on the barrel nose"}, {"t": "box", "c": [10.250000000000002, -27.0, 117.5], "s": [45.2, 24.7, 35.0], "col": "#2f3a4a", "label": "spin servo ST3215-HS (shaft up, beside the barrel)"}]}, {"key": "R2", "name": "Micro-motors everywhere (printed worm and ring gear)", "prims": [{"t": "cyl", "p0": [0.0, 0.0, -8.3], "p1": [0.0, 0.0, 0.0], "r": 20.6, "c": "#8a8f98", "label": "coupler hand base (rev B.7)"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 0.0], "p1": [-7.23053187099234, 0.0, 3.0], "r": 30.0, "c": "#8a8f98", "label": "rear plate"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 14.0], "p1": [-14.46106374198468, 0.0, 75.0], "r": 23.06106374198468, "c": "#b9c2cc", "label": "revolver cylinder, 5 chambers"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 15.0], "p1": [-9.992349288972044, 13.753288904374106, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 39.0], "p1": [-9.992349288972044, 13.753288904374106, 69.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 15.0], "p1": [-26.160310065989655, 8.500000000000002, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 39.0], "p1": [-26.160310065989655, 8.500000000000002, 73.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 15.0], "p1": [-26.160310065989655, -8.499999999999998, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 39.0], "p1": [-26.160310065989655, -8.499999999999998, 69.0], "r": 4.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 15.0], "p1": [-9.992349288972047, -13.753288904374108, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 39.0], "p1": [-9.992349288972047, -13.753288904374108, 61.0], "r": 3.6, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 75.0], "p1": [-7.23053187099234, 0.0, 77.5], "r": 23.06106374198468, "c": "#b9c2cc", "label": "bulkhead"}, {"t": "cyl", "p0": [0.0, 0.0, 83.0], "p1": [0.0, 0.0, 113.0], "r": 10.5, "c": "#3d7fd1", "label": "spinning barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 83.5], "p1": [0.0, 0.0, 107.5], "r": 7.2, "c": "#e0522f", "label": "cartridge in barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 107.5], "p1": [0.0, 0.0, 141.0], "r": 5.0, "c": "#e0522f", "label": "tool out"}, {"t": "cyl", "p0": [-18.71544409482447, 24.127789948799098, 14.0], "p1": [-18.71544409482447, 24.127789948799098, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-38.96106374198468, 3.0003846579110155e-15, 14.0], "p1": [-38.96106374198468, 3.0003846579110155e-15, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-18.715444094824473, -24.127789948799098, 14.0], "p1": [-18.715444094824473, -24.127789948799098, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "box", "c": [21.0, 0.0, 52.5], "s": [6.0, 14.0, 77.0], "col": "#2e9c6a", "label": "belt carriage rail"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 5.5], "p1": [-14.46106374198468, 0.0, 10.5], "r": 7.5, "c": "#7a4fc9", "label": "printed worm wheel (z15 m1 b5), under the cylinder's bottom web"}, {"t": "cyl", "p0": [-2.9610637419846793, -5.0, 8.0], "p1": [-2.9610637419846793, 5.0, 8.0], "r": 4.0, "c": "#7a4fc9", "label": "printed 1-start worm"}, {"t": "box", "c": [-2.9610637419846793, 21.85, 8.0], "s": [12.0, 32.5, 10.0], "col": "#c2417a", "label": "selector N20 30:1 (Pololu 12 V HPCB, encoder)"}, {"t": "cyl", "p0": [21.0, 3.0, 97.0], "p1": [21.0, 9.0, 97.0], "r": 5.6, "c": "#2e9c6a", "label": "GT2 16T pulley, direct on the motor shaft"}, {"t": "box", "c": [21.0, -13.25, 97.0], "s": [12.0, 32.5, 10.0], "col": "#c2417a", "label": "feed N20 100:1 (Pololu 12 V HPCB, encoder)"}, {"t": "cyl", "p0": [0.0, 0.0, 106.0], "p1": [0.0, 0.0, 114.0], "r": 17.4, "c": "#7a4fc9", "label": "printed barrel ring gear z42 m0.8"}, {"t": "box", "c": [1.3226185430791415e-15, 21.6, 92.2], "s": [12.0, 12.0, 25.6], "col": "#c2417a", "label": "spin N20 100:1 (Pololu 12 V HPCB)"}, {"t": "cyl", "p0": [1.3226185430791415e-15, 21.6, 105.0], "p1": [1.3226185430791415e-15, 21.6, 114.0], "r": 4.4, "c": "#7a4fc9", "label": "pinion z12"}, {"t": "box", "c": [-18.706148721743876, 10.799999999999999, 92.2], "s": [12.0, 12.0, 25.6], "col": "#c2417a", "label": "spin N20 100:1 (Pololu 12 V HPCB)"}, {"t": "cyl", "p0": [-18.706148721743876, 10.799999999999999, 105.0], "p1": [-18.706148721743876, 10.799999999999999, 114.0], "r": 4.4, "c": "#7a4fc9", "label": "pinion z12"}, {"t": "box", "c": [-18.706148721743876, -10.800000000000002, 92.2], "s": [12.0, 12.0, 25.6], "col": "#c2417a", "label": "spin N20 100:1 (Pololu 12 V HPCB)"}, {"t": "cyl", "p0": [-18.706148721743876, -10.800000000000002, 105.0], "p1": [-18.706148721743876, -10.800000000000002, 114.0], "r": 4.4, "c": "#7a4fc9", "label": "pinion z12"}, {"t": "box", "c": [-3.9678556292374245e-15, -21.6, 92.2], "s": [12.0, 12.0, 25.6], "col": "#c2417a", "label": "spin N20 100:1 (Pololu 12 V HPCB)"}, {"t": "cyl", "p0": [-3.9678556292374245e-15, -21.6, 105.0], "p1": [-3.9678556292374245e-15, -21.6, 114.0], "r": 4.4, "c": "#7a4fc9", "label": "pinion z12"}]}, {"key": "R3", "name": "Hybrid: keep the ST3215-HS for spin, N20 for the rest", "prims": [{"t": "cyl", "p0": [0.0, 0.0, -8.3], "p1": [0.0, 0.0, 0.0], "r": 20.6, "c": "#8a8f98", "label": "coupler hand base (rev B.7)"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 0.0], "p1": [-7.23053187099234, 0.0, 3.0], "r": 30.0, "c": "#8a8f98", "label": "rear plate"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 14.0], "p1": [-14.46106374198468, 0.0, 75.0], "r": 23.06106374198468, "c": "#b9c2cc", "label": "revolver cylinder, 5 chambers"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 15.0], "p1": [-9.992349288972044, 13.753288904374106, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972044, 13.753288904374106, 39.0], "p1": [-9.992349288972044, 13.753288904374106, 69.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 15.0], "p1": [-26.160310065989655, 8.500000000000002, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, 8.500000000000002, 39.0], "p1": [-26.160310065989655, 8.500000000000002, 73.0], "r": 6.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 15.0], "p1": [-26.160310065989655, -8.499999999999998, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-26.160310065989655, -8.499999999999998, 39.0], "p1": [-26.160310065989655, -8.499999999999998, 69.0], "r": 4.0, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 15.0], "p1": [-9.992349288972047, -13.753288904374108, 39.0], "r": 7.2, "c": "#d08a2c", "label": "stored cartridge"}, {"t": "cyl", "p0": [-9.992349288972047, -13.753288904374108, 39.0], "p1": [-9.992349288972047, -13.753288904374108, 61.0], "r": 3.6, "c": "#d08a2c", "label": "stored tool"}, {"t": "cyl", "p0": [-7.23053187099234, 0.0, 75.0], "p1": [-7.23053187099234, 0.0, 77.5], "r": 23.06106374198468, "c": "#b9c2cc", "label": "bulkhead"}, {"t": "cyl", "p0": [0.0, 0.0, 83.0], "p1": [0.0, 0.0, 113.0], "r": 10.5, "c": "#3d7fd1", "label": "spinning barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 83.5], "p1": [0.0, 0.0, 107.5], "r": 7.2, "c": "#e0522f", "label": "cartridge in barrel"}, {"t": "cyl", "p0": [0.0, 0.0, 107.5], "p1": [0.0, 0.0, 141.0], "r": 5.0, "c": "#e0522f", "label": "tool out"}, {"t": "cyl", "p0": [-18.71544409482447, 24.127789948799098, 14.0], "p1": [-18.71544409482447, 24.127789948799098, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-38.96106374198468, 3.0003846579110155e-15, 14.0], "p1": [-38.96106374198468, 3.0003846579110155e-15, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "cyl", "p0": [-18.715444094824473, -24.127789948799098, 14.0], "p1": [-18.715444094824473, -24.127789948799098, 77.5], "r": 2.0, "c": "#b9c2cc", "label": "post"}, {"t": "box", "c": [21.0, 0.0, 52.5], "s": [6.0, 14.0, 77.0], "col": "#2e9c6a", "label": "belt carriage rail"}, {"t": "cyl", "p0": [-14.46106374198468, 0.0, 5.5], "p1": [-14.46106374198468, 0.0, 10.5], "r": 7.5, "c": "#7a4fc9", "label": "printed worm wheel (z15 m1 b5), under the cylinder's bottom web"}, {"t": "cyl", "p0": [-2.9610637419846793, -5.0, 8.0], "p1": [-2.9610637419846793, 5.0, 8.0], "r": 4.0, "c": "#7a4fc9", "label": "printed 1-start worm"}, {"t": "box", "c": [-2.9610637419846793, 21.85, 8.0], "s": [12.0, 32.5, 10.0], "col": "#c2417a", "label": "selector N20 30:1 (Pololu 12 V HPCB, encoder)"}, {"t": "cyl", "p0": [21.0, -3.0, 97.0], "p1": [21.0, -9.0, 97.0], "r": 5.6, "c": "#2e9c6a", "label": "GT2 16T pulley, direct on the motor shaft"}, {"t": "box", "c": [21.0, 13.25, 97.0], "s": [12.0, 32.5, 10.0], "col": "#c2417a", "label": "feed N20 100:1 (Pololu 12 V HPCB, encoder)"}, {"t": "cyl", "p0": [0.0, 0.0, 113.0], "p1": [0.0, 0.0, 127.0], "r": 15.0, "c": "#7a4fc9", "label": "spin gear m1.5 z18 b14, on the barrel nose"}, {"t": "box", "c": [10.250000000000002, -27.0, 95.5], "s": [45.2, 24.7, 35.0], "col": "#2f3a4a", "label": "spin servo ST3215-HS (shaft up, beside the barrel)"}]}];
+const STUDY = {
+ "question": "How do we shrink the revolver tool hand with printed custom parts and small stock motors?",
+ "recommended": "R3",
+ "requirements": {
+  "spin_work_points": [
+   {
+    "name": "drill 2 mm",
+    "Nm": 0.15,
+    "rpm": 100
+   },
+   {
+    "name": "drive a screw",
+    "Nm": 0.3,
+    "rpm": 60
+   },
+   {
+    "name": "seat the screw",
+    "Nm": 1.0,
+    "rpm": 40
+   }
+  ],
+  "seat_torque_Nm": 1.0,
+  "torque_margin": 1.25,
+  "push_N": 8.0,
+  "pull_N": 15.0,
+  "pin_current_A": 5.2,
+  "mass_cap_g": 350,
+  "mass_target_g": 335,
+  "change_target_s": 1.0,
+  "coupler_twist_Nm": 1.9,
+  "arm_continuous_Nm": 1.0
+ },
+ "spin": {
+  "ST3215": {
+   "label": "ST3215-HS 1:1 (R0, R1, R3)",
+   "stall_Nm": 1.96,
+   "rpm0": 106.0,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 97.9
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 89.8
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 51.9
+    }
+   ],
+   "continuous_Nm": 0.65,
+   "n": 1,
+   "current_stall_A": 2.4
+  },
+  "N20x2_150_5": {
+   "label": "2x N20 150:1 + 5:1 ring",
+   "stall_Nm": 1.50041745,
+   "rpm0": 44.0,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 39.6,
+     "gearbox_frac_of_stall": 0.1,
+     "gearbox_frac_of_limit": 0.09
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 35.2,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.18
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 14.7,
+     "gearbox_frac_of_stall": 0.67,
+     "gearbox_frac_of_limit": 0.6
+    }
+   ],
+   "n": 2,
+   "ratio": 150,
+   "stage": 5.0,
+   "continuous_Nm": 0.3751043625,
+   "gearbox_stall_over_limit": 0.8996926605504587,
+   "current_stall_A": 1.5
+  },
+  "N20x4_100_3.5": {
+   "label": "4x N20 100:1 + 3.5:1 ring (R2)",
+   "stall_Nm": 1.5170887549999998,
+   "rpm0": 94.28571428571429,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 85.0,
+     "gearbox_frac_of_stall": 0.1,
+     "gearbox_frac_of_limit": 0.06
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 75.6,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.13
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 32.1,
+     "gearbox_frac_of_stall": 0.66,
+     "gearbox_frac_of_limit": 0.43
+    }
+   ],
+   "n": 4,
+   "ratio": 100,
+   "stage": 3.5,
+   "continuous_Nm": 0.37927218874999996,
+   "gearbox_stall_over_limit": 0.6497780326197757,
+   "current_stall_A": 3.0,
+   "torque_margin": 1.5170887549999998
+  },
+  "N20x2_100_3.5": {
+   "label": "2x N20 100:1 + 3.5:1 ring",
+   "stall_Nm": 0.7585443774999999,
+   "rpm0": 94.28571428571429,
+   "points": [
+    {
+     "name": "drill 2 mm",
+     "Nm": 0.15,
+     "want_rpm": 100,
+     "rpm": 75.6,
+     "gearbox_frac_of_stall": 0.2,
+     "gearbox_frac_of_limit": 0.13
+    },
+    {
+     "name": "drive a screw",
+     "Nm": 0.3,
+     "want_rpm": 60,
+     "rpm": 57.0,
+     "gearbox_frac_of_stall": 0.4,
+     "gearbox_frac_of_limit": 0.26
+    },
+    {
+     "name": "seat the screw",
+     "Nm": 1.0,
+     "want_rpm": 40,
+     "rpm": 0.0,
+     "gearbox_frac_of_stall": 1.32,
+     "gearbox_frac_of_limit": 0.86
+    }
+   ],
+   "n": 2,
+   "ratio": 100,
+   "stage": 3.5,
+   "continuous_Nm": 0.18963609437499998,
+   "gearbox_stall_over_limit": 0.6497780326197757,
+   "current_stall_A": 1.5
+  }
+ },
+ "decisions": [
+  {
+   "decision": "Cylinder selector",
+   "options": [
+    {
+     "key": "S0",
+     "name": "STS3032 direct (as built)",
+     "height_mm": 28.5,
+     "mass_g": 20.0,
+     "stall_Nm": 0.44,
+     "turn_144_s": 0.31,
+     "holds_unpowered": "no (servo holds)",
+     "verdict": "Works; 28.5 mm of the stack"
+    },
+    {
+     "key": "S1",
+     "name": "N20 30:1 + printed 1-start worm, wheel z15 (15:1)",
+     "height_mm": 6.0,
+     "mass_g": 14.5,
+     "stall_Nm": 0.218,
+     "turn_144_s": 0.49,
+     "holds_unpowered": "yes (efficiency ~0.38 < 0.5 self-locks)",
+     "verdict": "Recommended: -22 mm of height, needs a home sensor"
+    },
+    {
+     "key": "S2",
+     "name": "N20 + printed 5-slot Geneva",
+     "height_mm": 8.0,
+     "mass_g": 13.5,
+     "stall_Nm": null,
+     "turn_144_s": 0.85,
+     "holds_unpowered": "yes (the wheel locks)",
+     "verdict": "Positive indexing, but one direction only: up to 4 steps (288 deg) for a change"
+    }
+   ]
+  },
+  {
+   "decision": "Feed (cartridge push, 8 N work push, 15 N pull)",
+   "options": [
+    {
+     "key": "F0",
+     "name": "STS3032 + z30/z15 gears + 30T pulley (as built)",
+     "mass_g": 30.9,
+     "stall_N": 92.1,
+     "v_mm_s": 222,
+     "hold_8N": "1.04x rated torque: hot",
+     "verdict": "Works; servo and pulley set the top of the body"
+    },
+    {
+     "key": "F1",
+     "name": "N20 100:1 + 16T GT2 on the shaft, printed latch",
+     "mass_g": 13.5,
+     "stall_N": 25.0,
+     "v_mm_s": 176,
+     "hold_8N": "32% of stall: use the latch for the work push",
+     "verdict": "Recommended: the motor lies beside the barrel, no gears"
+    },
+    {
+     "key": "F2",
+     "name": "N20 + printed 2 mm lead screw",
+     "mass_g": 13.5,
+     "stall_N": null,
+     "v_mm_s": 31.2,
+     "hold_8N": "self-locking",
+     "verdict": "Killed: 2.2 s per stroke, target change time is 1 s"
+    }
+   ]
+  }
+ ],
+ "shared_checks": {
+  "worm lead angle (deg) / printed efficiency at mu 0.2 / self-locking if < 0.5": [
+   7.1,
+   0.37,
+   true
+  ],
+  "cylinder turn load est. (N m) vs worm stall output (N m)": [
+   0.02,
+   0.215
+  ],
+  "worm tooth stress at motor stall, wheel z15 m1 b5 (MPa, est.)": 25.8,
+  "R2 ring-gear tooth stress at one N20 stall, pinion z12 m0.8 b8 (MPa)": 20.7,
+  "R1/R3 z18 m1.5 b14 gear tooth stress at ST3215-HS stall 1.96 N m (MPa); z16 b10 would give 48": 28.8,
+  "printed allowable used (MPa)": 30.0,
+  "N20 gearbox limit (N m) / 150:1 stall (N m) / 210:1 stall (N m)": [
+   0.196,
+   0.177,
+   0.245
+  ],
+  "ratios 210:1 and up stall above the gearbox limit": "so the study uses 150:1 and lower",
+  "feed belt force: 8 N push + moving mass (N)": 8.5,
+  "12 V pin rating (A)": 5.2,
+  "twist at the coupler in the seat move (N m)": "unchanged: 1.0 N m seat torque is reacted by the hand, same as rev 1 (1.02 of 1.9)"
+ },
+ "short_tools": {
+  "prot_mm": [
+   34.0,
+   30.0,
+   34.0,
+   30.0,
+   22.0
+  ],
+  "long_prot_mm": [
+   55.0,
+   38.0,
+   55.0,
+   40.0,
+   22.0
+  ],
+  "chamber_L": [
+   61.0,
+   82.0
+  ],
+  "stroke_mm": [
+   69.0,
+   90.0
+  ]
+ },
+ "options": [
+  {
+   "key": "R0",
+   "name": "Revolver as built (rev 1)",
+   "short": "As built",
+   "principle": "Five chambers, a STS3032 turns the cylinder, a belt carriage driven by a second STS3032 pushes the cartridge 90 mm, an ST3215-HS spins the barrel 1:1.",
+   "mass_g": 346.7,
+   "mass_groups": {
+    "printed": 106.40000000000002,
+    "servo / motor": 108.0,
+    "electronics": 6.0,
+    "hardware": 46.3,
+    "tools": 80.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     12.8,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     21.0,
+     77.0
+    ],
+    [
+     "printed",
+     "C-rail",
+     3.1,
+     77.0
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     119.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     14.0,
+     96.0
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     155.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     141.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     7.2,
+     136.0
+    ],
+    [
+     "printed",
+     "feed gears z30/z15",
+     4.9,
+     134.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     4.4,
+     81.0
+    ],
+    [
+     "printed",
+     "-",
+     0.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     77.0
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     158.0
+    ],
+    [
+     "servo / motor",
+     "selector servo STS3032",
+     20.0,
+     18.0
+    ],
+    [
+     "servo / motor",
+     "feed servo STS3032",
+     20.0,
+     188.0
+    ],
+    [
+     "electronics",
+     "6 V buck + wiring",
+     6.0,
+     20.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     134.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     12.1,
+     63.0
+    ],
+    [
+     "hardware",
+     "guide rods",
+     7.5,
+     63.0
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     6.9,
+     77.0
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.8,
+     63.0
+    ],
+    [
+     "tools",
+     "five tools",
+     80.0,
+     107.0
+    ]
+   ],
+   "tool_tip_z": 205.0,
+   "env_len": 202.0,
+   "env_r": 53.6,
+   "stroke": 90.0,
+   "chamber_L": 82.0,
+   "com_z": 105.07,
+   "moment_Nm": 0.36,
+   "change_s": [
+    1.374,
+    1.374
+   ],
+   "park_to_tool_s": 0.84,
+   "feed_s": 0.53,
+   "turn_s": 0.31,
+   "pin_stall_A": 3.73,
+   "motors": [
+    "ST3215-HS spin (1:1 gears)",
+    "STS3032 selector",
+    "STS3032 feed (2:1 gears, belt)"
+   ],
+   "kill": [],
+   "risk": "3.5 mm of mass margin; body 202 mm, 54 mm reach.",
+   "pros": [
+    "Built, sim-checked, 0 collisions",
+    "All servos on one bus, position feedback"
+   ],
+   "cons": [
+    "202 mm long: the feed servo and pulley sit above the barrel",
+    "54 mm reach (spin servo)",
+    "347 g, 3 g under the cap"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R1",
+   "name": "Tuck: same servos, short tools",
+   "short": "Tuck",
+   "principle": "Keep the three servos and the belt. Shorten the tools (the cartridge holds the bit directly), move the feed servo down beside the barrel, shrink the spin gear to z18 and put the servo beside the barrel, shaft up.",
+   "mass_g": 316.61,
+   "mass_groups": {
+    "printed": 96.70707317073172,
+    "servo / motor": 108.0,
+    "electronics": 6.0,
+    "hardware": 41.900000000000006,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     12.8,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     15.621951219512194,
+     66.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     66.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     98.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.439024390243903,
+     85.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     134.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     120.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     6.9,
+     142.0
+    ],
+    [
+     "printed",
+     "feed gears z30/z15",
+     4.9,
+     113.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     70.5
+    ],
+    [
+     "printed",
+     "-",
+     0.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     66.5
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     117.5
+    ],
+    [
+     "servo / motor",
+     "selector servo STS3032",
+     20.0,
+     18.0
+    ],
+    [
+     "servo / motor",
+     "feed servo STS3032",
+     20.0,
+     119.0
+    ],
+    [
+     "electronics",
+     "6 V buck + wiring",
+     6.0,
+     20.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     113.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     12.1,
+     52.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     52.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     66.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     52.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     96.5
+    ]
+   ],
+   "tool_tip_z": 163.0,
+   "env_len": 149.0,
+   "env_r": 51.26,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 86.09,
+   "moment_Nm": 0.27,
+   "change_s": [
+    1.1514244833068366,
+    1.1514244833068366
+   ],
+   "park_to_tool_s": 0.73,
+   "feed_s": 0.42,
+   "turn_s": 0.31,
+   "pin_stall_A": 3.73,
+   "motors": [
+    "ST3215-HS spin (z18 gears)",
+    "STS3032 selector",
+    "STS3032 feed (2:1 gears, belt)"
+   ],
+   "kill": [],
+   "risk": "Shorter tools: bits must reach (est. 34 mm out of the cartridge). The z18 gear stress limit keeps the reach at 51 mm.",
+   "pros": [
+    "No new electronics: same bus and servos",
+    "Shorter by 42 mm from tools alone",
+    "Smallest redesign: CAD edits only"
+   ],
+   "cons": [
+    "Still three servos: selector servo is 28 mm of the stack",
+    "Reach only 51 mm: the ST3215-HS box sets it, and the gear stress stops a tighter tuck",
+    "Tools are shorter (shorter reach for deep screws)"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R2",
+   "name": "Micro-motors everywhere (printed worm and ring gear)",
+   "short": "All N20",
+   "principle": "Six Pololu N20 gearmotors. A printed worm and wheel turn the cylinder, a 16T GT2 pulley sits right on the feed motor, four motors turn a printed ring gear on the barrel. Short tools.",
+   "mass_g": 259.85,
+   "mass_groups": {
+    "printed": 92.0509756097561,
+    "servo / motor": 59.0,
+    "electronics": 10.0,
+    "hardware": 34.8,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     10.0,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     18.621951219512194,
+     44.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     44.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     76.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.182926829268293,
+     63.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     112.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     98.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     5.2,
+     110.0
+    ],
+    [
+     "printed",
+     "latch + pulley seat",
+     1.0,
+     91.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     48.5
+    ],
+    [
+     "printed",
+     "worm",
+     1.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     44.5
+    ],
+    [
+     "servo / motor",
+     "4x N20 100:1 (spin)",
+     38.0,
+     92.0
+    ],
+    [
+     "servo / motor",
+     "selector N20 30:1 + enc",
+     10.5,
+     6.5
+    ],
+    [
+     "servo / motor",
+     "feed N20 100:1 + enc",
+     10.5,
+     97.0
+    ],
+    [
+     "electronics",
+     "XIAO RP2040, 4 drivers, hall + AS5600, wiring",
+     10.0,
+     88.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     91.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     5.0,
+     41.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     41.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     44.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     41.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     74.5
+    ]
+   ],
+   "tool_tip_z": 141.0,
+   "env_len": 116.0,
+   "env_r": 40.96,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 66.2,
+   "moment_Nm": 0.17,
+   "change_s": [
+    1.6672199643493761,
+    1.6672199643493761
+   ],
+   "park_to_tool_s": 1.08,
+   "feed_s": 0.59,
+   "turn_s": 0.49,
+   "pin_stall_A": 4.5,
+   "motors": [
+    "4x N20 100:1 spin (3.5:1 printed ring gear)",
+    "N20 30:1 selector (printed worm)",
+    "N20 100:1 feed (16T GT2 on the shaft)",
+    "XIAO RP2040 + 4 drivers + hall + AS5600"
+   ],
+   "kill": [],
+   "risk": "Six motors and a custom controller board: the whole hand moves from servo bus to PWM control. Seat torque runs the spin gearboxes at 66% of stall.",
+   "pros": [
+    "Shortest and slimmest: 41 mm reach",
+    "Lightest wiring-free motion train, all printed gears",
+    "Worm self-locks the cylinder"
+   ],
+   "cons": [
+    "Spin: 4 motors, seat torque at 66% of gearbox stall (short bursts only)",
+    "Needs barrel angle sensing (AS5600) and a motor-control board",
+    "Printed worm and ring gear accuracy; backlash reaches the cartridge entry (needs the front pin to locate)"
+   ],
+   "sketch_overlaps": []
+  },
+  {
+   "key": "R3",
+   "name": "Hybrid: keep the ST3215-HS for spin, N20 for the rest",
+   "short": "Hybrid",
+   "principle": "N20 + printed worm turns the cylinder, N20 + 16T pulley feeds. The proven ST3215-HS keeps the spin job, tucked beside the barrel. Short tools.",
+   "mass_g": 288.55,
+   "mass_groups": {
+    "printed": 93.7509756097561,
+    "servo / motor": 89.0,
+    "electronics": 7.0,
+    "hardware": 34.8,
+    "tools": 64.0
+   },
+   "parts": [
+    [
+     "printed",
+     "rear plate",
+     10.0,
+     1.5
+    ],
+    [
+     "printed",
+     "cylinder (+ worm wheel)",
+     18.621951219512194,
+     44.5
+    ],
+    [
+     "printed",
+     "C-rail",
+     2.30609756097561,
+     44.5
+    ],
+    [
+     "printed",
+     "bulkhead",
+     5.5,
+     76.2
+    ],
+    [
+     "printed",
+     "housing, cheeks and cradles",
+     11.182926829268293,
+     63.5
+    ],
+    [
+     "printed",
+     "cap",
+     0.7,
+     112.0
+    ],
+    [
+     "printed",
+     "spindle (barrel)",
+     10.3,
+     98.0
+    ],
+    [
+     "printed",
+     "spin gear / ring gear + pinions",
+     6.9,
+     120.0
+    ],
+    [
+     "printed",
+     "latch + pulley seat",
+     1.0,
+     91.0
+    ],
+    [
+     "printed",
+     "carriage with finger",
+     3.74,
+     48.5
+    ],
+    [
+     "printed",
+     "worm",
+     1.0,
+     6.5
+    ],
+    [
+     "printed",
+     "cartridges x5",
+     22.5,
+     44.5
+    ],
+    [
+     "servo / motor",
+     "spin servo ST3215-HS",
+     68.0,
+     95.5
+    ],
+    [
+     "servo / motor",
+     "selector N20 30:1 + enc",
+     10.5,
+     6.5
+    ],
+    [
+     "servo / motor",
+     "feed N20 100:1 + enc",
+     10.5,
+     97.0
+    ],
+    [
+     "electronics",
+     "XIAO RP2040, 2 drivers, hall, wiring",
+     7.0,
+     88.0
+    ],
+    [
+     "hardware",
+     "bearings 6704 x2",
+     10.0,
+     91.0
+    ],
+    [
+     "hardware",
+     "GT2 belt, pulleys / idler",
+     5.0,
+     41.5
+    ],
+    [
+     "hardware",
+     "guide rods",
+     5.6,
+     41.5
+    ],
+    [
+     "hardware",
+     "carbon posts x3",
+     5.2,
+     44.5
+    ],
+    [
+     "hardware",
+     "screws, magnets, inserts, latch spring",
+     9.0,
+     41.5
+    ],
+    [
+     "tools",
+     "five tools",
+     64.0,
+     74.5
+    ]
+   ],
+   "tool_tip_z": 141.0,
+   "env_len": 127.0,
+   "env_r": 51.26,
+   "stroke": 69.0,
+   "chamber_L": 61.0,
+   "com_z": 69.97,
+   "moment_Nm": 0.2,
+   "change_s": [
+    1.6672199643493761,
+    1.6672199643493761
+   ],
+   "park_to_tool_s": 1.08,
+   "feed_s": 0.59,
+   "turn_s": 0.49,
+   "pin_stall_A": 3.9,
+   "motors": [
+    "ST3215-HS spin (z18 gears)",
+    "N20 30:1 selector (printed worm)",
+    "N20 100:1 feed (16T GT2 on the shaft)",
+    "XIAO RP2040 + 2 drivers + hall"
+   ],
+   "kill": [],
+   "risk": "N20s need a small controller that bridges to the servo bus; reach stays at 51 mm because of the ST3215-HS.",
+   "pros": [
+    "Same tool tip height as R2 (141 mm)",
+    "Keeps the 1.96 N m / 106 rpm spin that the sim was run against",
+    "Only two N20s and a driver board to add",
+    "No 6 V buck needed"
+   ],
+   "cons": [
+    "Reach 51 mm (spin servo), not 41",
+    "Mixed bus: a small MCU bridges the N20 loops",
+    "Worm and latch are new printed parts to tune"
+   ],
+   "sketch_overlaps": []
+  }
+ ]
+};
+const LEG = {"#8a8f98":"Coupler hand base","#b9c2cc":"Housing / magazine","#2f3a4a":"Servo","#c2417a":"N20 gearmotor","#d08a2c":"Stored tool","#e0522f":"Tool in use","#3d7fd1":"Spinning barrel","#7a4fc9":"Printed gear / worm","#2e9c6a":"Feed"};
+const byKey = Object.fromEntries(STUDY.options.map(o=>[o.key,o]));
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35,1,1,5000);
+camera.up.set(0,0,1); camera.position.set(250,-290,200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0,0,85); controls.enableDamping=true; controls.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x667080,0.9));
+const dl = new THREE.DirectionalLight(0xffffff,0.6); dl.position.set(200,-150,400); scene.add(dl);
+const grid = new THREE.GridHelper(240,12,0x8892a0,0x8892a0); grid.rotation.x=Math.PI/2; grid.material.opacity=.25; grid.material.transparent=true; scene.add(grid);
+let group = null;
+function build(key){
+  if(group){scene.remove(group); group.traverse(o=>{o.geometry&&o.geometry.dispose(); o.material&&o.material.dispose();});}
+  group = new THREE.Group();
+  const sc = SCENES.find(s=>s.key===key);
+  for(const p of sc.prims){
+    let mesh;
+    if(p.t==='cyl'){
+      const a=new THREE.Vector3(...p.p0), b=new THREE.Vector3(...p.p1), d=b.clone().sub(a), L=d.length(); if(L<1e-6) continue;
+      const g=new THREE.CylinderGeometry(p.r,p.r,L,32);
+      const glass = p.c==='#b9c2cc';
+      mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.c,roughness:.6,metalness:.1,transparent:glass,opacity:glass?.35:1,depthWrite:!glass}));
+      mesh.position.copy(a.clone().add(b).multiplyScalar(.5));
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize());
+    } else {
+      mesh=new THREE.Mesh(new THREE.BoxGeometry(...p.s),new THREE.MeshStandardMaterial({color:p.col,roughness:.6}));
+      mesh.position.set(...p.c);
+    }
+    mesh.userData.label=p.label; group.add(mesh);
+  }
+  scene.add(group);
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function panel(key){
+  const o=byKey[key], rec=key===STUDY.recommended;
+  const ch = o.change_s[0]===o.change_s[1] ? o.change_s[1].toFixed(1) : o.change_s[0].toFixed(1)+'–'+o.change_s[1].toFixed(1);
+  document.getElementById('panel').innerHTML = `
+    <h2>${esc(o.key)} ${esc(o.name)}</h2>
+    <div>${rec?'<span class="tag rec">Recommended</span>':''}${o.kill.length?'<span class="tag kill">Fails a kill check</span>':''}</div>
+    <p style="margin:0">${esc(o.principle)}</p>
+    <dl>
+      <dt>Mass</dt><dd>${Math.round(o.mass_g)} g est. (cap 350 g)</dd>
+      <dt>Tool tip from base</dt><dd>${Math.round(o.tool_tip_z)} mm (body ${Math.round(o.env_len)} mm)</dd>
+      <dt>Widest reach</dt><dd>${Math.round(o.env_r)} mm from the axis</dd>
+      <dt>Tool change</dt><dd>${ch} s tool to tool, ${o.park_to_tool_s.toFixed(2)} s from parked</dd>
+      <dt>Moment at coupler</dt><dd>${o.moment_Nm.toFixed(2)} N·m, hand held flat</dd>
+      <dt>12 V stall current</dt><dd>${o.pin_stall_A.toFixed(1)} A of 5.2, every motor stalled</dd>
+      <dt>Motors</dt><dd>${o.motors.map(esc).join('<br>')}</dd>
+    </dl>
+    ${o.kill.length?`<ul class="kills">${o.kill.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}
+    <div><strong>For</strong><ul>${o.pros.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    <div><strong>Against</strong><ul>${o.cons.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    <div class="parts">Main risk: ${esc(o.risk)}</div>`;
+}
+const tabs=document.getElementById('tabs');
+function select(key){
+  for(const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.key===key);
+  build(key); panel(key);
+  try{localStorage.setItem('rbh-opt',key)}catch(e){}
+}
+for(const o of STUDY.options){
+  const b=document.createElement('button'); b.type='button'; b.id='tab-'+o.key; b.dataset.key=o.key;
+  b.textContent=o.key+' '+o.short+(o.key===STUDY.recommended?' (Recommended)':'');
+  if(o.kill.length) b.classList.add('killed');
+  b.onclick=()=>select(o.key); tabs.appendChild(b);
+}
+document.getElementById('legend').innerHTML=Object.entries(LEG).map(([c,n])=>`<span style="--c:${c}">${n}</span>`).join('');
+const sc=STUDY.shared_checks;
+const kv=(o)=>Object.entries(o).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(Array.isArray(v)?v.join(' / '):v)}</dd>`).join('');
+const spinRows=Object.values(STUDY.spin).map(s=>`<tr><td>${esc(s.label)}</td><td>${s.stall_Nm.toFixed(2)}</td><td>${Math.round(s.rpm0)}</td>${s.points.map(p=>`<td>${p.rpm} of ${p.want_rpm}</td>`).join('')}</tr>`).join('');
+const decRows=STUDY.decisions.map(d=>`<h3>${esc(d.decision)}</h3><table><tbody>${d.options.map(o=>`<tr><td><b>${esc(o.key)}</b> ${esc(o.name)}</td><td>${esc(o.verdict)}</td></tr>`).join('')}</tbody></table>`).join('');
+document.getElementById('shared').innerHTML=`<h2>Shared by every option</h2>
+  <p style="margin:0 0 8px">Shorter tools: the cartridge holds the bit directly (a magnetic hex socket), so the chamber drops from 82 to ${Math.round(STUDY.short_tools.chamber_L[0])} mm and the stroke from 90 to ${Math.round(STUDY.short_tools.stroke_mm[0])} mm. Tool reach out of the cartridge is est. ${STUDY.short_tools.prot_mm.join(', ')} mm for the five tools.</p>
+  <h3>Spin: loaded speed (rpm) at each work point of the sim</h3>
+  <table><thead><tr><th>Spin drive</th><th>Stall N·m</th><th>No-load rpm</th><th>0.15 N·m drill</th><th>0.30 N·m screw</th><th>1.00 N·m seat</th></tr></thead><tbody>${spinRows}</tbody></table>
+  ${decRows}
+  <h3>Printed parts and loads</h3><dl>${kv(sc)}</dl>`;
+function resize(){const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view); resize();
+let start = STUDY.recommended; try{const s=localStorage.getItem('rbh-opt'); if(s&&byKey[s]) start=s;}catch(e){}
+select(start);
+(function loop(){controls.update(); renderer.render(scene,camera); requestAnimationFrame(loop);})();
+</script>
