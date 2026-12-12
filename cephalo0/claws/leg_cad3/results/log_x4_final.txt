@@ -1,0 +1,71 @@
+{
+"claw_volume_mm3": 155137.36479517538,
+"claw_centroid_world_mm": [
+50.09901663017575,
+49.57900265928718,
+-64.79423065147132
+],
+"parts_g": {
+"claw_shell_block_g": 197.02445328987275,
+"link1_g": 9.12022854541195,
+"link2_g": 2.787988967223148,
+"chain_g": 54.4319968,
+"sprockets_alu_g": 19.2400694192133,
+"pin_stud_dowels_steel_g": 5.728648945082159,
+"lug_S_g": 0.8439301434612817,
+"tensioner_pads_posts_g": 1.602039847852513,
+"springs_g": 0.4
+},
+"chain_drive_system_per_leg_g": 82.24668515560924,
+"stance": {
+"foot_radius_mm": 197.22481279484185,
+"dome_base_height_mm": 215.39249003678992,
+"cg_height_mm": 218.5996520246581,
+"tip_angle_deg": 32.53646439418292,
+"leg_mass_g": 299.1640655234314,
+"claw_mass_g": 197.02445328987275,
+"claw_cg_above_pole_mm": 85.20576934852868,
+"overall_width_mm": 694.4496255896837,
+"note": "CG of the rest of the robot assumed at +45 mm above the dome base plane (as before, [assumed]); legs from the solids; tip angle = atan(foot radius / sqrt 2 / CG height) for the square footprint, diagonal-edge tipping"
+},
+"stance_with_old_formula_for_comparison": {
+"tip_deg": 32.85828927703845,
+"note": "the earlier formula, claw CG 23 mm too low (sign error)"
+},
+"statics_4kg_mu0p4": {
+"4legs": {
+"F_foot_N": 9.81,
+"shoulder_Nm": 1.2653115444217624,
+"elbow_Nm": 0.3001084218449814,
+"wrist_Nm": 0.827964,
+"shoulder_over_cont_STS3215": 1.2911342290017984,
+"elbow_over_cont_STS3215": 0.3062330835152871,
+"shoulder_over_cont_STS3250": 0.7746805374010789,
+"shoulder_over_rated_STS3215_10kgcm": 1.2911342290017984,
+"shoulder_over_rated_STS3250_16kgcm": 0.8059309200138614
+},
+"3legs": {
+"F_foot_N": 13.08,
+"shoulder_Nm": 1.6870820592290166,
+"elbow_Nm": 0.4001445624599752,
+"wrist_Nm": 1.103952,
+"shoulder_over_cont_STS3215": 1.7215123053357313,
+"elbow_over_cont_STS3215": 0.40831077802038285,
+"shoulder_over_cont_STS3250": 1.0329073832014386,
+"shoulder_over_rated_STS3215_10kgcm": 1.7215123053357313,
+"shoulder_over_rated_STS3250_16kgcm": 1.0745745600184817
+}
+},
+"standup_peak_shoulder_Nm_4kg_mu0p5": 1.3407430771478532,
+"travels": {
+"shoulder_travel_deg": 126.02280594009818,
+"elbow_travel_deg": 33.32506442315055,
+"link2_abs_travel_deg": 159.34787036324872,
+"reach_min_max_mm": [
+99.6656911880914,
+124.74200925365747
+],
+"monotonic": true
+}
+}
+done4
