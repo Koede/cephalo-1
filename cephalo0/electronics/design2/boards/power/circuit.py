@@ -79,8 +79,8 @@ def build():
               spec="MLCC 10 uF 50 V X7R 1210 (5.5 uF at 30 V bias [assumed derating])")
     s.section("2  12 V buck (6.5 A class) and 5 V buck (3 A class), 3.3 V LDO")
     s.add("BUCK_IC", "U2", "12V buck", {"VIN": "VIN_P", "EN": "EN12", "BST": "BST12", "SW": "SW12", "FB": "FB12", "GND": "GND"},
-          params={"VREF": 0.8, "DIV": 15.0, "ILIM": 6.5, "TSS": 1e-3}, mfr="Analog Devices", mpn="LT8640S", tag="[recall]",
-          spec="synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz")
+          params={"VREF": 0.8, "DIV": 15.0, "ILIM": 6.5, "TSS": 1e-3}, mfr="Analog Devices", mpn="LT8645S", tag="[web search result: 3.4 to 65 V input, 8 A; swapped 2026-12-12 for LT8640S (42 V) because the bus peaks at 43.3 V]",
+          spec="synchronous buck, 65 V input, 8 A, 12 V adjustable, enable pin; current limit set to 6.5 A in this netlist (load, not part limit)")
     R("100k", "VIN_P", "EN12", "enable divider top: turn-on at 21 V")
     R("6k04", "EN12", "GND", "enable divider bottom")
     R("133k", "V12", "EN12", "enable hysteresis, turn-off at about 13 V (see ESC board note)")

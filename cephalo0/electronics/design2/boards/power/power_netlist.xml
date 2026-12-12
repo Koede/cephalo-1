@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/home/user/cephalo-1/cephalo0/electronics/design2/boards/power/power.kicad_sch</source>
-    <date>Sun Dec  6 14:06:23 2026</date>
+    <source>/home/user/repo/cephalo0/electronics/design2/boards/power/power.kicad_sch</source>
+    <date>Sat Dec 12 19:58:03 2026</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -939,10 +939,10 @@
       <value>12V buck</value>
       <footprint>Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm</footprint>
       <fields>
-        <field name="Spec">synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz</field>
+        <field name="Spec">synchronous buck, 65 V input, 8 A, 12 V adjustable, enable pin; current limit set to 6.5 A in this netlist (load, not part limit)</field>
       </fields>
       <libsource lib="Cephalo0" part="BUCK_IC" description="buck regulator IC"/>
-      <property name="Spec" value="synchronous buck, 42 V input or more, 6 A or more continuous, 12 V adjustable, enable pin, 400 to 500 kHz"/>
+      <property name="Spec" value="synchronous buck, 65 V input, 8 A, 12 V adjustable, enable pin; current limit set to 6.5 A in this netlist (load, not part limit)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_description" value="buck regulator IC"/>
@@ -1342,7 +1342,7 @@
   </libparts>
   <libraries>
     <library logical="Cephalo0">
-      <uri>/home/user/cephalo-1/cephalo0/electronics/design2/boards/power/Cephalo0.kicad_sym</uri>
+      <uri>/home/user/repo/cephalo0/electronics/design2/boards/power/Cephalo0.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
