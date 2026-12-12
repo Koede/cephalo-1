@@ -25,7 +25,7 @@ def colour(n, sel):
     if n == "spindle": return COL["barrel"]
     if n in ("worm", "feed_screw", "feed_gear_b") or n.startswith(("pinion", "feed_idler")): return COL["gear"]
     if n.startswith(("hw_brg", "hw_pin")): return COL["steel"]
-    if n.startswith(("hw_post", "hw_xiao", "hw_driver")): return COL["belt"]
+    if n.startswith(("hw_post", "hw_mcu", "hw_buck", "hw_driver")): return COL["belt"]
     if n.startswith("coupler"): return COL["coupler"]
     return COL["frame"]
 
@@ -82,4 +82,4 @@ if __name__ == "__main__":
     zcut = C.box(-200, 200, -200, 200, -100, 90.0)
     low = {n: m for n, m in parts_at(phi=36.0).items() if n not in ("cylinder", "bulkhead", "housing", "housing_top", "cap", "spindle", "rail", "rail_low") and not n.startswith(("cart", "hw_post", "pinion", "hw_motor_spin", "hw_brg_pinion", "hw_brg_barrel"))}
     shot(low, -1, [-150, 170, 150], [-14, 4, 12], "toolhand_r2_4.png",
-         "Rear plate level: selector N20 + worm, feed gear train and feed N20, XIAO and drivers (cylinder hidden)", cut=zcut)
+         "Rear plate: selector + worm, feed train, controller, 4 drivers, 5 V buck (cylinder hidden)", cut=zcut)

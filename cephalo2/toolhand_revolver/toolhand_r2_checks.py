@@ -20,7 +20,7 @@ ALLOWED = {frozenset(p) for p in [
     ("worm", "hw_motor_sel"), ("worm", "hw_brg_worm"), ("worm", "cylinder"),
     ("feed_screw", "feed_idler_0"), ("feed_idler_0", "feed_idler_1"), ("feed_idler_1", "feed_gear_b"), ("feed_gear_b", "hw_motor_feed"),
     ("feed_idler_0", "hw_pin_idler_0"), ("feed_idler_1", "hw_pin_idler_1"), ("feed_screw", "hw_brg_screw_top"),
-] + [(f"pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)] + [(f"pinion_{i}", "spindle") for i in range(NM)] + [(f"hw_brg_pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)]}
+] + [(f"pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)] + [(f"hw_brg_pinion_{i}", f"hw_motor_spin_{i}") for i in range(NM)]}
 
 
 def pair_overlaps(asm, moving=None):
@@ -61,13 +61,14 @@ def mass_props(asm, table):
         if mm <= 0 or m.volume() <= 0:
             continue
         tot += mm; mom += mm * centroid(m)
-    extra = sum(r["mass_g"] for r in table if r["part"].startswith(("magnets", "hall", "screws")))
+    extra = sum(r["mass_g"] for r in table if r["part"].startswith(("magnets", "hall", "12 V", "wiring", "fasteners")))
     mom += extra * np.array([0.0, 0.0, 20.0]); tot += extra
     return tot, mom / tot
 
 
 KG = 0.0980665
 NM = len(C.MOTOR_ANG)
+FEED = 75                                                         # feed motor: Pololu N20 75:1 with encoder (1.0 kg cm: the 4.4 mm nut's tilt friction needed more torque than the 30:1)
 SPIN = 75                                                         # spin motors: Pololu 12 V HPCB N20 75:1 (pololu.com/product/3040/specs: 450 rpm, 1.0 kg cm, 0.75 A, 26 mm)
 N20 = {30: (1100, 0.39), 75: (450, 1.0), 100: (330, 1.3), 150: (220, 1.8)}      # ratio -> (no-load rpm, stall kg cm), Pololu 12 V HPCB
 R_WIRE = 12.0 / 0.75                                              # ohm from the 0.75 A stall current at 12 V
@@ -95,46 +96,53 @@ def loads(m_g, com):
     res["selector: wheel tooth stress at motor stall, z15 m1 b5, Y 0.222 (MPa)"] = round(lewis(T_wheel / (r_w / 1000), P["wheel_t"], 1.0, 0.222), 1)
     res["selector: gearbox torque at stall / 20 kg mm limit"] = round(Ts(30) / (20e-3 * g), 2)
     # worm across the five wheel slits: the worm face (6 mm) and the slit (3.8 mm) leave at least 2.2 mm of face engaged when a slit is centred on the worm (mid-turn); the wheel is modelled as a tip ring, no teeth
-    b_min = 6.0 - P["cyl_slit_w"]
-    res["selector: wheel torque path: worm engagement with a slit centred on the worm: engaged face %.1f of 6 mm (min), tooth stress at stall / at the 40 %% current limit / at the 0.02 N m the cylinder needs (MPa, allowed 30)" % b_min] = [round(lewis(T_wheel / (r_w / 1000), b_min, 1.0, 0.222), 1), round(lewis(0.4 * T_wheel / (r_w / 1000), b_min, 1.0, 0.222), 1), round(lewis(0.02 / (r_w / 1000), b_min, 1.0, 0.222), 1)]
+    b_min = 10.0 - 2 * max(0.0, 5.0 - (r_w * math.radians(36.0) - P["cyl_slit_w"] / 2))      # worm 10 long, slits 36 deg either side of the worm at the worst index
+    res["selector: wheel torque path: worm engagement with a slit centred on the worm: engaged face %.1f of 10 mm (min), tooth stress at stall / at the 40 %% current limit / at the 0.02 N m the cylinder needs (MPa, allowed 30)" % b_min] = [round(lewis(T_wheel / (r_w / 1000), b_min, 1.0, 0.222), 1), round(lewis(0.4 * T_wheel / (r_w / 1000), b_min, 1.0, 0.222), 1), round(lewis(0.02 / (r_w / 1000), b_min, 1.0, 0.222), 1)]
     r_s = (P["sleeve_r"][0] + P["sleeve_r"][1]) / 2; w_s = 2 * math.pi * r_s / P["n"] - P["cyl_slit_w"]; t_s = P["sleeve_r"][1] - P["sleeve_r"][0]; L_s = P["z_cyl0"] + P["web_t"] - (P["wheel_zc"] + P["wheel_t"] / 2)
     Z_s = t_s * w_s ** 2 / 6; F_s = T_wheel / (P["n"] * r_s / 1000.0) * 1000.0 / 1000.0
     res["selector: sleeve strips between wheel and first web (%d strips %.1f wide x %.1f thick x %.1f long): bending at motor stall / at the 40 %% current limit / at 0.02 N m (MPa, allowed 30)" % (P["n"], w_s, t_s, L_s)] = [round(F_s * L_s / Z_s, 1), round(0.4 * F_s * L_s / Z_s, 1), round(0.02 / T_wheel * F_s * L_s / Z_s, 1)]
     res["selector: MANDATORY software current limit 40 %% of stall (%.2f A): the strips and the partial teeth at a slit are sized for it, not for stall" % (0.4 * 0.75)] = True
     res["selector: turn 144 deg time (s), motor at 85 % of no-load, +0.10 s ramp"] = round(144.0 / (0.85 * N20[30][0] / 15 * 6) + 0.10, 2)
-    res["selector: backlash est. 0.3 mm at the wheel pitch circle -> chamber position error (deg / mm at the ring)"] = [round(math.degrees(0.3 / r_w), 1), round(0.3 / r_w * C.E, 2)]
-    res["selector: allowed chamber angle error to the bulkhead bore (bore - cartridge radial play 0.6 mm at ring radius 14.46) (deg)"] = round(math.degrees(0.6 / C.E), 1)
-    res["selector: backlash margin (allowed - backlash)/allowed; about 4 %: only valid with one-sided approach + bore lead-in cone, tolerances not budgeted"] = round((math.degrees(0.6 / C.E) - math.degrees(0.3 / r_w)) / math.degrees(0.6 / C.E), 2)
-    # --- feed: N20 30:1 (encoder) -> printed spur train z10-z10-z10-z12 (screw turns 1.2x the motor) -> 2 mm lead printed screw, nut arm
-    lead = P["screw_lead"]; d_m = 3.5; lam_f = math.atan(lead / (math.pi * d_m)); ratio_f = P["gB_z"] / P["gA_z"]; eta_gt = 0.97 ** 3
+    try:
+        _gc_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "toolhand_r2_gearcheck.json")))
+        _fb = [v for k, v in _gc_.items() if k.startswith("worm-wheel free turn")][0]; bl_deg = abs(_fb["1"]) + abs(_fb["-1"])
+    except Exception:
+        bl_deg = math.degrees(0.3 / r_w)
+    res["selector: worm-wheel backlash (free turn of the real teeth, toolhand_r2_gearcheck.py; est. 0.3 mm if the file is missing) -> chamber position error, total (deg / mm at the ring)"] = [round(bl_deg, 2), round(math.radians(bl_deg) * C.E, 2)]
+    res["selector: allowed chamber angle error to the bulkhead bore (bore - cartridge radial play at ring radius %.2f) (deg)" % C.E] = round(math.degrees((P["bulk_bore_r"] - P["cart_r"]) / C.E), 1)
+    res["selector: backlash margin (allowed - backlash)/allowed with the one-sided approach, resin; tolerances (wheel pitch +-0.29 at the ring, chamber +-0.15, play, sleeve) are NOT included: see the tolerance notes"] = round((math.degrees((P["bulk_bore_r"] - P["cart_r"]) / C.E) - bl_deg) / math.degrees((P["bulk_bore_r"] - P["cart_r"]) / C.E), 2)
+    # --- feed: N20 75:1 (encoder) -> printed spur train z10-z10-z10-z12 (screw turns 1.2x the motor) -> 2 mm lead printed screw, nut arm
+    lead = P["screw_lead"]; d_m = 2 * P["screw_r"] - 0.5; lam_f = math.atan(lead / (math.pi * d_m)); ratio_f = P["gB_z"] / P["gA_z"]; eta_gt = 0.97 ** 3
     eta_s = lambda mu: math.tan(lam_f) / math.tan(lam_f + math.atan(mu))
-    T_screw = Ts(30) / ratio_f * eta_gt
+    T_screw = Ts(FEED) / ratio_f * eta_gt
     MU_C, R_C = 0.2, 4.0                                              # thrust collar: gear A and the screw foot ride on the plate pocket floor (printed on printed, mu 0.2, mean contact radius 4 mm)
     k_thread = lead / (2 * math.pi * eta_s(0.25)) / 1000.0          # N m of screw torque per N of thrust, thread only
     k_collar = MU_C * R_C / 1000.0                                  # N m per N, collar
-    F_stall = T_screw / (k_thread + k_collar)
-    v0 = N20[30][0] / 60 * ratio_f * lead
+    A_ARM = (P["arm_head_r0"] + P["arm_r1"]) / 2; MU_T = 0.25                  # the push is 11 mm off the screw axis: the nut is tilted and rubs at both ends
+    k_tilt = 2 * MU_T * (A_ARM / P["nut_L"]) * P["screw_r"] / 1000.0           # N m of screw torque per N of push
+    F_stall = T_screw / (k_thread + k_collar + k_tilt)
+    v0 = N20[FEED][0] / 60 * ratio_f * lead
     arm_travel = C.ARM_TOP0 + C.STROKE - C.ARM_PARK_TOP
     res["feed: arm travel park -> fully fed (mm)"] = round(arm_travel, 1)
     res["feed: screw lead angle (deg), self-locks when mu > tan(lead) = %.3f; efficiency at mu 0.15 / 0.25 / 0.35" % math.tan(lam_f)] = [round(math.degrees(lam_f), 1), [round(eta_s(m), 2) for m in (0.15, 0.25, 0.35)]]
     res["feed: self-locking at mu 0.15 / 0.25 / 0.35 (printed pair, dry; a lubricated pair may backdrive)"] = [0.15 > math.tan(lam_f), 0.25 > math.tan(lam_f), 0.35 > math.tan(lam_f)]
-    res["feed: thrust at motor stall, thread mu 0.25 + collar mu 0.2 at r 4 mm (N); thread alone would give"] = [round(F_stall, 1), round(2 * math.pi * eta_s(0.25) * T_screw / (lead / 1000.0), 1)]
+    res["feed: thrust at motor stall, thread mu 0.25 + collar mu 0.2 at r 4 mm + nut tilt friction mu 0.25 (N); thread alone would give"] = [round(F_stall, 1), round(2 * math.pi * eta_s(0.25) * T_screw / (lead / 1000.0), 1)]
     # screw column: compression between the floor (gear A) and the nut, pinned-pinned Euler on the 3.0 mm core, E 2 / 3 / 5 GPa (vertically printed PA-CF screw, E is a guess until a coupon is pulled)
-    L_c = (C.ARM_TOP0 + C.STROKE - P["nut_L"]) - P["gear_z1"]; I_c = math.pi / 64 * 3.0 ** 4
+    L_c = (C.ARM_TOP0 + C.STROKE - P["nut_L"]) - P["gear_z1"]; I_c = math.pi / 64 * (2 * (P["screw_r"] - 0.5)) ** 4
     F_cr = [round(math.pi ** 2 * E_ * 1e3 * I_c / L_c ** 2, 1) for E_ in (2.0, 3.0, 5.0)]
-    res["feed: screw buckling at full stroke (free length %.0f mm, 3.0 mm core): Euler load for E 2 / 3 / 5 GPa (N); the current limit must stay below the first" % L_c] = F_cr
+    res["feed: screw buckling at full stroke (free length %.0f mm, 4.0 mm core): Euler load for E 2 / 3 / 5 GPa (N); the current limit must stay below the first" % L_c] = F_cr
     res["feed: no-load screw speed (mm/s); stroke time at 85 % of it (s)"] = [round(v0, 1), round(arm_travel / (0.85 * v0), 2)]
     F_need = 8.0 + 2.0                                              # 8 N seat push + ~2 N sliding friction of the arm in its slots
     res["feed: advance under the 8 N push + 2 N friction: share of stall thrust, motor current (A), heat (W), heat / continuous guideline (x)"] = [round(F_need / F_stall, 2), round(F_need / F_stall * 0.75, 2), round((F_need / F_stall * 0.75) ** 2 * R_WIRE, 2), round((F_need / F_stall) ** 2 / 0.25 ** 2, 2)]
     res["feed: hold current at the 8 N push: 0 only if the pair self-locks with the collar dry (mu 0.25 > %.3f); vibration can still walk it, so hold a small current or count encoder steps (A)" % math.tan(lam_f)] = 0.0 if 0.25 > math.tan(lam_f) else round(8 / F_stall * 0.75, 2)
     Zs = P["arm_w"] * P["arm_t"] ** 2 / 6; Lv = (P["arm_head_r0"] + P["arm_r1"]) / 2 - P["nut_r"]
     res["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"] = [round(8 * Lv / Zs, 1), round(15 * Lv / Zs, 1), round(F_stall * Lv / Zs, 1)]
-    F_lim = 12.0                                                    # just under the lowest Euler load; the 10 N advance is 78 % of it: thin
-    res["feed: MANDATORY current limit: thrust cap %.1f N (lowest Euler load %.1f N, so the 10 N advance has little margin) = %.0f %% of stall = %.2f A; arm root bending there (MPa, allowed 30)" % (F_lim, F_cr[0], 100 * F_lim / F_stall, 0.75 * F_lim / F_stall)] = round(F_lim * Lv / Zs, 1)
-    res["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] = round(lewis(Ts(30) / (P["gA_z"] * P["g1_m"] / 2 / 1000), P["g1_b"], P["g1_m"], 0.2), 1)
-    res["feed: screw thread shear at stall, 2.5 turns of a 2-start 1 mm pitch thread, depth 0.5 (MPa)"] = round(F_stall / (math.pi * 3.5 * 5.0 * 0.5), 2)
-    res["feed: gearbox torque at stall / 20 kg mm limit"] = round(Ts(30) / (20e-3 * g), 2)
-    # --- spin: five N20 75:1, z12 -> z42 m0.8
+    F_lim = 12.5                                                    # the z10 tooth sets it (30 MPa at 12.5 N; the screw would allow 44 N); the 10 N advance is 80 % of it: thin
+    res["feed: MANDATORY current limit: thrust cap %.1f N (the z10 feed tooth sets it, lowest Euler load %.1f N; the 10 N advance is 80 %% of the cap: thin) = %.0f %% of stall = %.2f A; arm root bending there (MPa, allowed 30)" % (F_lim, F_cr[0], 100 * F_lim / F_stall, 0.75 * F_lim / F_stall)] = round(F_lim * Lv / Zs, 1)
+    res["feed: gear tooth stress z10 m1 b2.0 Y 0.2 at motor stall / at the thrust cap (MPa, allowed 30): the cap is what protects the train"] = [round(lewis(Ts(FEED) / (P["gA_z"] * P["g1_m"] / 2 / 1000), P["g1_b"], P["g1_m"], 0.2), 1), round(lewis(Ts(FEED) * F_lim / F_stall / (P["gA_z"] * P["g1_m"] / 2 / 1000), P["g1_b"], P["g1_m"], 0.2), 1)]
+    res["feed: screw thread shear at stall, 3.6 turns of a 2-start 1 mm pitch thread (nut 7.2 long), depth 0.5 (MPa)"] = round(F_stall / (math.pi * d_m * P["nut_L"] * 0.5), 2)
+    res["feed: gearbox torque at stall / 20 kg mm limit"] = round(Ts(FEED) / (20e-3 * g), 2)
+    # --- spin: five N20 75:1, z12 -> z40 m0.8
     ratio = P["ring_z"] / P["pin_z"]; eta_g = 0.85; eta_pk = 0.95
     pin_r = C.PIN_PD / 2 / 1000; ring_r = C.RING_PD / 2 / 1000
     T_barrel_stall = NM * Ts(SPIN) * ratio * eta_pk                  # peak (stall) torque with the high efficiency 0.95 (design twist for the coupler)
@@ -146,7 +154,7 @@ def loads(m_g, com):
         w = N20[SPIN][0] / ratio * max(0.0, 1 - T / T_stall85)
         Tm = T / (NM * ratio * eta_g); share = Tm / Ts(SPIN); I = share * 0.75 + 0.065
         res["spin %s: speed (rpm, wanted %d), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)" % (nm, rpm)] = [round(w, 1), rpm, bool(w >= rpm), round(share, 2), round(I, 2), round(I ** 2 * R_WIRE, 2), round(I ** 2 / (0.25 * 0.75) ** 2, 1)]
-    res["spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z42 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
+    res["spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z40 Y 0.36"] = [round(lewis(F_t, P["g_b"], P["g_m"], 0.2), 1), round(lewis(F_t, P["g_b"], P["g_m"], 0.36), 1)]
     res["spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)"] = [round(F_t, 1), round(math.hypot(F_t, F_t * math.tan(math.radians(20))) * 5.0 * 4.0 / 9.0 / (math.pi * 3.0 ** 3 / 32), 1)]
     res["spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)"] = round(Ts(SPIN) * 1000 / 1.2 / 12.0, 1)
     res["spin: gearbox torque at the seat move / 20 kg mm limit, with %d / %d / %d pinions carrying the load" % (NM, NM - 1, NM - 2)] = [round(1.0 / (n * ratio * eta_g) / (20e-3 * g), 2) for n in (NM, NM - 1, NM - 2)]
@@ -277,7 +285,7 @@ def main():
         "deployed flange to bulkhead bore (radial)": gap(D["cart0"][0], D["bulkhead"][0]),
         "parked arm to C-rail": gap(A["carriage"][0], A["rail"][0]),
         "parked arm to lower rail": gap(A["carriage"][0], A["rail_low"][0]),
-        "screw in the nut, radial (nut bore r 2.1 on screw r 2.0)": gap(A["carriage"][0], A["feed_screw"][0]),
+        "screw in the nut, radial (nut bore r 2.62 on screw r 2.5)": gap(A["carriage"][0], A["feed_screw"][0]),
         "stored flanges to lower rail (the home-stop gap)": gap(tails, A["rail_low"][0]),
         "cylinder to lower rail": gap(cyl, A["rail_low"][0]),
         "parked arm to rear plate": gap(A["carriage"][0], A["rear_plate"][0]),
@@ -305,7 +313,7 @@ def main():
         "selector motor to spin motors": min(gap(A["hw_motor_sel"][0], A["hw_motor_spin_%d" % i][0]) for i in range(NM)),
         "spin motors to rail": min(gap(A["hw_motor_spin_%d" % i][0], A["rail"][0]) for i in range(NM)),
         "deployed tool to housing_top": gap(D["cart0"][0], D["housing_top"][0]),
-        "xiao to cylinder": gap(A["hw_xiao"][0], cyl),
+        "controller board to cylinder": gap(A["hw_mcu"][0], cyl),
     }
     res["5 min gaps (mm)"] = G
     res["5b worm crest to rear plate (mm)"] = gap(A["worm"][0], A["rear_plate"][0])

@@ -14,6 +14,17 @@ Every motor is a Pololu 12 V HPCB micro metal gearmotor (12 x 10 mm, 3 mm D shaf
 | feed | belt carriage on two rods, outside | same | **lead screw on the cylinder axis, arm through slits** |
 | spin motors | 1 servo | 4 N20 | **5 N20 75:1 at 0/72/144/216/288 deg (no net gear side force)** |
 
+## Physical-build pass (2026-12-12; Forest: "assure everything is physical")
+A six-lens audit (printability, gears and threads, bought parts, assembly, electrical, tolerance mechanics; 12 agents, every finding adversarially re-checked) found **72 findings, 8 blockers**. Fixed in the CAD and re-checked (all sweeps still pass, single solids, `toolhand_r2_gearcheck.py` all mesh checks pass):
+- **Real gears and threads** (new `toolhand_r2_gears.py`): involute teeth with profile shift and stub teeth on the five pinions (z12 m0.8), the ring (z40: all five pinions at 72 deg see the same tooth phase, z42 did not), feed gears z10, selector wheel z15 and a real 1-start m1 worm; a real 2-start lead-2 screw and nut thread. Pinion/ring backlash 0.11 mm; worm-wheel free turn +-0.75 deg (0.38 mm at the chamber ring); feed centre distances re-derived from the shifts.
+- **D-flats** on every motor shaft part (pinions, gear B, worm), bearing journals and seats sized to 6704/683 with real tolerances, bayonet entry + new `lip_ring` part to retain the barrel front.
+- **Housing**: five printed tie-rod bosses (M2x35 into heat-set inserts), bulkhead and housing ribs, motor-tube corner pads, wire grooves for the 144/216 deg motors, hand-screw windows, rail_low windows.
+- **Feed**: nut 7.2 long (tilt friction), screw core 4.0, feed motor 75:1, thrust cap 12.5 N (z10 tooth), stroke about 5 s (was 2 s).
+- **Electronics stack (all bought)**: RP2040-Zero controller, four Pololu DRV8874 carriers (#4035: spin bank A three motors, bank B two, selector, feed), Pololu D24V5F5 5 V buck, 12 V rail caps/TVS/PTC. Mass now **298.0 g** (J build 286.8 g; consumables rows added to the part table).
+- New numbers: spin ratio 3.33, no-load 135 rpm, drill 0.15 N m at 120 rpm, screw 0.30 N m at 106 rpm, **seat 1.0 N m at 37.8 rpm (misses the 40 rpm target)**, stall 1.55 N m, 12 V pin all seven stalled 5.25 A vs 5.2 A (marginal; firmware limit), feed stall thrust 20.4 N, Euler 44 N, tooth 49 MPa at stall / 30 at the cap.
+Still open (specified in the BOM or notes, **not in the CAD**): hall sensors and the home / barrel-0 / arm-park magnet pockets are not placed; bulkhead-on-post retention is glue (no cross pin); rail gap changes; DRV8874 current limits (VREF) and the 40 % selector limit are firmware/hardware settings to be set on the bench; M4 bought-rod screw option not taken (printed resin screw kept); magnet pull-back still unproven; hand-base screws are reached only by teardown (4 tie screws, barrel module off). Print plan: resin (0.05 mm) for gears, cylinder, cartridges, spindle, screw, nut arm, worm, rails; FDM (PETG/PA-CF) for plate, housing, top, bulkhead, cap; rear_plate (78.8 x 83.7) must be rotated on a 130x80 resin bed. Print a coupon for every fit before the real parts.
+Numbers in older sections below (mass, feed 30:1, 8 N, z42) are superseded by this section where they differ.
+
 ## How the central feed works
 - **Column**: a stationary slotted printed tube (r 3.7..4.6) on the cylinder axis, part of `feed_base`, with a 683ZZ in its top.
 - **Sleeve**: the cylinder rotates on the column through a printed sleeve (r 4.8..6.0). Lightening keeps the sleeve only at the worm wheel, a hub ring at the middle web and the top 6 mm.
