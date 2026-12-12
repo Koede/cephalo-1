@@ -35,30 +35,33 @@
   "rail_lo_gap": 0.3,
   "groove_w2": 4.0,
   "rib_w2": 3.4,
+  "bulk_bore_r": 8.4,
   "col_r": [
    3.7,
-   4.6
+   4.9
   ],
   "sleeve_r": [
-   4.8,
-   6.0
+   5.2,
+   6.4
   ],
-  "slit_w": 3.4,
-  "cyl_slit_w": 3.8,
-  "arm_w": 3.0,
+  "slit_w": 3.5,
+  "cyl_slit_w": 3.9,
+  "arm_w": 2.9,
   "arm_t": 3.5,
   "arm_head_w": 5.0,
   "arm_head_r0": 8.8,
   "arm_r1": 13.5,
-  "nut_L": 4.4,
+  "nut_L": 7.2,
   "nut_r": 3.4,
-  "screw_r": 2.0,
+  "nut_up": 2.4,
+  "screw_r": 2.5,
   "screw_lead": 2.0,
+  "nut_clr": 0.12,
   "arm_park_top": 7.8,
   "arm_gap": 0.2,
   "pm_d": 3.0,
   "pm_h": 1.5,
-  "pm_off": 3.3,
+  "pm_off": 3.7,
   "rear_bore": 1.2,
   "feed_az": 84.0,
   "gA_z": 10,
@@ -75,14 +78,16 @@
    340.0,
    190.0
   ],
-  "sp_bore": 7.7,
-  "sp_journal": 10.0,
+  "sp_bore": 7.8,
+  "sp_journal": 9.95,
   "lip_r": 6.3,
   "brg": [
    10.0,
    13.5,
    4.0
   ],
+  "seat_bo": 13.62,
+  "seat683": 3.62,
   "spacer_r": 11.5,
   "plate_t": 3.0,
   "worm_pd": 8.0,
@@ -90,16 +95,32 @@
   "wheel_m": 1.0,
   "wheel_zc": 10.7,
   "wheel_t": 5.0,
-  "ring_z": 42,
+  "ring_z": 40,
   "pin_z": 12,
   "g_m": 0.8,
   "g_b": 6.0,
+  "backlash_dR": 0.15,
+  "pin_x": 0.3,
+  "ring_x": -0.3,
+  "g_ha": 0.8,
+  "g_thin": 0.05,
+  "feed_x": 0.2,
+  "feed_ha": 0.9,
+  "wheel_x": 0.12,
+  "wheel_ha": 0.8,
+  "wheel_thin": 0.15,
+  "worm_thin": 0.1,
+  "worm_bl": 0.1,
+  "bore_r": 1.6,
+  "dflat": 1.0,
+  "dbore_r": 1.55,
+  "dbore_flat": 1.05,
   "n20": {
    "w": 12.0,
    "h": 10.0,
    "L": 25.6,
-   "L_spin": 26.0,
-   "L_enc": 32.5,
+   "L_spin": 25.6,
+   "L_enc": 32.9,
    "shaft_r": 1.5,
    "shaft_L": 9.0
   }
@@ -121,105 +142,105 @@
    "part": "rear_plate",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 13.3,
-   "mass_g": 15.95
+   "volume_cm3": 14.9,
+   "mass_g": 17.88
   },
   {
    "part": "feed_base",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 4.01,
-   "mass_g": 4.81
+   "volume_cm3": 4.67,
+   "mass_g": 5.61
   },
   {
    "part": "rail",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 1.16,
-   "mass_g": 1.39
+   "volume_cm3": 1.3,
+   "mass_g": 1.57
   },
   {
    "part": "rail_low",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 1.58,
-   "mass_g": 1.89
+   "volume_cm3": 1.21,
+   "mass_g": 1.45
   },
   {
    "part": "bulkhead",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 5.74,
-   "mass_g": 6.89
+   "volume_cm3": 5.46,
+   "mass_g": 6.55
   },
   {
    "part": "housing",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 11.3,
-   "mass_g": 13.56
+   "volume_cm3": 13.77,
+   "mass_g": 16.52
   },
   {
    "part": "housing_top",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 7.62,
-   "mass_g": 9.14
+   "volume_cm3": 7.6,
+   "mass_g": 9.12
   },
   {
    "part": "cap",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.59,
-   "mass_g": 0.71
+   "volume_cm3": 0.77,
+   "mass_g": 0.92
   },
   {
    "part": "worm",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.58,
-   "mass_g": 0.69
+   "volume_cm3": 0.82,
+   "mass_g": 0.99
   },
   {
    "part": "feed_screw",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 1.31,
-   "mass_g": 1.57
+   "volume_cm3": 1.85,
+   "mass_g": 2.22
   },
   {
    "part": "feed_idler_0",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.21,
-   "mass_g": 0.25
+   "volume_cm3": 0.14,
+   "mass_g": 0.17
   },
   {
    "part": "feed_idler_1",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.21,
-   "mass_g": 0.25
+   "volume_cm3": 0.14,
+   "mass_g": 0.17
   },
   {
    "part": "feed_gear_b",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.29,
-   "mass_g": 0.35
+   "volume_cm3": 0.22,
+   "mass_g": 0.26
   },
   {
    "part": "hw_motor_sel",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.96,
+   "volume_cm3": 4.0,
    "mass_g": 10.5
   },
   {
    "part": "hw_motor_feed",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.96,
+   "volume_cm3": 4.0,
    "mass_g": 10.5
   },
   {
@@ -268,15 +289,15 @@
    "part": "hw_motor_spin_0",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.18,
+   "volume_cm3": 3.13,
    "mass_g": 9.5
   },
   {
    "part": "pinion_0",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.42,
+   "mass_g": 0.5
   },
   {
    "part": "hw_brg_pinion_0",
@@ -289,15 +310,15 @@
    "part": "hw_motor_spin_1",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.18,
+   "volume_cm3": 3.13,
    "mass_g": 9.5
   },
   {
    "part": "pinion_1",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.42,
+   "mass_g": 0.5
   },
   {
    "part": "hw_brg_pinion_1",
@@ -310,15 +331,15 @@
    "part": "hw_motor_spin_2",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.18,
+   "volume_cm3": 3.13,
    "mass_g": 9.5
   },
   {
    "part": "pinion_2",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.42,
+   "mass_g": 0.5
   },
   {
    "part": "hw_brg_pinion_2",
@@ -331,15 +352,15 @@
    "part": "hw_motor_spin_3",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.18,
+   "volume_cm3": 3.13,
    "mass_g": 9.5
   },
   {
    "part": "pinion_3",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.42,
+   "mass_g": 0.5
   },
   {
    "part": "hw_brg_pinion_3",
@@ -352,15 +373,15 @@
    "part": "hw_motor_spin_4",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 3.18,
+   "volume_cm3": 3.13,
    "mass_g": 9.5
   },
   {
    "part": "pinion_4",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 0.55,
-   "mass_g": 0.66
+   "volume_cm3": 0.42,
+   "mass_g": 0.5
   },
   {
    "part": "hw_brg_pinion_4",
@@ -370,74 +391,123 @@
    "mass_g": 0.0
   },
   {
-   "part": "hw_xiao",
+   "part": "hw_mcu",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 1.47,
+   "volume_cm3": 1.35,
    "mass_g": 3.0
   },
   {
    "part": "hw_driver_0",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 0.58,
-   "mass_g": 1.6
+   "volume_cm3": 0.81,
+   "mass_g": 0.9
   },
   {
    "part": "hw_driver_1",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 0.58,
-   "mass_g": 1.6
+   "volume_cm3": 0.81,
+   "mass_g": 0.9
   },
   {
    "part": "hw_driver_2",
    "kind": "bought",
    "material": "bought",
-   "volume_cm3": 0.58,
-   "mass_g": 1.6
+   "volume_cm3": 0.81,
+   "mass_g": 0.9
+  },
+  {
+   "part": "hw_driver_3",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.79,
+   "mass_g": 0.9
+  },
+  {
+   "part": "hw_buck",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.39,
+   "mass_g": 0.6
   },
   {
    "part": "hw_post_0",
    "kind": "bought",
    "material": "carbon",
    "volume_cm3": 1.06,
-   "mass_g": 1.65
+   "mass_g": 1.64
   },
   {
    "part": "hw_post_1",
    "kind": "bought",
    "material": "carbon",
    "volume_cm3": 1.06,
-   "mass_g": 1.65
+   "mass_g": 1.64
   },
   {
    "part": "hw_post_2",
    "kind": "bought",
    "material": "carbon",
    "volume_cm3": 1.06,
-   "mass_g": 1.65
+   "mass_g": 1.64
+  },
+  {
+   "part": "hw_tie_0",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.13,
+   "mass_g": 1.03
+  },
+  {
+   "part": "hw_tie_1",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.13,
+   "mass_g": 1.03
+  },
+  {
+   "part": "hw_tie_2",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.13,
+   "mass_g": 1.03
+  },
+  {
+   "part": "hw_tie_3",
+   "kind": "bought",
+   "material": "steel",
+   "volume_cm3": 0.13,
+   "mass_g": 1.03
   },
   {
    "part": "cylinder",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 15.06,
-   "mass_g": 18.07
+   "volume_cm3": 15.01,
+   "mass_g": 18.01
   },
   {
    "part": "carriage",
    "kind": "print",
    "material": "cf_resin",
    "volume_cm3": 0.23,
-   "mass_g": 0.27
+   "mass_g": 0.28
   },
   {
    "part": "spindle",
    "kind": "print",
    "material": "cf_resin",
-   "volume_cm3": 7.75,
-   "mass_g": 9.3
+   "volume_cm3": 5.82,
+   "mass_g": 6.99
+  },
+  {
+   "part": "lip_ring",
+   "kind": "print",
+   "material": "cf_resin",
+   "volume_cm3": 0.23,
+   "mass_g": 0.28
   },
   {
    "part": "cartridge0",
@@ -510,28 +580,42 @@
    "mass_g": 4.6
   },
   {
-   "part": "magnets (spare-bit cartridge 6x3, cylinder home, barrel 0 only (the keyed cartridge only turns back into its chamber at 0), arm park; 6 pull-back 3x1.5 N52 in the arm head and five flanges) (est.)",
+   "part": "magnets: five 6x3 N52 (cartridge hex-floor pockets, spare-bit pickup) + nine 3x1.5 N52 (arm head, five flanges, cylinder home, barrel 0, arm park); polarity marked, CA gel (est.)",
    "kind": "bought",
    "material": "bought",
    "volume_cm3": 0.0,
-   "mass_g": 1.8
+   "mass_g": 3.9
   },
   {
-   "part": "hall switches x4 + wiring + zip ties (est.)",
+   "part": "hall sensors x5 (cylinder home, barrel 0, arm park, arm top, cartridge seated; DRV5032 or A3144 class, to be placed: NOT in the CAD yet) + 30 AWG wire (est.)",
    "kind": "bought",
    "material": "bought",
    "volume_cm3": 0.0,
-   "mass_g": 5.0
+   "mass_g": 2.5
   },
   {
-   "part": "screws and inserts: 4 x M3x8 DIN 7991, 4 x M2x3 feed base, M2 / M1.6 (est.)",
+   "part": "12 V rail: 220 uF polymer + 0.1 uF at each of 7 motors + TVS + 5 A fast PTC (est.)",
    "kind": "bought",
    "material": "bought",
    "volume_cm3": 0.0,
-   "mass_g": 5.0
+   "mass_g": 3.0
+  },
+  {
+   "part": "wiring: 20 AWG 12 V / GND from the coupler pads, 28 AWG signals, JST SH pigtails, heat shrink (est.)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 4.0
+  },
+  {
+   "part": "fasteners: 4 x M3x8 DIN 7991 hand base, 4 x M2x3 thread-forming feed base, 4 x M2x35 DIN 912 tie screws are modelled; also 4 x M2 heat-set inserts (OD 3.2) in the bulkhead bosses (est.)",
+   "kind": "bought",
+   "material": "bought",
+   "volume_cm3": 0.0,
+   "mass_g": 3.0
   }
  ],
- "total_mass_g": 286.8,
+ "total_mass_g": 298.0,
  "stl": [
   "rear_plate.stl",
   "feed_base.stl",
@@ -541,8 +625,6 @@
   "housing.stl",
   "housing_top.stl",
   "cap.stl",
-  "worm.stl",
-  "feed_screw.stl",
   "feed_idler_0.stl",
   "feed_idler_1.stl",
   "feed_gear_b.stl",
@@ -553,7 +635,10 @@
   "pinion_4.stl",
   "cylinder.stl",
   "nut_arm.stl",
+  "worm.stl",
+  "feed_screw.stl",
   "spindle.stl",
+  "lip_ring.stl",
   "cartridge_x5.stl"
  ]
 }

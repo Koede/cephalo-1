@@ -75,7 +75,7 @@ def groups_and_colours():
                 barrel="#3d86d6", feed="#2f9a63", cart="#55595f", tool="#e39a2c", coupler="#8b9097", pcb="#2c6e3a")
     for n, (m, mat, kind) in B["fixed"].items():
         if n.startswith("hw_motor"): c, g, me = COLS["motor"], "servos", False
-        elif n.startswith(("hw_xiao", "hw_driver")): c, g, me = COLS["pcb"], "servos", False
+        elif n.startswith(("hw_mcu", "hw_buck", "hw_driver")): c, g, me = COLS["pcb"], "servos", False
         elif n in ("feed_screw", "feed_gear_b") or n.startswith("feed_idler"): c, g, me = COLS["gear"], "feed", False
         elif n == "feed_base": c, g, me = COLS["feed"], "feed", False
         elif n in ("hw_pin_idler_0", "hw_pin_idler_1", "hw_brg_screw_top"): c, g, me = COLS["steel"], "feed", True
@@ -136,32 +136,34 @@ def plots(chk, path):
     import matplotlib.pyplot as plt
     L = chk["loads"]; Lk = lambda p: [x for k_, x in L.items() if k_.startswith(p)][0]; fig, ax = plt.subplots(2, 2, figsize=(15, 10.5), dpi=110)
     # 1: spin torque-speed
-    Ts_ = Lk("spin: barrel stall torque")[0]
-    W0 = Lk("spin: no-load barrel speed"); a = ax[0, 0]; T = np.linspace(0, Ts_, 50); a.plot(T, W0 * (1 - T / Ts_), color="#1d6fb8", lw=2.2, label="5 x N20 75:1 at 12 V (stall %.2f N m at 0.95 efficiency)" % Ts_)
+    Ts_ = Lk("spin: barrel stall torque")[0]; Tsl = Ts_ * 0.85 / 0.95  # loaded line: gear efficiency 0.85, as in the checks
+    W0 = Lk("spin: no-load barrel speed"); a = ax[0, 0]; T = np.linspace(0, Tsl, 50); a.plot(T, W0 * (1 - T / Tsl), color="#1d6fb8", lw=2.2, label="5 x N20 75:1 at 12 V (stall %.2f N m at 0.85 efficiency, %.2f at 0.95)" % (Tsl, Ts_))
     for nm, Tq, rpm, c in (("drill", 0.15, 100, "#2f9a63"), ("screw", 0.30, 60, "#e0a33a"), ("seat", 1.00, 40, "#d2542d")):
-        a.plot([Tq], [rpm], "o", color=c, ms=9); a.annotate("%s: wanted %d rpm at %.2f N m (line gives %.0f)" % (nm, rpm, Tq, W0 * (1 - Tq / Ts_)), (Tq, rpm), (8, -14), textcoords="offset points", fontsize=9)
+        a.plot([Tq], [rpm], "o", color=c, ms=9); a.annotate("%s: wanted %d rpm at %.2f N m (line gives %.0f)" % (nm, rpm, Tq, W0 * (1 - Tq / Tsl)), (Tq, rpm), ((-250 if nm == "seat" else 8), (14 if nm == "seat" else -14)), textcoords="offset points", fontsize=9)
     a.axvline(1.9, color="#888", ls="--"); a.text(1.88, 5, "coupler design twist 1.9 N m", rotation=90, ha="right", fontsize=9, color="#555")
     a.set(xlabel="barrel torque (N m)", ylabel="barrel speed (rpm)", title="Spin: torque-speed line and working points", xlim=(0, 2.0), ylim=(0, 105)); a.legend(loc="lower left", fontsize=9); a.grid(alpha=.3)
     # 2: margins (load / allowable), lower is better
     a = ax[0, 1]
-    rows = [("selector wheel tooth, motor stall (30 MPa)", L["selector: wheel tooth stress at motor stall, z15 m1 b5, Y 0.222 (MPa)"] / 30.0),
-            ("spin pinion tooth, one motor stall (30 MPa)", Lk("spin: pinion z12 m0.8 b")[0] / 30.0),
-            ("feed arm root bending at the 15 N current limit (30 MPa)", L["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"][1] / 30.0),
-            ("feed arm root bending at motor stall (needs the limit)", L["feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30"][2] / 30.0),
-            ("feed gear tooth z10, motor stall (30 MPa)", L["feed: gear tooth stress at motor stall, z10 m1 b2.0 Y 0.2 (MPa)"] / 30.0),
-            ("pinion shaft bending (est. 200 MPa steel)", L["spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)"][1] / 200.0),
-            ("gearbox torque, seat move, 4 of 5 pinions sharing (20 kg mm)", Lk("spin: gearbox torque at the seat move")[1]),
-            ("selector gearbox at stall (20 kg mm)", L["selector: gearbox torque at stall / 20 kg mm limit"]),
-            ("feed advance heat (4.8x the heat at 25 % torque; limit set at 4x, transient)", L["feed: advance under the 8 N push + 2 N friction: share of stall thrust, motor current (A), heat (W), heat / continuous guideline (x)"][3] / 4.0),
-            ("selector sleeve strips at the 40 % current limit (30 MPa)", Lk("selector: sleeve strips")[1] / 30.0),
-            ("selector tooth where a slit crosses the worm, 40 % limit (30 MPa)", Lk("selector: wheel torque path")[1] / 30.0),
-            ("selector tooth where a slit crosses the worm, motor stall (30 MPa)", Lk("selector: wheel torque path")[0] / 30.0),
+    rows = [("selector wheel tooth, motor stall (30 MPa)", Lk("selector: wheel tooth stress")/ 30.0),
+            ("selector tooth at a slit, motor stall (30 MPa)", Lk("selector: wheel torque path")[0] / 30.0),
+            ("selector sleeve strips, 40 % limit (30 MPa)", Lk("selector: sleeve strips")[1] / 30.0),
+            ("spin pinion tooth, one motor stall (30 MPa)", Lk("spin: pinion z12")[0] / 30.0),
+            ("spin ring gear tooth, one motor stall (30 MPa)", Lk("spin: pinion z12")[1] / 30.0),
+            ("feed gear tooth z10 at motor stall (30 MPa)", Lk("feed: gear tooth stress")[0] / 30.0),
+            ("feed gear tooth z10 at the 12.5 N cap (30 MPa)", Lk("feed: gear tooth stress")[1] / 30.0),
+            ("feed arm root bending at the cap (30 MPa)", Lk("feed: MANDATORY") / 30.0),
+            ("feed arm root bending at motor stall (needs the cap)", Lk("feed: arm root bending")[2] / 30.0),
+            ("feed 10 N advance vs the 12.5 N cap", 10.0 / 12.5),
             ("feed 10 N advance vs lowest screw buckling load", 10.0 / Lk("feed: screw buckling")[0]),
-            ("12 V pin, all seven motors stalled (5.2 A)", Lk("12 V pin: all")[0] / 5.2),
-            ("coupler twist at spin stall (1.9 N m)", Ts_ / 1.9),
-            ("selector chamber error vs bore tolerance", 2.3 / 2.4),
-            ("selector chamber error vs arm slit tolerance", 2.3 / chk["3c chamber angle error the arm slits tolerate, + / - side (deg); the bulkhead bore tolerates 2.4"]["1"]),
-            ("pull-back: friction need / magnet force at the ready gap", L["pull-back: needed to slide a cartridge home: friction of the 0.3 mm play in the chamber and barrel ribs, about 0.3 x 1 N side load (N, est.); margin (x)"][0] / L["pull-back: magnet pair force, face to face / at the 0.4 mm gap of the ready position (N, est.)"][1])]
+            ("pinion shaft bending (est. 200 MPa steel)", Lk("spin: tangential force")[1] / 200.0),
+            ("spin gearbox, seat move, 4 of 5 pinions (20 kg mm)", Lk("spin: gearbox torque at the seat move")[1]),
+            ("feed gearbox at stall (20 kg mm)", Lk("feed: gearbox torque")),
+            ("selector gearbox at stall (20 kg mm)", Lk("selector: gearbox torque")),
+            ("12 V pin, all seven motors stalled (5.2 A)", Lk("12 V pin: all 7")[0] / 5.2),
+            ("coupler twist at spin stall (1.9 N m)", Lk("coupler: twist")[1]),
+            ("seat move: wanted 40 rpm / line gives %.1f" % Lk("spin seat 1.00")[0], 40.0 / Lk("spin seat 1.00")[0]),
+            ("selector backlash use of the bore budget (tolerances excluded)", 1.0 - Lk("selector: backlash margin")),
+            ("pull-back: friction need / magnet force at the ready gap", Lk("pull-back: needed")[0] / Lk("pull-back: magnet pair")[1])]
     rows.sort(key=lambda r: r[1]); y = np.arange(len(rows))
     a.barh(y, [r[1] for r in rows], color=["#d2542d" if r[1] > 1 else "#e0a33a" if r[1] > 0.7 else "#39a0e0" for r in rows])
     a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=8.5); a.axvline(1.0, color="k", lw=1.2); a.set(xlabel="load / allowable (1.0 = limit)", title="Load margins at the worst case (lower is better)"); a.grid(alpha=.3, axis="x")
@@ -175,13 +177,13 @@ def plots(chk, path):
         k = ("printed: housing + top + bulkhead + cap" if n in ("housing", "housing_top", "bulkhead", "cap") else "printed: rear plate + rail" if n in ("rear_plate", "rail", "rail_low") else
              "printed: cylinder + worm" if n in ("cylinder", "worm") else "printed: spindle + pinions" if n in ("spindle",) or n.startswith("pinion") else
              "printed: feed base, screw, gears, arm" if n in ("carriage", "feed_base", "feed_screw", "feed_gear_b") or n.startswith("feed_idler") else "printed: cartridges" if n.startswith("cartridge") else
-             "N20 motors" if n.startswith("hw_motor") else "tools" if n.startswith("tool") else "electronics" if n.startswith(("hw_xiao", "hw_driver", "hall")) else
+             "N20 motors" if n.startswith("hw_motor") else "tools" if n.startswith("tool") else "electronics" if n.startswith(("hw_mcu", "hw_buck", "hw_driver", "hall")) else
              "bearings, pins, screws, magnets" if (r["kind"] == "bought") else "other printed")
         buckets[k] = buckets.get(k, 0) + r["mass_g"]
     ks = sorted(buckets, key=buckets.get); a.barh(range(len(ks)), [buckets[k] for k in ks], color="#6a7fa8")
     a.set_yticks(range(len(ks))); a.set_yticklabels(ks, fontsize=9)
     for i, k in enumerate(ks): a.text(buckets[k] + 1, i, "%.0f g" % buckets[k], va="center", fontsize=9)
-    a.set(xlabel="g", title="Mass %.0f g (R2 first build 287.5 g; rev 1 as built 347 g)" % chk["mass (g)"]); a.grid(alpha=.3, axis="x")
+    a.set(xlabel="g", title="Mass %.0f g (J build before the physical pass: 286.8 g)" % chk["mass (g)"]); a.grid(alpha=.3, axis="x")
     # 4: clearances
     a = ax[1, 1]; g = chk["5 min gaps (mm)"]; ks = sorted(g, key=g.get)[:14]
     a.barh(range(len(ks)), [g[k] for k in ks], color=["#d2542d" if g[k] < 0.3 else "#e0a33a" if g[k] < 0.6 else "#39a0e0" for k in ks])

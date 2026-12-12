@@ -9,15 +9,16 @@ Shrinks rev 1 (toolhand_revolver_cad.py) as chosen on the shrink-study card:
     cylinder axis inside a stationary slotted tube; the nut carries an arm that goes out through slits in the rotating sleeve, the wheel and the chamber's
     inner wall and pushes the cartridge flange from behind.  The cylinder turns on the tube.  The arm parks under the wheel for a turn.
   * spin: five Pololu N20 75:1 (every 72 deg: no net side force; chosen 2026-12-11 for drill speed and screw-driving torque) turning a printed z42 m0.8 ring gear on the barrel through z12 pinions (3.5:1)
-  * controller: Seeed XIAO RP2040 + 3 dual drivers + hall switches (boxes only)
+  * controller: RP2040-Zero-class board + four Pololu DRV8874 single drivers + D24V5F5 buck + hall switches (boxes only)
 Same frame as rev 1: z = tool axis, z = 0 = bottom face of the coupler's hand base, cylinder axis at x = -E.  mm, g.
-Gears and the worm are modelled to the tip circle (as rev 1's gears); outboard bearings are 683ZZ (3 x 7 x 3), barrel bearings 6704-2RS.
+Spin gears and the feed train carry real involute teeth (toolhand_r2_gears.py); the worm, wheel, screw and nut are tip-cylinder envelopes in the sweeps and real in the STLs (toolhand_r2_gearcheck.py meshes them).\nOutboard bearings are 683ZZ (3 x 7 x 3), barrel bearings 6704-2RS.
 """
 import os, json, math
 import numpy as np
 import manifold3d as mf
 from toolhand_revolver_cad import cyl, ring, box, ycyl, sector, hexprism, hull_circles, N
 import toolhand_r2_lighten as LT
+import toolhand_r2_gears as G
 from shapely.geometry import Point as SPoint, Polygon as SPoly
 from shapely.ops import unary_union as _union
 LIGHTEN = not os.environ.get('R2_NOLIGHTEN')                    # isogrid lightening pockets on the heavy printed parts (R2_NOLIGHTEN=1 gives the solid build)
@@ -39,21 +40,23 @@ P = dict(
     n=5, pitch=17.0, ch_r=7.8, ch_wall=0.8, rib_w=2.4, rib_h=1.5, slot_w=7.0, ch_L=24.0 + 34.0 + 3.0,
     hub_r=4.5, pin_r=2.0, web_t=2.0,
     z_cyl0=22.7,                                                # wheel z 8.2..13.2 above the parked arm (4.8..7.8); stored flange bottoms at z0 - 6 = 16.7
-    rail_r=(20.0, 22.5), rail_gap_y=3.5, rail_lo_r=(18.0, 22.5), rail_lo_gap=0.3, groove_w2=4.0, rib_w2=3.4,
+    rail_r=(20.0, 22.5), rail_gap_y=3.5, rail_lo_r=(18.0, 22.5), rail_lo_gap=0.3, groove_w2=4.0, rib_w2=3.4, bulk_bore_r=8.4,
     # central feed ("linear extender"): stationary slotted tube, rotating sleeve, lead screw, nut + arm
-    col_r=(3.7, 4.6), sleeve_r=(4.8, 6.0), slit_w=3.4, cyl_slit_w=3.8, arm_w=3.0, arm_t=3.5, arm_head_w=5.0, arm_head_r0=8.8, arm_r1=13.5, nut_L=4.4, nut_r=3.4,
-    screw_r=2.0, screw_lead=2.0, arm_park_top=7.8, arm_gap=0.2,
-    pm_d=3.0, pm_h=1.5, pm_off=3.3, rear_bore=1.2,                    # pull-back magnets (3 x 1.5 N52): one in the arm head, one in each cartridge flange, opposite poles
+    col_r=(3.7, 4.9), sleeve_r=(5.2, 6.4), slit_w=3.5, cyl_slit_w=3.9, arm_w=2.9, arm_t=3.5, arm_head_w=5.0, arm_head_r0=8.8, arm_r1=13.5, nut_L=7.2, nut_r=3.4, nut_up=2.4,
+    screw_r=2.5, screw_lead=2.0, nut_clr=0.12, arm_park_top=7.8, arm_gap=0.2,
+    pm_d=3.0, pm_h=1.5, pm_off=3.7, rear_bore=1.2,                    # pull-back magnets (3 x 1.5 N52): one in the arm head, one in each cartridge flange, opposite poles
     feed_az=84.0, gA_z=10, gI_z=10, gB_z=12, g1_m=1.0, g1_b=2.0, gear_z0=0.8, gear_z1=3.0 - 0.2,
     post_r=2.0, post_R=25.5, post_ang=(40.0, 340.0, 190.0),
-    sp_bore=7.7, sp_journal=10.0, lip_r=6.3, brg=(10.0, 13.5, 4.0), spacer_r=11.5,
+    sp_bore=7.8, sp_journal=9.95, lip_r=6.3, brg=(10.0, 13.5, 4.0), seat_bo=13.62, seat683=3.62, spacer_r=11.5,
     plate_t=3.0,
     # worm / wheel
     worm_pd=8.0, wheel_z=15, wheel_m=1.0, wheel_zc=10.7, wheel_t=5.0,
     # spin ring gear
-    ring_z=42, pin_z=12, g_m=0.8, g_b=6.0,
+    ring_z=40, pin_z=12, g_m=0.8, g_b=6.0, backlash_dR=0.15,                # 40 = 5 x 8: all five pinions (72 deg apart) see the same tooth phase
+    pin_x=0.3, ring_x=-0.3, g_ha=0.8, g_thin=0.05, feed_x=0.2, feed_ha=0.9, wheel_x=0.12, wheel_ha=0.8, wheel_thin=0.15, worm_thin=0.1, worm_bl=0.1,   # real tooth data (profile shifts sum to 0 on the spin pair)
+    bore_r=1.6, dflat=1.0, dbore_r=1.55, dbore_flat=1.05,                # printed bores on the D shafts (flat 2.5 across) and on d3 pins
     # N20 outline (Pololu 12 V HPCB): body 12 x 10, length 25.6 (no encoder) / 32.5 (encoder), 3 mm D shaft 9 mm long, gearbox 9 mm
-    n20=dict(w=12.0, h=10.0, L=25.6, L_spin=26.0, L_enc=32.5, shaft_r=1.5, shaft_L=9.0),
+    n20=dict(w=12.0, h=10.0, L=25.6, L_spin=25.6, L_enc=32.9, shaft_r=1.5, shaft_L=9.0),
 )
 if os.environ.get("R2_OVERRIDE"):                                # study variants only (toolhand_r2_min_study.py); the default build is unchanged
     P.update(json.loads(os.environ["R2_OVERRIDE"]))
@@ -66,14 +69,17 @@ Z_SP0 = Z_CYL1 + 8.0                                           # barrel rear fac
 STROKE = Z_SP0 - P["z_cyl0"]                                   # 69.0
 RING_PD = P["ring_z"] * P["g_m"]; RING_OD = RING_PD + 2 * P["g_m"]
 PIN_PD = P["pin_z"] * P["g_m"]; PIN_OD = PIN_PD + 2 * P["g_m"]
-MOTOR_R = (RING_PD + PIN_PD) / 2                               # pinion centre radius 21.6
+MOTOR_R = (RING_PD + PIN_PD) / 2 + P["backlash_dR"]            # pinion centre radius: nominal 20.8 + 0.15 so a printed mesh has backlash (verified against rack-cut z12/z40)
 MOTOR_ANG = tuple(P.get("motor_ang", (0.0, 72.0, 144.0, 216.0, 288.0)))   # five motors, 72 deg apart: no net gear side force on the barrel bearings
-XW = CX - (P["wheel_z"] * P["wheel_m"] + P["worm_pd"]) / 2    # worm axis x (11.5 from the cylinder axis, on the -x side: the +x side is the arm's path)
+XW = CX - (P["wheel_z"] * P["wheel_m"] + P["worm_pd"]) / 2 - P["wheel_x"] * P["wheel_m"] - P["worm_bl"]    # worm axis x (11.5 from the cylinder axis, on the -x side: the +x side is the arm's path)
 ZW = P["wheel_zc"]                                             # worm and wheel mid-plane height
 Y_SEL = 7.4                                                    # selector motor face (|y|); the selector subassembly is built toward +y and mirrored to -y
 # feed gear train in the rear plate: A (on the screw) - idler 1 - idler 2 - B (on the feed motor shaft), centres collinear at azimuth feed_az from the cylinder axis
 GA_R, GI_R, GB_R = P["gA_z"] * P["g1_m"] / 2, P["gI_z"] * P["g1_m"] / 2, P["gB_z"] * P["g1_m"] / 2
-_D = [0.0, GA_R + GI_R, GA_R + 3 * GI_R, GA_R + 4 * GI_R + GB_R]       # cumulative centre distances from the column axis
+_BL = 0.1                                                                   # backlash allowance per feed mesh (mm of centre distance)
+_c_ai = G.mesh_cd(P["gA_z"], P["feed_x"], P["gI_z"], P["feed_x"], P["g1_m"]) + _BL
+_c_ib = G.mesh_cd(P["gI_z"], P["feed_x"], P["gB_z"], P["feed_x"], P["g1_m"]) + _BL
+_D = [0.0, _c_ai, 2 * _c_ai, 2 * _c_ai + _c_ib]                            # cumulative centre distances from the column axis (real involute meshes, profile shift 0.2)
 _fa = math.radians(P["feed_az"]); _u = (math.cos(_fa), math.sin(_fa)); _v = (-math.sin(_fa), math.cos(_fa))
 def _gc(d, off=0.0):
     return (CX + d * _u[0] + off * _v[0], d * _u[1] + off * _v[1])
@@ -84,10 +90,29 @@ ARM_TOP0 = P["z_cyl0"] - P["neck_L"] - P["flange_L"] - P["arm_gap"]   # arm top 
 Z_FRONT = Z_SP0 + 28.0                                         # front barrel bearing / cage plate bottom
 Z_RGEAR = (Z_SP0 + 21.6, Z_SP0 + 27.6)                         # ring gear and pinion z range
 Z_TUBE_TOP = Z_SP0 + 21.0
-Z_MOTOR_BOT = Z_SP0 - 4.6
+Z_MOTOR_BOT = Z_SP0 - 4.2                                      # motor sits on four corner pads 0.8 above the bulkhead
 Z_MOTOR_TOP = Z_MOTOR_BOT + P["n20"]["L_spin"]                # Z_SP0 + 21.4 (150:1 gearbox, 26 mm)
 LUG_AZ = (100.0, 180.0, 220.0)
+TIE_AZ = (36.0, 108.0, 252.0, 324.0)                           # four M2 x 35 tie screws clamp cap, housing_top and housing onto bosses on the bulkhead (az 180 stays free: the feed column)
+TIE_R = RING_OD / 2 + 4.4
+Z_BOSS = BH[1] + 7.0                                           # bulkhead boss top (insert bore r1.5 from z 89.2)
+TIE_CAP_T = 2.7; TIE_CB_R = 2.1; TIE_CB_D = 2.3
 PIN_STUB_TOP = Z_MOTOR_TOP + P["n20"]["shaft_L"]               # shaft tip (Z_SP0 + 30.4)
+
+
+def dbore(r, z0, z1, c=(0.0, 0.0), ang=0.0, flat=None, n=64):
+    """Round bore with the D flat of a Pololu 3 mm D shaft (flat 2.5 across): axis z, flat on the +x side of the frame rotated by ang about c."""
+    flat = P["dbore_flat"] if flat is None else flat
+    m = cyl(r, z0, z1, n=n) - box(flat, r + 1.0, -r - 1.0, r + 1.0, z0 - 1, z1 + 1)
+    return m.rotate([0, 0, ang]).translate([c[0], c[1], 0])
+
+
+def tie_xy(a):
+    return TIE_R * math.cos(math.radians(a)), TIE_R * math.sin(math.radians(a))
+
+
+def _tubes_near(a):
+    return [t for t in MOTOR_ANG if abs(((t - a + 180) % 360) - 180) < 40]
 
 
 def post_xy(a):
@@ -137,7 +162,7 @@ def sleeve_slit(k, z0, z1, r0=3.5, r1=7.0, w=None):
     return box(r0, r1, -w / 2, w / 2, z0, z1).rotate([0, 0, ANG * k]).translate([CX, 0, 0])
 
 
-def cylinder():
+def cylinder(real=False):
     """Cylinder: rotating sleeve (r 4.8..6.0) on the stationary column, five chamber tubes fused to it, three web rings, worm wheel z15 m1 at the foot.
     Every chamber has a radial slit through the sleeve, the wheel and the chamber's inner wall for the feed arm.  No pin, no outer finger slot."""
     z0, z1 = P["z_cyl0"], Z_CYL1
@@ -149,7 +174,10 @@ def cylinder():
         parts = [ring(s0, s1, wz0, z0 + P["web_t"], (CX, 0), 96), ring(s0, s1, zmid, zmid + P["web_t"], (CX, 0), 96), ring(s0, s1, z1 - 6.0, z1, (CX, 0), 96)]
     else:
         parts = [ring(s0, s1, wz0, z1, (CX, 0), 96)]                   # sleeve from the wheel to the top
-    parts.append(ring(s0, r_tip, wz0, wz1, (CX, 0), 96))               # worm wheel z15 m1 b5 (tip circle)
+    if real:                                                           # real z15 m1 wheel: a tooth centred on every slit (slits every 72 deg = 3 pitches)
+        parts.append(G.gear_prism(G.gear_poly(P["wheel_z"], P["wheel_m"], x=P["wheel_x"], ha=P["wheel_ha"], tooth_at=0.0, thin=P["wheel_thin"], center=(CX, 0)), wz0, wz1) - cyl(s0, wz0 - 1, wz1 + 1, (CX, 0), 96))
+    else:
+        parts.append(ring(s0, r_tip, wz0, wz1, (CX, 0), 96))           # worm wheel z15 m1 b5 (tip circle envelope)
     for zw in (z0, zmid, z1 - P["web_t"]):
         for k in range(P["n"]):
             a = ANG * k + ANG / 2
@@ -183,27 +211,29 @@ def hand_screws():
 def worm_tower():
     """Holds the 683ZZ at the worm's free end (nose y -8..-3 ends in a bearing y -8..-5).  Built toward -y, mirrored by the caller."""
     t = P["plate_t"]
-    m = box(XW - 3.8, XW + 3.8, -10.0, -4.7, t - 0.01, ZW + 5.0)
-    m -= ycyl(3.55, -8.6, -3.0, XW, ZW, 32)
-    m -= ycyl(1.9, -11, -8.0, XW, ZW, 16)
+    m = box(XW - 3.8, XW + 3.8, -10.8, -5.5, t - 0.01, ZW + 5.0)
+    m -= ycyl(P["seat683"], -8.8, -3.8, XW, ZW, 64)                                   # the bearing sits on the floor at y -8.8
+    m -= ycyl(1.9, -11.8, -8.7, XW, ZW, 24)
     return m
 
 
 def selector_cradle():
     """Side walls around the selector N20 (outer 12 x 10 + clearance 0.1), strap over it beyond the stored necks' sweep (y > 29)."""
     t = P["plate_t"]; w = P["n20"]["w"] / 2 + 0.1; h = P["n20"]["h"] / 2
-    y0, y1 = 9.6, Y_SEL + P["n20"]["L_enc"]
-    m = box(XW - w - 1.4, XW - w, y0, y1, t - 0.01, ZW + h) + box(XW + w, XW + w + 1.4, y0, y1, t - 0.01, ZW + h)
-    for sx in (-1, 1):                                                                   # wall posts and a strap over the motor
+    y0, y1 = 9.6, Y_SEL + P["n20"]["L_enc"]; yb = Y_SEL + 25.6                         # beyond yb the encoder PCB overhangs 0.25 mm each side: inner half-width 6.4
+    w2 = P["n20"]["w"] / 2 + 0.4
+    m = box(XW - w - 1.4, XW - w, y0, yb, t - 0.01, ZW + h) + box(XW + w, XW + w + 1.4, y0, yb, t - 0.01, ZW + h)
+    m += box(XW - w2 - 1.4, XW - w2, yb - 0.01, y1, t - 0.01, ZW + h) + box(XW + w2, XW + w2 + 1.4, yb - 0.01, y1, t - 0.01, ZW + h) + box(XW - w2 - 1.4, XW - w, yb - 0.01, yb + 0.01, t - 0.01, ZW + h) + box(XW + w, XW + w2 + 1.4, yb - 0.01, yb + 0.01, t - 0.01, ZW + h)
+    for sx in (-1, 1):                                                                   # wall posts and a strap over the motor (connector side UP: the encoder board hangs above the motor)
         x0, x1 = (XW - w - 1.4, XW - w) if sx < 0 else (XW + w, XW + w + 1.4)
-        m += box(x0, x1, y1 - 7.0, y1 - 4.0, ZW + h - 0.01, ZW + h + 1.4)
-    m += box(XW - w - 1.4, XW + w + 1.4, y1 - 7.0, y1 - 4.0, ZW + h + 0.05, ZW + h + 1.4)
+        m += box(x0, x1, 29.0, 32.0, ZW + h - 0.01, ZW + h + 1.4)
+    m += box(XW - w - 1.4, XW + w + 1.4, 29.0, 32.0, ZW + h + 0.05, ZW + h + 1.4)
     return m
 
 
 def board_pads():
     t = P["plate_t"]
-    return box(-13.5, 26.5, -35.5, -16.5, t - 0.01, t + 0.6)
+    return box(-13.5, 33.0, -35.5, -16.5, t - 0.01, t + 0.6)
 
 
 def my(m):
@@ -214,26 +244,26 @@ def my(m):
 def rear_plate():
     t = P["plate_t"]
     cs = [(0, 0, 21.0), (26.0, 0, 9.0), (26.0, 8.5, 4.0), (26.0, -8.5, 4.0), (CX, 23.0, 6.0), (CX, -12.0, 8.0),
-          (XW, -(Y_SEL + P["n20"]["L_enc"] - 4.0), 8.0), (-17.0, -23.0, 8.0), (0.0, -26.0, 9.5), (18.0, -26.0, 8.5),
+          (XW, -(Y_SEL + P["n20"]["L_enc"] - 4.0), 8.0), (-17.0, -23.0, 8.0), (0.0, -26.0, 9.5), (18.0, -26.0, 8.5), (31.0, -27.0, 8.0),
           (GB[0], GB[1], GB_R + 3.0)] + [(*post_xy(a), 4.2) for a in P["post_ang"]]
     m = hull_circles(cs, 0, t)
     for a in P["post_ang"]:
-        m += cyl(4.0, t - 0.01, t + 6.0, post_xy(a), 32)
+        m += cyl(4.0, t - 0.01, t + 10.0, post_xy(a), 32)                  # boss up to z 13: rail_low sits on it
     m += my(worm_tower() + selector_cradle()) + board_pads()
     m -= cyl(4.6, -1, t + 1, n=32)
     m += ring(9.3, 16.7, 0, t, n=96)
     m -= cyl(4.6, -1, t + 1, n=32)
     for a in P["post_ang"]:
-        m -= cyl(P["post_r"] + 0.05, 1.0, t + 7, post_xy(a), 24)
+        m -= cyl(P["post_r"] + 0.05, 1.0, t + 11, post_xy(a), 24)
     for x, y in hand_screws():
         m -= cyl(1.7, -1, t + 1, (x, y), 24) + mf.Manifold.cylinder(1.75, 1.6, 3.1, 24).translate([x, y, t - 1.75])
-    m -= my(box(XW - 5.8, XW + 5.8, -3.6, 3.6, t - 0.8, t + 1.0))                  # relief under the worm crest
+    m -= my(box(XW - 5.8, XW + 5.8, -5.6, 5.6, t - 0.8, t + 1.0))                  # relief under the worm crest
     # gear train pockets (open to the top, floor 0.8 thick), covered by the feed base
     gz0, gz1 = P["gear_z0"], t + 0.01
     for c, r in ((GA, GA_R + P["g1_m"] + 0.4), (GI1, GI_R + P["g1_m"] + 0.4), (GI2, GI_R + P["g1_m"] + 0.4), (GB, GB_R + P["g1_m"] + 0.4)):
         m -= cyl(r, gz0, gz1, c, 64)
     for c in (GI1, GI2):
-        m -= cyl(1.55, 0.3, gz0 + 0.01, c, 24)                                    # idler pin sockets (d3 steel pins)
+        m -= cyl(1.62, 0.3, gz0 + 0.01, c, 48)                                    # idler pin sockets (d3 steel pins)
     # four M2 x 3 self-tapping screws hold the feed base: blind holes d1.7 in the plate (floor z 0.5)
     for sx, sy in FEED_SCREWS:
         m -= cyl(0.85, 0.5, t + 0.01, (sx, sy), 16)
@@ -249,7 +279,7 @@ def plate_pockets(m):
     keep = [SPoint(0, 0).buffer(17.5)]
     keep += [SPoint(*c).buffer(r + 1.4 + 2.5) for c, r in ((GA, GA_R), (GI1, GI_R), (GI2, GI_R), (GB, GB_R))]
     keep += [SPoint(*post_xy(a)).buffer(6.0) for a in P["post_ang"]] + [SPoint(*q).buffer(3.0) for q in FEED_SCREWS]
-    keep += [LT.footprint(my(worm_tower() + selector_cradle())).buffer(2.0), LT.footprint(my(box(XW - 5.8, XW + 5.8, -3.6, 3.6, 0, 1))).buffer(2.0)]
+    keep += [LT.footprint(my(worm_tower() + selector_cradle())).buffer(2.0), LT.footprint(my(box(XW - 5.8, XW + 5.8, -5.6, 5.6, 0, 1))).buffer(2.0)]
     region = fp.buffer(-2.5).difference(_union(keep))
     pk = LT.cells(region, rib=1.6, pitch=9.0, min_area=20.0, corner=0.6)
     pm = LT.to_manifold(pk, -0.01, 1.8)
@@ -262,9 +292,9 @@ def rail():
     z0 = P["z_cyl0"] - P["neck_L"] + 0.5; z1 = z0 + 3.0
     m = ring(P["rail_r"][0], P["rail_r"][1], z0, z1, (CX, 0), 120)
     for a in P["post_ang"]:
-        m += cyl(3.6, z0, z1, post_xy(a), 32)
-        m -= cyl(P["post_r"] + 0.05, z0 - 1, z1 + 1, post_xy(a), 24)
-    m -= box(0.0, 40.0, -P["rail_gap_y"], P["rail_gap_y"], z0 - 1, z1 + 1)
+        m += cyl(3.6, z0, z1, post_xy(a), 32) + cyl(3.0, z0 - 3.2, z0 + 0.01, post_xy(a), 32)         # stub down onto the rail_low pad (z 16.0): sets the rail height
+        m -= cyl(P["post_r"] + 0.05, z0 - 4, z1 + 1, post_xy(a), 24)
+    m -= box(0.0, 40.0, -P["rail_gap_y"], P["rail_gap_y"], z0 - 4, z1 + 1)
     m -= cyl(P["cart_r"] + 0.4, z0 - 1, z1 + 1, n=64)
     for s in (1, -1):
         m -= box(0.0, 40.0, -0.01 if s > 0 else -P["rail_gap_y"] - 1.0, P["rail_gap_y"] + 1.0 if s > 0 else 0.01, z0 - 1, z0 + 0.6)
@@ -280,6 +310,8 @@ def rail_low():
         m += cyl(3.6, z0, zt, post_xy(a), 32)
         m -= cyl(P["post_r"] + 0.05, z0 - 1, zt + 1, post_xy(a), 24)
     m -= box(CX, 40.0, -3.2, 3.2, z0 - 1, zt + 1)
+    for hx, hy in hand_screws():                                                                           # driver windows over the hand-base screws
+        m -= cyl(3.5, z0 - 1, zt + 1, (hx, hy), 40)
     clear = LT.footprint(my(worm_tower() + selector_cradle()) + n20_body("sel")).buffer(1.0)               # the selector unit (tower, cradle, motor) reaches up to z 17
     m = m - LT.to_manifold(clear, z0 - 1, zt + 1)
     pads = mf.Manifold.batch_boolean([cyl(3.8, z0 - 0.5, zt + 0.5, post_xy(a), 32) for a in P["post_ang"]], mf.OpType.Add)
@@ -291,16 +323,29 @@ def bulkhead():
     z0, z1 = BH
     cs = [(CX, 0, E + P["ch_r"] + P["ch_wall"] + 0.5), (0, 0, 19.5)] + [(*post_xy(a), 4.0) for a in P["post_ang"]] + [(*motor_xy(a), 8.6) for a in MOTOR_ANG]
     m = hull_circles(cs, z0, z1)
-    m -= cyl(P["cart_r"] + 0.6, z0 - 1, z1 + 1, n=64)
+    m -= cyl(P["bulk_bore_r"], z0 - 1, z1 + 1, n=64)
+    m -= mf.Manifold.cylinder(1.0, P["bulk_bore_r"] + 1.0, P["bulk_bore_r"], 64).translate([0, 0, z0 - 0.01])     # 1 mm lead-in chamfer
     m -= cyl(P["col_r"][1] + 0.25, z0 - 1, z1 + 1, (CX, 0), 48)                       # the stationary column passes through
     m -= box(CX + 2.5, -7.0, -P["slit_w"] / 2 - 0.2, P["slit_w"] / 2 + 0.2, z0 - 1, z1 + 1)  # the arm's slot from the column bore to the station bore
     for a in P["post_ang"]:
-        m -= cyl(P["post_r"] + 0.05, z0 - 1, z1 + 1, post_xy(a), 24)
+        m -= cyl(P["post_r"] + 0.05, z0 - 1, z1 - 0.6, post_xy(a), 24)                   # blind socket: the rod length sets the bulkhead height
     for k in range(1, 5):
         a = math.radians(ANG * k)
         m -= cyl(4.0, z0 - 1, z1 + 1, (CX + E * math.cos(a), E * math.sin(a)), 32)
     for a in MOTOR_ANG:                                                              # wire slot under each spin motor
         m -= rbox(a, MOTOR_R - 3.0, MOTOR_R + 3.0, -2.0, 2.0, z0 - 1, z1 + 1)
+    for a, sg in ((144.0, 1.0), (216.0, -1.0)):                                       # wires of the two motors that sit over the swept cylinder: a groove in the top face (floor 1.3 thick)
+        pts = [motor_xy(a), (-14.95, sg * 14.81), (-14.95, sg * 16.81), (-7.95, sg * 23.81)]  # to a 2 mm drop hole just outside the cylinder's sweep (r 24.7 from its axis)
+        for (xa, ya), (xb, yb) in zip(pts[:-1], pts[1:]):
+            L = math.hypot(xb - xa, yb - ya); ang = math.degrees(math.atan2(yb - ya, xb - xa))
+            m -= box(-0.8, L + 0.8, -0.8, 0.8, z1 - 1.2, z1 + 1.0).rotate([0, 0, ang]).translate([xa, ya, 0])
+        m -= cyl(1.0, z0 - 1, z1 + 1, pts[-1], 24)
+    for a in TIE_AZ:                                                                 # boss for the M2 heat-set insert of a tie screw
+        x, y = tie_xy(a)
+        m += cyl(2.4, z1 - 0.01, Z_BOSS, (x, y), 48)
+        m -= cyl(1.5, 89.2, Z_BOSS + 1, (x, y), 32) + cyl(1.1, z1 - 0.5, 89.3, (x, y), 24)
+    for x, y in hand_screws():                                                       # driver windows over the four hand-base screws (barrel module and cylinder lifted off)
+        m -= cyl(3.5, z0 - 1, z1 + 1, (x, y), 40)
     return m
 
 
@@ -313,6 +358,10 @@ def motor_tube(a):
     m = rbox(a, r0, r1, t0, t1, z0, z1)
     m -= rbox(a, MOTOR_R - hr, MOTOR_R + hr, -ht, ht, z0 - 1, z1 + 1)
     m += rbox(a, r0 - 1.0, r1 + 1.0, t0 - 1.5, t1 + 1.5, z0, z0 + 1.5) - rbox(a, MOTOR_R - hr, MOTOR_R + hr, -ht, ht, z0 - 1, z0 + 3)   # foot flange
+    for sr in (-1, 1):                                                                 # four corner pads: the motor rests on them, 0.8 above the bulkhead (wire slot stays open)
+        for st in (-1, 1):
+            rc = MOTOR_R + sr * (hr - 0.65); tc = st * (ht - 0.9)                       # 1.5 x 2.0 pad overlapping the wall by 0.2
+            m += rbox(a, rc - 0.85, rc + 0.85, tc - 1.1, tc + 1.1, z0, Z_MOTOR_BOT)
     return m
 
 
@@ -320,11 +369,25 @@ def housing():
     """Lower barrel housing: legs on the bulkhead (open on +x), rear bearing seat, four tie webs to the spin-motor sleeves, the sleeves."""
     z0 = BH[1]; zs = Z_SP0; bi, bo, bw = P["brg"]
     m = sector(12.0, 15.75, 30.0, 150.0, z0, zs + 0.01) + sector(12.0, 15.75, 210.0, 330.0, z0, zs + 0.01)      # open at 180 deg: the central column passes
-    m += ring(bo, 15.75, zs, zs + bw)
+    m += ring(P["seat_bo"], 15.75, zs, zs + bw)
     for a in MOTOR_ANG:
         m += rbox(a, 14.5, MOTOR_R - 5.2, -3.0, 3.0, zs, zs + bw)                    # tie web seat -> sleeve
         m += motor_tube(a)
-    m -= cyl(bo, zs - 1, zs + bw, n=96)
+    m -= cyl(P["seat_bo"], zs - 1, zs + bw, n=96)
+    zt_ = Z_TUBE_TOP
+    for a in TIE_AZ:                                                                 # sleeve over the bulkhead boss, then a column up to the tube top, with 2 mm ribs to the nearest sleeve walls
+        x, y = tie_xy(a)
+        m += cyl(3.9, z0, Z_BOSS + 0.8, (x, y), 48) + cyl(2.4, Z_BOSS, zt_, (x, y), 48)
+        for t in _tubes_near(a):
+            ca, sa = math.cos(math.radians(-t)), math.sin(math.radians(-t))
+            lx, ly = x * ca - y * sa, x * sa + y * ca
+            wall = P["n20"]["w"] / 2 + 0.1 + 0.7
+            t0, t1 = (wall - 0.3, ly) if ly > 0 else (ly, -(wall - 0.3))
+            m += rbox(t, lx - 1.0, lx + 1.0, t0, t1, z0, zt_)
+    for a in TIE_AZ:
+        x, y = tie_xy(a)
+        m -= cyl(2.6, z0 - 1, Z_BOSS + 0.3, (x, y), 48)
+        m -= cyl(1.1, z0 - 1, zt_ + 1, (x, y), 24)
     m -= cyl(P["col_r"][1] + 0.7, BH[1] - 1, Z_COL_TOP + 0.5, (CX, 0), 48)                 # keep-out around the stationary column (the 144 / 216 deg motor feet reach it)
     return m
 
@@ -339,18 +402,27 @@ def housing_top():
         for ts in (1, -1):
             t0, t1 = (n20["w"] / 2 + 0.1, n20["w"] / 2 + 0.1 + 1.4) if ts > 0 else (-(n20["w"] / 2 + 0.1 + 1.4), -(n20["w"] / 2 + 0.1))
             m += rbox(a, RING_OD / 2 + 0.6, MOTOR_R + n20["h"] / 2 + 1.5, t0, t1, Z_TUBE_TOP, zf + 0.01)
-    m -= cyl(bo, zf - 1, zt + 1, n=96)
+    m -= cyl(P["seat_bo"], zf - 1, zt + 1, n=96)
     for a in MOTOR_ANG:
         x, y = motor_xy(a)
-        m -= cyl(3.55, zf - 0.01, zf + 3.0, (x, y), 32) + cyl(1.9, zf - 1, zt + 1, (x, y), 16)
+        m -= cyl(P["seat683"], zf - 0.01, zf + 3.0, (x, y), 64) + cyl(1.9, zf - 1, zt + 1, (x, y), 24)
+    for a in TIE_AZ:                                                                 # columns carry the clamp load from the cap down to the sleeve columns
+        x, y = tie_xy(a)
+        m += cyl(2.6, Z_TUBE_TOP, zf + 0.01, (x, y), 48)
+        m -= cyl(1.1, Z_TUBE_TOP - 1, zt + 1, (x, y), 24)
     return m
 
 
 def cap():
+    """Star cap: ring (bore r 11.8) with four arms to tabs that carry the M2 x 35 tie screws (heads counterbored flush)."""
     zt = Z_FRONT + 4.0
-    m = ring(11.0, 15.75, zt, zt + 1.5)
-    for a in (90.0, 210.0, 330.0):
-        m -= cyl(0.8, zt - 1, zt + 2, (14.6 * math.cos(math.radians(a)), 14.6 * math.sin(math.radians(a))), 12)
+    m = ring(11.8, 15.75, zt, zt + 1.5)
+    for a in TIE_AZ:
+        x, y = tie_xy(a)
+        m += cyl(3.2, zt, zt + TIE_CAP_T, (x, y), 48) + rbox(a, 14.0, TIE_R, -1.5, 1.5, zt, zt + 1.5)
+    for a in TIE_AZ:
+        x, y = tie_xy(a)
+        m -= cyl(1.1, zt - 1, zt + TIE_CAP_T + 1, (x, y), 24) + cyl(TIE_CB_R, zt + TIE_CAP_T - TIE_CB_D, zt + TIE_CAP_T + 1, (x, y), 32)
     return m
 
 
@@ -358,8 +430,8 @@ def carriage():
     """Nut + arm, local: push face (arm top, nut top) at z = 0.  Nut ring (screw r + 0.1 .. 3.4) z -5..0 on the cylinder axis, root plate 3 wide through the slits,
     head 5 wide under the flange.  Moves along z (the arm's width in the column slot keeps the nut from turning)."""
     n, t = P["nut_L"], P["arm_t"]
-    nut = ring(P["screw_r"] + 0.1, P["nut_r"], -n, 0, (CX, 0), 40)
-    root = box(CX + P["nut_r"] - 0.9, CX + P["arm_head_r0"] + 0.01, -P["arm_w"] / 2, P["arm_w"] / 2, -t, 0)
+    nut = ring(P["screw_r"] + P["nut_clr"], P["nut_r"], -(n - P["nut_up"]), P["nut_up"], (CX, 0), 48)     # 7.2 long (2.4 above the push face): a 4.4 mm nut tilted under the 10.7 mm off-axis push
+    root = box(CX + P["nut_r"] - 0.6, CX + P["arm_head_r0"] + 0.01, -P["arm_w"] / 2, P["arm_w"] / 2, -t, 0)
     head = box(CX + P["arm_head_r0"], CX + P["arm_r1"], -P["arm_head_w"] / 2, P["arm_head_w"] / 2, -t, 0)
     m = nut + root + head
     xm = -P["pm_off"]                                                                           # pull-back magnet pocket in the head's push face, under the flange magnet (station frame)
@@ -374,14 +446,16 @@ def arm_top(s):
 # ------------------------------------------------------------------ drive parts
 def worm():
     """1-start m1 worm (PD 8, tip OD 10), built toward +y and mirrored to -y: thread y -3..3, collar y 3..6.4 against the motor face, nose y -8..-3 into the 683ZZ."""
-    th = ycyl(5.0, -3.0, 3.0, XW, ZW, 40) + ycyl(3.2, 2.99, Y_SEL - 0.2, XW, ZW, 32) + ycyl(P["n20"]["shaft_r"], -8.0, -2.99, XW, ZW, 16)
-    return my(th - ycyl(P["n20"]["shaft_r"], Y_SEL - P["n20"]["shaft_L"], Y_SEL + 0.1, XW, ZW, 16))
+    th = (ycyl(5.0, -5.0, 5.0, XW, ZW, 40) + ycyl(3.2, 4.99, Y_SEL - 0.2, XW, ZW, 32) + ycyl(P["n20"]["shaft_r"], -8.8, -4.99, XW, ZW, 24)
+          + ycyl(2.1, -5.6, -4.98, XW, ZW, 24))                                        # thread 10 long (6 mm was shorter than the wheel's tooth gaps); shoulder 0.2 off the bearing, collar 0.2 off the motor: 0.4 end play
+    bore = ycyl(P["dbore_r"], Y_SEL - P["n20"]["shaft_L"], Y_SEL + 0.1, XW, ZW, 48) - box(XW - 3, XW + 3, Y_SEL - P["n20"]["shaft_L"] - 1, Y_SEL + 1, ZW + P["dbore_flat"], ZW + 3)
+    return my(th - bore)
 
 
 def pinion(a):
     x, y = motor_xy(a)
-    m = cyl(PIN_OD / 2, Z_RGEAR[0], Z_RGEAR[1], (x, y), 48)
-    return m - cyl(1.5, Z_RGEAR[0] - 1, Z_RGEAR[1] + 1, (x, y), 16)
+    m = G.gear_prism(G.gear_poly(P["pin_z"], P["g_m"], x=P["pin_x"], ha=P["g_ha"], tooth_at=a + 180.0 - 180.0 / P["pin_z"], thin=P["g_thin"], center=(x, y)), Z_RGEAR[0], Z_RGEAR[1])
+    return m - dbore(P["dbore_r"], Z_RGEAR[0] - 1, Z_RGEAR[1] + 1, (x, y), a)
 
 
 def n20_body(kind, **kw):
@@ -389,14 +463,14 @@ def n20_body(kind, **kw):
     n = P["n20"]
     if kind == "sel":
         x, y0 = XW, Y_SEL
-        m = my(box(x - n["w"] / 2, x + n["w"] / 2, y0, y0 + n["L_enc"], ZW - n["h"] / 2, ZW + n["h"] / 2) + ycyl(n["shaft_r"], y0 - n["shaft_L"], y0 + 0.01, x, ZW, 16))
+        m = my(box(x - n["w"] / 2, x + n["w"] / 2, y0, y0 + n["L_enc"], ZW - n["h"] / 2, ZW + n["h"] / 2) + (ycyl(n["shaft_r"], y0 - n["shaft_L"], y0 + 0.01, x, ZW, 24) - box(x - 3, x + 3, y0 - n["shaft_L"] - 1, y0 + 1, ZW + P["dflat"], ZW + 3)))
     elif kind == "feed":
         body = box(-n["h"] / 2, n["h"] / 2, -n["w"] / 2, n["w"] / 2, FEED_MOTOR_FACE, FEED_MOTOR_FACE + n["L_enc"]).rotate([0, 0, P["feed_az"]]).translate([GB[0], GB[1], 0])
-        m = body + cyl(n["shaft_r"], FEED_MOTOR_FACE - n["shaft_L"], FEED_MOTOR_FACE + 0.01, GB, 16)
+        m = body + (cyl(n["shaft_r"], FEED_MOTOR_FACE - n["shaft_L"], FEED_MOTOR_FACE + 0.01, n=24) - box(P["dflat"], 3, -3, 3, FEED_MOTOR_FACE - n["shaft_L"] - 1, FEED_MOTOR_FACE + 1)).rotate([0, 0, P["feed_az"]]).translate([GB[0], GB[1], 0])
     else:
         a = kw["a"]; x, y = motor_xy(a)
         body = box(-n["h"] / 2, n["h"] / 2, -n["w"] / 2, n["w"] / 2, Z_MOTOR_BOT, Z_MOTOR_TOP).rotate([0, 0, a]).translate([x, y, 0])
-        m = body + cyl(n["shaft_r"], Z_MOTOR_TOP - 0.01, PIN_STUB_TOP, (x, y), 16)
+        m = body + (cyl(n["shaft_r"], Z_MOTOR_TOP - 0.01, PIN_STUB_TOP, n=24) - box(P["dflat"], 3, -3, 3, Z_MOTOR_TOP - 1, PIN_STUB_TOP + 1)).rotate([0, 0, a]).translate([x, y, 0])
     return m
 
 
@@ -421,8 +495,8 @@ def feed_base():
     for sx, sy in FEED_SCREWS:
         m += cyl(2.6, t0, t1, (sx, sy), 24)                                                       # screw ears
     m += ring(cr[0], cr[1], t0, Z_COL_TOP, GA, 64)                                               # the tube
-    m += ring(5.0, 6.3, t1 - 0.01, Z_RING_TOP, GA, 48)                                            # thrust ring under the wheel
-    m += ring(2.7, cr[0] + 0.01, Z_SEAT[0] - 0.4, Z_SEAT[0], GA, 48) + ring(3.56, cr[0] + 0.01, Z_SEAT[0], Z_SEAT[1], GA, 48)   # lip under the bearing (nut stop) + bearing seat
+    m += ring(5.3, 6.3, t1 - 0.01, Z_RING_TOP, GA, 48)                                            # thrust ring under the wheel
+    m += ring(2.7, cr[0] + 0.01, Z_SEAT[0] - 0.5, Z_SEAT[0], GA, 48) + ring(P["seat683"], cr[0] + 0.01, Z_SEAT[0], Z_SEAT[1], GA, 64)   # lip under the bearing (nut stop) + bearing seat
     ped = box(-n20["h"] / 2 - 1.0, n20["h"] / 2 + 1.0, -n20["w"] / 2 - 1.4, n20["w"] / 2 + 1.4, t1 - 0.01, FEED_MOTOR_FACE)
     for sg in (1, -1):                                                                            # cheeks either side of the motor body
         t_a, t_b = (n20["w"] / 2 + 0.1, n20["w"] / 2 + 1.5) if sg > 0 else (-(n20["w"] / 2 + 1.5), -(n20["w"] / 2 + 0.1))
@@ -430,12 +504,12 @@ def feed_base():
     m += ped.rotate([0, 0, P["feed_az"]]).translate([GB[0], GB[1], 0])
     # cuts: bore (screw + nut), slot for the arm, gap in the thrust ring where the arm parks, top bearing seat + lip, shaft and pin holes, screws
     m -= cyl(cr[0], t0 - 1, t1 + 1, GA, 48)                                                       # the cover leaves the tube bore open (nut travels down to z 2.8)
-    m -= my(box(XW - 4.4, XW + 4.4, -10.6, -4.3, t0 - 1, t1 + 1))                                 # clear of the worm tower
+    m -= my(box(XW - 4.4, XW + 4.4, -11.4, -4.3, t0 - 1, t1 + 1))                                 # clear of the worm tower
     m -= box(CX + 3.0, CX + 6.5, -P["slit_w"] / 2, P["slit_w"] / 2, t0 - 1, Z_SLOT_TOP)           # the arm's slot in the tube
     m -= box(CX + 3.0, CX + 9.0, -3.0, 3.0, t1 - 1, Z_RING_TOP + 1)                               # the arm's gap in the thrust ring
     m -= cyl(1.75, t0 - 1, FEED_MOTOR_FACE + 1, GB, 24)
     for c in (GI1, GI2):
-        m -= cyl(1.55, t0 - 1, t1 + 1, c, 24)
+        m -= cyl(P["bore_r"] + 0.02, t0 - 1, t1 + 1, c, 48)
     for sx, sy in FEED_SCREWS:
         m -= cyl(1.1, t0 - 1, t1 + 1, (sx, sy), 16)
     for hx, hy in hand_screws():                                                                  # driver room over the four hand-base screw heads (r 3.2)
@@ -443,23 +517,65 @@ def feed_base():
     return m
 
 
+def _feed_gear(c, z, tooth_at):
+    return G.gear_prism(G.gear_poly(z, P["g1_m"], x=P["feed_x"], ha=P["feed_ha"], tooth_at=tooth_at, thin=P["g_thin"], center=c), P["gear_z0"], P["gear_z1"])
+
+
+# tooth phases on the collinear train (feed axis azimuth feed_az): A tooth toward the first idler, idlers gap/tooth alternately (z10 is even: a tooth at 0 is also at 180), B gap toward the last idler
+_FA = P["feed_az"]
+_PH = dict(A=_FA, I1=_FA + 180.0 / P["gI_z"], I2=_FA, B=_FA + 180.0 + 180.0 / P["gB_z"])
+
+
 def feed_screw():
     """Lead screw (2 mm lead, 2-start 1 mm pitch, major dia 4, modelled at the major radius), gear A z10 at the foot, d3 journal into the top bearing."""
     zt = Z_SEAT[0] - 0.3
-    m = cyl(P["screw_r"], P["gear_z0"], zt - 0.0, GA, 32) + cyl(GA_R + P["g1_m"], P["gear_z0"], P["gear_z1"], GA, 48) + cyl(1.5, zt - 0.01, Z_SEAT[1] - 0.2, GA, 24)
+    m = cyl(P["screw_r"], P["gear_z0"], zt - 0.0, GA, 48) + _feed_gear(GA, P["gA_z"], _PH["A"]) + cyl(1.45, zt - 0.01, Z_SEAT[1] - 0.2, GA, 48)
     return m
 
 
 def feed_idler(c):
-    return cyl(GI_R + P["g1_m"], P["gear_z0"], P["gear_z1"], c, 48) - cyl(1.5, P["gear_z0"] - 1, P["gear_z1"] + 1, c, 20)
+    return _feed_gear(c, P["gI_z"], _PH["I1"] if c == GI1 else _PH["I2"]) - cyl(P["bore_r"], P["gear_z0"] - 1, P["gear_z1"] + 1, c, 64)
 
 
 def feed_gearB():
-    return cyl(GB_R + P["g1_m"], P["gear_z0"], P["gear_z1"], GB, 48) - cyl(1.5, P["gear_z0"] - 1, P["gear_z1"] + 3, GB, 20)
+    return _feed_gear(GB, P["gB_z"], _PH["B"]) - dbore(P["dbore_r"], P["gear_z0"] - 1, P["gear_z1"] + 3, GB, P["feed_az"])
+
+
+WORM_PSI = 147.0                                               # thread phase relative to the D flat (deg): centres the wheel's free turn (+-0.75 deg), from toolhand_r2_gearcheck.py
+
+
+def real_worm(psi=None):
+    """Worm with its real 1-start m1 thread (right-hand before the mirror); the thread is clocked by psi against the D flat of the bore."""
+    psi = WORM_PSI if psi is None else psi
+    R, pitch = G.worm_R(P["wheel_m"], P["worm_pd"] / 2.0, ha=1.0, thin=P["worm_thin"])
+    th = G.helical(G.thread_section(R, pitch, 360), -5.0, 5.0, pitch)                    # z axis, rotate to y
+    th = th.rotate([-90, 0, 0]).translate([XW, 0, ZW])
+    th = th.translate([-XW, 0, -ZW]).rotate([0, psi, 0]).translate([XW, 0, ZW])              # thread phase against the D flat (flat stays at +z)
+    rest = ycyl(3.2, 4.99, Y_SEL - 0.2, XW, ZW, 32) + ycyl(P["n20"]["shaft_r"], -8.8, -4.99, XW, ZW, 24) + ycyl(2.1, -5.6, -4.98, XW, ZW, 24)
+    bore = ycyl(P["dbore_r"], Y_SEL - P["n20"]["shaft_L"], Y_SEL + 0.1, XW, ZW, 48) - box(XW - 3, XW + 3, Y_SEL - P["n20"]["shaft_L"] - 1, Y_SEL + 1, ZW + P["dbore_flat"], ZW + 3)
+    return my(th + rest - bore)
+
+
+def real_screw():
+    """Feed screw with a real 2-start thread (pitch 1.0, lead 2.0, major r 2.5, depth 0.5, crest 0.3)."""
+    zt = Z_SEAT[0] - 0.3; z0 = P["gear_z1"]
+    core = cyl(P["screw_r"] - 0.5, P["gear_z0"], zt, GA, 48)
+    th = G.helical(G.thread_section(G.screw_R(1.0, P["screw_r"], 0.5, 0.3), P["screw_lead"], 180), z0, zt, P["screw_lead"], GA)
+    base = _feed_gear(GA, P["gA_z"], _PH["A"]) + cyl(1.45, zt - 0.01, Z_SEAT[1] - 0.2, GA, 48)
+    return core + th + base
+
+
+def real_nut_arm():
+    """Carriage with the nut's internal thread (the screw profile offset outward by nut_clr), at the park position."""
+    car = carriage()
+    n, up = P["nut_L"], P["nut_up"]
+    cut = G.helical(G.thread_section(G.screw_R(1.0, P["screw_r"], 0.5, 0.3), P["screw_lead"], 180, dr=P["nut_clr"]), -(n - up) - 0.5, up + 0.5, P["screw_lead"], (CX, 0))
+    core = cyl(P["screw_r"] - 0.5 + P["nut_clr"], -(n - up) - 1, up + 1, (CX, 0), 48)
+    return (car + ring(P["screw_r"] - 0.5, P["screw_r"] + P["nut_clr"] + 0.01, -(n - up), up, (CX, 0), 48)) - core - cut if False else car - cut
 
 
 def posts():
-    return [cyl(P["post_r"], 1.0, BH[1], post_xy(a), 24) for a in P["post_ang"]]
+    return [cyl(P["post_r"], 1.0, BH[1] - 0.6, post_xy(a), 24) for a in P["post_ang"]]
 
 
 # ------------------------------------------------------------------ barrel
@@ -472,14 +588,16 @@ def spindle():
         m += cyl(P["spacer_r"], zs + bw, zs + bw + 2.0) + cyl(9.8, zs + bw, zr0 + 1.0)
     else:
         m += cyl(P["spacer_r"], zs + bw, zr0 + 1.0)
-    m += ring(root - 2.0, RING_OD / 2, zr0, zr1, (0, 0), 120) + cyl(root - 1.9, zr0, zr1, n=96)       # ring gear on a continuous hub (one solid)
+    m += G.gear_prism(G.gear_poly(P["ring_z"], P["g_m"], x=P["ring_x"], ha=P["g_ha"], tooth_at=0.0, thin=P["g_thin"]), zr0, zr1)    # real z40 ring gear, a tooth centre at every pinion azimuth (40 = 5 x 8)
     m += cyl(P["spacer_r"], zr1 - 1.0, zf) + cyl(P["sp_journal"], zf - 0.01, zf + bw, n=96)
     z_lip = zs + P["cart_L"] + 0.3
     web_cut = []
     if LIGHTEN:                                                          # ring-gear web pockets r 10.2 .. 13.2, 2 mm deep on both faces (2 mm web left)
         pw = (zr1 - zr0 - 2.0) / 2
         web_cut = [ring(10.2, 13.2, zr0 - 0.01, zr0 + pw), ring(10.2, 13.2, zr1 - pw, zr1 + 0.01)]
-    bore = cyl(P["sp_bore"], zs - 1, z_lip, n=64) + cyl(P["lip_r"], z_lip - 1, zf + bw + 1, n=64)
+    bore = cyl(P["sp_bore"], zs - 1, zf + bw + 1, n=64)                  # open to the front: cartridges are loaded and swapped through the barrel with the lip ring off
+    for a in (0.0, 180.0):                                                # bayonet seat of the lip ring: entry slot from the front, then a groove (lug turns 30 deg behind a wall)
+        bore += (sector(P["sp_bore"] - 0.1, P["sp_bore"] + 1.0, -10.0, 10.0, z_lip, zf + bw + 1) + sector(P["sp_bore"] - 0.1, P["sp_bore"] + 1.0, -10.0, 45.0, z_lip, z_lip + 1.1)).rotate([0, 0, a])
     for s in (1, -1):
         lo = s * (P["sp_bore"] - P["rib_h"]); rw = P["rib_w"] if s > 0 else P["rib_w2"]
         bore -= box(-rw / 2, rw / 2, min(lo, s * (P["sp_bore"] + 0.5)), max(lo, s * (P["sp_bore"] + 0.5)), zs + 1.5, z_lip + 1)
@@ -489,19 +607,32 @@ def spindle():
     return m - bore
 
 
+def lip_ring():
+    """Removable front lip (the cartridge flange's hard stop at the end of the stroke): ring r 6.3 .. 7.7, two bayonet lugs turned 30 deg behind the spindle's walls."""
+    z_lip = Z_SP0 + P["cart_L"] + 0.3
+    m = ring(P["lip_r"], P["sp_bore"] - 0.1, z_lip, Z_FRONT)
+    for a in (0.0, 180.0):
+        m += sector(P["sp_bore"] - 0.15, P["sp_bore"] + 0.9, 24.0, 40.0, z_lip + 0.1, z_lip + 1.0).rotate([0, 0, a])
+    return m
+
+
 def bearings_barrel():
     bi, bo, bw = P["brg"]
     return [ring(bi, bo, Z_SP0, Z_SP0 + bw, n=96), ring(bi, bo, Z_FRONT, Z_FRONT + bw, n=96)]
 
 
 def electronics():
-    """Controller on the plate pads (est. outlines): XIAO RP2040 21 x 17.5 x 4; drivers 12.7 x 15.2 x 3 (dual H-bridge carriers): two stacked over the
-    XIAO's free area, one beside it.  Everything stays below z 14 (stored flanges)."""
+    """Controller stack on the plate pads (outlines from the catalogue pages, est. height): Waveshare RP2040-Zero-class board (23.5 x 18 x 3.2, 20 GPIO), four Pololu DRV8874
+    single-channel carriers #4035 (15.2 x 17.8 x 3, 2.1 A continuous, 4.4 A peak, current limit set on the VREF pin): spin bank A (3 motors), spin bank B (2 motors),
+    selector, feed.  Pololu D24V5F5 5 V buck (13 x 10 x 3) for the logic.  Three layers on the pad; the NW corner (x < 1, y > -22.5) stays below z 12.6.
+    Everything stays below z 14 (stored flanges)."""
     t = P["plate_t"] + 0.6
-    d = {"hw_xiao": box(-13.0, 8.0, -35.0, -17.5, t, t + 4.0),
-         "hw_driver_0": box(-13.0, -0.3, -33.5, -18.3, t + 4.4, t + 7.4),
-         "hw_driver_1": box(-0.2, 12.5, -33.5, -18.3, t + 4.4, t + 7.4),
-         "hw_driver_2": box(13.0, 25.7, -33.5, -18.3, t, t + 3.0)}
+    d = {"hw_mcu": box(-13.0, 10.5, -35.0, -17.0, t, t + 3.2),
+         "hw_driver_0": box(11.0, 26.2, -35.0, -17.2, t, t + 3.0),
+         "hw_driver_1": box(-13.0, 2.2, -35.0, -17.2, t + 3.4, t + 6.4),
+         "hw_driver_2": box(2.6, 17.8, -35.0, -17.2, t + 3.4, t + 6.4),
+         "hw_driver_3": box(18.2, 33.0, -35.0, -17.2, t + 3.4, t + 6.4),
+         "hw_buck": box(14.0, 27.0, -33.0, -23.0, t + 6.8, t + 9.8)}
     return d
 
 
@@ -530,7 +661,7 @@ def fixed_parts():
         "hw_pin_idler_1": (cyl(1.5, 0.3, Z_COVER[1], GI2, 16), "steel", "bought"),
         "hw_brg_barrel_rear": (bearings_barrel()[0], None, "bought"),
         "hw_brg_barrel_front": (bearings_barrel()[1], None, "bought"),
-        "hw_brg_worm": (bearing_683(XW, (-8.0, -5.0), ZW, "y"), None, "bought"),
+        "hw_brg_worm": (bearing_683(XW, (-8.8, -5.8), ZW, "y"), None, "bought"),
         "hw_brg_screw_top": (bearing_683(CX, 0.0, Z_SEAT, "z"), None, "bought"),
     }
     for i, a in enumerate(MOTOR_ANG):
@@ -542,6 +673,10 @@ def fixed_parts():
         d[nme] = (m, None, "bought")
     for i, r in enumerate(posts()):
         d["hw_post_%d" % i] = (r, "carbon", "bought")
+    s_ = Z_FRONT + 4.0 + TIE_CAP_T - TIE_CB_D                                          # tie screw head seat
+    for i, a in enumerate(TIE_AZ):
+        x, y = tie_xy(a)
+        d["hw_tie_%d" % i] = (cyl(1.0, s_ - 35.0, s_, (x, y), 24) + cyl(1.9, s_, s_ + 2.0, (x, y), 32), "steel", "bought")
     return d
 
 
@@ -554,6 +689,7 @@ def base():
         _CACHE["cyl"] = cylinder()
         _CACHE["car"] = carriage()
         _CACHE["sp"] = spindle()
+        _CACHE["lip"] = lip_ring()
         _CACHE["carts"] = [cartridge(k) for k in range(P["n"])]
         _CACHE["tools"] = [tool(k) for k in range(P["n"])]
     return _CACHE
@@ -568,10 +704,15 @@ def assembly(phi=0.0, sel=0, s=0.0, spin=0.0, arm=None):
     B = base(); out = {}
     for n, (m, mat, kind) in B["fixed"].items():
         out[n] = (m, "fixed")
+    if spin:                                                                                  # the pinions turn with the ring (ratio ring_z / pin_z, opposite sense): the real teeth stay in mesh
+        for i, a_ in enumerate(MOTOR_ANG):
+            x_, y_ = motor_xy(a_)
+            out["pinion_%d" % i] = (out["pinion_%d" % i][0].translate([-x_, -y_, 0]).rotate([0, 0, -spin * P["ring_z"] / P["pin_z"]]).translate([x_, y_, 0]), "fixed")
     cyl_turn = phi - ANG * sel
     out["cylinder"] = (B["cyl"].translate([-CX, 0, 0]).rotate([0, 0, cyl_turn]).translate([CX, 0, 0]), "cylinder")
     out["carriage"] = (B["car"].translate([0, 0, ARM_TOP0 + s if arm is None else arm]), "carriage")
     out["spindle"] = (B["sp"].rotate([0, 0, spin]), "barrel")
+    out["lip_ring"] = (B["lip"].rotate([0, 0, spin]), "barrel")
     for k in range(P["n"]):
         c = B["carts"][k] + B["tools"][k]
         theta = ANG * k + cyl_turn
@@ -588,7 +729,7 @@ def assembly(phi=0.0, sel=0, s=0.0, spin=0.0, arm=None):
 BOUGHT_MASS = {"hw_motor_sel": 10.5, "hw_motor_feed": 10.5, "hw_motor_spin_0": 9.5, "hw_motor_spin_1": 9.5, "hw_motor_spin_2": 9.5, "hw_motor_spin_3": 9.5, "hw_motor_spin_4": 9.5,
                "hw_brg_barrel_rear": 5.0, "hw_brg_barrel_front": 5.0, "hw_brg_worm": 0.5, "hw_brg_screw_top": 0.5,
                "hw_brg_pinion_0": 0.5, "hw_brg_pinion_1": 0.5, "hw_brg_pinion_2": 0.5, "hw_brg_pinion_3": 0.5, "hw_pin_idler_0": 0.2, "hw_pin_idler_1": 0.2,
-               "hw_xiao": 3.0, "hw_driver_0": 1.6, "hw_driver_1": 1.6, "hw_driver_2": 1.6}
+               "hw_mcu": 3.0, "hw_driver_0": 0.9, "hw_driver_1": 0.9, "hw_driver_2": 0.9, "hw_driver_3": 0.9, "hw_buck": 0.6}
 
 
 def part_table():
@@ -597,16 +738,19 @@ def part_table():
         v = m.volume() / 1000.0
         mass = BOUGHT_MASS.get(n, v * MATERIAL[mat] if mat else 0.0)
         rows.append(dict(part=n, kind=kind, material=mat or "bought", volume_cm3=round(v, 2), mass_g=round(mass, 2)))
-    for n, m in (("cylinder", B["cyl"]), ("carriage", B["car"]), ("spindle", B["sp"])):
+    for n, m in (("cylinder", B["cyl"]), ("carriage", B["car"]), ("spindle", B["sp"]), ("lip_ring", B["lip"])):
         v = m.volume() / 1000.0
         rows.append(dict(part=n, kind="print", material="cf_resin", volume_cm3=round(v, 2), mass_g=round(v * 1.20, 2)))
     for k in range(P["n"]):
         v = B["carts"][k].volume() / 1000.0
         rows.append(dict(part="cartridge%d" % k, kind="print", material="cf_resin", volume_cm3=round(v, 2), mass_g=round(v * 1.20, 2)))
         rows.append(dict(part="tool%d: %s" % (k, TOOLS[k][0]), kind="bought", material="bought", volume_cm3=0.0, mass_g=TOOLS[k][1]))
-    rows.append(dict(part="magnets (spare-bit cartridge 6x3, cylinder home, barrel 0 only (the keyed cartridge only turns back into its chamber at 0), arm park; 6 pull-back 3x1.5 N52 in the arm head and five flanges) (est.)", kind="bought", material="bought", volume_cm3=0.0, mass_g=1.8))
-    rows.append(dict(part="hall switches x4 + wiring + zip ties (est.)", kind="bought", material="bought", volume_cm3=0.0, mass_g=5.0))
-    rows.append(dict(part="screws and inserts: 4 x M3x8 DIN 7991, 4 x M2x3 feed base, M2 / M1.6 (est.)", kind="bought", material="bought", volume_cm3=0.0, mass_g=5.0))
+    for nm, g in (("magnets: five 6x3 N52 (cartridge hex-floor pockets, spare-bit pickup) + nine 3x1.5 N52 (arm head, five flanges, cylinder home, barrel 0, arm park); polarity marked, CA gel (est.)", 3.9),
+                  ("hall sensors x5 (cylinder home, barrel 0, arm park, arm top, cartridge seated; DRV5032 or A3144 class, to be placed: NOT in the CAD yet) + 30 AWG wire (est.)", 2.5),
+                  ("12 V rail: 220 uF polymer + 0.1 uF at each of 7 motors + TVS + 5 A fast PTC (est.)", 3.0),
+                  ("wiring: 20 AWG 12 V / GND from the coupler pads, 28 AWG signals, JST SH pigtails, heat shrink (est.)", 4.0),
+                  ("fasteners: 4 x M3x8 DIN 7991 hand base, 4 x M2x3 thread-forming feed base, 4 x M2x35 DIN 912 tie screws are modelled; also 4 x M2 heat-set inserts (OD 3.2) in the bulkhead bosses (est.)", 3.0)):
+        rows.append(dict(part=nm, kind="bought", material="bought", volume_cm3=0.0, mass_g=g))
     return rows
 
 
@@ -615,7 +759,9 @@ def export(d=os.path.join(HERE, "toolhand_r2_stl")):
     os.makedirs(d, exist_ok=True)
     B = base(); files = []
     items = [(n, m) for n, (m, mat, kind) in B["fixed"].items() if kind == "print"]
-    items += [("cylinder", B["cyl"]), ("nut_arm", B["car"].translate([0, 0, ARM_PARK_TOP])), ("spindle", B["sp"]), ("cartridge_x5", B["carts"][0])]
+    items = [(n, m) for n, m in items if n not in ("worm", "feed_screw")]
+    items += [("cylinder", cylinder(real=True)), ("nut_arm", real_nut_arm().translate([0, 0, ARM_PARK_TOP])), ("worm", real_worm()), ("feed_screw", real_screw()),
+              ("spindle", B["sp"]), ("lip_ring", B["lip"]), ("cartridge_x5", B["carts"][0])]
     for n, m in items:
         me = m.to_mesh(); V = np.asarray(me.vert_properties)[:, :3]; F = np.asarray(me.tri_verts)
         f = os.path.join(d, n + ".stl"); trimesh.Trimesh(V, F, process=False).export(f); files.append(os.path.basename(f))
