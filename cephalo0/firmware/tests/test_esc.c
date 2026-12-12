@@ -163,10 +163,10 @@ static void test_protection(void) {
 }
 static void test_park(void) {
   rig r; rig_init(&r, true, 29.6f); r.m.t_fric = 0.02f; r.m.kq = 7.0e-5f;
-  r.m.th_m_acc = -10.0 * 3.14159265358979 / 180.0; r.m.th_m = (float)r.m.th_m_acc; r.m.th_e = (float)(r.m.th_m_acc * 14.0);
+  r.m.th_m_acc = -10.0 * 3.14159265358979 / 180.0; r.m.th_m = (float)r.m.th_m_acc; r.m.th_e = (float)(r.m.th_m_acc * r.e.cfg.pole_pairs);
   rig_run_ms(&r, 5, ESC_MODE_ARM, 0, 0, ESC_FLAG_ARM);
   /* preset the index memory: the pellet passed 350 deg earlier (fixture: a real rotor passes it every revolution) */
-  r.e.idx_valid = true; r.e.idx_count = r.e.e_count - (int32_t)(350.0 / 360.0 * 16384.0 * 14.0);   /* the rotor sits at -10 deg: the last pellet passage was 350 deg behind */
+  r.e.idx_valid = true; r.e.idx_count = r.e.e_count - (int32_t)(350.0 / 360.0 * 16384.0 * r.e.cfg.pole_pairs);   /* the rotor sits at -10 deg: the last pellet passage was 350 deg behind */
   float cut_deg = 99.0f; bool parked = false;
   for (int k = 0; k < 150000 && !parked; ++k) {
     if (k % 20 == 0) esc_send(&r.e, ESC_MODE_PARK_CREEP, 0.3f, 0.47f, ESC_FLAG_ARM, r.seq++);

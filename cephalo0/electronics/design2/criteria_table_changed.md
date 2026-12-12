@@ -1,7 +1,7 @@
 | sim | criterion | stage 6 | now (v3) | verdict |
 |---|---|---|---|---|
 | s1_powerup | main switch closed within 150 ms | pass (92.8 ms) | pass (129.9 ms) | pass, unchanged: still inside 150 ms [assumed]: the two 200 uF hold-up banks slow the precharge, 20 ms of margin are left |
-| s1_powerup | peak current after close <= 15 A | pass (7.5 A) | pass (2.0 A) | pass, unchanged |
+| s1_powerup | peak current after close <= 15 A | pass (7.5 A) | pass (3.0 A) | pass, unchanged |
 | s1_powerup | ESC 12 V rail <= 13.5 V | pass (12.58 V) | pass (12.61 V) | pass, unchanged |
 | s1_powerup | ESC 3.3 V rail <= 3.6 V | pass (3.38 V) | pass (3.39 V) | pass, unchanged |
 | s1_powerup | energy per precharge resistor <= 0.3 J | pass (0.189 J) | pass (0.259 J) | pass, unchanged: still inside 0.3 J [assumed pulse rating]: the hold-up banks add energy, 0.26 J of 0.3 J |
@@ -9,6 +9,7 @@
 | s1_powerup_soc100 | peak current after close <= 15 A | pass (2.9 A) | pass (7.9 A) | pass, unchanged |
 | s1_powerup_soc100 | energy per precharge resistor <= 0.3 J | pass (0.198 J) | pass (0.272 J) | pass, unchanged: same cause as S1: 0.27 J of 0.3 J |
 | s1b_precharge_exit | VPRE_0.5: peak current after close <= 15 A and closed within 150 ms | pass | FAIL | REGRESSED in v3 |
+| s4_decel | b_bms_charge_oc_trip_at_25A: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown) | FAIL (43.3 V) | FAIL (42.0 V) | FAIL, unchanged |
 | s5_servo_stall | power-up: hot-swap inrush per ring <= 2 A (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6) | FAIL (2.15 A per ring (peak)) | pass (1.83 A per ring (peak)) | FIXED in v3 (condition text changed: (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6)): FIXED only as a side effect: hot-swap limit now 5.5 A (was 10 A) clips the same model spike; the 1 ms mean (0.25 A) did not change |
 | s5_servo_stall | one big stall: V12 >= 11.4 V | pass (11.82 V) | pass (11.92 V) | pass, unchanged |
 | s9_bms_cutoff | after the trip the ESC logic keeps running or comes back (control is regained) | FAIL (logic outage 3.1 ms) | pass (logic outage 0.0 ms) | FIXED in v3: FIXED by the hold-up path (200 uF behind a diode); S9 itself runs a start SOC of 0.25 and a trip level of 3.5 V per cell as scenario knobs (see the parameter row) |
@@ -94,5 +95,5 @@
 | fit_body2 (body_housings copy) | same, against the inner shell radius 148.3 mm that cephalo0-power2.md stage 6 used (info line, shell number of body2) | margin 1.17 mm | margin 0.85 mm | info: does NOT meet the 1 mm limit against 148.3 mm; body3 says 148.8 mm, the line above uses it |
 | esc pcb (pcbnew) | ESC placement fits the reserved outline and has no own-DRC violations | FAIL (reserved outline too small: needed 55.5 x 46.9; 0 violations; shelf packer, one side, no tracks) | pass ([55.5, 46.9] mm, 167 parts, both sides, 0 violations) | FIXED in v3 by a placement on the real outline with keep-outs, in the 16.4 mm housing; in the 14.6 mm housing it does NOT fit (cases in drc_report.json); NO signal routing, the kicad DRC engine was not run |
 | s1_powerup | PARAMETER (unchanged): BMS precharge-exit threshold VPRE 1.0 V | 1.0 V | 1.0 V | NOT CHANGED, but the close time moved: 130 ms (was 92.8) because of the 2 x 200 uF hold-up banks; at VPRE 1.0 V the close inrush at SOC 100 is 7.9 A; VPRE 0.5 V no longer closes within the 150 ms run (S1b FAIL); VPRE 1.5 V gives 25.0 A [sim] |
-| s9_bms_cutoff | PARAMETER (scenario, not the BMS design level): start SOC and trip level per cell | SOC 0.3, 3.55 V | SOC 0.25, 3.5 V | scenario knob: the co-simulation stops at the BMS close for the first scenarios (ngspice); the trip level forces a hard trip at hover; the BMS design level is 2.8 V per cell loaded |
+| s9_bms_cutoff | PARAMETER (scenario, not the BMS design level): start SOC and trip level per cell | SOC 0.3, 3.55 V | SOC 0.2, 3.45 V | scenario knob: the co-simulation stops at the BMS close for the first scenarios (ngspice); the trip level forces a hard trip at hover; the BMS design level is 2.8 V per cell loaded |
 | s_pack / power board / flight board | DECISION (not a criterion): the UV warning | 27.04 V falling at the power board; proposal 28.0 V not built | 27.04 V hardware stays; flight-board estimate with T_WARN 110 s (first percentile 70 s) | CHANGED in v3: the 28 V proposal is dropped (a voltage-only threshold cannot give 60 s for every pack: s_uv_estimator P0 and P1 rows); the estimate gives up 94 s of flight on average [sim, sigmas assumed] |
