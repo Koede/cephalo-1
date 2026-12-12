@@ -52,9 +52,9 @@ MOTOR = dict(
     stator_OD=64.0, stator_ID=38.0, stator_h=20.0,      # [assumed]
     bell_h=36.0,                # [assumed] includes room for the encoder under the bell face
     stator_frac=0.58,           # [assumed] share of the mass that stays fixed
-    pole_pairs=14,              # [assumed] not in the search text; MN8014 is 36N42P = 21 pp [web]
-    R_ll=0.085,                 # ohm line to line [assumed: MN8012 KV100 85 mohm is in a search result [web]; RO80 not found]
-    L_ll=120e-6,                # H line to line [assumed]
+    pole_pairs=21,              # [web] one third-party listing (rev 7 swap; was 14 [assumed]); CubeMars page not opened
+    R_ll=0.120,                 # ohm line to line [web] vendor search text (rev 7 swap; was 0.085 [assumed])
+    L_ll=103e-6,                # H line to line [web] vendor search text (rev 7 swap; was 120e-6 [assumed])
     therm_cap_J_per_K=160.0,    # [assumed] 352 g x 0.45 J/gK
     Rth_K_per_W=2.5,            # [assumed] conduction into the mast and hub, no air flow
 )
@@ -67,8 +67,8 @@ MOTOR["R_phase"] = MOTOR["R_ll"] / 2
 MOTOR["L_phase"] = MOTOR["L_ll"] / 2
 
 # ---- pack: 8S LiPo, 2.7 Ah, scaled from the HRB 6S 4000 mAh 100C listing (590 g, 135x42x49 mm, 88.8 Wh) [web]
-PACK = dict(cells_S=8, cells_P=1, cap_Ah=2.7, V_nom=29.6, V_full=33.6, V_cut=26.4,
-            Wh=2.7 * 29.6, mass_g=531.0, size=(135.0, 42.0, 44.0),    # [calc] 150.5 Wh/kg from the HRB listing; shape [assumed]
+PACK = dict(cells_S=8, cells_P=1, cap_Ah=3.3, V_nom=29.6, V_full=33.6, V_cut=26.4,   # rev 7 swap: GNB 3300 mAh 8S 100C [web rotorama listing, 549 g]
+            Wh=3.3 * 29.6, mass_g=549.0, size=(135.0, 42.0, 44.0),    # [calc] 150.5 Wh/kg from the HRB listing; shape [assumed]
             R0_cell=0.004, R1_cell=0.002, C1=1500.0,                  # ohm, ohm, F per cell [assumed]
             I_cont_A=80.0, fuse_A=100.0)
 

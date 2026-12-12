@@ -1,25 +1,25 @@
 {
  "mass: parts list sum with the real rev 5 arm lumps": {
   "ok": true,
-  "detail": "5.140 kg raw (1502 g of it is the four rev 5 arms), 5.397 kg with the 5 % unmodelled margin"
+  "detail": "5.158 kg raw (1502 g of it is the four rev 5 arms), 5.416 kg with the 5 % unmodelled margin"
  },
  "CG on the mast axis within 1.5 mm (slide at zero)": {
   "ok": true,
-  "detail": "x -0.63 y -0.63 mm, z -30.0 mm"
+  "detail": "x -0.62 y -0.62 mm, z -29.7 mm"
  },
  "moving mass shifts the CG by at least 3 mm each way along each stage axis": {
   "ok": true,
-  "detail": "4.06 mm for 30 mm of travel (X' moves 695 g, Y' moves 606 g: Y' gives 3.54 mm)"
+  "detail": "4.15 mm for 30 mm of travel (X' moves 713 g, Y' moves 624 g: Y' gives 3.63 mm)"
  },
- "mass_raw_g": 5140.077490807304,
+ "mass_raw_g": 5158.077460955825,
  "cg_mm": [
-  -0.6270115768911808,
-  -0.6270116018285232,
-  -30.02807876050415
+  -0.6211221962500552,
+  -0.6211221549997833,
+  -29.73659335057084
  ],
  "moving_g": {
-  "MX": 89.50259056704948,
-  "MY": 605.6882992023859
+  "MX": 89.50259105404922,
+  "MY": 623.6882992023859
  },
  "every interior part lies inside the shell (r <= 148.8 mm)": {
   "ok": true,
@@ -39,7 +39,7 @@
  },
  "static: F does not touch B": {
   "ok": true,
-  "detail": "overlap -0.00 mm3"
+  "detail": "overlap 0.00 mm3"
  },
  "static: A does not touch B": {
   "ok": true,
@@ -156,7 +156,7 @@
  },
  "steering stage at the 9 crank-angle corners (+-30 mm each axis) clears the fixed body, the shell and itself": {
   "ok": true,
-  "detail": "worst overlap 0.10 mm3"
+  "detail": "worst overlap 0.09 mm3"
  },
  "steering stage and pack at the 9 corners stay out of the arm pockets": {
   "ok": true,
