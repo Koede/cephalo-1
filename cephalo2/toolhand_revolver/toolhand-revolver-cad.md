@@ -92,6 +92,10 @@ The frame matches the study: z is the tool axis, z = 0 is the bottom face of the
 
 STLs are in `toolhand_revolver_stl/`. The five cartridges are one STL.
 
+## Sim
+The full tool-change cycle is animated at real servo speeds, with loads and collision checks along it, in
+`toolhand-revolver-sim.md` (viewer: https://claude.ai/artifact/M5rmje8QkFt6QnivjuH71M).
+
 ## Open items
 - **Mass margin is 3.3 g.** If the real servos or the pulley come in heavier, the next savings are the rear plate (12.8 g) and the spindle wall.
 - **Chuck diameter.** The tool passes the barrel lip (bore 12.6), so the mini keyless chuck must be under 12.2 mm across. Measure it; a wider one needs a bigger lip and a bigger cartridge.

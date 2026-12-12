@@ -1,0 +1,291 @@
+{
+ "1 static overlaps at park (mm3)": [],
+ "1b static overlaps with the arm at the stored flange (ready to push) (mm3)": [],
+ "2 cylinder turn sweep -144..144 deg: hits": {},
+ "3 feed sweep 0..69 mm, each chamber: hits": {},
+ "3b arm travel from park (top 7.8) up to the flange (16.1), cylinder stopped at each index: hits": {},
+ "3c chamber angle error the arm slits tolerate, + / - side (deg); the bulkhead bore tolerates 2.4": {
+  "1": 3.5,
+  "-1": 3.5
+ },
+ "2b cylinder turn sweep with every cartridge dropped 0.3 mm onto the lower rail (home stop): hits": {},
+ "4 barrel spin sweep, each tool in the barrel: hits": {},
+ "5 min gaps (mm)": {
+  "stored neck to C-rail": 0.49,
+  "stored flange to selector motor": 0.6,
+  "stored flange to worm": 0.6,
+  "stored cartridges to feed_base": 2.06,
+  "cylinder to posts": 2.31,
+  "cylinder wheel to rear plate": 1.99,
+  "cylinder to feed_base (rotating sleeve vs stationary column)": 0.2,
+  "cylinder front face to bulkhead": 0.5,
+  "cylinder to selector motor": 0.85,
+  "cylinder to feed motor": 4.63,
+  "cylinder to parked arm": 0.64,
+  "cylinder to feed screw": 2.7,
+  "deployed flange to bulkhead bore (radial)": 0.89,
+  "parked arm to C-rail": 10.0,
+  "parked arm to lower rail": 6.72,
+  "screw in the nut, radial (nut bore r 2.62 on screw r 2.5)": 0.12,
+  "stored flanges to lower rail (the home-stop gap)": 0.3,
+  "cylinder to lower rail": 6.7,
+  "parked arm to rear plate": 1.3,
+  "parked arm to feed_base thrust ring": 0.3,
+  "parked arm to worm": 3.35,
+  "deployed arm to bulkhead": 0.5,
+  "deployed arm to housing_top": 10.0,
+  "deployed arm to housing": 2.2,
+  "deployed arm to feed_base column": 0.3,
+  "deployed arm to spindle rear face": 4.34,
+  "deployed arm to top bearing": 0.9,
+  "deployed arm to cartridge flange (push gap, should be 0.2)": 0.2,
+  "screw to column wall": 0.2,
+  "ring gear to housing tubes": 0.6,
+  "ring gear to housing_top plate": 0.4,
+  "pinion to housing_top": 0.4,
+  "pinion to housing tube": 0.6,
+  "feed motor to ring gear": 10.0,
+  "feed motor to spin motors": 10.0,
+  "feed motor to housing_top": 10.0,
+  "feed motor to housing": 10.0,
+  "feed motor to bulkhead": 10.0,
+  "feed motor to selector motor": 10.0,
+  "feed motor to worm tower (rear plate)": 0.2,
+  "selector motor to spin motors": 10.0,
+  "spin motors to rail": 10.0,
+  "deployed tool to housing_top": 7.65,
+  "controller board to cylinder": 8.68
+ },
+ "5b worm crest to rear plate (mm)": 0.4,
+ "5c printed parts that are more than one solid (must be empty)": {},
+ "5d fed cartridge held rigidly offset sideways by dy (mm) through chamber, bulkhead bore and into the barrel lead-in cone (stroke 0..47 mm, cartridge tip 2 mm into the 3 mm cone) -> overlapping cases; 0.76 mm = 3 deg chamber error. Past the cone the 0.2 mm bore clearance relies on the cartridge sliding in its 0.3 mm chamber play, which a rigid offset cannot show": {
+  "0.25": 0,
+  "0.5": 0,
+  "0.75": 2,
+  "1.0": 12
+ },
+ "mass (g)": 298.0,
+ "centre of mass, parked (x, y, z mm)": [
+  -7.2,
+  0.5,
+  58.4
+ ],
+ "centre of mass, tool 0 out (x, y, z mm)": [
+  -7.2,
+  0.5,
+  64.7
+ ],
+ "tool tip from the hand base (mm)": 149.7,
+ "widest reach from the axis (mm)": 52.8,
+ "body top (mm, without tools)": 126.4,
+ "loads": {
+  "selector: worm mu 0.050: forward efficiency, backdrive efficiency (0 = self-locks, needs lead angle < atan(mu))": [
+   0.71,
+   0.6
+  ],
+  "selector: worm mu 0.100: forward efficiency, backdrive efficiency (0 = self-locks, needs lead angle < atan(mu))": [
+   0.55,
+   0.2
+  ],
+  "selector: worm mu 0.125: forward efficiency, backdrive efficiency (0 = self-locks, needs lead angle < atan(mu))": [
+   0.49,
+   0.0
+  ],
+  "selector: worm mu 0.200: forward efficiency, backdrive efficiency (0 = self-locks, needs lead angle < atan(mu))": [
+   0.37,
+   0.0
+  ],
+  "selector: worm lead angle (deg), efficiency at mu 0.2, self-locks only when mu > tan(lead) = 0.125 (a lubricated or polished worm may backdrive: needs the home magnet/hall check or a detent)": [
+   7.1,
+   0.37,
+   true
+  ],
+  "selector: wheel torque at motor stall (N m); needed for the cylinder (est. 0.02)": [
+   0.215,
+   0.02
+  ],
+  "selector: worm axial thrust at motor stall (N), carried by the collar on the gearbox face / 683ZZ": 28.7,
+  "selector: wheel tooth stress at motor stall, z15 m1 b5, Y 0.222 (MPa)": 25.8,
+  "selector: gearbox torque at stall / 20 kg mm limit": 0.19,
+  "selector: wheel torque path: worm engagement with a slit centred on the worm: engaged face 5.5 of 10 mm (min), tooth stress at stall / at the 40 % current limit / at the 0.02 N m the cylinder needs (MPa, allowed 30)": [
+   23.4,
+   9.4,
+   2.2
+  ],
+  "selector: sleeve strips between wheel and first web (5 strips 3.4 wide x 1.2 thick x 11.5 long): bending at motor stall / at the 40 % current limit / at 0.02 N m (MPa, allowed 30)": [
+   37.2,
+   14.9,
+   3.5
+  ],
+  "selector: MANDATORY software current limit 40 % of stall (0.30 A): the strips and the partial teeth at a slit are sized for it, not for stall": true,
+  "selector: turn 144 deg time (s), motor at 85 % of no-load, +0.10 s ramp": 0.49,
+  "selector: worm-wheel backlash (free turn of the real teeth, toolhand_r2_gearcheck.py; est. 0.3 mm if the file is missing) -> chamber position error, total (deg / mm at the ring)": [
+   1.5,
+   0.38
+  ],
+  "selector: allowed chamber angle error to the bulkhead bore (bore - cartridge radial play at ring radius 14.46) (deg)": 3.6,
+  "selector: backlash margin (allowed - backlash)/allowed with the one-sided approach, resin; tolerances (wheel pitch +-0.29 at the ring, chamber +-0.15, play, sleeve) are NOT included: see the tolerance notes": 0.58,
+  "feed: arm travel park -> fully fed (mm)": 77.3,
+  "feed: screw lead angle (deg), self-locks when mu > tan(lead) = 0.141; efficiency at mu 0.15 / 0.25 / 0.35": [
+   8.1,
+   [
+    0.48,
+    0.35,
+    0.27
+   ]
+  ],
+  "feed: self-locking at mu 0.15 / 0.25 / 0.35 (printed pair, dry; a lubricated pair may backdrive)": [
+   true,
+   true,
+   true
+  ],
+  "feed: thrust at motor stall, thread mu 0.25 + collar mu 0.2 at r 4 mm + nut tilt friction mu 0.25 (N); thread alone would give": [
+   20.4,
+   81.7
+  ],
+  "feed: screw buckling at full stroke (free length 75 mm, 4.0 mm core): Euler load for E 2 / 3 / 5 GPa (N); the current limit must stay below the first": [
+   44.0,
+   66.0,
+   110.0
+  ],
+  "feed: no-load screw speed (mm/s); stroke time at 85 % of it (s)": [
+   18.0,
+   5.05
+  ],
+  "feed: advance under the 8 N push + 2 N friction: share of stall thrust, motor current (A), heat (W), heat / continuous guideline (x)": [
+   0.49,
+   0.37,
+   2.15,
+   3.83
+  ],
+  "feed: hold current at the 8 N push: 0 only if the pair self-locks with the collar dry (mu 0.25 > 0.141); vibration can still walk it, so hold a small current or count encoder steps (A)": 0.0,
+  "feed: arm root bending at 8 N / at the current limit 15 N / at motor stall (MPa); allowed 30": [
+   10.5,
+   19.6,
+   26.8
+  ],
+  "feed: MANDATORY current limit: thrust cap 12.5 N (the z10 feed tooth sets it, lowest Euler load 44.0 N; the 10 N advance is 80 % of the cap: thin) = 61 % of stall = 0.46 A; arm root bending there (MPa, allowed 30)": 16.4,
+  "feed: gear tooth stress z10 m1 b2.0 Y 0.2 at motor stall / at the thrust cap (MPa, allowed 30): the cap is what protects the train": [
+   49.0,
+   30.0
+  ],
+  "feed: screw thread shear at stall, 3.6 turns of a 2-start 1 mm pitch thread (nut 7.2 long), depth 0.5 (MPa)": 0.4,
+  "feed: gearbox torque at stall / 20 kg mm limit": 0.5,
+  "spin: barrel stall torque, 5 N20 at eta 0.95 (N m) / coupler design twist 1.9 (eta 0.85 gives 1.39)": [
+   1.55,
+   1.9
+  ],
+  "spin: no-load barrel speed (rpm)": 135.0,
+  "spin drill 0.15 N m: speed (rpm, wanted 100), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
+   120.4,
+   100,
+   true,
+   0.11,
+   0.15,
+   0.34,
+   0.6
+  ],
+  "spin screw 0.30 N m: speed (rpm, wanted 60), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
+   105.8,
+   60,
+   true,
+   0.22,
+   0.23,
+   0.82,
+   1.5
+  ],
+  "spin seat 1.00 N m: speed (rpm, wanted 40), meets the wanted speed, motor torque share of stall, current each (A), heat each (W), heat / continuous guideline (x)": [
+   37.8,
+   40,
+   false,
+   0.72,
+   0.6,
+   5.85,
+   10.4
+  ],
+  "spin: pinion z12 m0.8 b6 tooth stress at one N20 stall, Y 0.2 (MPa) / ring z40 Y 0.36": [
+   21.3,
+   11.8
+  ],
+  "spin: tangential force on a pinion at stall (N); shaft bending, simply supported 9 mm, load 5 mm from the gearbox face (MPa)": [
+   20.4,
+   18.2
+  ],
+  "spin: pinion D-flat bearing at stall, flat 2 x 6 mm (MPa)": 6.8,
+  "spin: gearbox torque at the seat move / 20 kg mm limit, with 5 / 4 / 3 pinions carrying the load": [
+   0.36,
+   0.45,
+   0.6
+  ],
+  "spin: gearbox torque at barrel stall / 20 kg mm limit (equal sharing)": 0.5,
+  "printed allowable used (MPa)": 30.0,
+  "pull-back: magnet pair force, face to face / at the 0.4 mm gap of the ready position (N, est.)": [
+   3.5,
+   1.4
+  ],
+  "pull-back: needed to slide a cartridge home: friction of the 0.3 mm play in the chamber and barrel ribs, about 0.3 x 1 N side load (N, est.); margin (x)": [
+   0.3,
+   4.8
+  ],
+  "pull-back: magnet pocket wall under the flange pocket (mm) / flange rear face bore wall (mm)": [
+   0.8,
+   0.95
+  ],
+  "lightening: spindle tube (wall 2.0 mm, mean r 8.8) shear at spin stall / bending from 5 N at the tip (MPa)": [
+   1.6,
+   0.34
+  ],
+  "lightening: ring gear web (2 mm at r 10.2..13.2) shear at spin stall (MPa)": 0.9,
+  "barrel ribs: shear / bearing at the R2 spin stall (MPa)": [
+   1.91,
+   3.82
+  ],
+  "hex shank bearing in the cartridge at the R2 spin stall, corner contact arm 1.86 mm (MPa)": 10.87,
+  "12 V pin: all 7 N20 stalled (A) / rating 5.2 A": [
+   5.25,
+   5.2
+  ],
+  "12 V pin: all spin motors stalled + feed and selector idle (A)": 3.88,
+  "12 V pin: typical screw-driving (5 spin motors at 20 % + feed idle, screw self-locks + selector idle) (A)": 1.21,
+  "coupler: moment, arm flat, hand weight (N m)": 0.194,
+  "coupler: moment from 5 N side load at the tip (N m)": 0.79,
+  "coupler: twist at R2 spin stall (N m) / design twist 1.9": [
+   1.55,
+   0.82
+  ],
+  "barrel bearing loads from 5 N at the tip, rear / front (N)": [
+   5.0,
+   10.0
+  ],
+  "barrel bearing loads from the gear forces (5 pinions at 0/72/144/216/288 deg), one-motor-stall pinions (all at stall): net force (N), rear, front bearing (N)": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "barrel bearing loads from the gear forces (5 pinions at 0/72/144/216/288 deg), 1.0 N m seat move: net force (N), rear, front bearing (N)": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "barrel bearing loads, pinion shares (1.0, 0.8, 0.8) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
+   29.8,
+   5.7,
+   24.0
+  ],
+  "barrel bearing loads, pinion shares (1.0, 1.0, 0.5) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
+   33.5,
+   6.5,
+   27.0
+  ],
+  "barrel bearing loads, pinion shares (1.0, 0.0, 0.0) at stall: net force (N), rear, front bearing (N); the 6704 is rated far above": [
+   21.7,
+   4.2,
+   17.5
+  ],
+  "home stop: lower rail 0.3 mm under the flange; magnet pair force at that gap (N, est.) vs the 0.3 N chamber friction": [
+   1.2
+  ]
+ },
+ "all interference checks pass (static, sweeps, single solids; gear meshes, the worm across a wheel slit and printed fits are NOT checked: gears are tip cylinders)": true,
+ "3c and 5d are reported, not gated: 3c {1: 3.5, -1: 3.5} deg against 2.4 deg of bulkhead bore; 5d overlaps {0.25: 0, 0.5: 0, 0.75: 2, 1.0: 12}": true
+}
