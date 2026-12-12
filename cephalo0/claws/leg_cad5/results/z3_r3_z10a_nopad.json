@@ -1,0 +1,680 @@
+{
+ "config": "r3_z10a_nopad",
+ "WC": 8.61,
+ "a_c": 30.0,
+ "tc": 9.0,
+ "tens_mode": "none",
+ "tens": null,
+ "lock": {
+  "which": [
+   "shoulder",
+   "elbow"
+  ]
+ },
+ "mg": 0.0,
+ "layers": {
+  "body": [
+   -42.105,
+   -7.1049999999999995
+  ],
+  "link1": [
+   -6.6049999999999995,
+   -1.6049999999999995
+  ],
+  "horn": [
+   -1.6049999999999995,
+   1.3950000000000005
+  ],
+  "link2": [
+   1.3950000000000005,
+   4.3950000000000005
+  ],
+  "stage2": [
+   4.695,
+   13.305
+  ],
+  "stage1": [
+   13.605,
+   22.215
+  ],
+  "lug": [
+   22.215,
+   26.215
+  ],
+  "WC": 8.61,
+  "tc": 9.0
+ },
+ "stance": {
+  "label": "r3_z10a_nopad",
+  "dp": {
+   "L1": 95.175,
+   "L2": 57.074999999999996,
+   "th1": 15.0,
+   "ph2": 80.0
+  },
+  "geo": {
+   "P0": [
+    128.0,
+    0.0
+   ],
+   "a_c": 30.0,
+   "z_pin": -11.5
+  },
+  "foot_radius_mm": 199.84296025740213,
+  "dome_base_height_mm": 219.34100512080417,
+  "tip_angle_4kg_deg": 32.84016204145343,
+  "cg_height_4kg_mm": 218.93350129790483,
+  "overall_width_mm": 699.6859205148043,
+  "shoulder_travel_deg": 124.12069886728,
+  "elbow_travel_deg": 38.73541133407704,
+  "link2_abs_travel_deg": 162.85611020135704,
+  "closed_elbow_uz": [
+   56.039138654529694,
+   -62.288964186427094
+  ],
+  "closed_elbow_depth_below_dome_base_mm": 62.288964186427094,
+  "stance_elbow_uz": [
+   219.93199051706208,
+   -24.63310261763241
+  ],
+  "stance_attach_uz": [
+   229.84296025740213,
+   -80.84100512080417
+  ],
+  "reach_min_max_mm": [
+   98.67243789427727,
+   130.0279072466087
+  ],
+  "monotonic": true,
+  "h1_range": [
+   220.87930113272,
+   345.0
+  ],
+  "h2_range": [
+   117.14388979864296,
+   280.0
+  ]
+ },
+ "raw_named_mm3": [
+  {
+   "t": 0.0,
+   "h1": 220.87930113272,
+   "h2": 117.14388979864296,
+   "claw_out_mm": -1.4210854715202004e-14,
+   "claw_down_mm": -1.0658141036401503e-14,
+   "vs_dome": 644.9273213656999,
+   "vs_own_claw": 44.92413332124619,
+   "vs_other_claws": 5.047965387410387,
+   "vs_other_legs": 0.0,
+   "outside_R150": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 147.8
+    },
+    "S2_servo": {
+     "own_claw": 44.9,
+     "dome": 0.0
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 254.6
+    },
+    "chain2": {
+     "own_claw": 0.0,
+     "dome": 123.6
+    },
+    "sprocket_W": {
+     "own_claw": 0.0,
+     "dome": 0.3
+    }
+   },
+   "label": "closed"
+  },
+  {
+   "t": 0.08,
+   "h1": 231.1013622744957,
+   "h2": 130.07302307699237,
+   "claw_out_mm": 1.4925807065767174,
+   "claw_down_mm": 18.895519022164443,
+   "vs_dome": 484.7133213928378,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 135.6
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 230.2
+    }
+   },
+   "label": "claw released"
+  },
+  {
+   "t": 0.22,
+   "h1": 248.87585269124617,
+   "h2": 152.68992865023415,
+   "claw_out_mm": 12.986658308544122,
+   "claw_down_mm": 51.09306676982541,
+   "vs_dome": 453.683020171336,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 126.0
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 208.8
+    }
+   },
+   "label": "swinging down"
+  },
+  {
+   "t": 0.45,
+   "h1": 277.760926218427,
+   "h2": 189.89220935171278,
+   "claw_out_mm": 54.62597245390975,
+   "claw_down_mm": 92.60842080168263,
+   "vs_dome": 445.68421584783715,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 124.1
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 202.7
+    }
+   },
+   "label": "elbow opening"
+  },
+  {
+   "t": 0.65,
+   "h1": 302.5418638854829,
+   "h2": 222.38844702895915,
+   "claw_out_mm": 107.04102881166958,
+   "claw_down_mm": 107.2097046882369,
+   "vs_dome": 469.93963693211356,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 130.9
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 220.1
+    }
+   },
+   "label": "dropped, near floor"
+  },
+  {
+   "t": 0.85,
+   "h1": 326.9656657910865,
+   "h2": 255.14978133919564,
+   "claw_out_mm": 163.16146798446766,
+   "claw_down_mm": 95.55248786304819,
+   "vs_dome": 551.6721036574179,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 163.6
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 269.1
+    }
+   },
+   "label": "almost standing"
+  },
+  {
+   "t": 1.0,
+   "h1": 345.0,
+   "h2": 280.0,
+   "claw_out_mm": 199.8429602574021,
+   "claw_down_mm": 69.3410051208042,
+   "vs_dome": 590.0479869443528,
+   "vs_own_claw": 3.58325040257553,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0,
+   "by_part": {
+    "S1_horn": {
+     "own_claw": 0.0,
+     "dome": 118.9
+    },
+    "link1": {
+     "own_claw": 0.0,
+     "dome": 264.7
+    },
+    "chain1": {
+     "own_claw": 0.0,
+     "dome": 206.5
+    },
+    "chain2": {
+     "own_claw": 3.6,
+     "dome": 0.0
+    }
+   },
+   "label": "standing"
+  }
+ ],
+ "outside_R150_closed_mm3": 0.0,
+ "raw_held_out_mm3": [
+  {
+   "t": 0.015,
+   "h1": 222.7995880445265,
+   "h2": 119.56875349873779,
+   "claw_out_mm": 0.0021313419805863987,
+   "claw_down_mm": 3.523533831396419,
+   "vs_dome": 512.5756172938509,
+   "vs_own_claw": 11.253394663422748,
+   "vs_other_claws": 0.02110737798732703,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.035,
+   "h1": 225.35734107328298,
+   "h2": 122.80137999634634,
+   "claw_out_mm": 0.20299489170272977,
+   "claw_down_mm": 8.242710343214569,
+   "vs_dome": 502.08963950161956,
+   "vs_own_claw": 0.0498690610928722,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.12,
+   "h1": 236.19454051977704,
+   "h2": 136.5353020187658,
+   "claw_out_mm": 3.622087938523862,
+   "claw_down_mm": 28.321580105153906,
+   "vs_dome": 472.23095069827065,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.17,
+   "h1": 242.54440273798969,
+   "h2": 144.61239629985883,
+   "claw_out_mm": 7.587942077243454,
+   "claw_down_mm": 39.90288191049055,
+   "vs_dome": 461.3137955470225,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.28,
+   "h1": 256.44925547810084,
+   "h2": 162.3854933599428,
+   "claw_out_mm": 21.30089648528717,
+   "claw_down_mm": 63.75405789235707,
+   "vs_dome": 447.6256107391209,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.33,
+   "h1": 262.74002676908066,
+   "h2": 170.4688918388477,
+   "claw_out_mm": 29.68545117389374,
+   "claw_down_mm": 73.4613249344788,
+   "vs_dome": 445.51931817042316,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.55,
+   "h1": 290.19261215737725,
+   "h2": 206.11579560686417,
+   "claw_out_mm": 79.6042389528344,
+   "claw_down_mm": 102.94896761953805,
+   "vs_dome": 452.8112895500214,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.6,
+   "h1": 296.3778805858572,
+   "h2": 214.2450275240244,
+   "claw_out_mm": 93.10484144097572,
+   "claw_down_mm": 105.88369439768208,
+   "vs_dome": 459.5918187102108,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.75,
+   "h1": 314.80245797697756,
+   "h2": 238.72654553544467,
+   "claw_out_mm": 135.43750257686656,
+   "claw_down_mm": 104.81248804223227,
+   "vs_dome": 502.62075566767334,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.92,
+   "h1": 335.4156348427796,
+   "h2": 266.7096085489582,
+   "claw_out_mm": 181.27144367207174,
+   "claw_down_mm": 85.07681823779345,
+   "vs_dome": 568.5979693146808,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.97,
+   "h1": 341.41552826585115,
+   "h2": 275.0051557692161,
+   "claw_out_mm": 193.19161278757605,
+   "claw_down_mm": 75.68986869532607,
+   "vs_dome": 571.8969427658682,
+   "vs_own_claw": 0.07174615611192392,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.995,
+   "h1": 344.4034273600079,
+   "h2": 279.16655252999504,
+   "claw_out_mm": 198.76285540783041,
+   "claw_down_mm": 70.43508010323539,
+   "vs_dome": 587.7385685644552,
+   "vs_own_claw": 2.5576973316545946,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  }
+ ],
+ "relief_needed_mm3": {
+  "dome_slot": 1077.8940210587011,
+  "own_claw_groove": 48.50738372382142,
+  "neighbour_claw_windows_each": 5.047965387410372,
+  "dome_skin_notch": 161.50617642311985,
+  "per_leg_total": 1136.4973355573434
+ },
+ "relief_bbox_mm": {
+  "dome": {
+   "size_mm": [
+    126.38770750651572,
+    28.820000000000014,
+    8.797742182318117
+   ],
+   "u": [
+    23.559750233771453,
+    149.94745774028718
+   ],
+   "t": [
+    -6.605000000000004,
+    22.21500000000001
+   ],
+   "z": [
+    0.0,
+    8.797742182318117
+   ]
+  },
+  "own_groove": {
+   "size_mm": [
+    30.359249906162898,
+    55.40999999999998,
+    66.26636910394926
+   ],
+   "u": [
+    14.574177218583277,
+    44.933427124746174
+   ],
+   "t": [
+    -42.10499999999999,
+    13.304999999999996
+   ],
+   "z": [
+    -66.26636910394926,
+    0.0
+   ]
+  },
+  "neighbour": {
+   "size_mm": [
+    2.465527040269862,
+    2.465527040269855,
+    4.982508851336547
+   ],
+   "u": [
+    39.639472959730135,
+    42.105
+   ],
+   "t": [
+    39.639472959730135,
+    42.10499999999999
+   ],
+   "z": [
+    -62.99875894526281,
+    -58.01625009392626
+   ]
+  },
+  "skin_notch": {
+   "size_mm": [
+    3.9953772682854947,
+    28.820000000000014,
+    8.797742182318117
+   ],
+   "u": [
+    145.95208047200168,
+    149.94745774028718
+   ],
+   "t": [
+    -6.605000000000004,
+    22.21500000000001
+   ],
+   "z": [
+    0.0,
+    8.797742182318117
+   ]
+  }
+ },
+ "after_relief_named_mm3": [
+  {
+   "t": 0.0,
+   "label": "closed",
+   "vs_dome": -6.5533628968182194e-15,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.08,
+   "label": "claw released",
+   "vs_dome": 3.5799095364854557e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.22,
+   "label": "swinging down",
+   "vs_dome": -8.917734173778099e-16,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.45,
+   "label": "elbow opening",
+   "vs_dome": -3.421384803660903e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.65,
+   "label": "dropped, near floor",
+   "vs_dome": -1.2305130586517347e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.85,
+   "label": "almost standing",
+   "vs_dome": -3.357946295092262e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 1.0,
+   "label": "standing",
+   "vs_dome": 3.4582453101129223e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  }
+ ],
+ "after_relief_held_out_mm3": [
+  {
+   "t": 0.015,
+   "vs_dome": -3.6754298977153664e-14,
+   "vs_own_claw": -6.217248937900877e-15,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.035,
+   "vs_dome": -2.1711464602146747e-15,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.12,
+   "vs_dome": 1.608477358459821e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.17,
+   "vs_dome": 3.216731393344851e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.28,
+   "vs_dome": -5.684061111575433e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.33,
+   "vs_dome": -1.1169620451411564e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.55,
+   "vs_dome": -4.532845373834983e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.6,
+   "vs_dome": -2.2570586172191015e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.75,
+   "vs_dome": -1.8167576530691353e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.92,
+   "vs_dome": -1.5599131727595872e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.97,
+   "vs_dome": -1.901964933767269e-14,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  },
+  {
+   "t": 0.995,
+   "vs_dome": 3.2201079331051487e-13,
+   "vs_own_claw": 0.0,
+   "vs_other_claws": 0.0,
+   "vs_other_legs": 0.0
+  }
+ ],
+ "held_out_max_mm3": 3.2201079331051487e-13,
+ "internal_unwanted_overlaps_mm3": {
+  "0.0": {},
+  "0.5": {},
+  "1.0": {}
+ },
+ "seconds": 18.9,
+ "wrist_fit_overlap_with_claw_mm3": {
+  "0.0": {
+   "sprocket_W": 0.0,
+   "wrist_pin": 0.0
+  },
+  "1.0": {
+   "sprocket_W": 0.0,
+   "wrist_pin": 0.0
+  }
+ }
+}

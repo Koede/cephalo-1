@@ -1,6 +1,7 @@
 # Cephalo-3 chain leg, round 2: fixes to what round 1 broke
 
 Status 2026-12-12. CAD (manifold3d solids) and hand calculation only. Nothing is built, printed or measured. Tags: [CAD] solid model, [calc] hand calculation, [assumed] my number with no source, [repo] from the repo, [web] from a web page.
+**Superseded in part by round 3** (`cephalo0-claws-chain-round3.md`): the 9-tooth sprockets and 38 / 26 links, a_c 29, the Ø4 elbow stud, 94.4 g, 40 deg indexing, net pull T + T0 (should be T + 2 T0) and the round-2 "fixed pads" are replaced or corrected there.
 Builds on `cephalo0-claws-chain-real-width.md` (round 1, leg_cad3). Code: `leg_cad4/` (imports leg_cad3 read-only and patches it). Figures: `leg_cad4/figures/fig1_wrist_key.png`, `fig2_elbow_cage.png`.
 
 ## Outcome
