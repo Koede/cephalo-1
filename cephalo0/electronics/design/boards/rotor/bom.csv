@@ -1,0 +1,68 @@
+Reference,Qty,Value,Footprint,Symbol,Manufacturer,Candidate MPN,MPN tag,MPN verified,Spec the real part must meet,SPICE model
+"C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20",20,22u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 22 uF 50 V X7R 1210, height <= 2.7 mm (the 4 mm board slot rules out polymer cans); 12 uF at 30 V DC bias [assumed derating 55 percent]; 20 in parallel = 242 uF",CAP_ESR
+"C21,C24",2,100n 25V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C22,1,47u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 47 uF 25 V 1210, 28 uF at 12 V bias [assumed]",CAP_ESR
+C23,1,47u 25V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 47 uF 25 V 1210,CAP_ESR
+"C25,C26",2,22u 10V,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,MLCC 22 uF 10 V,CAP_ESR
+C27,1,1u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C28,1,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C29,C30,C31,C39,C40,C41",6,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C32,1,4u7 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C33,C34,C35,C36,C37,C38",6,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,debounce about 1 ms with the 10 k pull-up,element C
+D1,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW class",D_TVS36
+"D2,D3",2,TVS 15V,Diode_SMD:D_SMC,Device:D_Zener,,,,no,"TVS 15 V stand-off, 400 W class",D_TVS15
+J1,1,RINGS,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"brush block: 3 V+ rings, 3 GND rings, 2 data rings (RS-485 A, B); 2 A per power ring",none (connector or test point)
+J2,1,ARM A,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"arm 0 (rotor A) or arm 1 (rotor B): 12 V, 6 V, ground, servo data",none (connector or test point)
+J3,1,ARM B,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"arm 2 harness (rotor A) or arm 3 (rotor B): 12 V, 6 V, ground, servo data",none (connector or test point)
+J4,1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,Connector_Generic:Conn_01x05,,,,no,"SWD pads, 5 pin",none (connector or test point)
+J5,1,LOCKS,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,Connector_Generic:Conn_01x07,,,,no,six lock-sense contacts (to ground when locked) and ground,none (connector or test point)
+L1,1,10u,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 10 uH, saturation >= 9 A, DCR <= 12 mohm, height <= 5 mm",element L
+L2,1,6u8,Inductor_SMD:L_Bourns-SRN8040,Device:L,,,,no,"inductor 6.8 uH, saturation >= 3.5 A, height <= 4 mm",element L
+R1,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top,element R
+R10,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 %,element R
+"R11,R13,R15,R17",4,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable pull-down: servos off by default,element R
+R19,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,reset pull-up,element R
+R2,1,22k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom (enable at about 6.7 V on the ring),element R
+R20,1,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,line termination (the rotor board is one end of the line),element R
+R21,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias A high (fit on one end only),element R
+R22,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias B low,element R
+R23,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 1: pull-up (contact closes to ground),element R
+"R24,R26,R28,R30,R32,R34",6,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"lock input series resistor (ESD, current limit)",element R
+R25,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 2: pull-up (contact closes to ground),element R
+R27,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 3: pull-up (contact closes to ground),element R
+R29,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 4: pull-up (contact closes to ground),element R
+"R3,R12,R14,R16,R18",5,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fault pull-up,element R
+R31,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 5: pull-up (contact closes to ground),element R
+R33,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,lock input 6: pull-up (contact closes to ground),element R
+R35,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider top 1 %,element R
+R36,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,input divider bottom 1 %,element R
+R37,1,30k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider top 1 %,element R
+R38,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,12 V divider bottom 1 %,element R
+R39,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,NTC pull-up 1 %,element R
+R4,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider top: turn-on at 21 V,element R
+R5,1,6k04,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,enable divider bottom,element R
+R6,1,133k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"enable hysteresis, turn-off at about 13 V (see ESC board note)",element R
+R7,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback top 1 %,element R
+R8,1,7k15,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,feedback bottom 1 % (gain 14.99 = DIV),element R
+R9,1,64k9,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"feedback top 1 % (gain 1 + 64.9k/10k = 7.49, DIV 7.5)",element R
+RS1,1,5m 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"rail current shunt 5 mohm 1 W 1 %, 2512",element R
+RT1,1,10k NTC,Resistor_SMD:R_0603_1608Metric,Device:Thermistor_NTC,Murata,NCP18XH103F03RB,[recall],no,"NTC 10k 0603, B 3380",element R
+TP1,1,VRING,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP2,1,VIN_P,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP3,1,V12,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP4,1,V6,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP5,1,V3V3,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP6,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+U1,1,hot-swap 10A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,Texas Instruments,TPS25947,[recall],no,"hot-swap eFuse for 36 V, current limit set to 10 A, reverse-current blocking or ideal-diode behaviour (the bank must not feed the ring), Ron <= 20 mohm; if the real part cannot block reverse current the ride-through bank must be behind a diode",EFUSE
+U10,1,servo bus A,Package_TO_SOT_SMD:SOT-363_SC-70-6,Cephalo0:UART_HD,Texas Instruments,SN74LVC2G125,[recall],no,"half-duplex TTL servo bus interface: tri-state buffer on TX, 1 kohm series, receiver; 1 Mbit/s",UART_NODE
+U11,1,servo bus B,Package_TO_SOT_SMD:SOT-363_SC-70-6,Cephalo0:UART_HD,Texas Instruments,SN74LVC2G125,[recall],no,"half-duplex TTL servo bus interface: tri-state buffer on TX, 1 kohm series, receiver; 1 Mbit/s",UART_NODE
+U12,1,rotor MCU,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm,Cephalo0:MCU_ROTOR,STMicroelectronics,STM32G031K8,[recall],no,"Cortex-M0+ or M4, 3 UARTs, 12-bit ADC with 4 or more channels, 20 or more GPIO, 3.3 V, QFN-32 or smaller",MCU_STUB32
+U13,1,RS-485,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:RS485,Texas Instruments,SN65HVD72,[recall],no,"3.3 V half-duplex RS-485 transceiver, 1 Mbit/s or more, +-12 V common mode, ESD +-8 kV or more",RS485_XCVR
+U2,1,12V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Analog Devices,LT8640S,[recall],no,"synchronous buck, 42 V input or more, 6 A or more, 12 V adjustable, enable pin, 400 to 500 kHz",BUCKIC_AVG
+U3,1,CSA x20,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:CURRENT_SENSE_AMP,Texas Instruments,INA240A1,[recall],no,"bidirectional current-sense amplifier gain 20 V/V, common-mode range >= 18 V, 3.3 V supply, reference at Vcc/2",CSA
+U4,1,6V buck,Package_DFN_QFN:QFN-20-1EP_3x4mm_P0.5mm_EP1.65x2.65mm,Cephalo0:BUCK_IC,Texas Instruments,TPS54560B,[recall],no,"buck 15 V input or more, 2.5 A or more, 6 V adjustable (a smaller part than this is allowed), height <= 2 mm",BUCKIC_AVG
+U5,1,LDO 3V3,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:LDO,,,,no,"LDO 3.3 V, 300 mA or more, input 6 V, dropout < 0.3 V",LDO
+U6,1,eFuse 12V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,Texas Instruments,TPS25947,[recall],no,"eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output",EFUSE
+U7,1,eFuse 12V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,Texas Instruments,TPS25947,[recall],no,"eFuse 12 V, adjustable limit set to 5.0 A (STS3250 stall 4.2 A + STS3215 idle), latching, enable, fault output",EFUSE
+U8,1,eFuse 6V A,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,Texas Instruments,TPS25947,[recall],no,"eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",EFUSE
+U9,1,eFuse 6V B,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Cephalo0:EFUSE,Texas Instruments,TPS25947,[recall],no,"eFuse 6 V, adjustable limit set to 1.5 A (SCS0009 stall 0.9 A), latching, enable, fault output",EFUSE

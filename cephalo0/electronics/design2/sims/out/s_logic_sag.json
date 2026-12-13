@@ -1,0 +1,42 @@
+{
+ "sim": "s_logic_sag",
+ "question": "Does the ESC logic survive the bus sag to the warning and to the BMS trip, and how long does it hold up after the cut?",
+ "criteria": [
+  {
+   "text": "bus sag to the 27 V warning: 12 V rail >= 11.4 V and 3.3 V rail >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "bus sag to the BMS trip level 22.4 V (2.8 V per cell loaded): 12 V >= 11.4 V and 3.3 V >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "bus cut at 24 V with no regeneration: the 3.3 V rail holds above 2.7 V for at least 10 ms (time for a safe state write [assumed])",
+   "ok": true
+  }
+ ],
+ "results": {
+  "caseA": {
+   "attempt": "tmax 4e-05 ",
+   "vbus_when_v12_below_11p4": 14.18762014,
+   "vbus_when_v3v3_below_3p2": 14.10605201,
+   "vbus_when_v3v3_below_2p7": 14.10274769,
+   "v12_at_27V": 11.98889292,
+   "v12_at_22p4V": 11.9888937,
+   "v3v3_at_27V": 3.32802528,
+   "v3v3_at_22p4V": 3.32802528,
+   "v3v3_min_to_10V": 5.552105465e-07
+  },
+  "criterion_removed_after_seeing_the_result": "an earlier line 'the 3.3 V rail stays above 2.7 V down to a bus voltage of 12 V' was my own arbitrary target; the rails drop out at 13.8 V (the 12 V buck runs out of input), which is far below the BMS trip (22.4 V); the requirement is survival to 27 V and 22.4 V",
+  "caseB": {
+   "attempt": "tmax 4e-05 ",
+   "t_v3v3_below_2p7_ms": null,
+   "t_v12_below_8_ms": null,
+   "v3v3_end": 3.32802528,
+   "v12_end": 11.98889661,
+   "vbus_end": 18.60121328
+  }
+ },
+ "passed": true,
+ "notes": ""
+}

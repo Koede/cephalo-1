@@ -1,0 +1,122 @@
+{
+ "R_mm": 150.0,
+ "rho_g_cm3": 1.27,
+ "rho_prov": "[repo] body3 parts_table PETG 1.27 (solid, no print-gap knockdown)",
+ "V_solid_cm3": 1766.5200019900335,
+ "V_solid_analytic_cm3": 1767.1458676442587,
+ "solid_mass_g_each": 2243.4804025273424,
+ "mesh_check_pct": -0.035416751140049385,
+ "areas_mm2": {
+  "curved": 35342.917352885175,
+  "top_quarter_disc": 17671.458676442588,
+  "side_quarter_disc_each": 17671.458676442588,
+  "closed_total": 88357.29338221293
+ },
+ "height_mm": 150.0,
+ "shell_by_wall": {
+  "1.2": {
+   "t_mm": 1.2,
+   "shell_closed_cm3": 104.00869405389354,
+   "shell_closed_g": 132.0910414484448,
+   "interior_cm3": 1662.5113079361402,
+   "skin_plus_top_open_sides_cm3": 62.940929168728076,
+   "skin_plus_top_open_sides_g": 79.93498004428466,
+   "four_claws_closed_g": 528.3641657937792
+  },
+  "1.5": {
+   "t_mm": 1.5,
+   "shell_closed_cm3": 129.3909080328452,
+   "shell_closed_g": 164.3264532017134,
+   "interior_cm3": 1637.1290939571886,
+   "skin_plus_top_open_sides_cm3": 78.46569438807418,
+   "skin_plus_top_open_sides_g": 99.65143187285422,
+   "four_claws_closed_g": 657.3058128068536
+  },
+  "2.0": {
+   "t_mm": 2.0,
+   "shell_closed_cm3": 171.14899686190574,
+   "shell_closed_g": 217.3592260146203,
+   "interior_cm3": 1595.371005128128,
+   "skin_plus_top_open_sides_cm3": 104.15426844201359,
+   "skin_plus_top_open_sides_g": 132.27592092135725,
+   "four_claws_closed_g": 869.4369040584812
+  },
+  "2.5": {
+   "t_mm": 2.5,
+   "shell_closed_cm3": 212.22953192338503,
+   "shell_closed_g": 269.531505542699,
+   "interior_cm3": 1554.2904700666486,
+   "skin_plus_top_open_sides_cm3": 129.61115003775078,
+   "skin_plus_top_open_sides_g": 164.6061605479435,
+   "four_claws_closed_g": 1078.126022170796
+  },
+  "3.0": {
+   "t_mm": 3.0,
+   "shell_closed_cm3": 252.6376451524419,
+   "shell_closed_g": 320.84980934360124,
+   "interior_cm3": 1513.8823568375917,
+   "skin_plus_top_open_sides_cm3": 154.83732092298993,
+   "skin_plus_top_open_sides_g": 196.64339757219722,
+   "four_claws_closed_g": 1283.399237374405
+  }
+ },
+ "infill_sensitivity_2mm": {
+  "0.00": {
+   "infill_fraction": 0.0,
+   "mass_each_g": 217.3592260146203,
+   "four_claws_g": 869.4369040584812
+  },
+  "0.03": {
+   "infill_fraction": 0.03,
+   "mass_each_g": 278.142861310002,
+   "four_claws_g": 1112.571445240008
+  },
+  "0.05": {
+   "infill_fraction": 0.05,
+   "mass_each_g": 318.66528484025645,
+   "four_claws_g": 1274.6611393610258
+  },
+  "0.10": {
+   "infill_fraction": 0.1,
+   "mass_each_g": 419.97134366589256,
+   "four_claws_g": 1679.8853746635702
+  },
+  "0.20": {
+   "infill_fraction": 0.2,
+   "mass_each_g": 622.5834613171648,
+   "four_claws_g": 2490.3338452686594
+  },
+  "1.00": {
+   "infill_fraction": 1.0,
+   "mass_each_g": 2243.480402527343,
+   "four_claws_g": 8973.921610109372
+  }
+ },
+ "infill_note": "f = share of the hollow interior filled with PETG by volume (e.g. gyroid at 3 to 20 %). f = 1.0 is a fully SOLID lune: it is a negative result, 4 solid claws would weigh about 9 kg, so claws can only be hollow shells, optionally with a light infill or a solid tip plug.",
+ "tip_plug_solid_option_g": {
+  "15": {
+   "height_mm": 15.0,
+   "solid_volume_cm3": 25.62361508084175,
+   "mass_g": 32.54199115266902
+  },
+  "25": {
+   "height_mm": 25.0,
+   "solid_volume_cm3": 69.54046238414907,
+   "mass_g": 88.31638722786931
+  },
+  "40": {
+   "height_mm": 40.0,
+   "solid_volume_cm3": 171.74039839624203,
+   "mass_g": 218.11030596322738
+  }
+ },
+ "tip_plug_note": "solid lune cap of height h at the pole, bonds to the shell; upper bound for the plug (a plug that is itself hollow weighs less)",
+ "today_lower_hemisphere_shell_g": {
+  "shell_cap": 127.68,
+  "shell_band": 92.65,
+  "sum": 220.33,
+  "wall_mm": 1.2,
+  "prov": "[CAD] body3 parts_table.json, 1.2 mm wall with the arm slots cut"
+ },
+ "provenance": "[calc] manifold3d volume of the boolean model (256 segments) checked against analytic volume; wall thickness [assumed] 2 mm (1.2 mm = today's shell wall [repo], 1.5/2.5/3 mm sensitivity)"
+}

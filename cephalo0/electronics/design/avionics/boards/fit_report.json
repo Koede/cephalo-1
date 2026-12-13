@@ -1,0 +1,172 @@
+{
+ "flight": {
+  "parts": 176,
+  "area_needed_mm2": 2962.8,
+  "area_usable_two_sides_mm2": 4400.0,
+  "fill_fraction": 0.673,
+  "tallest_part_mm": 2.8,
+  "tallest_ref": "C1",
+  "height_needed_mm": 7.1,
+  "height_reserved_mm": 8.0,
+  "fits_area": true,
+  "fits_height": true,
+  "top_face_tallest_mm": 2.8,
+  "bottom_face_tallest_mm": 2.7,
+  "board_thickness_mm": 1.6,
+  "outline": "50 x 50 mm, 8 mm high, z 84 to 92",
+  "source": "[CAD body_spec.json electronics_volumes flight_controller: bbox x -25..25, y -25..25, z 84..92]",
+  "footprints_not_in_library": [],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "U1",
+    "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+    17.49,
+    17.49,
+    1.6,
+    323.6
+   ],
+   [
+    "BZ1",
+    "Buzzer_Beeper:Buzzer_CUI_CPT-9019S-SMT",
+    10.55,
+    9.55,
+    2.0,
+    111.1
+   ],
+   [
+    "J1",
+    "PinHeader_1x14_P2.54mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    91.3
+   ],
+   [
+    "J11",
+    "PinHeader_1x08_P2.54mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    57.0
+   ],
+   [
+    "J13",
+    "PinHeader_1x08_P2.54mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    57.0
+   ],
+   [
+    "J3",
+    "PinHeader_1x08_P2.54mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    57.0
+   ],
+   [
+    "C1",
+    "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
+    8.89,
+    4.85,
+    2.8,
+    50.3
+   ],
+   [
+    "U4",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    7.45,
+    5.58,
+    1.75,
+    48.3
+   ]
+  ]
+ },
+ "sensor": {
+  "parts": 38,
+  "area_needed_mm2": 400.7,
+  "area_usable_two_sides_mm2": 669.0,
+  "fill_fraction": 0.599,
+  "tallest_part_mm": 4.4,
+  "tallest_ref": "U5",
+  "height_needed_mm": 7.15,
+  "height_reserved_mm": 4.0,
+  "fits_area": true,
+  "fits_height": false,
+  "top_face_tallest_mm": 1.75,
+  "bottom_face_tallest_mm": 4.4,
+  "board_thickness_mm": 1.0,
+  "outline": "round 22 mm diameter (fits the 24 mm bore, a 20 mm square does not: diagonal 28.3 mm), 4 mm high, z -143 to -139",
+  "source": "[CAD body_spec.json electronics_volumes flow_tof_board: bbox 20 x 20 x 4 at z -143..-139; mast ID 24 mm; the 22 mm round outline is [calc]]",
+  "footprints_not_in_library": [],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "U6",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    7.45,
+    5.58,
+    1.75,
+    48.3
+   ],
+   [
+    "U2",
+    "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+    6.31,
+    6.31,
+    1.0,
+    46.4
+   ],
+   [
+    "J2",
+    "PinHeader_1x05_P1.27mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    39.8
+   ],
+   [
+    "J1",
+    "PinHeader_1x04_P1.27mm_Vertical -> 1.27 mm pad row",
+    0,
+    0,
+    1.0,
+    34.1
+   ],
+   [
+    "U1",
+    "Package_TO_SOT_SMD:SOT-23-5",
+    4.15,
+    3.62,
+    1.2,
+    19.2
+   ],
+   [
+    "U7",
+    "Package_TO_SOT_SMD:SOT-23-6",
+    4.15,
+    3.62,
+    1.2,
+    19.2
+   ],
+   [
+    "U5",
+    "Package_LGA:LGA-16_3x3mm_P0.5mm",
+    3.85,
+    3.55,
+    4.4,
+    17.6
+   ],
+   [
+    "U3",
+    "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+    3.58,
+    3.13,
+    0.95,
+    14.8
+   ]
+  ]
+ }
+}

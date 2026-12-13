@@ -1,0 +1,74 @@
+{
+ "base": {
+  "gains_changed": {},
+  "x_rms": 1.03,
+  "y_rms": 0.47,
+  "xy_max": 2.04,
+  "tilt_max_deg": 2.0,
+  "stage_max": 0.77
+ },
+ "kith01": {
+  "gains_changed": {
+   "kith": 0.1
+  },
+  "x_rms": 1.94,
+  "y_rms": 0.9,
+  "xy_max": 3.22,
+  "tilt_max_deg": 1.6,
+  "stage_max": 0.76
+ },
+ "kiv003": {
+  "gains_changed": {
+   "kiv": 0.03
+  },
+  "x_rms": 1.73,
+  "y_rms": 1.08,
+  "xy_max": 2.79,
+  "tilt_max_deg": 1.5,
+  "stage_max": 0.73
+ },
+ "kith05": {
+  "gains_changed": {
+   "kith": 0.5
+  },
+  "x_rms": 0.66,
+  "y_rms": 0.48,
+  "xy_max": 1.18,
+  "tilt_max_deg": 2.4,
+  "stage_max": 0.72
+ },
+ "kiv02": {
+  "gains_changed": {
+   "kiv": 0.2
+  },
+  "x_rms": 0.72,
+  "y_rms": 0.32,
+  "xy_max": 1.21,
+  "tilt_max_deg": 2.1,
+  "stage_max": 0.76
+ },
+ "both": {
+  "gains_changed": {
+   "kith": 0.5,
+   "kiv": 0.2
+  },
+  "x_rms": 0.59,
+  "y_rms": 0.36,
+  "xy_max": 0.94,
+  "tilt_max_deg": 2.4,
+  "stage_max": 0.69
+ },
+ "hold_clean_both": {
+  "gains_changed": {
+   "kith": 0.5,
+   "kiv": 0.2
+  },
+  "x_rms": 0.033,
+  "y_rms": 0.024,
+  "xy_max": 0.058,
+  "tilt_max_deg": 0.9,
+  "stage_max": 0.31,
+  "note": "plain hold, 11 s window, tune_hold.py"
+ },
+ "_note": "CG error 2 mm (x 1.6, y -1.2 mm), 16 s from the cup hover state, statistics from 6 s on [sim]. Only the changed gains are listed; base set is flight2/controller.py GAINS. Not adopted: a different set needs the whole campaign re-run."
+}

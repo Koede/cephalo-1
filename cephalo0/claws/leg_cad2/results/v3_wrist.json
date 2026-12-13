@@ -1,0 +1,126 @@
+{
+ "tags": "[calc] arithmetic; screw sizes M2 [assumed standard]; PETG allowables 19 to 44 MPa [repo review]; chain forces from the earlier s2/s5 results [calc]",
+ "design": {
+  "sprocket": "W: 9T ANSI 25, 3.2 mm thick, bore 4.05 on the pin, three M2 tapped holes (blind, 2.8 mm thread) on a 5.2 mm bolt circle at 0, 120, 240 deg",
+  "screws": "M2 x 8 ISO 4762 cap screw (A2-70 [assumed]), from the +t face of the claw wall (counterbore 4.2 x 3.6 deep, clearance 2.2), into the sprocket",
+  "pin": "4 mm shoulder bolt, M3 thread end with nyloc nut [assumed standard], head in the -t wall; sprocket and claw walls fixed to it, link 2 turns on it on a 5.2 x 3 mm bush [assumed, brass or PTFE-lined]",
+  "clearance_check": {
+   "bolt_circle_plus_head_radius_mm": 7.1,
+   "root_radius_mm": 7.633078970517802,
+   "screw_hole_edge_to_pin_mm": 2.0999999999999996,
+   "note": "heads sit in the claw wall counterbore, not in the sprocket; the bolt circle edge (5.2 + 1.1 = 6.3) stays inside the root radius 7.63 [calc]"
+  }
+ },
+ "torque_path": {
+  "3kg": {
+   "wrist_moment_Nm": 0.6566947477664995,
+   "wrist_moment_vertical_only_Nm": 0.2490892477664995,
+   "tangential_chain_force_at_pitch_radius_N": 70.74104937080693,
+   "old_design_tangential_at_4mm_pin_N": 328.34737388324976,
+   "screw_force_equal_share_N": 42.0958171645192,
+   "screw_force_two_carry_all_N": 63.1437257467788,
+   "screw_shear_MPa_equal": 20.336143557738744,
+   "screw_shear_MPa_two": 30.504215336608116,
+   "screw_shear_allowable_MPa": 261.0,
+   "screw_shear_safety_two": 8.556194516722213,
+   "bearing_on_PETG_wall_MPa": {
+    "equal_share_load_over_4mm": 5.2619771455649,
+    "two_carry_load_over_4mm": 7.89296571834735,
+    "two_carry_over_full_5p1mm": 6.1905613477234125
+   },
+   "bearing_safety_vs_19MPa": {
+    "equal_share": 3.610810057587252,
+    "two_carry": 2.407206705058168
+   },
+   "bearing_safety_vs_44MPa": {
+    "two_carry": 5.574583948555757
+   },
+   "friction_grip_extra_not_counted_N_per_screw": "M2 preload about 300 N x mu 0.3 [assumed] = 90 N each: three screws 270 N x 5.2 mm = 1.4 N m of friction torque, more than the 0.84 N m load by itself; not relied on"
+  },
+  "4kg": {
+   "wrist_moment_Nm": 0.8416132477664995,
+   "wrist_moment_vertical_only_Nm": 0.29813924776649947,
+   "tangential_chain_force_at_pitch_radius_N": 90.6610027168125,
+   "old_design_tangential_at_4mm_pin_N": 420.80662388324976,
+   "screw_force_equal_share_N": 53.949567164519195,
+   "screw_force_two_carry_all_N": 80.9243507467788,
+   "screw_shear_MPa_equal": 26.06259283310106,
+   "screw_shear_MPa_two": 39.093889249651596,
+   "screw_shear_allowable_MPa": 261.0,
+   "screw_shear_safety_two": 6.676235212446304,
+   "bearing_on_PETG_wall_MPa": {
+    "equal_share_load_over_4mm": 6.743695895564899,
+    "two_carry_load_over_4mm": 10.11554384334735,
+    "two_carry_over_full_5p1mm": 7.933759877135177
+   },
+   "bearing_safety_vs_19MPa": {
+    "equal_share": 2.817446144405126,
+    "two_carry": 1.8782974296034172
+   },
+   "bearing_safety_vs_44MPa": {
+    "two_carry": 4.349741415923703
+   },
+   "friction_grip_extra_not_counted_N_per_screw": "M2 preload about 300 N x mu 0.3 [assumed] = 90 N each: three screws 270 N x 5.2 mm = 1.4 N m of friction torque, more than the 0.84 N m load by itself; not relied on"
+  },
+  "5kg": {
+   "wrist_moment_Nm": 1.0265317477664997,
+   "wrist_moment_vertical_only_Nm": 0.3471892477664995,
+   "tangential_chain_force_at_pitch_radius_N": 110.58095606281807,
+   "old_design_tangential_at_4mm_pin_N": 513.2658738832498,
+   "screw_force_equal_share_N": 65.8033171645192,
+   "screw_force_two_carry_all_N": 98.7049757467788,
+   "screw_shear_MPa_equal": 31.789042108463384,
+   "screw_shear_MPa_two": 47.68356316269507,
+   "screw_shear_allowable_MPa": 261.0,
+   "screw_shear_safety_two": 5.473584243473476,
+   "bearing_on_PETG_wall_MPa": {
+    "equal_share_load_over_4mm": 8.2254146455649,
+    "two_carry_load_over_4mm": 12.33812196834735,
+    "two_carry_over_full_5p1mm": 9.676958406546941
+   },
+   "bearing_safety_vs_19MPa": {
+    "equal_share": 2.3099139458269984,
+    "two_carry": 1.5399426305513324
+   },
+   "bearing_safety_vs_44MPa": {
+    "two_carry": 3.5661829339083484
+   },
+   "friction_grip_extra_not_counted_N_per_screw": "M2 preload about 300 N x mu 0.3 [assumed] = 90 N each: three screws 270 N x 5.2 mm = 1.4 N m of friction torque, more than the 0.84 N m load by itself; not relied on"
+  }
+ },
+ "pin_and_link2": {
+  "axle_force_N": 131.0,
+  "foot_force_N": 12.38086128687742,
+  "pin_reaction_each_wall_N": 47.77647058823529,
+  "pin_bending_moment_Nmm": 138.55176470588236,
+  "pin_bending_stress_MPa": 22.05119822704638,
+  "pin_yield_MPa_A2_70": 450.0,
+  "pin_safety": 20.40705431816685,
+  "bearing_link2_on_bush_MPa": {
+   "no_bush_4p2": 10.396825396825395,
+   "with_bush_5p2": 8.397435897435896
+  },
+  "bearing_safety_vs_19": {
+   "no_bush": 1.8274809160305345,
+   "with_bush": 2.2625954198473286
+  },
+  "bearing_on_claw_wall_MPa": 1.4930147058823529,
+  "note": "earlier CAD put the whole 142 N on the pin in double shear (5.7 MPa) and the whole 0.84 N m on the pin surface (421 N); here torque goes through three screws on r = 5.2 and the pin sees force only"
+ },
+ "old_vs_new": {
+  "old_tangential_at_4mm_pin_N": 420.80662388324976,
+  "new_tangential_per_screw_N": 53.949567164519195,
+  "reduction_factor": 7.800000000000001
+ },
+ "alternatives": {
+  "D_flat_hub": "D-flat hub on a 6 mm boss: torque arm 3 mm, 280 N on a 3 mm flat edge; bearing on PETG over 3.2 mm = 29 MPa, over the 19 MPa allowable: rejected for PETG; would need a metal hub",
+  "keyed_pin": "4 mm pin with a 1.5 mm key: same 3 mm arm, worse",
+  "two_screws": "two M2 carry 81 N each (equal share), still within the margins above; kept three so one loose screw does not fail the joint"
+ },
+ "what_is_not_checked": [
+  "printed counterbore and 2.2 mm clearance holes in the 0.4 mm-nozzle PETG wall, hole accuracy +/-0.2 mm [assumed]; tapped M2 thread in a 3.2 mm sprocket (no sprocket part number: 9T ANSI 25 sprockets with a 3.2 mm tooth width and a threaded hole pattern are NOT a stock item that I found: the sprocket is a custom or printed/machined part)",
+  "load sharing between three screws with 0.1 mm hole clearance (equal share assumed; two-carry-all case reported)",
+  "fatigue, impact (drop on the claw), screw loosening: no lock nut on the sprocket side",
+  "0.1 mm slot clearances either side of the sprocket and link 2 are below FDM tolerance (repo review F19)"
+ ]
+}

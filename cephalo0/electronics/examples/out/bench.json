@@ -1,0 +1,47 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cores": 4,
+ "python": "3.13.18",
+ "note": "sw50 and sw200 measured while a second co-simulation ran on the same 4-core box; batch and averaged re-measured after a bug fix (see README). The switching_board_batch run also shared the box with a running co-simulation.",
+ "switching_board_50us": {
+  "window_s": 5e-05,
+  "windows": 60,
+  "sim_s": 0.003000000000000002,
+  "wall_s": 12.234269857406616,
+  "points": 36164,
+  "points_per_window": 602.7333333333333,
+  "wall_ms_per_window": 203.9044976234436,
+  "sim_per_wall": 0.00024521283533596443,
+  "w_end": 42.34730506868583,
+  "i_a_end": 0.022611573995597455
+ },
+ "switching_board_200us": {
+  "window_s": 0.0002,
+  "windows": 15,
+  "sim_s": 0.0030000000000000014,
+  "wall_s": 11.779948711395264,
+  "points": 34932,
+  "points_per_window": 2328.8,
+  "wall_ms_per_window": 785.3299140930176,
+  "sim_per_wall": 0.00025467003919108487,
+  "w_end": 49.42891696301973,
+  "i_a_end": 9.328111994194916
+ },
+ "switching_board_batch": {
+  "tstop": 0.003,
+  "wall_s": 4.668981075286865,
+  "sim_per_wall": 0.0006425384793010064,
+  "points": 36077,
+  "w_end": 25.45674339
+ },
+ "averaged_100us": {
+  "window_s": 0.0001,
+  "windows": 300,
+  "sim_s": 0.029999999999999874,
+  "wall_s": 0.1789412498474121,
+  "points": 2412,
+  "sim_per_wall": 0.1676527912126559,
+  "w_end": 13.787229406984038,
+  "vbat_end": 23.463085425503216
+ }
+}

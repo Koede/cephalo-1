@@ -1,0 +1,16 @@
+planning polar cd0 0.114  [repo flight/mass_loop.py calibrate_plan]
+CAD mass list: A 1397 g, B 1433 g, fixed body 2310 g (real rev 6 arm lumps inside), raw 5140 g, x1.05 = 5397 g
+  iter 0: m 5.3971 kg -> rpm A 1767 B 2072, Q 2.814 N m, ballast on A 24.0 g at r 0.32 m
+  iter 1: m 5.4211 kg -> rpm A 1770 B 2076, Q 2.827 N m, ballast on A 24.0 g at r 0.32 m
+
+closed loop: m 5.421 kg (flight study design case 4.746 kg), rpm A 1770 B 2076, Q each 2.827 N m (flight 2.51), shaft 1139 W
+per rotor A: Iq 35.9 A pk (25.4 A rms), copper 82 W, eta 0.84;  B: Iq 35.9 A pk, copper 82 W, eta 0.86
+electrical 1363 W incl. fixed loads 29.1 W, bus 46.0 A at 29.6 V; pack model (8S 2.7 Ah, 40 mohm [assumed]) from SOC 0.941 to the 26.4 V cut-off: hover 2.73 min, 62.1 Wh at the terminal, end current 51.6 A (simple 80 % of 80 Wh: 2.81 min; flight study 2.33 min on 60 Wh, 2.94 min on 80 Wh; body v1 2.99 min; power study 3.10 min at its 5.2 kg mass)
+drive efficiency bus to shaft 0.84 (flight study assumed 0.72); ESC loss 8.5 W each at this torque (8.2 W at the power study torque 2.76 N m)
+thermal RO80: hover torque 2.83 N m is 2.2x the rated 1.3 N m; copper 82 W each; steady rise 220 K at Rth 2.5 K/W [assumed]; time to +95 K 226 s (tau 400 s) [assumed constants]
+voltage headroom 8S: need Vq 11.3 / 12.9 V of 17.1 V (66 / 76 %); no-load speed 8S 325 rad/s, 6S 244 rad/s vs hover 185 / 217 rad/s
+envelope m 5.02 kg: rpm 1704/1998, Q 2.62 N m, Iq 33.2 A, electrical 1214 W, hover 3.21 min, Vq_B 12.4 V
+envelope m 5.22 kg: rpm 1737/2038, Q 2.72 N m, Iq 34.6 A, electrical 1287 W, hover 2.96 min, Vq_B 12.7 V
+envelope m 5.42 kg: rpm 1770/2076, Q 2.83 N m, Iq 35.9 A, electrical 1363 W, hover 2.73 min, Vq_B 12.9 V
+envelope m 5.62 kg: rpm 1803/2114, Q 2.93 N m, Iq 37.2 A, electrical 1440 W, hover 2.52 min, Vq_B 13.2 V
+envelope m 5.82 kg: rpm 1835/2151, Q 3.04 N m, Iq 38.5 A, electrical 1519 W, hover 2.33 min, Vq_B 13.5 V

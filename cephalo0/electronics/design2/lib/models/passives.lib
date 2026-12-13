@@ -1,0 +1,27 @@
+* passives.lib : bulk capacitor with ESR/ESL, fuse with I2t melt, ferrite bead
+* CAP_ESR: C in series with ESR and ESL, leakage RP.  Step response check: jump = dI*ESR, then slope dI/C.
+.subckt CAP_ESR p n PARAMS: C=100u ESR=20m ESL=1n RP=1e9
+Cc p x {C}
+Resr x y {ESR}
+Lesl y n {ESL}
+Rp p n {RP}
+.ends CAP_ESR
+* FUSE: resistance RF; integrates S = int max(0, I^2 - IR^2) dt; opens (1e9 ohm) when S > I2T and stays open.
+*       Constant overload I>IR blows after t = I2T/(I^2-IR^2).
+.subckt FUSE p n PARAMS: RF=2m IR=30 I2T=300
+Vs p a 0
+Bs 0 s I = max(0, I(Vs)*I(Vs) - ({IR*IR}))
+Cs s 0 1
+Rs s 0 1e12
+* latch: set (1 us) when the integral passes I2T, never reset
+Bl 0 l I = 1e6*0.5*(1+tanh((V(s)-({I2T}))/({1e-4*I2T})))*(1-min(1,max(0,V(l))))
+Cl l 0 1
+Rl l 0 1e12
+Bres a n I = V(a,n) / ({RF} + 1e9*(0.5+0.5*tanh((V(l)-0.5)/0.02)))
+.ends FUSE
+* FERRITE: bead = L in parallel with R (damping)
+.subckt FERRITE p n PARAMS: L=1u R=600 RDC=10m
+Ls p x {L}
+Rdc x n {RDC}
+Rp p n {R}
+.ends FERRITE

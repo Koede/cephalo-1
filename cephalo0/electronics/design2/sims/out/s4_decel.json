@@ -1,0 +1,50 @@
+{
+ "sim": "s4_decel",
+ "question": "How high does the bus go in a hard stop, and what clamps it when the BMS opens the charge switch during regeneration?",
+ "criteria": [
+  {
+   "text": "a_bms_closed: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown)",
+   "ok": true
+  },
+  {
+   "text": "a_bms_closed: bus peak <= 45 V (hard limit: 50 V bank capacitors with 10 percent margin, 80 V FETs)",
+   "ok": true
+  },
+  {
+   "text": "b_bms_charge_oc_trip_at_25A: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown)",
+   "ok": false
+  },
+  {
+   "text": "b_bms_charge_oc_trip_at_25A: bus peak <= 45 V (hard limit: 50 V bank capacitors with 10 percent margin, 80 V FETs)",
+   "ok": true
+  }
+ ],
+ "results": {
+  "a_bms_closed": {
+   "v_bus_peak_V": 33.777690388050296,
+   "i_pack_min_A": -32.4856348168496,
+   "t_trip_s": null,
+   "coast_any": false,
+   "t_coast_first_ms": null,
+   "w_B_end": 86.20695165112349,
+   "w_A_end": 75.27318315131167,
+   "v_bus_end_V": 33.101137438946004,
+   "e_regen_J_to_pack": 330.40032732306435,
+   "t_end_s": 0.5999999999999367
+  },
+  "b_bms_charge_oc_trip_at_25A": {
+   "v_bus_peak_V": 42.00523649708421,
+   "i_pack_min_A": -32.47355823189696,
+   "t_trip_s": 0.06589999999999552,
+   "coast_any": true,
+   "t_coast_first_ms": 65.9999999999955,
+   "w_B_end": 172.09411304755793,
+   "w_A_end": 150.212581300684,
+   "v_bus_end_V": 36.83287157525463,
+   "e_regen_J_to_pack": 11.945698971714595,
+   "t_end_s": 0.29999999999996974
+  }
+ },
+ "passed": false,
+ "notes": ""
+}

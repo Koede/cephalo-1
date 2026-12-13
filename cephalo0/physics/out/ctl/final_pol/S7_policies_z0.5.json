@@ -1,0 +1,118 @@
+{
+ "a_A_z0.5": {
+  "policy": "a",
+  "desc": "cut both",
+  "failed": "A",
+  "t_detect_s": 0.09399999999978093,
+  "yaw_rate_peak_rad_s": 5.536707555881866,
+  "yaw_rate_at_impact": 4.8525688515935474,
+  "tilt_peak_deg": 9.415329387817573,
+  "tilt_at_impact_deg": 1.4359386679991963,
+  "fall_time_s": 0.7299999999982987,
+  "impact_speed_m_s": 1.8062973939025506,
+  "z_start": 0.5241021519489562,
+  "rpm_A_at_impact": 1184.6245786545908,
+  "rpm_B_at_impact": 1514.085152712126,
+  "blade_strike_peak_N": 0.0,
+  "pin_peak_after_impact_N": 870.0051479857658,
+  "bolt_contact_after_impact_N": 644.3675017467815,
+  "drift_m": 0.02637307876118098,
+  "end_tilt_deg": 6.418450707704623,
+  "z_end": 0.0005782011299886869,
+  "hit": true,
+  "checks": [
+   {
+    "label": "F3pol a (ESC A): detected within 0.2 s",
+    "ok": true,
+    "detail": "0.09399999999978093"
+   },
+   {
+    "label": "F3pol a (ESC A) outcome (information)",
+    "ok": true,
+    "detail": "yaw rate peak 5.5 rad/s, tilt peak 9.4 deg, fall 0.7299999999982987 s, impact 1.8062973939025506 m/s at tilt 1.4359386679991963, blade strike 0 N, pin after impact 870 N, drift 0.03 m"
+   }
+  ],
+  "events": [
+   "t= 47.542s  FAULT: ESC A loses all torque",
+   "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)",
+   "t= 47.640s  policy a applied: cut both"
+  ]
+ },
+ "b_A_z0.5": {
+  "policy": "b",
+  "desc": "brake healthy 3.6 N m",
+  "failed": "A",
+  "t_detect_s": 0.09399999999978093,
+  "yaw_rate_peak_rad_s": 123.53568053167605,
+  "yaw_rate_at_impact": -95.44663182047516,
+  "tilt_peak_deg": 72.82810223374355,
+  "tilt_at_impact_deg": 11.459742098235205,
+  "fall_time_s": 0.849999999998019,
+  "impact_speed_m_s": 0.5251483729251867,
+  "z_start": 0.5241021519489562,
+  "rpm_A_at_impact": 1984.6987277711144,
+  "rpm_B_at_impact": 2.020751305442791,
+  "blade_strike_peak_N": 1889.6633973030057,
+  "pin_peak_after_impact_N": 5238.168194857568,
+  "bolt_contact_after_impact_N": 4527.2602045690055,
+  "drift_m": 0.07371956602540508,
+  "end_tilt_deg": 60.03005889232843,
+  "z_end": 0.00011416681720685662,
+  "hit": true,
+  "checks": [
+   {
+    "label": "F3pol b (ESC A): detected within 0.2 s",
+    "ok": true,
+    "detail": "0.09399999999978093"
+   },
+   {
+    "label": "F3pol b (ESC A) outcome (information)",
+    "ok": true,
+    "detail": "yaw rate peak 123.5 rad/s, tilt peak 72.8 deg, fall 0.849999999998019 s, impact 0.5251483729251867 m/s at tilt 11.459742098235205, blade strike 1890 N, pin after impact 5238 N, drift 0.07 m"
+   }
+  ],
+  "events": [
+   "t= 47.542s  FAULT: ESC A loses all torque",
+   "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)",
+   "t= 47.640s  policy b applied: brake healthy 3.6 N m"
+  ]
+ },
+ "d_A_z0.5": {
+  "policy": "d",
+  "desc": "do nothing",
+  "failed": "A",
+  "t_detect_s": 0.09399999999978093,
+  "yaw_rate_peak_rad_s": 109.08253120314629,
+  "yaw_rate_at_impact": 76.57767405314384,
+  "tilt_peak_deg": 10.464241689599708,
+  "tilt_at_impact_deg": 1.7128240554453193,
+  "fall_time_s": 0.9899999999976927,
+  "impact_speed_m_s": 0.40388027584996883,
+  "z_start": 0.5241021519489562,
+  "rpm_A_at_impact": 395.36324594574415,
+  "rpm_B_at_impact": 2248.151636851427,
+  "blade_strike_peak_N": 0.0,
+  "pin_peak_after_impact_N": 1214.3661475904566,
+  "bolt_contact_after_impact_N": 725.0875789226579,
+  "drift_m": 0.03957422922796189,
+  "end_tilt_deg": 9.771149054888772,
+  "z_end": 0.0023617446843543777,
+  "hit": true,
+  "checks": [
+   {
+    "label": "F3pol d (ESC A): detected within 0.2 s",
+    "ok": true,
+    "detail": "0.09399999999978093"
+   },
+   {
+    "label": "F3pol d (ESC A) outcome (information)",
+    "ok": true,
+    "detail": "yaw rate peak 109.1 rad/s, tilt peak 10.5 deg, fall 0.9899999999976927 s, impact 0.40388027584996883 m/s at tilt 1.7128240554453193, blade strike 0 N, pin after impact 1214 N, drift 0.04 m"
+   }
+  ],
+  "events": [
+   "t= 47.542s  FAULT: ESC A loses all torque",
+   "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)"
+  ]
+ }
+}

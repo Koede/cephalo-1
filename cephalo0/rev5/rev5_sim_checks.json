@@ -1,0 +1,282 @@
+{
+ "rows": [
+  {
+   "kind": "MODEL",
+   "check": "A: MuJoCo cord length versus lever x angle at every cord joint (limit 0.2 mm)",
+   "ok": true,
+   "detail": "max error 0.03 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: cord length change in the propeller pose, engine versus hand (limit 0.5 mm)",
+   "ok": true,
+   "detail": "24.98 vs 25.03 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: cord length change in the leg pose, engine versus hand (limit 0.5 mm)",
+   "ok": true,
+   "detail": "36.18 vs 36.25 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: MuJoCo cord length versus lever x angle at every cord joint (limit 0.2 mm)",
+   "ok": true,
+   "detail": "max error 0.03 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: cord length change in the propeller pose, engine versus hand (limit 0.5 mm)",
+   "ok": true,
+   "detail": "22.54 vs 22.58 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: cord length change in the leg pose, engine versus hand (limit 0.5 mm)",
+   "ok": true,
+   "detail": "10.60 vs 10.62 mm [sim vs calc]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: stowed hold, max |q| (limit 0.3 deg)",
+   "ok": true,
+   "detail": "0.014 deg, cord 0.00 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: exit hinge deployed to its stop (crank servo), no joint posed (limit 0.3 deg)",
+   "ok": true,
+   "detail": "-60.12 deg, stop -60.1 [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: 1575 rpm pin load at every joint, MuJoCo versus hand (limit 6 %)",
+   "ok": true,
+   "detail": "worst 0.7 % [sim vs calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: 1575 rpm cord stays slack (>= 2 mm, < 1 N) with the arm deployed",
+   "ok": true,
+   "detail": "slack 3.8 mm, 0.0 N [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: 2060 rpm pin load at every joint, MuJoCo versus hand (limit 6 %)",
+   "ok": true,
+   "detail": "worst 0.7 % [sim vs calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: 2060 rpm cord stays slack (>= 2 mm, < 1 N) with the arm deployed",
+   "ok": true,
+   "detail": "slack 3.9 mm, 0.0 N [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: cord reel-in, unlatch, return, relatch brings every joint back (limit 0.7 deg)",
+   "ok": true,
+   "detail": "max |q| 0.09 deg [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "A: stowed again, last segment inside the skin (limit 150.00 mm)",
+   "ok": true,
+   "detail": "149.38 mm [sim, mesh vertices]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: stowed hold, max |q| (limit 0.3 deg)",
+   "ok": true,
+   "detail": "0.130 deg, cord 0.00 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: exit hinge deployed to its stop (cord payout and spin), no joint posed (limit 0.3 deg)",
+   "ok": true,
+   "detail": "-84.13 deg, stop -84.1 [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: 1805 rpm pin load at every joint, MuJoCo versus hand (limit 6 %)",
+   "ok": true,
+   "detail": "worst 0.6 % [sim vs calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: 1805 rpm cord stays slack (>= 2 mm, < 1 N) with the arm deployed",
+   "ok": true,
+   "detail": "slack 4.0 mm, 0.0 N [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: 2060 rpm pin load at every joint, MuJoCo versus hand (limit 6 %)",
+   "ok": true,
+   "detail": "worst 0.6 % [sim vs calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: 2060 rpm cord stays slack (>= 2 mm, < 1 N) with the arm deployed",
+   "ok": true,
+   "detail": "slack 4.0 mm, 0.0 N [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: cord reel-in, unlatch, return, relatch brings every joint back (limit 0.7 deg)",
+   "ok": true,
+   "detail": "max |q| 0.09 deg [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: stowed again, last segment inside the skin (limit 150.00 mm)",
+   "ok": true,
+   "detail": "149.66 mm [sim, mesh vertices]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: crank servo S_L deploys the exit hinge 0 to -60 deg with a fraction of its stall torque (limit 50 %)",
+   "ok": true,
+   "detail": "peak 0.26 of 4.90 N m [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: the up-stop pad carries the exit-hinge moment at 2060 rpm within the design value 1.9 N m (stop sized for 1.77 N m lift moment)",
+   "ok": true,
+   "detail": "0.49 N m at hover 1575 rpm, 0.75 N m at 2060 rpm; pad at 11 mm radius: 68 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: the L2 bolt carries nothing at hover with 0.3 mm play (limit 5 N)",
+   "ok": true,
+   "detail": "0.0 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: stop pad and bolt carry hover with a preloaded bolt too (gap 0.00 mm): bolt force limit 60 N",
+   "ok": true,
+   "detail": "35 N bolt, hinge -60.13 deg [sim]"
+  },
+  {
+   "kind": "MODEL",
+   "check": "B: body-hinge bolts carry 41 to 53 N m (hand numbers in the task: 41 at hover, 53 at max rpm) within 12 %",
+   "ok": true,
+   "detail": "sim 44.5 N m at hover, 58.1 N m at 2060 rpm (two \u00d84 bolts at 24 mm) [sim vs repo hand numbers]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: bolt contact stress, \u00d84 bolt in a PA-CF jaw, peak bolt force at 2060 rpm: shear of the dowel (limit 210 MPa)",
+   "ok": true,
+   "detail": "1369 N, 109 MPa single shear [sim, calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: body hinge opens by less than 3 deg at hover with 0.3 mm bolt play (blade tilt)",
+   "ok": true,
+   "detail": "-2.29 deg at 0.3 mm play, -1.58 deg at zero play (0.3 mm / 24 mm is 0.72 deg of it); the rest is contact softness of the model [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: crank servo swings the exit hinge to the leg end (limit 1 deg)",
+   "ok": true,
+   "detail": "-133.95 deg, target -134.0; table error 0.14 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: leg end holds with the servo unpowered for 1 s (limit 0.5 deg)",
+   "ok": true,
+   "detail": "-133.94 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: stand-up lifts a quarter of the robot (11.6 N) off the belly (limit 40 mm)",
+   "ok": true,
+   "detail": "55.6 mm, foot force 12.0 N, first contact at swing -111 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: servo STS3250 peak torque at stand-up (limit 80 % of 4.90 N m)",
+   "ok": true,
+   "detail": "2.47 N m = 50 % [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: unpowered sag at W/4 (limit 1 mm)",
+   "ok": true,
+   "detail": "0.24 mm, foot force held 11.9 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: crank servo swings the exit hinge to the leg end (limit 1 deg)",
+   "ok": true,
+   "detail": "-155.88 deg, target -156.0; table error 0.17 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: leg end holds with the servo unpowered for 1 s (limit 0.5 deg)",
+   "ok": true,
+   "detail": "-155.95 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: stand-up lifts a quarter of the robot (11.6 N) off the belly (limit 40 mm)",
+   "ok": true,
+   "detail": "55.8 mm, foot force 12.2 N, first contact at swing -130 deg [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: servo STS3250 peak torque at stand-up (limit 80 % of 4.90 N m)",
+   "ok": true,
+   "detail": "2.82 N m = 58 % [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: unpowered sag at W/4 (limit 1 mm)",
+   "ok": true,
+   "detail": "0.52 mm, foot force held 12.2 N [sim]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: crank servo backlash 0.5 deg gives a leg-end swing error under 0.2 deg (toggle)",
+   "ok": true,
+   "detail": "0.051 deg at the leg end, 0.066 at the stowed end, 0.46 mid-swing [calc from the linkage]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: crank servo backlash 0.5 deg gives a leg-end swing error under 0.2 deg (toggle)",
+   "ok": true,
+   "detail": "0.090 deg at the leg end, 0.070 at the stowed end, 0.49 mid-swing [calc from the linkage]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: coupler pin load at the stand-up hold, \u00d83 steel lever pin in double shear (limit 210 MPa)",
+   "ok": true,
+   "detail": "peak 375 N = 27 MPa [sim, calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "B: coupler pin load at the stand-up hold, \u00d83 steel lever pin in double shear (limit 210 MPa)",
+   "ok": true,
+   "detail": "peak 1279 N = 90 MPa [sim, calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: crank servo switched off in propeller flight stays within 0.5 deg of the linkage angle for the 60 deg swing (held by the stop through the coupler)",
+   "ok": true,
+   "detail": "76.03 deg at hover, 76.02 deg at 2060 rpm, linkage 76.17 deg [sim, calc]"
+  },
+  {
+   "kind": "DESIGN",
+   "check": "A: coupler pin load in propeller flight (centrifugal load of crank and coupler), \u00d83 steel lever pin in double shear (limit 210 MPa)",
+   "ok": true,
+   "detail": "10 N at hover, 18 N at 2060 rpm = 1 MPa [sim, calc]"
+  },
+  {
+   "kind": "INFO",
+   "check": "CAD suite of this folder (rev5_checks.py) carried over",
+   "ok": true,
+   "detail": "153 of 154 pass; open items: A: OPEN: the coupler lug slot in segment 2 breaks through the skin where the coupler enter"
+  }
+ ],
+ "n": 45,
+ "n_pass": 45
+}

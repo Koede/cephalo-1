@@ -1,0 +1,13 @@
+t 10.177399999999999 HOLD_FAULT
+ring 0 n 705 failed 0 []
+  stats {'bytes': [6680, 22406], 'corrupt': 0, 'dropped': 0, 'collisions': 0, 'cut_lost': 0} link 1.0 retry 0.0 fail 0.0
+  lat_last max 550.0 lat_first max 110.0
+ring 1 n 511 failed 0 []
+  stats {'bytes': [3588, 20854], 'corrupt': 0, 'dropped': 0, 'collisions': 0, 'cut_lost': 0} link 1.0 retry 0.0 fail 0.0
+  lat_last max 550.0 lat_first max 110.0
+rotor tel [[15.0, 0.0, 18.0, 0.0, 3658.0, 0.0, 0.0, 207.0, 705.0, 0.0, 0.0, 11.0, 6900.0], [15.0, 0.0, 9.0, 0.0, 3658.0, 0.0, 0.0, 3.0, 511.0, 0.0, 0.0, 1.0, 900.0]]
+uart stats flight ring [{'tx_bytes': 6680, 'dropped_no_de': 0, 'dropped_full': 0, 'rx_overrun': 0, 'byte_us': 10, 'dir_tx': 0}, {'tx_bytes': 3588, 'dropped_no_de': 0, 'dropped_full': 0, 'rx_overrun': 0, 'byte_us': 10, 'dir_tx': 0}]
+uart stats rotor [{'tx_bytes': 22406, 'dropped_no_de': 0, 'dropped_full': 0, 'rx_overrun': 0, 'byte_us': 10, 'dir_tx': 0}, {'tx_bytes': 20854, 'dropped_no_de': 0, 'dropped_full': 0, 'rx_overrun': 0, 'byte_us': 10, 'dir_tx': 0}]
+sbus stats {(0, 0): ({'pkts': 8677, 'bad_cksum': 0, 'replies': 8677, 'no_reply_unpowered': 0, 'writes': 104, 'reads': 8573, 'sync': 0, 'pings': 0, 'other': 0}, 0.19), (0, 1): ({'pkts': 8677, 'bad_cksum': 0, 'replies': 8677, 'no_reply_unpowered': 0, 'writes': 103, 'reads': 8574, 'sync': 0, 'pings': 0, 'other': 0}, 0.19), (1, 0): ({'pkts': 8677, 'bad_cksum': 0, 'replies': 8677, 'no_reply_unpowered': 0, 'writes': 3, 'reads': 8674, 'sync': 0, 'pings': 0, 'other': 0}, 0.19), (1, 1): ({'pkts': 8677, 'bad_cksum': 0, 'replies': 8677, 'no_reply_unpowered': 0, 'writes': 0, 'reads': 8677, 'sync': 0, 'pings': 0, 'other': 0}, 0.19)}
+log [(1502, 6, 0), (1502, 2, 258), (2002, 6, 2), (2002, 2, 515), (10180, 7, 264), (10180, 2, 782)]
+events [(1.5, 'CMD CMD_ARM'), (2.0, 'CMD CMD_PROP')]

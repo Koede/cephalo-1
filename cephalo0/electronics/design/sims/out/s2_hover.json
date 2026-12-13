@@ -1,0 +1,46 @@
+{
+ "sim": "s2_hover",
+ "question": "At hover (SOC 50 %), does the closed loop hold speed with duty headroom and what are the bus voltage and current (battery sag at the assumed pack resistance)?",
+ "criteria": [
+  {
+   "text": "rotor speeds within 0.5 % of hover",
+   "ok": true
+  },
+  {
+   "text": "torque within 3 % of the hover torque",
+   "ok": true
+  },
+  {
+   "text": "duty headroom: modulation index <= 0.95 of the SVPWM limit",
+   "ok": true
+  },
+  {
+   "text": "bus >= 26.4 V (flight cut-off)",
+   "ok": true
+  },
+  {
+   "text": "pack current within 8 % of the sizing estimate",
+   "ok": true
+  }
+ ],
+ "results": {
+  "i_pack_mean_A": 42.31981480181155,
+  "v_bus_mean_V": 28.96456038347587,
+  "v_ocv_V": 30.4,
+  "sag_V": 1.4354396165241283,
+  "mod_max_B": 0.843075938288923,
+  "mod_max_A": 0.7452471787754078,
+  "w_err_B_pct": -1.4399394586216063e-05,
+  "w_err_A_pct": -1.2666756872079515e-05,
+  "te_B_Nm": 2.78266803772527,
+  "te_A_Nm": 2.7801481593770987,
+  "q_hover_Nm": 2.7628148500425778,
+  "p_bus_W": 1225.771343382523,
+  "p_shaft_W": 1026.0989227799744,
+  "v_bus_min_V": 28.89314450358831,
+  "eta_pack_terminal_to_shaft": 0.8371022936880895,
+  "sizing_hover_bus_A_soc50": 42.7603643929444
+ },
+ "passed": true,
+ "notes": ""
+}

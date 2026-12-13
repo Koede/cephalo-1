@@ -1,0 +1,14 @@
+[s7b_servo_bus_od] FAIL
+   FAIL R 4700 ohm: far servo high level at the bit centre >= 0.7 Vcc (2.31 V)
+   FAIL R 4700 ohm: 10-90 percent rise time <= 400 ns (40 percent of a bit)
+   ok   R 4700 ohm: 0 bit errors
+   ok   R 2200 ohm: far servo high level at the bit centre >= 0.7 Vcc (2.31 V)
+   FAIL R 2200 ohm: 10-90 percent rise time <= 400 ns (40 percent of a bit)
+   ok   R 2200 ohm: 0 bit errors
+   ok   R 1000 ohm: far servo high level at the bit centre >= 0.7 Vcc (2.31 V)
+   ok   R 1000 ohm: 10-90 percent rise time <= 400 ns (40 percent of a bit)
+   ok   R 1000 ohm: 0 bit errors
+   R_4700 = {'high_min_V': 2.209902884005382, 'low_max_V': 0.01746276147, 'rise_10_90_ns_max': 1000.0, 'rise_10_90_ns_mean': 1000.0, 'bit_errors': 0}
+   R_2200 = {'high_min_V': 2.990350934355081, 'low_max_V': 0.03708105194, 'rise_10_90_ns_max': 460.00000000000574, 'rise_10_90_ns_mean': 460.0000000000012, 'bit_errors': 0}
+   R_1000 = {'high_min_V': 3.2818808760871185, 'low_max_V': 0.08049010957, 'rise_10_90_ns_max': 210.00000000001324, 'rise_10_90_ns_mean': 210.00000000000017, 'bit_errors': 0}
+   low_state_current_mA_at_1k = 3.3

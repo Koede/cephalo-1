@@ -1,0 +1,586 @@
+{
+ "file": "pose_sense.json",
+ "version": "body3",
+ "date": "2026-12-06",
+ "input_note": "rev6/pose_table.json EXISTS (rev 6.1, 2026-12-06): used for the angles, windows and servo goals.  The task text said it did not; the cosim D2 stops are NOT used.  Differences: A leg loaded -134.2 deg (D2: -130.6); B leg -155.1 deg (D2: -149.8 to -152.2); windows +-1 deg (stow, prop) and +-1.5 deg (leg) (cosim harness: +-3, +-5, +-3).",
+ "method": "servo position feedback over the existing servo bus gives the angle part of each pose bit; the new sensors are one Hall bolt-in switch per bolt; the bits are computed in the rotor MCU firmware and sent in the existing six-bit status field (masks 0x09 stow, 0x12 prop, 0x24 legs, unchanged)",
+ "sensor": {
+  "part": "omnipolar open-drain Hall switch, 3 pin SOT-23 or 2 x 2 mm X2SON class (TI DRV5032 class [recall, not checked]), 1.65 to 5.5 V, 0.5 uA at 5 Hz",
+  "magnet": "N45 disc 2 x 1 mm bonded in a pocket in the bolt tail, operate distance about 3 mm [assumed]; the bolt travels 8 to 9 mm [repo rev6 INTERFACE]",
+  "centrifugal_g_at_2077rpm": 646,
+  "note": "480 to 640 g at the arm hardware radius: no glass reed switch (about 100 to 200 g shock rating [recall]); a Hall IC and a bonded magnet are insensitive to it"
+ },
+ "bit_masks": {
+  "LOCK_STOWED": 9,
+  "LOCK_PROP": 18,
+  "LOCK_LEGS": 36,
+  "note": "bit 0..2 = first arm of the rotor (stow, prop, legs), bit 3..5 = second arm [repo firmware, cosim world.lock_bits]"
+ },
+ "rotor_mcu_pins": {
+  "A": {
+   "arm0": {
+    "L2_in": "PA11 (LOCK1)"
+   },
+   "arm2": {
+    "L2_in": "PB0 (LOCK4)"
+   },
+   "unused": [
+    "PA12 LOCK2",
+    "PB7 LOCK3",
+    "PA15 LOCK5",
+    "PB1 LOCK6"
+   ]
+  },
+  "B": {
+   "arm1": {
+    "L0_in": "PA11 (LOCK1)",
+    "L0n_in": "PA12 (LOCK2)",
+    "L1_in": "PB7 (LOCK3)"
+   },
+   "arm3": {
+    "L0_in": "PB0 (LOCK4)",
+    "L0n_in": "PA15 (LOCK5)",
+    "L1_in": "PB1 (LOCK6)"
+   },
+   "unused": []
+  }
+ },
+ "bolt_switches_per_rotor": {
+  "A": 2,
+  "B": 6
+ },
+ "polarity": "bolt-in Hall output ACTIVE LOW (open drain, low = bolt in the jaw), 40 kOhm internal pull-up on the MCU pin [recall, G0 class] plus 100 kOhm on the housing flex; firmware inverts; an open or broken wire reads HIGH = bolt not in = no pose bit = the stand-up faults LOCK instead of walking (safe direction); a short to ground reads 'bolt in' and is caught by the bolt-out check (the firmware commands the bolt out and expects the pin to go high)",
+ "debounce": {
+  "firmware_ms": 5.0,
+  "hardware": "10 nF at the pin with 100 kOhm pull-up: 1 ms",
+  "reason": "5 ms is the repo value (cosim, `lock_active_high`, firmware debounce); the bolt travels 8 to 9 mm and the Hall threshold chatters at the end; the servo position is filtered over 3 reads (3 ms at the 1 kHz bus rate [assumed])"
+ },
+ "across_slip_rings": {
+  "conductors": 0,
+  "note": "the six bits go from the rotor MCU to the flight computer in the existing RS-485 ring status frame: no pose wire crosses a ring"
+ },
+ "new_conductors": {
+  "per_A_arm": 3,
+  "per_B_arm": 5,
+  "per_rotor_A": 6,
+  "per_rotor_B": 10,
+  "across_any_hinge": 0,
+  "wire": "28 AWG, 0.8 mm OD [recall]",
+  "list_A_arm": [
+   "3V3",
+   "GND",
+   "L2_in"
+  ],
+  "list_B_arm": [
+   "3V3",
+   "GND",
+   "L0_in",
+   "L0n_in",
+   "L1_in"
+  ]
+ },
+ "hall_count": {
+  "A_arm": 1,
+  "B_arm": 3,
+  "total": 8
+ },
+ "mass_g": {
+  "per_hall": 0.05,
+  "per_magnet": 0.02,
+  "flex_per_arm": 0.4,
+  "total": 2.16,
+  "tag": "[assumed], not in the CAD mass"
+ },
+ "arms": [
+  {
+   "arm": 0,
+   "group": "A",
+   "rotor": "A",
+   "bolt_switches": [
+    {
+     "id": "L2",
+     "on_part": "arm0_housing_L2",
+     "centre_mm": [
+      116.9,
+      51.2,
+      -66.5
+     ],
+     "bbox_mm": [
+      109.6,
+      41.0,
+      -75.3,
+      124.2,
+      61.4,
+      -57.7
+     ],
+     "tag": "[assumed] inside the L2 housing, top, over the bolt tail (rev 6 bolt, canted)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    }
+   ],
+   "poses": {
+    "stowed": {
+     "joint": 2,
+     "loaded_deg": -0.009,
+     "window_deg": [
+      -1.0,
+      1.0
+     ],
+     "crank_counts": 0,
+     "crank_window_counts": "+-12 [calc: window 1 deg x 1.0806 crank deg per hinge deg / 0.0879 deg per count; the table gives no number for stowed]",
+     "winch_counts": 0
+    },
+    "propeller": {
+     "joint": 2,
+     "cad_deg": -63.233,
+     "loaded_deg": -63.358,
+     "window_deg": [
+      -64.358,
+      -62.358
+     ],
+     "crank_counts": -888,
+     "crank_window_counts": 24.6,
+     "winch_counts": 1702
+    },
+    "leg": {
+     "joint": 2,
+     "cad_deg": -134.515,
+     "loaded_deg": -134.208,
+     "window_deg": [
+      -135.708,
+      -132.708
+     ],
+     "crank_counts": -2000,
+     "crank_window_counts": 328.7,
+     "winch_counts": 2385
+    }
+   },
+   "logic": {
+    "LOCK_STOW": "L2_in AND |crank - 0| <= 12 counts",
+    "LOCK_PROP": "L2_in AND |crank - (-888)| <= 24.6 counts",
+    "LOCK_LEGS": "|crank - (-2000)| <= 328.7 counts (no bolt: the leg pose is held by the crank toggle, not by a bolt)"
+   },
+   "conductors_arm_to_rotor_board": 3,
+   "hinge_crossings": 0,
+   "servo_feedback": {
+    "read": "position (2 bytes) of the crank servo and the winch servo of this arm on its servo bus (USART2 for rotor A bus A, USART3 for bus B), polled with the existing bus traffic",
+    "counts_per_turn": 4096,
+    "deg_per_count": 0.08789
+   }
+  },
+  {
+   "arm": 1,
+   "group": "B",
+   "rotor": "B",
+   "bolt_switches": [
+    {
+     "id": "L0",
+     "on_part": "arm1_housing_L0",
+     "centre_mm": [
+      -53.5,
+      124.6,
+      -41.1
+     ],
+     "bbox_mm": [
+      -62.0,
+      117.6,
+      -48.1,
+      -45.0,
+      131.6,
+      -34.1
+     ],
+     "tag": "[assumed] inside the L0 housing over the bolt tail (O5 bolt, steel insert)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    },
+    {
+     "id": "L0n",
+     "on_part": "arm1_housing_L0n",
+     "centre_mm": [
+      53.5,
+      124.6,
+      -41.1
+     ],
+     "bbox_mm": [
+      45.0,
+      117.6,
+      -48.1,
+      62.0,
+      131.6,
+      -34.1
+     ],
+     "tag": "[assumed] same, the -y side",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    },
+    {
+     "id": "L1",
+     "on_part": "arm1_housing_L1",
+     "centre_mm": [
+      51.7,
+      136.3,
+      -16.4
+     ],
+     "bbox_mm": [
+      41.9,
+      131.0,
+      -24.7,
+      61.4,
+      141.6,
+      -8.1
+     ],
+     "tag": "[assumed] inside the L1 housing on the -y face (rev 6 mirror)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    }
+   ],
+   "poses": {
+    "stowed": {
+     "joints": [
+      0,
+      1,
+      2
+     ],
+     "loaded_deg": {
+      "0": 0.001,
+      "1": 0.002,
+      "2": 0.008
+     },
+     "window_deg": [
+      -1.0,
+      1.0
+     ],
+     "crank_counts": 0,
+     "winch_counts": 0,
+     "crank_window_counts": "+-12 [calc, as A; the B crank ratio is 5.5454 crank deg per hinge deg at the leg: +-1 deg of hinge is about +-63 counts there; use +-12 at home: the detent seat is +-0.3 deg]"
+    },
+    "propeller": {
+     "joints": [
+      0,
+      1,
+      2
+     ],
+     "loaded_deg": {
+      "0": -0.249,
+      "1": -87.562,
+      "2": -12.516
+     },
+     "window_deg": {
+      "0": [
+       -1.749,
+       1.251
+      ],
+      "1": [
+       -88.562,
+       -86.562
+      ],
+      "2": [
+       -14.016,
+       -11.016
+      ]
+     },
+     "crank_counts": 0,
+     "winch_counts": 1528,
+     "winch_window_counts": "not in the table: +-1 deg of the swing hinge j1 is about +-1 deg x (cord lever) / (0.01534 mm per count): the arm engineer must give it (OPEN)"
+    },
+    "leg": {
+     "joints": [
+      0
+     ],
+     "cad_deg": -156.0,
+     "loaded_deg": -155.074,
+     "window_deg": [
+      -157.074,
+      -153.074
+     ],
+     "crank_counts": -2054,
+     "crank_window_counts": 252.4,
+     "winch_counts": 705
+    }
+   },
+   "logic": {
+    "LOCK_STOW": "L0_in AND L0n_in AND L1_in AND |crank| <= 12 counts AND |winch| <= 12 counts",
+    "LOCK_PROP": "L0_in AND L0n_in AND L1_in AND |crank| <= 12 counts AND |winch - 1528| <= window (OPEN, see winch_window_counts)",
+    "LOCK_LEGS": "|crank - (-2054)| <= 252.4 counts (L0 and L0n are out in the leg pose)"
+   },
+   "conductors_arm_to_rotor_board": 5,
+   "hinge_crossings": 0,
+   "servo_feedback": {
+    "read": "position (2 bytes) of the crank servo and the winch servo of this arm on its servo bus (USART2 for rotor A bus A, USART3 for bus B), polled with the existing bus traffic",
+    "counts_per_turn": 4096,
+    "deg_per_count": 0.08789
+   }
+  },
+  {
+   "arm": 2,
+   "group": "A",
+   "rotor": "A",
+   "bolt_switches": [
+    {
+     "id": "L2",
+     "on_part": "arm2_housing_L2",
+     "centre_mm": [
+      -116.9,
+      -51.2,
+      -66.5
+     ],
+     "bbox_mm": [
+      -124.2,
+      -61.4,
+      -75.3,
+      -109.6,
+      -41.0,
+      -57.7
+     ],
+     "tag": "[assumed] inside the L2 housing, top, over the bolt tail (rev 6 bolt, canted)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    }
+   ],
+   "poses": {
+    "stowed": {
+     "joint": 2,
+     "loaded_deg": -0.013,
+     "window_deg": [
+      -1.0,
+      1.0
+     ],
+     "crank_counts": 0,
+     "crank_window_counts": "+-12 [calc: window 1 deg x 1.0806 crank deg per hinge deg / 0.0879 deg per count; the table gives no number for stowed]",
+     "winch_counts": 0
+    },
+    "propeller": {
+     "joint": 2,
+     "cad_deg": -63.233,
+     "loaded_deg": -63.354,
+     "window_deg": [
+      -64.354,
+      -62.354
+     ],
+     "crank_counts": -888,
+     "crank_window_counts": 24.6,
+     "winch_counts": 1702
+    },
+    "leg": {
+     "joint": 2,
+     "cad_deg": -134.515,
+     "loaded_deg": -134.207,
+     "window_deg": [
+      -135.707,
+      -132.707
+     ],
+     "crank_counts": -2000,
+     "crank_window_counts": 328.7,
+     "winch_counts": 2385
+    }
+   },
+   "logic": {
+    "LOCK_STOW": "L2_in AND |crank - 0| <= 12 counts",
+    "LOCK_PROP": "L2_in AND |crank - (-888)| <= 24.6 counts",
+    "LOCK_LEGS": "|crank - (-2000)| <= 328.7 counts (no bolt: the leg pose is held by the crank toggle, not by a bolt)"
+   },
+   "conductors_arm_to_rotor_board": 3,
+   "hinge_crossings": 0,
+   "servo_feedback": {
+    "read": "position (2 bytes) of the crank servo and the winch servo of this arm on its servo bus (USART2 for rotor A bus A, USART3 for bus B), polled with the existing bus traffic",
+    "counts_per_turn": 4096,
+    "deg_per_count": 0.08789
+   }
+  },
+  {
+   "arm": 3,
+   "group": "B",
+   "rotor": "B",
+   "bolt_switches": [
+    {
+     "id": "L0",
+     "on_part": "arm3_housing_L0",
+     "centre_mm": [
+      53.5,
+      -124.6,
+      -41.1
+     ],
+     "bbox_mm": [
+      45.0,
+      -131.6,
+      -48.1,
+      62.0,
+      -117.6,
+      -34.1
+     ],
+     "tag": "[assumed] inside the L0 housing over the bolt tail (O5 bolt, steel insert)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    },
+    {
+     "id": "L0n",
+     "on_part": "arm3_housing_L0n",
+     "centre_mm": [
+      -53.5,
+      -124.6,
+      -41.1
+     ],
+     "bbox_mm": [
+      -62.0,
+      -131.6,
+      -48.1,
+      -45.0,
+      -117.6,
+      -34.1
+     ],
+     "tag": "[assumed] same, the -y side",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    },
+    {
+     "id": "L1",
+     "on_part": "arm3_housing_L1",
+     "centre_mm": [
+      -51.7,
+      -136.3,
+      -16.4
+     ],
+     "bbox_mm": [
+      -61.4,
+      -141.6,
+      -24.7,
+      -41.9,
+      -131.0,
+      -8.1
+     ],
+     "tag": "[assumed] inside the L1 housing on the -y face (rev 6 mirror)",
+     "wires": {
+      "supply": "3V3 shared per arm",
+      "ground": "GND shared per arm",
+      "signal": 1
+     }
+    }
+   ],
+   "poses": {
+    "stowed": {
+     "joints": [
+      0,
+      1,
+      2
+     ],
+     "loaded_deg": {
+      "0": 0.0,
+      "1": 0.002,
+      "2": 0.008
+     },
+     "window_deg": [
+      -1.0,
+      1.0
+     ],
+     "crank_counts": 0,
+     "winch_counts": 0,
+     "crank_window_counts": "+-12 [calc, as A; the B crank ratio is 5.5454 crank deg per hinge deg at the leg: +-1 deg of hinge is about +-63 counts there; use +-12 at home: the detent seat is +-0.3 deg]"
+    },
+    "propeller": {
+     "joints": [
+      0,
+      1,
+      2
+     ],
+     "loaded_deg": {
+      "0": -0.249,
+      "1": -87.562,
+      "2": -12.516
+     },
+     "window_deg": {
+      "0": [
+       -1.749,
+       1.251
+      ],
+      "1": [
+       -88.562,
+       -86.562
+      ],
+      "2": [
+       -14.016,
+       -11.016
+      ]
+     },
+     "crank_counts": 0,
+     "winch_counts": 1528,
+     "winch_window_counts": "not in the table: +-1 deg of the swing hinge j1 is about +-1 deg x (cord lever) / (0.01534 mm per count): the arm engineer must give it (OPEN)"
+    },
+    "leg": {
+     "joints": [
+      0
+     ],
+     "cad_deg": -156.0,
+     "loaded_deg": -155.057,
+     "window_deg": [
+      -157.057,
+      -153.057
+     ],
+     "crank_counts": -2054,
+     "crank_window_counts": 252.4,
+     "winch_counts": 705
+    }
+   },
+   "logic": {
+    "LOCK_STOW": "L0_in AND L0n_in AND L1_in AND |crank| <= 12 counts AND |winch| <= 12 counts",
+    "LOCK_PROP": "L0_in AND L0n_in AND L1_in AND |crank| <= 12 counts AND |winch - 1528| <= window (OPEN, see winch_window_counts)",
+    "LOCK_LEGS": "|crank - (-2054)| <= 252.4 counts (L0 and L0n are out in the leg pose)"
+   },
+   "conductors_arm_to_rotor_board": 5,
+   "hinge_crossings": 0,
+   "servo_feedback": {
+    "read": "position (2 bytes) of the crank servo and the winch servo of this arm on its servo bus (USART2 for rotor A bus A, USART3 for bus B), polled with the existing bus traffic",
+    "counts_per_turn": 4096,
+    "deg_per_count": 0.08789
+   }
+  }
+ ],
+ "risks": [
+  {
+   "risk": "servo position is not hinge position: backlash, lost motion of the coupler and the cord stretch (the table gives the loaded offset: A leg 0.3 deg, B leg 0.9 deg, propeller 0.1 deg)",
+   "handled": "windows from the table; the leg bit has no bolt, so a leg bit alone does not prove the hinge is at the stop"
+  },
+  {
+   "risk": "A leg window is 328.7 crank counts (+-29 crank deg) because the crank sits near its dead centre: the leg bit is insensitive to the crank there by design",
+   "handled": "it reads true over the whole dead-centre arc; the stand-up must not take the bit as a position measurement"
+  },
+  {
+   "risk": "no servo reply (12 V off, bus fault)",
+   "handled": "all three bits drop (no position), the stand-up faults"
+  },
+  {
+   "risk": "B propeller winch window is missing in the table",
+   "handled": "OPEN: arm engineer to give it; until then the B propeller bit is not defined"
+  },
+  {
+   "risk": "Hall switch operate distance and magnet pocket in the bolt are not measured",
+   "handled": "bench test first; the switch is on/off only"
+  }
+ ],
+ "open_items": [
+  "arm engineer: the B propeller winch window and the stowed windows in counts (not in pose_table.json)",
+  "rotor firmware: replace the LOCK1..6 raw reads by the computation above; flight firmware and its masks do not change",
+  "cosim: replace `world.lock_bits` by the same function (plant has the bolt positions and servo positions)",
+  "the Hall places here are [assumed] on this CAD's housings; the bolt tail magnet pocket must be drawn by the arm engineer"
+ ]
+}

@@ -1,0 +1,122 @@
+Reference,Qty,Value,Footprint,Symbol,Manufacturer,Candidate MPN,MPN tag,MPN verified,Spec the real part must meet,SPICE model
+BZ1,1,piezo,Buzzer_Beeper:Buzzer_CUI_CPT-9019S-SMT,Device:Buzzer,,,,no,"piezo buzzer, 3 V drive, 9 mm SMD",none (connector or test point)
+C1,1,220u 6.3V,Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D,Device:C_Polarized,,,,no,"polymer tantalum 6.3 V, 220 uF, case D 7.3 x 4.3 x 2.8 mm [recall]: hold-up for the 5 V rail, see sim S-A1 (the 6.3 x 5.8 mm aluminium can was 3 mm too tall for the 8 mm slot)",CAP_ESR
+C14,1,4u7,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MLCC 4.7 uF,element C
+C15,1,1u,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,VDDA,element C
+C16,1,10n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,VDDA,element C
+"C17,C18",2,12p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,load capacitor,element C
+C19,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,reset filter,element C
+C2,1,47u 6.3V,Capacitor_SMD:C_1210_3225Metric,Device:C_Polarized,,,,no,47 uF 6.3 V X5R 1210 or polymer: holds the kill chain and the MCU for a few ms after a 3.3 V dip,CAP_ESR
+"C20,C21",2,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,IMU decoupling,element C
+C22,1,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,baro decoupling,element C
+"C24,C25,C26,C27",4,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ADC input capacitor: charge reservoir for the sampling capacitor,element C
+"C3,C4",2,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MLCC 10 uF 10 V X5R 0805,element C
+C34,1,22u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C35,C36",2,10u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C37,C38,C39,C40",4,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,debounce about 1 ms,element C
+"C41,C42",2,100p,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C43,C44",2,10n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C46,1,220n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C5,C7",2,10u 6.3V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MLCC 10 uF,element C
+C6,1,47u 6.3V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,MLCC 47 uF X5R 0805 (22 uF effective at 3.3 V bias [assumed derating]),element C
+"C8,C23,C28,C29,C30,C31,C32,C33,C45",9,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C9,C10,C11,C12,C13",5,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,decoupling at a VDD pin,element C
+D1,1,SMF5.0A,Diode_SMD:D_SOD-123F,Device:D_Zener,,SMF5.0A,[recall; KiCad library has the symbol],no,"TVS 5 V working, 6.4 V breakdown, 200 W SOD-123F",D_TVS5
+D2,1,ST,LED_SMD:LED_0603_1608Metric,Device:LED,,,,no,LED 0603,D_FAST
+D3,1,ARM,LED_SMD:LED_0603_1608Metric,Device:LED,,,,no,LED 0603,D_FAST
+D4,1,ERR,LED_SMD:LED_0603_1608Metric,Device:LED,,,,no,LED 0603,D_FAST
+F1,1,2.5A,Fuse:Fuse_1812_4532Metric,Device:Fuse,,,,no,"resettable fuse or fast fuse 2.5 A, 6 V, 0402 to 1206 [assumed]",FUSE
+FB1,1,BLM18,Inductor_SMD:L_0603_1608Metric,Device:FerriteBead,,,,no,"ferrite bead 600 ohm at 100 MHz, 1 A: digital 3.3 V",element R
+J1,1,POWER IN,Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical,Connector_Generic:Conn_01x14,,,,no,"to the power board J6, same pin order; 1.27 mm board-to-board or 14 wires",none (connector or test point)
+J10,1,RADIO,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"2.4 GHz receiver, UART CRSF class: 5 V, GND, TX (from MCU), RX (to MCU)",none (connector or test point)
+J11,1,COMPUTE,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"to the radio-and-compute board: 5 V x2, GND x2, UART TX, UART RX, heartbeat",none (connector or test point)
+J12,1,CAMERA POWER,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,camera supply; the CSI lanes go from the compute board to the camera directly,none (connector or test point)
+J13,1,PARK,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"four contacts to ground (pin in, pin out for lock A and lock B), PWM to the lock B servo",none (connector or test point)
+J14,1,ROTOR INDEX,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"encoder index pulse of ESC A and ESC B, 3.3 V logic",none (connector or test point)
+J15,1,ESTOP ARM,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,e-stop loop (normally closed contact from pin 2 to pin 1) and arm switch (closed contact from pin 2 to pin 3); open or broken wire reads as not ok,none (connector or test point)
+J16,1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,"SWD and SWO header, 1.27 mm",none (connector or test point)
+J2,1,POWER 2,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,"to the ring-feed switches of the power board (a request, not in the power design yet) and the pack voltage sense wire",none (connector or test point)
+J3,1,BMS,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"to the BMS J3, same pin order; pin 6 (BMS 3.3 V) is not used",none (connector or test point)
+J4,1,ESC A,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,"to ESC A J5: CAN_H, CAN_L, FAULT_N (push-pull from here, high = run), BMS_ALERT, GND, GND",none (connector or test point)
+J5,1,ESC B,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Connector_Generic:Conn_01x06,,,,no,to ESC B J5,none (connector or test point)
+J6,1,RING A,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,twisted pair to the brush carrier A data rings,none (connector or test point)
+J7,1,RING B,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,twisted pair to the brush carrier B data rings,none (connector or test point)
+J8,1,STEERING SERVOS,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Connector_Generic:Conn_01x03,,,,no,servo data and ground to the two STS3215-class servos; power comes from the power board J2 and J3,none (connector or test point)
+J9,1,SENSOR BOARD,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Connector_Generic:Conn_01x04,,,,no,"four wires up the mast bore: twisted pair, 5 V, ground",none (connector or test point)
+JP1,1,BOOT,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,jumper: closes BOOT0 to 3.3 V for the ROM bootloader,none (connector or test point)
+Q1,1,reverse FET,Package_TO_SOT_SMD:SOT-23,Device:Q_PMOS_GSD,,,,no,"P-MOSFET 20 V, Rds(on) under 60 mohm at 4.5 V, SOT-23: reverse-polarity block, gate to ground",PMOS_40V10M
+R1,1,12R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"analog 3.3 V and ADC reference: 12 ohm with 47 uF = 280 Hz corner, 31 dB at the 10 kHz PWM frequency (a ferrite bead gives nothing at 10 kHz, sim S-A5)",element R
+R11,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,NTC divider top,element R
+"R12,R13,R14,R15",4,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"ADC source resistor, with the 100 nF a 1.6 kHz low-pass",element R
+R16,1,47k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"pack voltage divider top 1 %: 0.0909 ratio, 33.6 V gives 3.05 V; 47 k + 4.7 k (not 100 k + 10 k) so that the 4.3 k source resistance keeps the ADC charge error under 0.5 LSB, sim S-A2",element R
+R17,1,4k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pack voltage divider bottom 1 %,element R
+"R18,R19",2,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,bus termination at the flight end,element R
+R2,1,4R7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,second RC stage of the sensor rail (IMU 1 and barometer): 4.7 ohm with 10 uF = 3.4 kHz corner; with the 12 ohm and 47 uF stage 41 dB at 10 kHz (sim S-A5),element R
+"R20,R23,R26",3,120R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,bus termination at the master end,element R
+"R21,R24,R27",3,390R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias: with two 120 ohm terminations gives about 236 mV idle,element R
+"R22,R25,R28",3,390R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,fail-safe bias,element R
+R29,1,33R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series damping,element R
+R3,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,BOOT0 low,element R
+R30,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,bus idle pull-up,element R
+"R31,R32,R40,R41",4,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series,element R
+"R33,R36,R39",3,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,default off,element R
+R34,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,rail-present divider top (5 V to 3.4 V),element R
+R35,1,22k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,rail-present divider bottom,element R
+"R37,R59,R60",3,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,resistor,element R
+R38,1,22k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,resistor,element R
+"R4,R5,R6",3,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,LED resistor,element R
+"R42,R44,R46,R48",4,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,contact pull-up: low = contact closed,element R
+"R43,R45,R47,R49",4,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series and filter,element R
+"R50,R51,R68",3,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series,element R
+R52,1,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,series protection of the switch supply,element R
+R53,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-down: open loop reads low,element R
+"R54,R63",2,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-down,element R
+"R55,R56",2,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,filter,element R
+R57,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,ring feed off by default,element R
+R58,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,resistor,element R
+R61,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,WDO_N pull-up,element R
+R62,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-up: watchdog disarmed while the MCU is in reset,element R
+R64,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-down: no request in reset,element R
+R65,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-down: motors not enabled in reset,element R
+R66,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"power-on reset: 100 k with 100 nF, about 10 ms",element R
+R67,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"stage 2 delay: 100 k with 220 nF, gate threshold at 0.69 tau = 15 ms",element R
+R69,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,pull-down: pack stays closed when this board is unpowered,element R
+R7,1,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,buzzer series resistor,element R
+R8,1,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,CS pull-up: IMU idle while the MCU is in reset,element R
+"R9,R10",2,4k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,I2C pull-up,element R
+RT1,1,10k NTC,Resistor_SMD:R_0603_1608Metric,Device:Thermistor_NTC,,,,no,"NTC 10 k B 3380 0603, beside the 3.3 V filters",element R
+TP1,1,V5F,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP2,1,3V3D,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP3,1,3V3A,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP4,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP5,1,SWO,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP6,1,NC_V3V3B,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+U1,1,STM32G474VET6,Package_QFP:LQFP-100_14x14mm_P0.5mm,Cephalo0:MCU_FC,STMicroelectronics,STM32G474VET6,"[recall] (symbol and pin numbers from the KiCad library, package LQFP100 14 x 14)",no,"Cortex-M4F 170 MHz, FPU, 512 KB flash, 128 KB RAM, 3 FDCAN, 5 UART, 3 SPI, 4 I2C, 5 ADC, LQFP100 [kicad-lib description]",STUB_MCU_FC
+U10,1,ESD RS485,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)",STUB_ESD4
+U11,1,ESD SENS,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)",STUB_ESD4
+U12,1,servo bus,Package_TO_SOT_SMD:SOT-363_SC-70-6,Cephalo0:UART_HD,Nexperia or TI,74LVC2G125,[recall],no,"dual tri-state buffer 3.3 V: one transmit buffer, one receive buffer, as on the rotor board",UART_NODE
+U13,1,compute 5 V,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:LOADSW,Texas Instruments,TPS22810,[recall; KiCad library has the symbol],no,load switch 5 V 2 A with slew control and output discharge,STUB_LOADSW
+U14,1,camera 5 V,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:LOADSW,Texas Instruments,TPS22810,[recall],no,"load switch 5 V, 2 A, controlled turn-on slope, quick output discharge (class of TPS22810)",STUB_LOADSW
+U15,1,sensor board 5 V,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:LOADSW,Texas Instruments,TPS22810,[recall],no,"load switch 5 V, 2 A, controlled turn-on slope, quick output discharge (class of TPS22810)",STUB_LOADSW
+U16,1,ESD IO,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)",STUB_ESD4
+U17,1,ESD PARK,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)",STUB_ESD4
+U18,1,watchdog,Package_TO_SOT_SMD:SOT-23-8,Cephalo0:WDOG,Maxim,MAX6369,[recall; KiCad library has a MAX6369 symbol],no,"watchdog timer 10 ms class, open-drain active-low output, 3.3 V",WDOG_TIM
+U19,1,WD fail,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_NOR,Nexperia/TI,74LVC1G02,[recall],no,NOR 3.3 V,GATE_NOR
+U2,1,IMU1,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,Cephalo0:IMU6,TDK InvenSense or ST,ICM-42688-P,[recall] alternative LSM6DSO [recall],no,"6-axis IMU, gyro +-2000 dps noise under 0.004 rad/s rms at 500 Hz, accel +-16 g, SPI at 10 MHz, DRDY, 3.3 V, LGA 2.5 x 3 mm",STUB_IMU6
+U20,1,kill set,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_OR,Nexperia/TI,74LVC1G32,[recall],no,"single 2-input OR gate, 3.3 V (class of 74LVC1G32)",GATE_OR
+U21,1,latch or,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_OR,Nexperia/TI,74LVC1G32,[recall],no,"single 2-input OR gate, 3.3 V (class of 74LVC1G32)",GATE_OR
+U22,1,latch and POR,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,Nexperia/TI,74LVC1G08,[recall],no,"AND 3.3 V; the loop through U21 and U22 is a set-only latch, cleared by the power-on reset POR_OK",GATE_AND
+U23,1,estop and arm,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,Nexperia/TI,74LVC1G08,[recall],no,"single 2-input AND gate, 3.3 V, 5 ns (class of 74LVC1G08)",GATE_AND
+U24,1,enable nand,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_NAND,Nexperia/TI,74LVC1G00,[recall],no,"single 2-input NAND gate, 3.3 V (class of 74LVC1G00)",GATE_NAND
+U25,1,motor ok,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_NOR,Nexperia/TI,74LVC1G02,[recall],no,KILL_STATE high = FAULT_N released = motors may run,GATE_NOR
+U26,1,FAULT_N A,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,Nexperia/TI,74LVC1G08,[recall],no,"push-pull buffer: drives the ESC A FAULT_N line high when KILL_STATE is high; the ESC board holds the line low with a 10 k pull-down, so a dead flight board = fault",GATE_AND
+U27,1,FAULT_N B,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,Nexperia/TI,74LVC1G08,[recall],no,"single 2-input AND gate, 3.3 V, 5 ns (class of 74LVC1G08)",GATE_AND
+U28,1,DFETOFF drive,Package_TO_SOT_SMD:SOT-23-5,Cephalo0:GATE_AND,Nexperia/TI,74LVC1G08,[recall],no,used as a buffer; the latch must have been set for about 15 ms before DFETOFF rises,GATE_AND
+U3,1,baro,Package_LGA:Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering,Cephalo0:BARO,Bosch or Infineon,BMP388,[recall],no,"barometer 300 to 1100 hPa, 0.1 m resolution, I2C 400 kHz, 3.3 V, LGA 2 x 2.5 mm",STUB_BARO
+U4,1,CAN A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:CAN_XCVR,Texas Instruments or NXP,TCAN1042,[recall] alternative TJA1051T/3 [recall],no,"CAN FD transceiver 3.3 V logic and supply, 5 Mbit/s data, standby tied low, bus ESD 8 kV",STUB_CAN_XCVR
+U5,1,CAN B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:CAN_XCVR,Texas Instruments or NXP,TCAN1042,[recall] alternative TJA1051T/3 [recall],no,"CAN FD transceiver 3.3 V logic and supply, 5 Mbit/s data, standby tied low, bus ESD 8 kV",STUB_CAN_XCVR
+U6,1,ESD CAN,Package_TO_SOT_SMD:SOT-23-6,Cephalo0:ESD4,Texas Instruments,TPD4E05U06,[recall],no,"4-line ESD array, 5 V, low capacitance under 1 pF per line",STUB_ESD4
+U7,1,RS-485 RINGA,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:RS485,Maxim or TI,MAX3485,[recall; KiCad library has the symbol] alternative THVD1500 [recall],no,"3.3 V half-duplex RS-485 transceiver, 1 Mbit/s or more, +-12 V common mode, 15 kV ESD, fail-safe receiver",RS485_XCVR
+U8,1,RS-485 RINGB,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:RS485,Maxim or TI,MAX3485,[recall; KiCad library has the symbol] alternative THVD1500 [recall],no,"3.3 V half-duplex RS-485 transceiver, 1 Mbit/s or more, +-12 V common mode, 15 kV ESD, fail-safe receiver",RS485_XCVR
+U9,1,RS-485 SENS,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Cephalo0:RS485,Maxim or TI,MAX3485,[recall; KiCad library has the symbol] alternative THVD1500 [recall],no,"3.3 V half-duplex RS-485 transceiver, 1 Mbit/s or more, +-12 V common mode, 15 kV ESD, fail-safe receiver",RS485_XCVR
+Y1,1,8MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Device:Crystal,,,,no,crystal 8 MHz 10 pF load 3225,none (connector or test point)

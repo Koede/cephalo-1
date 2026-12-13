@@ -1,0 +1,444 @@
+{
+ "T0 total mass of the MJCF equals the parts list + arm placeholders + ballast": {
+  "ok": true,
+  "detail": "MJCF 4977.3 g, list 4977.3 g"
+ },
+ "T0 centre of mass of the MJCF equals the CAD list": {
+  "ok": true,
+  "detail": "MJCF [ -0.     0.   -32.73] mm, list [ -0.     0.   -32.73] mm"
+ },
+ "T0 rotor spin inertias from the CAD": {
+  "ok": true,
+  "detail": "I_A 0.04220, I_B 0.03684 kg m2 (about the mast, incl. arms and ballast)"
+ },
+ "T0": {
+  "mass_g": 4977.293862589999,
+  "cg_mm": [
+   -0.00020656072025953038,
+   0.0024195552187751424,
+   -32.73384823657231
+  ],
+  "cg_cad_mm": [
+   -0.0002065608328324947,
+   0.0024274775196924474,
+   -32.7338482071657
+  ]
+ },
+ "T1 rotor A reaches its hover speed (FOC loop, 8S)": {
+  "ok": true,
+  "detail": "173.1 rad/s vs 173.1 (0.00 % error); ramp 5 s"
+ },
+ "T1 rotor B reaches its hover speed": {
+  "ok": true,
+  "detail": "198.3 rad/s vs 198.3 (0.00 % error)"
+ },
+ "T1 motor torque at hover equals the aerodynamic torque (both rotors)": {
+  "ok": true,
+  "detail": "A 2.801, B 2.806 N m vs aero 2.763 N m; Iq 35.6 / -35.6 A pk (limit 50)"
+ },
+ "T1 the 8S bus has the voltage: duty below 0.9 at hover": {
+  "ok": true,
+  "detail": "needed Vq 10.6 / 11.9 V of 17.1 V"
+ },
+ "T1 current stays under the 50 A peak during the ramp": {
+  "ok": true,
+  "detail": "peak 50.0 A"
+ },
+ "T1 free fixed body: yaw rate stays small through the spin-up with the ballast (net spin momentum ~ 0)": {
+  "ok": true,
+  "detail": "max |yaw rate| 0.219 rad/s, at hover -0.0000 rad/s; I_F 0.00683 kg m2"
+ },
+ "T1 without the ballast the spin-up yaw transient of the free body is larger (shows what the ballast is for)": {
+  "ok": true,
+  "detail": "max yaw rate 3.679 rad/s without, 0.219 with the ballast (37 g on rotor B); at hover both end near zero because the air gives yaw damping (net aero torque is zero only at zero yaw rate)"
+ },
+ "T1 reaction on the free fixed body: yaw rate change over 0.8 s equals minus the motor torque impulse over I_F (within 10 %)": {
+  "ok": true,
+  "detail": "measured -2.616 rad/s, predicted -2.660 rad/s (motor torque impulse 0.0182 N m s after a 3 % speed step on rotor A)"
+ },
+ "T1 total angular momentum about z stays near zero (equal trimmed aero torques)": {
+  "ok": true,
+  "detail": "max |L_z| 0.000 N m s (rotor A alone 7.31 N m s)"
+ },
+ "T1": {
+  "yaw_rate_max": 0.2192206050384937,
+  "yaw_hover": -1.6122560980586612e-05,
+  "yaw_max_noballast": 3.679426362071656,
+  "QA": 2.801402415149807,
+  "QB": 2.806235703443239,
+  "IqA": 35.56821807927936,
+  "reaction_meas": -2.615574118250085,
+  "reaction_pred": -2.6596212370491057
+ },
+ "T2 slide travel follows 40 mm sin(crank angle) through the yoke contacts at 9 corners (error below 0.3 mm)": {
+  "ok": true,
+  "detail": "worst error 0.100 mm; corners reach +-30.1 / 29.9 mm"
+ },
+ "T2 CG shift equals the CAD mass prediction (error below 0.05 mm)": {
+  "ok": true,
+  "detail": "worst error 0.0220 mm; shift at the corners up to 5.32 / 5.33 mm in world x / y"
+ },
+ "T2 yoke contact penetration stays below 0.1 mm": {
+  "ok": true,
+  "detail": "max 0.059 mm"
+ },
+ "T2 servo torque stays under the STS3215 stall torque (2.94 N m at 12 V)": {
+  "ok": true,
+  "detail": "peak 2.94 N m during corner moves"
+ },
+ "T2 full 60 mm traverse in under 0.6 s (servo speed 4.7 rad/s)": {
+  "ok": true,
+  "detail": "0.397 s for the slide to reach 95 % of +30 mm"
+ },
+ "T2 unpowered hold: with a 0.10 N m breakaway torque at each servo shaft the carriage holds at 20 deg tilt (0.34 g)": {
+  "ok": true,
+  "detail": "load torque on the crank at 20 deg tilt is 0.090 N m (X'); drift with 0.10 N m breakaway 0.14 mm; the STS3215 breakaway torque is NOT known: unproven"
+ },
+ "T2": {
+  "rows": [
+   {
+    "cx_deg": -48.59037789072867,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": -29.913176433614147,
+    "dy_mm": 29.93584714764023,
+    "dx_exp_mm": -29.999999999999776,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     -5.317893166821823,
+     -0.37727618025761983
+    ],
+    "cg_pred_mm": [
+     -5.295915849016258,
+     -0.37849363176572315
+    ]
+   },
+   {
+    "cx_deg": -48.56983048214887,
+    "cy_deg": 2.0648837186022903e-14,
+    "dx_mm": -29.890847313598712,
+    "dy_mm": 0.06810163027279219,
+    "dx_exp_mm": -29.990509879514278,
+    "dy_exp_mm": 1.441560782417362e-14,
+    "cg_shift_mm": [
+     -2.8500539966290166,
+     -2.8330383655141187
+    ],
+    "cg_pred_mm": [
+     -2.840680237026254,
+     -2.8294934993307144
+    ]
+   },
+   {
+    "cx_deg": -48.61014675282649,
+    "cy_deg": -48.59037789072867,
+    "dx_mm": -30.108214091842093,
+    "dy_mm": -29.921989243014742,
+    "dx_exp_mm": -30.009126895714125,
+    "dy_exp_mm": -29.999999999999776,
+    "cg_shift_mm": [
+     -0.40275102157411724,
+     -5.329420121130187
+    ],
+    "cg_pred_mm": [
+     -0.3981307488843872,
+     -5.313276592670232
+    ]
+   },
+   {
+    "cx_deg": -0.02027999651526756,
+    "cy_deg": -48.59037789072867,
+    "dx_mm": 0.08521222959355086,
+    "dy_mm": -29.921989243014742,
+    "dx_exp_mm": -0.01415810816374856,
+    "dy_exp_mm": -29.999999999999776,
+    "cg_shift_mm": [
+     2.470414116210473,
+     -2.462092968757696
+    ],
+    "cg_pred_mm": [
+     2.4656551308244494,
+     -2.4494907129613956
+    ]
+   },
+   {
+    "cx_deg": 0.023264233693004767,
+    "cy_deg": -1.1232257580927736e-14,
+    "dx_mm": 0.11561637600091312,
+    "dy_mm": -0.06966972529127809,
+    "dx_exp_mm": 0.016241498589573657,
+    "dy_exp_mm": -7.841595088771297e-15,
+    "cg_shift_mm": [
+     0.016691641756856578,
+     0.005247321828507547
+    ],
+    "cg_pred_mm": [
+     0.016688141869673868,
+     0.00524382050714719
+    ]
+   },
+   {
+    "cx_deg": -0.02325795018383616,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": -0.11561198391895705,
+    "dy_mm": 29.937569249935244,
+    "dx_exp_mm": -0.01623711187299231,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     -2.4824208101503875,
+     2.4526455325034933
+    ],
+    "cg_pred_mm": [
+     -2.469818114096111,
+     2.447886984879605
+    ]
+   },
+   {
+    "cx_deg": 48.59037789072867,
+    "cy_deg": 48.59037789072867,
+    "dx_mm": 29.949714736132172,
+    "dy_mm": 29.937569249935244,
+    "dx_exp_mm": 29.999999999999776,
+    "dy_exp_mm": 29.999999999999776,
+    "cg_shift_mm": [
+     0.3727631748384192,
+     5.313663043127462
+    ],
+    "cg_pred_mm": [
+     0.38181777555409907,
+     5.299522874529815
+    ]
+   },
+   {
+    "cx_deg": 48.61015001783096,
+    "cy_deg": 1.3593012625668462e-14,
+    "dx_mm": 30.108215593713055,
+    "dy_mm": 0.07354588100204867,
+    "dx_exp_mm": 30.009128402807587,
+    "dy_exp_mm": 9.489713023322965e-15,
+    "cg_shift_mm": [
+     2.8532076262117223,
+     2.8711266528373525
+    ],
+    "cg_pred_mm": [
+     2.8496632935206803,
+     2.86174433293283
+    ]
+   },
+   {
+    "cx_deg": 48.57986092278843,
+    "cy_deg": -48.590408130381206,
+    "dx_mm": 29.89548090975657,
+    "dy_mm": -29.89952816620482,
+    "dx_exp_mm": 29.995143066824085,
+    "dy_exp_mm": -30.000013963781598,
+    "cg_shift_mm": [
+     5.299561269110532,
+     0.37657490667671845
+    ],
+    "cg_pred_mm": [
+     5.291254489116273,
+     0.37979822182992473
+    ]
+   }
+  ],
+  "cg_range_mm": [
+   5.317893166821823,
+   5.329420121130187
+  ],
+  "holds": [
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.0,
+    "drift_mm": 7.1175759401363505
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.05,
+    "drift_mm": 0.12770556929603766
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.1,
+    "drift_mm": 0.12075092842876765
+   },
+   {
+    "tilt_deg": 10.0,
+    "breakaway_Nm": 0.2,
+    "drift_mm": 0.11358492112325212
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.0,
+    "drift_mm": 14.463864860506902
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.05,
+    "drift_mm": 6.152228017547091
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.1,
+    "drift_mm": 0.14297480933638956
+   },
+   {
+    "tilt_deg": 20.0,
+    "breakaway_Nm": 0.2,
+    "drift_mm": 0.12975405305873902
+   }
+  ],
+  "crank_load_Nm_20deg": 0.0896018770343498,
+  "peak_servo_Nm": 2.94,
+  "traverse_s": 0.3971999999990743
+ },
+ "T3 rotor A caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+  "ok": true,
+  "detail": "worst excursion 0.408 deg, worst final 0.243 deg (1.07 mm at R = 150; clearance 1.5 mm)"
+ },
+ "T3 rotor A pin is engaged at the end of every trial": {
+  "ok": true,
+  "detail": "pin position [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5] mm (0 = nominal engaged)"
+ },
+ "T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+  "ok": true,
+  "detail": "final [0.043, 0.153, 0.081, 0.012] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+ },
+ "T3 rotor B caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg": {
+  "ok": true,
+  "detail": "worst excursion 0.242 deg, worst final 0.030 deg (0.63 mm at R = 150; clearance 1.5 mm)"
+ },
+ "T3 rotor B pin is engaged at the end of every trial": {
+  "ok": true,
+  "detail": "pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = nominal engaged)"
+ },
+ "T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg": {
+  "ok": true,
+  "detail": "final [0.102, 0.163, 0.081, 0.137] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)"
+ },
+ "T3": {
+  "A": {
+   "offsets": [
+    {
+     "offset": -5.0,
+     "exc": 0.3748751603004618,
+     "final": 0.23820201015450138
+    },
+    {
+     "offset": -3.0,
+     "exc": 0.40785941284421356,
+     "final": 0.21781093200144233
+    },
+    {
+     "offset": -1.0,
+     "exc": 0.390457933799734,
+     "final": 0.23545029136932513
+    },
+    {
+     "offset": -0.2,
+     "exc": 0.3976712203516338,
+     "final": 0.2420914213581743
+    },
+    {
+     "offset": 0.2,
+     "exc": 0.3917094989529893,
+     "final": 0.2341513629611008
+    },
+    {
+     "offset": 1.0,
+     "exc": 0.3993471899226477,
+     "final": 0.24290574017723637
+    },
+    {
+     "offset": 3.0,
+     "exc": 0.37512719618679796,
+     "final": 0.23827825123131896
+    },
+    {
+     "offset": 5.0,
+     "exc": 0.4080331101431351,
+     "final": 0.21772293251338312
+    }
+   ],
+   "coast": [
+    {
+     "w": 0.1,
+     "final": 0.04346249628516274
+    },
+    {
+     "w": 0.2,
+     "final": 0.15330243124906015
+    },
+    {
+     "w": 0.3,
+     "final": 0.08062048610011707
+    },
+    {
+     "w": 0.5,
+     "final": 0.01232089738697677
+    }
+   ]
+  },
+  "B": {
+   "offsets": [
+    {
+     "offset": -5.0,
+     "exc": 0.22772456655586273,
+     "final": 0.02766343548245061
+    },
+    {
+     "offset": -3.0,
+     "exc": 0.23112595222883564,
+     "final": 0.027704320089779234
+    },
+    {
+     "offset": -1.0,
+     "exc": 0.22781009869748411,
+     "final": 0.029786060249982173
+    },
+    {
+     "offset": -0.2,
+     "exc": 0.23460414827261356,
+     "final": 0.027699421342459403
+    },
+    {
+     "offset": 0.2,
+     "exc": 0.23117698631355874,
+     "final": 0.027709009200925304
+    },
+    {
+     "offset": 1.0,
+     "exc": 0.23852218431936584,
+     "final": 0.0298457556438037
+    },
+    {
+     "offset": 3.0,
+     "exc": 0.2421383066420119,
+     "final": 0.027654764141898436
+    },
+    {
+     "offset": 5.0,
+     "exc": 0.23975280518124617,
+     "final": 0.027766461885152756
+    }
+   ],
+   "coast": [
+    {
+     "w": 0.1,
+     "final": 0.10249091283604915
+    },
+    {
+     "w": 0.2,
+     "final": 0.1632223061539199
+    },
+    {
+     "w": 0.3,
+     "final": 0.08082728662425165
+    },
+    {
+     "w": 0.5,
+     "final": 0.13736714633719635
+    }
+   ]
+  }
+ }
+}

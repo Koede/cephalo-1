@@ -1,0 +1,53 @@
+{
+ "t_lift_s": 14.659999999965834,
+ "z_end": 0.0006752117865754248,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": 0.0,
+ "tilt_max_lift_deg": 5.3082255338584945,
+ "blade_zmin_after_lift_mm": 25.48727573181693,
+ "drift_3s_m": 0.26285990911323953,
+ "z_reach_s": null,
+ "hover_last8": {
+  "x_rms": 0.20088488935171023,
+  "y_rms": 0.10032632315747458,
+  "x_std": 0.0789215339282367,
+  "y_std": 0.03268847194358741,
+  "x_mean": -0.18473259120215646,
+  "y_mean": 0.09485164690342134,
+  "xy_max": 0.3474357706889121,
+  "xy_end": 0.3474357706889121,
+  "tilt_max_deg": 5.3082255338584945,
+  "tilt_rms_deg": 3.338286742484907,
+  "z_mean": 0.0008643946501779576,
+  "z_err_rms": 0.9991361047570486,
+  "steer_max_deg": 43.2421875,
+  "steer_frac_max": 0.8719827937421845,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 1.9806694604055028,
+  "torque_mean_B": 1.9663076405737991,
+  "ibus_max": 30.797189301125837,
+  "ibus_mean": 19.95189823163332,
+  "rpm_A": 1585.6050986722094,
+  "rpm_B": 1845.482571657454,
+  "yaw_end_deg": -74.59357278881295,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 1579.9165364006142,
+   "a0_j3": 1424.1178660515045,
+   "a1_j1": 1603.1185338392456,
+   "a1_j2": 1379.4606994199753,
+   "a1_j3": 1126.0877425959416
+  }
+ },
+ "rotor_A_rpm_mode": 1825.7734491714896,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H6 incidence 0 deg (rev 5 CAD): lifts off with the 3.6 N m ESC limit (information)",
+   "ok": true,
+   "detail": "lifted True, z end 0.00 m, torque peak 3.60 N m, rotor speed max 1826 rpm"
+  }
+ ]
+}

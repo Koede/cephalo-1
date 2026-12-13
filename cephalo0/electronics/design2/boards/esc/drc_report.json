@@ -1,0 +1,604 @@
+{
+ "violations": [],
+ "n_violations": 0,
+ "min_pad_gap_other_nets_mm": 0.5,
+ "min_pad_gap_hv_nets_mm": 0.8,
+ "top_tallest_mm": 10.0,
+ "bottom_tallest_mm": 1.75,
+ "area_used_top_mm2": 1831.2,
+ "area_used_bottom_mm2": 1977.8,
+ "area_available_per_side_mm2": 2445.9,
+ "fill_top": 0.749,
+ "fill_bottom": 0.809,
+ "parts_top": 73,
+ "parts_bottom": 97,
+ "outline_reserved_mm": [
+  55.5,
+  46.9
+ ],
+ "fits_reserved_outline": true,
+ "overflow_parts_at_reserved_outline": [],
+ "outline_needed_mm": [
+  55.5,
+  46.9
+ ],
+ "n_parts": 167,
+ "n_items_placed": 170,
+ "n_nets": 88,
+ "housing_inner_height_mm": 13.4,
+ "housing_height_mm": 16.4,
+ "bottom_height_budget_mm": 1.8000000000000007,
+ "kicad_drc_engine_run": false,
+ "rules": {
+  "edge_margin_mm": 0.3,
+  "keepout_mm": 0.25,
+  "min_pad_gap_mm": 0.2,
+  "min_pad_gap_hv_mm": 0.6
+ },
+ "note": "own geometric DRC; see the docstring of make_pcb.py for what it does not cover",
+ "cases": {
+  "body3_housing_14.6": {
+   "bottom_height_budget_mm": 0.0,
+   "n_items": 170,
+   "n_placed": 104,
+   "unplaced": [
+    "C21",
+    "C36",
+    "C37",
+    "C38",
+    "C22",
+    "C23",
+    "C24",
+    "C39",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C40",
+    "C41",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C42",
+    "C50",
+    "C51",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "R18",
+    "R20",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "RT1",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "FB1",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "R60"
+   ],
+   "parts_needing_area_mm2": 3809.0,
+   "top_only_available_mm2": 2541.9,
+   "verdict": "does not fit: with 10 mm bank cans on the top the clearance under the board is 11.6 - 1.6 - 10.0 = 0.0 mm, so nothing can be on the bottom side; the parts need more area than one side has",
+   "placed_with_empty_bottom_side": 68,
+   "unplaced_with_empty_bottom_side": [
+    "C21",
+    "C36",
+    "C37",
+    "C38",
+    "C22",
+    "C23",
+    "C24",
+    "C39",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C40",
+    "C41",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C42",
+    "C50",
+    "C51",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "R18",
+    "R20",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "RT1",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "FB1",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "R60"
+   ]
+  },
+  "housing_16.4_recommended": {
+   "bottom_height_budget_mm": 1.8,
+   "n_items": 170,
+   "n_placed": 170,
+   "unplaced": []
+  },
+  "copper": {
+   "stackup_assumed": "4 layers, 2 oz on all four, FR4 1.6 mm [assumed]",
+   "ipc2221_dT_K": 20.0,
+   "phase_band_width_mm": 12.200000000000001,
+   "phase_capacity_A_bottom_ext_2oz": 32.88541279734738,
+   "phase_capacity_A_In1_int_2oz": 16.44270639867369,
+   "phase_capacity_A_both_layers": 49.32811919602106,
+   "phase_capacity_A_with_top_pour_stitched": 82.21353199336843,
+   "required_A": 60.0,
+   "needed_cross_section_mm2_ext_at_60A": 1.9573876016977294,
+   "phase_pad_wire_pad_mm": 4.0,
+   "note": "The 60 A is the OC trip level (58.9 A peak phase, sizing.json); RMS at hover is 25 A and at max thrust 29 A [calc]. Capacity here is continuous at 20 K rise, so the 60 A peak is covered with margin only if the pours on the bottom and In1 layers are stitched with vias and the top pour is added. A 4 mm round pad for a 10 AWG lead at 50 A peak is NOT checked: it is the weakest point."
+  },
+  "zones": {
+   "PH_A": [
+    [
+     1.8,
+     16.65
+    ],
+    [
+     28.52,
+     3.5
+    ],
+    [
+     34.74,
+     3.5
+    ],
+    [
+     34.74,
+     15.9
+    ],
+    [
+     28.52,
+     15.9
+    ],
+    [
+     5.8,
+     20.65
+    ]
+   ],
+   "PH_B": [
+    [
+     1.8,
+     21.45
+    ],
+    [
+     28.52,
+     16.9
+    ],
+    [
+     34.74,
+     16.9
+    ],
+    [
+     34.74,
+     29.3
+    ],
+    [
+     28.52,
+     29.3
+    ],
+    [
+     5.8,
+     25.45
+    ]
+   ],
+   "PH_C": [
+    [
+     1.8,
+     26.25
+    ],
+    [
+     28.52,
+     30.3
+    ],
+    [
+     34.74,
+     30.3
+    ],
+    [
+     34.74,
+     42.7
+    ],
+    [
+     28.52,
+     42.7
+    ],
+    [
+     5.8,
+     30.25
+    ]
+   ],
+   "VBUS_plane_In2": [
+    [
+     34.64,
+     3.3
+    ],
+    [
+     52.5,
+     3.3
+    ],
+    [
+     52.5,
+     42.9
+    ],
+    [
+     34.64,
+     42.9
+    ]
+   ]
+  },
+  "kelvin_tracks_drawn": [
+   {
+    "leg": "A",
+    "net": "SN_A",
+    "from_pad": [
+     9.53,
+     6.25
+    ],
+    "to_csa": [
+     11.82,
+     3.06
+    ],
+    "length_mm": 5.48,
+    "segments": 2,
+    "side": "bottom"
+   },
+   {
+    "leg": "A",
+    "net": "GND",
+    "from_pad": [
+     16.39,
+     8.79
+    ],
+    "to_csa": [
+     11.82,
+     4.01
+    ],
+    "length_mm": 12.5,
+    "segments": 3,
+    "side": "bottom"
+   },
+   {
+    "leg": "B",
+    "net": "SN_B",
+    "from_pad": [
+     9.53,
+     19.66
+    ],
+    "to_csa": [
+     11.82,
+     16.46
+    ],
+    "length_mm": 5.49,
+    "segments": 2,
+    "side": "bottom"
+   },
+   {
+    "leg": "B",
+    "net": "GND",
+    "from_pad": [
+     16.39,
+     22.2
+    ],
+    "to_csa": [
+     11.82,
+     17.41
+    ],
+    "length_mm": 12.5,
+    "segments": 3,
+    "side": "bottom"
+   },
+   {
+    "leg": "C",
+    "net": "SN_C",
+    "from_pad": [
+     9.53,
+     33.05
+    ],
+    "to_csa": [
+     11.82,
+     29.86
+    ],
+    "length_mm": 5.48,
+    "segments": 2,
+    "side": "bottom"
+   },
+   {
+    "leg": "C",
+    "net": "GND",
+    "from_pad": [
+     16.39,
+     35.59
+    ],
+    "to_csa": [
+     11.82,
+     30.81
+    ],
+    "length_mm": 12.5,
+    "segments": 3,
+    "side": "bottom"
+   }
+  ],
+  "metrics": {
+   "gate_loops": [
+    {
+     "leg": "A",
+     "fet": "Q1",
+     "gate_net": "GHA1",
+     "driver_to_R_mm": 16.000000999999997,
+     "R_to_gate_mm": 2.605000000000002,
+     "total_mm": 18.605001,
+     "via_changes_side": 0,
+     "gate_R": "R5"
+    },
+    {
+     "leg": "A",
+     "fet": "Q2",
+     "gate_net": "GHA2",
+     "driver_to_R_mm": 16.119999999999997,
+     "R_to_gate_mm": 2.605000000000002,
+     "total_mm": 18.725,
+     "via_changes_side": 0,
+     "gate_R": "R6"
+    },
+    {
+     "leg": "A",
+     "fet": "Q3",
+     "gate_net": "GLA1",
+     "driver_to_R_mm": 34.335001,
+     "R_to_gate_mm": 2.605000000000002,
+     "total_mm": 36.940001,
+     "via_changes_side": 0,
+     "gate_R": "R7"
+    },
+    {
+     "leg": "A",
+     "fet": "Q4",
+     "gate_net": "GLA2",
+     "driver_to_R_mm": 31.915,
+     "R_to_gate_mm": 2.605000000000002,
+     "total_mm": 34.52,
+     "via_changes_side": 0,
+     "gate_R": "R8"
+    },
+    {
+     "leg": "B",
+     "fet": "Q5",
+     "gate_net": "GHB1",
+     "driver_to_R_mm": 15.999998999999999,
+     "R_to_gate_mm": 2.6050010000000015,
+     "total_mm": 18.605,
+     "via_changes_side": 0,
+     "gate_R": "R13"
+    },
+    {
+     "leg": "B",
+     "fet": "Q6",
+     "gate_net": "GHB2",
+     "driver_to_R_mm": 16.120001,
+     "R_to_gate_mm": 2.6050010000000015,
+     "total_mm": 18.725002,
+     "via_changes_side": 0,
+     "gate_R": "R14"
+    },
+    {
+     "leg": "B",
+     "fet": "Q7",
+     "gate_net": "GLB1",
+     "driver_to_R_mm": 34.334998999999996,
+     "R_to_gate_mm": 2.6050010000000015,
+     "total_mm": 36.94,
+     "via_changes_side": 0,
+     "gate_R": "R15"
+    },
+    {
+     "leg": "B",
+     "fet": "Q8",
+     "gate_net": "GLB2",
+     "driver_to_R_mm": 31.915001,
+     "R_to_gate_mm": 2.6050010000000015,
+     "total_mm": 34.520002000000005,
+     "via_changes_side": 0,
+     "gate_R": "R16"
+    },
+    {
+     "leg": "C",
+     "fet": "Q9",
+     "gate_net": "GHC1",
+     "driver_to_R_mm": 16.0,
+     "R_to_gate_mm": 2.604999000000003,
+     "total_mm": 18.604999000000003,
+     "via_changes_side": 0,
+     "gate_R": "R21"
+    },
+    {
+     "leg": "C",
+     "fet": "Q10",
+     "gate_net": "GHC2",
+     "driver_to_R_mm": 16.12,
+     "R_to_gate_mm": 2.605000000000004,
+     "total_mm": 18.725000000000005,
+     "via_changes_side": 0,
+     "gate_R": "R22"
+    },
+    {
+     "leg": "C",
+     "fet": "Q11",
+     "gate_net": "GLC1",
+     "driver_to_R_mm": 34.334999999999994,
+     "R_to_gate_mm": 2.604999000000003,
+     "total_mm": 36.939999,
+     "via_changes_side": 0,
+     "gate_R": "R23"
+    },
+    {
+     "leg": "C",
+     "fet": "Q12",
+     "gate_net": "GLC2",
+     "driver_to_R_mm": 31.915000000000006,
+     "R_to_gate_mm": 2.605000000000004,
+     "total_mm": 34.52000000000001,
+     "via_changes_side": 0,
+     "gate_R": "R24"
+    }
+   ],
+   "gate_loop_max_mm": 36.940001,
+   "gate_loop_mean_mm": 27.197500333333338,
+   "gate_loop_inductance_nH_at_0p5_to_1_nH_per_mm_recall": [
+    18.4700005,
+    36.940001
+   ],
+   "gate_loop_damping": {
+    "0.5 nH/mm": {
+     "L_nH": 18.4700005,
+     "zeta": 1.55522328934834,
+     "ring_frequency_MHz": 15.790843643472106
+    },
+    "1.0 nH/mm": {
+     "L_nH": 36.940001,
+     "zeta": 1.0997089341574595,
+     "ring_frequency_MHz": 11.165812620955617
+    }
+   },
+   "power_loops": [
+    {
+     "leg": "A",
+     "cap_to_HS_mm": 1.4125000000000032,
+     "HS_to_LS_mm": 12.115000000000002,
+     "path_mm": 14.940000000000008
+    },
+    {
+     "leg": "B",
+     "cap_to_HS_mm": 10.287500000000001,
+     "HS_to_LS_mm": 12.115000000000002,
+     "path_mm": 32.690000000000005
+    },
+    {
+     "leg": "C",
+     "cap_to_HS_mm": 7.162500000000001,
+     "HS_to_LS_mm": 12.115000000000002,
+     "path_mm": 26.440000000000005
+    }
+   ],
+   "kelvin": [
+    {
+     "leg": "A",
+     "shunt": "RS1",
+     "sense_pad_SN": [
+      9.525,
+      6.254999
+     ],
+     "sense_pad_GND": [
+      16.385,
+      8.794999
+     ],
+     "csa": "U4",
+     "len_SN_mm": 5.484999,
+     "len_GND_mm": 9.349999
+    },
+    {
+     "leg": "B",
+     "shunt": "RS3",
+     "sense_pad_SN": [
+      9.525,
+      19.655
+     ],
+     "sense_pad_GND": [
+      16.385,
+      22.195
+     ],
+     "csa": "U5",
+     "len_SN_mm": 5.485000000000003,
+     "len_GND_mm": 9.35
+    },
+    {
+     "leg": "C",
+     "shunt": "RS5",
+     "sense_pad_SN": [
+      9.525,
+      33.055
+     ],
+     "sense_pad_GND": [
+      16.385,
+      35.595
+     ],
+     "csa": "U6",
+     "len_SN_mm": 5.484999999999999,
+     "len_GND_mm": 9.35
+    }
+   ]
+  }
+ }
+}

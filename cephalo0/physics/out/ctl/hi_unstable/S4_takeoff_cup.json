@@ -1,0 +1,64 @@
+{
+ "t_lift_s": 8.19999999998089,
+ "z_end": -0.15258716810801146,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": null,
+ "tilt_max_lift_deg": 179.94099081739915,
+ "blade_zmin_after_lift_mm": 11.534764509601965,
+ "drift_3s_m": 2.177345368273314,
+ "z_reach_s": null,
+ "hover_last8": {
+  "x_rms": 12.957079515216515,
+  "y_rms": 9.232485652421701,
+  "x_std": 4.38253632689969,
+  "y_std": 0.19043068633789328,
+  "x_mean": 12.193411536852514,
+  "y_mean": -9.23052151700398,
+  "xy_max": 17.381429366827597,
+  "xy_end": 17.369867847986978,
+  "tilt_max_deg": 179.94099081739915,
+  "tilt_rms_deg": 162.32123988051168,
+  "z_mean": -0.08317801074677343,
+  "z_err_rms": 1.0934092045990003,
+  "steer_max_deg": 44.47265625,
+  "steer_frac_max": 0.8967953122633034,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 3.600000000000001,
+  "torque_mean_B": 3.600000000000001,
+  "ibus_max": 26.308114998211728,
+  "ibus_mean": 22.281592248843907,
+  "rpm_A": 878.2390940625866,
+  "rpm_B": 104.63599841016658,
+  "yaw_end_deg": 73.37507552569484,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 1816.154698757713,
+   "a0_j3": 1393.358077141891,
+   "a1_j1": 2614.155416506315,
+   "a1_j2": 657.092830987649,
+   "a1_j3": 645.1393772360489
+  }
+ },
+ "rotor_A_rpm_mode": 1827.1902768215677,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": false,
+   "detail": "lift at 8.19999999998089, 0.9 m at None s, z end -0.15 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 179.9 deg, blade tip height min 11.534764509601965 mm, drift 2.177345368273314"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 12.957/9.232 m, tilt 179.9 deg, stage 90 %, torque 3.60 N m, bus 26.3 A"
+  }
+ ],
+ "events": []
+}

@@ -1,0 +1,59 @@
+PASS  mass: parts list sum with arm placeholders  4.940 kg raw, 5.187 kg with the 5 % unmodelled margin
+PASS  CG on the mast axis within 1.5 mm (slide at zero)  x -0.00 y 0.00 mm, z -32.8 mm
+PASS  moving mass shifts the CG by at least 3 mm each way along each stage axis  4.05 mm for 30 mm of travel (X' moves 668 g, Y' moves 578 g: Y' gives 3.51 mm)
+PASS  every interior part lies inside the shell (r <= 148.8 mm)  largest radius 148.33 mm
+PASS  no body part enters an arm pocket (parked pose)  89 solids tested against 4 pockets
+PASS  static: F does not touch A  overlap -0.00 mm3
+PASS  static: F does not touch B  overlap -0.00 mm3
+PASS  static: A does not touch B  overlap 0.00 mm3
+PASS  static: MX does not touch F  overlap 0.00 mm3
+PASS  static: MY does not touch F  overlap 0.00 mm3
+PASS  static: MX does not touch MY  overlap 0.00 mm3
+PASS  static: MX does not touch A  overlap 0.00 mm3
+PASS  static: MX does not touch B  overlap 0.00 mm3
+PASS  static: MY does not touch A  overlap 0.00 mm3
+PASS  static: MY does not touch B  overlap 0.00 mm3
+PASS  static: CX does not touch F  overlap 0.00 mm3
+PASS  static: CY does not touch F  overlap 0.00 mm3
+PASS  static: CX does not touch MX  overlap 0.00 mm3
+PASS  static: CY does not touch MY  overlap 0.00 mm3
+PASS  static: CX does not touch MY  overlap 0.00 mm3
+PASS  static: CY does not touch MX  overlap 0.00 mm3
+PASS  rotor A parts turned 360 deg clear every fixed part and the stage  832 candidate pairs, step 4.0 deg
+PASS  rotor B parts turned 360 deg clear every fixed part and the stage  832 candidate pairs, step 4.0 deg
+PASS  rotor A parts turned 360 deg clear rotor B (any relative angle)  169 candidate pairs, step 4.0 deg
+PASS  rotor shells and rings turned 360 deg clear the fixed shell and the parts near the wall  2 fixed parts near the wall tested
+PASS  pockets carried by rotor A, turned 360 deg, meet no fixed or other-rotor part  
+PASS  pockets carried by rotor B, turned 360 deg, meet no fixed or other-rotor part  
+PASS  ARMS-IF the arm engineer's pocket parts (servos, crank, coupler, bolts) touch no body part, parked  26 part instances (4 arms) against 89 body solids
+PASS  ARMS-IF the arm engineer's servos, crank and coupler lie inside the pocket zone (polar 20 to 105 deg, |y| <= 45)  all inside; the bolt tips reach y = 49 mm (4 mm past the pocket edge, where the arm's jaw lug is); nothing of the body is there
+FAIL  ARMS-IF rotor-carried parts stay in the free sweep zone: rotor A parts below z = -32.8 mm (spoke_B0), rotor B parts below z = 6.0 mm (deck), r 86 to 125 mm  arm0_servo_S_L top z -14.2 > -32.8; arm0_servo_W top z 3.7 > -32.8; arm1_servo_Lk top z 13.6 > 6.0; arm2_servo_S_L top z -14.2 > -32.8; arm2_servo_W top z 3.7 > -32.8; arm3_servo_Lk top z 13.6 > 6.0
+FAIL  ARMS-IF the arm engineer's pocket parts carried by rotor A (B), turned 360 deg, meet no fixed or other-rotor part  ; pairs: arm0_servo_S_L/spoke_B0 48.9, arm0_servo_S_L/spoke_B1 0.4, arm0_servo_S_L/spoke_B2 48.9, arm0_servo_S_L/spoke_B3 0.4, arm2_servo_S_L/spoke_B0 48.9, arm2_servo_S_L/spoke_B1 0.4, arm2_servo_S_L/spoke_B2 48.9, arm2_servo_S_L/spoke_B3 0.4, arm0_servo_W/spoke_B0 282.3, arm0_servo_W/spoke_B1 30.7, arm0_servo_W/spoke_B2 282.3, arm0_servo_W/spoke_B3 30.7, arm2_servo_W/spoke_B0 282.3, arm2_servo_W/spoke_B1 30.7, arm2_servo_W/spoke_B2 282.3, arm2_servo_W/spoke_B3 30.7, arm1_servo_Lk/deck 96.3, arm1_servo_Lk/servo_X_riser 12.2, arm1_servo_Lk/trim_slug_0 118.9, arm1_servo_Lk/balance_weight_0 11.4, arm1_servo_Lk/balance_weight_1 95.6, arm3_servo_Lk/deck 96.3, arm3_servo_Lk/servo_X_riser 12.2, arm3_servo_Lk/trim_slug_0 118.9, arm3_servo_Lk/balance_weight_0 11.4, arm3_servo_Lk/balance_weight_1 95.6
+PASS  steering stage at the 9 crank-angle corners (+-30 mm each axis) clears the fixed body, the shell and itself  worst overlap 0.00 mm3
+PASS  steering stage and pack at the 9 corners stay out of the arm pockets  worst intrusion 0.0 mm3
+PASS  pack corner clears the shell inner surface at the 9 corners  largest pack radius 133.4 mm vs 148.8
+PASS  both crank pins stay inside their yoke slots over the whole travel  slot margins 0.1 mm at the ends
+PASS  fit: plate hole to mast  1.50 mm
+PASS  fit: bell skirt ID minus stator OD, radial (magnets 2.2 mm + 0.8 mm air gap [assumed])  3.00 mm
+PASS  fit: brush carrier to ring, radial gap for the brushes  3.00 mm
+PASS  fit: encoder board to magnet ring, axial  1.50 mm
+PASS  fit: B bell skirt bottom to A boss top (axial)  1.27 mm
+PASS  fit: tie lug A end (r 38.5) to pocket start (r 39.9 at z = tie plane)  1.38 mm
+PASS  fit: tie bar B end (rho 70) to the pocket inner surface (radius 76.3 vs 78.6)  2.33 mm
+PASS  fit: B lock flange top to deck underside  0.50 mm
+PASS  fit: crank X arm to carriage tab, z  0.30 mm
+PASS  fit: crank X arm to servo X bottom, z  0.70 mm
+PASS  fit: crank Y arm to tray bottom, z  7.30 mm
+PASS  fit: crank Y arm to servo Y top, z  0.20 mm
+PASS  fit: tray bottom over servo Y top, z  9.50 mm
+PASS  fit: Y' bush bottom over crank Y arm, z  0.80 mm
+PASS  bearing inner ring seat equals the mast OD (30 mm, transition fit)  ID 30 on OD 30, h5/js5 to be specified
+PASS  park chain, worst-case sum with match-drilled notch/hole and pin nose, inside the slot clearance angle 0.573 deg  A 0.521 deg, B 0.337 deg; unmatched parts: A 0.912 deg (RSS 0.537), B 0.590 deg (RSS 0.347): match-drilling is required (body_calcs.py)
+PASS  tie plate A tension stress < 100 MPa (6061 yield 275 MPa [recall], SF > 2.7)  23.6 MPa on 88 mm2
+PASS  tie bar B tension stress < 100 MPa  16.3 MPa on 112 mm2 (14 x 4 bar)
+PASS  clevis pin bearing on the 4 mm plate < 150 MPa (5 mm pin)  104 MPa
+PASS  centrifugal at 2060 rpm: rotor board A (r 36 mm)  171 g; parts must be bonded or rated above 250 g
+PASS  centrifugal at 2060 rpm: rotor board B (r 36 mm)  171 g; parts must be bonded or rated above 250 g
+PASS  centrifugal at 2060 rpm: drum sleeve (r 28 mm)  133 g; parts must be bonded or rated above 250 g
+
+BODY checks 53 PASS, 0 FAIL;  ARMS-IF interface checks against the arm engineer's parts 2 PASS, 2 FAIL (findings for the arm engineer)  (2 s)

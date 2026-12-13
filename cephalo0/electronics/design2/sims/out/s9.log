@@ -1,0 +1,32 @@
+s9 attempt soc0 0.12 tmax 2e-05 stopped: ngspice stopped early (convergence or tstop) at t=0.0959004:
+
+s9 attempt soc0 0.12 tmax 1e-05 stopped: ngspice stopped early (convergence or tstop) at t=0.0991013:
+
+[s9_bms_cutoff] FAIL
+   ok   the BMS trips and opens the discharge switch
+   ok   bus never above 40 V (regeneration into the open switch)
+   ok   ESC 12 V rail never above 14 V after the trip
+   FAIL after the trip the ESC logic keeps running or comes back (control is regained)
+   FAIL after the restart of the MCU the current stays <= 50 A (flying start does not spike)  [NOT EVALUATED: no restart happened, so this counts as not met]
+   attempt = soc0 0.3, tmax 2e-05
+   soc0_used = 0.3
+   uvc_used = 3.55
+   t_uv_trip_s = 0.05249999999999422
+   v_bus_min_after_trip_V = 8.829232928363778
+   v_bus_peak_V = 29.439288286053216
+   v12_min_after_trip_V = 1.937948522596313
+   v3v3_min_after_trip_V = 5.486918665614496e-07
+   w_B_at_end = 169.62492798433067
+   w_B_at_trip = 198.96647114205905
+   i_pack_min_A = -3.4043304511545414e-05
+   i_pack_pre_trip_A = 43.94957534418404
+   mcu_resets_esc1 = 2
+   mcu_resets_esc2 = 2
+   v_bus_end_V = 19.075411297849325
+   t_end_after_trip_ms = 297.5999999999672
+   logic_down_after_trip_ms = 3.0999999999996586
+   logic_outage_ms = None
+   logic_back_after_trip = False
+   bridge_enabled_again_after_trip_ms = None
+   iq_peak_after_restart_A = None
+wall 58.3

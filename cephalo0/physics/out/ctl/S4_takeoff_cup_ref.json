@@ -1,0 +1,64 @@
+{
+ "t_lift_s": 8.019999999981309,
+ "z_end": -0.005959934752872348,
+ "lifted": true,
+ "seed": 1,
+ "mu": 0.6,
+ "incidence": null,
+ "tilt_max_lift_deg": 176.87031221255523,
+ "blade_zmin_after_lift_mm": 4.015533452297665,
+ "drift_3s_m": 3.359717110273896,
+ "z_reach_s": null,
+ "hover_last8": {
+  "x_rms": 9.586547322358987,
+  "y_rms": 21.800480967305027,
+  "x_std": 2.707867667763606,
+  "y_std": 6.124580138595564,
+  "x_mean": -9.196159103544737,
+  "y_mean": -20.922487627711703,
+  "xy_max": 26.09312528719108,
+  "xy_end": 25.687185524636593,
+  "tilt_max_deg": 176.87031221255523,
+  "tilt_rms_deg": 77.51289006519363,
+  "z_mean": 0.14907934483253873,
+  "z_err_rms": 0.8830699951364793,
+  "steer_max_deg": 45.0,
+  "steer_frac_max": 0.9074292487723545,
+  "torque_max": 3.5999999999999996,
+  "torque_mean_A": 3.600000000000001,
+  "torque_mean_B": 3.600000000000001,
+  "ibus_max": 30.982592721627636,
+  "ibus_mean": 20.94408135166818,
+  "rpm_A": 436.336841113224,
+  "rpm_B": 482.342742393734,
+  "yaw_end_deg": 69.59175971020407,
+  "yaw_rate_rms": 0.0,
+  "pin_max_N": {
+   "a0_j2": 6445.735343173068,
+   "a0_j3": 799.4035269906756,
+   "a1_j1": 6148.159943612961,
+   "a1_j2": 6431.525675427429,
+   "a1_j3": 6855.6550311278725
+  }
+ },
+ "rotor_A_rpm_mode": 1858.3895686446683,
+ "torque_peak_Nm": 3.5999999999999996,
+ "checks": [
+  {
+   "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+   "ok": false,
+   "detail": "lift at 8.019999999981309, 0.9 m at None s, z end -0.01 m"
+  },
+  {
+   "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+   "ok": false,
+   "detail": "tilt 176.9 deg, blade tip height min 4.015533452297665 mm, drift 3.359717110273896"
+  },
+  {
+   "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+   "ok": false,
+   "detail": "rms 9.587/21.800 m, tilt 176.9 deg, stage 91 %, torque 3.60 N m, bus 31.0 A"
+  }
+ ],
+ "events": []
+}

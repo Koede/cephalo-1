@@ -1,0 +1,123 @@
+{
+ "tails": [
+  {
+   "g": "A",
+   "bolt": "L2",
+   "retracted_tail_r_mm": 148.31,
+   "margin_to_inner_skin_mm": 0.49,
+   "extended_max_r_mm": 145.37,
+   "rho_mm": 11.0,
+   "length_mm": 16.0,
+   "stroke_mm": 8.0,
+   "extended_tail_y_mm": 50.0,
+   "retracted_tip_y_mm": 42.0
+  },
+  {
+   "g": "B",
+   "bolt": "L1",
+   "retracted_tail_r_mm": 148.51,
+   "margin_to_inner_skin_mm": 0.29,
+   "extended_max_r_mm": 146.15,
+   "rho_mm": 6.79,
+   "length_mm": 15.0,
+   "stroke_mm": 8.0,
+   "extended_tail_y_mm": 39.5,
+   "retracted_tip_y_mm": 32.5
+  },
+  {
+   "g": "B",
+   "bolt": "L0",
+   "retracted_tail_r_mm": 144.55,
+   "margin_to_inner_skin_mm": 4.25,
+   "extended_max_r_mm": 141.37,
+   "rho_mm": 23.5,
+   "length_mm": 14.0,
+   "stroke_mm": 9.0,
+   "extended_tail_y_mm": 46.0,
+   "retracted_tip_y_mm": 41.0
+  }
+ ],
+ "loadpath": {
+  "cases": {
+   "hover, MuJoCo (877 N)": 877.0,
+   "task upper moment (53 N m)": 1104.1666666666667,
+   "hand 1805 rpm, loaded bolt": 1047.0,
+   "2060 rpm, loaded bolt": 1369.0
+  },
+  "bolt": [
+   {
+    "case": "hover, MuJoCo (877 N)",
+    "F_N": 877.0,
+    "e_mm": 3.25,
+    "bolt_bending_MPa": 232.0,
+    "bolt_shear_MPa": 45.0,
+    "bolt_vonmises_MPa": 245.0,
+    "sf_bolt_yield": 4.08,
+    "insert_bore_bearing_MPa": 27.0,
+    "insert_on_PETG_MPa": 16.9,
+    "sf_PETG": 2.67,
+    "bush_on_Al_doubler_MPa": 48.0,
+    "sf_Al": 8.4,
+    "bush_on_PETG_alone_MPa": 91.0
+   },
+   {
+    "case": "task upper moment (53 N m)",
+    "F_N": 1104.0,
+    "e_mm": 3.25,
+    "bolt_bending_MPa": 292.0,
+    "bolt_shear_MPa": 56.0,
+    "bolt_vonmises_MPa": 308.0,
+    "sf_bolt_yield": 3.24,
+    "insert_bore_bearing_MPa": 34.0,
+    "insert_on_PETG_MPa": 21.2,
+    "sf_PETG": 2.12,
+    "bush_on_Al_doubler_MPa": 60.0,
+    "sf_Al": 6.7,
+    "bush_on_PETG_alone_MPa": 115.0
+   },
+   {
+    "case": "hand 1805 rpm, loaded bolt",
+    "F_N": 1047.0,
+    "e_mm": 3.25,
+    "bolt_bending_MPa": 277.0,
+    "bolt_shear_MPa": 53.0,
+    "bolt_vonmises_MPa": 292.0,
+    "sf_bolt_yield": 3.42,
+    "insert_bore_bearing_MPa": 32.0,
+    "insert_on_PETG_MPa": 20.1,
+    "sf_PETG": 2.23,
+    "bush_on_Al_doubler_MPa": 57.0,
+    "sf_Al": 7.0,
+    "bush_on_PETG_alone_MPa": 109.0
+   },
+   {
+    "case": "2060 rpm, loaded bolt",
+    "F_N": 1369.0,
+    "e_mm": 3.25,
+    "bolt_bending_MPa": 363.0,
+    "bolt_shear_MPa": 70.0,
+    "bolt_vonmises_MPa": 382.0,
+    "sf_bolt_yield": 2.62,
+    "insert_bore_bearing_MPa": 42.0,
+    "insert_on_PETG_MPa": 26.3,
+    "sf_PETG": 1.71,
+    "bush_on_Al_doubler_MPa": 74.0,
+    "sf_Al": 5.4,
+    "bush_on_PETG_alone_MPa": 143.0
+   }
+  ],
+  "skin_as_path": {
+   "k_N_per_mm": 50.0,
+   "deflection_mm": 24.5
+  },
+  "doubler": {
+   "bond_MPa": 1.87,
+   "screw_shear_MPa": 165.0
+  },
+  "strap": {
+   "tension_MPa": 68.0,
+   "lap_shear_MPa": 5.1
+  },
+  "notes": "hand numbers; wall flexibility is in no simulation"
+ }
+}

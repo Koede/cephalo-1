@@ -1,0 +1,4729 @@
+{
+ "version": 3,
+ "controller_set": "cmdnom",
+ "controller": "flight2/controller.py",
+ "controller_constants": {
+  "GAINS": {
+   "kp_pos": 0.4,
+   "v_pos_max": 0.4,
+   "kv": 0.4,
+   "kiv": 0.2,
+   "tilt_max": 0.10471975511965978,
+   "iv_max": 0.05235987755982989,
+   "kth": 0.8,
+   "kith": 0.5,
+   "tilt_int_fast": 1.06,
+   "kq": 0.12,
+   "int_th_max": 0.23,
+   "kz": 1.8,
+   "kvz": 2.6,
+   "kiz": 1.2,
+   "az_max": 3.0,
+   "iz_max": 2.943,
+   "vz_max": 1.0,
+   "kpsi": 1.0,
+   "r_max": 1.0,
+   "kr": 0.05,
+   "kir": 0.1,
+   "nz_max": 0.5,
+   "int_r_max": 0.14
+  },
+  "KGYRO": 1.0,
+  "KGYRO_CMD": 1,
+  "HZ0": -0.1163,
+  "I_A_MAST": 0.027752,
+  "I_B_MAST": 0.02421,
+  "TRIM_RATE": 0.0,
+  "TRIM_MAX": 0.003,
+  "OM_A0": 182.648,
+  "OM_B0": 214.191,
+  "OM_MAX": 245.0,
+  "MIX": [
+   [
+    1.7693,
+    -11.0334
+   ],
+   [
+    2.0749,
+    18.7356
+   ]
+  ],
+  "M_TOTAL": 5.26,
+  "CG_MAX": 0.0045,
+  "provenance": "[sim] read from flight2/controller.py at the time this file was made; the tuning items are the integral gains GAINS kith, kiv, int_th_max (not settled, see gain_candidates)"
+ },
+ "gain_candidates": {
+  "note": "integral gain candidates run through the whole campaign with the delivered cross-feed (KGYRO_CMD 1), one seed each (cephalo0-physics.md A5.1). The delivered controller keeps 0.5 / 0.2; the written tally prefers 0.35 / 0.14. Not settled: tune in the tethered hover.",
+  "0.25 / 0.1, clamp 0.06 (set refcmd)": {
+   "kith": 0.25,
+   "kiv": 0.1,
+   "int_th_max": 0.06,
+   "checks_passed": 9,
+   "of": 11
+  },
+  "0.35 / 0.14, clamp 0.23 (set midcmd)": {
+   "kith": 0.35,
+   "kiv": 0.14,
+   "int_th_max": 0.23,
+   "checks_passed": 10,
+   "of": 11
+  },
+  "0.5 / 0.2, clamp 0.23 (set cmdnom, delivered)": {
+   "kith": 0.5,
+   "kiv": 0.2,
+   "int_th_max": 0.23,
+   "checks_passed": 9,
+   "of": 11
+  }
+ },
+ "provenance_note": "[sim] = measured in the MuJoCo plant of physics/; constants of the plant [CAD]/[datasheet]/[assumed] as in physics/cephalo0-physics.md section 2",
+ "mass_kg": 5.261450992190003,
+ "inertia": {
+  "I_transverse_kgm2": 0.05061371935072734,
+  "I_body_yaw_kgm2": 0.009950492544330856,
+  "I_rotor_A_mast_kgm2": 0.027752165240422004,
+  "I_rotor_B_mast_kgm2": 0.02421041652846579,
+  "provenance": "[CAD] masses and inertias of the assembled model + 0.25 kg margin lumped at the CG"
+ },
+ "loop_rates_Hz": {
+  "controller_tick": 500,
+  "imu_gyro_accel_sample_to_controller": 500,
+  "imu_internal": 2000,
+  "optical_flow": 50,
+  "range_tof": 30,
+  "baro": 50,
+  "esc_cmd_frame": 500,
+  "esc_telemetry": 500,
+  "stage_servo_goal_update": 500,
+  "stage_servo_internal_position_loop": 1000,
+  "esc_watchdog_ms": 20,
+  "note": "[assumed] from flight/params.py; the plant runs at these rates and the S4 results use them.  Controller at 250 Hz or lower was NOT tested."
+ },
+ "rotor_envelope": {
+  "hover_rpm": {
+   "A": 1744.1605811942627,
+   "B": 2045.3694710407901,
+   "provenance": "[sim] identified.json, plan polar, CAD blade frames (16.0 deg incidence, rev 6), 5.26 kg, free air.  Stage 5 (18 deg assumed): 1625 / 1878 rpm; body2 mass loop 1658 / 1900 rpm"
+  },
+  "hover_speed_on_stand": {
+   "rpm_A": 1744.1615195759591,
+   "rpm_B": 2045.3703241685719,
+   "torque_A_Nm": 2.8995727539062535,
+   "torque_B_Nm": -2.853437770327973,
+   "iq_A": 36.81470252310215,
+   "iq_B": -36.22894529591946,
+   "bus_A_A": 21.15276671896282,
+   "bus_B_A": 23.807131620512926,
+   "winding_C": [
+    30.69838483591458,
+    30.336091704465357
+   ],
+   "provenance": "[sim] S3 spool_hover, 1 s mean, stand welded"
+  },
+  "limit_case_3p6_Nm": {
+   "rpm_A": 1946.11327001691,
+   "rpm_B": 2300.466670923336,
+   "torque_A_Nm": 3.600000000000002,
+   "torque_B_Nm": -3.600000000000002,
+   "reached_2060_rpm": false,
+   "provenance": "[sim] S3, command 2060 rpm both rotors with the ESC torque limit 3.6 N m; rotor A saturates first"
+  },
+  "flight_hover_last_8s": {
+   "x_rms": 0.0799992498137068,
+   "y_rms": 0.1095644205899123,
+   "x_std": 0.057517305883111186,
+   "y_std": 0.10939414105981356,
+   "x_mean": 0.05560251338477868,
+   "y_mean": 0.006106075743782778,
+   "xy_max": 0.18931985347480668,
+   "xy_end": 0.12005181976180536,
+   "tilt_max_deg": 1.4062401194557796,
+   "tilt_rms_deg": 0.6155149381711377,
+   "z_mean": 1.0133271415384941,
+   "z_err_rms": 0.013760701742937887,
+   "steer_max_deg": 17.490234375,
+   "steer_frac_max": 0.35269222755019247,
+   "torque_max": 2.984566843070399,
+   "torque_mean_A": 2.820134378210491,
+   "torque_mean_B": 2.8260356264674407,
+   "ibus_max": 25.08920691612501,
+   "ibus_mean": 44.08743418275972,
+   "rpm_A": 1745.7386237883593,
+   "rpm_B": 2048.491961389156,
+   "yaw_end_deg": 0.11559041780900661,
+   "yaw_rate_rms": 0.0,
+   "pin_max_N": {
+    "a0_j2": 1516.210274613875,
+    "a0_j3": 1378.0860049477956,
+    "a1_j1": 1499.2462190828712,
+    "a1_j2": 1289.319486034205,
+    "a1_j3": 1051.4222524964423
+   }
+  },
+  "esc_limits": {
+   "torque_limit_cmd_Nm": 3.6,
+   "torque_peak_Nm": 3.9,
+   "current_limit_A": 50.0,
+   "Kt": 0.0788,
+   "Ke": 0.0525,
+   "R_ohm": 0.0425,
+   "provenance": "[assumed] RO80-class motor and ESC of flight/params.py"
+  },
+  "margin_note": "rev 6: both rotors at hover 2.74 N m = 76 % of the 3.6 N m limit in free air (2.9 N m on the stand with ground effect); speed margin to the limit 14.6 % (A 1998 rpm, B 2343 rpm), thrust margin 31 %.  +0.25 kg of payload: 80 %.  Worst-case aero combination: 103 %, no hover.  See torque_headroom.json"
+ },
+ "bus_current_by_phase": [
+  {
+   "phase": "stowed to deployed swing (A arms, selectors, B bolts), rotors stopped",
+   "duration_s": 7.540000000007067,
+   "esc_pack_A_mean": 0.006756756756756759,
+   "esc_pack_A_peak": 0.006756756756756757,
+   "servo12_A_mean": 2.6650246229980232,
+   "servo12_A_peak": 3.2291591474191113,
+   "servo6_A_mean": 0.4,
+   "bus_total_A_mean": 1.2973083887378483,
+   "bus_total_A_peak": 1.551423039377978
+  },
+  {
+   "phase": "200 rpm, cord payout, bolts in",
+   "duration_s": 2.2699999999947096,
+   "esc_pack_A_mean": 0.6225521745039623,
+   "esc_pack_A_peak": 3.7407715761250904,
+   "servo12_A_mean": 3.4458284726913813,
+   "servo12_A_peak": 4.361079288731891,
+   "servo6_A_mean": 0.4,
+   "bus_total_A_mean": 2.2648172522928727,
+   "bus_total_A_peak": 5.3977701502881805
+  },
+  {
+   "phase": "spool 200 rpm to hover speed",
+   "duration_s": 6.499999999984851,
+   "esc_pack_A_mean": 30.143740582799822,
+   "esc_pack_A_peak": 56.958071149826566,
+   "servo12_A_mean": 2.1332309505645215,
+   "servo12_A_peak": 2.8175064451693026,
+   "servo6_A_mean": 0.39999999999999997,
+   "bus_total_A_mean": 31.19474551548654,
+   "bus_total_A_peak": 57.98942000818152
+  },
+  {
+   "phase": "hover speed on the stand (1744 / 2045 rpm)",
+   "duration_s": 1.9899999999953621,
+   "esc_pack_A_mean": 45.372016342497425,
+   "esc_pack_A_peak": 52.1688816881678,
+   "servo12_A_mean": 2.2171102277097177,
+   "servo12_A_peak": 2.2171102538220775,
+   "servo6_A_mean": 0.4,
+   "bus_total_A_mean": 46.460804733357655,
+   "bus_total_A_peak": 53.257670068651514
+  },
+  {
+   "phase": "maximum speed on the stand at the 3.6 N m torque limit (A 1946 / B 2300 rpm)",
+   "duration_s": 10.089999999976484,
+   "esc_pack_A_mean": 64.00208518158827,
+   "esc_pack_A_peak": 64.09430185302703,
+   "servo12_A_mean": 2.2171112974209923,
+   "servo12_A_peak": 2.2171113367090736,
+   "servo6_A_mean": 0.4000000000000001,
+   "bus_total_A_mean": 65.09087405430043,
+   "bus_total_A_peak": 65.18309071386322
+  },
+  {
+   "phase": "spool on the floor (mode 0)",
+   "duration_s": 6.479999999984898,
+   "esc_pack_A_mean": 17.43937224134227,
+   "esc_pack_A_peak": 40.40828379746081,
+   "servo12_A_mean": 3.1428585689905044,
+   "servo12_A_peak": 4.5696193567065695,
+   "servo6_A_mean": 0.39999999999999997,
+   "bus_total_A_mean": 18.945164389536192,
+   "bus_total_A_peak": 41.72597516568989
+  },
+  {
+   "phase": "lift (mode 1)",
+   "duration_s": 0.489999999998858,
+   "esc_pack_A_mean": 32.280275997533515,
+   "esc_pack_A_peak": 38.65995404936311,
+   "servo12_A_mean": 2.7092858650368004,
+   "servo12_A_peak": 3.359726995155987,
+   "servo6_A_mean": 0.3999999999999999,
+   "bus_total_A_mean": 33.59076512592847,
+   "bus_total_A_peak": 40.26343467781175
+  },
+  {
+   "phase": "climb to 1 m",
+   "duration_s": 11.479999999973248,
+   "esc_pack_A_mean": 43.820690439311875,
+   "esc_pack_A_peak": 48.272896644768444,
+   "servo12_A_mean": 3.096731930128709,
+   "servo12_A_peak": 4.193144812628419,
+   "servo6_A_mean": 0.39999999999999997,
+   "bus_total_A_mean": 45.305704822252736,
+   "bus_total_A_peak": 49.648702768752145
+  },
+  {
+   "phase": "hover at 1 m",
+   "duration_s": 9.999999999976694,
+   "esc_pack_A_mean": 44.09156332810809,
+   "esc_pack_A_peak": 47.38747347402179,
+   "servo12_A_mean": 3.2620801923267897,
+   "servo12_A_peak": 4.76720365147376,
+   "servo6_A_mean": 0.4000000000000001,
+   "bus_total_A_mean": 45.65105891023726,
+   "bus_total_A_peak": 49.13474433324501
+  },
+  {
+   "phase": "return: spin down with ESC brake (regen: pack_I is negative)",
+   "duration_s": 1.3999999999967372,
+   "esc_pack_A_mean": 1.4884092525637431,
+   "esc_pack_A_peak": 64.09430144643976,
+   "servo12_A_mean": 2.2171081022609544,
+   "servo12_A_peak": 2.217111260944804,
+   "servo6_A_mean": 0.39999999999999997,
+   "bus_total_A_mean": 2.5771966860146245,
+   "bus_total_A_peak": 65.1830903026852
+  },
+  {
+   "phase": "return: park, bolts, cord reel-in, arms back",
+   "duration_s": 25.159999999941366,
+   "esc_pack_A_mean": 0.10244206850348035,
+   "esc_pack_A_peak": 8.133290513850804,
+   "servo12_A_mean": 2.7912636271731595,
+   "servo12_A_peak": 4.654326445470506,
+   "servo6_A_mean": 0.3999999999999999,
+   "bus_total_A_mean": 1.4498581167796782,
+   "bus_total_A_peak": 9.222076817878389
+  }
+ ],
+ "bus_note": "ESC pack current from the plant ESC model plus the 12 V and 6 V servo rails through 90 % converters [assumed] referred to the 29.6 V pack.  Peak servo currents are the stall currents of the servos driving the arm and the stage.",
+ "sensor_requirements": {
+  "imu": {
+   "rate_Hz": 2000,
+   "gyro_noise_rad_s": 0.004,
+   "gyro_bias_rad_s": [
+    0.006,
+    -0.008,
+    0.004
+   ],
+   "gyro_bias_walk": "2e-6 rad/s per sample",
+   "accel_noise_m_s2": 0.15,
+   "accel_bias_m_s2": 0.03,
+   "rotor_vibration": "0.25 m/s2 at the rotor frequencies, 0.002 rad/s per m/s2 in the gyro",
+   "provenance": "[assumed] ICM-42688 class, as flight/sim.py"
+  },
+  "calibration": "1 s at rest in ball mode, rotors stopped, before the deployment (controller.calibrate).  The yaw rate bias must be known to 5e-4 rad/s or better (the 1 s mean gives 1.8e-4 rad/s from the plant noise): the heading drifts at the residual bias and there is no compass.",
+  "optical_flow": {
+   "rate_Hz": 50,
+   "delay_s": 0.04,
+   "scale_error": "3 % [assumed]",
+   "valid_above_belly_m": 0.1,
+   "note": "the position loop integrates this: the S4 hold position error is 0.043 / 0.019 m rms over 12 s (controller estimate against truth); the estimate was not checked over longer times, and the flow scale error is not swept"
+  },
+  "range": {
+   "rate_Hz": 30,
+   "delay_s": 0.03,
+   "noise_m": "see plant.py",
+   "valid": true,
+   "note": "belly height, tilt corrected"
+  },
+  "esc_telemetry": {
+   "rate_Hz": 500,
+   "fields": "angle_raw 14 bit, speed, iq, vbus, ibus, temperature, fault bits",
+   "note": "speed loop and the park sequence use angle_raw; the 14 bit encoder gives 0.022 deg per count"
+  },
+  "lock_sense": "bolt-in-jaw switch per bolt, read every tick before spool and before every speed step (S7 F2)",
+  "servo_status": "position, load, current, temperature of every servo, read at 50 Hz or more during the deployment (S7 F1: a dead winch shows as a supply current below 0.05 A with the goal more than 5 deg away)",
+  "sweeps_stage6": "gyro and accel noise x2, flow delay x2 (80 ms), range dropout (10 % of samples plus 0.3 s every 2 s) and all three together were run for hold and tap: see simulation_envelope.sensor_sweeps.  Not swept: flow scale error, flow dropout, IMU bias."
+ },
+ "steering_actuator": {
+  "servo": "STS3215 x2 (stage X and Y)",
+  "stall_Nm": 2.94,
+  "no_load_deg_s": 270.0,
+  "slide": {
+   "arm_m": 0.04,
+   "slide_mm_per_deg_near_zero": 0.698,
+   "stroke_mm": 30.7,
+   "cg_per_mm_slide": [
+    0.13217,
+    0.11515
+   ]
+  },
+  "cg_limit_m": 0.0045,
+  "cg_authority_Nm": 0.23220269999999998,
+  "in_hover": {
+   "steerx": {
+    "rms_deg": 7.582891937039098,
+    "peak_deg": 17.490234375,
+    "slew_peak_deg_s": 144.36474609408697,
+    "slew_rms_deg_s": 50.349292959087975
+   },
+   "steery": {
+    "rms_deg": 5.436375738069748,
+    "peak_deg": 17.138671875,
+    "slew_peak_deg_s": 158.2031250003687,
+    "slew_rms_deg_s": 56.02359006514941
+   }
+  },
+  "provenance": "[datasheet] [CAD] [sim]"
+ },
+ "simulation_envelope": {
+  "hold": {
+   "x_rms": 0.03962675991870539,
+   "y_rms": 0.03730106737024476,
+   "x_std": 0.03268441450280131,
+   "y_std": 0.03673615593225784,
+   "x_mean": 0.022405560699607304,
+   "y_mean": -0.006467184416759323,
+   "xy_max": 0.0912420429766794,
+   "xy_end": 0.027702776247348876,
+   "tilt_max_deg": 0.9737622431888189,
+   "tilt_rms_deg": 0.5160830795156289,
+   "z_mean": 1.0157894687650442,
+   "z_err_rms": 0.01613580888689534,
+   "steer_max_deg": 14.326171875,
+   "steer_frac_max": 0.2888886084958863,
+   "torque_max": 2.993899658333953,
+   "torque_mean_A": 2.819766862020274,
+   "torque_mean_B": 2.8262295056949975,
+   "ibus_max": 25.169200562452716,
+   "ibus_mean": 44.08895422596672,
+   "rpm_A": 1745.8139978357217,
+   "rpm_B": 2048.703075536196,
+   "yaw_end_deg": 0.18499743419999215,
+   "yaw_rate_rms": 0.0,
+   "pin_max_N": {
+    "a0_j2": 1517.2957300648204,
+    "a0_j3": 1379.7358418963743,
+    "a1_j1": 1501.7887854040791,
+    "a1_j2": 1291.5000941283845,
+    "a1_j3": 1053.1951780130362
+   }
+  },
+  "tap": {
+   "x_rms": 0.1134826434322202,
+   "y_rms": 0.21614487546365654,
+   "x_std": 0.11289471580438805,
+   "y_std": 0.2157539745127755,
+   "x_mean": -0.01153661578674122,
+   "y_mean": -0.012993447238520238,
+   "xy_max": 0.41190890155770193,
+   "xy_end": 0.20124975554992486,
+   "tilt_max_deg": 4.879542213972892,
+   "tilt_rms_deg": 2.3110936731876772,
+   "z_mean": 1.014511122952168,
+   "z_err_rms": 0.015404528738954605,
+   "steer_max_deg": 28.65234375,
+   "steer_frac_max": 0.5777772169917726,
+   "torque_max": 2.988469908075428,
+   "torque_mean_A": 2.8210377284818042,
+   "torque_mean_B": 2.8274069108344237,
+   "ibus_max": 25.11356040122912,
+   "ibus_mean": 44.10366717907642,
+   "rpm_A": 1745.131423290644,
+   "rpm_B": 2048.6883596403513,
+   "yaw_end_deg": 1.0131753869407665,
+   "yaw_rate_rms": 0.0,
+   "pin_max_N": {
+    "a0_j2": 1529.4714197486078,
+    "a0_j3": 1379.8909109250033,
+    "a1_j1": 1503.202680134654,
+    "a1_j2": 1292.7180177314744,
+    "a1_j3": 1054.192248328359
+   }
+  },
+  "yaw_step": {
+   "x_rms": 0.03770561146689392,
+   "y_rms": 0.09524200420009807,
+   "x_std": 0.03662785363443295,
+   "y_std": 0.06209929496990729,
+   "x_mean": 0.008950613064305626,
+   "y_mean": 0.07221299694855451,
+   "xy_max": 0.17029986629700972,
+   "xy_end": 0.06501189778494783,
+   "tilt_max_deg": 1.5867514528183575,
+   "tilt_rms_deg": 0.7545848494117183,
+   "z_mean": 1.0164290489702523,
+   "z_err_rms": 0.016744800227815788,
+   "steer_max_deg": 18.10546875,
+   "steer_frac_max": 0.365098486810752,
+   "torque_max": 3.0028180060618297,
+   "torque_mean_A": 2.8208738822188004,
+   "torque_mean_B": 2.8267502316145094,
+   "ibus_max": 25.259626778405753,
+   "ibus_mean": 44.097000953929836,
+   "rpm_A": 1743.8410730287949,
+   "rpm_B": 2050.0782944734133,
+   "yaw_end_deg": 89.88861170907221,
+   "yaw_rate_rms": 0.0,
+   "pin_max_N": {
+    "a0_j2": 1514.771449441259,
+    "a0_j3": 1377.0210162918634,
+    "a1_j1": 1498.8961286718556,
+    "a1_j2": 1289.0206930523855,
+    "a1_j3": 1051.179649674904
+   }
+  },
+  "draught_1ms": {
+   "1.0": {
+    "x_rms": 0.1902499948308943,
+    "y_rms": 0.21950516262434588,
+    "x_std": 0.18817302012329348,
+    "y_std": 0.21701332309082655,
+    "x_mean": 0.028035246223885833,
+    "y_mean": 0.03298081290412737,
+    "xy_max": 0.4225612213502844,
+    "xy_end": 0.24446787855449395,
+    "tilt_max_deg": 2.103827256490396,
+    "tilt_rms_deg": 1.0103245952131412,
+    "z_mean": 1.0175086162210163,
+    "z_err_rms": 0.017953587358363648,
+    "steer_max_deg": 15.64453125,
+    "steer_frac_max": 0.3154734497685139,
+    "torque_max": 2.9837404460165837,
+    "torque_mean_A": 2.8099189871281007,
+    "torque_mean_B": 2.8162562951305077,
+    "ibus_max": 24.99502493853748,
+    "ibus_mean": 43.82758233420736,
+    "rpm_A": 1741.4610589919375,
+    "rpm_B": 2044.4618449546283,
+    "yaw_end_deg": -0.08140151771242997,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1511.0212729708728,
+     "a0_j3": 1371.2658748096567,
+     "a1_j1": 1493.2002366340312,
+     "a1_j2": 1284.1135832761693,
+     "a1_j3": 1047.1715845770582
+    },
+    "checks": [
+     {
+      "label": "H3 draught 1.0 m/s from 3 s: tilt below 20 deg, excursion below 1.5 m",
+      "ok": true,
+      "detail": "tilt max 2.1 deg, excursion 0.42 m (end 0.24), stage max 32 %, z err rms 0.02 m, z end 1.02 m"
+     }
+    ]
+   }
+  },
+  "draught_edge": null,
+  "cg_error_1_2mm": {
+   "0.001": {
+    "x_rms": 0.37197762887553476,
+    "y_rms": 0.2793654521346695,
+    "x_std": 0.34384729123732033,
+    "y_std": 0.21894356930861128,
+    "x_mean": -0.1419027719694808,
+    "y_mean": 0.1735187866048332,
+    "xy_max": 0.6874874041930558,
+    "xy_end": 0.3473685499199928,
+    "tilt_max_deg": 1.796390586199196,
+    "tilt_rms_deg": 0.9005337818866666,
+    "z_mean": 1.0160348936959058,
+    "z_err_rms": 0.016373633559665347,
+    "steer_max_deg": 20.302734375,
+    "steer_frac_max": 0.4094065555984646,
+    "torque_max": 3.001211353551505,
+    "torque_mean_A": 2.819484825851752,
+    "torque_mean_B": 2.8259457712103497,
+    "ibus_max": 25.24616357129376,
+    "ibus_mean": 44.07588703633864,
+    "rpm_A": 1745.3704814962887,
+    "rpm_B": 2048.3413539658877,
+    "yaw_end_deg": 0.3383026915913372,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1514.5793393842725,
+     "a0_j3": 1376.2312307467992,
+     "a1_j1": 1498.1939425659045,
+     "a1_j2": 1288.4124701251537,
+     "a1_j3": 1050.6798049978374
+    },
+    "trim_end_mm": [
+     0.0,
+     0.0
+    ],
+    "ith_end": [
+     -0.01313247176561224,
+     0.03880822363200715
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 1 mm (x 0.8, y -0.6 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 1.8 deg, stage max 41 %, xy rms 0.37/0.28 m, xy max 0.69 m"
+     }
+    ]
+   },
+   "0.002": {
+    "x_rms": 0.635166004238676,
+    "y_rms": 0.49527021152935957,
+    "x_std": 0.558406517533015,
+    "y_std": 0.39531478099133216,
+    "x_mean": -0.30268467770466423,
+    "y_mean": 0.2983601956664321,
+    "xy_max": 1.3201545039959857,
+    "xy_end": 0.6185687556257313,
+    "tilt_max_deg": 5.17038416148109,
+    "tilt_rms_deg": 2.1821637695101637,
+    "z_mean": 1.0114442807210082,
+    "z_err_rms": 0.013063504531445471,
+    "steer_max_deg": 37.529296875,
+    "steer_frac_max": 0.7567818148941315,
+    "torque_max": 3.0099321748334322,
+    "torque_mean_A": 2.8190630851149647,
+    "torque_mean_B": 2.82546746219413,
+    "ibus_max": 25.182885023201564,
+    "ibus_mean": 44.063250935966465,
+    "rpm_A": 1744.7030437111816,
+    "rpm_B": 2048.468783992754,
+    "yaw_end_deg": 2.495634969749796,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1521.5773377511357,
+     "a0_j3": 1382.2066591554521,
+     "a1_j1": 1506.035977711255,
+     "a1_j2": 1295.1571934856076,
+     "a1_j3": 1056.1805070266341
+    },
+    "trim_end_mm": [
+     0.0,
+     0.0
+    ],
+    "ith_end": [
+     -0.05689043289162026,
+     0.06942200488657002
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 2 mm (x 1.6, y -1.2 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 5.2 deg, stage max 76 %, xy rms 0.64/0.50 m, xy max 1.32 m"
+     }
+    ]
+   }
+  },
+  "cg_error_3mm": {
+   "0.003": {
+    "x_rms": 15.281529822488903,
+    "y_rms": 3.1878632366220545,
+    "x_std": 6.216704857579977,
+    "y_std": 1.269754017242389,
+    "x_mean": 13.959861547642916,
+    "y_mean": -2.9240719469779224,
+    "xy_max": 26.208739976606505,
+    "xy_end": 26.208739976606505,
+    "tilt_max_deg": 16.088214429588547,
+    "tilt_rms_deg": 13.698068078786163,
+    "z_mean": 0.9019924897063011,
+    "z_err_rms": 0.11517079621261064,
+    "steer_max_deg": 44.208984375,
+    "steer_frac_max": 0.891478344008778,
+    "torque_max": 3.2760865052433705,
+    "torque_mean_A": 2.812070162343886,
+    "torque_mean_B": 2.8159168172554168,
+    "ibus_max": 28.042530752264835,
+    "ibus_mean": 43.77887972971508,
+    "rpm_A": 1731.9244494404857,
+    "rpm_B": 2040.4398133137245,
+    "yaw_end_deg": 18.949990416702505,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1606.4069524395977,
+     "a0_j3": 1451.0039553223285,
+     "a1_j1": 1582.951523605805,
+     "a1_j2": 1361.296373613706,
+     "a1_j3": 1110.1247878591566
+    },
+    "trim_end_mm": [
+     0.0,
+     0.0
+    ],
+    "ith_end": [
+     -0.0063116618883679405,
+     0.03926685700650397
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+      "ok": false,
+      "detail": "tilt max 16.1 deg, stage max 89 %, xy rms 15.28/3.19 m, xy max 26.21 m"
+     }
+    ]
+   }
+  },
+  "landing_flat": {
+   "touchdown": {
+    "t": 49.51999999991127,
+    "vz": 0.0020410413438772144,
+    "tilt": 4.941997950421252,
+    "slide": null,
+    "x": [
+     -0.0336276160909297,
+     -0.15822981565474342
+    ]
+   },
+   "slide_m": 0.016482519310266418,
+   "blade_force_peak_N": 0.0,
+   "tilt_end_deg": 1.6315511327912295,
+   "z_end": -1.8694005535224711e-07,
+   "mu": 0.6,
+   "seed": 1,
+   "checks": [
+    {
+     "label": "L1 landing on mu 0.6: touch-down speed below 0.5 m/s, tilt below 10 deg, blade strike below 20 N, slide below 0.3 m",
+     "ok": true,
+     "detail": "touch-down 0.0020410413438772144 m/s, tilt 4.941997950421252, blade force peak 0.0 N, slide 0.016482519310266418, end tilt 1.6 deg"
+    }
+   ]
+  },
+  "landing_cup_flat": {
+   "kind": "land_cup",
+   "rows": [
+    {
+     "seed": 1,
+     "touched": true,
+     "vz": 0.002432266528239365,
+     "tilt_deg": 4.284843690002521,
+     "slide_m": 0.0147451502345482,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.5966058996121784
+    },
+    {
+     "seed": 2,
+     "touched": true,
+     "vz": 0.0070117279218799705,
+     "tilt_deg": 3.1270936212449203,
+     "slide_m": 0.005956046946518174,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 0.49905949183066306
+    },
+    {
+     "seed": 3,
+     "touched": true,
+     "vz": 0.020111529960161058,
+     "tilt_deg": 3.80677795095746,
+     "slide_m": 0.006393896380140108,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.4526333142900774
+    },
+    {
+     "seed": 4,
+     "touched": true,
+     "vz": 0.10425296235239398,
+     "tilt_deg": 0.9551275740126622,
+     "slide_m": 0.01208118002636188,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.288288810233179
+    },
+    {
+     "seed": 5,
+     "touched": true,
+     "vz": 0.03062469299180933,
+     "tilt_deg": 6.562677738124193,
+     "slide_m": 0.061345789024646734,
+     "blade_force_N": 108.29413215965775,
+     "end_tilt_deg": 26.510934654708624
+    }
+   ],
+   "spread": {
+    "vz": {
+     "mean": 0.03288663595089674,
+     "std": 0.03703633822480701,
+     "min": 0.002432266528239365,
+     "max": 0.10425296235239398,
+     "n": 5
+    },
+    "tilt_deg": {
+     "mean": 3.7473041148683515,
+     "std": 1.8110618687524047,
+     "min": 0.9551275740126622,
+     "max": 6.562677738124193,
+     "n": 5
+    },
+    "slide_m": {
+     "mean": 0.02010441252244302,
+     "std": 0.020890665806103492,
+     "min": 0.005956046946518174,
+     "max": 0.061345789024646734,
+     "n": 5
+    },
+    "blade_force_N": {
+     "mean": 21.65882643193155,
+     "std": 43.3176528638631,
+     "min": 0.0,
+     "max": 108.29413215965775,
+     "n": 5
+    },
+    "end_tilt_deg": {
+     "mean": 6.269504434134944,
+     "std": 10.127825723199052,
+     "min": 0.49905949183066306,
+     "max": 26.510934654708624,
+     "n": 5
+    }
+   }
+  },
+  "seeds_takeoff_cup": {
+   "kind": "takeoff",
+   "rows": [
+    {
+     "seed": 1,
+     "lifted": true,
+     "t_lift": 8.519999999980143,
+     "tilt_lift_deg": 1.9273853205227667,
+     "drift3_m": 1.0800074891446507,
+     "blade_zmin_mm": 96.0656815488648,
+     "reach_s": 13.091999999969488,
+     "hold8_x_rms": 0.0799992498137068,
+     "hold8_y_rms": 0.1095644205899123,
+     "hold8_tilt_deg": 1.4062401194557796,
+     "stage_frac": 0.35269222755019247
+    },
+    {
+     "seed": 2,
+     "lifted": true,
+     "t_lift": 8.779999999979538,
+     "tilt_lift_deg": 74.01885207133539,
+     "drift3_m": 2.8541636281813894,
+     "blade_zmin_mm": 7.222248384900849,
+     "reach_s": 25.991999999939427,
+     "hold8_x_rms": 14.905431932176272,
+     "hold8_y_rms": 32.44408696249327,
+     "hold8_tilt_deg": 74.01885207133539,
+     "stage_frac": 0.9694605450751522
+    },
+    {
+     "seed": 3,
+     "lifted": true,
+     "t_lift": 8.299999999980656,
+     "tilt_lift_deg": 1.8182296660910728,
+     "drift3_m": 0.7690974614075996,
+     "blade_zmin_mm": 92.43910754957781,
+     "reach_s": 13.001999999969698,
+     "hold8_x_rms": 0.08977086907798533,
+     "hold8_y_rms": 0.06556804901856958,
+     "hold8_tilt_deg": 0.9027520229737208,
+     "stage_frac": 0.24812518521119067
+    },
+    {
+     "seed": 4,
+     "lifted": true,
+     "t_lift": 8.19999999998089,
+     "tilt_lift_deg": 5.10361670894524,
+     "drift3_m": 2.0730779394874945,
+     "blade_zmin_mm": 100.365005412304,
+     "reach_s": 12.881999999969977,
+     "hold8_x_rms": 0.23302913790175378,
+     "hold8_y_rms": 0.24139271685914662,
+     "hold8_tilt_deg": 1.2453658458174923,
+     "stage_frac": 0.3083841587624799
+    },
+    {
+     "seed": 5,
+     "lifted": true,
+     "t_lift": 8.19999999998089,
+     "tilt_lift_deg": 3.2756968988486705,
+     "drift3_m": 0.7551128517495366,
+     "blade_zmin_mm": 105.90741471929974,
+     "reach_s": 12.851999999970047,
+     "hold8_x_rms": 0.05953763226425602,
+     "hold8_y_rms": 0.07766867921682928,
+     "hold8_tilt_deg": 1.1176166025082805,
+     "stage_frac": 0.358009195804718
+    }
+   ],
+   "spread": {
+    "t_lift": {
+     "mean": 8.399999999980423,
+     "std": 0.22306949589705907,
+     "min": 8.19999999998089,
+     "max": 8.779999999979538,
+     "n": 5
+    },
+    "tilt_lift_deg": {
+     "mean": 17.228756133148625,
+     "std": 28.419845669736038,
+     "min": 1.8182296660910728,
+     "max": 74.01885207133539,
+     "n": 5
+    },
+    "drift3_m": {
+     "mean": 1.5062918739941342,
+     "std": 0.827943067118619,
+     "min": 0.7551128517495366,
+     "max": 2.8541636281813894,
+     "n": 5
+    },
+    "blade_zmin_mm": {
+     "mean": 80.39989152298945,
+     "std": 36.86344169265461,
+     "min": 7.222248384900849,
+     "max": 105.90741471929974,
+     "n": 5
+    },
+    "reach_s": {
+     "mean": 15.563999999963727,
+     "std": 5.214707661976198,
+     "min": 12.851999999970047,
+     "max": 25.991999999939427,
+     "n": 5
+    },
+    "hold8_x_rms": {
+     "mean": 3.073553764246795,
+     "std": 5.916257995960531,
+     "min": 0.05953763226425602,
+     "max": 14.905431932176272,
+     "n": 5
+    },
+    "hold8_y_rms": {
+     "mean": 6.587656165635546,
+     "std": 12.928366613346338,
+     "min": 0.06556804901856958,
+     "max": 32.44408696249327,
+     "n": 5
+    },
+    "hold8_tilt_deg": {
+     "mean": 15.738165332418129,
+     "std": 29.14080883316135,
+     "min": 0.9027520229737208,
+     "max": 74.01885207133539,
+     "n": 5
+    },
+    "stage_frac": {
+     "mean": 0.4473342624807467,
+     "std": 0.26402398568244945,
+     "min": 0.24812518521119067,
+     "max": 0.9694605450751522,
+     "n": 5
+    }
+   }
+  },
+  "seeds_landing_flat": {
+   "kind": "land_bare",
+   "rows": [
+    {
+     "seed": 1,
+     "touched": true,
+     "vz": 0.0020410413438772144,
+     "tilt_deg": 4.941997950421252,
+     "slide_m": 0.016482519310266418,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.6315511327912295
+    },
+    {
+     "seed": 2,
+     "touched": true,
+     "vz": 0.012641430525964462,
+     "tilt_deg": 2.3100382801567942,
+     "slide_m": 0.007793951317470597,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 0.9240790333983302
+    },
+    {
+     "seed": 3,
+     "touched": true,
+     "vz": 0.00566928163251984,
+     "tilt_deg": 4.452060261925962,
+     "slide_m": 0.013211775247351577,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.2681570984506603
+    },
+    {
+     "seed": 4,
+     "touched": true,
+     "vz": 0.028081723285343647,
+     "tilt_deg": 7.081863671755481,
+     "slide_m": 0.01681057403132923,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.2282717904333424
+    },
+    {
+     "seed": 5,
+     "touched": true,
+     "vz": 0.06689709030625564,
+     "tilt_deg": 3.846730668813798,
+     "slide_m": 0.01040700284526764,
+     "blade_force_N": 0.0,
+     "end_tilt_deg": 1.2035082773913397
+    }
+   ],
+   "spread": {
+    "vz": {
+     "mean": 0.02306611341879216,
+     "std": 0.023663001933880004,
+     "min": 0.0020410413438772144,
+     "max": 0.06689709030625564,
+     "n": 5
+    },
+    "tilt_deg": {
+     "mean": 4.526538166614658,
+     "std": 1.5545322259898398,
+     "min": 2.3100382801567942,
+     "max": 7.081863671755481,
+     "n": 5
+    },
+    "slide_m": {
+     "mean": 0.012941164550337092,
+     "std": 0.0034785782448765205,
+     "min": 0.007793951317470597,
+     "max": 0.01681057403132923,
+     "n": 5
+    },
+    "blade_force_N": {
+     "mean": 0.0,
+     "std": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "end_tilt_deg": {
+     "mean": 1.2511134664929804,
+     "std": 0.22572674628981051,
+     "min": 0.9240790333983302,
+     "max": 1.6315511327912295,
+     "n": 5
+    }
+   }
+  },
+  "takeoff_cup": {
+   "t_lift_s": 8.519999999980143,
+   "z_end": 1.0138201198119259,
+   "lifted": true,
+   "seed": 1,
+   "mu": 0.6,
+   "incidence": null,
+   "tilt_max_lift_deg": 1.9273853205227667,
+   "blade_zmin_after_lift_mm": 96.0656815488648,
+   "drift_3s_m": 1.0800074891446507,
+   "z_reach_s": 13.091999999969488,
+   "hover_last8": {
+    "x_rms": 0.0799992498137068,
+    "y_rms": 0.1095644205899123,
+    "x_std": 0.057517305883111186,
+    "y_std": 0.10939414105981356,
+    "x_mean": 0.05560251338477868,
+    "y_mean": 0.006106075743782778,
+    "xy_max": 0.18931985347480668,
+    "xy_end": 0.12005181976180536,
+    "tilt_max_deg": 1.4062401194557796,
+    "tilt_rms_deg": 0.6155149381711377,
+    "z_mean": 1.0133271415384941,
+    "z_err_rms": 0.013760701742937887,
+    "steer_max_deg": 17.490234375,
+    "steer_frac_max": 0.35269222755019247,
+    "torque_max": 2.984566843070399,
+    "torque_mean_A": 2.820134378210491,
+    "torque_mean_B": 2.8260356264674407,
+    "ibus_max": 25.08920691612501,
+    "ibus_mean": 44.08743418275972,
+    "rpm_A": 1745.7386237883593,
+    "rpm_B": 2048.491961389156,
+    "yaw_end_deg": 0.11559041780900661,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1516.210274613875,
+     "a0_j3": 1378.0860049477956,
+     "a1_j1": 1499.2462190828712,
+     "a1_j2": 1289.319486034205,
+     "a1_j3": 1051.4222524964423
+    }
+   },
+   "rotor_A_rpm_mode": 1759.900808964316,
+   "torque_peak_Nm": 3.5986160102885623,
+   "checks": [
+    {
+     "label": "H0 take-off: lifts and reaches 0.9 m within 25 s of the first command",
+     "ok": true,
+     "detail": "lift at 8.519999999980143, 0.9 m at 13.091999999969488 s, z end 1.01 m"
+    },
+    {
+     "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+     "ok": false,
+     "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0800074891446507"
+    },
+    {
+     "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+     "ok": true,
+     "detail": "rms 0.080/0.110 m, tilt 1.4 deg, stage 35 %, torque 2.98 N m, bus 25.1 A"
+    }
+   ],
+   "events": []
+  },
+  "esc_loss_1s": {
+   "rows": {
+    "A": [
+     {
+      "seed": 1,
+      "z_min_m": -0.0005019332123480102,
+      "tilt_max_deg": 21.8811950039266,
+      "xy_max_m": 5.697343718454607,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": -2.264861610185431,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 2,
+      "z_min_m": -0.0010847213406165734,
+      "tilt_max_deg": 84.6117467420805,
+      "xy_max_m": 32.806476771418254,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": -53.57401413628465,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 3,
+      "z_min_m": -0.0005072571134389081,
+      "tilt_max_deg": 127.39498726480379,
+      "xy_max_m": 13.575432404981226,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": -108.56107690667959,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 4,
+      "z_min_m": 0.00010039122084082308,
+      "tilt_max_deg": 83.5008347582239,
+      "xy_max_m": 26.126368483006676,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": 15.975252035166227,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 5,
+      "z_min_m": -0.05464669043303069,
+      "tilt_max_deg": 151.64275096196997,
+      "xy_max_m": 10.856502587300916,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": -132.32134584532304,
+      "other_torque_peak_Nm": 3.5999999999999996
+     }
+    ],
+    "B": [
+     {
+      "seed": 1,
+      "z_min_m": -0.0069512199856126,
+      "tilt_max_deg": 22.063811164873627,
+      "xy_max_m": 4.6450049638529105,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": 19.693614079604384,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 2,
+      "z_min_m": 0.0005231554332738864,
+      "tilt_max_deg": 28.37938344896503,
+      "xy_max_m": 9.304174665200666,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": 28.615558534502625,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 3,
+      "z_min_m": -3.2708523422242397e-06,
+      "tilt_max_deg": 34.56449173100992,
+      "xy_max_m": 10.960532028854855,
+      "t_detect_s": 0.08999999999279851,
+      "t_recover_s": null,
+      "yaw_change_deg": 35.37681666952423,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 4,
+      "z_min_m": 0.0007726220612912227,
+      "tilt_max_deg": 90.60830096605913,
+      "xy_max_m": 42.752166703591065,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": -94.29133463168863,
+      "other_torque_peak_Nm": 3.5999999999999996
+     },
+     {
+      "seed": 5,
+      "z_min_m": 6.652746163210432e-05,
+      "tilt_max_deg": 84.08895547473145,
+      "xy_max_m": 36.030173679152256,
+      "t_detect_s": 0.0999999999927752,
+      "t_recover_s": null,
+      "yaw_change_deg": 125.55632273815301,
+      "other_torque_peak_Nm": 3.5999999999999996
+     }
+    ]
+   },
+   "spread": {
+    "A": {
+     "z_min_m": {
+      "mean": -0.011328042175718672,
+      "std": 0.021662566898324798,
+      "min": -0.05464669043303069,
+      "max": 0.00010039122084082308
+     },
+     "tilt_max_deg": {
+      "mean": 93.80630294620094,
+      "std": 44.35587475004289,
+      "min": 21.8811950039266,
+      "max": 151.64275096196997
+     },
+     "xy_max_m": {
+      "mean": 17.812424793032335,
+      "std": 10.070306868043145,
+      "min": 5.697343718454607,
+      "max": 32.806476771418254
+     },
+     "t_detect_s": {
+      "mean": 0.0999999999927752,
+      "std": 0.0,
+      "min": 0.0999999999927752,
+      "max": 0.0999999999927752
+     },
+     "yaw_change_deg": {
+      "mean": -56.1492092926613,
+      "std": 57.725714774050886,
+      "min": -132.32134584532304,
+      "max": 15.975252035166227
+     },
+     "other_torque_peak_Nm": {
+      "mean": 3.6,
+      "std": 4.440892098500626e-16,
+      "min": 3.5999999999999996,
+      "max": 3.5999999999999996
+     }
+    },
+    "B": {
+     "z_min_m": {
+      "mean": -0.0011184371763515223,
+      "std": 0.0029305297732573326,
+      "min": -0.0069512199856126,
+      "max": 0.0007726220612912227
+     },
+     "tilt_max_deg": {
+      "mean": 51.94098855712783,
+      "std": 29.25197576921786,
+      "min": 22.063811164873627,
+      "max": 90.60830096605913
+     },
+     "xy_max_m": {
+      "mean": 20.738410408130353,
+      "std": 15.516377422527485,
+      "min": 4.6450049638529105,
+      "max": 42.752166703591065
+     },
+     "t_detect_s": {
+      "mean": 0.09799999999277986,
+      "std": 0.003999999999990678,
+      "min": 0.08999999999279851,
+      "max": 0.0999999999927752
+     },
+     "yaw_change_deg": {
+      "mean": 22.990195478019125,
+      "std": 69.95814221231397,
+      "min": -94.29133463168863,
+      "max": 125.55632273815301
+     },
+     "other_torque_peak_Nm": {
+      "mean": 3.6,
+      "std": 4.440892098500626e-16,
+      "min": 3.5999999999999996,
+      "max": 3.5999999999999996
+     }
+    }
+   },
+   "wall_s": 484.190523147583
+  },
+  "bms_cut": {
+   "rows": [
+    {
+     "seed": 1,
+     "fall_time_s": 0.9399999999978093,
+     "impact_speed_m_s": -2.7248853010378133,
+     "tilt_at_impact_deg": 3.840279227486181,
+     "pin_peak_after_impact_N": 5265.011463249999,
+     "bolt_contact_peak_after_impact_N": 4777.496708110689,
+     "blade_strike_peak_N": 900.2665798605758,
+     "worst_joint_not_tail_deg": 1.2435304421889128,
+     "tilt_end_deg": 3.712846401329216
+    },
+    {
+     "seed": 2,
+     "fall_time_s": 1.6199999999962245,
+     "impact_speed_m_s": -0.5931711146172707,
+     "tilt_at_impact_deg": 9.721396888719855,
+     "pin_peak_after_impact_N": 339.22046106910585,
+     "bolt_contact_peak_after_impact_N": 249.43038011363905,
+     "blade_strike_peak_N": 68.06956701767277,
+     "worst_joint_not_tail_deg": 1.2167813917905193,
+     "tilt_end_deg": 5.1548209612275695
+    },
+    {
+     "seed": 3,
+     "fall_time_s": 0.9599999999977626,
+     "impact_speed_m_s": -2.7132111621354684,
+     "tilt_at_impact_deg": 3.201713890074605,
+     "pin_peak_after_impact_N": 6483.825739802319,
+     "bolt_contact_peak_after_impact_N": 5463.639895702285,
+     "blade_strike_peak_N": 593.2344474503132,
+     "worst_joint_not_tail_deg": 10.049092516021087,
+     "tilt_end_deg": 35.48326516375156
+    },
+    {
+     "seed": 4,
+     "fall_time_s": 0.9399999999978093,
+     "impact_speed_m_s": -2.7221627123246805,
+     "tilt_at_impact_deg": 2.5608540624381115,
+     "pin_peak_after_impact_N": 1008.4345603019838,
+     "bolt_contact_peak_after_impact_N": 719.4812777729643,
+     "blade_strike_peak_N": 84.18622943378212,
+     "worst_joint_not_tail_deg": 1.1636990536363214,
+     "tilt_end_deg": 6.312933404653021
+    },
+    {
+     "seed": 5,
+     "fall_time_s": 0.9399999999978093,
+     "impact_speed_m_s": -2.690875462947878,
+     "tilt_at_impact_deg": 4.786907378462026,
+     "pin_peak_after_impact_N": 980.6778898853465,
+     "bolt_contact_peak_after_impact_N": 665.0164525170039,
+     "blade_strike_peak_N": 0.0,
+     "worst_joint_not_tail_deg": 0.9558313080666636,
+     "tilt_end_deg": 2.468170353517275
+    }
+   ],
+   "spread": {
+    "fall_time_s": {
+     "mean": 1.079999999997483,
+     "std": 0.27011108825751656,
+     "min": 0.9399999999978093,
+     "max": 1.6199999999962245,
+     "n": 5
+    },
+    "impact_speed_m_s": {
+     "mean": -2.288861150612622,
+     "std": 0.8479292943296467,
+     "min": -2.7248853010378133,
+     "max": -0.5931711146172707,
+     "n": 5
+    },
+    "tilt_at_impact_deg": {
+     "mean": 4.822230289436155,
+     "std": 2.5576240851334275,
+     "min": 2.5608540624381115,
+     "max": 9.721396888719855,
+     "n": 5
+    },
+    "pin_peak_after_impact_N": {
+     "mean": 2815.4340228617507,
+     "std": 2538.5325743101603,
+     "min": 339.22046106910585,
+     "max": 6483.825739802319,
+     "n": 5
+    },
+    "bolt_contact_peak_after_impact_N": {
+     "mean": 2375.012942843316,
+     "std": 2258.075243133388,
+     "min": 249.43038011363905,
+     "max": 5463.639895702285,
+     "n": 5
+    },
+    "blade_strike_peak_N": {
+     "mean": 329.15136475246874,
+     "std": 355.6472148193274,
+     "min": 0.0,
+     "max": 900.2665798605758,
+     "n": 5
+    },
+    "worst_joint_not_tail_deg": {
+     "mean": 2.925786942340701,
+     "std": 3.563084285521941,
+     "min": 0.9558313080666636,
+     "max": 10.049092516021087,
+     "n": 5
+    },
+    "tilt_end_deg": {
+     "mean": 10.626407256895728,
+     "std": 12.49609420052373,
+     "min": 2.468170353517275,
+     "max": 35.48326516375156,
+     "n": 5
+    }
+   },
+   "wall_s": 101.11292910575867
+  },
+  "esc_loss_policies": {
+   "a_A": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 5.362252333520036,
+    "yaw_rate_at_impact": 4.5750076336153525,
+    "tilt_peak_deg": 9.876636071867544,
+    "tilt_at_impact_deg": 4.609248974658219,
+    "fall_time_s": 1.1499999999973198,
+    "impact_speed_m_s": 0.5247887672343543,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 999.4569284788734,
+    "rpm_B_at_impact": 1279.5527071877116,
+    "blade_strike_peak_N": 81.88957599571627,
+    "pin_peak_after_impact_N": 542.6388509259416,
+    "bolt_contact_after_impact_N": 404.6567644105518,
+    "drift_m": 0.05152218416117695,
+    "end_tilt_deg": 7.728289654612203,
+    "z_end": 0.0008544158928637247,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 5.4 rad/s, tilt peak 9.9 deg, fall 1.1499999999973198 s, impact 0.5247887672343543 m/s at tilt 4.609248974658219, blade strike 82 N, pin after impact 543 N, drift 0.05 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy a applied: cut both"
+    ]
+   },
+   "b_A": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 125.14117369153642,
+    "yaw_rate_at_impact": -100.44606375881831,
+    "tilt_peak_deg": 51.15996400192552,
+    "tilt_at_impact_deg": 2.864628959355168,
+    "fall_time_s": 0.8399999999980423,
+    "impact_speed_m_s": 3.2140788060266003,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 2085.192262624844,
+    "rpm_B_at_impact": 0.6044442847613082,
+    "blade_strike_peak_N": 320.7793246536949,
+    "pin_peak_after_impact_N": 1859.404985954452,
+    "bolt_contact_after_impact_N": 1788.1314967832782,
+    "drift_m": 0.02435522284083513,
+    "end_tilt_deg": 26.264392301290545,
+    "z_end": 1.4417125938026576e-05,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 125.1 rad/s, tilt peak 51.2 deg, fall 0.8399999999980423 s, impact 3.2140788060266003 m/s at tilt 2.864628959355168, blade strike 321 N, pin after impact 1859 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "c1_A": {
+    "policy": "c1",
+    "desc": "healthy fixed 1.0 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 127.10688000736273,
+    "yaw_rate_at_impact": 89.28096092799595,
+    "tilt_peak_deg": 18.90209316047963,
+    "tilt_at_impact_deg": 0.6337436931674117,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.566693470822104,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 261.70720989870824,
+    "rpm_B_at_impact": 2353.2230894569702,
+    "blade_strike_peak_N": 161.00043832180106,
+    "pin_peak_after_impact_N": 2068.2289216414165,
+    "bolt_contact_after_impact_N": 1220.0951910972722,
+    "drift_m": 0.02593735121356303,
+    "end_tilt_deg": 9.524845482369479,
+    "z_end": 0.007100389163810145,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol c1 (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol c1 (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 127.1 rad/s, tilt peak 18.9 deg, fall 0.9899999999976927 s, impact 2.566693470822104 m/s at tilt 0.6337436931674117, blade strike 161 N, pin after impact 2068 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy c1 applied: healthy fixed 1.0 N m"
+    ]
+   },
+   "c2_A": {
+    "policy": "c2",
+    "desc": "healthy fixed 2.0 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 145.648165863953,
+    "yaw_rate_at_impact": 132.29132691463644,
+    "tilt_peak_deg": 112.4737932251029,
+    "tilt_at_impact_deg": 16.019834348544634,
+    "fall_time_s": 1.3199999999969236,
+    "impact_speed_m_s": 0.6936405750992135,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 263.2265372527897,
+    "rpm_B_at_impact": 2830.9803333768336,
+    "blade_strike_peak_N": 2125.3396089904318,
+    "pin_peak_after_impact_N": 5978.710463949017,
+    "bolt_contact_after_impact_N": 6087.704141827648,
+    "drift_m": 0.06526825001880267,
+    "end_tilt_deg": 97.10687514529366,
+    "z_end": -0.06725139499491434,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol c2 (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol c2 (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 145.6 rad/s, tilt peak 112.5 deg, fall 1.3199999999969236 s, impact 0.6936405750992135 m/s at tilt 16.019834348544634, blade strike 2125 N, pin after impact 5979 N, drift 0.07 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy c2 applied: healthy fixed 2.0 N m"
+    ]
+   },
+   "d_A": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 121.2739796723732,
+    "yaw_rate_at_impact": 75.08712376828981,
+    "tilt_peak_deg": 12.030235398572126,
+    "tilt_at_impact_deg": 0.3644630214053473,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.6024001708230338,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 379.4254201155975,
+    "rpm_B_at_impact": 2195.4052969763316,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 2194.2326031482,
+    "bolt_contact_after_impact_N": 1205.414162380614,
+    "drift_m": 0.02694394335276067,
+    "end_tilt_deg": 12.030235398572126,
+    "z_end": 0.0035440801035825087,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 121.3 rad/s, tilt peak 12.0 deg, fall 0.9899999999976927 s, impact 2.6024001708230338 m/s at tilt 0.3644630214053473, blade strike 0 N, pin after impact 2194 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1791 rpm (0.096 s after the fault)"
+    ]
+   },
+   "a_B": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 6.951114070474041,
+    "yaw_rate_at_impact": -5.7492610553932355,
+    "tilt_peak_deg": 10.15597665079884,
+    "tilt_at_impact_deg": 0.5456109589936415,
+    "fall_time_s": 0.949999999997786,
+    "impact_speed_m_s": 2.763166793118717,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 1169.1218948306396,
+    "rpm_B_at_impact": 1218.2612666431799,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 755.7127094974982,
+    "bolt_contact_after_impact_N": 537.1984181327826,
+    "drift_m": 0.018978279365652533,
+    "end_tilt_deg": 9.968333276822564,
+    "z_end": 0.0001598126777440645,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol a (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 7.0 rad/s, tilt peak 10.2 deg, fall 0.949999999997786 s, impact 2.763166793118717 m/s at tilt 0.5456109589936415, blade strike 0 N, pin after impact 756 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1902 rpm, command 2118 rpm (0.092 s after the fault)",
+     "t= 45.638s  policy a applied: cut both"
+    ]
+   },
+   "b_B": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 112.90002635300822,
+    "yaw_rate_at_impact": 88.90641562697795,
+    "tilt_peak_deg": 16.652589073991592,
+    "tilt_at_impact_deg": 10.536600345935287,
+    "fall_time_s": 1.0899999999974597,
+    "impact_speed_m_s": 0.8764239370684391,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 0.9427603672047934,
+    "rpm_B_at_impact": 2037.7020218151256,
+    "blade_strike_peak_N": 281.7932203181621,
+    "pin_peak_after_impact_N": 950.2711938594741,
+    "bolt_contact_after_impact_N": 591.6559312114966,
+    "drift_m": 0.10523305563444534,
+    "end_tilt_deg": 8.042532288245528,
+    "z_end": 0.0018681885015325028,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol b (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 112.9 rad/s, tilt peak 16.7 deg, fall 1.0899999999974597 s, impact 0.8764239370684391 m/s at tilt 10.536600345935287, blade strike 282 N, pin after impact 950 N, drift 0.11 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1902 rpm, command 2118 rpm (0.092 s after the fault)",
+     "t= 45.638s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "d_B": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 191.53050873019689,
+    "yaw_rate_at_impact": -80.44155167687083,
+    "tilt_peak_deg": 91.0801991839082,
+    "tilt_at_impact_deg": 2.9921129445356676,
+    "fall_time_s": 1.23999999999711,
+    "impact_speed_m_s": 0.5640092866098609,
+    "z_start": 1.0140570675605198,
+    "rpm_A_at_impact": 1944.3252792585288,
+    "rpm_B_at_impact": 430.6009073367179,
+    "blade_strike_peak_N": 2073.782167716634,
+    "pin_peak_after_impact_N": 6793.023511700369,
+    "bolt_contact_after_impact_N": 6262.540340323709,
+    "drift_m": 0.04966569396723754,
+    "end_tilt_deg": 14.009877387383025,
+    "z_end": 0.041369820155107234,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol d (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 191.5 rad/s, tilt peak 91.1 deg, fall 1.23999999999711 s, impact 0.5640092866098609 m/s at tilt 2.9921129445356676, blade strike 2074 N, pin after impact 6793 N, drift 0.05 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1902 rpm, command 2118 rpm (0.092 s after the fault)"
+    ]
+   },
+   "a_A_s2": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 5.311941605418761,
+    "yaw_rate_at_impact": 4.489546238251682,
+    "tilt_peak_deg": 9.89448109831548,
+    "tilt_at_impact_deg": 6.5277578366160975,
+    "fall_time_s": 1.1499999999973198,
+    "impact_speed_m_s": 0.5273686117904087,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 1015.7178760838345,
+    "rpm_B_at_impact": 1263.3695868968623,
+    "blade_strike_peak_N": 79.79668776439387,
+    "pin_peak_after_impact_N": 566.161730158849,
+    "bolt_contact_after_impact_N": 397.4637312922796,
+    "drift_m": 0.00575944975116544,
+    "end_tilt_deg": 9.89448109831548,
+    "z_end": 0.0004132971785748285,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 5.3 rad/s, tilt peak 9.9 deg, fall 1.1499999999973198 s, impact 0.5273686117904087 m/s at tilt 6.5277578366160975, blade strike 80 N, pin after impact 566 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1611 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy a applied: cut both"
+    ]
+   },
+   "a_A_s3": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 5.406917337200101,
+    "yaw_rate_at_impact": 4.439619127370484,
+    "tilt_peak_deg": 11.588810873831552,
+    "tilt_at_impact_deg": 9.858663669248227,
+    "fall_time_s": 1.1599999999972965,
+    "impact_speed_m_s": 0.5712272008101704,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 985.9782830659999,
+    "rpm_B_at_impact": 1265.009071127587,
+    "blade_strike_peak_N": 76.24766559466563,
+    "pin_peak_after_impact_N": 538.0898680742573,
+    "bolt_contact_after_impact_N": 398.7441313628444,
+    "drift_m": 0.11683934771833016,
+    "end_tilt_deg": 11.588810873831552,
+    "z_end": 0.0005427832408254341,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 5.4 rad/s, tilt peak 11.6 deg, fall 1.1599999999972965 s, impact 0.5712272008101704 m/s at tilt 9.858663669248227, blade strike 76 N, pin after impact 538 N, drift 0.12 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1608 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy a applied: cut both"
+    ]
+   },
+   "a_A_s4": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 5.385344335998457,
+    "yaw_rate_at_impact": 4.5999065742008955,
+    "tilt_peak_deg": 7.814836981163464,
+    "tilt_at_impact_deg": 2.739679513146252,
+    "fall_time_s": 1.1399999999973431,
+    "impact_speed_m_s": 0.4923478188133927,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 999.9073454079788,
+    "rpm_B_at_impact": 1272.1904554635582,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 549.9682511349124,
+    "bolt_contact_after_impact_N": 405.4268122974871,
+    "drift_m": 0.03064241585495678,
+    "end_tilt_deg": 7.679390066668356,
+    "z_end": 0.00031580234092376536,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 5.4 rad/s, tilt peak 7.8 deg, fall 1.1399999999973431 s, impact 0.4923478188133927 m/s at tilt 2.739679513146252, blade strike 0 N, pin after impact 550 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1793 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy a applied: cut both"
+    ]
+   },
+   "a_A_s5": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 5.991553795295403,
+    "yaw_rate_at_impact": 4.908498404991177,
+    "tilt_peak_deg": 11.414284051552508,
+    "tilt_at_impact_deg": 9.840187931190243,
+    "fall_time_s": 1.1999999999972033,
+    "impact_speed_m_s": 0.6925598658068617,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 939.3081746354289,
+    "rpm_B_at_impact": 1220.0899773749877,
+    "blade_strike_peak_N": 107.60667330716755,
+    "pin_peak_after_impact_N": 557.1574331657723,
+    "bolt_contact_after_impact_N": 390.9065395244721,
+    "drift_m": 0.15436856120122744,
+    "end_tilt_deg": 10.174540113130499,
+    "z_end": 0.0013725891177652771,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 6.0 rad/s, tilt peak 11.4 deg, fall 1.1999999999972033 s, impact 0.6925598658068617 m/s at tilt 9.840187931190243, blade strike 108 N, pin after impact 557 N, drift 0.15 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.636s  detected: rotor A 1613 rpm, command 1793 rpm (0.094 s after the fault)",
+     "t= 45.640s  policy a applied: cut both"
+    ]
+   },
+   "b_A_s2": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 125.00555964670549,
+    "yaw_rate_at_impact": -87.51841597592265,
+    "tilt_peak_deg": 62.1021910103385,
+    "tilt_at_impact_deg": 14.327843377012158,
+    "fall_time_s": 1.1299999999973664,
+    "impact_speed_m_s": -0.6954378323081633,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 1683.108046283154,
+    "rpm_B_at_impact": 5.7645116779163805,
+    "blade_strike_peak_N": 807.4478702273348,
+    "pin_peak_after_impact_N": 3571.904048903449,
+    "bolt_contact_after_impact_N": 3798.2522259890065,
+    "drift_m": 0.13615973249585892,
+    "end_tilt_deg": 39.14675535518727,
+    "z_end": -3.1197813188388324e-07,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 125.0 rad/s, tilt peak 62.1 deg, fall 1.1299999999973664 s, impact -0.6954378323081633 m/s at tilt 14.327843377012158, blade strike 807 N, pin after impact 3572 N, drift 0.14 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1611 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_A_s3": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 124.33992393049915,
+    "yaw_rate_at_impact": -97.1904711418229,
+    "tilt_peak_deg": 76.49192841128247,
+    "tilt_at_impact_deg": 3.726899973711272,
+    "fall_time_s": 0.8399999999980423,
+    "impact_speed_m_s": 3.319441856593354,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 2058.8049415596365,
+    "rpm_B_at_impact": 0.3784408804314795,
+    "blade_strike_peak_N": 1048.35791190345,
+    "pin_peak_after_impact_N": 3334.7541545330755,
+    "bolt_contact_after_impact_N": 3175.404684354536,
+    "drift_m": 0.028737674796667837,
+    "end_tilt_deg": 48.73367848869633,
+    "z_end": -5.836855368479554e-08,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 124.3 rad/s, tilt peak 76.5 deg, fall 0.8399999999980423 s, impact 3.319441856593354 m/s at tilt 3.726899973711272, blade strike 1048 N, pin after impact 3335 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1608 rpm, command 1791 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_A_s4": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 125.59192442967738,
+    "yaw_rate_at_impact": -106.23285103685313,
+    "tilt_peak_deg": 79.19793177449002,
+    "tilt_at_impact_deg": 2.5916462768851765,
+    "fall_time_s": 0.8599999999979957,
+    "impact_speed_m_s": 3.1452419760469286,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 2110.3884537065715,
+    "rpm_B_at_impact": 19.52611202696894,
+    "blade_strike_peak_N": 511.90675461596425,
+    "pin_peak_after_impact_N": 1712.2728778550077,
+    "bolt_contact_after_impact_N": 1608.8850894177904,
+    "drift_m": 0.020643988112184937,
+    "end_tilt_deg": 47.210277652380256,
+    "z_end": 1.1322987097106552e-06,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 125.6 rad/s, tilt peak 79.2 deg, fall 0.8599999999979957 s, impact 3.1452419760469286 m/s at tilt 2.5916462768851765, blade strike 512 N, pin after impact 1712 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1793 rpm (0.096 s after the fault)",
+     "t= 45.642s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_A_s5": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 125.65404551131684,
+    "yaw_rate_at_impact": -95.92296595911972,
+    "tilt_peak_deg": 96.38437047014752,
+    "tilt_at_impact_deg": 3.6112183240874667,
+    "fall_time_s": 0.8399999999980423,
+    "impact_speed_m_s": 3.3276496549272014,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 2011.1423289319873,
+    "rpm_B_at_impact": 4.295309463087588,
+    "blade_strike_peak_N": 1092.8839976879767,
+    "pin_peak_after_impact_N": 6954.423987116638,
+    "bolt_contact_after_impact_N": 6787.079937570728,
+    "drift_m": 0.01069766051876173,
+    "end_tilt_deg": 48.43731615416515,
+    "z_end": -9.090527783306435e-08,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 125.7 rad/s, tilt peak 96.4 deg, fall 0.8399999999980423 s, impact 3.3276496549272014 m/s at tilt 3.6112183240874667, blade strike 1093 N, pin after impact 6954 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.636s  detected: rotor A 1613 rpm, command 1793 rpm (0.094 s after the fault)",
+     "t= 45.640s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "d_A_s2": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 122.65449625663736,
+    "yaw_rate_at_impact": 74.43523662391415,
+    "tilt_peak_deg": 20.927898119008642,
+    "tilt_at_impact_deg": 0.5097475748794692,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.593735115012762,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 420.6085574797559,
+    "rpm_B_at_impact": 2224.345875857938,
+    "blade_strike_peak_N": 100.89361454484745,
+    "pin_peak_after_impact_N": 2542.1714324704967,
+    "bolt_contact_after_impact_N": 1348.2829470011045,
+    "drift_m": 0.03749799075118816,
+    "end_tilt_deg": 14.579214175241583,
+    "z_end": 0.014296587860853999,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 122.7 rad/s, tilt peak 20.9 deg, fall 0.9899999999976927 s, impact 2.593735115012762 m/s at tilt 0.5097475748794692, blade strike 101 N, pin after impact 2542 N, drift 0.04 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1611 rpm, command 1791 rpm (0.096 s after the fault)"
+    ]
+   },
+   "d_A_s3": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 120.61942380600237,
+    "yaw_rate_at_impact": 74.92796583828411,
+    "tilt_peak_deg": 15.650217327389068,
+    "tilt_at_impact_deg": 0.490600131448579,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.6070168545237884,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 362.3681217731304,
+    "rpm_B_at_impact": 2171.3886280014967,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 1717.8274636637739,
+    "bolt_contact_after_impact_N": 949.6693909358153,
+    "drift_m": 0.024186789019032796,
+    "end_tilt_deg": 13.667438021620317,
+    "z_end": 0.0007923748920340423,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 120.6 rad/s, tilt peak 15.7 deg, fall 0.9899999999976927 s, impact 2.6070168545237884 m/s at tilt 0.490600131448579, blade strike 0 N, pin after impact 1718 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1608 rpm, command 1791 rpm (0.096 s after the fault)"
+    ]
+   },
+   "d_A_s4": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09599999999977626,
+    "yaw_rate_peak_rad_s": 118.05522664425506,
+    "yaw_rate_at_impact": 75.35998409530146,
+    "tilt_peak_deg": 12.474431661613483,
+    "tilt_at_impact_deg": 0.585626122210737,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.5907712058932604,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 399.9267593582741,
+    "rpm_B_at_impact": 2189.2260270484517,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 2134.5617024947474,
+    "bolt_contact_after_impact_N": 1160.4261360524288,
+    "drift_m": 0.020825346298632592,
+    "end_tilt_deg": 3.7494203760022407,
+    "z_end": 0.0028155775140197015,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09599999999977626"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 118.1 rad/s, tilt peak 12.5 deg, fall 0.9899999999976927 s, impact 2.5907712058932604 m/s at tilt 0.585626122210737, blade strike 0 N, pin after impact 2135 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.638s  detected: rotor A 1610 rpm, command 1793 rpm (0.096 s after the fault)"
+    ]
+   },
+   "d_A_s5": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 179.78301605649176,
+    "yaw_rate_at_impact": 74.47872799794946,
+    "tilt_peak_deg": 94.73126047442837,
+    "tilt_at_impact_deg": 0.8162498887385243,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 2.5922649784921163,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 429.1136707308496,
+    "rpm_B_at_impact": 2248.495920239833,
+    "blade_strike_peak_N": 1444.247490507442,
+    "pin_peak_after_impact_N": 4295.500045177928,
+    "bolt_contact_after_impact_N": 4338.616890378332,
+    "drift_m": 0.00925400093255946,
+    "end_tilt_deg": 76.26144062256834,
+    "z_end": 0.20682556793015003,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 179.8 rad/s, tilt peak 94.7 deg, fall 0.9899999999976927 s, impact 2.5922649784921163 m/s at tilt 0.8162498887385243, blade strike 1444 N, pin after impact 4296 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC A loses all torque",
+     "t= 45.636s  detected: rotor A 1613 rpm, command 1793 rpm (0.094 s after the fault)"
+    ]
+   },
+   "a_B_s2": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 6.852371272411044,
+    "yaw_rate_at_impact": -6.425731035116864,
+    "tilt_peak_deg": 10.327893440694481,
+    "tilt_at_impact_deg": 3.5410948015323207,
+    "fall_time_s": 0.949999999997786,
+    "impact_speed_m_s": 2.7610258676009405,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 1149.3259319213882,
+    "rpm_B_at_impact": 1222.9116535975745,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 772.8488801104278,
+    "bolt_contact_after_impact_N": 567.0347619394709,
+    "drift_m": 0.06687043858701035,
+    "end_tilt_deg": 10.153871348432377,
+    "z_end": 0.0016322014973179644,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol a (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 6.9 rad/s, tilt peak 10.3 deg, fall 0.949999999997786 s, impact 2.7610258676009405 m/s at tilt 3.5410948015323207, blade strike 0 N, pin after impact 773 N, drift 0.07 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1903 rpm, command 2119 rpm (0.092 s after the fault)",
+     "t= 45.638s  policy a applied: cut both"
+    ]
+   },
+   "a_B_s3": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 7.723031274187458,
+    "yaw_rate_at_impact": -6.3806787601389745,
+    "tilt_peak_deg": 9.810120474056019,
+    "tilt_at_impact_deg": 2.320207314766961,
+    "fall_time_s": 1.1699999999972732,
+    "impact_speed_m_s": 0.603544700389271,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 1077.0497400376842,
+    "rpm_B_at_impact": 1133.1015790572787,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 537.9825641518231,
+    "bolt_contact_after_impact_N": 388.1456773468484,
+    "drift_m": 0.010918003633966906,
+    "end_tilt_deg": 5.581672296541136,
+    "z_end": -0.00027163094493745654,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol a (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 7.7 rad/s, tilt peak 9.8 deg, fall 1.1699999999972732 s, impact 0.603544700389271 m/s at tilt 2.320207314766961, blade strike 0 N, pin after impact 538 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1902 rpm, command 2118 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy a applied: cut both"
+    ]
+   },
+   "a_B_s4": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 8.200723532643973,
+    "yaw_rate_at_impact": -6.24242215032413,
+    "tilt_peak_deg": 8.148073122354395,
+    "tilt_at_impact_deg": 2.5017381370518335,
+    "fall_time_s": 1.17999999999725,
+    "impact_speed_m_s": 0.6237756858035275,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 1087.1026371621506,
+    "rpm_B_at_impact": 1148.5355666884811,
+    "blade_strike_peak_N": 96.47637014695634,
+    "pin_peak_after_impact_N": 531.4137859164736,
+    "bolt_contact_after_impact_N": 385.1785443594923,
+    "drift_m": 0.034296079960148586,
+    "end_tilt_deg": 6.727361644605079,
+    "z_end": -0.0085412109877471,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol a (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 8.2 rad/s, tilt peak 8.1 deg, fall 1.17999999999725 s, impact 0.6237756858035275 m/s at tilt 2.5017381370518335, blade strike 96 N, pin after impact 531 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1905 rpm, command 2118 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy a applied: cut both"
+    ]
+   },
+   "a_B_s5": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 7.198620686751975,
+    "yaw_rate_at_impact": -6.012240991147512,
+    "tilt_peak_deg": 11.541850924175227,
+    "tilt_at_impact_deg": 0.8672791836063213,
+    "fall_time_s": 0.949999999997786,
+    "impact_speed_m_s": 2.7551775115622887,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 1152.3901968411346,
+    "rpm_B_at_impact": 1234.9375338072587,
+    "blade_strike_peak_N": 125.37684238547227,
+    "pin_peak_after_impact_N": 734.8205776605481,
+    "bolt_contact_after_impact_N": 536.68212984726,
+    "drift_m": 0.025192130267672624,
+    "end_tilt_deg": 10.820871886512837,
+    "z_end": 0.0003862417512733862,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol a (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 7.2 rad/s, tilt peak 11.5 deg, fall 0.949999999997786 s, impact 2.7551775115622887 m/s at tilt 0.8672791836063213, blade strike 125 N, pin after impact 735 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1906 rpm, command 2120 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy a applied: cut both"
+    ]
+   },
+   "b_B_s2": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 112.62240238881964,
+    "yaw_rate_at_impact": 94.48440713765855,
+    "tilt_peak_deg": 13.555171694333769,
+    "tilt_at_impact_deg": 11.008299002361593,
+    "fall_time_s": 1.0199999999976228,
+    "impact_speed_m_s": 0.5515900772998212,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 3.1633015611851176,
+    "rpm_B_at_impact": 2126.113533896163,
+    "blade_strike_peak_N": 203.60737683229078,
+    "pin_peak_after_impact_N": 1144.0226438642273,
+    "bolt_contact_after_impact_N": 759.1815905321766,
+    "drift_m": 0.05676826713925797,
+    "end_tilt_deg": 11.945605972526119,
+    "z_end": 0.0016738203741045177,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol b (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 112.6 rad/s, tilt peak 13.6 deg, fall 1.0199999999976228 s, impact 0.5515900772998212 m/s at tilt 11.008299002361593, blade strike 204 N, pin after impact 1144 N, drift 0.06 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1903 rpm, command 2119 rpm (0.092 s after the fault)",
+     "t= 45.638s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_B_s3": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 111.5168746712186,
+    "yaw_rate_at_impact": 95.38435248166728,
+    "tilt_peak_deg": 25.60376240531013,
+    "tilt_at_impact_deg": 1.712345788590859,
+    "fall_time_s": 0.8299999999980656,
+    "impact_speed_m_s": 3.0882027135252144,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 5.094634036540053,
+    "rpm_B_at_impact": 2212.009361358819,
+    "blade_strike_peak_N": 117.21353156810363,
+    "pin_peak_after_impact_N": 1454.0482044098621,
+    "bolt_contact_after_impact_N": 841.7254441881488,
+    "drift_m": 0.02664690551384447,
+    "end_tilt_deg": 12.949710680604934,
+    "z_end": 0.0003284565132342099,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol b (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 111.5 rad/s, tilt peak 25.6 deg, fall 0.8299999999980656 s, impact 3.0882027135252144 m/s at tilt 1.712345788590859, blade strike 117 N, pin after impact 1454 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1902 rpm, command 2118 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_B_s4": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 112.83193523637406,
+    "yaw_rate_at_impact": 101.00483469075743,
+    "tilt_peak_deg": 12.882706620803349,
+    "tilt_at_impact_deg": 0.7143119958281604,
+    "fall_time_s": 0.8299999999980656,
+    "impact_speed_m_s": 3.036449501591847,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 0.7794742248927996,
+    "rpm_B_at_impact": 2378.0928722781864,
+    "blade_strike_peak_N": 82.82535234065732,
+    "pin_peak_after_impact_N": 1436.3236362028683,
+    "bolt_contact_after_impact_N": 927.7365506672318,
+    "drift_m": 0.017741865235479326,
+    "end_tilt_deg": 8.814532127140678,
+    "z_end": 0.0016653190375140736,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol b (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 112.8 rad/s, tilt peak 12.9 deg, fall 0.8299999999980656 s, impact 3.036449501591847 m/s at tilt 0.7143119958281604, blade strike 83 N, pin after impact 1436 N, drift 0.02 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1905 rpm, command 2118 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "b_B_s5": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 111.99668615226089,
+    "yaw_rate_at_impact": 99.43832612251197,
+    "tilt_peak_deg": 24.14276734671328,
+    "tilt_at_impact_deg": 1.0023482026283004,
+    "fall_time_s": 0.8299999999980656,
+    "impact_speed_m_s": 3.0480997562506777,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 0.11830561753704269,
+    "rpm_B_at_impact": 2360.498247227483,
+    "blade_strike_peak_N": 350.44397394365643,
+    "pin_peak_after_impact_N": 1233.3259714128692,
+    "bolt_contact_after_impact_N": 833.8364969193897,
+    "drift_m": 0.01172950293991698,
+    "end_tilt_deg": 8.946851674528268,
+    "z_end": 0.0014655314356072369,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol b (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 112.0 rad/s, tilt peak 24.1 deg, fall 0.8299999999980656 s, impact 3.0480997562506777 m/s at tilt 1.0023482026283004, blade strike 350 N, pin after impact 1233 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1906 rpm, command 2120 rpm (0.090 s after the fault)",
+     "t= 45.636s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "d_B_s2": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "B",
+    "t_detect_s": 0.09199999999978559,
+    "yaw_rate_peak_rad_s": 167.67581921914876,
+    "yaw_rate_at_impact": -36.71022195939966,
+    "tilt_peak_deg": 53.16282122699754,
+    "tilt_at_impact_deg": 0.8604958185540982,
+    "fall_time_s": 1.1899999999972266,
+    "impact_speed_m_s": 0.48534246278173315,
+    "z_start": 1.01455855453269,
+    "rpm_A_at_impact": 1394.313993033577,
+    "rpm_B_at_impact": 861.0807346963705,
+    "blade_strike_peak_N": 737.3821653702728,
+    "pin_peak_after_impact_N": 5896.97975696625,
+    "bolt_contact_after_impact_N": 4944.411338363743,
+    "drift_m": 0.06675565885091132,
+    "end_tilt_deg": 46.94805735440699,
+    "z_end": 0.05435897051683905,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09199999999978559"
+     },
+     {
+      "label": "F3pol d (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 167.7 rad/s, tilt peak 53.2 deg, fall 1.1899999999972266 s, impact 0.48534246278173315 m/s at tilt 0.8604958185540982, blade strike 737 N, pin after impact 5897 N, drift 0.07 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.634s  detected: rotor B 1903 rpm, command 2119 rpm (0.092 s after the fault)"
+    ]
+   },
+   "d_B_s3": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 188.5119575504862,
+    "yaw_rate_at_impact": -79.68163291067523,
+    "tilt_peak_deg": 74.69155352386133,
+    "tilt_at_impact_deg": 1.8364131774095744,
+    "fall_time_s": 1.20999999999718,
+    "impact_speed_m_s": 0.45128984874412864,
+    "z_start": 1.0172126135142607,
+    "rpm_A_at_impact": 1942.900783927415,
+    "rpm_B_at_impact": 448.2335909502254,
+    "blade_strike_peak_N": 854.694925833112,
+    "pin_peak_after_impact_N": 3496.3143380026277,
+    "bolt_contact_after_impact_N": 3196.4024261248014,
+    "drift_m": 0.07586151053735717,
+    "end_tilt_deg": 61.87129808764265,
+    "z_end": 0.13455824143071418,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol d (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 188.5 rad/s, tilt peak 74.7 deg, fall 1.20999999999718 s, impact 0.45128984874412864 m/s at tilt 1.8364131774095744, blade strike 855 N, pin after impact 3496 N, drift 0.08 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1902 rpm, command 2118 rpm (0.090 s after the fault)"
+    ]
+   },
+   "d_B_s4": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 198.00264291788534,
+    "yaw_rate_at_impact": -54.94079476757651,
+    "tilt_peak_deg": 68.65270177753781,
+    "tilt_at_impact_deg": 5.752605330904937,
+    "fall_time_s": 1.2199999999971567,
+    "impact_speed_m_s": 0.5722360450571717,
+    "z_start": 1.0113091562350423,
+    "rpm_A_at_impact": 1610.9183168384643,
+    "rpm_B_at_impact": 659.6609933525227,
+    "blade_strike_peak_N": 687.3546091401814,
+    "pin_peak_after_impact_N": 4404.725058913756,
+    "bolt_contact_after_impact_N": 3445.788373828001,
+    "drift_m": 0.014722652501270235,
+    "end_tilt_deg": 46.94118006320034,
+    "z_end": 0.11731291380233286,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol d (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 198.0 rad/s, tilt peak 68.7 deg, fall 1.2199999999971567 s, impact 0.5722360450571717 m/s at tilt 5.752605330904937, blade strike 687 N, pin after impact 4405 N, drift 0.01 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1905 rpm, command 2118 rpm (0.090 s after the fault)"
+    ]
+   },
+   "d_B_s5": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "B",
+    "t_detect_s": 0.08999999999979025,
+    "yaw_rate_peak_rad_s": 206.59161384393155,
+    "yaw_rate_at_impact": -80.74292781632062,
+    "tilt_peak_deg": 85.08298537146315,
+    "tilt_at_impact_deg": 9.247144705226281,
+    "fall_time_s": 1.2699999999970402,
+    "impact_speed_m_s": 0.592266861520949,
+    "z_start": 1.0116491135942753,
+    "rpm_A_at_impact": 1932.6681657001102,
+    "rpm_B_at_impact": 413.4149423095503,
+    "blade_strike_peak_N": 1177.9334966322729,
+    "pin_peak_after_impact_N": 8124.152804545829,
+    "bolt_contact_after_impact_N": 7901.950960478936,
+    "drift_m": 0.08298496898485518,
+    "end_tilt_deg": 51.22503150492194,
+    "z_end": 0.12285489160163107,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC B): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.08999999999979025"
+     },
+     {
+      "label": "F3pol d (ESC B) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 206.6 rad/s, tilt peak 85.1 deg, fall 1.2699999999970402 s, impact 0.592266861520949 m/s at tilt 9.247144705226281, blade strike 1178 N, pin after impact 8124 N, drift 0.08 m"
+     }
+    ],
+    "events": [
+     "t= 45.542s  FAULT: ESC B loses all torque",
+     "t= 45.632s  detected: rotor B 1906 rpm, command 2120 rpm (0.090 s after the fault)"
+    ]
+   }
+  },
+  "esc_loss_policies_z0p5": {
+   "a_A_z0.5": {
+    "policy": "a",
+    "desc": "cut both",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 5.536707555881866,
+    "yaw_rate_at_impact": 4.8525688515935474,
+    "tilt_peak_deg": 9.415329387817573,
+    "tilt_at_impact_deg": 1.4359386679991963,
+    "fall_time_s": 0.7299999999982987,
+    "impact_speed_m_s": 1.8062973939025506,
+    "z_start": 0.5241021519489562,
+    "rpm_A_at_impact": 1184.6245786545908,
+    "rpm_B_at_impact": 1514.085152712126,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 870.0051479857658,
+    "bolt_contact_after_impact_N": 644.3675017467815,
+    "drift_m": 0.02637307876118098,
+    "end_tilt_deg": 6.418450707704623,
+    "z_end": 0.0005782011299886869,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol a (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol a (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 5.5 rad/s, tilt peak 9.4 deg, fall 0.7299999999982987 s, impact 1.8062973939025506 m/s at tilt 1.4359386679991963, blade strike 0 N, pin after impact 870 N, drift 0.03 m"
+     }
+    ],
+    "events": [
+     "t= 47.542s  FAULT: ESC A loses all torque",
+     "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)",
+     "t= 47.640s  policy a applied: cut both"
+    ]
+   },
+   "b_A_z0.5": {
+    "policy": "b",
+    "desc": "brake healthy 3.6 N m",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 123.53568053167605,
+    "yaw_rate_at_impact": -95.44663182047516,
+    "tilt_peak_deg": 72.82810223374355,
+    "tilt_at_impact_deg": 11.459742098235205,
+    "fall_time_s": 0.849999999998019,
+    "impact_speed_m_s": 0.5251483729251867,
+    "z_start": 0.5241021519489562,
+    "rpm_A_at_impact": 1984.6987277711144,
+    "rpm_B_at_impact": 2.020751305442791,
+    "blade_strike_peak_N": 1889.6633973030057,
+    "pin_peak_after_impact_N": 5238.168194857568,
+    "bolt_contact_after_impact_N": 4527.2602045690055,
+    "drift_m": 0.07371956602540508,
+    "end_tilt_deg": 60.03005889232843,
+    "z_end": 0.00011416681720685662,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol b (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol b (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 123.5 rad/s, tilt peak 72.8 deg, fall 0.849999999998019 s, impact 0.5251483729251867 m/s at tilt 11.459742098235205, blade strike 1890 N, pin after impact 5238 N, drift 0.07 m"
+     }
+    ],
+    "events": [
+     "t= 47.542s  FAULT: ESC A loses all torque",
+     "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)",
+     "t= 47.640s  policy b applied: brake healthy 3.6 N m"
+    ]
+   },
+   "d_A_z0.5": {
+    "policy": "d",
+    "desc": "do nothing",
+    "failed": "A",
+    "t_detect_s": 0.09399999999978093,
+    "yaw_rate_peak_rad_s": 109.08253120314629,
+    "yaw_rate_at_impact": 76.57767405314384,
+    "tilt_peak_deg": 10.464241689599708,
+    "tilt_at_impact_deg": 1.7128240554453193,
+    "fall_time_s": 0.9899999999976927,
+    "impact_speed_m_s": 0.40388027584996883,
+    "z_start": 0.5241021519489562,
+    "rpm_A_at_impact": 395.36324594574415,
+    "rpm_B_at_impact": 2248.151636851427,
+    "blade_strike_peak_N": 0.0,
+    "pin_peak_after_impact_N": 1214.3661475904566,
+    "bolt_contact_after_impact_N": 725.0875789226579,
+    "drift_m": 0.03957422922796189,
+    "end_tilt_deg": 9.771149054888772,
+    "z_end": 0.0023617446843543777,
+    "hit": true,
+    "checks": [
+     {
+      "label": "F3pol d (ESC A): detected within 0.2 s",
+      "ok": true,
+      "detail": "0.09399999999978093"
+     },
+     {
+      "label": "F3pol d (ESC A) outcome (information)",
+      "ok": true,
+      "detail": "yaw rate peak 109.1 rad/s, tilt peak 10.5 deg, fall 0.9899999999976927 s, impact 0.40388027584996883 m/s at tilt 1.7128240554453193, blade strike 0 N, pin after impact 1214 N, drift 0.04 m"
+     }
+    ],
+    "events": [
+     "t= 47.542s  FAULT: ESC A loses all torque",
+     "t= 47.636s  detected: rotor A 1604 rpm, command 1784 rpm (0.094 s after the fault)"
+    ]
+   }
+  },
+  "integral_gain_study": {
+   "ref": {
+    "n": 11,
+    "n_pass": 9,
+    "fails": [
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+      "ok": false,
+      "detail": "tilt 7.1 deg, blade tip height min 50.51840684719313 mm, drift 2.2004738509714423"
+     },
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+      "ok": false,
+      "detail": "rms 0.787/0.519 m, tilt 1.5 deg, stage 33 %, torque 3.00 N m, bus 25.2 A"
+     }
+    ]
+   },
+   "prop": {
+    "n": 11,
+    "n_pass": 8,
+    "fails": [
+     {
+      "file": "S4_cg_3.json",
+      "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+      "ok": false,
+      "detail": "tilt max 35.5 deg, stage max 94 %, xy rms 10.58/5.35 m, xy max 27.03 m"
+     },
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+      "ok": false,
+      "detail": "tilt 7.1 deg, blade tip height min 50.51840684719313 mm, drift 2.192013031402276"
+     },
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+      "ok": false,
+      "detail": "rms 0.324/0.303 m, tilt 1.9 deg, stage 36 %, torque 2.98 N m, bus 25.0 A"
+     }
+    ]
+   },
+   "cmdnom": {
+    "n": 11,
+    "n_pass": 9,
+    "fails": [
+     {
+      "file": "S4_cg_3.json",
+      "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+      "ok": false,
+      "detail": "tilt max 16.1 deg, stage max 89 %, xy rms 15.28/3.19 m, xy max 26.21 m"
+     },
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+      "ok": false,
+      "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0800074891446507"
+     }
+    ]
+   },
+   "refcmd": {
+    "n": 11,
+    "n_pass": 9,
+    "fails": [
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+      "ok": false,
+      "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0897172219656774"
+     },
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H1 hold (last 8 s of the take-off run): xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+      "ok": false,
+      "detail": "rms 0.178/0.098 m, tilt 1.2 deg, stage 36 %, torque 2.99 N m, bus 25.1 A"
+     }
+    ]
+   },
+   "midcmd": {
+    "n": 11,
+    "n_pass": 10,
+    "fails": [
+     {
+      "file": "S4_takeoff_cup.json",
+      "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+      "ok": false,
+      "detail": "tilt 1.9 deg, blade tip height min 96.0656815488648 mm, drift 1.0865880169800977"
+     }
+    ]
+   }
+  },
+  "ctl_summary": {
+   "ref": {
+    "takeoff": {
+     "lifted": true,
+     "t_lift": 8.19999999998089,
+     "reach_s": 12.921999999969884,
+     "tilt_lift": 7.145831574274178,
+     "drift3": 2.2004738509714423,
+     "hold8_rms": [
+      0.7873947852166845,
+      0.5186961412187485
+     ],
+     "hold8_tilt": 1.4968444512640313,
+     "stage": 0.3296520317805819,
+     "torque": 3.5999999999999996
+    },
+    "hold": {
+     "rms": [
+      0.08329400317281896,
+      0.11156193978804345
+     ],
+     "tilt": 0.9928113923583072,
+     "stage": 0.34383061379264995,
+     "torque": 2.993885382473864,
+     "ibus": 25.17393791343425
+    },
+    "tap": {
+     "tilt": 3.8490299095915734,
+     "excursion": 0.5176750971548363,
+     "t_back": 0.9299999999908408,
+     "stage": 0.5458754074646195
+    },
+    "yaw": {
+     "t_reach": 2.5799999999869954,
+     "tilt": 1.0371015212478882,
+     "excursion": 0.33337081816904507
+    },
+    "draught_1.0": {
+     "tilt": 2.181056605554123,
+     "excursion": 0.7230269089069921,
+     "xy_end": 0.4332587115764002,
+     "stage": 0.34383061379264995
+    },
+    "cg_1mm": {
+     "tilt": 1.6223446129951318,
+     "rms": [
+      0.5317400128270907,
+      0.3516566670316617
+     ],
+     "xy_max": 0.8739609513651476,
+     "xy_end": 0.5799833470121415,
+     "stage": 0.43599139687109223
+    },
+    "cg_2mm": {
+     "tilt": 2.0603232597568213,
+     "rms": [
+      1.1113278158763331,
+      0.4866850275714603
+     ],
+     "xy_max": 2.242405301388366,
+     "xy_end": 1.0637882589833394,
+     "stage": 0.740830910130555
+    },
+    "cg_3mm": {
+     "tilt": 2.143437949802828,
+     "rms": [
+      6.931280865289812,
+      2.387390427649817
+     ],
+     "xy_max": 8.49628771415131,
+     "xy_end": 5.78878490136936,
+     "stage": 0.8897060212572695
+    },
+    "landing": {
+     "vz": 0.0013618846244059417,
+     "tilt": 3.844401555753986,
+     "blade_N": 0.0,
+     "slide": 0.01156875316010172,
+     "end_tilt": 1.1430036470172436
+    }
+   },
+   "prop": {
+    "takeoff": {
+     "lifted": true,
+     "t_lift": 8.19999999998089,
+     "reach_s": 13.071999999969535,
+     "tilt_lift": 7.145831574274178,
+     "drift3": 2.192013031402276,
+     "hold8_rms": [
+      0.3237964999523883,
+      0.30339850706271326
+     ],
+     "hold8_tilt": 1.9480029348024699,
+     "stage": 0.361553841307735,
+     "torque": 3.5999999999999996
+    },
+    "hold": {
+     "rms": [
+      0.07751506722409014,
+      0.04320713307809413
+     ],
+     "tilt": 1.814619517383661,
+     "stage": 0.3243350635260564,
+     "torque": 2.9888322873653697,
+     "ibus": 25.126520528699093
+    },
+    "tap": {
+     "tilt": 5.518084691066584,
+     "excursion": 0.36745548094411395,
+     "t_back": 3.5899999999846415,
+     "stage": 0.6929781958398255
+    },
+    "yaw": {
+     "t_reach": 2.529999999987112,
+     "tilt": 3.0264214165655132,
+     "excursion": 0.4134304654918857
+    },
+    "draught_1.0": {
+     "tilt": 2.2668646988752394,
+     "excursion": 0.2980384359761296,
+     "xy_end": 0.07940718504601996,
+     "stage": 0.34383061379264995
+    },
+    "cg_1mm": {
+     "tilt": 2.149923368656336,
+     "rms": [
+      0.37211771101357644,
+      0.3106700839617116
+     ],
+     "xy_max": 0.7446733646303237,
+     "xy_end": 0.38621969366092573,
+     "stage": 0.4324467513680752
+    },
+    "cg_2mm": {
+     "tilt": 2.736851873764855,
+     "rms": [
+      0.6814129278755873,
+      0.5456799706198032
+     ],
+     "xy_max": 1.3460831095890478,
+     "xy_end": 0.6921198703648322,
+     "stage": 0.6610763863126723
+    },
+    "cg_3mm": {
+     "tilt": 35.54248289266449,
+     "rms": [
+      10.575396388557218,
+      5.349721748732315
+     ],
+     "xy_max": 27.03226943521722,
+     "xy_end": 27.03226943521722,
+     "stage": 0.9411033810510161
+    },
+    "landing": {
+     "vz": 0.004530109417154556,
+     "tilt": 3.2651812982444746,
+     "blade_N": 0.0,
+     "slide": 0.009398771346991514,
+     "end_tilt": 1.1933059339740175
+    }
+   },
+   "cmdnom": {
+    "takeoff": {
+     "lifted": true,
+     "t_lift": 8.519999999980143,
+     "reach_s": 13.091999999969488,
+     "tilt_lift": 1.9273853205227667,
+     "drift3": 1.0800074891446507,
+     "hold8_rms": [
+      0.0799992498137068,
+      0.1095644205899123
+     ],
+     "hold8_tilt": 1.4062401194557796,
+     "stage": 0.35269222755019247,
+     "torque": 3.5986160102885623
+    },
+    "hold": {
+     "rms": [
+      0.03962675991870539,
+      0.03730106737024476
+     ],
+     "tilt": 0.9737622431888189,
+     "stage": 0.2888886084958863,
+     "torque": 2.993899658333953,
+     "ibus": 25.169200562452716
+    },
+    "tap": {
+     "tilt": 4.879542213972892,
+     "excursion": 0.41190890155770193,
+     "t_back": 0.5099999999918197,
+     "stage": 0.5777772169917726
+    },
+    "yaw": {
+     "t_reach": 2.6399999999868555,
+     "tilt": 1.5867514528183575,
+     "excursion": 0.17029986629700972
+    },
+    "draught_1.0": {
+     "tilt": 2.103827256490396,
+     "excursion": 0.4225612213502844,
+     "xy_end": 0.24446787855449395,
+     "stage": 0.3154734497685139
+    },
+    "cg_1mm": {
+     "tilt": 1.796390586199196,
+     "rms": [
+      0.37197762887553476,
+      0.2793654521346695
+     ],
+     "xy_max": 0.6874874041930558,
+     "xy_end": 0.3473685499199928,
+     "stage": 0.4094065555984646
+    },
+    "cg_2mm": {
+     "tilt": 5.17038416148109,
+     "rms": [
+      0.635166004238676,
+      0.49527021152935957
+     ],
+     "xy_max": 1.3201545039959857,
+     "xy_end": 0.6185687556257313,
+     "stage": 0.7567818148941315
+    },
+    "cg_3mm": {
+     "tilt": 16.088214429588547,
+     "rms": [
+      15.281529822488903,
+      3.1878632366220545
+     ],
+     "xy_max": 26.208739976606505,
+     "xy_end": 26.208739976606505,
+     "stage": 0.891478344008778
+    },
+    "landing": {
+     "vz": 0.0020410413438772144,
+     "tilt": 4.941997950421252,
+     "blade_N": 0.0,
+     "slide": 0.016482519310266418,
+     "end_tilt": 1.6315511327912295
+    }
+   },
+   "refcmd": {
+    "takeoff": {
+     "lifted": true,
+     "t_lift": 8.519999999980143,
+     "reach_s": 13.091999999969488,
+     "tilt_lift": 1.9273853205227667,
+     "drift3": 1.0897172219656774,
+     "hold8_rms": [
+      0.1780836026506923,
+      0.0984864446782149
+     ],
+     "hold8_tilt": 1.2291041932645226,
+     "stage": 0.3597815185562265,
+     "torque": 3.5986160102885623
+    },
+    "hold": {
+     "rms": [
+      0.029372127177143808,
+      0.019107456642663233
+     ],
+     "tilt": 0.8077650794517293,
+     "stage": 0.31901809527153085,
+     "torque": 2.997973468936517,
+     "ibus": 25.213380109873196
+    },
+    "tap": {
+     "tilt": 4.111254777396036,
+     "excursion": 0.45628430803672815,
+     "t_back": 3.799999999984152,
+     "stage": 0.5175182434404835
+    },
+    "yaw": {
+     "t_reach": 2.6399999999868555,
+     "tilt": 1.0986105781842204,
+     "excursion": 0.12816302884642825
+    },
+    "draught_1.0": {
+     "tilt": 1.9296458277652895,
+     "excursion": 0.6264581588588941,
+     "xy_end": 0.44650989729305907,
+     "stage": 0.38104939157432854
+    },
+    "cg_1mm": {
+     "tilt": 1.7135486804892395,
+     "rms": [
+      0.4965558749022392,
+      0.45455116267399215
+     ],
+     "xy_max": 0.8830145079868666,
+     "xy_end": 0.6828200355207125,
+     "stage": 0.41472352385299016
+    },
+    "cg_2mm": {
+     "tilt": 1.9059908737455604,
+     "rms": [
+      1.0599498301594001,
+      0.46773757184031844
+     ],
+     "xy_max": 2.2152966541590757,
+     "xy_end": 1.0460200248396792,
+     "stage": 0.712473746106419
+    },
+    "cg_3mm": {
+     "tilt": 1.0662114410351538,
+     "rms": [
+      2.8023890574429915,
+      2.49111062777522
+     ],
+     "xy_max": 4.692125187522499,
+     "xy_end": 2.687413912695346,
+     "stage": 0.887933698505761
+    },
+    "landing": {
+     "vz": 0.06062658323787548,
+     "tilt": 2.9192583261343854,
+     "blade_N": 0.0,
+     "slide": 0.007213732692903975,
+     "end_tilt": 1.416994694329007
+    }
+   },
+   "midcmd": {
+    "takeoff": {
+     "lifted": true,
+     "t_lift": 8.519999999980143,
+     "reach_s": 13.091999999969488,
+     "tilt_lift": 1.9273853205227667,
+     "drift3": 1.0865880169800977,
+     "hold8_rms": [
+      0.1354998127303026,
+      0.11188333824453717
+     ],
+     "hold8_tilt": 1.1972595940405533,
+     "stage": 0.34914758204717544,
+     "torque": 3.5986160102885623
+    },
+    "hold": {
+     "rms": [
+      0.04703612945240926,
+      0.030948101980281695
+     ],
+     "tilt": 1.0600658412765775,
+     "stage": 0.3154734497685139,
+     "torque": 3.002296513046949,
+     "ibus": 25.24182071168481
+    },
+    "tap": {
+     "tilt": 4.502919608854117,
+     "excursion": 0.44606076653598253,
+     "t_back": 3.0599999999858767,
+     "stage": 0.5210628889435004
+    },
+    "yaw": {
+     "t_reach": 2.6399999999868555,
+     "tilt": 1.002381769970352,
+     "excursion": 0.13453477410097614
+    },
+    "draught_1.0": {
+     "tilt": 1.7814330214607377,
+     "excursion": 0.5099937843734512,
+     "xy_end": 0.24282147531212883,
+     "stage": 0.34205829104114144
+    },
+    "cg_1mm": {
+     "tilt": 1.867140666480318,
+     "rms": [
+      0.38641842704119406,
+      0.37540825763944313
+     ],
+     "xy_max": 0.7415915439049263,
+     "xy_end": 0.28425739305742903,
+     "stage": 0.3952279735863966
+    },
+    "cg_2mm": {
+     "tilt": 2.094322694547554,
+     "rms": [
+      0.7557357401149363,
+      0.648589758116849
+     ],
+     "xy_max": 1.3960972578594888,
+     "xy_end": 0.4880574157320026,
+     "stage": 0.7284246508699955
+    },
+    "cg_3mm": {
+     "tilt": 8.180463520301288,
+     "rms": [
+      1.7144896423194353,
+      1.0605570216060578
+     ],
+     "xy_max": 3.193341970168265,
+     "xy_end": 1.8047641914068433,
+     "stage": 0.8897060212572695
+    },
+    "landing": {
+     "vz": 0.005209329148919058,
+     "tilt": 4.926911997829079,
+     "blade_N": 0.0,
+     "slide": 0.016072545512333905,
+     "end_tilt": 1.6304087041270352
+    }
+   }
+  },
+  "second_flight_trim": {
+   "0.001": {
+    "x_rms": 0.1990167508439603,
+    "y_rms": 0.0649087459203971,
+    "x_std": 0.1704938977560136,
+    "y_std": 0.06386187334254097,
+    "x_mean": -0.10266205698528039,
+    "y_mean": -0.011610617130020361,
+    "xy_max": 0.3480989599718402,
+    "xy_end": 0.15854123625818292,
+    "tilt_max_deg": 1.0504512065583802,
+    "tilt_rms_deg": 0.5427217880250925,
+    "z_mean": 1.0155510523623037,
+    "z_err_rms": 0.016145867888670774,
+    "steer_max_deg": 17.9296875,
+    "steer_frac_max": 0.361553841307735,
+    "torque_max": 3.001858403168936,
+    "torque_mean_A": 2.81809613394203,
+    "torque_mean_B": 2.824590395482104,
+    "ibus_max": 25.24661203509199,
+    "ibus_mean": 44.041711912608605,
+    "rpm_A": 1744.4982216181206,
+    "rpm_B": 2048.205055178752,
+    "yaw_end_deg": 2.2886087234261354,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1514.5578120660641,
+     "a0_j3": 1374.8322251930979,
+     "a1_j1": 1497.9662796541118,
+     "a1_j2": 1288.2195600353589,
+     "a1_j3": 1050.5252312770324
+    },
+    "trim_end_mm": [
+     -0.24000000000000002,
+     0.79
+    ],
+    "ith_end": [
+     0.0010805947438940109,
+     0.0004213306994134114
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 1 mm (x 0.8, y -0.6 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 1.1 deg, stage max 36 %, xy rms 0.20/0.06 m, xy max 0.35 m"
+     }
+    ]
+   },
+   "0.002": {
+    "x_rms": 0.229101875291194,
+    "y_rms": 0.09573400987395446,
+    "x_std": 0.2132668496536913,
+    "y_std": 0.09517284917870987,
+    "x_mean": -0.08369540071432618,
+    "y_mean": 0.010350334572029813,
+    "xy_max": 0.44578576828722405,
+    "xy_end": 0.11625669044746778,
+    "tilt_max_deg": 1.4138200316467138,
+    "tilt_rms_deg": 0.6584930919872782,
+    "z_mean": 1.0157196288755665,
+    "z_err_rms": 0.016047998681229456,
+    "steer_max_deg": 30.9375,
+    "steer_frac_max": 0.6238576085309937,
+    "torque_max": 2.9938640434009365,
+    "torque_mean_A": 2.8184184367339618,
+    "torque_mean_B": 2.8250263900208457,
+    "ibus_max": 25.172411798076386,
+    "ibus_mean": 44.050010822600804,
+    "rpm_A": 1744.5584399196314,
+    "rpm_B": 2048.3163814538107,
+    "yaw_end_deg": 2.572017302448283,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1517.3411445787503,
+     "a0_j3": 1375.481546831823,
+     "a1_j1": 1498.9420012759156,
+     "a1_j2": 1289.0553014974107,
+     "a1_j3": 1051.2038487413042
+    },
+    "trim_end_mm": [
+     -1.05,
+     1.34
+    ],
+    "ith_end": [
+     0.002000528190497988,
+     0.004055906087864988
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 2 mm (x 1.6, y -1.2 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 1.4 deg, stage max 62 %, xy rms 0.23/0.10 m, xy max 0.45 m"
+     }
+    ]
+   }
+  },
+  "cg_trim_estimator": {
+   "0.001": {
+    "x_rms": 0.36396805676039,
+    "y_rms": 0.2935459399956571,
+    "x_std": 0.33855219482385274,
+    "y_std": 0.23265922168546693,
+    "x_mean": -0.13362319305377546,
+    "y_mean": 0.17899414921344964,
+    "xy_max": 0.7104257044416027,
+    "xy_end": 0.36092121773887326,
+    "tilt_max_deg": 1.8981743253253718,
+    "tilt_rms_deg": 0.9280365362787979,
+    "z_mean": 1.0155043122653564,
+    "z_err_rms": 0.015906142249901056,
+    "steer_max_deg": 19.86328125,
+    "steer_frac_max": 0.4005449418409221,
+    "torque_max": 2.998178190582654,
+    "torque_mean_A": 2.818755161397414,
+    "torque_mean_B": 2.825271248668661,
+    "ibus_max": 25.21041294818976,
+    "ibus_mean": 44.057994130039276,
+    "rpm_A": 1744.8468128784111,
+    "rpm_B": 2048.3120595111695,
+    "yaw_end_deg": 2.0209508832204803,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1514.3789900511852,
+     "a0_j3": 1375.6288959339734,
+     "a1_j1": 1498.3847573345,
+     "a1_j2": 1288.5724754460446,
+     "a1_j3": 1050.8077751557325
+    },
+    "trim_end_mm": [
+     -0.23925695382105658,
+     0.7907395372284969
+    ],
+    "ith_end": [
+     -0.0016961452995697664,
+     0.0007270213343230578
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 1 mm (x 0.8, y -0.6 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 1.9 deg, stage max 40 %, xy rms 0.36/0.29 m, xy max 0.71 m"
+     }
+    ]
+   },
+   "0.002": {
+    "x_rms": 0.6807072159343671,
+    "y_rms": 0.5373039167595715,
+    "x_std": 0.6184402097220774,
+    "y_std": 0.421132868291123,
+    "x_mean": -0.2844187420407278,
+    "y_mean": 0.333680395303752,
+    "xy_max": 1.3266317998086772,
+    "xy_end": 0.708671181801333,
+    "tilt_max_deg": 2.9591107788178883,
+    "tilt_rms_deg": 1.4210890869816781,
+    "z_mean": 1.0152027296197859,
+    "z_err_rms": 0.016142540782423595,
+    "steer_max_deg": 35.068359375,
+    "steer_frac_max": 0.7071567778518935,
+    "torque_max": 3.0066962171824603,
+    "torque_mean_A": 2.818315291872639,
+    "torque_mean_B": 2.824751145632056,
+    "ibus_max": 25.281024780603214,
+    "ibus_mean": 44.03807446124094,
+    "rpm_A": 1744.186170782826,
+    "rpm_B": 2047.8262865685845,
+    "yaw_end_deg": 2.482386723396229,
+    "yaw_rate_rms": 0.0,
+    "pin_max_N": {
+     "a0_j2": 1516.8807167264742,
+     "a0_j3": 1375.6994083044608,
+     "a1_j1": 1498.7164148337388,
+     "a1_j2": 1288.862321605168,
+     "a1_j3": 1051.0480002017723
+    },
+    "trim_end_mm": [
+     -1.048617055615142,
+     1.3377371131002442
+    ],
+    "ith_end": [
+     -0.00421664924999186,
+     0.0015879511317777265
+    ],
+    "checks": [
+     {
+      "label": "H5 CG error 2 mm (x 1.6, y -1.2 mm): tilt below 10 deg, stage below 95 %",
+      "ok": true,
+      "detail": "tilt max 3.0 deg, stage max 71 %, xy rms 0.68/0.54 m, xy max 1.33 m"
+     }
+    ]
+   }
+  },
+  "aero_sensitivity": {
+   "nominal": {
+    "case": "nominal",
+    "rpm_A": 1744.1605811942602,
+    "rpm_B": 2045.3694710407908,
+    "tau_Nm": 2.7434599719347457,
+    "torque_frac": 0.7620722144263212,
+    "P_W": 1344.276575726484,
+    "hover_min": 2.853698464489596,
+    "thrust_margin": 0.31220737553725364
+   },
+   "lift_slope_+20": {
+    "case": "lift_slope_+20",
+    "rpm_A": 1684.5037196851683,
+    "rpm_B": 1934.5033577886957,
+    "tau_Nm": 2.6957118639829134,
+    "torque_frac": 0.7488088511064855,
+    "P_W": 1261.4483277490306,
+    "hover_min": 3.0410758138982743,
+    "thrust_margin": 0.33545009657978064,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.019999999981309,
+     "tilt_lift_deg": 2.8512307648784954,
+     "drift3_m": 0.7714910529183673,
+     "reach_s": 12.30199999997133,
+     "hold8_x_rms": 0.06330463306805226,
+     "hold8_y_rms": 0.07413095077592897,
+     "hold8_tilt_deg": 0.9903088697306717,
+     "stage_frac": 0.27116538098080123,
+     "torque_max_Nm": 2.9435217427178353,
+     "rpm_A": 1684.9270169717845,
+     "rpm_B": 1938.6789355352068,
+     "z_end": 1.0103159729922986
+    }
+   },
+   "lift_slope_-20": {
+    "case": "lift_slope_-20",
+    "rpm_A": 1830.9893850580288,
+    "rpm_B": 2197.358315134414,
+    "tau_Nm": 2.8387772797477093,
+    "torque_frac": 0.7885492444572423,
+    "P_W": 1483.0784410121012,
+    "hover_min": 2.586619759223308,
+    "thrust_margin": 0.2681479617851983,
+    "closed_loop": {
+     "lifted": true,
+     "t_lift_s": 8.059999999981216,
+     "tilt_lift_deg": 179.98394559469529,
+     "drift3_m": 2.528249387094215,
+     "reach_s": 21.401999999950124,
+     "hold8_x_rms": 19.911877214896315,
+     "hold8_y_rms": 4.627281265905723,
+     "hold8_tilt_deg": 179.98394559469529,
+     "stage_frac": 0.9145185397783885,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 1206.0909419377301,
+     "rpm_B": 415.17540428918426,
+     "z_end": -0.15257670648697855
+    },
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 10.719999999975016,
+     "tilt_lift_deg": 4.946193090162908,
+     "drift3_m": 3.255044712253513,
+     "reach_s": 15.471999999963941,
+     "hold8_x_rms": 0.19544459026740976,
+     "hold8_y_rms": 0.31535123230969725,
+     "hold8_tilt_deg": 4.946193090162908,
+     "stage_frac": 0.7833666561667592,
+     "torque_max_Nm": 3.076054745752147,
+     "rpm_A": 1835.1345914340172,
+     "rpm_B": 2200.211817431393,
+     "z_end": 1.0108147920255306
+    }
+   },
+   "cd0_+20": {
+    "case": "cd0_+20",
+    "rpm_A": 1742.4214480594324,
+    "rpm_B": 2059.107147979589,
+    "tau_Nm": 3.062666052002468,
+    "torque_frac": 0.8507405700007059,
+    "P_W": 1543.0205900183498,
+    "hover_min": 2.4861366237208666,
+    "thrust_margin": 0.17544228613610247,
+    "closed_loop": {
+     "lifted": true,
+     "t_lift_s": 8.519999999980143,
+     "tilt_lift_deg": 89.52374337023531,
+     "drift3_m": 1.0509170585204173,
+     "reach_s": 27.301999999936374,
+     "hold8_x_rms": 7.792851552934288,
+     "hold8_y_rms": 43.07170785241983,
+     "hold8_tilt_deg": 89.52374337023531,
+     "stage_frac": 0.9836391270872202,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 966.6650085524385,
+     "rpm_B": 1712.8011111821916,
+     "z_end": 0.06615724303196391
+    },
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.019999999981309,
+     "tilt_lift_deg": 5.36186751566756,
+     "drift3_m": 1.8278403837304626,
+     "reach_s": 12.731999999970327,
+     "hold8_x_rms": 0.1634017485342408,
+     "hold8_y_rms": 0.13339852081517353,
+     "hold8_tilt_deg": 1.8031265864744637,
+     "stage_frac": 0.41117887834997313,
+     "torque_max_Nm": 3.328862377463238,
+     "rpm_A": 1744.1475183032744,
+     "rpm_B": 2061.0109898572096,
+     "z_end": 1.012461834220605
+    }
+   },
+   "cd0_-20": {
+    "case": "cd0_-20",
+    "rpm_A": 1746.9127386400687,
+    "rpm_B": 2029.8281175364484,
+    "tau_Nm": 2.4276366698953034,
+    "torque_frac": 0.6743435194153621,
+    "P_W": 1157.3096223374052,
+    "hover_min": 3.3147222886232903,
+    "thrust_margin": 0.482918258500868,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.019999999981309,
+     "tilt_lift_deg": 179.88228260152894,
+     "drift3_m": 1.1416802119731098,
+     "reach_s": null,
+     "hold8_x_rms": 22.89073882344735,
+     "hold8_y_rms": 3.0083606262010942,
+     "hold8_tilt_deg": 179.88228260152894,
+     "stage_frac": 0.9180631852814055,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 874.4638475521143,
+     "rpm_B": 474.1910727867324,
+     "z_end": -0.15149069420800482
+    }
+   },
+   "incidence_+3": {
+    "case": "incidence_+3",
+    "rpm_A": 1547.5819026878767,
+    "rpm_B": 1810.005248845599,
+    "tau_Nm": 2.613546649561238,
+    "torque_frac": 0.7259851804336772,
+    "P_W": 1135.039278085255,
+    "hover_min": 3.379759691198861,
+    "thrust_margin": 0.3774336776841669,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.019999999981309,
+     "tilt_lift_deg": 14.842884961438282,
+     "drift3_m": 1.1236355425938978,
+     "reach_s": 16.301999999962007,
+     "hold8_x_rms": 0.5660765403261055,
+     "hold8_y_rms": 0.33196560074985876,
+     "hold8_tilt_deg": 10.291115171757554,
+     "stage_frac": 0.8772997619967099,
+     "torque_max_Nm": 2.9013479933730975,
+     "rpm_A": 1556.0551026734302,
+     "rpm_B": 1822.1376464562998,
+     "z_end": 0.9555783790966842
+    }
+   },
+   "incidence_-3": {
+    "case": "incidence_-3",
+    "rpm_A": 2021.1326866554218,
+    "rpm_B": 2385.4272299898234,
+    "tau_Nm": 3.0698916002125696,
+    "torque_frac": 0.852747666725714,
+    "P_W": 1776.8458199247677,
+    "hover_min": 2.158971789776574,
+    "thrust_margin": 0.17267953504866318,
+    "closed_loop": {
+     "lifted": true,
+     "t_lift_s": 11.879999999972313,
+     "tilt_lift_deg": 5.655119842233991,
+     "drift3_m": 2.5760882588819802,
+     "reach_s": null,
+     "hold8_x_rms": 0.7735064485333544,
+     "hold8_y_rms": 0.6140757766431877,
+     "hold8_tilt_deg": 3.2788236115502998,
+     "stage_frac": 0.361553841307735,
+     "torque_max_Nm": 3.0625323952628514,
+     "rpm_A": 1972.9593245969218,
+     "rpm_B": 2339.5783664209403,
+     "z_end": 0.2213830122691455
+    },
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 10.719999999975016,
+     "tilt_lift_deg": 60.4272789120146,
+     "drift3_m": 9.153098167416841,
+     "reach_s": null,
+     "hold8_x_rms": 8.181323548254317,
+     "hold8_y_rms": 6.7555417584812725,
+     "hold8_tilt_deg": 60.4272789120146,
+     "stage_frac": 0.9074292487723545,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 1843.1011524785777,
+     "rpm_B": 2328.9044500793757,
+     "z_end": 0.28053635893926443
+    }
+   },
+   "ground_effect_off": {
+    "case": "ground_effect_off",
+    "rpm_A": 1744.1624638542032,
+    "rpm_B": 2045.3712053608613,
+    "tau_Nm": 2.7434641242529985,
+    "torque_frac": 0.7620733678480583,
+    "P_W": 1344.2802275137376,
+    "hover_min": 2.853690712311542,
+    "thrust_margin": 0.31220737553725364,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 9.999999999976694,
+     "tilt_lift_deg": 179.9884371279832,
+     "drift3_m": 7.054155496968678,
+     "reach_s": null,
+     "hold8_x_rms": 0.024374642285015097,
+     "hold8_y_rms": 0.02509765196185473,
+     "hold8_tilt_deg": 179.9884371279832,
+     "stage_frac": 0.9216078307844225,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 1527.3124588352334,
+     "rpm_B": 248.51913734815832,
+     "z_end": -0.15261270559280213
+    }
+   },
+   "wake_kappa_x1.3": {
+    "case": "wake_kappa_x1.3",
+    "rpm_A": 1712.536050205565,
+    "rpm_B": 2052.241648847822,
+    "tau_Nm": 2.7619262859588405,
+    "torque_frac": 0.7672017460996892,
+    "P_W": 1347.0974972870767,
+    "hover_min": 2.8477226093327714,
+    "thrust_margin": 0.3034335540892825,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.19999999998089,
+     "tilt_lift_deg": 90.00047089508188,
+     "drift3_m": 3.0719454903876575,
+     "reach_s": 12.911999999969908,
+     "hold8_x_rms": 18.756747041471424,
+     "hold8_y_rms": 35.37949658104526,
+     "hold8_tilt_deg": 90.00047089508188,
+     "stage_frac": 0.9570542858145926,
+     "torque_max_Nm": 3.5999999999999996,
+     "rpm_A": 1049.2353982988127,
+     "rpm_B": 1490.8081897472691,
+     "z_end": 0.08569420419578799
+    }
+   },
+   "wake_kappa_x0.7": {
+    "case": "wake_kappa_x0.7",
+    "rpm_A": 1903.6210046104381,
+    "rpm_B": 2045.6380034750039,
+    "tau_Nm": 2.7441803858798317,
+    "torque_frac": 0.7622723294110644,
+    "P_W": 1397.1738987592166,
+    "hover_min": 2.7456567886121874,
+    "thrust_margin": 0.31186655346304426,
+    "closed_loop_cmd": {
+     "lifted": true,
+     "t_lift_s": 8.339999999980563,
+     "tilt_lift_deg": 45.003158728107444,
+     "drift3_m": 6.767083767203681,
+     "reach_s": null,
+     "hold8_x_rms": 31.127185198747082,
+     "hold8_y_rms": 10.4368515058683,
+     "hold8_tilt_deg": 36.48470776629625,
+     "stage_frac": 0.902112280517829,
+     "torque_max_Nm": 3.5999999999993815,
+     "rpm_A": 1819.161589635436,
+     "rpm_B": 2078.3751096908527,
+     "z_end": 0.13082263591972917
+    }
+   },
+   "inflow_static": {
+    "case": "inflow_static",
+    "rpm_A": 1744.1605811942602,
+    "rpm_B": 2045.3694710407908,
+    "tau_Nm": 2.7434599719347457,
+    "torque_frac": 0.7620722144263212,
+    "P_W": 1344.276575726484,
+    "hover_min": 2.853698464489596,
+    "thrust_margin": 0.31220737553725364
+   },
+   "inflow_none": {
+    "case": "inflow_none",
+    "rpm_A": 1271.0796836571583,
+    "rpm_B": 1617.1098737477068,
+    "tau_Nm": 1.042087773986621,
+    "torque_frac": 0.2894688261073947,
+    "P_W": 347.7239893792613,
+    "hover_min": 11.032198287061275,
+    "thrust_margin": 1.5599926757868046
+   }
+  },
+  "thrust_table": [
+   {
+    "rpm_A": 600,
+    "rpm_B": 703.6177873589578,
+    "A_alone": {
+     "T": 4.131335831250006,
+     "Q": 0.38326343646557093
+    },
+    "B_alone": {
+     "T": 3.735973193984613,
+     "Q": 0.32465994359429307
+    },
+    "pair": {
+     "T_A": 2.372101139049015,
+     "T_B": 3.735973193984613,
+     "Q_A": 0.32465946998328227,
+     "Q_B": 0.32465994359429307,
+     "T_total": 6.108074333033628
+    }
+   },
+   {
+    "rpm_A": 800,
+    "rpm_B": 938.1570498119437,
+    "A_alone": {
+     "T": 7.344597033333326,
+     "Q": 0.6813572203832373
+    },
+    "B_alone": {
+     "T": 6.641730122639315,
+     "Q": 0.5771732330565211
+    },
+    "pair": {
+     "T_A": 4.217068691642668,
+     "T_B": 6.641730122639315,
+     "Q_A": 0.5771723910813898,
+     "Q_B": 0.5771732330565211,
+     "T_total": 10.858798814281982
+    }
+   },
+   {
+    "rpm_A": 1000,
+    "rpm_B": 1172.6963122649297,
+    "A_alone": {
+     "T": 11.475932864583346,
+     "Q": 1.0646206568488084
+    },
+    "B_alone": {
+     "T": 10.377703316623938,
+     "Q": 0.9018331766508143
+    },
+    "pair": {
+     "T_A": 6.589169830691681,
+     "T_B": 10.377703316623938,
+     "Q_A": 0.901831861064672,
+     "Q_B": 0.9018331766508143,
+     "T_total": 16.966873147315617
+    }
+   },
+   {
+    "rpm_A": 1200,
+    "rpm_B": 1407.2355747179156,
+    "A_alone": {
+     "T": 16.525343325000012,
+     "Q": 1.5330537458622837
+    },
+    "B_alone": {
+     "T": 14.943892775938489,
+     "Q": 1.2986397743771725
+    },
+    "pair": {
+     "T_A": 9.488404556196018,
+     "T_B": 14.943892775938489,
+     "Q_A": 1.2986378799331273,
+     "Q_B": 1.2986397743771725,
+     "T_total": 24.432297332134507
+    }
+   },
+   {
+    "rpm_A": 1400,
+    "rpm_B": 1641.7748371709015,
+    "A_alone": {
+     "T": 22.49282841458332,
+     "Q": 2.086656487423663
+    },
+    "B_alone": {
+     "T": 20.340298500582907,
+     "Q": 1.7675930262355948
+    },
+    "pair": {
+     "T_A": 12.914772868155653,
+     "T_B": 20.340298500582907,
+     "Q_A": 1.767590447686755,
+     "Q_B": 1.7675930262355948,
+     "T_total": 33.25507136873856
+    }
+   },
+   {
+    "rpm_A": 1500,
+    "rpm_B": 1759.0444683973944,
+    "A_alone": {
+     "T": 25.820848945312513,
+     "Q": 2.3953964779098187
+    },
+    "B_alone": {
+     "T": 23.3498324624039,
+     "Q": 2.0291246474643327
+    },
+    "pair": {
+     "T_A": 14.825632119056266,
+     "T_B": 23.3498324624039,
+     "Q_A": 2.0291216873955107,
+     "Q_B": 2.0291246474643327,
+     "T_total": 38.17546458146016
+    }
+   },
+   {
+    "rpm_A": 1600,
+    "rpm_B": 1876.3140996238874,
+    "A_alone": {
+     "T": 29.378388133333296,
+     "Q": 2.7254288815329493
+    },
+    "B_alone": {
+     "T": 26.566920490557255,
+     "Q": 2.3086929322260845
+    },
+    "pair": {
+     "T_A": 16.868274766570604,
+     "T_B": 26.566920490557255,
+     "Q_A": 2.308689564325557,
+     "Q_B": 2.3086929322260845,
+     "T_total": 43.43519525712786
+    }
+   },
+   {
+    "rpm_A": 1700,
+    "rpm_B": 1993.5837308503803,
+    "A_alone": {
+     "T": 33.16544597864581,
+     "Q": 3.0767536982930546
+    },
+    "B_alone": {
+     "T": 29.991562585043198,
+     "Q": 2.6062978805208528
+    },
+    "pair": {
+     "T_A": 19.042700810698882,
+     "T_B": 29.991562585043198,
+     "Q_A": 2.606294078476899,
+     "Q_B": 2.6062978805208528,
+     "T_total": 49.03426339574208
+    }
+   },
+   {
+    "rpm_A": 1744,
+    "rpm_B": 2045.1823685900374,
+    "A_alone": {
+     "T": 34.90446294121331,
+     "Q": 3.238082054149295
+    },
+    "B_alone": {
+     "T": 31.56415823483113,
+     "Q": 2.7429580727778107
+    },
+    "pair": {
+     "T_A": 20.041197250162618,
+     "T_B": 31.56415823483113,
+     "Q_A": 2.7429540713751965,
+     "Q_B": 2.7429580727778107,
+     "T_total": 51.60535548499375
+    }
+   },
+   {
+    "rpm_A": 1800,
+    "rpm_B": 2110.8533620768735,
+    "A_alone": {
+     "T": 37.18202248125,
+     "Q": 3.449370928190138
+    },
+    "B_alone": {
+     "T": 33.62375874586154,
+     "Q": 2.921939492348637
+    },
+    "pair": {
+     "T_A": 21.348910251441012,
+     "T_B": 33.62375874586154,
+     "Q_A": 2.921935229849536,
+     "Q_B": 2.921939492348637,
+     "T_total": 54.97266899730255
+    }
+   },
+   {
+    "rpm_A": 1900,
+    "rpm_B": 2228.1229933033665,
+    "A_alone": {
+     "T": 41.4281176411458,
+     "Q": 3.8432805712241986
+    },
+    "B_alone": {
+     "T": 37.46350897301242,
+     "Q": 3.2556177677094396
+    },
+    "pair": {
+     "T_A": 23.786903088796905,
+     "T_B": 37.46350897301242,
+     "Q_A": 3.2556130184434644,
+     "Q_B": 3.2556177677094396,
+     "T_total": 61.25041206180932
+    }
+   },
+   {
+    "rpm_A": 2000,
+    "rpm_B": 2345.3926245298594,
+    "A_alone": {
+     "T": 45.90373145833338,
+     "Q": 4.258482627395233
+    },
+    "B_alone": {
+     "T": 41.51081326649572,
+     "Q": 3.6073327066032568
+    },
+    "pair": {
+     "T_A": 26.356679322766652,
+     "T_B": 41.51081326649572,
+     "Q_A": 3.607327444258684,
+     "Q_B": 3.6073327066032568,
+     "T_total": 67.86749258926237
+    }
+   },
+   {
+    "rpm_A": 2100,
+    "rpm_B": 2462.6622557563524,
+    "A_alone": {
+     "T": 50.60886393281244,
+     "Q": 4.6949770967032425
+    },
+    "B_alone": {
+     "T": 45.76567162631155,
+     "Q": 3.97708430903009
+    },
+    "pair": {
+     "T_A": 29.05823895335022,
+     "T_B": 45.76567162631155,
+     "Q_A": 3.9770785072951997,
+     "Q_B": 3.97708430903009,
+     "T_total": 74.82391057966177
+    }
+   },
+   {
+    "rpm_A": 2200,
+    "rpm_B": 2579.9318869828453,
+    "A_alone": {
+     "T": 55.54351506458328,
+     "Q": 5.152763979148231
+    },
+    "B_alone": {
+     "T": 50.22808405245985,
+     "Q": 4.364872574989941
+    },
+    "pair": {
+     "T_A": 31.89158198054763,
+     "T_B": 50.22808405245985,
+     "Q_A": 4.364866207553007,
+     "Q_B": 4.364872574989941,
+     "T_total": 82.11966603300748
+    }
+   }
+  ],
+  "torque_headroom": [
+   {
+    "label": "rev 6 as built (0.25 kg margin on board)",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1744.1605811942602,
+    "rpm_B": 2045.3694710407908,
+    "tau_A": 2.7434599719347457,
+    "tau_B": 2.7434599719347563,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7620722144263212,
+    "T_A": 20.044900473011648,
+    "T_B": 31.569933760372322,
+    "speed_scale_at_limit": 1.1455169677734374,
+    "rpm_A_at_limit": 1997.9655402796052,
+    "rpm_B_at_limit": 2343.0054344430064,
+    "thrust_margin": 0.31220912345685026,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4398091729939648,
+    "iq_hover_A": 34.832601670280866,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "no extra mass (5.01 kg)",
+    "mass_kg": 5.011450992190003,
+    "W_N": 49.16233423338393,
+    "rpm_A": 1702.2190483609666,
+    "rpm_B": 1996.1848192656996,
+    "tau_A": 2.613103347117418,
+    "tau_B": 2.613103347117417,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7258620408659495,
+    "T_A": 19.092458812775455,
+    "T_B": 30.069875420608465,
+    "speed_scale_at_limit": 1.1737426757812501,
+    "rpm_A_at_limit": 1997.9671405890138,
+    "rpm_B_at_limit": 2343.007311118833,
+    "thrust_margin": 0.37767186895012594,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4398080197516947,
+    "iq_hover_A": 33.17751632775915,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "+0.25 kg more (5.51 kg)",
+    "mass_kg": 5.511450992190002,
+    "W_N": 54.067334233383924,
+    "rpm_A": 1785.116964621954,
+    "rpm_B": 2093.398842424783,
+    "tau_A": 2.873816596752172,
+    "tau_B": 2.8738165967526776,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.798282387986855,
+    "T_A": 20.997342133247674,
+    "T_B": 33.069992100142876,
+    "speed_scale_at_limit": 1.1192352294921875,
+    "rpm_A_at_limit": 1997.9657955690498,
+    "rpm_B_at_limit": 2343.005733819982,
+    "thrust_margin": 0.25268749893658393,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4398089890227055,
+    "iq_hover_A": 36.487687012803825,
+    "pass_80pct": true,
+    "pass_margin30": false
+   },
+   {
+    "label": "+0.50 kg more (5.76 kg)",
+    "mass_kg": 5.761450992190002,
+    "W_N": 56.519834233383925,
+    "rpm_A": 1825.1545199732552,
+    "rpm_B": 2140.3507081521198,
+    "tau_A": 3.004173221575684,
+    "tau_B": 3.004173221585104,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.8344925615514178,
+    "T_A": 21.94978379351368,
+    "T_B": 34.57005044008036,
+    "speed_scale_at_limit": 1.0946838378906252,
+    "rpm_A_at_limit": 1997.9671546677446,
+    "rpm_B_at_limit": 2343.00732763188,
+    "thrust_margin": 0.19833270494340338,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.43980800960421607,
+    "iq_hover_A": 38.142772355404055,
+    "pass_80pct": false,
+    "pass_margin30": false
+   },
+   {
+    "label": "incidence +1 deg both",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1671.2901991233591,
+    "rpm_B": 1957.9764740671872,
+    "tau_A": 2.6844909436085453,
+    "tau_B": 2.6844909436084707,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7456919287801516,
+    "T_A": 20.292616274068507,
+    "T_B": 31.32221795931554,
+    "speed_scale_at_limit": 1.1580291748046874,
+    "rpm_A_at_limit": 1935.4028101499853,
+    "rpm_B_at_limit": 2267.3938805510156,
+    "thrust_margin": 0.34103156969882953,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.48782297854042733,
+    "iq_hover_A": 34.08389576766786,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "incidence +2 deg both",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1605.419290743228,
+    "rpm_B": 1879.9162017249491,
+    "tau_A": 2.6419598349396924,
+    "tau_B": 2.6419598349296525,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7338777319276925,
+    "T_A": 20.505976572226118,
+    "T_B": 31.108857661481416,
+    "speed_scale_at_limit": 1.1673126220703123,
+    "rpm_A_at_limit": 1874.0262017997386,
+    "rpm_B_at_limit": 2194.4499107080123,
+    "thrust_margin": 0.3626187576532114,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.5372785227061019,
+    "iq_hover_A": 33.54389548262167,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "incidence +3 deg both",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1547.5819026878767,
+    "rpm_B": 1810.005248845599,
+    "tau_A": 2.613546649561238,
+    "tau_B": 2.613546649561237,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7259851804336773,
+    "T_A": 20.68031594913179,
+    "T_B": 30.93451828425213,
+    "speed_scale_at_limit": 1.1736419677734375,
+    "rpm_A_at_limit": 1816.3070695611602,
+    "rpm_B_at_limit": 2124.298121935399,
+    "thrust_margin": 0.37743546851910703,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.5880448615245444,
+    "iq_hover_A": 33.183144759594505,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "incidence -2 deg both",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1916.5171663536842,
+    "rpm_B": 2256.027976198293,
+    "tau_A": 2.928635230268292,
+    "tau_B": 2.9286352302682905,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.8135097861856367,
+    "T_A": 19.4229433159626,
+    "T_B": 32.19189091742139,
+    "speed_scale_at_limit": 1.1087097167968754,
+    "rpm_A_at_limit": 2124.861204744343,
+    "rpm_B_at_limit": 2501.280138576637,
+    "thrust_margin": 0.22923723611981073,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.34870167673639396,
+    "iq_hover_A": 37.18369703114192,
+    "pass_80pct": false,
+    "pass_margin30": false
+   },
+   {
+    "label": "incidence A +2 deg only",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1606.645645084052,
+    "rpm_B": 2017.8757848393302,
+    "tau_A": 2.670200953143612,
+    "tau_B": 2.6702009531168276,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7417224869843367,
+    "T_A": 20.88791710013794,
+    "T_B": 30.726917133524672,
+    "speed_scale_at_limit": 1.1611236572265622,
+    "rpm_A_at_limit": 1865.5142672871236,
+    "rpm_B_at_limit": 2343.0033111215625,
+    "thrust_margin": 0.34820814737846795,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.43981047780547633,
+    "iq_hover_A": 33.9024615383264,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "incidence B +0.65 deg only (zero net spin momentum)",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1743.2936824102212,
+    "rpm_B": 1997.7927293894713,
+    "tau_A": 2.7313705209588433,
+    "tau_B": 2.7313705209588384,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7587140335996787,
+    "T_A": 19.88133741908244,
+    "T_B": 31.733496814301425,
+    "speed_scale_at_limit": 1.1480499267578124,
+    "rpm_A_at_limit": 2001.3881844084117,
+    "rpm_B_at_limit": 2293.565796652873,
+    "thrust_margin": 0.3180186343286173,
+    "limited_rotor": "A",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4708454066627856,
+    "iq_hover_A": 34.67910680082264,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "chord A +10 %",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1699.602620596964,
+    "rpm_B": 2067.56126661767,
+    "tau_A": 2.8033147642706124,
+    "tau_B": 2.8033147642710308,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.778698545630842,
+    "T_A": 19.3561308723534,
+    "T_B": 32.25870336103261,
+    "speed_scale_at_limit": 1.1332214355468753,
+    "rpm_A_at_limit": 1926.0261215721227,
+    "rpm_B_at_limit": 2343.004746637592,
+    "thrust_margin": 0.28419082198297385,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4398095956600081,
+    "iq_hover_A": 35.59255376027703,
+    "pass_80pct": true,
+    "pass_margin30": false
+   },
+   {
+    "label": "chord both +10 %",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1710.2183884973447,
+    "rpm_B": 1993.5313762495236,
+    "tau_A": 2.8524924519949497,
+    "tau_B": 2.8524924519949515,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7923590144430421,
+    "T_A": 19.823819051254514,
+    "T_B": 31.791015182129364,
+    "speed_scale_at_limit": 1.1234100341796875,
+    "rpm_A_at_limit": 1921.2764982765323,
+    "rpm_B_at_limit": 2239.5531515307566,
+    "thrust_margin": 0.2620501048956052,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.5063186665518267,
+    "iq_hover_A": 36.21694297137941,
+    "pass_80pct": true,
+    "pass_margin30": false
+   },
+   {
+    "label": "chord both +20 %",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1681.6290737863703,
+    "rpm_B": 1949.326206555179,
+    "tau_A": 2.959472228061878,
+    "tau_B": 2.9594722280619457,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.8220756189060962,
+    "T_A": 19.600807463015162,
+    "T_B": 32.01402677036894,
+    "speed_scale_at_limit": 1.10291748046875,
+    "rpm_A_at_limit": 1854.6981011434614,
+    "rpm_B_at_limit": 2149.945948345544,
+    "thrust_margin": 0.21642696872353917,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.5691002462093326,
+    "iq_hover_A": 37.575221920092204,
+    "pass_80pct": false,
+    "pass_margin30": false
+   },
+   {
+    "label": "chord both -10 %",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1784.7270398029716,
+    "rpm_B": 2106.8581863648665,
+    "tau_A": 2.6316016451246167,
+    "tau_B": 2.6316016451267563,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.7310004569796547,
+    "T_A": 20.26684323073577,
+    "T_B": 31.347991002666358,
+    "speed_scale_at_limit": 1.1696075439453122,
+    "rpm_A_at_limit": 2087.430209636741,
+    "rpm_B_at_limit": 2464.1972287952863,
+    "thrust_margin": 0.36798180685426884,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.368997853526116,
+    "iq_hover_A": 33.41238173591326,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "Kt +10 % (limit 3.96 N m at 45.7 A)",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1744.1605811942602,
+    "rpm_B": 2045.3694710407908,
+    "tau_A": 2.7434599719347457,
+    "tau_B": 2.7434599719347563,
+    "limit_Nm": 3.96,
+    "frac_of_limit": 0.6927929222057465,
+    "T_A": 20.044900473011648,
+    "T_B": 31.569933760372322,
+    "speed_scale_at_limit": 1.20142822265625,
+    "rpm_A_at_limit": 2095.483747091312,
+    "rpm_B_at_limit": 2457.364608267892,
+    "thrust_margin": 0.443429774194954,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3066.8006517143185,
+    "speed_headroom_to_supply_B": 0.24800391500551333,
+    "iq_hover_A": 31.666001518437145,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "Kt +25 % (limit 4.5 N m at 45.7 A)",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1744.1605811942602,
+    "rpm_B": 2045.3694710407908,
+    "tau_A": 2.7434599719347457,
+    "tau_B": 2.7434599719347563,
+    "limit_Nm": 4.5,
+    "frac_of_limit": 0.6096577715410569,
+    "T_A": 20.044900473011648,
+    "T_B": 31.569933760372322,
+    "speed_scale_at_limit": 1.28072509765625,
+    "rpm_A_at_limit": 2233.7902306782007,
+    "rpm_B_at_limit": 2619.5560155418298,
+    "thrust_margin": 0.6402567757666098,
+    "limited_rotor": "B",
+    "rpm_max_supply": 2698.7845735086,
+    "speed_headroom_to_supply_B": 0.030245032935622307,
+    "iq_hover_A": 27.86608133622469,
+    "pass_80pct": true,
+    "pass_margin30": true
+   },
+   {
+    "label": "worst case of the sensitivity: cd0 +20 %, incidence -3 deg, lift slope -20 %",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 2113.4388197971703,
+    "rpm_B": 2564.607827675606,
+    "tau_A": 3.708271116621331,
+    "tau_B": 3.7082711166214115,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 1.0300753101726143,
+    "T_A": 18.978412298355273,
+    "T_B": 32.63642193502911,
+    "speed_scale_at_limit": 1.0,
+    "rpm_A_at_limit": 2113.4388197971703,
+    "rpm_B_at_limit": 2564.607827675606,
+    "thrust_margin": 8.881784197001252e-15,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.3153982766804755,
+    "iq_hover_A": 47.08241855615118,
+    "pass_80pct": false,
+    "pass_margin30": false
+   },
+   {
+    "label": "worst case with 2 deg more incidence (net -1 deg instead of -3)",
+    "mass_kg": 5.261450992190003,
+    "W_N": 51.61483423338393,
+    "rpm_A": 1913.6964566953827,
+    "rpm_B": 2313.852558974345,
+    "tau_A": 3.3302173961864012,
+    "tau_B": 3.3302173961864003,
+    "limit_Nm": 3.5999999999999996,
+    "frac_of_limit": 0.925060387829556,
+    "T_A": 19.59919653198569,
+    "T_B": 32.01563770139838,
+    "speed_scale_at_limit": 1.0397155761718753,
+    "rpm_A_at_limit": 1989.7000140911161,
+    "rpm_B_at_limit": 2405.748546530779,
+    "thrust_margin": 0.08100847933441546,
+    "limited_rotor": "B",
+    "rpm_max_supply": 3373.4807168857506,
+    "speed_headroom_to_supply_B": 0.4022582375662218,
+    "iq_hover_A": 42.28242337175239,
+    "pass_80pct": false,
+    "pass_margin30": false
+   }
+  ],
+  "sensor_sweeps": {
+   "sw_imu2": {
+    "S4_hold": {
+     "stats": {
+      "x_rms": 0.027275424550483304,
+      "y_rms": 0.027069638294726944,
+      "x_std": 0.023639205266184352,
+      "y_std": 0.0266249752524952,
+      "x_mean": 0.01360649693316797,
+      "y_mean": -0.004886308444149387,
+      "xy_max": 0.0673088951477831,
+      "xy_end": 0.036965054215781,
+      "tilt_max_deg": 0.9816549770907497,
+      "tilt_rms_deg": 0.42052330602318283,
+      "z_mean": 1.0177461742580765,
+      "z_err_rms": 0.01871743962601044,
+      "steer_max_deg": 16.259765625,
+      "steer_frac_max": 0.32787970902907343,
+      "torque_max": 3.0676296574353548,
+      "torque_mean_A": 2.8198892774057076,
+      "torque_mean_B": 2.826511673404938,
+      "ibus_max": 25.87247352415133,
+      "ibus_mean": 44.09354617446124,
+      "rpm_A": 1745.7780326202078,
+      "rpm_B": 2048.6785713421827,
+      "yaw_end_deg": 0.2288667453949193,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1519.932655557153,
+       "a0_j3": 1381.6639363301908,
+       "a1_j1": 1503.8859347589523,
+       "a1_j2": 1293.3093031816609,
+       "a1_j3": 1054.6746760787805
+      }
+     },
+     "checks": [
+      {
+       "label": "H1 hold 10 s at 1.0 m: xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+       "ok": true,
+       "detail": "rms 0.027/0.027 m (about the mean: 0.024/0.027), tilt 1.0 deg, stage 33 %, torque 3.07 N m, bus 25.9 A, z err rms 0.019 m"
+      }
+     ]
+    },
+    "S4_impulse": {
+     "stats": {
+      "x_rms": 0.14662328515914955,
+      "y_rms": 0.24929975015322056,
+      "x_std": 0.14562035719060545,
+      "y_std": 0.24842236572498014,
+      "x_mean": -0.017120143765218854,
+      "y_mean": -0.020897215940464682,
+      "xy_max": 0.4886879807860001,
+      "xy_end": 0.23447255967579428,
+      "tilt_max_deg": 5.738504354932733,
+      "tilt_rms_deg": 2.850139079036849,
+      "z_mean": 1.0154357436772459,
+      "z_err_rms": 0.017132406425245425,
+      "steer_max_deg": 29.1796875,
+      "steer_frac_max": 0.5884111535008236,
+      "torque_max": 3.0991948216954928,
+      "torque_mean_A": 2.821175208578445,
+      "torque_mean_B": 2.827545294617068,
+      "ibus_max": 26.18023848887651,
+      "ibus_mean": 44.1079149056661,
+      "rpm_A": 1745.0351313778508,
+      "rpm_B": 2048.7734717000008,
+      "yaw_end_deg": 1.4761905823146673,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1529.4993498155634,
+       "a0_j3": 1382.6260127484377,
+       "a1_j1": 1506.5366598543894,
+       "a1_j2": 1295.5873591416885,
+       "a1_j3": 1056.5317739512268
+      }
+     },
+     "t_back": 0.5099999999918197,
+     "checks": [
+      {
+       "label": "H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s",
+       "ok": true,
+       "detail": "peak tilt 5.7 deg, peak excursion 0.49 m, back within 0.1 m at 0.5099999999918197 s, stage max 59 %"
+      }
+     ]
+    }
+   },
+   "sw_flow2": {
+    "S4_hold": {
+     "stats": {
+      "x_rms": 0.01665272727749911,
+      "y_rms": 0.03453133060177663,
+      "x_std": 0.01383172920006139,
+      "y_std": 0.03371034007150117,
+      "x_mean": 0.009273434806744045,
+      "y_mean": -0.007485036098305569,
+      "xy_max": 0.06908944410434456,
+      "xy_end": 0.005317243266898839,
+      "tilt_max_deg": 0.9876949926328649,
+      "tilt_rms_deg": 0.460552169766577,
+      "z_mean": 1.0160660568463624,
+      "z_err_rms": 0.01657461191864195,
+      "steer_max_deg": 17.2265625,
+      "steer_frac_max": 0.347375259295667,
+      "torque_max": 2.9943762849731157,
+      "torque_mean_A": 2.8196863968058032,
+      "torque_mean_B": 2.8260871866053034,
+      "ibus_max": 25.17823124956365,
+      "ibus_mean": 44.08634026706734,
+      "rpm_A": 1745.7940366676344,
+      "rpm_B": 2048.672737901726,
+      "yaw_end_deg": 0.18086654466107185,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1519.3960216370178,
+       "a0_j3": 1380.1684308002727,
+       "a1_j1": 1502.1223602033733,
+       "a1_j2": 1291.7923728589349,
+       "a1_j3": 1053.4378140678004
+      }
+     },
+     "checks": [
+      {
+       "label": "H1 hold 10 s at 1.0 m: xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+       "ok": true,
+       "detail": "rms 0.017/0.035 m (about the mean: 0.014/0.034), tilt 1.0 deg, stage 35 %, torque 2.99 N m, bus 25.2 A, z err rms 0.017 m"
+      }
+     ]
+    },
+    "S4_impulse": {
+     "stats": {
+      "x_rms": 0.14053995114750073,
+      "y_rms": 0.21067652985597582,
+      "x_std": 0.13989526960380613,
+      "y_std": 0.21064637361832206,
+      "x_mean": -0.013445869663963604,
+      "y_mean": -0.0035644794298938074,
+      "xy_max": 0.4145746929575179,
+      "xy_end": 0.20531505252857665,
+      "tilt_max_deg": 5.11104604168659,
+      "tilt_rms_deg": 2.781941544222271,
+      "z_mean": 1.0118875904536215,
+      "z_err_rms": 0.013150341312284848,
+      "steer_max_deg": 26.982421875,
+      "steer_frac_max": 0.544103084713111,
+      "torque_max": 2.994819368578562,
+      "torque_mean_A": 2.821886260379026,
+      "torque_mean_B": 2.828255359494805,
+      "ibus_max": 25.19029292375039,
+      "ibus_mean": 44.126715661006926,
+      "rpm_A": 1745.6191795851203,
+      "rpm_B": 2048.9898797463297,
+      "yaw_end_deg": 1.4228487542071373,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1530.9915845587864,
+       "a0_j3": 1380.0770703439907,
+       "a1_j1": 1502.7227681946865,
+       "a1_j2": 1292.3079150652661,
+       "a1_j3": 1053.858029882999
+      }
+     },
+     "t_back": 0.5099999999918197,
+     "checks": [
+      {
+       "label": "H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s",
+       "ok": true,
+       "detail": "peak tilt 5.1 deg, peak excursion 0.41 m, back within 0.1 m at 0.5099999999918197 s, stage max 54 %"
+      }
+     ]
+    }
+   },
+   "sw_rdrop": {
+    "S4_hold": {
+     "stats": {
+      "x_rms": 0.03083098180320062,
+      "y_rms": 0.031863658891805716,
+      "x_std": 0.03057695150910199,
+      "y_std": 0.03177840034584304,
+      "x_mean": 0.003949617115533287,
+      "y_mean": -0.0023293839169772827,
+      "xy_max": 0.0727921070502138,
+      "xy_end": 0.02009511411486851,
+      "tilt_max_deg": 1.2472196074128798,
+      "tilt_rms_deg": 0.5774267240442684,
+      "z_mean": 1.0147094690972807,
+      "z_err_rms": 0.015462705771190261,
+      "steer_max_deg": 17.138671875,
+      "steer_frac_max": 0.34560293654415847,
+      "torque_max": 3.0208519315127247,
+      "torque_mean_A": 2.8189563474423247,
+      "torque_mean_B": 2.825342422573653,
+      "ibus_max": 25.423124615305444,
+      "ibus_mean": 44.07596436495514,
+      "rpm_A": 1745.8624605183459,
+      "rpm_B": 2048.7721986691904,
+      "yaw_end_deg": 0.22963121489551042,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1517.3075589862403,
+       "a0_j3": 1379.665379480608,
+       "a1_j1": 1501.6094352199077,
+       "a1_j2": 1291.351434663582,
+       "a1_j3": 1053.0783276920677
+      }
+     },
+     "checks": [
+      {
+       "label": "H1 hold 10 s at 1.0 m: xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+       "ok": true,
+       "detail": "rms 0.031/0.032 m (about the mean: 0.031/0.032), tilt 1.2 deg, stage 35 %, torque 3.02 N m, bus 25.4 A, z err rms 0.015 m"
+      }
+     ]
+    },
+    "S4_impulse": {
+     "stats": {
+      "x_rms": 0.12331458054673064,
+      "y_rms": 0.23594922240251748,
+      "x_std": 0.12115036378495134,
+      "y_std": 0.23509380043962855,
+      "x_mean": -0.02300163320701523,
+      "y_mean": -0.020073379067928915,
+      "xy_max": 0.4342197715587863,
+      "xy_end": 0.177170389766462,
+      "tilt_max_deg": 4.565950004413568,
+      "tilt_rms_deg": 2.369875137773276,
+      "z_mean": 1.0153369909591035,
+      "z_err_rms": 0.017057963195911567,
+      "steer_max_deg": 33.22265625,
+      "steer_frac_max": 0.6699380000702149,
+      "torque_max": 3.036974805205986,
+      "torque_mean_A": 2.8209674565896066,
+      "torque_mean_B": 2.827088079107931,
+      "ibus_max": 25.604922626755886,
+      "ibus_mean": 44.10244878429071,
+      "rpm_A": 1745.0364618102608,
+      "rpm_B": 2048.8679488361777,
+      "yaw_end_deg": 1.2019844866062115,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1529.9258332627653,
+       "a0_j3": 1381.941017628232,
+       "a1_j1": 1504.6284586737595,
+       "a1_j2": 1293.9421761782542,
+       "a1_j3": 1055.1851350826917
+      }
+     },
+     "t_back": 0.5099999999918197,
+     "checks": [
+      {
+       "label": "H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s",
+       "ok": true,
+       "detail": "peak tilt 4.6 deg, peak excursion 0.43 m, back within 0.1 m at 0.5099999999918197 s, stage max 67 %"
+      }
+     ]
+    }
+   },
+   "sw_all": {
+    "S4_hold": {
+     "stats": {
+      "x_rms": 0.017786226466953912,
+      "y_rms": 0.032499074039180724,
+      "x_std": 0.017305575010309784,
+      "y_std": 0.03249139780053918,
+      "x_mean": -0.004106936266405063,
+      "y_mean": 0.0007063160562160116,
+      "xy_max": 0.0668439281556813,
+      "xy_end": 0.01659567434107174,
+      "tilt_max_deg": 1.0433917045474117,
+      "tilt_rms_deg": 0.48209585594589544,
+      "z_mean": 1.0144380593038016,
+      "z_err_rms": 0.015827047401460494,
+      "steer_max_deg": 15.908203125,
+      "steer_frac_max": 0.32079041802303937,
+      "torque_max": 3.1186678527900056,
+      "torque_mean_A": 2.819744692637103,
+      "torque_mean_B": 2.826146268599988,
+      "ibus_max": 26.382327798178526,
+      "ibus_mean": 44.092805926189186,
+      "rpm_A": 1745.8924312773067,
+      "rpm_B": 2048.8128403454416,
+      "yaw_end_deg": 0.21669189209926756,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1520.1339161214603,
+       "a0_j3": 1382.1586467361421,
+       "a1_j1": 1504.4194602925643,
+       "a1_j2": 1293.7675906183583,
+       "a1_j3": 1055.0482558495105
+      }
+     },
+     "checks": [
+      {
+       "label": "H1 hold 10 s at 1.0 m: xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A",
+       "ok": true,
+       "detail": "rms 0.018/0.032 m (about the mean: 0.017/0.032), tilt 1.0 deg, stage 32 %, torque 3.12 N m, bus 26.4 A, z err rms 0.016 m"
+      }
+     ]
+    },
+    "S4_impulse": {
+     "stats": {
+      "x_rms": 0.38482281874282664,
+      "y_rms": 0.37723461244200746,
+      "x_std": 0.36893935156264474,
+      "y_std": 0.3769889367595751,
+      "x_mean": -0.10941826489992275,
+      "y_mean": -0.013612288020630517,
+      "xy_max": 1.3316508591681475,
+      "xy_end": 1.3316508591681475,
+      "tilt_max_deg": 16.93812861339399,
+      "tilt_rms_deg": 7.926207767511433,
+      "z_mean": 0.9839982675096156,
+      "z_err_rms": 0.038957501873108535,
+      "steer_max_deg": 44.208984375,
+      "steer_frac_max": 0.891478344008778,
+      "torque_max": 3.3620375702003176,
+      "torque_mean_A": 2.842914152015274,
+      "torque_mean_B": 2.8487227266243473,
+      "ibus_max": 28.627505984832293,
+      "ibus_mean": 44.58784664717643,
+      "rpm_A": 1749.0909804490402,
+      "rpm_B": 2054.1012174360235,
+      "yaw_end_deg": 7.917001811691501,
+      "yaw_rate_rms": 0.0,
+      "pin_max_N": {
+       "a0_j2": 1559.2516386215632,
+       "a0_j3": 1407.3479412863066,
+       "a1_j1": 1537.694970505412,
+       "a1_j2": 1322.4303863818898,
+       "a1_j3": 1078.460146766653
+      }
+     },
+     "t_back": 0.5099999999918197,
+     "checks": [
+      {
+       "label": "H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s",
+       "ok": false,
+       "detail": "peak tilt 16.9 deg, peak excursion 1.33 m, back within 0.1 m at 0.5099999999918197 s, stage max 89 %"
+      }
+     ]
+    }
+   }
+  },
+  "note": "every number [sim], rev 6 plant, controller v3.  CG error: 1 and 2 mm hold with a wander of 0.7 to 1.4 m, 3 mm is lost (tilt 35 deg) unless the trim is preloaded.  Noise, delay and dropout sweeps and the aero sensitivity are in the keys above (stage 6 runs)."
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "park_chain": {
+  "unmatched (notch cut +-0.15 mm, pin nose +-0.10 mm [assumed machining])": {
+   "A": {
+    "name": "A",
+    "play_deg": 0.26043536142310153,
+    "notch_pos_deg": 0.3906530421346522,
+    "pin_pos_deg": 0.26043536142310153,
+    "worst": 0.9115237649808553,
+    "rss": 0.5369012518966793
+   },
+   "B": {
+    "name": "B",
+    "play_deg": 0.16851699856788918,
+    "notch_pos_deg": 0.2527754978518338,
+    "pin_pos_deg": 0.16851699856788918,
+    "worst": 0.5898094949876121,
+    "rss": 0.34740669240373356
+   },
+   "relative": {
+    "worst": 1.5013332599684674,
+    "rss": 0.639495398118801
+   }
+  },
+  "match-drilled flat pin (notch and pin nose set at assembly against the slot, +-0.05 mm [assumed])": {
+   "A": {
+    "name": "A",
+    "play_deg": 0.26043536142310153,
+    "notch_pos_deg": 0.13021768071155077,
+    "pin_pos_deg": 0.13021768071155077,
+    "worst": 0.5208707228462031,
+    "rss": 0.3189668732319585
+   },
+   "B": {
+    "name": "B",
+    "play_deg": 0.16851699856788918,
+    "notch_pos_deg": 0.08425849928394459,
+    "pin_pos_deg": 0.08425849928394459,
+    "worst": 0.33703399713577836,
+    "rss": 0.20639032973832602
+   },
+   "relative": {
+    "worst": 0.8579047199819814,
+    "rss": 0.37991687831533255
+   }
+  },
+  "match-drilled tapered-nose pin (60 deg cone seated by the spring: play 0 under load, +-0.05 mm positions) [v2 design]": {
+   "A": {
+    "name": "A",
+    "play_deg": 0.0,
+    "notch_pos_deg": 0.13021768071155077,
+    "pin_pos_deg": 0.13021768071155077,
+    "worst": 0.26043536142310153,
+    "rss": 0.1841556101230445
+   },
+   "B": {
+    "name": "B",
+    "play_deg": 0.0,
+    "notch_pos_deg": 0.08425849928394459,
+    "pin_pos_deg": 0.08425849928394459,
+    "worst": 0.16851699856788918,
+    "rss": 0.11915951243255817
+   },
+   "relative": {
+    "worst": 0.4289523599909907,
+    "rss": 0.21934511196503959
+   }
+  }
+ },
+ "capture_deg": {
+  "A": 6.278989535680255,
+  "B": 2.8647889756541165
+ },
+ "encoder_deg_per_count": 0.02197265625,
+ "bearings": [
+  {
+   "rotor": "A",
+   "Iz": 0.02778613963273295,
+   "omega": 173.6775627732277,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 21.32011181534788,
+   "rpm": 1658.498557170728,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 96378.0005183297,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2611.645783917445,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 326.5435324893933,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 639747.8387099686,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 17496.213206594264,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 2189.1183848937408,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 104.05000000000001,
+   "L10_h_asym": 5715617.742742741
+  },
+  {
+   "rotor": "B",
+   "Iz": 0.024253581365917765,
+   "omega": 198.97387266159058,
+   "H_Nms": 4.825829010289647,
+   "thrust_N": 31.825183428859965,
+   "rpm": 1900.0605228137688,
+   "v1_7mm_F_rate0.3": 206.8212432981277,
+   "v1_7mm_L10_h_rate0.3": 83716.10467471677,
+   "v1_7mm_s0_rate0.3": 11.243482576265514,
+   "v1_7mm_F_rate1.0": 689.4041443270925,
+   "v1_7mm_L10_h_rate1.0": 2278.6136945226485,
+   "v1_7mm_s0_rate1.0": 4.0031804236868345,
+   "v1_7mm_F_rate2.0": 1378.808288654185,
+   "v1_7mm_L10_h_rate2.0": 284.9974194051046,
+   "v1_7mm_s0_rate2.0": 2.085058880781194,
+   "v2_F_rate0.3": 109.67793205203743,
+   "v2_L10_h_rate0.3": 548922.8895879713,
+   "v2_s0_rate0.3": 17.680554941463747,
+   "v2_F_rate1.0": 365.5931068401248,
+   "v2_L10_h_rate1.0": 15247.982486771178,
+   "v2_s0_rate1.0": 7.048986348190452,
+   "v2_F_rate2.0": 731.1862136802496,
+   "v2_L10_h_rate2.0": 1910.059524023711,
+   "v2_s0_rate2.0": 3.7917748668108384,
+   "asym_N": 91.10000000000001,
+   "L10_h_asym": 6652137.561420635
+  }
+ ],
+ "slipring": {
+  "A": {
+   "n_servos": 6,
+   "stall_all_A_12V": 14.8,
+   "stall_one_A_12V": 4.2,
+   "no_load_all_A_12V": 1.191111111111111,
+   "ring_A_all_stalled": 6.666666666666667,
+   "ring_A_one_stalled": 1.891891891891892,
+   "ring_A_idle": 0.5365365365365365,
+   "mass_servos_g": 287.0
+  },
+  "B": {
+   "n_servos": 6,
+   "stall_all_A_12V": 14.8,
+   "stall_one_A_12V": 4.2,
+   "no_load_all_A_12V": 1.191111111111111,
+   "ring_A_all_stalled": 6.666666666666667,
+   "ring_A_one_stalled": 1.891891891891892,
+   "ring_A_idle": 0.5365365365365365,
+   "mass_servos_g": 287.0
+  }
+ },
+ "slipring_plan": {
+  "rings": 8,
+  "plan": "V+ x3, GND x3, data x2",
+  "per_ring_A": 2.0,
+  "surface_speed_m_s": {
+   "A": 4.168261506557465,
+   "B": 4.775372943878174
+  }
+ },
+ "wiring": {
+  "area_mm2": 97.2390470528093,
+  "bore_mm2": 452.3893421169302,
+  "fill_frac": 0.34391277777777773,
+  "power_study_fill": 0.37,
+  "lead_len_mm": {
+   "A": 260.49799999999993,
+   "B": 196.93749999999997
+  }
+ },
+ "thermal": {
+  "P_cu_W": 79.50962998353837,
+  "C1": 85.74719999999999,
+  "C2": 105.9647106924121,
+  "R12": 0.25,
+  "R2a": 4.0,
+  "dT1_end_hover_K": 81.52156562289404,
+  "dT_adiabatic_K": 183.29076624045834,
+  "dT_v1_lump_K": 78.75450469345377,
+  "T_hover_s": 183.79999999999384,
+  "R12_sensitivity": [
+   [
+    0.25,
+    81.52156562289404
+   ],
+   [
+    0.5,
+    89.71368286275451
+   ],
+   [
+    1.0,
+    104.37499785784422
+   ],
+   [
+    2.0,
+    125.27186608082461
+   ],
+   [
+    4.0,
+    146.30217836661996
+   ]
+  ]
+ },
+ "thermal_options": [
+  {
+   "name": "as built (RO80 class, 20 mm stator)",
+   "P_cu_W": 79.50962998353837,
+   "dT1_K": 81.52156562289404,
+   "T_winding_C": 106.52156562289404,
+   "d_mass_g_per_motor": 0.0,
+   "note": "baseline"
+  },
+  {
+   "name": "longer stator on rotor A (+8 mm = 28 mm, the geometry limit)",
+   "P_cu_W": 56.792592845384554,
+   "dT1_K": 59.864023259861455,
+   "T_winding_C": 84.86402325986145,
+   "d_mass_g_per_motor": 56.32,
+   "note": "Km^2 ~ L: copper loss falls with L; limit +8 mm: bell skirt bottom meets rotor A's stator sleeve flange and the pole drum zone"
+  },
+  {
+   "name": "longer stator on rotor B (+4 mm = 24 mm, the geometry limit)",
+   "P_cu_W": 66.25802498628198,
+   "dT1_K": 68.88799924445836,
+   "T_winding_C": 93.88799924445836,
+   "d_mass_g_per_motor": 28.16,
+   "note": "limit +4 mm: B bell skirt bottom is 2.4 mm over rotor A's top collar; the B stator sleeve is already cut 2 mm"
+  },
+  {
+   "name": "same frame, winding KV 160 with a 2:1 second stage (not designed)",
+   "P_cu_W": 31.058449212319676,
+   "dT1_K": 35.33008855173853,
+   "T_winding_C": 60.33008855173853,
+   "d_mass_g_per_motor": 60.0,
+   "note": "R falls as 1/KV^2 at the same current at half the torque per turn; needs the 8S no-load speed 325 rad/s above the 2 x 199 rad/s = 398 rad/s motor speed: it does NOT; needs 12S or KV 105 with 1.5:1"
+  },
+  {
+   "name": "diameter +12 % (RO90 class, not a part number: scaling only)",
+   "P_cu_W": 40.28205298295395,
+   "dT1_K": 44.12351474492975,
+   "T_winding_C": 69.12351474492975,
+   "d_mass_g_per_motor": 90.0,
+   "note": "blocked: the bell skirt corner is 1.3 mm inside the pocket sphere r 78.5 already (checked); a bigger bell hits the arm pockets"
+  }
+ ],
+ "spokes": {
+  "A_N": 14.487093316752151,
+  "A_MPa": 11.530543660272118,
+  "B_N": 7.902050900046628,
+  "B_MPa": 11.962827057015033
+ },
+ "bolt_bending": [
+  {
+   "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+   "e_mm": 4.299999999999997,
+   "sigma_MPa": 936.8974034990597,
+   "tau_MPa": 108.94155854640236
+  },
+  {
+   "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+   "e_mm": 2.5,
+   "sigma_MPa": 544.7077927320119,
+   "tau_MPa": 108.94155854640236
+  },
+  {
+   "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+   "e_mm": 2.5,
+   "sigma_MPa": 278.8903898787901,
+   "tau_MPa": 69.7225974696975
+  }
+ ],
+ "lock_path": {
+  "F_max_N": 1369.0,
+  "skin_stiffness_N_per_mm": 50.33319555755489,
+  "skin_deflection_mm": 24.478874952239448,
+  "bond_shear_MPa": 1.8732192042010536,
+  "strap_stress_MPa": 68.45,
+  "bolt": [
+   {
+    "case": "v2 as drawn (bush inner face y 40.3), \u00d84",
+    "e_mm": 4.299999999999997,
+    "sigma_MPa": 936.8974034990597,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended inward to y 38.5 (arm lug bore must start at y 38.5), \u00d84",
+    "e_mm": 2.5,
+    "sigma_MPa": 544.7077927320119,
+    "tau_MPa": 108.94155854640236
+   },
+   {
+    "case": "bush extended to y 38.5, bolt \u00d85 (needs rev 5 change)",
+    "e_mm": 2.5,
+    "sigma_MPa": 278.8903898787901,
+    "tau_MPa": 69.7225974696975
+   }
+  ]
+ },
+ "mast_slot_13": {
+  "area_frac": 0.8546673525377688,
+  "I_frac": 0.6650396427878597,
+  "sigma_MPa": 32.40658547778764,
+  "couple_Nm": 9.651658020579294
+ },
+ "mast_slot_14": {
+  "area_frac": 0.8408098422497023,
+  "I_frac": 0.6343920398168906,
+  "sigma_MPa": 34.42496341849973,
+  "couple_Nm": 9.651658020579294
+ },
+ "avionics_room": {
+  "rows": [
+   {
+    "z": 85.5,
+    "rho_inner_mm": 121.78337324938903,
+    "side_for_square_mm": 167.98505743371146
+   },
+   {
+    "z": 100.0,
+    "rho_inner_mm": 110.18820263530938,
+    "side_for_square_mm": 151.58700989325007
+   },
+   {
+    "z": 114.0,
+    "rho_inner_mm": 95.63179387630456,
+    "side_for_square_mm": 131.00113920681892
+   },
+   {
+    "z": 125.0,
+    "rho_inner_mm": 80.72446964830431,
+    "side_for_square_mm": 109.91899910488794
+   },
+   {
+    "z": 135.0,
+    "rho_inner_mm": 62.58146690514695,
+    "side_for_square_mm": 84.26091856334253
+   },
+   {
+    "z": 140.0,
+    "rho_inner_mm": 50.4126968134021,
+    "side_for_square_mm": 67.05167886219688
+   },
+   {
+    "z": 144.0,
+    "rho_inner_mm": 37.48919844435197,
+    "side_for_square_mm": 48.775092195379614
+   }
+  ],
+  "z_start": 85.5,
+  "n_boards_possible": 4,
+  "boards_now": 3
+ }
+}

@@ -1,0 +1,2154 @@
+{
+ "meta": {
+  "file": "hw_interface_power_v3.json",
+  "written_by": "make_interfaces.py",
+  "supersedes": "design2/baseline/hw_interface_power_v2.json (stage 6) and electronics/design/hw_interface_power.json (stage 3/4)",
+  "tags": "[calc] from part values, [sim] from sims/out, [CAD] body3, [repo] repo file, [web] public search text only, [recall] unverified memory, [assumed] design assumption; no datasheet was read; every part class is [recall] or [web]",
+  "rules": "Owner principle (Forest 2026-12-05): the electronics do in simulation what they do in real life; every threshold below is a part value of a schematic or a simulation result, not a script constant. Nothing was checked on hardware.",
+  "pin_crosscheck": {
+   "checks": 221,
+   "ok": 211,
+   "documented_changes": 10,
+   "fails": 0,
+   "script": "design2/pin_crosscheck.py"
+  }
+ },
+ "answers_to_firmware_requests": {
+  "D1": {
+   "status": "ACCEPTED as proposed",
+   "answer": "Winding NTC on PB14 (ADC1_IN5), net NTC_W, as requested. ESC board: the NTC is in the motor harness (connector J6 MOTOR NTC, 2 pins), the divider is on the board: R40 R 10k, C39 C 100n, R41 R 1k (3.3 V analog supply - 10 k - NTC - ground; 1 k series and 100 nF at the pin) [calc]. The 130 C abort and the 115 C derate stay in firmware.",
+   "pad": "PB14",
+   "pin_number": "28",
+   "thermal_note": "winding at the end of the 164 s hover: 101.6 C with R12 (stator to mast) 0.25 K/W [assumed]; it reaches the 130 C abort only if R12 >= 1.25 K/W; max thrust held to the pack limit (about 145.0 s) gives 116.0 C [sim s_thermal3]. R12 needs a bench test: at 2 K/W the abort comes at 139.0 s, before the hover ends."
+  },
+  "D2a": {
+   "status": "OBSOLETE (the part is gone)",
+   "answer": "body3 has no A solenoid: park A is two seam servos on rotor B that put pins into two lugs on rotor A [CAD body3 park_spec.json]. The power board no longer has a solenoid driver: J6.6 (EN_SOL) is GROUND, flight board pad PF2 is free. The seam servos are bistable (detent 8 N holds each end with no power [CAD]); they are driven over the rotor B servo buses, so there is no hold current to answer. The questions about duty and a pull-in pulse disappear. (The stage 6 power board could not pull the repo solenoid in over 9 mm: sims/s_sol.py, moved to baseline.)",
+   "firmware_change": "stop driving EN_SOL; park A = SERVO_MOVE of the two seam servos on rotor B (ids below)"
+  },
+  "D2b": {
+   "status": "ANSWERED, one choice for Forest",
+   "answer": "Recommended: the B park pin servo is an SCS0009-class BUS servo on the flight board steering bus (one more id; the position read-back replaces a limit switch). Supply: J5 of the power board, 5 V through the eFuse U7 (limit 1.5 A, enable EN_LOCKB PD13, fault FLT_LOCKB PE14 active low, 10 k pull-up). One SCS0009-class servo stalls at 0.9 A at 6 V [CAD park_spec.json, recall]; 5 V gives less [recall]. If the part is a PWM micro servo instead: LOCKB_PWM (PE2, TIM3, 50 Hz) stays; the pulse widths belong to the servo that is bought: 1000 / 2000 us are firmware [assumed] and stay until then. Hold: the detent keeps each end with no power [CAD], so EN_LOCKB can drop about 1 s after each move (the firmware may keep it on: harmless, 0.9 A stall limit of the servo, 1.5 A eFuse). FLT_LOCKB is active low [calc: 10 k pull-up, eFuse pulls low].",
+   "decision": "bus servo or PWM servo (decisions_for_forest)"
+  },
+  "D2c": {
+   "status": "ANSWERED",
+   "answer": "PARK_A_IN (PE9) and PARK_A_OUT (PF10) are removed from the plan (no A pole pin on the fixed body); the pads are free. PARK_B_IN (PD10) and PARK_B_OUT (PD9) stay as inputs for a Hall switch on the B bracket and a magnet in the pin (body3 suggestion, NOT drawn in body3 [assumed]): ACTIVE LOW (low = pin in that position), open-drain output, pull-up needed on the flight board: 100 k to 3.3 V with 10 nF at the pin (same circuit as the rotor bolt-in inputs, sims/s_lockin.py); the firmware must set the internal pull-up (40 k [recall]) or the board gets the 100 k. The seam pins have no sensor: their state is the servo position read-back (bus id 4 on rotor B, below).",
+   "polarity": "active low, open drain, 100 k pull-up, 10 nF"
+  },
+  "D3": {
+   "status": "NO ELECTRICAL ANSWER",
+   "answer": "The scale of the SCS0009 is a bench fact (read the angle limit registers of the real servo). The boards do not depend on it. The pose windows of body3 are in counts at 0.0879 deg per count (4096 per turn); with 0.293 deg per count (1024 over 300 deg) they are 3.3 times fewer counts: the crank window of the propeller pose would be about 7 counts instead of 24.6 [calc]."
+  },
+  "D4": {
+   "status": "NO HARDWARE CHANGE",
+   "answer": "The kill path stays: FAULT_N low (flight board or dead flight board, 10 k pull-down on the ESC) -> AND gate -> TIM1 break. With the 200 uF hold-up the ESC logic keeps running after a bus collapse (46.3 ms at 0 V bus, 1.4 W [sim s_holdup]), so a silent ESC after a BMS trip is now an ESC that can still send its fault frame."
+  },
+  "D5": {
+   "status": "ANSWERED: the stall-sum budget is replaced",
+   "budget_mA_at_12V": 8500,
+   "answer": "Set ROTOR_BUDGET_MA = SQ_BUDGET_MA = 8500 mA at 12 V, counted with the TORQUE LIMIT of each servo, not its stall current. Torque limits (body3, rev 6.1 [repo]): crank 3.9 N m = 3.4 A, winch 0.60 N m = 0.74 A, one arm swing 4.15 A, two arms on one board 8.29 A [calc s_budget]. Margin: 8.5 A is 1.03 x the two-arm sum at the limits (8.29 A), 0.71 x the 12 V buck limit (12 A), 0.94 x the I12_HI flag (9.0 A). The stall sum of two arms (13.8 A) is NOT allowed: it exceeds the buck and the ring (see below). MOVE9 must carry the torque limit (crank 3.9 N m, winch 0.60 N m) on every crank and winch move that can stall. At a pack of 26.4 V the ring carries 4.23 A in total at the budget (71.0 % of the 2 A of each of three V+ rings) [sim/calc s_budget].",
+   "sequencing_constraint": "stand-up only with the loaded pack above 26.4 V (the supply sim passes there at the budget and at the plant peak of 7.0 A); both arms of one rotor board may move together within 8.5 A; a plant peak of 7.0 A for about 0.6 s above 5 A was measured on rotor board A [sim s_standup_current]",
+   "hardware_if_ignored": "stall sum 13.8 A at 26.4 V: both 12 V arm eFuses latch off at 19.7 ms [sim s_standup_supply]; the servos lose power, the MCU (own 3.3 V buck) stays up"
+  },
+  "D6": {
+   "status": "NO HARDWARE CHANGE",
+   "answer": "none"
+  },
+  "SB1": {
+   "status": "INFO, no hardware change",
+   "answer": "The sensor board is not drawn in design2. The barometer is on the flight board (avionics hw_interface.json), as the firmware found. Nothing to change here."
+  },
+  "SB2": {
+   "status": "CONFIRMED from the pin data",
+   "answer": "Pin plan: SENSOR LINK_TX = PA9 (pin 19), LINK_RX = PA10 (pin 21), LINK_DE = PA12 (pin 23) (pad and package pin number from the KiCad symbol library [kicad-lib]). Package pin 23 is 'PA12 [PA10]' (dual-bonded pad, reset value of the remap bit selects PA12 [recall]); the plan uses PA12 for LINK_DE. The sensor board has no schematic in design2: the avionics engineer must check the wire on the board."
+  },
+  "STEER1": {
+   "status": "INFO",
+   "answer": "No hardware change. The flight board steering bus is LPUART1 single wire with a tri-state buffer enabled by STEER_DIR (PB0); it hears its own transmission unless the buffer or the UART half-duplex mode blocks it: the master must drop the echo (as on the rotor buses)."
+  },
+  "CLK1": {
+   "status": "ANSWERED; one finding",
+   "answer": "The stage 6 ESC board had NO crystal: PF0 and PF1 were open (the MCU block left them unconnected). v3 adds Y1, 8 MHz, 3.2 x 2.5 mm, with 2 x 10 pF load capacitors [assumed values], on PF0/PF1: this is the HSE the firmware assumes. The flight board is not in design2 (avionics engineer). The 4.048 Mbit/s data phase (+1.19 %) is accepted by the hardware: both ends of each ESC bus are the same firmware family at 85 MHz; the transceiver class is rated 5 Mbit/s [recall]. Alternative for the firmware: a 20 MHz crystal gives exact 1 and 4 Mbit/s with the FDCAN clock taken from HSE and 170 MHz CPU [recall: clock tree not checked]; not built."
+  }
+ },
+ "current_budget": {
+  "question": "Can the rotor board supply the stand-up?  Answer: yes at the torque-limited budget of 8.5 A at 12 V per rotor board and a loaded pack of at least 26.4 V; no for the stall sum (13.8 A).",
+  "budget_A_at_12V": 8.5,
+  "budget_mA_firmware": 8500,
+  "servo_currents": {
+   "stall_A": {
+    "crank": 4.2,
+    "winch": 2.7,
+    "sel": 0.9
+   },
+   "torque_limit_Nm": {
+    "crank": 3.9,
+    "winch": 0.6
+   },
+   "current_at_limit_A": {
+    "crank": 3.4040816326530607,
+    "winch": 0.7420408163265306
+   },
+   "arm_swing_at_limit_A": 4.146122448979591,
+   "two_arms_stall_sum_A": 13.8,
+   "two_arms_at_limit_A": 8.292244897959183,
+   "prov": "[repo rev5/arms_actuators.json, rev6 torque limits] [calc]"
+  },
+  "plant": {
+   "peak_board_A": {
+    "sync": 7.000787220604282,
+    "A_first": 6.993713240866182
+   },
+   "peak_board_B": {
+    "sync": 3.1988770126639015,
+    "A_first": 2.790097257885513
+   },
+   "prov": "[sim] s_standup_current.py (co-simulation of the stand-up with the two servo currents)"
+  },
+  "chain_at_26p4V_budget": {
+   "v_pack": 26.4,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 4.234111969351519,
+   "per_vplus_ring_A": 1.4113706564505062,
+   "pct_of_2A": 70.56853282252531,
+   "drop_V": 0.40986203863322707,
+   "p_contacts_W": 0.17927704169005795,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  "chain_at_22p4V_budget": {
+   "v_pack": 22.4,
+   "case": "budget 8.5 A",
+   "i12_A": 8.5,
+   "i_ring_total_A": 5.020526015529953,
+   "per_vplus_ring_A": 1.6735086718433176,
+   "pct_of_2A": 83.67543359216587,
+   "drop_V": 0.4859869183032995,
+   "p_contacts_W": 0.2520568147261306,
+   "p_buck_loss_W": 7.705017921146946,
+   "over_hotswap_limit": false
+  },
+  "chain_at_26p4V_stall_sum": {
+   "v_pack": 26.4,
+   "case": "stall sum 13.8 A",
+   "i12_A": 13.8,
+   "i_ring_total_A": 6.9316087764181455,
+   "per_vplus_ring_A": 2.3105362588060485,
+   "pct_of_2A": 115.52681294030242,
+   "drop_V": 0.6709797295572766,
+   "p_contacts_W": 0.4804720022931706,
+   "p_buck_loss_W": 12.492114695340494,
+   "over_hotswap_limit": true
+  },
+  "limits": {
+   "ring_per_V_plus_ring_A": 2.0,
+   "ring_rating_prov": "[web] SenRing SNM022A-12 reseller listing: 2 A per circuit, 250 to 300 rpm (NOT the rotor speed of 1770 to 2080 rpm: see unproven)",
+   "hot_swap_U1": {
+    "part_class": "TPS2663 family [web search result: 4.5 to 60 V, 31 mohm, 0.6 to 6 A adjustable]",
+    "limit_A": 5.5,
+    "per_V_plus_ring_A": 1.83
+   },
+   "buck_12V": {
+    "part_class": "LT8648S family [web search result: 42 V, 15 A class]",
+    "limit_A": 12.0,
+    "inductor_uH": 4.7,
+    "shunt_mohm": 3.0
+   },
+   "arm_efuse_A": 5.0,
+   "six_V_efuse_A": 2.0,
+   "I12_HI_flag_A": 9.0,
+   "power_board_ring_feed": {
+    "limit_A": 5.5,
+    "fuse_F2_A": 15.0,
+    "J1_connector_A": 20.0,
+    "both_feeds_A": 11.0
+   }
+  },
+  "supply_sim": {
+   "budget_29p6V": {
+    "v12_min_V": 11.98889117,
+    "v3v3_min_V": 3.328024668,
+    "vin_min_V": 29.30334437,
+    "i_ring_total_peak_A": 3.44554768,
+    "i_ring_total_end_A": 3.4351285266,
+    "i_per_vplus_ring_end_A": 1.1450428421999999,
+    "s12a_end_V": 11.88500375,
+    "s12b_end_V": 11.88500375,
+    "attempt": "as requested",
+    "t_trip_flt_12a_ms": null,
+    "t_trip_flt_12b_ms": null
+   },
+   "budget_26p4V": {
+    "v12_min_V": 11.98889119,
+    "v3v3_min_V": 3.328023635,
+    "vin_min_V": 26.06756552,
+    "i_ring_total_peak_A": 3.861393258,
+    "i_ring_total_end_A": 3.861383029,
+    "i_per_vplus_ring_end_A": 1.2871276763333335,
+    "s12a_end_V": 11.88500375,
+    "s12b_end_V": 11.88500375,
+    "attempt": "tmax 20 us, Gear",
+    "t_trip_flt_12a_ms": null,
+    "t_trip_flt_12b_ms": null
+   },
+   "plant_peak_26p4V": {
+    "v12_min_V": 11.98889119,
+    "v3v3_min_V": 3.328023918,
+    "vin_min_V": 26.11964149,
+    "i_ring_total_peak_A": 3.256517019,
+    "i_ring_total_end_A": 3.256510718,
+    "i_per_vplus_ring_end_A": 1.0855035726666666,
+    "s12a_end_V": 11.89604493,
+    "s12b_end_V": 11.90608236,
+    "attempt": "tmax 20 us, Gear",
+    "t_trip_flt_12a_ms": null,
+    "t_trip_flt_12b_ms": null
+   },
+   "stall_sum_26p4V": {
+    "v12_min_V": 11.98011422,
+    "v3v3_min_V": 3.32802346,
+    "vin_min_V": 25.98289809,
+    "i_ring_total_peak_A": 4.844827797,
+    "i_ring_total_end_A": 0.01903327463,
+    "i_per_vplus_ring_end_A": 0.006344424876666667,
+    "s12a_end_V": 6.950081399e-09,
+    "s12b_end_V": 6.950081441e-09,
+    "attempt": "tmax 20 us, Gear",
+    "t_trip_flt_12a_ms": 19.74992572,
+    "t_trip_flt_12b_ms": 19.74992572
+   },
+   "prov": "[sim] s_standup_supply.py"
+  },
+  "thermal": {
+   "rotor_board_W": {
+    "budget 8.5 A at 24 V": {
+     "i12_A": 8.5,
+     "i_in_A": 4.569892473118279,
+     "buck_W": 7.677419354838703,
+     "hotswap_W": 0.6474014336917561,
+     "shunt_W": 0.21675,
+     "efuse_W": 1.08375,
+     "mcu_3v3_W": 0.4,
+     "total_W": 10.02532078853046
+    },
+    "plant peak A 7.0 A at 24 V": {
+     "i12_A": 7.0,
+     "i_in_A": 3.7634408602150535,
+     "buck_W": 6.322580645161285,
+     "hotswap_W": 0.43906810035842286,
+     "shunt_W": 0.147,
+     "efuse_W": 0.735,
+     "mcu_3v3_W": 0.4,
+     "total_W": 8.043648745519707
+    },
+    "hover holding 1.5 A at 28 V [assumed]": {
+     "i12_A": 1.5,
+     "i_in_A": 0.6912442396313364,
+     "buck_W": 1.3548387096774182,
+     "hotswap_W": 0.014812376563528637,
+     "shunt_W": 0.00675,
+     "efuse_W": 0.03375,
+     "mcu_3v3_W": 0.4,
+     "total_W": 1.8101510862409467
+    }
+   },
+   "board_C_end_hover": 44.31697881287904,
+   "burst_adiabatic_K": {
+    "1.0": {
+     "adiabatic_dT_K": 0.55696226602947
+    },
+    "5.0": {
+     "adiabatic_dT_K": 2.78481133014735
+    },
+    "10.0": {
+     "adiabatic_dT_K": 5.5696226602947
+    },
+    "30.0": {
+     "adiabatic_dT_K": 16.7088679808841
+    },
+    "60.0": {
+     "adiabatic_dT_K": 33.4177359617682
+    }
+   },
+   "prov": "[sim] s_thermal3.py, constants [assumed] (20 g, 18 J/K, 15 K/W)"
+  },
+  "precharge_effect_of_holdup": {
+   "t_close_ms_soc90": 129.9,
+   "t_close_ms_stage6": 92.8,
+   "e_per_precharge_resistor_J": 0.259,
+   "limit_J": 0.3,
+   "note": "the two 200 uF hold-up banks slow the BMS precharge from 92.8 to about 130 ms and raise the energy in each of the three 68 ohm resistors to about 0.26 J of 0.3 J [sim s1_powerup]: the 150 ms limit [assumed] has 20 ms left"
+  }
+ },
+ "holdup": {
+  "why": "stage 6 S9: hard BMS trip at hover collapsed the bus in about 3 ms; the ESC logic died 3.1 ms after the trip and both MCUs reset twice",
+  "parts": {
+   "R42": "4.7 ohm, 2512, 2 W class (pulse rated)",
+   "D7": "Schottky 60 V 1 A class, model without junction capacitance",
+   "C47_C48": "2 x 100 uF 50 V aluminium electrolytic, 8 x 12 mm radial, OFF-BOARD beside the ESC housing, pads J7",
+   "C49": "1 uF 50 V ceramic",
+   "volume_cm3": 1.21,
+   "prov": "[calc]/[assumed] sizes; ESR 0.3 ohm [assumed]"
+  },
+  "sizing": {
+   "C_needed_uF": 83.0,
+   "C_fitted_uF": 200.0,
+   "assumptions": {
+    "P_logic_W": 1.6,
+    "hold_ms": 15.0,
+    "V0_V": 28.2,
+    "Vmin_V": 14.8,
+    "note": "P_logic 1.6 W is the sizing.py logic loss; 15 ms = UV detect 1 ms + safe-state write + one CAN fault frame [assumed]; Vmin = buck dropout 13.8 V + 1 V [web/recall class, S-LOGIC-SAG]"
+   }
+  },
+  "charge": {
+   "peak_A_at_30V_step": 6.4,
+   "energy_in_R42_mJ": 90.0,
+   "tau_ms": 0.94,
+   "can_voltage_fraction_at_43p3V": 0.866
+  },
+  "replay_of_stage6_s9": {
+   "attempt": "tmax 5e-05 ",
+   "t_trip_s": 0.082535,
+   "vbus_min_V": 8.934215373,
+   "vbus_end_V": 19.07445201,
+   "vhu_min_V": 18.4046797,
+   "vhu_end_V": 18.4046797,
+   "v12_min_V": 11.9888882,
+   "v3v3_min_V": 3.328025245,
+   "v3v3_end_V": 3.32802528,
+   "v12_end_V": 11.98889119,
+   "vhu_max_V": 28.9080335,
+   "i_charge_peak_A": 1.175513344680851,
+   "stage6_values": "logic down 3.1 ms after the trip, 3.3 V rail 0 V, MCUs reset twice (stage 6 s9_bms_cutoff.json)"
+  },
+  "hold_time_vs_C_uF": {
+   "0": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 2.5892316299999973,
+    "t_v12_below_8_ms": 1.6303306499999977,
+    "t_v12_below_11p4_ms": 0.5998291199999992,
+    "vhu_end_V": -0.1065751641,
+    "vhu_peak_after_collapse_V": 37.18493962
+   },
+   "50": {
+    "attempt": "tmax 2.5e-05 ",
+    "t_v3v3_below_2p7_ms": 12.518930300000001,
+    "t_v12_below_8_ms": 11.567252559999998,
+    "t_v12_below_11p4_ms": 11.400081739999997,
+    "vhu_end_V": 13.21461329,
+    "vhu_peak_after_collapse_V": 28.86790422
+   },
+   "100": {
+    "attempt": "tmax 2.5e-05 ",
+    "t_v3v3_below_2p7_ms": 23.641564819999996,
+    "t_v12_below_8_ms": 22.683548939999998,
+    "t_v12_below_11p4_ms": 22.588388639999998,
+    "vhu_end_V": 13.63470039,
+    "vhu_peak_after_collapse_V": 28.86825055
+   },
+   "200": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 46.28849914,
+    "t_v12_below_8_ms": 45.132673919999995,
+    "t_v12_below_11p4_ms": 44.967534570000005,
+    "vhu_end_V": 13.7824899,
+    "vhu_peak_after_collapse_V": 28.86680155
+   },
+   "300": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 68.7464355,
+    "t_v12_below_8_ms": 67.7318105,
+    "t_v12_below_11p4_ms": 67.34291846999999,
+    "vhu_end_V": 13.76405751,
+    "vhu_peak_after_collapse_V": 28.86685262
+   }
+  },
+  "hold_time_200uF_ms": 46.3,
+  "answer_does_the_ESC_regain_control": "The logic never resets in the replay (3.3 V stays at 3.328 V, 12 V at 11.99 V). The ESC firmware sees its own UV trip at 21 V (cx_esc.c) and its safe-state write is inside the 46.3 ms of hold at 0 V bus. It does not regain TORQUE control: the discharge FET of the BMS is open, the bus is not fed (the bus recovers to 19.0 V in the replay from the motor and bank energy only). What it regains is the right to report: a fault frame and a safe state, no reset loop.",
+  "limits": "[sim] s_holdup.py is a REPLAY of the stage 6 S9 bus voltage into the new board netlist plus a collapse to 0 V test; the full S9 co-simulation with the v3 netlist runs now too (s9_bms_cutoff.json: logic outage 0.0 ms, 0 MCU resets after the trip, bus minimum 8.6 V, bus at 14.7 V 289 ms after the trip) [sim]."
+ },
+ "uv_warning": {
+  "hardware": {
+   "falling_V": 27.04,
+   "rising_V": 28.04,
+   "formula": "COMPREF reference 1.242 V [assumed], 100 k / 4k7 with 330 k hysteresis, 2u2 filter [calc]",
+   "output": "UV_WARN_N, push-pull 3.3 V, low = warning, power board J8.5 -> flight board PB15",
+   "warn_to_trip_s_by_pack_R_mohm": {
+    "30": 31.0,
+    "40": 42.0,
+    "50": 58.0,
+    "60": 76.0
+   },
+   "prov": "[sim] s_uv_estimator.py (DC pack model, constant-power hover 1255 W, trip at 2.8 V per cell loaded)"
+  },
+  "finding": "Electronics alone cannot give 60 s [assumed landing time] for every pack: the voltage threshold at the power board gives 31 to 76 s for pack resistance 30 to 60 mohm. A fixed IR compensation (45 mohm) still leaves 4.4 % of the Monte Carlo packs under 60 s.",
+  "flight_board_estimate_spec": {
+   "policy": "P2: coulomb counter + resistance from the take-off current step + a table of the remaining hover time to the trip; warn when t_trip(SOC_est, R_est) <= T_WARN",
+   "T_WARN_s": 110,
+   "result": {
+    "p01_s": 69.99,
+    "p05_s": 76.0,
+    "p50_s": 94.0,
+    "min_s": 66.0,
+    "max_s": 129.0,
+    "frac_below_60s": 0.0,
+    "mean_usable_flight_s": 102.883,
+    "mean_flight_to_trip_s": 196.996
+   },
+   "first_percentile_s": 70.0,
+   "flight_time_given_up_s": 94.0,
+   "inputs": "pack current (power board J6.11 ADC_IIN, scale from the current sensor), loaded pack voltage (flight board ADC), rest voltage before spool-up, flight time",
+   "R_est": "R_est = (V_rest - V_hover) / (I_hover - I_rest), averaged 3 s after the spool-up, assumed error sigma 3 mohm (V noise 20 mV, I error 1 A) [assumed]",
+   "SOC_est": "SOC from the rest voltage via the OCV table (error sigma 3 % SOC [assumed]); then SOC_est = SOC_rest_est - integral(I dt) / 2.7 Ah; the true capacity is 85 to 100 % of 2.7 Ah [assumed]: SOC_est is optimistic in an aged pack",
+   "table": {
+    "shape": [
+     51,
+     13
+    ],
+    "axes": "SOC 0..1 in 51 steps, pack R 20..80 mohm in 13 steps, value = seconds of hover until the BMS trip at constant power [sim s_uv_estimator.table()]"
+   },
+   "priority": "the hardware warning stays as the backstop: whichever comes first wins",
+   "flight_policy_if_electronics_alone_cannot": "land on the estimate; with only the 27.04 V hardware warning plan for 31 s (30 mohm pack)",
+   "prov": "[sim] sigmas [assumed]"
+  }
+ },
+ "park_and_pose": {
+  "seam_servos_A": {
+   "count": 2,
+   "azimuth_deg": [
+    143.0,
+    323.0
+   ],
+   "model": "SCS0009 class bus servo, 6 V, 0.9 A stall [CAD/assumed]",
+   "on": "rotor B",
+   "supply": "6 V from the rotor B board: one seam servo on each of the two 6 V eFuse branches (2.0 A limit; lock servo 0.9 A + seam servo 0.9 A = 1.8 A at stall), arm-harness connector J11 (arm 1) and J12 (arm 3), pin 1 'S6x'",
+   "bus_id": "4 on rotor B bus A (seam servo 1, az 143) and 4 on rotor B bus B (seam servo 2, az 323) [assumed ids; body3 asked for both on bus B: the 2.0 A branch limit cannot carry three servos on one branch]",
+   "current": "0.9 A stall at 6 V each, one at a time in the sequence [CAD]; 6 V buck load rises by at most 0.9 A on one branch",
+   "holding": "none: bistable detent 8 N holds each end with no power [CAD]; the pins are retracted in flight"
+  },
+  "B_pin_servo": {
+   "model": "SCS0009 class",
+   "on": "fixed body, flight board steering bus (recommended) or PWM",
+   "supply": "5 V, power board J5 through eFuse U7 1.5 A, EN_LOCKB (PD13), FLT_LOCKB (PE14)",
+   "note": "2 wires of J5 + the bus wire in the mast bore: 3 wires [CAD body3 changes_for_others.md item 3]"
+  },
+  "pose_sense_inputs": {
+   "where": "rotor board J5 BOLT HALLS, 10 pins: 1 HALL0 (3.3 V through 100 ohm for arm 0/1), 2 GND, 3 LOCK1, 4 LOCK2, 5 LOCK3, 6 HALL1 (3.3 V through 100 ohm for arm 2/3), 7 GND, 8 LOCK4, 9 LOCK5, 10 LOCK6; the wire is 28 AWG [CAD pose_sense.json]",
+   "per_pin": "100 k pull-up to 3.3 V on the board, 1 k series, 10 nF to ground at the MCU pin (1 ms with the pull-up), MCU debounce 5 ms [repo]; Hall switch is omnipolar open drain: low = bolt in the jaw",
+   "use": {
+    "rotor_A": "arm 0: LOCK1 (L2); arm 2: LOCK4 (L2); LOCK2, LOCK3, LOCK5, LOCK6 unused",
+    "rotor_B": "arm 1: LOCK1 (L0), LOCK2 (L0n), LOCK3 (L1); arm 3: LOCK4, LOCK5, LOCK6",
+    "prov": "[CAD pose_sense.json rotor_mcu_pins]"
+   },
+   "ring_wires": "none: the six pose bits go to the flight computer in the existing RS-485 status frame (masks 0x09 stow, 0x12 prop, 0x24 legs, unchanged) [CAD]",
+   "filter_sim": {
+    "in_chatter_last_edge_ms": 1.3,
+    "in_time_below_0p3Vdd_after_last_edge_us": 0.05000000000013674,
+    "in_pin_min_V": 0.03429481096,
+    "in_pin_max_during_chatter_V": 3.20265908,
+    "out_time_above_0p7Vdd_ms": 1.2339210330000001,
+    "noise_pin_pkpk_V": 0.00010218500000025443,
+    "cut_pin_V": 3.29999967,
+    "short_signal_pin_V": 0.03268135475,
+    "short_hall_supply_current_mA": 32.98448166,
+    "short_hall_supply_current_end_mA": 32.98448166,
+    "firmware_note": "falling edge (bolt in) 10 us, rising edge (bolt out) about 1.2 ms: the hardware filter acts on the release only; the firmware debounce 5 ms [repo] covers both"
+   },
+   "directions": "open or cut wire reads HIGH = bolt not in = the stand-up faults LOCK (safe); signal shorted to ground reads LOW = bolt in: the firmware bolt-out check must catch it (not caught by hardware); Hall supply wire shorted: the 100 ohm limits it to about 33 mA [sim s_lockin]",
+   "prov": "[sim] s_lockin.py"
+  }
+ },
+ "esc": {
+  "mcu": "STM32G431CBTx (LQFP-48) [kicad-lib], one per rotor",
+  "pins": [
+   {
+    "signal": "PWM_AH",
+    "pad": "PA8",
+    "pin_number": "30",
+    "function": "TIM1_CH1",
+    "direction": "out",
+    "net": "PWM_AH",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U1",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R1",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_AL",
+    "pad": "PA7",
+    "pin_number": "15",
+    "function": "TIM1_CH1N",
+    "direction": "out",
+    "net": "PWM_AL",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U1",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R2",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_BH",
+    "pad": "PA9",
+    "pin_number": "31",
+    "function": "TIM1_CH2",
+    "direction": "out",
+    "net": "PWM_BH",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U2",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R9",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_BL",
+    "pad": "PB0",
+    "pin_number": "16",
+    "function": "TIM1_CH2N",
+    "direction": "out",
+    "net": "PWM_BL",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U2",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R10",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_CH",
+    "pad": "PA10",
+    "pin_number": "32",
+    "function": "TIM1_CH3",
+    "direction": "out",
+    "net": "PWM_CH",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R17",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "PWM_CL",
+    "pad": "PB1",
+    "pin_number": "17",
+    "function": "TIM1_CH3N",
+    "direction": "out",
+    "net": "PWM_CL",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "HB_GATE_DRIVER",
+      "value": "gate driver"
+     },
+     {
+      "ref": "R18",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FAULT_N",
+    "pad": "PA4",
+    "pin_number": "12",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FAULT_N",
+    "note": "v2: read-back of the line the flight board drives (push-pull, high = run); ESC board 10 k pull-down only, so a dead flight board reads as FAULT; INPUT only on the ESC",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     },
+     {
+      "ref": "R33",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "J5",
+      "type": "CONN6",
+      "value": "COMMAND"
+     }
+    ]
+   },
+   {
+    "signal": "FAULT_BRK",
+    "pad": "PA6",
+    "pin_number": "14",
+    "function": "TIM1_BKIN",
+    "direction": "in",
+    "net": "BRK_N",
+    "note": "v2: TIM1 break input. Net BRK_N = AND(FAULT_N, OC_OK): low when the flight board drives FAULT_N low, when FAULT_N is pulled low by the dead flight board, or when the over-current window comparator trips. Forces all six gate signals low in hardware",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     },
+     {
+      "ref": "R34",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "BMS_ALERT",
+    "pad": "PB11",
+    "pin_number": "25",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "BMS_ALERT",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J5",
+      "type": "CONN6",
+      "value": "COMMAND"
+     },
+     {
+      "ref": "R60",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "CAN_TX",
+    "pad": "PA12",
+    "pin_number": "34",
+    "function": "FDCAN1_TX",
+    "direction": "out",
+    "net": "CMD_TX",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "CAN_XCVR",
+      "value": "CAN FD"
+     }
+    ]
+   },
+   {
+    "signal": "CAN_RX",
+    "pad": "PA11",
+    "pin_number": "33",
+    "function": "FDCAN1_RX",
+    "direction": "in",
+    "net": "CMD_RX",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "CAN_XCVR",
+      "value": "CAN FD"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_SCK",
+    "pad": "PB3",
+    "pin_number": "40",
+    "function": "SPI3_SCK",
+    "direction": "out",
+    "net": "ENC_SCK",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R52",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_MISO",
+    "pad": "PB4",
+    "pin_number": "41",
+    "function": "SPI3_MISO",
+    "direction": "in",
+    "net": "ENC_MISO",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R55",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_MOSI",
+    "pad": "PB5",
+    "pin_number": "42",
+    "function": "SPI3_MOSI",
+    "direction": "out",
+    "net": "ENC_MOSI",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R53",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_CS",
+    "pad": "PB12",
+    "pin_number": "26",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "ENC_CS",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R54",
+      "type": "R",
+      "value": "33R"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_A",
+    "pad": "PB6",
+    "pin_number": "43",
+    "function": "TIM4_CH1",
+    "direction": "in",
+    "net": "ENC_A",
+    "note": "timer in encoder mode",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R56",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C43",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_B",
+    "pad": "PB7",
+    "pin_number": "44",
+    "function": "TIM4_CH2",
+    "direction": "in",
+    "net": "ENC_B",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R57",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C44",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ENC_I",
+    "pad": "PB13",
+    "pin_number": "27",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "ENC_I",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R58",
+      "type": "R",
+      "value": "330R"
+     },
+     {
+      "ref": "C45",
+      "type": "C",
+      "value": "100p"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IA",
+    "pad": "PA0",
+    "pin_number": "8",
+    "function": "ADC1_IN1",
+    "direction": "in",
+    "net": "IA",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R25",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C19",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IB",
+    "pad": "PA1",
+    "pin_number": "9",
+    "function": "ADC2_IN2",
+    "direction": "in",
+    "net": "IB",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R26",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C20",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_IC",
+    "pad": "PA2",
+    "pin_number": "10",
+    "function": "ADC1_IN3",
+    "direction": "in",
+    "net": "IC",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R27",
+      "type": "R",
+      "value": "47R"
+     },
+     {
+      "ref": "C21",
+      "type": "C",
+      "value": "1n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_VBUS",
+    "pad": "PA5",
+    "pin_number": "13",
+    "function": "ADC2_IN13",
+    "direction": "in",
+    "net": "VBUS_S",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R35",
+      "type": "R",
+      "value": "100k"
+     },
+     {
+      "ref": "R36",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C22",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_V12",
+    "pad": "PB2",
+    "pin_number": "18",
+    "function": "ADC2_IN12",
+    "direction": "in",
+    "net": "V12_S",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R37",
+      "type": "R",
+      "value": "30k"
+     },
+     {
+      "ref": "R38",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C23",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTC",
+    "pad": "PA3",
+    "pin_number": "11",
+    "function": "ADC1_IN4",
+    "direction": "in",
+    "net": "NTC_S",
+    "note": "board NTC on the FET field (v1 name kept)",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R39",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "RT1",
+      "type": "NTC",
+      "value": "10k NTC"
+     },
+     {
+      "ref": "C24",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "SWDIO",
+    "pad": "PA13",
+    "pin_number": "37",
+    "function": "SYS_JTMS-SWDIO",
+    "direction": "bidir",
+    "net": "SWDIO",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "SWCLK",
+    "pad": "PA14",
+    "pin_number": "38",
+    "function": "SYS_JTCK-SWCLK",
+    "direction": "in",
+    "net": "SWCLK",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "NRST",
+    "pad": "PG10",
+    "pin_number": "7",
+    "function": "NRST",
+    "direction": "bidir",
+    "net": "NRST",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R50",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C42",
+      "type": "C",
+      "value": "100n"
+     },
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "OC_N",
+    "pad": "PB10",
+    "pin_number": "22",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "OC_N",
+    "note": "v2: read-back of the over-current window comparator (low = a phase current beyond +-60 A was seen on a low-side sample); the break already acted in hardware",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U11",
+      "type": "COMP2",
+      "value": "OC window A"
+     },
+     {
+      "ref": "U12",
+      "type": "COMP2",
+      "value": "OC window B"
+     },
+     {
+      "ref": "U13",
+      "type": "COMP2",
+      "value": "OC window C"
+     },
+     {
+      "ref": "R32",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "U14",
+      "type": "GATE_AND",
+      "value": "AND"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTCW",
+    "pad": "PB14",
+    "pin_number": "28",
+    "function": "ADC1_IN5",
+    "direction": "in",
+    "net": "NTC_W",
+    "note": "v2: motor winding NTC (10 k class, divider to V3V3 on the ESC board, wire in the motor harness)",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R40",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C39",
+      "type": "C",
+      "value": "100n"
+     },
+     {
+      "ref": "R41",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   }
+  ],
+  "pcb": {
+   "housing_recommended_mm": "58.5 x 49.9 x 16.4 (body3: 14.6)",
+   "board_mm": [
+    55.5,
+    46.9
+   ],
+   "inside_height_mm": 13.4,
+   "own_drc_violations": 0,
+   "parts": 167,
+   "items_placed": 170,
+   "fill_top": 0.749,
+   "fill_bottom": 0.809,
+   "bottom_height_budget_mm": 1.8000000000000007,
+   "bus_lead_keepout_mm": "12 x 8 notch at the mast-side edge for the three phase leads (not in body3) [calc]",
+   "body3_housing_14p6": "does not fit: with 10 mm bank cans on the top the clearance under the board is 11.6 - 1.6 - 10.0 = 0.0 mm, so nothing can be on the bottom side; the parts need more area than one side has",
+   "copper": {
+    "stackup_assumed": "4 layers, 2 oz on all four, FR4 1.6 mm [assumed]",
+    "ipc2221_dT_K": 20.0,
+    "phase_band_width_mm": 12.200000000000001,
+    "phase_capacity_A_bottom_ext_2oz": 32.88541279734738,
+    "phase_capacity_A_In1_int_2oz": 16.44270639867369,
+    "phase_capacity_A_both_layers": 49.32811919602106,
+    "phase_capacity_A_with_top_pour_stitched": 82.21353199336843,
+    "required_A": 60.0,
+    "needed_cross_section_mm2_ext_at_60A": 1.9573876016977294,
+    "phase_pad_wire_pad_mm": 4.0,
+    "note": "The 60 A is the OC trip level (58.9 A peak phase, sizing.json); RMS at hover is 25 A and at max thrust 29 A [calc]. Capacity here is continuous at 20 K rise, so the 60 A peak is covered with margin only if the pours on the bottom and In1 layers are stitched with vias and the top pour is added. A 4 mm round pad for a 10 AWG lead at 50 A peak is NOT checked: it is the weakest point."
+   },
+   "unrouted": "every signal net: the placement has pours as outlines and the Kelvin shunt tracks only; no routing, no impedance control, no real DRC (kicad DRC engine not available)"
+  },
+  "housing_vs_body_check": {
+   "body2_now_51.5x44x12": {
+    "min_distance_housing_to_box_mm": 31.04,
+    "closest": "B:cross_torque_tube arm 0 box az 315",
+    "far_top_corner_radius_mm": 140.31,
+    "margin_to_inner_shell_148.3_mm": 7.99,
+    "margin_to_inner_shell_148.8_body3_mm": 8.49,
+    "gap_to_tray_z29.5_mm": 6.5
+   },
+   "v2_needed_58.5x49.9x14.6": {
+    "min_distance_housing_to_box_mm": 29.07,
+    "closest": "B:cross_torque_tube arm 0 box az 315",
+    "far_top_corner_radius_mm": 147.13,
+    "margin_to_inner_shell_148.3_mm": 1.17,
+    "margin_to_inner_shell_148.8_body3_mm": 1.67,
+    "gap_to_tray_z29.5_mm": 3.9
+   },
+   "v3_recommended_58.5x49.9x16.4": {
+    "min_distance_housing_to_box_mm": 29.07,
+    "closest": "B:cross_torque_tube arm 0 box az 315",
+    "far_top_corner_radius_mm": 147.45,
+    "margin_to_inner_shell_148.3_mm": 0.85,
+    "margin_to_inner_shell_148.8_body3_mm": 1.35,
+    "gap_to_tray_z29.5_mm": 2.1
+   },
+   "note": "[calc] vertex-to-box distance on the clipped housing solids (an upper bound on the true minimum distance by the mesh spacing); the tray height 29.5 is from body_checks.py (BD.Z_TRAY[0]) [repo] and is not re-derived here"
+  },
+  "fit": {
+   "parts": 167,
+   "area_needed_mm2_stage6_pad_rule": 4088.0,
+   "fill_fraction_stage6_pad_rule": 0.892,
+   "area_needed_mm2": 4022.0,
+   "area_usable_two_sides_mm2": 4581.2,
+   "fill_fraction": 0.878,
+   "tallest_part_mm": 11.75,
+   "tallest_ref": "top 10.0 + bottom 1.75",
+   "height_needed_mm": 13.35,
+   "height_reserved_mm": 11.6,
+   "fits_area": true,
+   "fits_height": false,
+   "outline": "body3 housing 58.5 x 49.9 x 14.6 mm minus 1.5 mm wall all round: board 55.5 x 46.9, 11.6 mm inside",
+   "source": "[repo body3 cephalo0-body3.md section 6]",
+   "footprints_not_in_library": [
+    "Inductor_SMD:L_Bourns-SRN8040"
+   ],
+   "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+   "biggest_parts": [
+    [
+     "J2",
+     "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical -> wire pads",
+     0,
+     0,
+     1.0,
+     135.0
+    ],
+    [
+     "U9",
+     "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+     10.35,
+     10.35,
+     1.6,
+     117.7
+    ],
+    [
+     "C1",
+     "Capacitor_SMD:CP_Elec_8x10",
+     10.84,
+     8.85,
+     10.0,
+     106.0
+    ],
+    [
+     "C2",
+     "Capacitor_SMD:CP_Elec_8x10",
+     10.84,
+     8.85,
+     10.0,
+     106.0
+    ],
+    [
+     "C3",
+     "Capacitor_SMD:CP_Elec_8x10",
+     10.84,
+     8.85,
+     10.0,
+     106.0
+    ],
+    [
+     "C4",
+     "Capacitor_SMD:CP_Elec_8x10",
+     10.84,
+     8.85,
+     10.0,
+     106.0
+    ],
+    [
+     "J1",
+     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+     0,
+     0,
+     1.0,
+     90.0
+    ],
+    [
+     "J6",
+     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+     0,
+     0,
+     1.0,
+     90.0
+    ]
+   ],
+   "note_v3": "height = board 1.6 + tallest top part + tallest bottom part from the pcbnew placement (boards/esc/make_pcb.py); stage 6 counted only the tallest part, which hides that a 10 mm can on top leaves 0 mm under the board in an 11.6 mm inside. The area line counts every part on two sides with a 0.25 mm margin and 12 percent loss, as stage 6; the placement itself is in drc_report.json."
+  },
+  "safety_chain": {
+   "FAULT_N": {
+    "pad": "PA4",
+    "direction": "INPUT to the ESC MCU and to the AND gate",
+    "pull": "10 k to ground ONLY (no pull-up): a dead or unpowered flight board reads LOW = FAULT",
+    "level": "high = run (the flight board drives it high push-pull), low = fault",
+    "prov": "[calc] R33 10 k, [sim] s_a4_kill and s_ocbrk"
+   },
+   "OC_N": {
+    "pad": "PB10",
+    "direction": "open drain, three window comparators wired-AND, 10 k pull-up to 3.3 V",
+    "level": "low = phase current outside the window",
+    "trip_nominal_A": 58.9,
+    "trip_monte_carlo_A": [
+     57.10942697884195,
+     63.017738173217936
+    ],
+    "window": "+-60 A about V3V3/2 at 1 mohm x 20 V/V = 0.02 V/A, ratiometric to V3V3 [calc]; comparator GAIN 100 (10 mV soft) [sim]",
+    "limitation": "the shunts are in the LOW sides: the comparator sees the phase current only while the low-side FET conducts"
+   },
+   "BRK_N": {
+    "pad": "PA6 TIM1_BKIN",
+    "drive": "GATE_AND U14: BRK_N = FAULT_N AND OC_N, 100 k pull-down",
+    "trip_time_dead_flight_board_us": 0.7898999999991774,
+    "prov": "[sim] s_ocbrk"
+   }
+  },
+  "adc_scaling": {
+   "phase_current": "V = V3V3/2 + 0.02 V/A x I (shunt 1 mohm, CSA x20, 47 R + filter); 12 bit ADC at 3.3 V: 1.65 V = 82.5 A full scale, 0.2 A per LSB [calc]; 60 A copper: the window trips at 58.9 A nominal",
+   "ADC_VBUS": [
+    {
+     "ref": "R35",
+     "type": "R",
+     "value": "100k"
+    },
+    {
+     "ref": "R36",
+     "type": "R",
+     "value": "10k"
+    },
+    {
+     "ref": "C22",
+     "type": "C",
+     "value": "100n"
+    }
+   ],
+   "ADC_NTCW": {
+    "pad": "PB14 ADC1_IN5",
+    "parts": [
+     {
+      "ref": "R40",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C39",
+      "type": "C",
+      "value": "100n"
+     },
+     {
+      "ref": "R41",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   }
+  },
+  "encoder": {
+   "sck": "PB3",
+   "miso": "PB4",
+   "mosi": "PB5",
+   "cs": "PB12",
+   "a": "PB6 TIM4_CH1",
+   "b": "PB7 TIM4_CH2",
+   "index": "PB13",
+   "series": "33 R / 330 R and 100 pF on the connector side [calc]",
+   "theta_mech": "mechanical angle for the park: formed in firmware from the 14-bit chip angle (electrical, 14 pole pairs) and the index pulse; no new pin"
+  },
+  "logic_supply": {
+   "ride_through": {
+    "attempt": "tmax 4e-05 ",
+    "vbus_when_v12_below_11p4": 14.18762014,
+    "vbus_when_v3v3_below_3p2": 14.10605201,
+    "vbus_when_v3v3_below_2p7": 14.10274769,
+    "v12_at_27V": 11.98889292,
+    "v12_at_22p4V": 11.9888937,
+    "v3v3_at_27V": 3.32802528,
+    "v3v3_at_22p4V": 3.32802528,
+    "v3v3_min_to_10V": 5.552105465e-07
+   },
+   "hold_up_after_cut": {
+    "attempt": "tmax 4e-05 ",
+    "t_v3v3_below_2p7_ms": null,
+    "t_v12_below_8_ms": null,
+    "v3v3_end": 3.32802528,
+    "v12_end": 11.98889661,
+    "vbus_end": 18.60121328
+   },
+   "holdup": "200 uF at VHU through 4.7 ohm and a Schottky (see holdup); 12 V logic buck input and its enable divider come from VHU: turn-on at about 22 V on the bus, drop 0.7 V at the logic current [calc]"
+  },
+  "crystal": {
+   "part": "Y1 8 MHz 3.2 x 2.5 mm, C50 C51 10 pF [assumed]",
+   "note": "new in v3"
+  },
+  "can": {
+   "transceiver": "CAN FD transceiver class, 3.3 V logic, 5 Mbit/s [recall]; CMD_TX PA12 FDCAN1_TX, CMD_RX PA11 FDCAN1_RX",
+   "telemetry_frame": "see hw_interface_changes_avionics.json: 16 -> 20 bytes (theta_mech u16, idx_count u8, flags u8)",
+   "bus_load_percent": {
+    "stage6_16_byte_telem": 6.09,
+    "v3_20_byte_telem": 6.54,
+    "v3_worst_stuffing": 7.46,
+    "basis": "CMD 8 bytes + TELEM at 500 Hz each, 1 Mbit/s nominal, 4.048 Mbit/s data [calc canfd_frame_us]"
+   }
+  },
+  "gate_drivers": "unchanged from stage 3/4: 3 half-bridge drivers, 12 V from the buck, bootstrap 2.2 uF; PWM_xH/xL on TIM1_CH1..3 and CH1N..3N [repo]"
+ },
+ "rotor": {
+  "mcu": "STM32G071KBUx (QFN-32) [kicad-lib]",
+  "pins": [
+   {
+    "signal": "RS485_TX",
+    "pad": "PA9",
+    "pin_number": "19",
+    "function": "USART1_TX",
+    "direction": "out",
+    "net": "RS485_TX",
+    "note": "ring-side RS-485",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     }
+    ]
+   },
+   {
+    "signal": "RS485_RX",
+    "pad": "PA10",
+    "pin_number": "21",
+    "function": "USART1_RX",
+    "direction": "in",
+    "net": "RS485_RX",
+    "note": "ring-side RS-485",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     }
+    ]
+   },
+   {
+    "signal": "RS485_DE",
+    "pad": "PA0",
+    "pin_number": "7",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "RS485_DE",
+    "note": "ring-side RS-485",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U13",
+      "type": "RS485",
+      "value": "RS-485"
+     },
+     {
+      "ref": "R37",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "BUSA_TX",
+    "pad": "PA2",
+    "pin_number": "9",
+    "function": "USART2_TX",
+    "direction": "out",
+    "net": "BUSA_TX",
+    "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (1 k pull-up, s7b), RX reads the bus and hears its own bytes (echo); no direction pin",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U10",
+      "type": "GATE_OD",
+      "value": "servo bus A TX"
+     }
+    ]
+   },
+   {
+    "signal": "BUSA_RX",
+    "pad": "PA3",
+    "pin_number": "10",
+    "function": "USART2_RX",
+    "direction": "in",
+    "net": "BUSA_RX",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R33",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   },
+   {
+    "signal": "BUSB_TX",
+    "pad": "PA5",
+    "pin_number": "12",
+    "function": "USART3_TX",
+    "direction": "out",
+    "net": "BUSB_TX",
+    "note": "v2: servo bus, TX through an open-drain buffer onto the single-wire bus (1 k pull-up, s7b), RX reads the bus and hears its own bytes (echo); no direction pin",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U11",
+      "type": "GATE_OD",
+      "value": "servo bus B TX"
+     }
+    ]
+   },
+   {
+    "signal": "BUSB_RX",
+    "pad": "PB9",
+    "pin_number": "1",
+    "function": "USART3_RX",
+    "direction": "in",
+    "net": "BUSB_RX",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R35",
+      "type": "R",
+      "value": "1k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_12A",
+    "pad": "PC6",
+    "pin_number": "20",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_12A",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U18",
+      "type": "GATE_AND",
+      "value": "shed AND A"
+     },
+     {
+      "ref": "R22",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_12B",
+    "pad": "PA8",
+    "pin_number": "18",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_12B",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U19",
+      "type": "GATE_AND",
+      "value": "shed AND B"
+     },
+     {
+      "ref": "R24",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_6A",
+    "pad": "PB2",
+    "pin_number": "17",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_6A",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U8",
+      "type": "EFUSE",
+      "value": "eFuse 6V A"
+     },
+     {
+      "ref": "R26",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "EN_6B",
+    "pad": "PB8",
+    "pin_number": "32",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "EN_6B",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U9",
+      "type": "EFUSE",
+      "value": "eFuse 6V B"
+     },
+     {
+      "ref": "R28",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_12A",
+    "pad": "PB4",
+    "pin_number": "28",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_12A",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U6",
+      "type": "EFUSE",
+      "value": "eFuse 12V A"
+     },
+     {
+      "ref": "R23",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_12B",
+    "pad": "PB6",
+    "pin_number": "30",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_12B",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U7",
+      "type": "EFUSE",
+      "value": "eFuse 12V B"
+     },
+     {
+      "ref": "R25",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_6A",
+    "pad": "PB3",
+    "pin_number": "27",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_6A",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U8",
+      "type": "EFUSE",
+      "value": "eFuse 6V A"
+     },
+     {
+      "ref": "R27",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "FLT_6B",
+    "pad": "PB5",
+    "pin_number": "29",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "FLT_6B",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U9",
+      "type": "EFUSE",
+      "value": "eFuse 6V B"
+     },
+     {
+      "ref": "R29",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_I12",
+    "pad": "PA1",
+    "pin_number": "8",
+    "function": "ADC1_IN1",
+    "direction": "in",
+    "net": "ADC_I12",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "U3",
+      "type": "CURRENT_SENSE_AMP",
+      "value": "CSA x20"
+     },
+     {
+      "ref": "R12",
+      "type": "R",
+      "value": "10k"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_VIN",
+    "pad": "PA7",
+    "pin_number": "14",
+    "function": "ADC1_IN7",
+    "direction": "in",
+    "net": "VIN_S",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R55",
+      "type": "R",
+      "value": "100k"
+     },
+     {
+      "ref": "R56",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C45",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_V12",
+    "pad": "PA6",
+    "pin_number": "13",
+    "function": "ADC1_IN6",
+    "direction": "in",
+    "net": "V12_S",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R57",
+      "type": "R",
+      "value": "30k"
+     },
+     {
+      "ref": "R58",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "C46",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "ADC_NTC",
+    "pad": "PA4",
+    "pin_number": "11",
+    "function": "ADC1_IN4",
+    "direction": "in",
+    "net": "NTC_S",
+    "note": "",
+    "level": "0 to 3.3 V analog",
+    "parts_on_net": [
+     {
+      "ref": "R59",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "RT1",
+      "type": "NTC",
+      "value": "10k NTC"
+     },
+     {
+      "ref": "C47",
+      "type": "C",
+      "value": "100n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK1",
+    "pad": "PA11",
+    "pin_number": "22",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK1",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R42",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C37",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK2",
+    "pad": "PA12",
+    "pin_number": "23",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK2",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R44",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C38",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK3",
+    "pad": "PB7",
+    "pin_number": "31",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK3",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R46",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C39",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK4",
+    "pad": "PB0",
+    "pin_number": "15",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK4",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R48",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C40",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK5",
+    "pad": "PA15",
+    "pin_number": "26",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK5",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R50",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C41",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "LOCK6",
+    "pad": "PB1",
+    "pin_number": "16",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "LOCK6",
+    "note": "v3: bolt-in Hall switch input (body3 pose_sense.json): open drain, low = bolt in the jaw; 100 k pull-up, 1 k series, 10 nF at the pin on the rotor board; open wire reads high = not in",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R52",
+      "type": "R",
+      "value": "1k"
+     },
+     {
+      "ref": "C42",
+      "type": "C",
+      "value": "10n"
+     }
+    ]
+   },
+   {
+    "signal": "SWDIO",
+    "pad": "PA13",
+    "pin_number": "24",
+    "function": "GPIO",
+    "direction": "bidir",
+    "net": "SWDIO",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "SWCLK",
+    "pad": "PA14",
+    "pin_number": "25",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "SWCLK",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "NRST",
+    "pad": "PF2",
+    "pin_number": "6",
+    "function": "NRST",
+    "direction": "bidir",
+    "net": "NRST",
+    "note": "",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R36",
+      "type": "R",
+      "value": "10k"
+     },
+     {
+      "ref": "J4",
+      "type": "CONN5",
+      "value": "SWD"
+     }
+    ]
+   },
+   {
+    "signal": "ROT_EN",
+    "pad": "PC14",
+    "pin_number": "2",
+    "function": "GPIO",
+    "direction": "out",
+    "net": "ROT_EN",
+    "note": "v2: rotor enable: high = the 12 V servo buck may run (AND with the ring under-voltage comparator); 100 k pull-down, default off",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "U15",
+      "type": "GATE_NOR",
+      "value": "NOR as inverter"
+     },
+     {
+      "ref": "R11",
+      "type": "R",
+      "value": "100k"
+     }
+    ]
+   },
+   {
+    "signal": "I12_HI",
+    "pad": "PC15",
+    "pin_number": "3",
+    "function": "GPIO",
+    "direction": "in",
+    "net": "I12_HI",
+    "note": "v2/v3: hardware flag from a comparator on the 12 V rail current amplifier: high = rail current above 9.0 A (v3: the 8.5 A torque-limited budget plus 0.5 A; v2 5.8 A, one big servo)",
+    "level": "3.3 V CMOS",
+    "parts_on_net": [
+     {
+      "ref": "R14",
+      "type": "R",
+      "value": "1M"
+     },
+     {
+      "ref": "U16",
+      "type": "COMPREF",
+      "value": "I12 flag"
+     }
+    ]
+   }
+  ],
+  "own_mcu_buck": "U5 3.3 V buck from VIN_P (behind the hot-swap and the ride-through bank): MCU alive while VIN_P > about 6.7 V [calc]; six stalled servos cannot reset it [sim] s5_servo_stall (V3V3 min 3.327734954 V)",
+  "hot_swap": {
+   "part_class": "TPS2663 family [web search result]",
+   "ILIM_A": 5.5,
+   "DVDT_V_per_s": 3000.0,
+   "enable": "ring above about 6.7 V (100 k / 22 k on EN_IN) [calc]",
+   "note": "v1 named a 23 V class part for a 29.6 to 33.6 V ring"
+  },
+  "buck_12V": {
+   "part_class": "LT8648S family [web search result]",
+   "ILIM_A": 12.0,
+   "L_uH": 4.7,
+   "shunt_mohm": 3.0
+  },
+  "shed": {
+   "VIN_OK_rising_V": 22.06,
+   "VIN_OK_falling_V": 20.06,
+   "effect": "VIN_OK ANDed with EN_12A and EN_12B: the 12 V eFuses shed without the MCU",
+   "prov": "[calc]; [sim] s6_ring_dropout"
+  },
+  "rot_en": {
+   "pad": "PC14",
+   "level": "high = 12 V buck and 6 V buck may run, 100 k pull-down",
+   "note": "no 9th slip ring: MCU GPIO; firmware raises it BEFORE EN_12x / EN_6x"
+  },
+  "I12_HI": {
+   "pad": "PC15",
+   "threshold_A": 9.0,
+   "level": "high = 12 V rail current above 9.0 A (v2: 5.8 A)",
+   "note": "8.5 A budget + 0.5 A; the flag goes to the MCU"
+  },
+  "servo_bus": "single wire OPEN DRAIN per bus: GATE_OD driver (TX), pull-up 1 k to 3.3 V (4.7 k and 2.2 k fail the rise time at 1 Mbit/s: [sim] s7b), RX reads the bus through 1 k; no DIR pin; the TX ECHOES onto RX: the firmware must drop the echo of its own frame",
+  "arm_connectors": "per arm two connectors (v3): power J2/J3 = 12 V, GND (20 AWG, 5 A eFuse, connector 6 A or more) and signal J11/J12 = 6 V, GND, bus data (24 AWG, 2 A)",
+  "rs485": "RS-485 transceiver with DE tied to RE, DE on PA0 (RS485_DE), fail-safe bias 1 k on A [repo/own]"
+ },
+ "power": {
+  "connectors": {
+   "J1": {
+    "net": "VBUS / GND",
+    "rating": "20 A"
+   },
+   "J5": {
+    "net": "LOCKB_P / GND",
+    "note": "B park pin servo, 5 V through eFuse U7, 1.5 A"
+   },
+   "J6": {
+    "net": "V5, V3V3, GND, EN_S1, EN_S2, GND (was EN_SOL), EN_LOCKB, FLT_S1, FLT_S2, FLT_LOCKB, ADC_IIN, V12_S, V5_S, GND",
+    "change": "J6.6 is GROUND in v3 (the solenoid is gone)"
+   },
+   "J8": {
+    "net": "EN_RING_A, EN_RING_B (inputs), FLT_RING_A, FLT_RING_B (outputs), UV_WARN_N (output, low = warning), GND"
+   },
+   "J9": "RING A: 18 AWG to the brush carrier of rotor A",
+   "J10": "RING B"
+  },
+  "ring_feed": {
+   "switch": "two TPS2663-class switches (U10, U11) behind a 15 A fuse F2 and a 36 V TVS D4",
+   "ilim_A": 5.5,
+   "dvdt_V_per_s": 3000.0,
+   "inrush": {
+    "dvdt_3000": {
+     "i_peak": 5.506282515,
+     "i_per_ring_peak": 1.835427505,
+     "i_per_ring_1ms_mean_peak": 0.24869176304916676,
+     "spike_width_us": 0.0,
+     "t_ramp_ms": 9.67470616,
+     "v3v3_min_after": 3.32802528,
+     "attempt": "as requested"
+    },
+    "dvdt_6000": {
+     "i_peak": 5.50802864,
+     "i_per_ring_peak": 1.8360095466666666,
+     "i_per_ring_1ms_mean_peak": 0.25002941715883337,
+     "spike_width_us": 0.0,
+     "t_ramp_ms": 4.842399808,
+     "v3v3_min_after": 3.32802528,
+     "attempt": "as requested"
+    },
+    "sensitivity_6kV_per_s_per_ring_A": 1.8360095466666666,
+    "implied_capacitance_uF_at_3kV_s": 1835.4275049999999,
+    "s5_powerup_per_ring_A_without_ring_feed": 3.36
+   },
+   "note": "v3: the 5.5 A limit clips the 10 to 20 us turn-on spike of the behavioural eFuse model (7.2 A at the 10 A limit in stage 6); the 1 ms mean inrush per ring is 0.25 A in both. The stage 6 line 'peak per ring <= 2 A' passes now ONLY because of the clip."
+  },
+  "hot_swap_inrush_S5": {
+   "per_ring_peak_A": 1.833591795,
+   "per_ring_1ms_mean_A": 0.24754857983733322
+  },
+  "uv_warning": "see uv_warning",
+  "precharge": "three 68 R 1 W resistors in parallel (22.7 ohm) on the BMS; exit at VPRE 1.0 V across the main switch [sim] s1b; with the two 200 uF hold-up banks the close comes at about 130 ms (was 93 ms)"
+ },
+ "bms": {
+  "trip": {
+   "UVC_V_per_cell": 2.8,
+   "UVC_delay_s": 0.1,
+   "OVC": 4.3,
+   "OCD_A": 110.0,
+   "OCD_delay_s": 0.05,
+   "SCD_A": 300.0,
+   "SCD_delay_us": 50,
+   "OCC_A": 70.0,
+   "prov": "[assumed] CELL_MON parameters in boards/bms/circuit.py"
+  },
+  "precharge": {
+   "R_ohm": "3 x 68 in parallel",
+   "VPRE_V": 1.0,
+   "close_time_ms": {
+    "soc90": 129.9,
+    "soc100": 130.5
+   },
+   "close_inrush_A": {
+    "soc90": 2.0,
+    "soc100": 7.9
+   },
+   "prov": "[sim] s1_powerup, s1b_precharge_exit"
+  },
+  "loss_W_at_hover": {
+   "hover start 46 A": 5.82,
+   "hover end 51.6 A": 7.32,
+   "max thrust 61.2 A": 10.3
+  }
+ },
+ "thermal": {
+  "esc_housing": {
+   "max_thrust_184s_C": {
+    "one_node": 53.9,
+    "two_node": 43.8,
+    "conservative_air_rise_one_node": 56.1,
+    "no_heat_path_bound": 61.5
+   },
+   "stage6_value_C": 63.2,
+   "limit_C": "60 [assumed, PLA class]; 75 PETG class [recall]",
+   "held_for_ever_hover_C": 77.5,
+   "plate_path_open_box_to_air_only_C": 59.8,
+   "note": "53.9 C with the heat path into the 2 mm plate (one node); 59.8 C with the plate path open (box to air only, 0.2 K under the limit); 61.5 C if no heat left the box at all (adiabatic bound with the conservative air rise): the 60 C limit has margin only with the plate path [sim s_thermal3, constants assumed]"
+  },
+  "winding": {
+   "end_of_hover_C": 101.6,
+   "R12_for_130C_K_per_W": 1.25,
+   "prov": "[sim] s_thermal3.py, R12 0.25 K/W [assumed]"
+  },
+  "rotor_board_C_end_hover": 44.3,
+  "bms_box_C_end_hover": 60.5
+ }
+}

@@ -1,0 +1,53 @@
+* Behavioural models for the avionics boards of Cephalo-0 (not vendor models).  Logic gates are smooth tanh functions of the input voltages relative to half the supply.
+* u(x) = 0.5*(1+tanh((x-0.5*Vcc)/0.08)) is the logic level 0..1.
+
+.model D_TVS5 D(Is=1e-10 N=1.1 Rs=0.15 Cjo=500p Vj=0.7 M=0.5 Bv=6.4 Ibv=1m Nbv=1)
+.model D_ESC D(Is=1e-12 N=1.0 Rs=0.5 Cjo=2p Bv=6.0 Ibv=1m Nbv=1)
+
+.subckt GATE_AND a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08)))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_AND
+.subckt GATE_OR a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(1-0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08))))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_OR
+.subckt GATE_NOR a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(1-0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08)))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_NOR
+.subckt GATE_NAND a b y vcc gnd PARAMS: TD=5n
+Bi yi gnd V = V(vcc,gnd)*(1-(0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))*(0.5*(1+tanh((V(b,gnd)-0.5*V(vcc,gnd))/0.08))))
+Ro yi y 20
+Cy y gnd 3p
+Rl y gnd 1e9
+.ends GATE_NAND
+* open-drain buffer: y is pulled to ground with 25 ohm when a is low, high impedance when a is high
+.subckt GATE_OD a y vcc gnd PARAMS: RON=25
+Bd y gnd I = V(y,gnd)*(1-0.5*(1+tanh((V(a,gnd)-0.5*V(vcc,gnd))/0.08)))/({RON})
+Cy y gnd 3p
+Ra a gnd 1e9
+Rv vcc gnd 1e7
+.ends GATE_OD
+* watchdog timer (behavioural, NOT a vendor model): wdo_n goes low (open drain, 50 ohm) when no edge has arrived on wdi for TWD.
+* An edge detector (wdi minus its 1 us low-pass, threshold 0.5 V) discharges a counter capacitor in about 100 ns; otherwise the capacitor charges at constant current to 1.65 V in TWD.
+.subckt WDOG_TIM wdi wdo_n set0 set1 vcc gnd PARAMS: TWD=10m
+Rd wdi lp 1k
+Cd lp gnd 1n
+Be e gnd V = V(wdi,gnd)-V(lp,gnd)
+Bs sw gnd V = 0.5*(1+tanh((abs(V(e,gnd))-0.5)/0.01))
+Cc cnt gnd 10n
+Bch gnd cnt I = (1.65e-8/({TWD}))*(1-0.5*(1+tanh((V(cnt,gnd)-1.9)/0.02))) - V(cnt,gnd)*V(sw)/10
+Rcl cnt gnd 1e9
+Bod wdo_n gnd I = V(wdo_n,gnd)*(0.5*(1+tanh((V(cnt,gnd)-1.65)/0.03)))/50
+Cw wdo_n gnd 3p
+Rs0 set0 gnd 1e8
+Rs1 set1 gnd 1e8
+Rv vcc gnd 1e7
+.ends WDOG_TIM

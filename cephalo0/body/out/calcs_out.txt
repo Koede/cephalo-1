@@ -1,0 +1,56 @@
+1. Park chain: lock tolerance against the slot clearance angle
+   slot clearance 1.5 mm at R = 150 mm is 0.573 deg one way [calc from the CAD gap]
+   unmatched (notch cut +-0.15 mm, pin nose +-0.10 mm [assumed machining])
+     rotor A: play 0.260 + notch position 0.391 + pin position 0.260 deg: worst-case sum 0.912 deg, root-sum-square 0.537 deg, against 0.573 deg: inside by RSS only
+     rotor B: play 0.169 + notch position 0.253 + pin position 0.169 deg: worst-case sum 0.590 deg, root-sum-square 0.347 deg, against 0.573 deg: inside by RSS only
+   match-drilled (notch and pin nose set at assembly against the slot, +-0.05 mm [assumed])
+     rotor A: play 0.260 + notch position 0.130 + pin position 0.130 deg: worst-case sum 0.521 deg, root-sum-square 0.319 deg, against 0.573 deg: inside
+     rotor B: play 0.169 + notch position 0.084 + pin position 0.084 deg: worst-case sum 0.337 deg, root-sum-square 0.206 deg, against 0.573 deg: inside
+   not in the chain: flexure of the shell between the hub and the slot under the lock reaction, and the arm's own mounting error in the shell. Both are unproven.
+   funnel capture: A notch mouth 7.2 mm wide at r 14.6 against the 4.0 mm pin: +-6.3 deg; B countersink 7.4 mm at r 34 against the 4.0 mm pin: +-2.9 deg [CAD]
+   encoder: 14 bit over one turn is 0.0220 deg per count, 0.058 mm at R = 150; over one pole pair of a 28-pole ring it is 0.00157 deg per count (the absolute angle then rests on the index pellet) [calc; ring and chip class assumed]
+
+2. Rotor bearings: 2 x 61806-2RS class per rotor, stacked, 7 mm wide each [recall: C = 4.4 kN, C0 = 3.0 kN]
+   rotor A: angular momentum H = I w = 7.31 N m s (1653 rpm), thrust 21.2 N [sim/calc mass loop], span 7 mm [CAD]
+     vehicle pitch rate 0.3 rad/s: gyro couple 2.2 N m, 313 N on each bearing, L10 27940 h
+     vehicle pitch rate 1.0 rad/s: gyro couple 7.3 N m, 1044 N on each bearing, L10 756 h
+     vehicle pitch rate 2.0 rad/s: gyro couple 14.6 N m, 2087 N on each bearing, L10 94 h
+     5 % blade-pull asymmetry (104 N rotating radial load): L10 5.74e+06 h;  span needed for L10 = 1000 h at 1 rad/s: 8 mm
+   rotor B: angular momentum H = I w = 7.31 N m s (1894 rpm), thrust 31.6 N [sim/calc mass loop], span 7 mm [CAD]
+     vehicle pitch rate 0.3 rad/s: gyro couple 2.2 N m, 313 N on each bearing, L10 24337 h
+     vehicle pitch rate 1.0 rad/s: gyro couple 7.3 N m, 1044 N on each bearing, L10 659 h
+     vehicle pitch rate 2.0 rad/s: gyro couple 14.6 N m, 2087 N on each bearing, L10 82 h
+     5 % blade-pull asymmetry (91 N rotating radial load): L10 6.69e+06 h;  span needed for L10 = 1000 h at 1 rad/s: 8 mm
+   life is not the problem at 3 min per flight: 1 rad/s pitch rate gives L10 of about 700 h. The couple load at 2 rad/s (2087 N) is 68 % of the static rating C0 = 3.0 kN [recall], so brinelling in a hard landing or a gyro shock is the risk.
+   the stacked pair tilts 0.16 deg under a couple with 10 um radial play [calc, play assumed]: a clearance-free (preloaded) pair or a wider span is the fix; both rotors need it.
+
+3. Slip rings: what crosses, and the current
+   In this body the motor stators are fixed on the mast and the ESCs are fixed on the deck. No motor phase current crosses a ring. The rings carry arm-servo power and the servo bus only.
+   rotor A: 6 servos (287 g). At 12 V: all stalled 14.8 A, one stalled 4.2 A, idle 1.19 A. Through the rings at 29.6 V with a buck on the rotor board: 6.7 A / 1.9 A / 0.54 A
+   rotor B: 6 servos (287 g). At 12 V: all stalled 14.8 A, one stalled 4.2 A, idle 1.19 A. Through the rings at 29.6 V with a buck on the rotor board: 6.7 A / 1.9 A / 0.54 A
+   drum: 8 rings per rotor [CAD drum_sleeve], ring radius 24.0 mm, surface speed 4.2 m/s (A) and 4.8 m/s (B) at hover [calc]
+   channel plan per rotor (8 rings): V+ x3, GND x3, servo bus data x2 (one per arm bus). The 29.6 V pack voltage goes through the rings, a buck on the rotor board makes the 12 V and 6 V rails [assumed concept].
+   with 2 A per ring [web: SenRing 12-circuit capsule class, 2 A per circuit; the drum here is custom and its rating is not known], 3 rings carry 6 A: enough for one stalled servo at a time and for the idle load, not for all six stalled (6.7 A). Firmware must serialise the servo moves on each rotor.
+   speed rating: commodity capsule rings are rated near a few hundred rpm [recall]. These run at 1650 to 1900 rpm. Unproven; bench test first.
+
+4. Wiring: the mast bore (OD 30, ID 24, 6061)
+    6 x motor phase leads (2 motors x 3), 12 AWG silicone, 3.3 mm OD [recall]
+   16 x slip ring brush leads (2 drums x 8), 22 AWG, 1.3 mm OD [recall]
+   12 x encoder boards (2 x 6 wires), 28 AWG, 0.8 mm OD [recall]
+    6 x flow and range sensor (6 wires), 28 AWG
+    2 x lock A solenoid (2 wires), 26 AWG, 1.0 mm
+    3 x lock B servo (3 wires), 28 AWG
+    4 x rotor board A and B bus taps (4 wires), 26 AWG
+   conductor area 88 mm2, with a 1.6 packing factor 141 mm2 in a 452 mm2 bore: 31 % fill (limit 40 %) [calc]
+   path: ESCs under the deck (z -12..0) -> through the deck hole at the mast top (z +9) -> down the bore -> out of 6 mm wall slots at each stator sleeve (z about -110 and -55) to the stator phase pads. Brush carrier B (z -7) and A (z -137) tap into the bore through wall slots. The slots are not drawn (about 1 g).
+
+5. Motor thermal (RO80 class, constants [assumed], see body_params MOTOR)
+   copper loss 78 W per motor at hover, thermal capacity 160 J/K and Rth 2.5 K/W give tau 400 s [assumed constants]
+   winding rise at the end of the 2.99 min hover on the usable pack: 71 K. Time to +95 K: 239 s. Steady rise 211 K: the motor cannot hover indefinitely.
+   hover torque 2.76 N m is 2.1 x the listed rated torque 1.3 N m [web]; the peak 4.0 N m is 1.4 x the hover torque, so 30 % climb margin is available for seconds only.
+
+6. Check of the shell-drive torque path
+   motor torque 2.76 N m reaches each shell through the hub plate and 4 spokes.
+   rotor A spokes (14 x 2 mm CFRP, 52 mm long on the cone line, mean radius 48 mm): 14.4 N tangential each, root bending stress 11 MPa [calc]
+   rotor B spokes (12 x 3 mm CFRP, 109 mm long, mean radius 88 mm): 7.8 N tangential each, root bending stress 12 MPa [calc]
+   these are the steady hover torque only; angular-acceleration and arm-contact loads are not included.

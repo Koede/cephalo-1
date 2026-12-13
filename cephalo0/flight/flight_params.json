@@ -1,0 +1,927 @@
+{
+ "meta": {
+  "file": "flight_params.json",
+  "purpose": "Interface file of the Cephalo-0 propeller-mode flight study. Read by the electronics, motor, battery and firmware work.",
+  "tags": "calc = flight/aero.py + rigid.py blade-element and rigid-body model; sim = flight/sim.py closed loop; repo = existing repo file; assumed = chosen here; recall = unverified memory",
+  "fidelity": "Quasi-steady blade element with annular momentum and a coaxial wake contraction (kappa 0.7), rigid blades, no flapping, no dynamic stall. Planning polar (profile drag cd0 0.114) calibrated to the study's 630 W shaft power at 3.82 kg. Expect power within about +-20 % and rotor damping within a factor of 2 until a rotor stand test."
+ },
+ "vehicle": {
+  "closed_loop_mass_kg": 4.746,
+  "z_cg_from_ball_centre_m": -0.0583,
+  "I_rotor_A_kg_m2": 0.04654,
+  "I_rotor_B_kg_m2": 0.04125,
+  "I_transverse_kg_m2": 0.05727,
+  "I_z_total_kg_m2": 0.09474,
+  "I_body_z_kg_m2": 0.00694,
+  "ballast_on_rotor_B_g": 25.0,
+  "net_spin_momentum_Nms": -0.08425,
+  "rotor_A_plane_m": -0.078,
+  "rotor_B_plane_m": -0.021,
+  "rotor_A_tip_radius_m": 0.3667,
+  "rotor_B_tip_radius_m": 0.3314,
+  "provenance": "calc from the repo mass list (params.py) and CAD radii; ballast sized so I_A OmA = I_B OmB"
+ },
+ "mass_loop": {
+  "cases": {
+   "study_published_planning_173g": {
+    "mass_kg": 3.815,
+    "rpm_A": 1368,
+    "rpm_B": 1574,
+    "torque_each_Nm": 2.042,
+    "shaft_W": 629,
+    "electrical_W": 874,
+    "bus_A": 41.6,
+    "motor_g_each": 86,
+    "hover_min": 3.3
+   },
+   "study_BEMT_173g": {
+    "mass_kg": 3.815,
+    "rpm_A": 1377,
+    "rpm_B": 1536,
+    "torque_each_Nm": 1.418,
+    "shaft_W": 432,
+    "electrical_W": 601,
+    "bus_A": 28.6,
+    "motor_g_each": 86,
+    "hover_min": 4.8
+   },
+   "study_BEMT_real_motors": {
+    "mass_kg": 4.266,
+    "rpm_A": 1456,
+    "rpm_B": 1624,
+    "torque_each_Nm": 1.585,
+    "shaft_W": 511,
+    "electrical_W": 710,
+    "bus_A": 33.8,
+    "motor_g_each": 230,
+    "hover_min": 4.06
+   },
+   "plan_real_motors": {
+    "mass_kg": 4.529,
+    "rpm_A": 1491,
+    "rpm_B": 1715,
+    "torque_each_Nm": 2.424,
+    "shaft_W": 814,
+    "electrical_W": 1130,
+    "bus_A": 53.8,
+    "motor_g_each": 352,
+    "hover_min": 2.55
+   },
+   "plan_real_motors_hingescale": {
+    "mass_kg": 4.518,
+    "rpm_A": 1537,
+    "rpm_B": 1761,
+    "torque_each_Nm": 2.39,
+    "shaft_W": 825,
+    "electrical_W": 1146,
+    "bus_A": 54.6,
+    "motor_g_each": 347,
+    "hover_min": 2.51
+   },
+   "design": {
+    "mass_kg": 4.745,
+    "rpm_A": 1575,
+    "rpm_B": 1805,
+    "torque_each_Nm": 2.51,
+    "shaft_W": 888,
+    "electrical_W": 1234,
+    "bus_A": 58.8,
+    "motor_g_each": 365,
+    "hover_min": 2.33
+   },
+   "design_80Wh": {
+    "mass_kg": 4.934,
+    "rpm_A": 1606,
+    "rpm_B": 1840,
+    "torque_each_Nm": 2.61,
+    "shaft_W": 942,
+    "electrical_W": 1308,
+    "bus_A": 62.3,
+    "motor_g_each": 379,
+    "hover_min": 2.94
+   }
+  },
+  "closed_loop_mass_kg": 4.745,
+  "hover_time_min_60Wh": 2.33,
+  "hover_time_min_80Wh_pack": 2.94,
+  "mass_80Wh_pack_kg": 4.934,
+  "hover_time_min_60Wh_bemt_only_polar": 3.71,
+  "mass_bemt_only_kg": 4.473,
+  "study_mass_kg": 3.82,
+  "study_drive_g_both": 173,
+  "motor_g_each_required": 365,
+  "note": "motors sized from the hover torque at a 180 s rating of 8.6 N m per kg and 80 % duty, ESC 35 g, coupling 30 g each, margin 1.08. Anchor 8.6 N m/kg is from search-result text of a vendor listing (page not opened) [recall]."
+ },
+ "envelope_vs_mass": [
+  {
+   "mass_kg": 3.8,
+   "rotor_A": {
+    "rpm": 1410,
+    "rad_s": 147.62,
+    "torque_Nm": 2.01,
+    "tip_speed_m_s": 54.1,
+    "thrust_N": 15.4
+   },
+   "rotor_B": {
+    "rpm": 1615,
+    "rad_s": 169.13,
+    "torque_Nm": 2.01,
+    "tip_speed_m_s": 56.0,
+    "thrust_N": 22.99
+   },
+   "shaft_power_W": 636.5,
+   "electrical_power_W": 884.1,
+   "bus_current_A": 42.1,
+   "bemt_only": {
+    "rpm_A": 1419,
+    "rpm_B": 1576,
+    "torque_each_Nm": 1.395,
+    "shaft_power_W": 437.6,
+    "bus_current_A": 28.9
+   }
+  },
+  {
+   "mass_kg": 4.0,
+   "rotor_A": {
+    "rpm": 1446,
+    "rad_s": 151.46,
+    "torque_Nm": 2.115,
+    "tip_speed_m_s": 55.5,
+    "thrust_N": 16.21
+   },
+   "rotor_B": {
+    "rpm": 1657,
+    "rad_s": 173.52,
+    "torque_Nm": 2.115,
+    "tip_speed_m_s": 57.5,
+    "thrust_N": 24.2
+   },
+   "shaft_power_W": 687.4,
+   "electrical_power_W": 954.8,
+   "bus_current_A": 45.5,
+   "bemt_only": {
+    "rpm_A": 1455,
+    "rpm_B": 1617,
+    "torque_each_Nm": 1.469,
+    "shaft_power_W": 472.6,
+    "bus_current_A": 31.3
+   }
+  },
+  {
+   "mass_kg": 4.25,
+   "rotor_A": {
+    "rpm": 1491,
+    "rad_s": 156.12,
+    "torque_Nm": 2.248,
+    "tip_speed_m_s": 57.3,
+    "thrust_N": 17.23
+   },
+   "rotor_B": {
+    "rpm": 1708,
+    "rad_s": 178.86,
+    "torque_Nm": 2.248,
+    "tip_speed_m_s": 59.3,
+    "thrust_N": 25.72
+   },
+   "shaft_power_W": 752.9,
+   "electrical_power_W": 1045.7,
+   "bus_current_A": 49.8,
+   "bemt_only": {
+    "rpm_A": 1500,
+    "rpm_B": 1667,
+    "torque_each_Nm": 1.561,
+    "shaft_power_W": 517.6,
+    "bus_current_A": 34.2
+   }
+  },
+  {
+   "mass_kg": 4.5,
+   "rotor_A": {
+    "rpm": 1534,
+    "rad_s": 160.65,
+    "torque_Nm": 2.38,
+    "tip_speed_m_s": 58.9,
+    "thrust_N": 18.24
+   },
+   "rotor_B": {
+    "rpm": 1757,
+    "rad_s": 184.04,
+    "torque_Nm": 2.38,
+    "tip_speed_m_s": 61.0,
+    "thrust_N": 27.23
+   },
+   "shaft_power_W": 820.3,
+   "electrical_power_W": 1139.3,
+   "bus_current_A": 54.3,
+   "bemt_only": {
+    "rpm_A": 1544,
+    "rpm_B": 1715,
+    "torque_each_Nm": 1.652,
+    "shaft_power_W": 564.0,
+    "bus_current_A": 37.3
+   }
+  },
+  {
+   "mass_kg": 4.75,
+   "rotor_A": {
+    "rpm": 1576,
+    "rad_s": 165.05,
+    "torque_Nm": 2.512,
+    "tip_speed_m_s": 60.5,
+    "thrust_N": 19.25
+   },
+   "rotor_B": {
+    "rpm": 1806,
+    "rad_s": 189.09,
+    "torque_Nm": 2.512,
+    "tip_speed_m_s": 62.7,
+    "thrust_N": 28.74
+   },
+   "shaft_power_W": 889.6,
+   "electrical_power_W": 1235.5,
+   "bus_current_A": 58.8,
+   "bemt_only": {
+    "rpm_A": 1586,
+    "rpm_B": 1762,
+    "torque_each_Nm": 1.744,
+    "shaft_power_W": 611.6,
+    "bus_current_A": 40.4
+   }
+  },
+  {
+   "mass_kg": 5.0,
+   "rotor_A": {
+    "rpm": 1617,
+    "rad_s": 169.34,
+    "torque_Nm": 2.644,
+    "tip_speed_m_s": 62.1,
+    "thrust_N": 20.27
+   },
+   "rotor_B": {
+    "rpm": 1853,
+    "rad_s": 194.0,
+    "torque_Nm": 2.644,
+    "tip_speed_m_s": 64.3,
+    "thrust_N": 30.25
+   },
+   "shaft_power_W": 960.7,
+   "electrical_power_W": 1334.4,
+   "bus_current_A": 63.5,
+   "bemt_only": {
+    "rpm_A": 1627,
+    "rpm_B": 1808,
+    "torque_each_Nm": 1.836,
+    "shaft_power_W": 660.5,
+    "bus_current_A": 43.7
+   }
+  }
+ ],
+ "motor_requirements": {
+  "per_motor": {
+   "continuous_180s_torque_Nm": 3.14,
+   "peak_torque_Nm": 3.6,
+   "peak_duration_s": 10,
+   "max_speed_rad_s": 215.0,
+   "max_speed_rpm": 2053,
+   "hover_speed_rpm": [
+    1575,
+    1805
+   ],
+   "direct_drive": true,
+   "mass_g": 365,
+   "esc_continuous_A": 40,
+   "esc_peak_A_per_motor": 48,
+   "kv_6S": 120,
+   "kv_8S": 90,
+   "note": "KV from no-load speed >= 1.1 x max speed at 21 V (6S) or 28 V (8S) [calc]"
+  },
+  "bus": {
+   "chemistry": "LiPo",
+   "cells": 6,
+   "nominal_V": 22.2,
+   "loaded_V": 21.0,
+   "hover_current_A": 58.8,
+   "hover_C_rate_on_60Wh": 21.8,
+   "peak_current_A": 87.7,
+   "note": "the pack must be a high-drain type; no cell is chosen [assumed]"
+  }
+ },
+ "bus_current_by_phase": {
+  "hover": {
+   "speed_scale": 1.0,
+   "rpm_A": 1575,
+   "rpm_B": 1805,
+   "torque_each_Nm": 2.51,
+   "shaft_power_W": 888,
+   "electrical_power_W": 1234,
+   "bus_current_A": 58.8,
+   "note": "steady, planning polar [calc]"
+  },
+  "max_climb_accel_3_m_s2": {
+   "speed_scale": 1.143,
+   "rpm_A": 1800,
+   "rpm_B": 2062,
+   "torque_each_Nm": 3.28,
+   "shaft_power_W": 1326,
+   "electrical_power_W": 1841,
+   "bus_current_A": 87.7,
+   "note": "controller limit az_max: thrust 1.31 W [calc]; peak lasts 1 to 2 s"
+  },
+  "max_descent_accel_-3_m_s2": {
+   "speed_scale": 0.833,
+   "rpm_A": 1313,
+   "rpm_B": 1504,
+   "torque_each_Nm": 1.74,
+   "shaft_power_W": 514,
+   "electrical_power_W": 714,
+   "bus_current_A": 34.0,
+   "note": "thrust 0.69 W [calc]"
+  },
+  "take_off_lift_stage": {
+   "speed_scale": 0.93,
+   "rpm_A": 1465,
+   "rpm_B": 1678,
+   "torque_each_Nm": 2.17,
+   "shaft_power_W": 715,
+   "electrical_power_W": 992,
+   "bus_current_A": 47.3,
+   "note": "collective from 0.88 to 0.97 at 0.02 per s, ground effect helps [sim]"
+  },
+  "landing_final_descent": {
+   "speed_scale": 0.9,
+   "rpm_A": 1418,
+   "rpm_B": 1624,
+   "torque_each_Nm": 2.03,
+   "shaft_power_W": 648,
+   "electrical_power_W": 899,
+   "bus_current_A": 42.8,
+   "note": "thrust about 0.8 W near the floor [sim]"
+  },
+  "spool_up_peak": {
+   "shaft_power_W": 965,
+   "electrical_power_W": 1340,
+   "bus_current_A": 63.8,
+   "peak_torque_A_Nm": 3.08,
+   "peak_torque_B_Nm": 2.95,
+   "time_s": 9.6,
+   "note": "0.1 s average over the spool and lift stages; the torque limit 3.6 N m is binding at the end of the spool [sim]; includes the energy that goes into rotor spin"
+  },
+  "flight_torque_ripple": {
+   "torque_rms_ripple_Nm": 0.41,
+   "torque_raw_peak_Nm": 3.59,
+   "note": "ESC speed-loop ripple from 0.3 % speed noise through a 10 ms filter, kp 2.5 N m per rad/s [sim, assumed]; a real ESC filters harder"
+  },
+  "spool_up_energy": {
+   "rotor_kinetic_energy_J": 1375,
+   "note": "1/2 I Om^2 summed over A and B at hover speed [calc]"
+  },
+  "climb_0.25_m_s_sim_peak": {
+   "shaft_power_W": 1201,
+   "bus_current_A": 79.4,
+   "note": "0.8 to 1.8 m ramp at 0.25 m/s, 0.1 s average [sim]"
+  },
+  "landing_brake": {
+   "peak_braking_torque_Nm": 3.0,
+   "rotor_energy_to_dissipate_J": 1374,
+   "note": "dissipative phase-short braking, no current back into the pack [assumed]; the aerodynamic drag does most of the work"
+  },
+  "idle_avionics": {
+   "electrical_power_W": 8,
+   "bus_current_A": 0.4,
+   "note": "compute, IMU, flow, ToF, servos holding [assumed]"
+  }
+ },
+ "loop_rates": {
+  "control_Hz": 500,
+  "gyro_sample_Hz": 1000,
+  "gyro_to_controller_Hz": 500,
+  "flow_Hz": 50,
+  "range_Hz": 30,
+  "accel_Hz": 500,
+  "esc_speed_loop_Hz": 2000,
+  "esc_telemetry_Hz": 500,
+  "slide_command_Hz": 100,
+  "slide_command_target_Hz": 500,
+  "host_set_point_Hz": 10,
+  "provenance": "assumed; the sim runs the controller at 500 Hz with these sensor rates"
+ },
+ "sensors": [
+  {
+   "name": "gyro (3 axis, on the fixed body)",
+   "range_dps": 2000,
+   "noise_rad_s_rms": 0.004,
+   "noise_note": "at 500 Hz bandwidth, white [assumed]",
+   "bias_rad_s": [
+    0.006,
+    -0.008,
+    0.004
+   ],
+   "bias_note": "turn-on bias used in the sim, calibrated in the 1 s floor average [assumed]",
+   "delay_ms": 1,
+   "requirement": "sampling >= 1 kHz, low-pass 250 Hz, notch at the 1P and 2P rotor frequencies (26 to 30 Hz and 52 to 60 Hz) if the mount transmits them [calc]"
+  },
+  {
+   "name": "accelerometer (on the fixed body)",
+   "range_g": 8,
+   "noise_m_s2_rms": 0.15,
+   "use": "floor tilt calibration and vertical acceleration only; not used for tilt in flight (tilt is unobservable from it in hover)",
+   "provenance": "assumed"
+  },
+  {
+   "name": "optical flow (down-looking)",
+   "rate_Hz": 50,
+   "noise_m_s_rms": 0.03,
+   "delay_ms": 40,
+   "scale_error": 0.03,
+   "valid_range_m": [
+    0.1,
+    4.0
+   ],
+   "requirement": "velocity in the yaw-aligned body frame, rotation-compensated with the gyro; must look at the floor from the fixed mast axis through the pole hole of the turning cap, or from a fixed window",
+   "provenance": "assumed"
+  },
+  {
+   "name": "time-of-flight range (down-looking)",
+   "rate_Hz": 30,
+   "noise_m_rms": 0.004,
+   "delay_ms": 30,
+   "valid_range_m": [
+    0.02,
+    4.0
+   ],
+   "requirement": "belly height; same placement problem as the flow sensor",
+   "provenance": "assumed"
+  },
+  {
+   "name": "rotor speed telemetry (ESC)",
+   "rate_Hz": 500,
+   "noise_fraction_rms": 0.003,
+   "requirement": "speed of rotor A and B, bus voltage and current",
+   "provenance": "assumed"
+  }
+ ],
+ "steering": {
+  "choice": "moving mass: pack on a two-axis hanging gimbal or cross slide",
+  "mass_g": 150,
+  "moving_mass_kg": 0.44,
+  "travel_each_way_m": 0.03,
+  "moment_authority_Nm": 0.129,
+  "rate_limit_m_s": 0.25,
+  "lag_s": 0.05,
+  "actuators": [
+   {
+    "name": "slide axis x (pitch)",
+    "part": "Feetech STS3215 class servo [repo servos.py: 2.94 N m stall, 269 deg/s]",
+    "arm_m": 0.1,
+    "angle_each_way_deg": 17.5,
+    "speed_needed_deg_s": 143,
+    "holding_torque_Nm": 0.13,
+    "force_needed_N_peak": 1.4,
+    "update_Hz": 100
+   },
+   {
+    "name": "slide axis y (roll)",
+    "part": "same",
+    "arm_m": 0.1,
+    "angle_each_way_deg": 17.5,
+    "speed_needed_deg_s": 143,
+    "holding_torque_Nm": 0.13,
+    "force_needed_N_peak": 1.4,
+    "update_Hz": 100
+   }
+  ],
+  "closed_loop_mass_kg": 4.746,
+  "volume_cm3": 330,
+  "power_W_peak": 12,
+  "power_W_hold": 3,
+  "provenance": "calc and assumed; the volume is the swept pack envelope inside the upper shell"
+ },
+ "plant": {
+  "derivatives": {
+   "Mu": -0.6960692770765221,
+   "Mq": -5.192710562798265,
+   "Xu": -0.10880219205921574,
+   "Xq": -0.00047405283706746567,
+   "Lv": 0.6960692770768695,
+   "Lp": -5.192710562798099,
+   "Mv_cross": -0.3644441737740606,
+   "Mp_cross": -1.714255088962246,
+   "Mtheta": 0.0,
+   "Mphi": 0.0,
+   "Mw": -2.1973191110425026e-13,
+   "Zw": -0.4826381361674237,
+   "Yr": -3.899156673421961e-15,
+   "Nr": 0.0,
+   "dTdOmA": null
+  },
+  "c_damp_N_m_s_per_rad": 0.29738480090920744,
+  "kd_1_per_s": 0.10880219205921574,
+  "open_loop": "unstable slow oscillation about 0.17 Hz, doubling time about 2 s; pitch and roll rate modes time constant 0.19 s",
+  "provenance": "calc"
+ },
+ "controller": {
+  "file": "controller.py",
+  "spec": "controller_spec.md",
+  "test_vectors": "test_vectors.json",
+  "gains": {
+   "kp_pos": 0.822,
+   "v_pos_max": 0.4,
+   "kv": 0.763,
+   "kiv": 0.219,
+   "tilt_max": 0.10472,
+   "iv_max": 0.05236,
+   "kth": 0.931,
+   "kith": 0.198,
+   "tilt_int_fast": 1.2,
+   "kq": 0.153,
+   "int_th_max": 0.06,
+   "kz": 1.8,
+   "kvz": 2.6,
+   "kiz": 1.2,
+   "az_max": 3.0,
+   "iz_max": 2.943,
+   "vz_max": 1.0,
+   "kpsi": 2.0,
+   "r_max": 1.0,
+   "kr": 0.12,
+   "kir": 0.25,
+   "nz_max": 0.35,
+   "int_r_max": 0.1
+  },
+  "constants": {
+   "OM_A0": 165.63,
+   "OM_B0": 188.91,
+   "OM_MAX": 215.0,
+   "M_SLIDE": 0.44,
+   "D_MAX": 0.03,
+   "MIX": [
+    [
+     1.7785,
+     -10.59
+    ],
+    [
+     2.0286,
+     17.8004
+    ]
+   ],
+   "OBS_L": [
+    11.3399,
+    18.2824,
+    -22.5466
+   ],
+   "KD": 0.109,
+   "NEAR_ENTER": 0.12,
+   "NEAR_EXIT": 0.15,
+   "LAND_CUT_RANGE": 0.08,
+   "LAND_CUT_TIME": 0.15,
+   "LAND_TARGET": -0.15,
+   "T_SPOOL": 7.0,
+   "SC_SPOOL": 0.88,
+   "LIFT_RATE": 0.02,
+   "CAL_T": 1.0
+  },
+  "provenance": "sim (tuned in tune_lin.py, verified in sim.py)"
+ },
+ "sim_envelope": {
+  "hover": {
+   "xy_rms_m": [
+    0.149,
+    0.126
+   ],
+   "tilt_max_deg": 1.37,
+   "slide_max_mm": [
+    22.7,
+    17.7
+   ],
+   "slide_mean_mm": [
+    -16.3,
+    11.0
+   ],
+   "lost": false
+  },
+  "impulse": {
+   "xy_rms_m": [
+    0.385,
+    0.142
+   ],
+   "tilt_max_deg": 4.89,
+   "slide_max_mm": [
+    30.0,
+    21.4
+   ],
+   "slide_mean_mm": [
+    -17.4,
+    11.0
+   ],
+   "lost": false
+  },
+  "draught_0.3": {
+   "xy_rms_m": [
+    0.093,
+    0.129
+   ],
+   "tilt_max_deg": 0.95,
+   "slide_max_mm": [
+    24.5,
+    16.7
+   ],
+   "slide_mean_mm": [
+    -18.9,
+    11.9
+   ],
+   "lost": false
+  },
+  "draught_1.0": {
+   "xy_rms_m": [
+    0.067,
+    0.131
+   ],
+   "tilt_max_deg": 1.2,
+   "slide_max_mm": [
+    29.6,
+    20.2
+   ],
+   "slide_mean_mm": [
+    -25.8,
+    15.2
+   ],
+   "lost": false
+  },
+  "draught_1.5": {
+   "xy_rms_m": [
+    3.054,
+    0.135
+   ],
+   "tilt_max_deg": 4.03,
+   "slide_max_mm": [
+    30.0,
+    25.1
+   ],
+   "slide_mean_mm": [
+    -28.7,
+    16.7
+   ],
+   "lost": false
+  },
+  "draught_2.0": {
+   "xy_rms_m": [
+    9.073,
+    0.239
+   ],
+   "tilt_max_deg": 5.55,
+   "slide_max_mm": [
+    30.0,
+    26.8
+   ],
+   "slide_mean_mm": [
+    -28.4,
+    17.2
+   ],
+   "lost": false
+  },
+  "climb": {
+   "xy_rms_m": [
+    0.285,
+    0.154
+   ],
+   "tilt_max_deg": 3.38,
+   "slide_max_mm": [
+    25.3,
+    18.1
+   ],
+   "slide_mean_mm": [
+    -16.2,
+    10.8
+   ],
+   "lost": false
+  },
+  "yaw": {
+   "xy_rms_m": [
+    0.025,
+    0.018
+   ],
+   "tilt_max_deg": 0.52,
+   "slide_max_mm": [
+    5.0,
+    5.6
+   ],
+   "slide_mean_mm": [
+    0.0,
+    -0.0
+   ],
+   "lost": false
+  },
+  "takeoff_bare_floor_mu0.6": {
+   "lost": true,
+   "t_end": 7.4,
+   "t_lift": null,
+   "belly_final": -0.0036266732393321344,
+   "xy_max": 0.19571543618904158,
+   "tilt_max": 69.08872403813861,
+   "yaw_max": 3.5588464552329597,
+   "OmA_at_lift": null,
+   "peak_tauA": 3.1606614069649033,
+   "peak_tauB": 3.2950153685316317,
+   "xy_final": 0.19711800847762243
+  },
+  "takeoff_slick_floor_mu0.05": {
+   "lost": false,
+   "t_end": 25.990000000000002,
+   "t_lift": 9.72,
+   "belly_final": 0.6005446530173736,
+   "xy_max": 2.7715906647819786,
+   "tilt_max": 7.314021638379756,
+   "yaw_max": 3.664083181138758,
+   "OmA_at_lift": 1445.6415198015613,
+   "peak_tauA": 3.591168486038239,
+   "peak_tauB": 3.587525789873825,
+   "xy_final": 2.163211640684433
+  },
+  "takeoff_cup25_mu0.05": {
+   "lost": false,
+   "t_end": 25.990000000000002,
+   "t_lift": 9.48,
+   "belly_final": 0.6005707856333098,
+   "xy_max": 1.3500593587656358,
+   "tilt_max": 7.584323899423877,
+   "yaw_max": 4.909594132663927,
+   "OmA_at_lift": 1439.8042294766187,
+   "peak_tauA": 3.591160824581465,
+   "peak_tauB": 3.587660510561348,
+   "xy_final": 0.6968245132962667
+  },
+  "landing_bare_floor_mu0.6": {
+   "lost": false,
+   "t_end": 25.990000000000002,
+   "touch_speed": 0.4390235963021325,
+   "final_xy": 0.12565830298278519,
+   "OmA_end": 13.06862870875093,
+   "tilt_while_spinning": 19.25958013254955,
+   "xy_at_touch": 0.11987212466543051,
+   "xy_max": 0.841326274722571,
+   "tilt_max": 18.266580222973225
+  },
+  "landing_slick_floor_mu0.05": {
+   "lost": false,
+   "t_end": 25.990000000000002,
+   "touch_speed": 0.4390235963021325,
+   "final_xy": 0.04690998302157856,
+   "OmA_end": -29.25629576510717,
+   "tilt_while_spinning": 9.43496962726169,
+   "xy_at_touch": 0.11987212466543051,
+   "xy_max": 0.841326274722571,
+   "tilt_max": 8.837292568140002
+  },
+  "sweep_cg_0.0": {
+   "xy_rms_m": [
+    0.01,
+    0.008
+   ],
+   "tilt_max_deg": 0.47,
+   "slide_max_mm": [
+    5.3,
+    4.8
+   ],
+   "slide_mean_mm": [
+    0.0,
+    0.0
+   ],
+   "lost": false
+  },
+  "sweep_cg_0.002": {
+   "xy_rms_m": [
+    0.071,
+    0.146
+   ],
+   "tilt_max_deg": 1.3,
+   "slide_max_mm": [
+    27.2,
+    17.5
+   ],
+   "slide_mean_mm": [
+    -21.7,
+    12.8
+   ],
+   "lost": false
+  },
+  "sweep_cg_0.0025": {
+   "xy_rms_m": [
+    1.432,
+    0.1
+   ],
+   "tilt_max_deg": 0.47,
+   "slide_max_mm": [
+    30.0,
+    21.1
+   ],
+   "slide_mean_mm": [
+    -28.4,
+    16.9
+   ],
+   "lost": false
+  },
+  "sweep_cg_0.003": {
+   "xy_rms_m": [
+    8.672,
+    0.114
+   ],
+   "tilt_max_deg": 3.47,
+   "slide_max_mm": [
+    30.0,
+    24.0
+   ],
+   "slide_mean_mm": [
+    -29.3,
+    18.2
+   ],
+   "lost": false
+  },
+  "sweep_cg_0.0045": {
+   "xy_rms_m": [
+    null,
+    null
+   ],
+   "tilt_max_deg": null,
+   "slide_max_mm": [
+    null,
+    null
+   ],
+   "slide_mean_mm": [
+    null,
+    null
+   ],
+   "lost": true
+  },
+  "sweep_noise_3.0_delay_1.0": {
+   "xy_rms_m": [
+    0.147,
+    0.123
+   ],
+   "tilt_max_deg": 1.33,
+   "slide_max_mm": [
+    28.5,
+    24.7
+   ],
+   "slide_mean_mm": [
+    -16.0,
+    10.6
+   ],
+   "lost": false
+  },
+  "sweep_noise_1.0_delay_2.0": {
+   "xy_rms_m": [
+    0.123,
+    0.129
+   ],
+   "tilt_max_deg": 1.42,
+   "slide_max_mm": [
+    21.3,
+    16.6
+   ],
+   "slide_mean_mm": [
+    -15.9,
+    10.5
+   ],
+   "lost": false
+  },
+  "sweep_noise_3.0_delay_2.0": {
+   "xy_rms_m": [
+    0.149,
+    0.126
+   ],
+   "tilt_max_deg": 1.94,
+   "slide_max_mm": [
+    28.8,
+    25.8
+   ],
+   "slide_mean_mm": [
+    -16.0,
+    10.5
+   ],
+   "lost": false
+  },
+  "sweep_slider_slow": {
+   "xy_rms_m": [
+    0.119,
+    0.135
+   ],
+   "tilt_max_deg": 2.21,
+   "slide_max_mm": [
+    23.0,
+    16.7
+   ],
+   "slide_mean_mm": [
+    -15.8,
+    10.5
+   ],
+   "lost": false
+  }
+ },
+ "ground": {
+  "blade_clearance_rotor_A_mm": 48,
+  "tilt_that_loses_clearance_deg": 7.6,
+  "ground_effect_thrust_gain_at_fixed_rpm": "+10 % on the floor, +3 % at 0.2 m belly",
+  "launch_cup": "required for belly take-off in the sim; capture radius 25 mm",
+  "provenance": "calc from CAD radii; ground effect is a Cheeseman-Bennett form with k_min 0.55 [assumed]"
+ }
+}
