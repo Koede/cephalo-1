@@ -1,0 +1,392 @@
+{
+ "timeline_s": 11.278,
+ "axis limits used": {
+  "selector top speed (deg/s)": 566,
+  "feed top speed (mm/s)": 188.7,
+  "spin top speed (deg/s)": 541,
+  "accelerate with / brake with (share of the motor's torque)": [
+   0.8,
+   0.6
+  ],
+  "feed effective mass incl. reflected rotor (kg, est.)": 1.0,
+  "selector inertia load + rotor (kg m2)": [
+   2.64e-05,
+   0.00035
+  ],
+  "spin inertia load + rotor (kg m2)": [
+   2.7e-06,
+   0.001
+  ],
+  "spin speeds reached in the work moves (rpm)": [
+   35.2,
+   60.0,
+   89.8
+  ]
+ },
+ "tool changes (s)": {
+  "park -> chuck": 0.842,
+  "chuck -> bit holder": 1.374,
+  "bit holder -> magnet": 1.374,
+  "magnet -> parked": 0.842
+ },
+ "selector STS3032 torque (N m)": {
+  "peak": 0.347,
+  "at_s": 0.6,
+  "during": "select: selector turns the cylinder, chamber 3 to the tool axis",
+  "worst_need_over_available": 0.8,
+  "worst_at_s": 8.107,
+  "worst_during": "select: selector turns the cylinder, chamber 4 to the tool axis"
+ },
+ "feed STS3032 torque (N m)": {
+  "peak": 0.348,
+  "at_s": 0.91,
+  "during": "feed: belt carriage pushes the chuck 90 mm into the barrel",
+  "worst_need_over_available": 0.8,
+  "worst_at_s": 4.077,
+  "worst_during": "feed: belt carriage pushes the bit holder 90 mm into the barrel"
+ },
+ "spin ST3215-HS torque (N m)": {
+  "peak": 1.5452,
+  "at_s": 6.603,
+  "during": "seat the screw: 1.0 N m (arm's sustained limit)",
+  "worst_need_over_available": 0.8,
+  "worst_at_s": 4.6,
+  "worst_during": "drive a screw: 60 rpm at 0.3 N m, 8 N push"
+ },
+ "10 s rms torque / rated (demo looped)": {
+  "selector": 0.18,
+  "feed": 0.76,
+  "spin": 0.53
+ },
+ "12 V pin current peak (A) / limit": [
+  2.28,
+  5.2
+ ],
+ "coupler twist peak in the demo (N m) / design": [
+  1.021,
+  1.9
+ ],
+ "coupler twist if the spin servo stalls (jammed or seated screw) (N m) / design": [
+  1.96,
+  1.9
+ ],
+ "note": "need/available while motoring is 0.8 by construction: every move accelerates on 80 % of the torque-speed line; a move whose static load exceeds that raises OverloadError",
+ "finger force peak (N): cartridge inertia + weight (tool up) + friction + work push": 8.3,
+ "belt force peak (N)": 8.34,
+ "lip pull (N)": 15.0,
+ "sequencing rule violations": [],
+ "n_rule_violations": 0,
+ "exact solid overlaps at frames": {
+  "frames_checked": 68,
+  "hits": []
+ },
+ "slab checks (0.5 mm z slabs)": {
+  "exact 3D gaps at the stroke ends": [
+   [
+    "cart",
+    "spindle",
+    0.191,
+    "chamber 5, stroke 90"
+   ],
+   [
+    "carriage",
+    "hw_belt",
+    0.2,
+    "chamber 5, stroke 90"
+   ],
+   [
+    "cart",
+    "cylinder",
+    0.291,
+    "chamber 5, stroke 0"
+   ],
+   [
+    "carriage",
+    "bulkhead",
+    0.5,
+    "chamber 1, stroke 90"
+   ],
+   [
+    "carriage",
+    "housing",
+    0.5,
+    "chamber 1, stroke 90"
+   ],
+   [
+    "carriage",
+    "hw_brg_barrel_rear",
+    0.5,
+    "chamber 1, stroke 90"
+   ],
+   [
+    "carriage",
+    "spindle",
+    0.5,
+    "chamber 1, stroke 90"
+   ],
+   [
+    "cart",
+    "bulkhead",
+    0.59,
+    "chamber 1, stroke 90"
+   ],
+   [
+    "cart",
+    "rail",
+    0.628,
+    "chamber 1, stroke 0"
+   ],
+   [
+    "carriage",
+    "rail",
+    1.0,
+    "chamber 1, stroke 0"
+   ],
+   [
+    "carriage",
+    "cylinder",
+    1.118,
+    "chamber 1, stroke 0"
+   ],
+   [
+    "cart",
+    "hw_selector_servo",
+    1.547,
+    "chamber 5, stroke 0"
+   ]
+  ],
+  "note": "slab gaps are in-plane (x-y) gaps within 0.5 mm z slabs; axial gaps are the exact 3D ones at the stroke ends",
+  "feed": {
+   "hits": [],
+   "closest": [
+    [
+     "cart0",
+     "spindle",
+     0.191,
+     "chamber 1, barrel 180 deg, stroke 87.5, z 129.75"
+    ],
+    [
+     "cart1",
+     "spindle",
+     0.191,
+     "chamber 2, barrel 180 deg, stroke 87.5, z 129.75"
+    ],
+    [
+     "cart2",
+     "spindle",
+     0.191,
+     "chamber 3, barrel 180 deg, stroke 87.5, z 129.75"
+    ],
+    [
+     "cart3",
+     "spindle",
+     0.191,
+     "chamber 4, barrel 180 deg, stroke 87.5, z 129.75"
+    ],
+    [
+     "cart4",
+     "spindle",
+     0.191,
+     "chamber 5, barrel 180 deg, stroke 87.5, z 129.75"
+    ],
+    [
+     "carriage",
+     "hw_belt",
+     0.2,
+     "chamber 5, barrel 180 deg, stroke 48.0, z 82.25"
+    ],
+    [
+     "cart0",
+     "cylinder",
+     0.291,
+     "chamber 1, barrel 180 deg, stroke 33.5, z 69.75"
+    ],
+    [
+     "cart1",
+     "cylinder",
+     0.291,
+     "chamber 2, barrel 180 deg, stroke 37.5, z 73.75"
+    ],
+    [
+     "cart2",
+     "cylinder",
+     0.291,
+     "chamber 3, barrel 180 deg, stroke 29.5, z 75.75"
+    ],
+    [
+     "cart3",
+     "cylinder",
+     0.291,
+     "chamber 4, barrel 180 deg, stroke 4.5, z 40.75"
+    ],
+    [
+     "cart4",
+     "cylinder",
+     0.291,
+     "chamber 5, barrel 180 deg, stroke 24.5, z 70.75"
+    ],
+    [
+     "cart0",
+     "rail",
+     0.391,
+     "chamber 1, barrel 0 deg, stroke 2.0, z 33.75"
+    ]
+   ]
+  },
+  "cylinder turn": {
+   "hits": [],
+   "closest": [
+    [
+     "cylinder",
+     "hw_selector_servo",
+     0.078,
+     "angle any angle, z 30.25"
+    ],
+    [
+     "cylinder",
+     "bulkhead",
+     0.132,
+     "angle any angle, z 119.25"
+    ],
+    [
+     "cart0",
+     "carriage",
+     0.5,
+     "angle any angle, z 32.75"
+    ],
+    [
+     "cart1",
+     "carriage",
+     0.5,
+     "angle any angle, z 32.75"
+    ],
+    [
+     "cart2",
+     "carriage",
+     0.5,
+     "angle any angle, z 32.75"
+    ],
+    [
+     "cart3",
+     "carriage",
+     0.5,
+     "angle any angle, z 32.75"
+    ],
+    [
+     "cart4",
+     "carriage",
+     0.5,
+     "angle any angle, z 32.75"
+    ],
+    [
+     "cart0",
+     "rail",
+     0.532,
+     "angle any angle, z 33.25"
+    ],
+    [
+     "cart1",
+     "rail",
+     0.532,
+     "angle any angle, z 33.25"
+    ],
+    [
+     "cart2",
+     "rail",
+     0.532,
+     "angle any angle, z 33.25"
+    ],
+    [
+     "cart3",
+     "rail",
+     0.532,
+     "angle any angle, z 33.25"
+    ],
+    [
+     "cart4",
+     "rail",
+     0.532,
+     "angle any angle, z 33.25"
+    ]
+   ]
+  },
+  "barrel spin": {
+   "hits": [],
+   "closest": [
+    [
+     "cart0",
+     "carriage",
+     0.5,
+     "tool 1 in the barrel, angle any angle, z 122.75"
+    ],
+    [
+     "cart1",
+     "carriage",
+     0.5,
+     "tool 2 in the barrel, angle any angle, z 122.75"
+    ],
+    [
+     "cart2",
+     "carriage",
+     0.5,
+     "tool 3 in the barrel, angle any angle, z 122.75"
+    ],
+    [
+     "cart3",
+     "carriage",
+     0.5,
+     "tool 4 in the barrel, angle any angle, z 122.75"
+    ],
+    [
+     "cart4",
+     "carriage",
+     0.5,
+     "tool 5 in the barrel, angle any angle, z 122.75"
+    ],
+    [
+     "cart0",
+     "bulkhead",
+     0.59,
+     "tool 1 in the barrel, angle any angle, z 120.25"
+    ],
+    [
+     "cart1",
+     "bulkhead",
+     0.59,
+     "tool 2 in the barrel, angle any angle, z 120.25"
+    ],
+    [
+     "cart2",
+     "bulkhead",
+     0.59,
+     "tool 3 in the barrel, angle any angle, z 120.25"
+    ],
+    [
+     "cart3",
+     "bulkhead",
+     0.59,
+     "tool 4 in the barrel, angle any angle, z 120.25"
+    ],
+    [
+     "cart4",
+     "bulkhead",
+     0.59,
+     "tool 5 in the barrel, angle any angle, z 120.25"
+    ],
+    [
+     "spindle",
+     "housing",
+     0.983,
+     "tool 1 in the barrel, angle any angle, z 131.25"
+    ],
+    [
+     "spindle",
+     "housing_top",
+     0.988,
+     "tool 1 in the barrel, angle any angle, z 148.75"
+    ]
+   ]
+  }
+ },
+ "run_s": 59.7
+}
