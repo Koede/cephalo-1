@@ -2,7 +2,7 @@
 |---|---|---|---|---|
 | s1_powerup | precharge peak current <= 2 A | pass (1.46 A) | pass (1.46 A) | pass, unchanged |
 | s1_powerup | main switch closed within 150 ms | pass (92.8 ms) | pass (129.9 ms) | pass, unchanged: still inside 150 ms [assumed]: the two 200 uF hold-up banks slow the precharge, 20 ms of margin are left |
-| s1_powerup | peak current after close <= 15 A | pass (7.5 A) | pass (2.0 A) | pass, unchanged |
+| s1_powerup | peak current after close <= 15 A | pass (7.5 A) | pass (3.0 A) | pass, unchanged |
 | s1_powerup | ESC 12 V rail <= 13.5 V | pass (12.58 V) | pass (12.61 V) | pass, unchanged |
 | s1_powerup | ESC 3.3 V rail <= 3.6 V | pass (3.38 V) | pass (3.39 V) | pass, unchanged |
 | s1_powerup | energy per precharge resistor <= 0.3 J | pass (0.189 J) | pass (0.259 J) | pass, unchanged: still inside 0.3 J [assumed pulse rating]: the hold-up banks add energy, 0.26 J of 0.3 J |
@@ -30,7 +30,7 @@
 | s3_spoolup | soc15: both rotors reach 95 % of hover speed within 4 s | pass | pass | pass, unchanged |
 | s4_decel | a_bms_closed: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown) | pass | pass | pass, unchanged |
 | s4_decel | a_bms_closed: bus peak <= 45 V (hard limit: 50 V bank capacitors with 10 percent margin, 80 V FETs) | pass | pass | pass, unchanged |
-| s4_decel | b_bms_charge_oc_trip_at_25A: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown) | FAIL (43.3 V) | FAIL (43.3 V) | FAIL, unchanged |
+| s4_decel | b_bms_charge_oc_trip_at_25A: bus peak <= 36 V (TVS stand-off, below its 40 V breakdown) | FAIL (43.3 V) | FAIL (42.0 V) | FAIL, unchanged |
 | s4_decel | b_bms_charge_oc_trip_at_25A: bus peak <= 45 V (hard limit: 50 V bank capacitors with 10 percent margin, 80 V FETs) | pass | pass | pass, unchanged |
 | s5_servo_stall | idle: V12 within 11.4 to 12.6 V and 3.3 V rail within 3.2 to 3.4 V | pass (3.3 V min 3.328 V) | pass (3.3 V min 3.328 V) | pass, unchanged |
 | s5_servo_stall | power-up: hot-swap inrush per ring <= 2 A (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6) | FAIL (2.15 A per ring (peak)) | pass (1.83 A per ring (peak)) | FIXED in v3 (condition text changed: (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6)): FIXED only as a side effect: hot-swap limit now 5.5 A (was 10 A) clips the same model spike; the 1 ms mean (0.25 A) did not change |
@@ -258,5 +258,5 @@
 | boards | bms: own ERC errors 0 and KiCad netlist equals the SPICE netlist | pass (0 errors, consistent) | pass (ERC 0 errors, consistent True, 60 parts) | pass, unchanged |
 | s1_powerup | PARAMETER (unchanged): BMS precharge-exit threshold VPRE 1.0 V | 1.0 V | 1.0 V | NOT CHANGED, but the close time moved: 130 ms (was 92.8) because of the 2 x 200 uF hold-up banks; at VPRE 1.0 V the close inrush at SOC 100 is 7.9 A; VPRE 0.5 V no longer closes within the 150 ms run (S1b FAIL); VPRE 1.5 V gives 25.0 A [sim] |
 | s7_signal_integrity | PARAMETER (unchanged): servo bus pull-up and type | open drain, 1 k | open drain, 1 k | unchanged; 4.7 k and 2.2 k still fail the rise time (S7b) |
-| s9_bms_cutoff | PARAMETER (scenario, not the BMS design level): start SOC and trip level per cell | SOC 0.3, 3.55 V | SOC 0.25, 3.5 V | scenario knob: the co-simulation stops at the BMS close for the first scenarios (ngspice); the trip level forces a hard trip at hover; the BMS design level is 2.8 V per cell loaded |
+| s9_bms_cutoff | PARAMETER (scenario, not the BMS design level): start SOC and trip level per cell | SOC 0.3, 3.55 V | SOC 0.2, 3.45 V | scenario knob: the co-simulation stops at the BMS close for the first scenarios (ngspice); the trip level forces a hard trip at hover; the BMS design level is 2.8 V per cell loaded |
 | s_pack / power board / flight board | DECISION (not a criterion): the UV warning | 27.04 V falling at the power board; proposal 28.0 V not built | 27.04 V hardware stays; flight-board estimate with T_WARN 110 s (first percentile 70 s) | CHANGED in v3: the 28 V proposal is dropped (a voltage-only threshold cannot give 60 s for every pack: s_uv_estimator P0 and P1 rows); the estimate gives up 94 s of flight on average [sim, sigmas assumed] |

@@ -254,7 +254,7 @@
   <worldbody>
     <body name="F">
       <freejoint name="Ffree"/>
-      <inertial pos="-0.00247284871 -0.00309560963 -0.0104743931" mass="1.60522454" fullinertia="0.0118686231 0.0117187739 0.00812680596 0.00033634053 0.000152098544 3.055935e-05"/>
+      <inertial pos="-0.00247284877 -0.00309560965 -0.0104743943" mass="1.60522452" fullinertia="0.0118686228 0.0117187736 0.00812680584 0.000336340532 0.000152098552 3.05593509e-05"/>
       <geom type="mesh" mesh="shell_upper" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 0.25"/>
       <geom type="mesh" mesh="eye_lens" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 0.25"/>
       <geom type="mesh" mesh="seam_upper_lower_rim" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1"/>
@@ -314,7 +314,7 @@
       <geom type="mesh" mesh="ballast_cup_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1"/>
       <geom type="mesh" mesh="ballast_fill_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1"/>
       <body name="rotorA">
-        <inertial pos="1.73104914e-10 3.83819141e-12 -0.0972942782" mass="0.5861" fullinertia="0.00129226819 0.00156453501 0.00234317638 -3.642874e-05 1.0487126e-12 -4.20528587e-14"/>
+        <inertial pos="7.49728488e-12 2.69194619e-12 -0.0972942781" mass="0.58609999" fullinertia="0.00129226817 0.00156453495 0.0023431763 -3.64287496e-05 5.80068579e-13 1.51796068e-13"/>
       <joint name="hingeA" type="hinge" axis="0 0 1" pos="0 0 0" damping="0.0002" frictionloss="0.004"/>
         <geom type="mesh" mesh="shell_cap" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 0.25"/>
         <geom type="mesh" mesh="seam_cap_rim" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1"/>
@@ -361,14 +361,14 @@
         <geom name="seam1_wp" type="mesh" mesh="seam1_wp" group="2" contype="2" conaffinity="1"/>
         <geom name="seam1_wn" type="mesh" mesh="seam1_wn" group="2" contype="2" conaffinity="1"/>
         <body name="arm0">
-          <inertial pos="0.148010771 0.00826446036 -0.0791882797" mass="0.405528909" fullinertia="0.000277496191 0.00337307005 0.00349366922 -0.000239523025 0.000107172566 -2.3964713e-05"/>
+          <inertial pos="0.148010771 0.00826446035 -0.0791882796" mass="0.405528906" fullinertia="0.000277496187 0.00337307001 0.00349366918 -0.000239523023 0.000107172569 -2.39647125e-05"/>
         </body>
         <body name="arm2">
-          <inertial pos="-0.148010771 -0.00826446036 -0.0791882797" mass="0.405528909" fullinertia="0.000277496191 0.00337307005 0.00349366922 -0.000239523025 -0.000107172566 2.3964713e-05"/>
+          <inertial pos="-0.148010771 -0.00826446035 -0.0791882796" mass="0.405528906" fullinertia="0.000277496187 0.00337307001 0.00349366918 -0.000239523023 -0.000107172569 2.39647125e-05"/>
         </body>
       </body>
       <body name="rotorB">
-        <inertial pos="-1.33910388e-11 2.75712595e-05 -0.0328513677" mass="0.732059072" fullinertia="0.00370686956 0.00204303457 0.00539238283 0.000183856387 1.49721046e-13 -7.54726367e-07"/>
+        <inertial pos="-4.59778096e-12 2.75713149e-05 -0.0328513678" mass="0.732059073" fullinertia="0.00370686961 0.00204303456 0.00539238286 0.000183856372 -1.03573738e-13 -7.54725181e-07"/>
       <joint name="hingeB" type="hinge" axis="0 0 1" pos="0 0 0" damping="0.0002" frictionloss="0.004"/>
         <geom type="mesh" mesh="shell_band" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 0.25"/>
         <geom type="mesh" mesh="seam_band_lower_rim" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1"/>
@@ -486,10 +486,10 @@
         <geom name="ringB_26" type="mesh" mesh="ringB_26" group="2" contype="2" conaffinity="1"/>
         <geom name="ringB_27" type="mesh" mesh="ringB_27" group="2" contype="2" conaffinity="1"/>
         <body name="arm1">
-          <inertial pos="0.00653967067 0.151074369 -0.0366358585" mass="0.345223446" fullinertia="0.00186098364 0.000281838784 0.00195930603 -0.000217246069 -1.18576944e-05 -0.000207969307"/>
+          <inertial pos="0.00653967055 0.151074368 -0.0366358585" mass="0.345223445" fullinertia="0.00186098362 0.000281838783 0.00195930601 -0.000217246066 -1.18576943e-05 -0.000207969307"/>
         </body>
         <body name="arm3">
-          <inertial pos="-0.00653967067 -0.151074369 -0.0366358585" mass="0.345223446" fullinertia="0.00186098364 0.000281838784 0.00195930603 -0.000217246069 1.18576944e-05 0.000207969307"/>
+          <inertial pos="-0.00653967055 -0.151074368 -0.0366358585" mass="0.345223445" fullinertia="0.00186098362 0.000281838783 0.00195930601 -0.000217246066 1.18576943e-05 0.000207969307"/>
         </body>
       <body name="lockA">
         <inertial pos="0 0 -0.0587736785" mass="0.010344011" fullinertia="5.53653836e-05 9.71097414e-05 0.000151490758 7.27899386e-05 0 0"/>
@@ -501,7 +501,7 @@
       </body>
       </body>
       <body name="carriage">
-        <inertial pos="-0.000476475782 0.00293430457 0.0197757889" mass="0.0895025906" fullinertia="0.000108965967 0.000113636158 0.00021843056 5.74394502e-05 -9.70528774e-08 5.97685575e-07"/>
+        <inertial pos="-0.000476475744 0.00293430459 0.0197757889" mass="0.0895025911" fullinertia="0.000108965969 0.000113636159 0.000218430562 5.7439451e-05 -9.7052898e-08 5.97685564e-07"/>
       <joint name="slideX" type="slide" axis="0.707107 0.707107 0" range="-0.0335 0.0335" damping="1.0" frictionloss="0.2"/>
         <geom type="mesh" mesh="x_carriage_plate" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1"/>
         <geom type="mesh" mesh="x_bush_-1_0" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1"/>
@@ -519,7 +519,7 @@
         <geom name="slotX_near" type="box" pos="-0.047659 0.047659 0.017500" size="0.008000 0.001400 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
         <geom name="slotX_far" type="box" pos="-0.063922 0.063922 0.017500" size="0.008000 0.001600 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
         <body name="tray">
-          <inertial pos="0.00170956848 0.00202948347 0.0521987993" mass="0.605688299" fullinertia="0.000644237835 0.000644188236 0.00102885233 -0.000418076568 -1.44983656e-05 -1.49333654e-05"/>
+          <inertial pos="0.00169084055 0.00200152282 0.0522363527" mass="0.623688299" fullinertia="0.000662173314 0.000662126144 0.00105885852 -0.000430433847 -1.44864991e-05 -1.49084367e-05"/>
         <joint name="slideY" type="slide" axis="-0.707107 0.707107 0" range="-0.0335 0.0335" damping="1.0" frictionloss="0.2"/>
           <geom type="mesh" mesh="tray" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1"/>
           <geom type="mesh" mesh="y_bush_0_-1" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1"/>
@@ -547,7 +547,7 @@
         <geom name="pinY" type="cylinder" fromto="-0.007071 -0.007071 0.020200 -0.007071 -0.007071 0.031300" size="0.003000" group="2" contype="1" conaffinity="2"/>
       </body>
       <body name="lockB">
-        <inertial pos="2.8368188e-13 0.0329999996 -0.00167987278" mass="0.00340144528" fullinertia="8.10103366e-08 8.10103372e-08 1.41022279e-08 1.02958903e-17 -6.71752987e-18 -6.81217038e-16"/>
+        <inertial pos="2.83681911e-13 0.0329999996 -0.00167987278" mass="0.00340144528" fullinertia="8.10103366e-08 8.10103372e-08 1.41022279e-08 1.02958863e-17 -6.71753299e-18 -6.81217299e-16"/>
       <joint name="slideLB" type="slide" axis="0 0 -1" range="-0.0005 0.009000" frictionloss="0.5" damping="0.3"/>
         <geom type="mesh" mesh="park_pin_B" contype="0" conaffinity="0" group="1" rgba="0.7 0.3 0.6 1"/>
         <geom name="pinB" type="mesh" mesh="pinB" group="2" contype="1" conaffinity="2"/>
@@ -559,8 +559,8 @@
   </contact>
   <actuator>
     <!-- RO80 FOC drive: torque = Kt (duty Vbus/sqrt3 - Ke w) / R_phase, Kt = 1.5 Ke_phase.  ctrl = duty in -1..1; |torque| <= 3.9 N m (50 A peak [web]) -->
-    <general name="motorA" joint="hingeA" gainprm="31.6705" biasprm="0 0 -0.0973073" biastype="affine" ctrlrange="-1 1" forcerange="-3.9 3.9"/>
-    <general name="motorB" joint="hingeB" gainprm="31.6705" biasprm="0 0 -0.0973073" biastype="affine" ctrlrange="-1 1" forcerange="-3.9 3.9"/>
+    <general name="motorA" joint="hingeA" gainprm="22.4333" biasprm="0 0 -0.068926" biastype="affine" ctrlrange="-1 1" forcerange="-3.9 3.9"/>
+    <general name="motorB" joint="hingeB" gainprm="22.4333" biasprm="0 0 -0.068926" biastype="affine" ctrlrange="-1 1" forcerange="-3.9 3.9"/>
     <!-- STS3215 at 12 V: position loop kp, torque limit = stall, speed limit = stall / damping -->
     <position name="servoX" joint="hingeCX" kp="20.0" kv="0" forcerange="-2.94 2.94" ctrlrange="-0.86552 0.86552"/>
     <position name="servoY" joint="hingeCY" kp="20.0" kv="0" forcerange="-2.94 2.94" ctrlrange="-0.86552 0.86552"/>

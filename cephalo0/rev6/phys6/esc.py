@@ -16,8 +16,8 @@ import numpy as np
 
 KE = 0.05250751384969449        # V s/rad, phase peak, sine EMF [calc from KV 105 rpm/V, body2 body_params]
 KT = 0.07876127077454173        # N m per A phase peak (q axis) [calc]
-R_PH = 0.0425                   # ohm [assumed]
-L_PH = 60e-6                    # H [assumed]
+R_PH = 0.060                   # ohm [assumed]
+L_PH = 51.5e-6                    # H [assumed]
 I_PEAK = 50.0                   # A [web, store listing, peak]
 T_PEAK = 3.9                    # N m  (= KT * 50 A rounded down)
 ENC_LSB = 2 * math.pi / 16384

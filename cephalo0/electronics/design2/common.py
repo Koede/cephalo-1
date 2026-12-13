@@ -42,7 +42,7 @@ BUS_CUT = float(PACK["V_cut"])                   # 26.4
 CELLS_S = int(PACK["cells_S"])
 
 # Pack equivalent circuit used by every simulation.  NOT from a datasheet: no cell is chosen.  See cephalo0-power.md for why these values.
-PACK_CELL = dict(R0=3.5e-3, R1=1.5e-3, C1=1500.0, CAPAH=2.7, IMAXC=40.0)      # [assumed] per cell, 45C class hobby cell, 5 mohm per cell total
+PACK_CELL = dict(R0=3.5e-3, R1=1.5e-3, C1=1500.0, CAPAH=3.3, IMAXC=40.0)      # [assumed] per cell, 45C class hobby cell, 5 mohm per cell total
 PACK_R_TOTAL = CELLS_S * (PACK_CELL["R0"] + PACK_CELL["R1"])                  # 40 mohm at DC
 
 OCV_TABLE = [(0.0, 3.00), (0.02, 3.30), (0.10, 3.52), (0.25, 3.65), (0.50, 3.80), (0.75, 3.98), (0.90, 4.10), (1.0, 4.20)]   # [repo electronics/lib/models/battery.lib]
