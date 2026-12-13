@@ -80,7 +80,7 @@ class Inst:
 class EscPlant:
     """PMSM dq plant, one tick of voltage delay, same constants as the firmware config [repo body_spec motor, assumed R and L]."""
     def __init__(self, esc, vbus, J):
-        self.e = esc; self.vbus = vbus; self.R = 0.0425; self.L = 60e-6; self.pp = 14.0; self.lam = 0.0525 / 14.0; self.J = J; self.kq = 9.22e-5
+        self.e = esc; self.vbus = vbus; self.R = 0.060; self.L = 51.5e-6; self.pp = 21.0; self.lam = 0.0525 / 21.0; self.J = J; self.kq = 9.22e-5
         self.id = self.iq = 0.0; self.th_acc = 0.0; self.w = 0.0; self.ccr = (0, 0, 0); self.en = False; self.idx_pending = False
         self.set_temps(35.0, 45.0)
         esc.adc("ESC_ADC_V12", 12.0 / 0.00322265625)

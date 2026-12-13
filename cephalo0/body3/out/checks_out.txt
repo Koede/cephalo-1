@@ -1,11 +1,11 @@
-PASS  mass: parts list sum with the real rev 5 arm lumps  5.140 kg raw (1502 g of it is the four rev 5 arms), 5.397 kg with the 5 % unmodelled margin
-PASS  CG on the mast axis within 1.5 mm (slide at zero)  x -0.63 y -0.63 mm, z -30.0 mm
-PASS  moving mass shifts the CG by at least 3 mm each way along each stage axis  4.06 mm for 30 mm of travel (X' moves 695 g, Y' moves 606 g: Y' gives 3.54 mm)
+PASS  mass: parts list sum with the real rev 5 arm lumps  5.158 kg raw (1502 g of it is the four rev 5 arms), 5.416 kg with the 5 % unmodelled margin
+PASS  CG on the mast axis within 1.5 mm (slide at zero)  x -0.62 y -0.62 mm, z -29.7 mm
+PASS  moving mass shifts the CG by at least 3 mm each way along each stage axis  4.15 mm for 30 mm of travel (X' moves 713 g, Y' moves 624 g: Y' gives 3.63 mm)
 PASS  every interior part lies inside the shell (r <= 148.8 mm)  largest radius 148.41 mm
 FAIL  no body part enters an arm pocket (parked pose)  intrusions: [('rotor_board_A', 1.6), ('esc_plate_A', 13.1), ('esc_housing_A', 3.3), ('esc_plate_B', 13.1), ('esc_housing_B', 3.3), ('snap_cover_A0', 112.9), ('snap_cover_A2', 112.9)]
 PASS  no body part enters the REAL rev 6 swing pocket (parked pose; added in body3, the generic envelope above is larger)  129 solids tested against the 4 real pockets, overlap volume below 0.05 mm3 each
 PASS  static: F does not touch A  overlap 0.00 mm3
-PASS  static: F does not touch B  overlap -0.00 mm3
+PASS  static: F does not touch B  overlap 0.00 mm3
 PASS  static: A does not touch B  overlap 0.00 mm3
 PASS  static: MX does not touch F  overlap 0.00 mm3
 PASS  static: MY does not touch F  overlap 0.00 mm3
@@ -31,7 +31,7 @@ PASS  ARMS-IF the arm engineer's pocket parts (servos, crank, coupler, bolts) to
 PASS  ARMS-IF the arm engineer's servos, crank and coupler lie inside the pocket zone (polar 20 to 105 deg, |y| <= 45)  all inside; the bolt tips reach y = 49 mm (4 mm past the pocket edge, where the arm's jaw lug is); nothing of the body is there
 PASS  ARMS-IF rotor-carried parts stay in the free sweep zone: rotor A parts below z = -56.0 mm (seam_pin_0); rotor B parts between z = -62.0 mm (seam_lug_A_0) and z = 6.0 mm (deck); r 110 to 134 mm (changed from 86 to 125, body3)  all inside
 PASS  ARMS-IF the arm engineer's pocket parts carried by rotor A (B), turned 360 deg, meet no fixed or other-rotor part  2788 candidate pairs, step 4 deg
-PASS  steering stage at the 9 crank-angle corners (+-30 mm each axis) clears the fixed body, the shell and itself  worst overlap 0.10 mm3
+PASS  steering stage at the 9 crank-angle corners (+-30 mm each axis) clears the fixed body, the shell and itself  worst overlap 0.09 mm3
 PASS  steering stage and pack at the 9 corners stay out of the arm pockets  worst intrusion 0.0 mm3
 PASS  pack corner clears the shell inner surface at the 9 corners  largest pack radius 134.6 mm vs 148.8
 PASS  both crank pins stay inside their yoke slots over the whole travel  slot margins 0.1 mm at the ends
@@ -72,5 +72,4 @@ PASS  centrifugal at 2060 rpm: rotor board A (r 36 mm)  171 g; parts must be bon
 PASS  centrifugal at 2060 rpm: rotor board B (r 36 mm)  171 g; parts must be bonded or rated above 250 g
 PASS  centrifugal at 2060 rpm: drum sleeve (r 28 mm)  133 g; parts must be bonded or rated above 250 g
 
-BODY checks 61 PASS, 1 FAI
-BODY checks 61 PASS, 1 FAIL;  ARMS-IF interface checks against the arm engineer's parts 10 PASS, 0 FAIL (findings for the arm engineer)  (7 s)
+BODY checks 61 PASS, 1 FAIL;  ARMS-IF interface checks against the arm engineer's parts 10 PASS, 0 FAIL (findings for the arm engineer)  (6 s)
