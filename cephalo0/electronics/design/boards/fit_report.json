@@ -1,0 +1,336 @@
+{
+ "esc": {
+  "parts": 130,
+  "area_needed_mm2": 3258.2,
+  "area_usable_two_sides_mm2": 2393.6,
+  "fill_fraction": 1.361,
+  "tallest_part_mm": 10.0,
+  "tallest_ref": "C1",
+  "height_needed_mm": 11.6,
+  "height_reserved_mm": 12.0,
+  "fits_area": false,
+  "fits_height": true,
+  "outline": "40 x 34 mm, 12 mm high",
+  "source": "[repo body_spec.json electronics_volumes esc_A/esc_B + cephalo0-body.md; dimensions from the body engineer's reserved box]",
+  "footprints_not_in_library": [
+   "Inductor_SMD:L_Bourns-SRN8040"
+  ],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "J2",
+    "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    135.0
+   ],
+   [
+    "U9",
+    "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+    10.35,
+    10.35,
+    1.6,
+    117.7
+   ],
+   [
+    "C1",
+    "Capacitor_SMD:CP_Elec_8x10",
+    10.84,
+    8.85,
+    10.0,
+    106.0
+   ],
+   [
+    "C2",
+    "Capacitor_SMD:CP_Elec_8x10",
+    10.84,
+    8.85,
+    10.0,
+    106.0
+   ],
+   [
+    "C3",
+    "Capacitor_SMD:CP_Elec_8x10",
+    10.84,
+    8.85,
+    10.0,
+    106.0
+   ],
+   [
+    "C4",
+    "Capacitor_SMD:CP_Elec_8x10",
+    10.84,
+    8.85,
+    10.0,
+    106.0
+   ],
+   [
+    "J1",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "D1",
+    "Diode_SMD:D_SMC",
+    9.89,
+    6.75,
+    2.5,
+    75.4
+   ]
+  ]
+ },
+ "power": {
+  "parts": 62,
+  "area_needed_mm2": 1666.2,
+  "area_usable_two_sides_mm2": 4400.0,
+  "fill_fraction": 0.379,
+  "tallest_part_mm": 5.8,
+  "tallest_ref": "C1",
+  "height_needed_mm": 7.4,
+  "height_reserved_mm": 8.0,
+  "fits_area": true,
+  "fits_height": true,
+  "outline": "50 x 50 mm, 8 mm high",
+  "source": "[repo cephalo0-body.md: three 50 x 50 x 8 mm avionics boards]",
+  "footprints_not_in_library": [
+   "Inductor_SMD:L_Bourns-SRN8040"
+  ],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "J6",
+    "PinHeader_1x14_P2.54mm_Vertical -> 1.27 mm header",
+    0,
+    0,
+    5.0,
+    91.3
+   ],
+   [
+    "J1",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J2",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J3",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J4",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J5",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J7",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "C1",
+    "Capacitor_SMD:CP_Elec_6.3x5.8",
+    9.45,
+    7.15,
+    5.8,
+    76.1
+   ]
+  ]
+ },
+ "rotor": {
+  "parts": 111,
+  "area_needed_mm2": 2411.4,
+  "area_usable_two_sides_mm2": 3428.1,
+  "fill_fraction": 0.703,
+  "tallest_part_mm": 4.0,
+  "tallest_ref": "L1",
+  "height_needed_mm": 5.6,
+  "height_reserved_mm": 4.0,
+  "fits_area": true,
+  "fits_height": false,
+  "outline": "ring OD 72 mm, ID 52 mm, 4 mm thick (8 mm free by the geometry scan of the previous session)",
+  "source": "[repo body_spec.json slipring.rotor_board]",
+  "footprints_not_in_library": [
+   "Inductor_SMD:L_Bourns-SRN8040"
+  ],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "J1",
+    "PinHeader_1x08_P2.54mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    360.0
+   ],
+   [
+    "J4",
+    "PinHeader_1x05_P2.54mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    225.0
+   ],
+   [
+    "D1",
+    "Diode_SMD:D_SMC",
+    9.89,
+    6.75,
+    2.5,
+    75.4
+   ],
+   [
+    "D2",
+    "Diode_SMD:D_SMC",
+    9.89,
+    6.75,
+    2.5,
+    75.4
+   ],
+   [
+    "D3",
+    "Diode_SMD:D_SMC",
+    9.89,
+    6.75,
+    2.5,
+    75.4
+   ],
+   [
+    "L1",
+    "Inductor_SMD:L_Bourns-SRN8040",
+    8.0,
+    8.0,
+    4.0,
+    72.2
+   ],
+   [
+    "L2",
+    "Inductor_SMD:L_Bourns-SRN8040",
+    8.0,
+    8.0,
+    4.0,
+    72.2
+   ],
+   [
+    "J5",
+    "PinHeader_1x07_P2.54mm_Vertical -> 1.27 mm header",
+    0,
+    0,
+    5.0,
+    51.3
+   ]
+  ]
+ },
+ "bms": {
+  "parts": 59,
+  "area_needed_mm2": 1492.6,
+  "area_usable_two_sides_mm2": 3273.6,
+  "fill_fraction": 0.456,
+  "tallest_part_mm": 2.7,
+  "tallest_ref": "C20",
+  "height_needed_mm": 4.300000000000001,
+  "height_reserved_mm": 8.0,
+  "fits_area": true,
+  "fits_height": true,
+  "outline": "62 x 30 x 8 mm (NOT in the body spec; this is the need)",
+  "source": "[calc: this session]",
+  "footprints_not_in_library": [],
+  "note": "connectors are excluded from the height test (they would be replaced by wire pads or low-profile types)",
+  "biggest_parts": [
+   [
+    "U1",
+    "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm",
+    9.45,
+    13.07,
+    1.2,
+    135.1
+   ],
+   [
+    "J1",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "J4",
+    "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical -> wire pads",
+    0,
+    0,
+    1.0,
+    90.0
+   ],
+   [
+    "D1",
+    "Diode_SMD:D_SMC",
+    9.89,
+    6.75,
+    2.5,
+    75.4
+   ],
+   [
+    "J2",
+    "PinHeader_1x09_P2.54mm_Vertical -> 1.27 mm header",
+    0,
+    0,
+    5.0,
+    62.7
+   ],
+   [
+    "J3",
+    "PinHeader_1x08_P2.54mm_Vertical -> 1.27 mm header",
+    0,
+    0,
+    5.0,
+    57.0
+   ],
+   [
+    "Q1",
+    "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+    7.91,
+    5.75,
+    1.1,
+    52.5
+   ],
+   [
+    "Q2",
+    "Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm",
+    7.91,
+    5.75,
+    1.1,
+    52.5
+   ]
+  ]
+ }
+}

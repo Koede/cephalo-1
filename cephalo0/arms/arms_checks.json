@@ -1,0 +1,380 @@
+[
+ {
+  "kind": "MODEL",
+  "name": "arm A cord channel wall to skin and palm face >= 1.2 mm",
+  "ok": true,
+  "detail": "min 1.43 mm [CAD]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A cord channel misses pins and bushes, every segment stays one piece",
+  "ok": true,
+  "detail": "boolean on the solids [CAD]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A the cord can NOT reach the tail joints (wall under a lever-10.5 channel 0.06 mm < 1.2)",
+  "ok": true,
+  "detail": "so the tail knuckles need springs, not the cord [CAD]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord channel wall to skin and palm face >= 1.2 mm",
+  "ok": true,
+  "detail": "min 1.70 mm [CAD]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord channel misses pins and bushes, every segment stays one piece",
+  "ok": true,
+  "detail": "boolean on the solids [CAD]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B the cord can NOT reach the tail joints (wall under a lever-10.5 channel -0.11 mm < 1.2)",
+  "ok": true,
+  "detail": "so the tail knuckles need springs, not the cord [CAD]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A MuJoCo tendon length versus lever x angle, every cord joint",
+  "ok": true,
+  "detail": "max error 0.08 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A cord length change, propeller pose, engine vs hand",
+  "ok": true,
+  "detail": "21.22 vs 21.26 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A cord length change, leg pose, engine vs hand",
+  "ok": true,
+  "detail": "42.39 vs 42.47 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B MuJoCo tendon length versus lever x angle, every cord joint",
+  "ok": true,
+  "detail": "max error 0.03 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord length change, propeller pose, engine vs hand",
+  "ok": true,
+  "detail": "22.54 vs 22.58 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord length change, leg pose, engine vs hand",
+  "ok": true,
+  "detail": "10.65 vs 10.67 mm [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "knuckle free range on the solids equals the MuJoCo joint range",
+  "ok": true,
+  "detail": "solids -12.5 to -0.0 deg, model -12.5 to 0 [CAD]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A stowed pose holds flush by cord and stops (max |q|)",
+  "ok": true,
+  "detail": "0.19 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A spin and cord payout deploy the swing to its stop",
+  "ok": true,
+  "detail": "-60.11 deg, stop -60.0 [sim, no joint was posed]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A cord-side knuckles are straight on their back stops at hover (the cone of the blade stays within 3 deg per joint)",
+  "ok": true,
+  "detail": "q = -12.4, -12.1, -12.5 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A prop-exit latch L2 engages after the swing reaches the stop",
+  "ok": true,
+  "detail": "bolt extended to 0.00 mm, see sim trace [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A 1575 rpm: pin load at every joint, MuJoCo against the hand number",
+  "ok": true,
+  "detail": "worst 0.0 % [sim vs calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A 1575 rpm: the cord stays slack (>= 2 mm) with the arm deployed",
+  "ok": true,
+  "detail": "slack 3.8 mm, tension 0.0 N [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A 2060 rpm: pin load at every joint, MuJoCo against the hand number",
+  "ok": true,
+  "detail": "worst 0.0 % [sim vs calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A 2060 rpm: the cord stays slack (>= 2 mm) with the arm deployed",
+  "ok": true,
+  "detail": "slack 3.8 mm, tension 0.0 N [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A prop-exit latch carries no load at hover (stop self-seats)",
+  "ok": true,
+  "detail": "0.0 N [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A operating limit: the elastic cord holds the swing within 3 deg of stowed up to about 93 rpm",
+  "ok": true,
+  "detail": "at 200 rpm the swing opens 14.0 deg with 125 N in the cord; moment goes with rpm squared. Deploy by paying out the cord below this speed [sim, calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A cord pull curls the knuckles WITHOUT folding the leg-exit hinge (joint 3)",
+  "ok": false,
+  "detail": "joint 3 folds 12.1 -> 0.0 deg: nothing holds joint 3 against the cord (lever 15.5 mm) [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A cord reel-in, unlatch and relatch bring every joint back to the stowed pose",
+  "ok": true,
+  "detail": "max |q| 0.09 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A stowed again: last segment inside the sphere skin (flush)",
+  "ok": true,
+  "detail": "149.36 mm of 150 [sim, mesh vertices]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B stowed pose holds flush by cord and stops (max |q|)",
+  "ok": true,
+  "detail": "0.01 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B spin and cord payout deploy the swing to its stop",
+  "ok": true,
+  "detail": "-84.13 deg, stop -84.0 [sim, no joint was posed]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord-side knuckles are straight on their back stops at hover (the cone of the blade stays within 3 deg per joint)",
+  "ok": true,
+  "detail": "q = -12.3, -12.5, -12.6 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B prop-exit latch L1 engages after the swing reaches the stop",
+  "ok": true,
+  "detail": "bolt extended to 0.00 mm, see sim trace [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B 1805 rpm: pin load at every joint, MuJoCo against the hand number",
+  "ok": true,
+  "detail": "worst 0.7 % [sim vs calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B 1805 rpm: the cord stays slack (>= 2 mm) with the arm deployed",
+  "ok": true,
+  "detail": "slack 4.0 mm, tension 0.0 N [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B 2060 rpm: pin load at every joint, MuJoCo against the hand number",
+  "ok": true,
+  "detail": "worst 0.7 % [sim vs calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B 2060 rpm: the cord stays slack (>= 2 mm) with the arm deployed",
+  "ok": true,
+  "detail": "slack 4.0 mm, tension 0.0 N [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B prop-exit latch carries no load at hover (stop self-seats)",
+  "ok": true,
+  "detail": "0.0 N [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B operating limit: the elastic cord holds the swing within 3 deg of stowed up to about 142 rpm",
+  "ok": true,
+  "detail": "at 200 rpm the swing opens 5.9 deg with 57 N in the cord; moment goes with rpm squared. Deploy by paying out the cord below this speed [sim, calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B cord pull curls the knuckles to the stowed curl, swing stays latched",
+  "ok": true,
+  "detail": "q = j2 0.0, j3 0.0, j4 0.0; swing -82.4 [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B cord reel-in, unlatch and relatch bring every joint back to the stowed pose",
+  "ok": true,
+  "detail": "max |q| 0.09 deg [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B stowed again: last segment inside the sphere skin (flush)",
+  "ok": true,
+  "detail": "149.54 mm of 150 [sim, mesh vertices]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B body-hinge lock force at 1805 rpm, MuJoCo against the hand moment / 24 mm",
+  "ok": true,
+  "detail": "sim 1609 N, hand 1711 N (41.1 N m about joint 0) [sim vs calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B body-hinge lock force at 2060 rpm, MuJoCo against the hand moment / 24 mm",
+  "ok": true,
+  "detail": "sim 2093 N, hand 2228 N (53.5 N m about joint 0) [sim vs calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B body hinge: one \u00d83 bolt at 14 mm (the first layout) against the 53 N m of the blade pull acting 31 mm above the hinge pin",
+  "ok": false,
+  "detail": "3820 N, shear 270 MPa; in the model this layout let the hinge swing open at 1.7 krpm. Two \u00d84 bolts at 24 mm hold (next lines) [calc, sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A crank servo swings the leg-exit hinge to the leg end",
+  "ok": false,
+  "detail": "-145.2 deg, target -157.0; table error 16.7 deg [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A stand-up: leg-exit swing lifts a quarter of the robot (11.6 N) off the belly",
+  "ok": false,
+  "detail": "lift 0.0 mm, foot force 6.0 N, servo peak 0.45 N m [sim]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B crank servo swings the leg-exit hinge to the leg end",
+  "ok": true,
+  "detail": "-156.7 deg, target -156.8; table error 0.1 deg [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B leg end holds with the servo unpowered",
+  "ok": true,
+  "detail": "-156.74 deg after 1 s [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B stand-up: leg-exit swing lifts a quarter of the robot (11.6 N) off the belly",
+  "ok": true,
+  "detail": "lift 57.5 mm, foot force 12.5 N, servo peak 2.91 N m [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A leg swing tolerates the 0.3 mm lock clearance of joint 2",
+  "ok": false,
+  "detail": "end -145.2 deg with 0.3 mm play, -155.7 deg with a 0.1 mm preload: the toggle end is about 15x sensitive to joint 2 play [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "servo STS3250 torque margin at stand-up (group B)",
+  "ok": true,
+  "detail": "peak 2.91 of 4.90 N m = 59 % [sim]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "servo STS3250 covers a two-foot diagonal stance (hinge torque 2.85 N m at W/2) with the toggle advantage of 1",
+  "ok": true,
+  "detail": "2.99 N m needed against 3.9 N m (80 % of stall) in mid-swing; at the toggle ends the advantage is higher [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A winch force margin at the 200 rpm deploy, with capstan friction e^(mu theta) = 1.82",
+  "ok": true,
+  "detail": "125 N x 1.82 = 227 N against 294 N stall (80 % = 235 N) [sim, calc, mu 0.15 assumed]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B winch force margin at the 200 rpm deploy, with capstan friction e^(mu theta) = 1.82",
+  "ok": true,
+  "detail": "57 N x 1.82 = 103 N against 294 N stall (80 % = 235 N) [sim, calc, mu 0.15 assumed]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A \u00d84 steel pin at the exit hinge, 2060 rpm, this blade: shear 79 MPa (allowable 210 = 420 / 2), lug bearing 21 MPa (printed PA-CF allowable 40 [assumed])",
+  "ok": true,
+  "detail": "load 1986 N [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A \u00d84 steel pin at the exit hinge, 2060 rpm, flight study blade: shear 142 MPa (allowable 210 = 420 / 2), lug bearing 37 MPa (printed PA-CF allowable 40 [assumed])",
+  "ok": true,
+  "detail": "load 3560 N [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B \u00d84 steel pin at the exit hinge, 2060 rpm, this blade: shear 60 MPa (allowable 210 = 420 / 2), lug bearing 16 MPa (printed PA-CF allowable 40 [assumed])",
+  "ok": true,
+  "detail": "load 1501 N [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B \u00d84 steel pin at the exit hinge, 2060 rpm, flight study blade: shear 94 MPa (allowable 210 = 420 / 2), lug bearing 25 MPa (printed PA-CF allowable 40 [assumed])",
+  "ok": true,
+  "detail": "load 2373 N [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm A \u00d83 pin at the leg-exit hinge, 2060 rpm: shear 128 MPa (allowable 210)",
+  "ok": true,
+  "detail": "load 1813 N [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B body-hinge lock, two \u00d84 bolts at 24 mm, 2060 rpm: 1047 N each, shear 42 MPa, bending 167 MPa (allowable 400 [assumed])",
+  "ok": true,
+  "detail": "lug bearing 22 MPa per lug [calc]"
+ },
+ {
+  "kind": "DESIGN",
+  "name": "arm B coupler and crank pin \u00d83 in the stand-up: peak 1369 N, shear 97 MPa, lug bearing 76 MPa (printed allowable 40)",
+  "ok": false,
+  "detail": "the coupler line passes 1.8 mm from the hinge at the leg end: about 570 N per N m of hinge torque [sim, calc]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A pocket servos inside the zone (r 78.5 to 121.5, polar 25 to 100, |y| <= 45)",
+  "ok": true,
+  "detail": "servo_S_L r 91-120; servo_W r 88-117; servo_Lk r 101-113 [CAD, boolean]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm A pocket servos do not overlap each other",
+  "ok": true,
+  "detail": "boolean volume 0 mm3"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B pocket servos inside the zone (r 78.5 to 121.5, polar 25 to 100, |y| <= 45)",
+  "ok": true,
+  "detail": "servo_S_L r 91-120; servo_W r 88-117; servo_Lk r 101-113 [CAD, boolean]"
+ },
+ {
+  "kind": "MODEL",
+  "name": "arm B pocket servos do not overlap each other",
+  "ok": true,
+  "detail": "boolean volume 0 mm3"
+ }
+]

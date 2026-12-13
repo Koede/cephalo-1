@@ -1,0 +1,17 @@
+* battery.lib : Li-ion cell/pack, equivalent circuit.
+* Ports: p (+), n (-), soc (node voltage = state of charge, 1 V = 100 %).
+* Elements: Coulomb counter (capacitor of CAPAH*NP*3600 F), OCV(SOC) table, series resistance R0*NS/NP with a soft
+* current limit (R rises by (|I|/Imax)^6, Imax = IMAXC*CAPAH*NP), one RC pair (R1, C1).
+* Cell constants are generic NMC/NCA values [assumed]; replace by the chosen cell's datasheet / measured values.
+* Closed forms used in tests: V = NS*OCV(SOC) - I*(R0+R1)*NS/NP at steady state; step: jump I*R0, tau = R1*C1.
+.subckt LIPACK p n soc PARAMS: NS=6 NP=1 CAPAH=3 SOC0=1 R0=0.02 R1=0.015 C1=2000 IMAXC=10
+Csoc soc 0 {CAPAH*NP*3600} IC={SOC0}
+Vsoc0 soc0 0 {SOC0}
+Rsoc0 soc soc0 1e7
+Vs p a 0
+Bsoc 0 soc I = I(Vs)*u(time-1n)
+Bdrop a b V = I(Vs) * ({R0*NS/NP}) * (1 + pow(abs(I(Vs))/({IMAXC*CAPAH*NP}), 6))
+Rrc b c {R1*NS/NP}
+Crc b c {C1*NP/NS}
+Bocv c n V = ({NS})*pwl(max(0,min(1,V(soc))), 0,3.00, 0.02,3.30, 0.10,3.52, 0.25,3.65, 0.50,3.80, 0.75,3.98, 0.90,4.10, 1.0,4.20)
+.ends LIPACK

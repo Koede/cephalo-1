@@ -1,0 +1,171 @@
+{
+ "tags": "[calc] arithmetic; [CAD] manifold3d breakout rings; dowel 2 mm steel, flange aluminium, PETG allowables 19 to 44 MPa [repo review]",
+ "layers": {
+  "body": [
+   -42.105,
+   -7.1049999999999995
+  ],
+  "link1": [
+   -6.6049999999999995,
+   -1.6049999999999995
+  ],
+  "horn": [
+   -1.6049999999999995,
+   1.3950000000000005
+  ],
+  "link2": [
+   1.3950000000000005,
+   4.3950000000000005
+  ],
+  "stage2": [
+   4.695,
+   13.305
+  ],
+  "stage1": [
+   13.605,
+   22.215
+  ],
+  "lug": [
+   22.215,
+   26.215
+  ],
+  "WC": 8.61,
+  "tc": 9.0
+ },
+ "claw_slot_and_walls_t": {
+  "slot_t": [
+   1.0950000000000004,
+   16.805
+  ],
+  "wall_plus_t": [
+   16.805,
+   40.0
+  ],
+  "wall_minus_t": [
+   -40.0,
+   1.0950000000000004
+  ]
+ },
+ "geometry": {
+  "dowel_circle_r_mm": 7.0,
+  "dowel_angles_deg": [
+   270.0,
+   30.0,
+   150.0
+  ],
+  "dowel_d_mm": 2.0,
+  "flange_r_mm": 10.0,
+  "flange_t_mm": 3.0,
+  "ligament_flange_edge_to_hole_mm": 2.0,
+  "ligament_bore_to_hole_mm": 3.95,
+  "block_top_above_pin_mm": 10.0,
+  "highest_hole_top_above_pin_mm": 5.5
+ },
+ "loads": {
+  "4kg_4legs": {
+   "wrist_moment_Nm": 0.818154,
+   "chain_tangential_N": 88.13390498975406,
+   "chain_pull_on_pin_N": 128.13390498975406,
+   "dowel_force_equal_N": 38.959714285714284,
+   "dowel_force_two_carry_N": 58.439571428571426,
+   "dowel_shear_MPa_equal": 12.401262220038717,
+   "dowel_shear_MPa_two": 18.601893330058076,
+   "dowel_bending_MPa_two": 126.49287464439492,
+   "bearing_wall_PETG_MPa": {
+    "equal": 4.8699642857142855,
+    "two": 7.304946428571428
+   },
+   "bearing_wall_safety_vs_19": {
+    "equal": 3.9014659831767613,
+    "two": 2.600977322117841
+   },
+   "bearing_flange_if_PETG_MPa": {
+    "equal": 6.493285714285714,
+    "two": 9.739928571428571
+   },
+   "bearing_flange_if_PETG_safety_vs_19": {
+    "equal": 2.926099487382571,
+    "two": 1.9507329915883806
+   },
+   "pin_reaction_each_wall_N": 32.99272416543435,
+   "pin_bending_Nmm": 257.34324849038796,
+   "pin_bending_MPa": 40.95745006857118,
+   "pin_safety_vs_450": 10.987012112487658,
+   "link2_on_bush_MPa": 8.213711858317566,
+   "link2_on_bush_safety_vs_19": 2.313205080448465,
+   "arm_link2_to_sprocket_mm": 6.1049999999999995,
+   "support_span_mm": 23.71,
+   "chain_safety_vs_WLL_623N": 5.761375213990752
+  },
+  "4kg_3legs": {
+   "wrist_moment_Nm": 1.090872,
+   "chain_tangential_N": 117.51187331967209,
+   "chain_pull_on_pin_N": 157.51187331967208,
+   "dowel_force_equal_N": 51.946285714285715,
+   "dowel_force_two_carry_N": 77.91942857142858,
+   "dowel_shear_MPa_equal": 16.535016293384956,
+   "dowel_shear_MPa_two": 24.80252444007744,
+   "dowel_bending_MPa_two": 168.6571661925266,
+   "bearing_wall_PETG_MPa": {
+    "equal": 6.493285714285714,
+    "two": 9.739928571428573
+   },
+   "bearing_wall_safety_vs_19": {
+    "equal": 2.926099487382571,
+    "two": 1.9507329915883804
+   },
+   "bearing_flange_if_PETG_MPa": {
+    "equal": 8.657714285714286,
+    "two": 12.98657142857143
+   },
+   "bearing_flange_if_PETG_safety_vs_19": {
+    "equal": 2.194574615536928,
+    "two": 1.4630497436912853
+   },
+   "pin_reaction_each_wall_N": 40.557148317865796,
+   "pin_bending_Nmm": 316.3457568793532,
+   "pin_bending_MPa": 50.347990933496014,
+   "pin_safety_vs_450": 8.937794570480458,
+   "link2_on_bush_MPa": 10.096914956389234,
+   "link2_on_bush_safety_vs_19": 1.8817629030317795,
+   "arm_link2_to_sprocket_mm": 6.1049999999999995,
+   "support_span_mm": 23.71,
+   "chain_safety_vs_WLL_623N": 4.530517874276354
+  }
+ },
+ "breakout_ring_solid_fraction_in_claw": {
+  "dowel_270": {
+   "r1.05-2.05": 1.0,
+   "r1.05-3.05": 1.0,
+   "r1.05-4.05": 1.0
+  },
+  "dowel_30": {
+   "r1.05-2.05": 1.0,
+   "r1.05-3.05": 0.995,
+   "r1.05-4.05": 0.912
+  },
+  "dowel_150": {
+   "r1.05-2.05": 1.0,
+   "r1.05-3.05": 0.991,
+   "r1.05-4.05": 0.962
+  },
+  "pin_bore_minus_t_wall": {
+   "r2.1-4.1": 1.0,
+   "r2.1-6.1": 1.0,
+   "r2.1-8.1": 1.0
+  },
+  "pin_bore_plus_t_wall": {
+   "r2.1-4.1": 1.0,
+   "r2.1-6.1": 0.997,
+   "r2.1-8.1": 0.946
+  }
+ },
+ "breakout_note": "fraction of an annulus around each hole that is material of the claw CAD; 1.0 = fully surrounded by wall.  The earlier M2 screw pattern had hole columns about 78 percent solid and one hole ring only 60 percent solid.",
+ "wall_margin": {
+  "chain2_ring_u_min_mm": 16.7969210294822,
+  "inner_wall_t_there_mm": 13.96849390473601,
+  "chain2_t_max_mm": 13.305,
+  "margin_mm": 0.6634939047360096,
+  "note": "the flat meridian walls are planes t = +/- u; 2 mm thick measured normal to the plane = 2.83 mm in t.  Margin is negative when the chain ring pokes through the wall (relief window)"
+ }
+}

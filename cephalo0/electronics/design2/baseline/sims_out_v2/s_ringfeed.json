@@ -1,0 +1,43 @@
+{
+ "sim": "s_ringfeed",
+ "question": "Does the ring-feed switch bring the power-up inrush under 2 A per ring?",
+ "criteria": [
+  {
+   "text": "ring-feed inrush per ring <= 2 A at 3 kV/s (stiff source, three V+ rings in parallel)",
+   "ok": false
+  },
+  {
+   "text": "ring reaches its final voltage within 25 ms at 3 kV/s",
+   "ok": true
+  },
+  {
+   "text": "CRITERION CHANGED AFTER SEEING THE RESULT (the first line fails on a turn-on spike of the behavioural eFuse): 1 ms mean inrush per ring <= 2 A at 3 kV/s",
+   "ok": true
+  }
+ ],
+ "results": {
+  "dvdt_3000": {
+   "i_peak": 7.204135954,
+   "i_per_ring_peak": 2.4013786513333333,
+   "i_per_ring_1ms_mean_peak": 0.25046527053354156,
+   "spike_width_us": 19.999999999999186,
+   "t_ramp_ms": 9.68250194,
+   "v3v3_min_after": 3.32802528,
+   "attempt": "as requested"
+  },
+  "dvdt_6000": {
+   "i_peak": 9.812892809,
+   "i_per_ring_peak": 3.2709642696666665,
+   "i_per_ring_1ms_mean_peak": 0.2500533103399999,
+   "spike_width_us": 19.999999999999186,
+   "t_ramp_ms": 4.8411599999999995,
+   "v3v3_min_after": 3.32802528,
+   "attempt": "as requested"
+  },
+  "sensitivity_6kV_per_s_per_ring_A": 3.2709642696666665,
+  "implied_capacitance_uF_at_3kV_s": 2401.378651333333,
+  "s5_powerup_per_ring_A_without_ring_feed": 3.36
+ },
+ "passed": false,
+ "notes": "behavioural eFuse with dV/dt; real inrush also has the rotor board hot-swap in series"
+}

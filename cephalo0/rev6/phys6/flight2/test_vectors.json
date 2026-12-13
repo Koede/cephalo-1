@@ -1,0 +1,5363 @@
+{
+ "version": 2,
+ "controller": "flight2/controller.py",
+ "constants": {
+  "G": 9.81,
+  "M_TOTAL": 5.26,
+  "CG_MAX": 0.0045,
+  "OM_A0": 170.18,
+  "OM_B0": 196.63,
+  "OM_MAX": 215.0,
+  "MIX": [
+   [
+    1.649,
+    -10.3745
+   ],
+   [
+    1.9053,
+    17.4483
+   ]
+  ],
+  "OBS_L": [
+   11.3399,
+   18.2824,
+   -22.5466
+  ],
+  "KD": 0.109,
+  "GAINS": {
+   "kp_pos": 0.4,
+   "v_pos_max": 0.4,
+   "kv": 0.4,
+   "kiv": 0.1,
+   "tilt_max": 0.10471975511965978,
+   "iv_max": 0.05235987755982989,
+   "kth": 0.8,
+   "kith": 0.25,
+   "tilt_int_fast": 1.06,
+   "kq": 0.12,
+   "int_th_max": 0.06,
+   "kz": 1.8,
+   "kvz": 2.6,
+   "kiz": 1.2,
+   "az_max": 3.0,
+   "iz_max": 2.943,
+   "vz_max": 1.0,
+   "kpsi": 1.0,
+   "r_max": 1.0,
+   "kr": 0.05,
+   "kir": 0.1,
+   "nz_max": 0.5,
+   "int_r_max": 0.14
+  },
+  "OBS_Z_L": [
+   6.0,
+   9.0
+  ],
+  "T_SPOOL": 7.0,
+  "SC_SPOOL": 0.88,
+  "SC_START": 0.12,
+  "LIFT_RATE": 0.02,
+  "Z_RAMP": 0.25,
+  "LAND_RATE": 0.3,
+  "LIFT_DETECT": 0.03,
+  "CAL_T": 1.0,
+  "DT": 0.002,
+  "NEAR_ENTER": 0.12,
+  "NEAR_EXIT": 0.15,
+  "LAND_TARGET": -0.15,
+  "LAND_CUT_RANGE": 0.08,
+  "LAND_CUT_TIME": 0.15,
+  "Z_MIN_CMD": 0.2,
+  "SLIDE_ARM": 0.04,
+  "KCG_X": 0.13217,
+  "KCG_Y": 0.11515,
+  "SERVO_MAX": 0.86552
+ },
+ "modes": {
+  "SPOOL": 0,
+  "LIFT": 1,
+  "FLY": 2,
+  "LAND": 3,
+  "LANDED": 4
+ },
+ "cases": [
+  {
+   "name": "hover_nominal",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 10,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.020000000000000004,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "pitch_tilt_estimate_0p03",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.03,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": -0.00046548344336461205,
+    "cg_y": 0.0,
+    "stage_x_rad": -0.062298461195268315,
+    "stage_y_rad": 0.07152133768699556,
+    "diag": {
+     "th_x": 0.03,
+     "th_y": 0.0,
+     "vx_hat": 0.0005886,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.03,
+     0.0
+    ],
+    "v": [
+     0.0005886,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     1.1772e-06,
+     0.0
+    ],
+    "iv": [
+     -1.20096e-08,
+     0.0
+    ],
+    "ith": [
+     -1.50120156048e-05,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.002,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "roll_tilt_estimate_0p03",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.03
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": 0.0,
+    "cg_y": -0.00046548344336461205,
+    "stage_x_rad": -0.062298461195268315,
+    "stage_y_rad": -0.07152133768699556,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.03,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0005886,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.03
+    ],
+    "v": [
+     0.0,
+     0.0005886
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     1.1772e-06
+    ],
+    "iv": [
+     0.0,
+     -1.20096e-08
+    ],
+    "ith": [
+     0.0,
+     -1.50120156048e-05
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.002,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "forward_velocity_0p2_from_flow",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.2,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 100,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": -0.0015083650949145448,
+    "cg_y": 0.0,
+    "stage_x_rad": -0.20313724402371813,
+    "stage_y_rad": 0.23368315560180178,
+    "diag": {
+     "th_x": 0.08101430838864417,
+     "th_y": 0.0,
+     "vx_hat": 0.2408677355665727,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.08101430838864417,
+     0.0
+    ],
+    "v": [
+     0.2408677355665727,
+     0.0
+    ],
+    "b": [
+     -0.10729642690025148,
+     0.0
+    ],
+    "pos": [
+     0.03572286154334576,
+     0.0
+    ],
+    "iv": [
+     -0.0003759811699330227,
+     0.0
+    ],
+    "ith": [
+     -0.004443049179823427,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.20000000000000015,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "lateral_velocity_neg0p15_from_flow",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     -0.15
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 100,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": 0.0,
+    "cg_y": 0.0011312738211859078,
+    "stage_x_rad": 0.15189065784300748,
+    "stage_y_rad": 0.1745567093685419,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": -0.06076073129148308,
+     "vx_hat": 0.0,
+     "vy_hat": -0.18065080167492945,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     -0.06076073129148308
+    ],
+    "v": [
+     0.0,
+     -0.18065080167492945
+    ],
+    "b": [
+     0.0,
+     0.08047232017518867
+    ],
+    "pos": [
+     0.0,
+     -0.0267921461575093
+    ],
+    "iv": [
+     0.0,
+     0.00028198587744976704
+    ],
+    "ith": [
+     0.0,
+     0.00333228688486757
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.20000000000000015,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "gyro_pitch_rate_0p5",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.5,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 20,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": -0.0014697410978163818,
+    "cg_y": 0.0,
+    "stage_x_rad": -0.19786569238525883,
+    "stage_y_rad": 0.22759236427749033,
+    "diag": {
+     "th_x": 0.019558450631169653,
+     "th_y": 0.0,
+     "vx_hat": 0.002985939652413677,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.019558450631169653,
+     0.0
+    ],
+    "v": [
+     0.002985939652413677,
+     0.0
+    ],
+    "b": [
+     0.0008627543778342298,
+     0.0
+    ],
+    "pos": [
+     4.423726645119221e-05,
+     0.0
+    ],
+    "iv": [
+     -4.5299205899008054e-07,
+     0.0
+    ],
+    "ith": [
+     -0.00010426239567483509,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.04000000000000002,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "yaw_rate_kick_0p6",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.6
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 30,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.5484150942,
+    "omega_B_cmd": 196.01038294972,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": -0.035511600000000004
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.036,
+    "ir": -0.0037116000000000002,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.06000000000000004,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "heading_error_90deg",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 1.5707963267948966,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 169.6509005,
+    "omega_B_cmd": 197.5198633,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.051000000000000004
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.001,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.01,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "heading_error_90deg_300_ticks",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 1.5707963267948966,
+     "land": false
+    }
+   },
+   "ticks": 300,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 169.038805,
+    "omega_B_cmd": 198.54931299999998,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.10999999999999975
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.05999999999999975,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.6000000000000004,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "heading_error_wraps_at_pi_state_psi_6p0",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 6.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.03016679556393,
+    "omega_B_cmd": 196.88199621195832,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.014442450666158898
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 6.0,
+    "ir": 0.00028318530717958627,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.01,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "heading_error_wraps_negative_state_psi_minus_4",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": -4.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.5,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.7090995,
+    "omega_B_cmd": 195.7401367,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": -0.051000000000000004
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": -4.0,
+    "ir": -0.001,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.01,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "height_low_by_0p15",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.65,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 50,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 175.44159179791902,
+    "omega_B_cmd": 202.70936770022809,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.7275146097633428,
+     "vz_hat": -0.10052326914554541,
+     "a_cmd": 0.615984787190367,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.7275146097633428,
+    "vz": -0.10052326914554541,
+    "iz": 0.015392661104393057,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.10000000000000007,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "height_high_by_0p3_descending",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 1.1,
+    "rng_valid": true,
+    "accel": [
+     0,
+     0,
+     9.31
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 50,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 160.4390750863014,
+    "omega_B_cmd": 185.3751047962125,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.9429448999277737,
+     "vz_hat": 0.1516604145935698,
+     "a_cmd": -1.0908877653039908,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.9429448999277737,
+    "vz": 0.1516604145935698,
+    "iz": -0.02758855569872821,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.10000000000000007,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "velocity_estimate_initialised_from_first_flow",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.5,
+     -0.3
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": -0.0003164214576672833,
+    "cg_y": 0.00018985287460037003,
+    "stage_x_rad": -0.016929291570695275,
+    "stage_y_rad": 0.07780100332560684,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.499891,
+     "vy_hat": -0.2999346,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.499891,
+     -0.2999346
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.000999782,
+     -0.0005998692
+    ],
+    "iv": [
+     -1.019961086238532e-05,
+     6.119766517431193e-06
+    ],
+    "ith": [
+     -1.0204710667816512e-05,
+     6.122826400689909e-06
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.002,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "large_tilt_estimate_recovery",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.4,
+     -0.4
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 300,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": 0.0014310719081344692,
+    "cg_y": -0.0014310719081344692,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": -0.45492214738716424,
+    "diag": {
+     "th_x": -0.08988067027003262,
+     "th_y": 0.08988067027003262,
+     "vx_hat": -0.04990028907719607,
+     "vy_hat": 0.04990028907719607,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     -0.08988067027003262,
+     0.08988067027003262
+    ],
+    "v": [
+     -0.04990028907719607,
+     0.04990028907719607
+    ],
+    "b": [
+     0.42040501973416555,
+     -0.42040501973416555
+    ],
+    "pos": [
+     0.018546248925281394,
+     -0.018546248925281394
+    ],
+    "iv": [
+     -0.000239712041369632,
+     0.000239712041369632
+    ],
+    "ith": [
+     0.0007913426438823797,
+     -0.0007913426438823797
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.6000000000000004,
+    "sat_flag": 1,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "cg_saturation_antiwindup",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     3.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": -0.0045,
+    "cg_y": 0.0,
+    "stage_x_rad": -0.6458440279368727,
+    "stage_y_rad": 0.7626416583627755,
+    "diag": {
+     "th_x": 0.02997373724775475,
+     "th_y": 0.0,
+     "vx_hat": 0.0011344315214916803,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.02997373724775475,
+     0.0
+    ],
+    "v": [
+     0.0011344315214916803,
+     0.0
+    ],
+    "b": [
+     5.21122511870205e-05,
+     0.0
+    ],
+    "pos": [
+     4.580176109566371e-06,
+     0.0
+    ],
+    "iv": [
+     -4.675457831593624e-08,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.01,
+    "sat_flag": 1,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "position_error_1m_x_limited_velocity_command",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      1.0,
+      -1.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 200,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.18,
+    "omega_B_cmd": 196.63,
+    "cg_x": 0.0003111722898638114,
+    "cg_y": -0.0003111722898638114,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": -0.0956874371249759,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0016309887869520902,
+     -0.0016309887869520902
+    ],
+    "ith": [
+     0.001712945973496432,
+     -0.001712945973496432
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.4000000000000003,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "spool_ramp_3s",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 3.0,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.0,
+    "rng_valid": true,
+    "accel": [
+     0,
+     0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 57.4119248,
+    "omega_B_cmd": 66.3350968,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.0,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 3.002,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "power_on_calibration_then_spool_tick",
+   "pre_call": {
+    "gyro_mean": [
+     0.01,
+     -0.02,
+     0.005
+    ],
+    "accel_mean": [
+     -0.49050000000000005,
+     0.1962,
+     9.81
+    ]
+   },
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 1.5,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 0
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.01,
+     -0.02,
+     0.005
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.0,
+    "rng_valid": true,
+    "accel": [
+     -0.49050000000000005,
+     0.1962,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 29.696896228571426,
+    "omega_B_cmd": 34.3124968,
+    "cg_x": -0.0007286736975926639,
+    "cg_y": 0.00033332945740941,
+    "stage_x_rad": -0.05290176056082,
+    "stage_y_rad": 0.16376832825337767,
+    "diag": {
+     "th_x": 0.05,
+     "th_y": -0.02,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.0,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.05,
+     -0.02
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.02,
+     -0.01
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     -0.00010600000000000002,
+     4.24e-05
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.005,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 1.502,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "fallback_calibration_in_spool_1s_no_precal",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 0
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.01,
+     -0.02,
+     0.005
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.0,
+    "rng_valid": true,
+    "accel": [
+     -0.49050000000000005,
+     0.1962,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 500,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 20.431964104751014,
+    "omega_B_cmd": 23.57816918319661,
+    "cg_x": -0.0005236605775901794,
+    "cg_y": 0.00043583601741065174,
+    "stage_x_rad": -0.011746759925598314,
+    "stage_y_rad": 0.1478385411342676,
+    "diag": {
+     "th_x": 0.04999999999999977,
+     "th_y": -0.02000000000000009,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.0,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": -0.0009989980000000016
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.04999999999999977,
+     -0.02000000000000009
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.01999999999999975,
+     -0.009999999999999875
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.010472800000000003,
+     0.005331800000000002
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.004989999999999965,
+    "ir": -0.0007494980000000001,
+    "gyro_bias_r": 0.004999999999999938,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 0,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 1.0000000000000007,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 500,
+    "cal_g": [
+     4.999999999999938,
+     -9.999999999999876,
+     2.499999999999969
+    ],
+    "cal_a": [
+     -245.24999999999886,
+     98.10000000000045
+    ],
+    "cal_done": 0
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "lift_detect_range_0p04",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 1,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 2.0,
+    "sat_flag": 0,
+    "sc": 0.97,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.04,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 1,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 165.0814072,
+    "omega_B_cmd": 190.7389652,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.04,
+     "vz_hat": 0.0,
+     "a_cmd": 0.0,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.04,
+    "vz": 0.0,
+    "iz": -0.5790097283040001,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.04,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 0.97004,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "landing_descent_ramp_ahead_of_height",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.4,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 3,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.1,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.4,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": true
+    }
+   },
+   "ticks": 50,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 155.56596995375907,
+    "omega_B_cmd": 179.74460378427338,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.4,
+     "vz_hat": 0.0,
+     "a_cmd": -1.6125048000000008,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.4,
+    "vz": 0.0,
+    "iz": -0.06810480000000002,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 3,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.06999999999999984,
+    "t_mode": 0.10000000000000007,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "landing_cut_half_way_rng_0p05",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.05,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 3,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": -0.1,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.05,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": true
+    }
+   },
+   "ticks": 38,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 80.30187544364998,
+    "omega_B_cmd": 92.78268755720352,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.05,
+     "vz_hat": 0.0,
+     "a_cmd": -0.8352486720000005,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.05,
+    "vz": 0.0,
+    "iz": -0.02654467200000001,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 3,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": -0.12280000000000013,
+    "t_mode": 0.07600000000000005,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.5066666666666663,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "landing_cut_complete_goes_to_landed",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.05,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 3,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": -0.1,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.05,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": true
+    }
+   },
+   "ticks": 100,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 0.0,
+    "omega_B_cmd": 0.0,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.05,
+     "vz_hat": 0.0,
+     "a_cmd": -1.0135077120000002,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.05,
+    "vz": 0.0,
+    "iz": -0.07750771200000006,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 4,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": -0.15,
+    "t_mode": 0.04800000000000003,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 1.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "landed_rotors_commanded_to_zero",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 4,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.0,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 1.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": false,
+    "rng": 0.0,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": true
+    }
+   },
+   "ticks": 10,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 0.0,
+    "omega_B_cmd": 0.0,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.0,
+     "vz_hat": 0.0,
+     "a_cmd": -0.028222559999999997,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.0,
+    "vz": 0.0,
+    "iz": -0.00014256,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 4,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": -0.005999999999999999,
+    "t_mode": 0.020000000000000004,
+    "sat_flag": 0,
+    "sc": 0.0,
+    "cut": 1.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "near_floor_in_flight_ignores_flow",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.2,
+     -0.2
+    ],
+    "flow_valid": true,
+    "rng": 0.1,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 50,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 193.51397318731878,
+    "omega_B_cmd": 215.0,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.46173484556226646,
+     "vz_hat": -0.46910858934587885,
+     "a_cmd": 2.874595673555046,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.46173484556226646,
+    "vz": -0.46910858934587885,
+    "iz": 0.07183241848716754,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.10000000000000007,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 1,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "near_floor_hysteresis_exit_at_0p16",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 1,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.16,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.8,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 172.96407617569716,
+    "omega_B_cmd": 199.8467875098562,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.7622856911061402,
+     "vz_hat": -0.0562299919082496,
+     "a_cmd": 0.3236008014677666,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.7622856911061402,
+    "vz": -0.0562299919082496,
+    "iz": 0.0008998568830534976,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.01,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  },
+  {
+   "name": "command_height_below_minimum_is_raised",
+   "pre_call": null,
+   "init_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": 0.0,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.8,
+    "t_mode": 0.0,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "inputs_held_each_tick": {
+    "gyro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "flow_valid": true,
+    "rng": 0.8,
+    "rng_valid": true,
+    "accel": [
+     0.0,
+     0.0,
+     9.81
+    ],
+    "cmd": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "z": 0.05,
+     "psi": 0.0,
+     "land": false
+    }
+   },
+   "ticks": 5,
+   "dt": 0.002,
+   "expected": {
+    "omega_A_cmd": 170.07820503770353,
+    "omega_B_cmd": 196.51238369117195,
+    "cg_x": 0.0,
+    "cg_y": 0.0,
+    "stage_x_rad": 0.0,
+    "stage_y_rad": 0.0,
+    "diag": {
+     "th_x": 0.0,
+     "th_y": 0.0,
+     "vx_hat": 0.0,
+     "vy_hat": 0.0,
+     "z_hat": 0.8,
+     "vz_hat": 0.0,
+     "a_cmd": -0.011732399999998708,
+     "n_z": 0.0
+    }
+   },
+   "expected_state": {
+    "th": [
+     0.0,
+     0.0
+    ],
+    "v": [
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0
+    ],
+    "iv": [
+     0.0,
+     0.0
+    ],
+    "ith": [
+     0.0,
+     0.0
+    ],
+    "d_cmd": [
+     0.0,
+     0.0
+    ],
+    "z": 0.8,
+    "vz": 0.0,
+    "iz": -3.239999999999643e-05,
+    "psi": 0.0,
+    "ir": 0.0,
+    "gyro_bias_r": 0.0,
+    "flow": [
+     0.0,
+     0.0
+    ],
+    "rng": 0.0,
+    "flow_new": false,
+    "rng_new": false,
+    "mode": 2,
+    "t": 0.0,
+    "spool": 0.0,
+    "z_cmd": 0.7975000000000003,
+    "t_mode": 0.01,
+    "sat_flag": 0,
+    "sc": 1.0,
+    "cut": 0.0,
+    "near": 0,
+    "v_init": 0,
+    "cal_n": 0,
+    "cal_g": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cal_a": [
+     0.0,
+     0.0
+    ],
+    "cal_done": 1
+   },
+   "tolerance": {
+    "omega": 0.02,
+    "cg": 2e-06,
+    "stage_rad": 0.0002,
+    "state": 0.0001
+   }
+  }
+ ],
+ "stage_angles_cases": [
+  {
+   "cg_x": 0,
+   "cg_y": 0,
+   "expected": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cg_x": 0.001,
+   "cg_y": 0,
+   "expected": [
+    0.1341515031084726,
+    -0.1541281309506405
+   ]
+  },
+  {
+   "cg_x": 0,
+   "cg_y": -0.002,
+   "expected": [
+    -0.27079647550965985,
+    -0.3120783389272078
+   ]
+  },
+  {
+   "cg_x": 0.0045,
+   "cg_y": 0.0045,
+   "expected": [
+    0.775397496610753,
+    0.0
+   ]
+  },
+  {
+   "cg_x": -0.0045,
+   "cg_y": 0.0045,
+   "expected": [
+    0.0,
+    0.775397496610753
+   ]
+  },
+  {
+   "cg_x": 0.003,
+   "cg_y": -0.001,
+   "expected": [
+    0.27079647550965985,
+    -0.661212790869557
+   ]
+  },
+  {
+   "cg_x": 0.03,
+   "cg_y": 0.03,
+   "expected": [
+    0.775397496610753,
+    0.0
+   ]
+  }
+ ],
+ "tolerance_note": "float32 port: omega 0.02 rad/s, cg 2e-6 m, stage angle 2e-4 rad, every state field 1e-4 absolute"
+}

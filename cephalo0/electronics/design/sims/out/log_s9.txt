@@ -1,0 +1,25 @@
+[s9_bms_cutoff] FAIL
+   ok   the BMS trips and opens the discharge switch
+   ok   bus never above 40 V (regeneration into the open switch)
+   ok   ESC 12 V rail never above 14 V after the trip
+   FAIL after the trip the ESC logic keeps running or comes back (control is regained)
+   FAIL after the restart of the MCU the current stays <= 50 A (flying start does not spike)  [NOT EVALUATED: no restart happened, so this counts as not met]
+   t_uv_trip_s = 0.05019999999999447
+   v_bus_min_after_trip_V = 8.88708350076214
+   v_bus_peak_V = 28.29792955741274
+   v12_min_after_trip_V = 1.7543443993276766
+   v3v3_min_after_trip_V = 7.006820757052521e-07
+   w_B_at_end = 177.94439001934813
+   w_B_at_trip = 198.29514593370402
+   i_pack_min_A = -3.510332728273724e-05
+   i_pack_pre_trip_A = 45.81872550193657
+   mcu_resets_esc1 = 2
+   mcu_resets_esc2 = 2
+   v_bus_end_V = 19.259366315320495
+   t_end_after_trip_ms = 299.89999999996695
+   logic_down_after_trip_ms = 3.1999999999996476
+   logic_outage_ms = None
+   logic_back_after_trip = False
+   bridge_enabled_again_after_trip_ms = None
+   iq_peak_after_restart_A = None
+wall 47.7

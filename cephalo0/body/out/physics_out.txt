@@ -1,0 +1,30 @@
+T0  fragment against the CAD parts list
+PASS  T0 total mass of the MJCF equals the parts list + arm placeholders + ballast  MJCF 4977.3 g, list 4977.3 g
+PASS  T0 centre of mass of the MJCF equals the CAD list  MJCF [ -0.     0.   -32.73] mm, list [ -0.     0.   -32.73] mm
+PASS  T0 rotor spin inertias from the CAD  I_A 0.04220, I_B 0.03684 kg m2 (about the mast, incl. arms and ballast)
+T1  spin-up against aerodynamic torque, reaction on the free fixed body (gravity off)
+PASS  T1 rotor A reaches its hover speed (FOC loop, 8S)  173.1 rad/s vs 173.1 (0.00 % error); ramp 5 s
+PASS  T1 rotor B reaches its hover speed  198.3 rad/s vs 198.3 (0.00 % error)
+PASS  T1 motor torque at hover equals the aerodynamic torque (both rotors)  A 2.801, B 2.806 N m vs aero 2.763 N m; Iq 35.6 / -35.6 A pk (limit 50)
+PASS  T1 the 8S bus has the voltage: duty below 0.9 at hover  needed Vq 10.6 / 11.9 V of 17.1 V
+PASS  T1 current stays under the 50 A peak during the ramp  peak 50.0 A
+PASS  T1 free fixed body: yaw rate stays small through the spin-up with the ballast (net spin momentum ~ 0)  max |yaw rate| 0.219 rad/s, at hover -0.0000 rad/s; I_F 0.00683 kg m2
+PASS  T1 without the ballast the spin-up yaw transient of the free body is larger (shows what the ballast is for)  max yaw rate 3.679 rad/s without, 0.219 with the ballast (37 g on rotor B); at hover both end near zero because the air gives yaw damping (net aero torque is zero only at zero yaw rate)
+PASS  T1 reaction on the free fixed body: yaw rate change over 0.8 s equals minus the motor torque impulse over I_F (within 10 %)  measured -2.616 rad/s, predicted -2.660 rad/s (motor torque impulse 0.0182 N m s after a 3 % speed step on rotor A)
+PASS  T1 total angular momentum about z stays near zero (equal trimmed aero torques)  max |L_z| 0.000 N m s (rotor A alone 7.31 N m s)
+T2  steering cross-slide: crank, yoke contact, CG shift
+PASS  T2 slide travel follows 40 mm sin(crank angle) through the yoke contacts at 9 corners (error below 0.3 mm)  worst error 0.100 mm; corners reach +-30.1 / 29.9 mm
+PASS  T2 CG shift equals the CAD mass prediction (error below 0.05 mm)  worst error 0.0220 mm; shift at the corners up to 5.32 / 5.33 mm in world x / y
+PASS  T2 yoke contact penetration stays below 0.1 mm  max 0.059 mm
+PASS  T2 servo torque stays under the STS3215 stall torque (2.94 N m at 12 V)  peak 2.94 N m during corner moves
+PASS  T2 full 60 mm traverse in under 0.6 s (servo speed 4.7 rad/s)  0.397 s for the slide to reach 95 % of +30 mm
+PASS  T2 unpowered hold: with a 0.10 N m breakaway torque at each servo shaft the carriage holds at 20 deg tilt (0.34 g)  load torque on the crank at 20 deg tilt is 0.090 N m (X'); drift with 0.10 N m breakaway 0.14 mm; the STS3215 breakaway torque is NOT known: unproven
+T3  park lock: rotor A (pole disc notch, r 15 mm) and rotor B (flange hole, r 29 mm)
+PASS  T3 rotor A caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg  worst excursion 0.408 deg, worst final 0.243 deg (1.07 mm at R = 150; clearance 1.5 mm)
+PASS  T3 rotor A pin is engaged at the end of every trial  pin position [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5] mm (0 = nominal engaged)
+PASS  T3 rotor A creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg  final [0.043, 0.153, 0.081, 0.012] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)
+PASS  T3 rotor B caught from offsets of +-5 deg, motor released, +-0.3 N m disturbance: excursion inside the slot clearance angle 0.573 deg  worst excursion 0.242 deg, worst final 0.030 deg (0.63 mm at R = 150; clearance 1.5 mm)
+PASS  T3 rotor B pin is engaged at the end of every trial  pin position [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5] mm (0 = nominal engaged)
+PASS  T3 rotor B creep approach at 0.1 / 0.2 / 0.3 rad/s from 10 deg out with the pin out, torque cut at the index: ends in the notch within 0.573 deg  final [0.102, 0.163, 0.081, 0.137] deg for 0.1 / 0.2 / 0.3 / 0.5 rad/s (pin and notch are the only things that stop it; the torque is cut at 0.15 deg before the index)
+
+24 PASS, 0 FAIL  (41 s)

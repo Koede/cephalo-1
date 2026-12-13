@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "file": "firmware/hw_interface_changes.json",
+    "purpose": "Changes and questions the firmware (v2, 2026-12-06) needs from the electronics side. electronics/design/avionics/hw_interface.json is owned by the electronics engineer and is NOT edited from the firmware folder; each entry says which part of that file it concerns and what the firmware does until the answer arrives.",
+    "tags": "[web] public ST files (CMSIS device headers, HAL/LL, STM32_open_pin_data, fetched by tools/fetch_vendor.sh); [repo] another engineer's file; [recall] unverified memory; [calc] derived here; [assumed] chosen here; [sim] from a simulation in the repo. Nothing in this file was checked on hardware.",
+    "status_values": {
+      "REQUEST": "a hardware change is needed for the feature to work",
+      "QUESTION": "no change asked yet; the firmware needs a number or a confirmation, a default is used meanwhile",
+      "INFO": "no hardware change; recorded because the interface file's text is now out of date or the item decides a board layout detail",
+      "FIRMWARE_ONLY": "decided and done in firmware; the interface file text should be brought in line"
+    }
+  },
+  "changes": [
+    {
+      "id": "D1",
+      "status": "REQUEST",
+      "board": "ESC (STM32G431CB)",
+      "concerns": "mcus.ESC.signals, mcus.ESC.free_pins",
+      "title": "The motor winding NTC has no MCU pin",
+      "finding": "hw_interface.json has ADC_NTC (PA3, ADC1_IN4, net NTC_S) for the FET/board NTC only. cephalo0-power.md and the firmware (winding derate 115 C, flag 130 C, fault 150 C [assumed]) need a second NTC in the winding. Without a pin the winding protection cannot run.",
+      "request": {
+        "new_signal": "ADC_NTC_WINDING",
+        "net": "NTC_W",
+        "circuit": "same divider as NTC_S: 3.3 V - 10 k 1 % - NTC_W - 10 k NTC (B 3380 [recall]) - GND, 100 nF",
+        "recommended_pin": "PB14, ADC1_IN5",
+        "alternative_pin": "PB15, ADC2_IN15",
+        "free_esc_pins_in_hw_interface_json": ["PA15", "PB10", "PB14", "PB15", "PB9"],
+        "pin_functions_from_st_pin_data": {
+          "PB14": "ADC1_IN5 (also SPI2_MISO, TIM1_CH2N, USART3_DE, OPAMP2_VINP, COMP4_OUT)",
+          "PB15": "ADC2_IN15 (also SPI2_MOSI, TIM1_CH3N, TIM15_CH1N, COMP3_OUT)"
+        },
+        "why_PB14": "The firmware already reads it as ADC1 channel 5 (hal_stm32.c, virtual channel CX_ADC_ESC_NTC_WINDING = 90). ADC1 also carries the injected phase-current pair, but a regular conversion between injected groups is allowed by the ADC (the model test in tests/test_hw.c runs both). PB15 would put the NTC on ADC2, which also carries the injected IB/VBUS pair; either works, the firmware needs one line changed for PB15."
+      },
+      "firmware_until_then": "esc_cfg.winding_ntc = false (default): the channel is never read, the winding temperature is reported as unknown (25 C, no derate, no abort). Set true when the board has the sensor. The flight board's config flag CFG_F_WINDING_NTC says whether it may rely on the value.",
+      "prov": "[web ST pin data: pin functions]; [repo: cephalo0-power.md winding limits]; [assumed: divider values]"
+    },
+    {
+      "id": "D2a",
+      "status": "QUESTION",
+      "board": "power board (J6.6, EN_SOL) and flight board (PF2)",
+      "concerns": "mcus.FC.signals EN_SOL (note: \"pulse only\")",
+      "title": "How long may the park solenoid be energised, and at what current?",
+      "finding": "The interface file calls EN_SOL \"pulse only\". The park pin A is spring-extended: to let the rotor turn the pin must stay RETRACTED, so the solenoid has to be energised from deploy through the whole propeller flight (about a minute to many minutes), not for a pulse. Firmware 0.1 treated the park pins as outputs of the flight MCU and pulsed them; that was wrong on two counts (see D2c).",
+      "questions": [
+        "Is the solenoid rated for continuous duty at the supply voltage of the J6 switch? Coil resistance and voltage give the hold current and the heat in the housing.",
+        "If it is a pull-in/hold type, does the switch need a pull-in pulse (full voltage, about 100 ms [assumed]) followed by a PWM hold at a lower duty? EN_SOL is a plain GPIO (PF2); a PWM hold would need a timer pin, or a hold-current stage on the power board.",
+        "Is there a retraction sensor? PARK_A_IN / PARK_A_OUT are inputs; the firmware reads them for the log but does not depend on them (D2c)."
+      ],
+      "firmware_until_then": "EN_SOL is set high on SYS pins-out and held until pins-in or park (src/cx_flight.c park_pins), i.e. continuous DC, because pulse-only would let the pin spring back into the rotor path. If the answer is 'pulse only', the sequence has to change: the park pin would have to be latched mechanically (a design change for the mechanical engineer).",
+      "prov": "[repo hw_interface.json note]; [calc: duration from the sequence tables: spool 7 s + lift ramp, flight time from cephalo0-power.md]; the hold current is unknown"
+    },
+    {
+      "id": "D2b",
+      "status": "QUESTION",
+      "board": "flight board",
+      "concerns": "mcus.FC.signals LOCKB_PWM (PE2, TIM3_CH1), EN_LOCKB (PD13), FLT_LOCKB (PE14)",
+      "title": "Park lock B servo: pulse widths, supply switching",
+      "finding": "Park pin B is a hobby servo on LOCKB_PWM at 50 Hz with its supply switched by EN_LOCKB. The firmware sends 2000 us for retract and 1000 us for extend [assumed], keeps EN_LOCKB on while it moves, and switches it off one second after an extend (the spring holds the pin out) so the servo does not buzz.",
+      "questions": [
+        "Servo model and the pulse widths for the two end positions; the firmware constants PARKB_RETRACT_US and PARKB_EXTEND_US in src/cx_flight.c are the only place to change.",
+        "Does a retracted pin need the servo supply held for the whole flight (the servo holds position against the rotor lock force), or does the lock hold it mechanically? The firmware keeps EN_LOCKB ON while retracted (no timeout) and only times it out after an extend.",
+        "FLT_LOCKB: active low [assumed]; the firmware logs it, takes no action."
+      ],
+      "prov": "[assumed: pulse widths, polarity]; [web: TIM3 50 Hz output behaviour is tested only against a register model]"
+    },
+    {
+      "id": "D2c",
+      "status": "INFO",
+      "board": "flight board",
+      "concerns": "mcus.FC.signals PARK_A_IN, PARK_A_OUT, PARK_B_IN, PARK_B_OUT (dir: in)",
+      "title": "The four PARK_x signals are inputs; the outputs are EN_SOL and EN_LOCKB",
+      "finding": "Firmware 0.1 drove PARK_A_OUT and PARK_B_OUT as outputs although the interface file lists all four as inputs (dir: in, GPIO, PE9, PF10, PD10, PD9). Version 0.2 reads them (cx_flight.c: park_sense bits 0..3 = A_IN, A_OUT, B_IN, B_OUT) and drives the park mechanism through EN_SOL and EN_LOCKB/LOCKB_PWM.",
+      "requests": [
+        "State the meaning and polarity of the four inputs (limit switches? hall sensors? which level is 'pin in position'). The firmware does not use them to gate a sequence, so a wrong guess costs nothing but a misleading log.",
+        "The firmware configures them as plain inputs with no internal pull. If the sensor outputs are open collector or open drain, the board needs pull-ups; say which."
+      ],
+      "prov": "[repo hw_interface.json]; polarity unknown"
+    },
+    {
+      "id": "D3",
+      "status": "QUESTION",
+      "board": "rotor boards (servo bus), mechanical file rev5/arms_actuators.json",
+      "concerns": "rev5/arms_actuators.json: SCS0009 position scale",
+      "title": "SCS0009 position scale: 4096 per turn (repo) or 1024 over about 300 degrees (public Feetech documentation)",
+      "finding": "rev5/arms_actuators.json gives the SCS0009 the STS scale (0.0879 deg per count, 4096 per turn). The public Feetech documentation found on the web gives the SCS series 1024 counts over about 300 degrees (0.293 deg per count). The firmware default is the web value (CX_SCS0009_RES = CX_SCS0009_RES_WEB in include/cx/cx_feetech.h); build with -DCX_SCS0009_RES=0 for the repo value. Wrong scale means the knuckle servo moves 3.3 times too far or too little.",
+      "request": "Read the angle limit registers of the real servo once on the bench (or the label/datasheet in the box) and tell the firmware which scale is right; correct the loser (the repo file or the firmware switch).",
+      "prov": "[web: manufacturer documentation figures, not tested]; [repo: arms_actuators.json]"
+    },
+    {
+      "id": "D4",
+      "status": "FIRMWARE_ONLY",
+      "board": "all",
+      "concerns": "kill_and_arm, esc_can_frames.watchdog",
+      "title": "ESC link lost: policy table by state, default KILL",
+      "finding": "The fault matrix of the flight state machine now has an ESC_LINK row per state (cx_fsm.c SQ/FSM tables): a silent ESC in PROP_FLY kills (both bridges off), in states without a spinning rotor it disarms. Bounds in the co-simulation: killed 22.9 ms after the last frame (20 ms timeout [repo] plus the 10 ms fault task).",
+      "hardware_change": "none",
+      "prov": "[calc/sim]; the policy itself is a decision for Forest (decisions_for_forest in the report)"
+    },
+    {
+      "id": "D5",
+      "status": "FIRMWARE_ONLY",
+      "board": "flight and rotor boards (ring link)",
+      "concerns": "ring_rs485_frames.commands, ring_rs485_frames.rates",
+      "title": "Ring protocol additions: the interface file text needs updating",
+      "changes": [
+        "Payload byte 0 of every request is a sequence number. The reply has cmd | 0x80 and payload = seq, status, data. The slave caches its last reply and re-sends it on a repeated seq, so a retry after a lost reply never executes a command twice. (A retry of SERVO_MOVE used to re-issue the move.)",
+        "SERVO_MOVE (0x02) payload after seq: bus, id, position u16, speed u16, and optionally acceleration u8 and torque limit u16 (9 bytes in total: 'MOVE9'); the 6-byte form of 0.1 still works.",
+        "SERVO_TORQUE (0x08, new): bus, id, enable u8. Releases a servo (torque off) so a held servo stops drawing stall current.",
+        "SERVO_READ (0x03) answers only from the cached 8-byte state block (position, speed, load, voltage, temperature) that the rotor board polls on its own bus; a bus transaction does not fit in the 200 us reply budget of the interface file.",
+        "STATUS (0x01) block: efuse effective mask, efuse fault mask, lock debounce bits, flags, input voltage u16 (10 mV), shed events u16, MOVE MASK (byte 8: bit s = servo slot s holds a share of the current budget; 0.1 reported the single 'heavy owner' slot, 0xFF = none), then per servo: position u16, load/8 s8, temperature u8 (0xFF = no data).",
+        "SENSOR_STREAM (0x10): sensor board to flight, one frame per millisecond, payload 43 bytes = seq, gyro 3 x f32, accel 3 x f32, flow x y f32, quality u8, range f32, validity u8, time stamp u32 us (the frame is 49 bytes with header and CRC: 49 percent of the 1 Mbit/s link)."
+      ],
+      "replaces": "the 'serialisation rule' in ring_rs485_frames.rates (never two big-servo moves to one rotor at once) is replaced by a current budget: the servos of one rotor board may move together as long as the sum of their STALL currents stays within 11.0 A of servo current (ROTOR_BUDGET_MA = SQ_BUDGET_MA = 11000). Derivation [calc from cephalo0-power.md]: ring rating 2 A [assumed there], 3 V+ rings, 20 percent margin [assumed] gives 4.8 A on the ring side; a stalled STS3250 (4.2 A) draws 1.83 A at 29.6 V [sim], so 4.8 / 0.436 = 11.0 A.",
+      "hardware_change": "none",
+      "prov": "[calc/assumed]; the budget is a decision for Forest (decisions_for_forest in the report)"
+    },
+    {
+      "id": "D6",
+      "status": "FIRMWARE_ONLY",
+      "board": "flight",
+      "concerns": "none",
+      "title": "Per-axis slide masses",
+      "finding": "The controller uses 695 g for the X slide and 606 g for the Y slide [repo physics/flight2], not one common value. No interface change.",
+      "hardware_change": "none"
+    },
+    {
+      "id": "SB1",
+      "status": "INFO",
+      "board": "sensor board (STM32G031K8, UFQFPN32)",
+      "concerns": "mcus.SENSOR.signals LINK_TX, LINK_RX, LINK_DE; sensor_board_link",
+      "title": "Sensor board firmware: what it reads and what it does not",
+      "items": [
+        "Ring address 0x31 (49), SENSOR_STREAM every 1 ms, IMU2 (ICM-42688-P class [recall]) on SPI1 mode 3, flow sensor (PMW3901 class [recall]) on SPI2 mode 3 at 2 MHz, range sensor (VL53L1X class [recall]) on I2C1 at 0x29 with 16-bit register index.",
+        "The BAROMETER IS NOT ON THE SENSOR BOARD. hw_interface.json lists BARO on the flight board (I2C1, PA15/PB7); the sensor board carries IMU2, flow and range only. sensor_board_link.stream has no pressure field, and the firmware adds none.",
+        "The IMU2 power-up configuration (PWR_MGMT0, GYRO_CONFIG0, ACCEL_CONFIG0 after a soft reset) is now written by the firmware; firmware 0.1 never wrote PWR_MGMT0 and the chip stayed in its power-on state with the sensors off, so every sample was zero. If the board's IMU is not the assumed part, imu_init() fails and the flag SB_F_IMU_OK stays clear.",
+        "Vendor start-up register tables for the PMW3901 (about 60 writes) and the VL53L1X (about 90 writes) are NOT in the firmware: the public ST/Pixart/Pololu sources were not reachable from the build environment. The sensor driver mocks cover the registers the firmware actually uses; with a real part the two start-up tables must be added from the vendor documents before the flow and range values mean anything."
+      ],
+      "prov": "[recall: register maps]; [web: none for these three parts]"
+    },
+    {
+      "id": "SB2",
+      "status": "QUESTION",
+      "board": "sensor board",
+      "concerns": "mcus.SENSOR.signals LINK_DE (PA12)",
+      "title": "G031K8 pin 23 is 'PA12 [PA10]': keep the SYSCFG remap bits at reset",
+      "finding": "ST pin data for the STM32G031K8 (UFQFPN32) has two dual-bonded pins: pin 22 'PA11 [PA9]' and pin 23 'PA12 [PA10]', next to the separate pins PA9 (19) and PA10 (21). hw_interface.json uses PA9 and PA10 for LINK_TX and LINK_RX and PA12 for LINK_DE (USART1_DE, AF1). At reset the SYSCFG remap bits PA11_RMP and PA12_RMP are 0 [recall], so pin 23 is PA12 and the DE function is on the pin the interface file names. The firmware never writes SYSCFG_CFGR1.",
+      "request": "Confirm on the schematic that LINK_DE goes to package pin 23 and LINK_RX to pin 21, LINK_TX to pin 19.",
+      "prov": "[web ST pin data: pin names and positions]; [recall: reset value of the remap bits]"
+    },
+    {
+      "id": "STEER1",
+      "status": "INFO",
+      "board": "flight board",
+      "concerns": "steering_servo_bus",
+      "title": "Steering servo read-back",
+      "finding": "The flight board now reads back one slide servo per 10 ms tick (position, load, temperature, error bits) as the interface file says, and flags a tracking error above 57 counts (5 degrees) lasting 0.3 s (steer_track_bad). It takes NO fault action on the flag; whether a stuck slide should abort the flight is a decision for Forest.",
+      "hardware_change": "none; LPUART1 single-wire with the DIR pin PB0 as in the interface file",
+      "prov": "[repo flight_params.json: rates]; [recall: Feetech packet format]"
+    },
+    {
+      "id": "CLK1",
+      "status": "QUESTION",
+      "board": "flight and ESC boards",
+      "concerns": "mcus.FC.reserved PF0/PF1 (HSE), mcus.ESC",
+      "title": "Crystal and CAN FD data rate",
+      "finding": "The firmware assumes an 8 MHz HSE crystal ([assumed]: the file says a crystal is placed, not its value) and runs the PLL at 170 MHz (M=2, N=85, R=2). The FDCAN kernel clock is PLLQ = 85 MHz. With 85 MHz the data phase of 4 Mbit/s cannot be hit exactly: the closest bit time is 21 time quanta = 4.048 Mbit/s (+1.19 %); the nominal 1 Mbit/s and a data rate of 5 Mbit/s are exact. A 160 MHz system clock (M=1, N=20 with an 8 MHz crystal, VCO input 8 MHz [web: the G4 VCO input limit is 16 MHz]) would make 1 and 4 Mbit/s both exact but costs 6 percent of the CPU clock.",
+      "questions": [
+        "Crystal frequency actually placed.",
+        "Can the ESC and flight transceivers run 4.048 Mbit/s data phase against each other? Both ends use the same firmware family and the same 85 MHz kernel clock, so the rates match to a few ppm, but any other CAN FD node on the bus would see +1.19 percent."
+      ],
+      "prov": "[calc]; [web: PLL and FDCAN limits from ST HAL/LL]; crystal value [assumed]"
+    }
+  ],
+  "not_in_the_interface_file_but_used_by_firmware": [
+    "G474 flash page size: 2 KB assumed (single-bank layout; ST HAL FLASH_PAGE_SIZE 0x800). If the option bytes are left at the factory default DBANK = 1 the erase unit is different; the config/log pages must be placed after reading the option bytes on the first board. See cephalo0-firmware.md 'Untested hardware / unproven'.",
+    "IWDG: not started by default (CX_IWDG_START undefined). The external watchdog (WD_KICK / WD_ARM) is the one the safety chain relies on."
+  ]
+}

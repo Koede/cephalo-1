@@ -1,0 +1,67 @@
+{
+ "sim": "s_ocbrk",
+ "question": "Does the ESC v2 break chain stop the bridge on a dead flight board and on +-60 A, without false trips at 55 A?",
+ "criteria": [
+  {
+   "text": "a: flight board running: BRK_N high (>= 3.0 V) before it dies",
+   "ok": true
+  },
+  {
+   "text": "a: dead flight board: BRK_N below 1.0 V within 10 us",
+   "ok": true
+  },
+  {
+   "text": "d: before the flight board drives FAULT_N high (3 ms) BRK_N never above 0.5 V",
+   "ok": true
+  },
+  {
+   "text": "b_pos: BRK_N goes low and the current at that moment is within +-3 A of 60 A",
+   "ok": true
+  },
+  {
+   "text": "b_neg: BRK_N goes low and the current at that moment is within +-3 A of 60 A",
+   "ok": true
+  },
+  {
+   "text": "c: 55 A peak (below the 60 A trip) does not pull BRK_N low",
+   "ok": true
+  },
+  {
+   "text": "window accuracy (1 % resistors, 5 mV offset, 0.5 % gain, 1 % shunt, V3V3 +-3 %): trip between 50 A and 75 A on both sides",
+   "ok": true
+  }
+ ],
+ "results": {
+  "a_dead_fc": {
+   "parts_in_subset": 14,
+   "brk_before_V": 3.299339406,
+   "t_brk_below_1V_after_death_us": 0.7898999999991774,
+   "fault_n_final_V": 3.299967e-05
+  },
+  "d_powerup": {
+   "brk_max_before_fc_boot_V": 0.006183843396
+  },
+  "b_pos": {
+   "t_brk_low_after_ramp_start_us": 58.90000000000062,
+   "current_at_brk_low_A": 58.899999699999995,
+   "oc_n_min_V": 0.01312740741
+  },
+  "b_neg": {
+   "t_brk_low_after_ramp_start_us": 58.89999999999888,
+   "current_at_brk_low_A": -58.900000045,
+   "oc_n_min_V": 0.01312747275
+  },
+  "c_55A": {
+   "brk_min_V": 3.299339393,
+   "oc_n_min_V": 3.299619515
+  },
+  "window_mc": {
+   "hi_min": 57.36283471193847,
+   "hi_max": 62.756193386825394,
+   "lo_min": 57.10942697884195,
+   "lo_max": 63.017738173217936
+  }
+ },
+ "passed": true,
+ "notes": ""
+}

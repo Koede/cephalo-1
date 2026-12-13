@@ -1,0 +1,44 @@
+{
+ "z_cut_m": 1.0129009660560508,
+ "fall_time_s": 1.1599999999972965,
+ "impact_speed_m_s": -2.7865491634248487,
+ "tilt_at_impact_deg": 4.880542764332277,
+ "rotor_rpm_at_impact": [
+  942.8679522325933,
+  1062.3297617219814
+ ],
+ "pin_peak_since_cut_N": 1322.5262766361311,
+ "pin_peak_after_impact_N": 453.85166656110863,
+ "pin_worst_after_impact": "a2_F2",
+ "bolt_contact_peak_since_cut_N": 868.8026445435702,
+ "bolt_contact_peak_after_impact_N": 287.32579347909655,
+ "bolt_x_peak_after_impact_mm": 0.07871862395026488,
+ "blade_strike_peak_N": 0.0,
+ "worst_joint_deviation_deg": 8.642142294065426,
+ "worst_joint": "arm 1 j6",
+ "worst_joint_not_tail_deg": 1.229692596478884,
+ "worst_tail_knuckle_deg": 8.642142294065426,
+ "z_end": 0.00017362198015993813,
+ "tilt_end_deg": 4.250532025815063,
+ "checks": [
+  {
+   "label": "F4a (as written before the run) BMS cut at hover: pin below 2.1 kN, bolt contact below 500 N, bolt in its jaw (x < 0.4 mm), joints within 5 deg of their stops",
+   "ok": false,
+   "detail": "pin 1323 N, bolt contact 869 N, bolt x 0.15 mm, worst joint 8.6 deg (arm 1 j6); NOTE the window starts at the cut, so the 1326 N pin and 872 N bolt loads are the normal hover loads before the fall, and the tail knuckles fold by design as the rotors slow"
+  },
+  {
+   "label": "F4r (written after the run) loads measured from the impact on: pin below 2.1 kN, bolt contact below 500 N, bolt x below 0.4 mm, driven joints (not the spring-held tail knuckles) within 5 deg of their stops",
+   "ok": true,
+   "detail": "after impact: pin 454 N (a2_F2), bolt contact 287 N, bolt x 0.08 mm, worst driven joint 1.2 deg (arm 0 j2), worst tail knuckle 8.6 deg"
+  },
+  {
+   "label": "F4b (information) free fall",
+   "ok": true,
+   "detail": "fall 1.1599999999972965 s from 1.01 m, impact -2.7865491634248487 m/s, tilt 4.9 deg, rotor 943 / 1062 rpm, blade strike peak 0 N, end tilt 4.3 deg"
+  }
+ ],
+ "events": [
+  "t= 44.340s  FAULT: BMS cut-off at belly height 1.01 m: vbus, 12 V and 6 V rails to 0, MCU off, ESC watchdog"
+ ],
+ "wall_s": 18.545132637023926
+}

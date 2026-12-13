@@ -1,0 +1,19 @@
+PASS  deterministic: same seed, same commands -> identical sensors  d9005f9b0c743015 d9005f9b0c743015
+PASS  different seed -> different noise
+PASS  reset(seed) returns to the same trajectory (same plant object)
+PASS  ball mode on the floor, 2 s: no arm joint moves more than 0.3 deg  max 0.137 deg
+PASS  ball rests on the floor at z = 150 mm  z 150.00 mm
+PASS  mass of the model is 5.01 kg, 5.26 kg with extra_mass_kg = 0.25
+PASS  crank servo reaches a 10 deg goal within 0.5 deg in 0.8 s at 30 deg/s  position -10.02 deg
+PASS  servo position is quantised to 0.088 deg (4096 counts)
+PASS  torque limit register: 5 % of stall caps the crank torque at 0.245 N m  peak 0.245 N m
+PASS  ESC speed loop: both rotors at 50 rad/s within 2 % after 0.4 s  50.03 49.97 rad/s
+PASS  ESC torque never above the 3.9 N m peak
+PASS  ESC CMD watchdog (20 ms) trips and the motor goes to zero torque  fault bits 1
+PASS  park pins pull out: A -9.5 mm, B +10.5 mm  -9.50 10.50
+PASS  speed (information): ball mode 1.4 sim-s per wall-s, rotors with aero 0.36 sim-s per wall-s
+PASS  AeroMJ thrust against flight/aero.py Pair at the hover speeds: within 6 % on both rotors  +3.3 % A, -0.7 % B
+PASS  AeroMJ hover speeds at 5.26 kg within 5 % of the body2 mass loop (1658 / 1900 rpm)  1625 / 1878 rpm
+PASS  plant_interface.json lists every command key the plant reads  ['esc', 'esc_torque', 'ext', 'faults', 'pin', 'selector', 'servo', 'supply', 'wind']
+PASS  plant_interface.json sensor groups match plant.sensors()  []
+18 of 18 tests pass

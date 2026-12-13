@@ -1,0 +1,40 @@
+{
+ "sim": "s_a5_imu_noise",
+ "question": "How much of the 10 kHz ESC PWM noise on the shared supply and ground reaches the IMU 1 supply pins?",
+ "criteria": [
+  {
+   "text": "attenuation from V3V3_IN to the IMU supply 3V3S at 10 kHz is at least 40 dB",
+   "ok": true
+  },
+  {
+   "text": "50 mV pk-pk 10 kHz noise with 50 ns edges on V3V3_IN leaves under 1 mV pk-pk at the IMU supply",
+   "ok": true
+  },
+  {
+   "text": "the 10 kHz spectral line at the IMU supply is under 500 uV amplitude (assumed target, half of 1 mV pk-pk)",
+   "ok": true
+  }
+ ],
+ "results": {
+  "atten_3v3s_dB_at_1000Hz": 13.465781107901021,
+  "atten_3v3a_dB_at_1000Hz": 13.07431080311878,
+  "atten_3v3s_dB_at_10000Hz": 41.57055817681191,
+  "atten_3v3a_dB_at_10000Hz": 31.38687680864311,
+  "atten_3v3s_dB_at_20000Hz": 53.13267936820076,
+  "atten_3v3a_dB_at_20000Hz": 37.25255088088826,
+  "atten_3v3s_dB_at_100000Hz": 80.92642989774043,
+  "atten_3v3a_dB_at_100000Hz": 51.17593649027525,
+  "atten_3v3s_dB_at_500000Hz": 108.87727018023241,
+  "atten_3v3a_dB_at_500000Hz": 65.15240879297052,
+  "note_v3v3d_dB_at_10kHz": 0.8745200816722617,
+  "pkpk_mV_3v3s": 0.881777000000028,
+  "pkpk_mV_3v3a": 2.4608690000000877,
+  "pkpk_mV_3v3d": 49.855852999999954,
+  "pkpk_mV_v3v3_in": 50.00000000000027,
+  "line_uV_at_10000Hz_3v3s": 265.62221119438766,
+  "line_uV_at_30000Hz_3v3s": 10.50200856479718,
+  "line_uV_at_50000Hz_3v3s": 2.27816274360837
+ },
+ "passed": true,
+ "notes": "Targets (40 dB, 1 mV) are assumed, not from an IMU datasheet. Ferrite is a DC resistance only. Ground bounce is modelled as a series source in the supply."
+}

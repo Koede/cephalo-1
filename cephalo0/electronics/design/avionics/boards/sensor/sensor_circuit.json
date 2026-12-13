@@ -1,0 +1,592 @@
+{
+ "name": "sensor",
+ "title": "Cephalo-0 sensor board: IMU 2, optical flow, time of flight, RS-485 link",
+ "parts": {
+  "J1": {
+   "type": "CONN4",
+   "value": "TO FLIGHT",
+   "footprint": "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical",
+   "nets": {
+    "1": "LINK_A",
+    "2": "LINK_B",
+    "3": "SB_5V",
+    "4": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "four wire pads for 28 AWG wires down the mast bore: twisted pair A and B, 5 V, ground",
+   "dnp": false
+  },
+  "FB1": {
+   "type": "FB",
+   "value": "BLM18",
+   "footprint": "Inductor_SMD:L_0402_1005Metric",
+   "nets": {
+    "1": "SB_5V",
+    "2": "5V_F"
+   },
+   "params": {
+    "SPICE_VALUE": 0.1
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "ferrite bead 600 ohm at 100 MHz, 1 A",
+   "dnp": false
+  },
+  "D1": {
+   "type": "D_TVS5",
+   "value": "SMF5.0A",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "nets": {
+    "K": "5V_F",
+    "A": "GND"
+   },
+   "params": {},
+   "mpn": "SMF5.0A",
+   "tag": "[recall; KiCad library has the symbol]",
+   "spec": "TVS 5 V working, SOD-123F",
+   "dnp": false
+  },
+  "C1": {
+   "type": "C",
+   "value": "10u 10V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "5V_F",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 10 uF 10 V",
+   "dnp": false
+  },
+  "C2": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "5V_F",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "U1": {
+   "type": "LDO",
+   "value": "LDO 3V3",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "VIN": "5V_F",
+    "GND": "GND",
+    "VOUT": "3V3"
+   },
+   "params": {
+    "VSET": 3.3,
+    "DROP": 0.3,
+    "ILIM": 0.3
+   },
+   "mpn": "",
+   "tag": "",
+   "spec": "LDO 3.3 V, 300 mA or more, 5 V input, dropout under 0.3 V, SOT-23-5 or SC-70",
+   "dnp": false
+  },
+  "C3": {
+   "type": "C",
+   "value": "10u 6.3V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "LDO output capacitor, MLCC 10 uF",
+   "dnp": false
+  },
+  "R1": {
+   "type": "R",
+   "value": "4R7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "3V3S"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "RC filter of the sensor rail: 4.7 ohm with 10 uF = 3.4 kHz corner",
+   "dnp": false
+  },
+  "C4": {
+   "type": "C",
+   "value": "10u 6.3V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "MLCC 10 uF",
+   "dnp": false
+  },
+  "C5": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP1": {
+   "type": "TESTPOINT",
+   "value": "3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP2": {
+   "type": "TESTPOINT",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "U2": {
+   "type": "MCU_SENSOR",
+   "value": "STM32G031K8U6",
+   "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+   "nets": {
+    "IMU2_SCK": "IMU2_SCK",
+    "IMU2_MISO": "IMU2_MISO",
+    "IMU2_MOSI": "IMU2_MOSI",
+    "IMU2_CS": "IMU2_CS",
+    "IMU2_INT": "IMU2_INT",
+    "FLOW_SCK": "FLOW_SCK",
+    "FLOW_MISO": "FLOW_MISO",
+    "FLOW_MOSI": "FLOW_MOSI",
+    "FLOW_CS": "FLOW_CS",
+    "FLOW_MOTION": "FLOW_MOTION",
+    "FLOW_RST": "FLOW_RST",
+    "TOF_SCL": "TOF_SCL",
+    "TOF_SDA": "TOF_SDA",
+    "TOF_INT": "TOF_INT",
+    "TOF_XSHUT": "TOF_XSHUT",
+    "LINK_TX": "LINK_TX",
+    "LINK_RX": "LINK_RX",
+    "LINK_DE": "LINK_DE",
+    "SWDIO": "SWDIO",
+    "SWCLK": "SWCLK",
+    "NRST": "NRST",
+    "VSS@33": "GND",
+    "VDD@4": "3V3",
+    "VSS@5": "GND"
+   },
+   "params": {},
+   "mpn": "STM32G031K8U6",
+   "tag": "[recall] (symbol and pin numbers from the KiCad library)",
+   "spec": "Cortex-M0+ 64 MHz, 64 KB flash, 8 KB RAM, UFQFPN32 5 x 5 mm [kicad-lib description]",
+   "dnp": false
+  },
+  "C6": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "decoupling at VDD",
+   "dnp": false
+  },
+  "C7": {
+   "type": "C",
+   "value": "4u7",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R2": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "NRST",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "reset pull-up",
+   "dnp": false
+  },
+  "C8": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "NRST",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "reset capacitor",
+   "dnp": false
+  },
+  "J2": {
+   "type": "CONN5",
+   "value": "SWD",
+   "footprint": "Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical",
+   "nets": {
+    "1": "3V3",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "NRST",
+    "5": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "five test pads at 1.27 mm for a pogo-pin programmer, no connector fitted in flight",
+   "dnp": false
+  },
+  "U3": {
+   "type": "IMU6",
+   "value": "IMU2",
+   "footprint": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+   "nets": {
+    "VDD": "3V3S",
+    "VDDIO": "3V3S",
+    "GND": "GND",
+    "SCK": "IMU2_SCK",
+    "SDI": "IMU2_MOSI",
+    "SDO": "IMU2_MISO",
+    "CS": "IMU2_CS",
+    "INT1": "IMU2_INT"
+   },
+   "params": {},
+   "mpn": "ICM-42688-P",
+   "tag": "[recall] alternative LSM6DSO [recall]",
+   "spec": "6-axis IMU, same class as IMU 1, SPI at 10 MHz, 3.3 V, LGA 2.5 x 3 mm",
+   "dnp": false
+  },
+  "C9": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "IMU decoupling",
+   "dnp": false
+  },
+  "C10": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "IMU VDDIO decoupling",
+   "dnp": false
+  },
+  "R3": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "IMU2_CS",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "chip-select pull-up while the MCU boots",
+   "dnp": false
+  },
+  "U4": {
+   "type": "TOF",
+   "value": "ToF",
+   "footprint": "Package_LGA:LGA-12_2x2mm_P0.5mm",
+   "nets": {
+    "VDD": "3V3",
+    "GND": "GND",
+    "SCL": "TOF_SCL",
+    "SDA": "TOF_SDA",
+    "GPIO1": "TOF_INT",
+    "XSHUT": "TOF_XSHUT"
+   },
+   "params": {},
+   "mpn": "VL53L1X",
+   "tag": "[recall]",
+   "spec": "time-of-flight ranging, 4 m class, I2C 400 kHz, 2.8 V supply or 3.3 V with its own regulator inside [recall]",
+   "dnp": false
+  },
+  "R4": {
+   "type": "R",
+   "value": "2k2",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "TOF_SCL",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "I2C pull-up",
+   "dnp": false
+  },
+  "R5": {
+   "type": "R",
+   "value": "2k2",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "TOF_SDA",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "I2C pull-up",
+   "dnp": false
+  },
+  "R6": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "TOF_INT",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "open-drain interrupt pull-up",
+   "dnp": false
+  },
+  "R7": {
+   "type": "R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "TOF_XSHUT",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "sensor held in reset until the MCU drives XSHUT",
+   "dnp": false
+  },
+  "C11": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "ToF decoupling",
+   "dnp": false
+  },
+  "U5": {
+   "type": "FLOW",
+   "value": "flow",
+   "footprint": "Package_LGA:LGA-16_3x3mm_P0.5mm",
+   "nets": {
+    "VDD": "3V3S",
+    "VDDIO": "3V3S",
+    "GND": "GND",
+    "SCK": "FLOW_SCK",
+    "MOSI": "FLOW_MOSI",
+    "MISO": "FLOW_MISO",
+    "NCS": "FLOW_CS",
+    "MOTION": "FLOW_MOTION",
+    "NRESET": "FLOW_RST"
+   },
+   "params": {},
+   "mpn": "PMW3901MB-TXQT",
+   "tag": "[recall]",
+   "spec": "optical flow sensor, SPI, 3.3 V, motion interrupt, with lens, looks down",
+   "dnp": false
+  },
+  "R8": {
+   "type": "R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "FLOW_CS",
+    "2": "3V3"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "chip-select pull-up",
+   "dnp": false
+  },
+  "C12": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "flow decoupling",
+   "dnp": false
+  },
+  "C13": {
+   "type": "C",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3S",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "flow decoupling",
+   "dnp": false
+  },
+  "U6": {
+   "type": "RS485",
+   "value": "RS-485",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "RO": "LINK_RX",
+    "RE_N": "LINK_DE",
+    "DE": "LINK_DE",
+    "DI": "LINK_TX",
+    "A": "LINK_A",
+    "B": "LINK_B",
+    "VCC": "3V3",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "MAX3485",
+   "tag": "[recall] alternative THVD1500 [recall]",
+   "spec": "3.3 V half-duplex RS-485 transceiver, 1 Mbit/s, fail-safe receiver, 15 kV ESD",
+   "dnp": false
+  },
+  "C14": {
+   "type": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "R9": {
+   "type": "R",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "LINK_A",
+    "2": "LINK_B"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "bus termination at the far end (the flight board has the other)",
+   "dnp": false
+  },
+  "U7": {
+   "type": "ESD4",
+   "value": "ESD LINK",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "IO1": "LINK_A",
+    "IO2": "LINK_B",
+    "GND": "GND"
+   },
+   "params": {},
+   "mpn": "TPD4E05U06",
+   "tag": "[recall]",
+   "spec": "4-line ESD array, 2 lines used",
+   "dnp": false
+  },
+  "TP3": {
+   "type": "TESTPOINT",
+   "value": "LINK_TX",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "LINK_TX"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  },
+  "TP4": {
+   "type": "TESTPOINT",
+   "value": "LINK_RX",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "nets": {
+    "1": "LINK_RX"
+   },
+   "params": {},
+   "mpn": "",
+   "tag": "",
+   "spec": "",
+   "dnp": false
+  }
+ }
+}

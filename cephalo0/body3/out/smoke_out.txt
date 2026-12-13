@@ -1,0 +1,18 @@
+PASS  free: compiles  nbody 14, ngeom 253, nmesh 243, timestep 0.20 ms
+PASS  free: joints are the real constraints ['Ffree', 'hingeA', 'hingeB', 'hingeCX', 'hingeCY', 'slideLA', 'slideLB', 'slideX', 'slideY']  found {'Ffree': 'free', 'hingeA': 'hinge', 'hingeB': 'hinge', 'slideLA': 'slide', 'slideX': 'slide', 'slideY': 'slide', 'hingeCX': 'hinge', 'hingeCY': 'hinge', 'slideLB': 'slide'}
+PASS  free: degrees of freedom nv = 14  nv 14, nq 15, nu 6
+PASS  free: actuators ['motorA', 'motorB', 'servoX', 'servoY', 'pullA', 'pullB']  found ['motorA', 'motorB', 'servoX', 'servoY', 'pullA', 'pullB']
+PASS  free: no mocap bodies, no equality constraints (nothing is posed by script)  nmocap 0, neq 0
+PASS  free: total mass equals the CAD list (parts incl. the real rev 5 arm lumps + ballast)  MJCF 5164.1 g, list 5164.1 g
+PASS  free: centre of mass equals the CAD list within 0.5 mm  MJCF [ -0.62  -0.62 -30.29] mm, list [ -0.62  -0.62 -30.26] mm
+PASS  free: 0.5 s at rest is finite  max |qvel| 0
+PASS  fixed: compiles  nbody 14, ngeom 253, nmesh 243, timestep 0.20 ms
+PASS  fixed: joints are the real constraints ['hingeA', 'hingeB', 'hingeCX', 'hingeCY', 'slideLA', 'slideLB', 'slideX', 'slideY']  found {'hingeA': 'hinge', 'hingeB': 'hinge', 'slideLA': 'slide', 'slideX': 'slide', 'slideY': 'slide', 'hingeCX': 'hinge', 'hingeCY': 'hinge', 'slideLB': 'slide'}
+PASS  fixed: degrees of freedom nv = 8  nv 8, nq 8, nu 6
+PASS  fixed: actuators ['motorA', 'motorB', 'servoX', 'servoY', 'pullA', 'pullB']  found ['motorA', 'motorB', 'servoX', 'servoY', 'pullA', 'pullB']
+PASS  fixed: no mocap bodies, no equality constraints (nothing is posed by script)  nmocap 0, neq 0
+PASS  fixed: 0.5 s at rest is finite  max |qvel| 2.95e-06
+PASS  fixed: rotors held by the engaged locks at rest (|angle| < 0.01 deg)  A 0.0000 deg, B 0.0000 deg
+PASS  fixed: steering slides stay at zero with servos at zero (|x| < 0.2 mm)  X' 0.000 mm, Y' 0.000 mm
+
+smoke test: 16 PASS, 0 FAIL  (mujoco 4.1.0)

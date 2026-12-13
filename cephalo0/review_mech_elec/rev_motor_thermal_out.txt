@@ -1,0 +1,8 @@
+design copper 80 W cold (R_ph 42.5 mohm, body2) - constant, no temperature rise: winding at 164 s   94.4 C
+design 80 W at 25 C, with temperature feedback                                : winding at 164 s  107.3 C
+vendor R_LL 120 mohm, Kt 0.087: 89 W at 25 C                                  : winding at 164 s  118.7 C
+vendor R_LL 120 mohm, Kt 0.0788: 109 W at 25 C                                : winding at 164 s  144.3 C, 130 C reached at 144 s
+  vendor 89 W, R12 0.25 K/W: 119 C
+  vendor 89 W, R12 0.5 K/W: 132 C, 130 C at 161 s
+  vendor 89 W, R12 1.0 K/W: 156 C, 130 C at 129 s
+  vendor 89 W, R12 2.0 K/W: 188 C, 130 C at 106 s

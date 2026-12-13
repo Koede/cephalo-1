@@ -1,0 +1,46 @@
+{
+ "sim": "s1_powerup_soc100",
+ "question": "Does the precharge limit the inrush into 994 uF of bus bank, and do the ESC rails start cleanly? (pack SOC 1.0)",
+ "criteria": [
+  {
+   "text": "precharge peak current <= 2 A",
+   "ok": true
+  },
+  {
+   "text": "main switch closed within 150 ms",
+   "ok": true
+  },
+  {
+   "text": "peak current after close <= 15 A",
+   "ok": true
+  },
+  {
+   "text": "ESC 12 V rail <= 13.5 V",
+   "ok": true
+  },
+  {
+   "text": "ESC 3.3 V rail <= 3.6 V",
+   "ok": true
+  },
+  {
+   "text": "energy per precharge resistor <= 0.3 J",
+   "ok": true
+  }
+ ],
+ "results": {
+  "t_main_switch_closed_ms": 130.50000000000196,
+  "i_precharge_peak_A": 1.493259946410481,
+  "i_after_close_peak_A": 7.91021648005335,
+  "v12_max_V": 12.599523819411171,
+  "v3v3_max_V": 3.3829777257706883,
+  "v12_final_V": 11.988891188540439,
+  "v3v3_final_V": 3.3280252800006473,
+  "v_bus_final_V": 33.59921896179632,
+  "e_precharge_resistors_J": 0.8166588429139177,
+  "e_per_resistor_J": 0.2722196143046392,
+  "wall_s": 11.442901849746704,
+  "ngspice_attempt": "tmax 20 us (attempt 1)"
+ },
+ "passed": true,
+ "notes": ""
+}

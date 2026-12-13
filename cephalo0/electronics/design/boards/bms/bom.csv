@@ -1,0 +1,29 @@
+Reference,Qty,Value,Footprint,Symbol,Manufacturer,Candidate MPN,MPN tag,MPN verified,Spec the real part must meet,SPICE model
+"C1,C2,C3,C4,C5,C6,C7,C8,C9",9,100n,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+C10,1,1u 10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,,,no,ceramic capacitor (ideal in SPICE),element C
+"C20,C21",2,22u 50V X7R,Capacitor_SMD:C_1210_3225Metric,Device:C,,,,no,"MLCC 22 uF 50 V X7R 1210, 12 uF at 30 V bias",CAP_ESR
+D1,1,SMCJ36A,Diode_SMD:D_SMC,Device:D_Zener,Littelfuse / Vishay,SMCJ36A,[recall],no,"TVS 36 V stand-off, 1.5 kW SMC class, clamp about 58 V at 26 A",D_TVS36
+F1,1,100A,Fuse:Fuse_1812_4532Metric,Device:Fuse,,,,no,"fast fuse, 100 A, 58 V DC or more, SMD or strap, blows within 30 ms at 200 A (class value, [assumed])",FUSE
+J1,1,PACK+ / PACK-,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"power pads, 8 AWG silicone leads soldered, 100 A",none (connector or test point)
+J2,1,CELLS,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,Connector_Generic:Conn_01x09,,,,no,"balance connector, 9 pins, JST-XH class, pin 1 = cells minus",none (connector or test point)
+J3,1,HOST,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Connector_Generic:Conn_01x08,,,,no,"host link: I2C, alert output, host forced discharge-off input (logic high = off), FET temperature, 3.3 V reference, ground",none (connector or test point)
+J4,1,BUS OUT,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Connector_Generic:Conn_01x02,,,,no,"power pads, 8 AWG silicone leads soldered, 100 A",none (connector or test point)
+"Q1,Q2,Q3,Q4",4,DSG FET,Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm,Device:Q_NMOS_GDS,Infineon,BSC030N08NS5,[recall],no,"N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",NMOS_80V3M
+"Q5,Q6,Q7,Q8",4,CHG FET,Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm,Device:Q_NMOS_GDS,Infineon,BSC030N08NS5,[recall],no,"N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",NMOS_80V3M
+Q9,1,PRE FET,Package_DFN_QFN:DFN-8-1EP_6x5mm_P1.27mm_EP4x4mm,Device:Q_NMOS_GDS,Infineon,BSC030N08NS5,[recall],no,"N-MOSFET 80 V, Rds(on) <= 3 mohm at 10 V, Qg about 55 nC, 5x6 mm power package, avalanche rated",NMOS_80V3M
+"R1,R2,R3,R4,R5,R6,R7,R8",8,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,"cell tap filter, 100 ohm 1 %, also sets the balancing current",element R
+"R11,R12",2,4k7,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,resistor,element R
+R13,1,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,resistor,element R
+"R20,R21,R22,R23,R30,R31,R32,R33",8,10R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,gate resistor 10 ohm per FET,element R
+R40,1,47R 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"precharge resistor 47 ohm, 1 W, pulse rated 0.3 J",element R
+R41,1,47R 1W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"precharge resistor 47 ohm, 1 W, pulse rated 0.3 J (R40 and R41 in parallel = 23.5 ohm)",element R
+R42,1,10R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,gate resistor,element R
+"R9,R10",2,100R,Resistor_SMD:R_0603_1608Metric,Device:R,,,,no,current sense filter 100 ohm 1 %,element R
+RS1,1,1m 3W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR (RS1 and RS2 in parallel = 0.5 mohm)",element R
+RS2,1,1m 3W,Resistor_SMD:R_2512_6332Metric,Device:R,,,,no,"current shunt 1 mohm, 3 W, 1 %, 4 terminal, low TCR",element R
+RT1,1,10k NTC,Resistor_SMD:R_0603_1608Metric,Device:Thermistor_NTC,Murata,NCP18XH103F03RB,[recall],no,"NTC 10k 0603, B 3380, on the FET field",element R
+TP1,1,PACKP,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP2,1,CS,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP3,1,BATP,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+TP4,1,GND,TestPoint:TestPoint_Pad_D1.5mm,Connector:TestPoint,,,,no,test point,none (connector or test point)
+U1,1,cell monitor,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,Cephalo0:CELL_MON,Texas Instruments,BQ76952,[recall],no,"3 to 16 series cell monitor and protector, high-side NFET drivers with charge pump, pre-discharge driver, I2C, current sense +-200 mV",CELL_MON

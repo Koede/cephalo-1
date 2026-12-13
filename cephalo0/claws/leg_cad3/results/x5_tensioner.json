@@ -1,0 +1,146 @@
+{
+ "tags": "[calc]; spring wire 0.40 mm, D 3.2 mm, G 81 GPa, allowable 900 MPa [assumed catalogue-class]",
+ "spring_force_allow_N": 5.969997350913415,
+ "spring_min_working_length_mm": 8.726157941035606,
+ "Kw": 1.1840178571428572,
+ "stages": {
+  "stage1": {
+   "chain_length_mm": 241.29999999999998,
+   "chord_mm": 92.0,
+   "slack_new_mm": 0.44999999999999996,
+   "slack_worn_mm": 0.9325999999999999,
+   "pad_deflection_mm": {
+    "free_new": 3.2191079898008814,
+    "free_worn": 4.637257694208961,
+    "loaded_new": 4.555285391718078,
+    "loaded_worn": 6.566356348082225
+   },
+   "pad_extension_beyond_retracted_stop_max_mm": 6.566356348082225,
+   "old_leg_cad2_values": {
+    "stage1_new_worn": [
+     3.22,
+     4.64
+    ],
+    "stage2_new_worn": [
+     2.47,
+     3.25
+    ]
+   },
+   "plunger_stroke_to_build_mm": 7.066356348082225,
+   "spring_working_lengths_mm": {
+    "free_new": 15.164373920637368,
+    "free_worn": 18.000673329453527,
+    "loaded_new": 13.281443332753684,
+    "loaded_worn": 15.29251428911783
+   },
+   "spring": {
+    "active_coils": 19,
+    "rate_N_per_mm": 0.41632401315789475,
+    "free_length_mm": 21.926157941035562,
+    "solid_height_mm": 8.200000000000001,
+    "slack_strand_tension_N": {
+     "free_new": 20.162569742380633,
+     "free_worn": 8.146798946322242,
+     "loaded_new": 18.260533205890763,
+     "loaded_worn": 9.771635266392732
+    },
+    "F_both_retracted_N": 5.495476973684193,
+    "shear_stress_both_retracted_MPa": 828.4642329965259,
+    "shear_allowable_MPa": 900.0,
+    "ok_stress": true,
+    "T_min_requirement_N": 8.0,
+    "note": "slack-strand tension T = F x hypot(C/2, d) / (2 d); both-retracted is the highest-force state (chain too tight at assembly); it is the stress case, not the working state"
+   },
+   "stretch_limit": {
+    "pad_stroke_mm": 7.066356348082225,
+    "slack_at_stroke_limit_mm": 1.0791790259901575,
+    "stretch_pct": 0.26074555573566416
+   }
+  },
+  "stage2": {
+   "chain_length_mm": 165.1,
+   "chord_mm": 53.9,
+   "slack_new_mm": 0.44999999999999996,
+   "slack_worn_mm": 0.7802,
+   "pad_deflection_mm": {
+    "free_new": 2.4650367644317175,
+    "free_worn": 3.248267153806751,
+    "loaded_new": 3.4897170372395556,
+    "loaded_worn": 4.60201781939183
+   },
+   "pad_extension_beyond_retracted_stop_max_mm": 4.60201781939183,
+   "old_leg_cad2_values": {
+    "stage1_new_worn": [
+     3.22,
+     4.64
+    ],
+    "stage2_new_worn": [
+     2.47,
+     3.25
+    ]
+   },
+   "plunger_stroke_to_build_mm": 5.10201781939183,
+   "spring_working_lengths_mm": {
+    "free_new": 13.65623146989904,
+    "free_worn": 15.222692248649107,
+    "loaded_new": 12.215874978275162,
+    "loaded_worn": 13.328175760427435
+   },
+   "spring": {
+    "active_coils": 19,
+    "rate_N_per_mm": 0.41632401315789475,
+    "free_length_mm": 19.826157941035568,
+    "solid_height_mm": 8.200000000000001,
+    "slack_strand_tension_N": {
+     "free_new": 14.10022253418255,
+     "free_worn": 8.008022447609623,
+     "loaded_new": 12.336205901252628,
+     "loaded_worn": 8.035849314897758
+    },
+    "F_both_retracted_N": 4.621196546052616,
+    "shear_stress_both_retracted_MPa": 696.6631050198057,
+    "shear_allowable_MPa": 900.0,
+    "ok_stress": true,
+    "T_min_requirement_N": 8.0,
+    "note": "slack-strand tension T = F x hypot(C/2, d) / (2 d); both-retracted is the highest-force state (chain too tight at assembly); it is the stress case, not the working state"
+   },
+   "stretch_limit": {
+    "pad_stroke_mm": 5.10201781939183,
+    "slack_at_stroke_limit_mm": 0.9573818489140749,
+    "stretch_pct": 0.307317897585751
+   }
+  }
+ },
+ "orientation_slop_deg": {
+  "stage1": {
+   "new": 2.777429865971385,
+   "worn": 5.756069095566475
+  },
+  "stage2": {
+   "new": 2.777429865971385,
+   "worn": 4.815446180957499
+  },
+  "both_stages_new": 5.55485973194277,
+  "both_stages_worn": 10.571515276523975
+ },
+ "slop_at_foot_mm": {
+  "new": 13.427656965525857,
+  "worn": 25.55432316728077,
+  "arm_mm": 138.5,
+  "note": "foot arm = pin to claw pole 138.5 mm [calc]"
+ },
+ "take_up_clamp": {
+  "M2_head_on_PETG": {
+   "bearing_area_mm2": 7.539822368615502,
+   "clamp_force_per_screw_N": 143.25662500369452,
+   "friction_capacity_4_screws_mu0p3_N": 171.90795000443342,
+   "safety_vs_131N_chain_pull": 1.3122744275147589
+  },
+  "M2_with_5mm_washers": {
+   "bearing_area_mm2": 15.833626974092557,
+   "clamp_force_per_screw_N": 300.0,
+   "friction_capacity_4_screws_mu0p3_N": 360.0,
+   "safety_vs_131N_chain_pull": 2.7480916030534353
+  }
+ }
+}

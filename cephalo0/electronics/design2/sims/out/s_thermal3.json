@@ -1,0 +1,259 @@
+{
+ "sim": "s_thermal3",
+ "question": "How hot do the ESC box, the winding, the rotor board and the BMS get with the body3 housing and heat path?",
+ "criteria": [
+  {
+   "text": "reproduction: design2 box with its own constants gives 63.2 C at max thrust held 184 s (stage 6 value)",
+   "ok": true
+  },
+  {
+   "text": "reproduction: body3 one-node value 53.9 C for the v3 housing",
+   "ok": true
+  },
+  {
+   "text": "reproduction: body3 two-node value 43.8 C for the v3 housing",
+   "ok": true
+  },
+  {
+   "text": "max thrust held 184 s, v3 housing, one node: housing at most 60 C (the stage 6 criterion, kept)",
+   "ok": true
+  },
+  {
+   "text": "max thrust held 184 s, v3 housing, two nodes: housing at most 60 C",
+   "ok": true
+  },
+  {
+   "text": "[new in v3, stricter air rise] max thrust held 184 s, one node, robot loss scaled to max thrust: housing at most 60 C",
+   "ok": true
+  },
+  {
+   "text": "[new in v3, bound] max thrust held 184 s with NO heat path (adiabatic box): housing at most 75 C PETG class [recall]",
+   "ok": true
+  },
+  {
+   "text": "hover for the body3 length (164 s), v3 housing: housing at most 60 C",
+   "ok": true
+  },
+  {
+   "text": "max thrust held 184 s: FET junction at most 125 C",
+   "ok": true
+  },
+  {
+   "text": "hover held for ever (not a flight case): housing at most 60 C (stage 6 fail, kept)",
+   "ok": false
+  },
+  {
+   "text": "reproduction: winding at the end of hover 101.5 C with R12 0.25 K/W (body3 thermal_v2)",
+   "ok": true
+  },
+  {
+   "text": "winding at the end of hover below the 130 C NTC abort at R12 0.25 K/W [assumed]",
+   "ok": true
+  },
+  {
+   "text": "[new in v3, margin] R12 that would reach 130 C at the end of hover is at least 4 x the assumed 0.25 K/W (1.0 K/W)",
+   "ok": true
+  },
+  {
+   "text": "[new in v3] max thrust held for the whole usable pack energy (about 145 s): winding below 130 C at R12 0.25 K/W [assumed]",
+   "ok": true
+  },
+  {
+   "text": "rotor board: 10 s at the 8.5 A budget then hover: board at most 85 C at the end of hover [assumed constants]",
+   "ok": true
+  },
+  {
+   "text": "rotor board: burst of 30 s at the budget adds at most 20 K adiabatic [assumed mass]",
+   "ok": true
+  },
+  {
+   "text": "BMS box at the end of hover at most 85 C [assumed constants]",
+   "ok": true
+  },
+  {
+   "text": "BMS FET junction at the end of hover at most 125 C (FET to box 40 K/W [assumed])",
+   "ok": true
+  }
+ ],
+ "results": {
+  "A_reproduction_design2_max_thrust_C": 63.20312981086765,
+  "A_reproduction_stage6_value_C": 63.203,
+  "A_robot_loss_W_body3_hover": 207.2326330819762,
+  "A_d_air_body3_hover_K": 6.961698038929851,
+  "A_v3_one_node_C_body3_method": 53.92061169705845,
+  "A_v3_two_node_C_body3_method": 43.76135118340988,
+  "A_body3_values_C": {
+   "one": 53.92061169705845,
+   "two": 43.76135118340988
+  },
+  "A_two_node_parts": {
+   "C_deck": 117.90439640423318,
+   "R_pad": 0.5903914556656079,
+   "R_deck_air": 4.302415200364818
+  },
+  "A_R_v3_K_per_W": 5.775950352254695,
+  "A_R_ext3_K_per_W": 20.776336025089122,
+  "A_C_v3_J_per_K": 67.17800000000001,
+  "A_tau_v3_s": 388.0167927637659,
+  "A_conservative_robot_loss_max_thrust_W": 265.10951749103845,
+  "A_conservative_d_air_K": 9.987318722427775,
+  "A_one_node_conservative_air_C": 56.088471188392006,
+  "A_two_node_conservative_air_C": 45.92921067474344,
+  "A_no_heat_path_bound_C": 61.479276459856365,
+  "A_no_heat_path_bound_body3_air_C": 59.311416968522806,
+  "A_P_total_W": {
+   "hover (body3 Iq 35.9 A pk, 28.6 V)": 7.876161917067625,
+   "max thrust held (41.5 A pk, 25.9 V)": 9.68268083180075,
+   "task case 22 A pk, 27 V": 4.179563574643906
+  },
+  "A_hover_one_node_at_body3_hover_len_C": 47.63521647329152,
+  "A_hover_steady_held_for_ever_C": 77.45401823823161,
+  "A_FET_junction_max_thrust_C": 86.39852430764482,
+  "A_holdup_path_loss_W": 0.0402085048010974,
+  "A_holdup_path_drop_V_at_logic_current": 0.6785185185185185,
+  "A_sensitivity_plate_path": [
+   {
+    "R_plate_K_per_W": 4.0,
+    "R_box_K_per_W": 3.3542225136195274,
+    "T_max_thrust_184s_C": 53.09915855516013
+   },
+   {
+    "R_plate_K_per_W": 8.0,
+    "R_box_K_per_W": 5.775950352254695,
+    "T_max_thrust_184s_C": 56.088471188392006
+   },
+   {
+    "R_plate_K_per_W": 16.0,
+    "R_box_K_per_W": 9.039002041275818,
+    "T_max_thrust_184s_C": 57.84554092220303
+   },
+   {
+    "R_plate_K_per_W": "open",
+    "R_box_K_per_W": 20.776335593432993,
+    "T_max_thrust_184s_C": 59.80904144732513
+   }
+  ],
+  "A_hover_two_node_C": 40.18075143562437,
+  "B_winding_end_of_hover_C": 101.59958492728235,
+  "B_winding_rise_K": 76.59958492728235,
+  "B_body3_value_C": 101.46623344264259,
+  "B_R12_sensitivity": [
+   {
+    "R12_K_per_W": 0.25,
+    "T_end_hover_C": 101.59958492728235,
+    "time_to_130C_s": 241.4
+   },
+   {
+    "R12_K_per_W": 0.5,
+    "T_end_hover_C": 109.72063507379234,
+    "time_to_130C_s": 216.60000000000002
+   },
+   {
+    "R12_K_per_W": 1.0,
+    "T_end_hover_C": 124.07789079417527,
+    "time_to_130C_s": 177.5
+   },
+   {
+    "R12_K_per_W": 1.5,
+    "T_end_hover_C": 135.21398172871812,
+    "time_to_130C_s": 153.20000000000002
+   },
+   {
+    "R12_K_per_W": 2.0,
+    "T_end_hover_C": 143.60476944328232,
+    "time_to_130C_s": 139.4
+   },
+   {
+    "R12_K_per_W": 4.0,
+    "T_end_hover_C": 162.2679408119388,
+    "time_to_130C_s": 119.2
+   }
+  ],
+  "B_R12_for_130C_at_end_of_hover_K_per_W": 1.248295374827535,
+  "B_max_thrust_held_184s_winding_C_at_R12_0p25": 135.6920970154107,
+  "B_max_thrust_copper_W": 109.8547587455192,
+  "B_max_thrust_time_to_130C_s_at_R12_0p25": 172.3,
+  "B_winding_end_of_hover_C_at_ambient_40C": 116.59958492728235,
+  "B_winding_end_of_hover_C_R12_1_ambient_40": 139.0778907941753,
+  "B_max_thrust_pack_limited_duration_s": 144.9155168274356,
+  "B_max_thrust_pack_limited_winding_C_at_R12_0p25": 116.04234927070982,
+  "B_info_R12_2_end_of_hover_C": 143.60476944328232,
+  "B_info_R12_2_time_to_130C_s": 139.4,
+  "B_info_note": "reported, not judged: R12 2 K/W (a dry fit) would trip the 130 C NTC abort at about 139 s, before the 164 s hover ends; max thrust held the full 184 s (which the pack cannot supply) would trip it at 172 s",
+  "C_rotor_losses": {
+   "budget 8.5 A at 24 V": {
+    "i12_A": 8.5,
+    "i_in_A": 4.569892473118279,
+    "buck_W": 7.677419354838703,
+    "hotswap_W": 0.6474014336917561,
+    "shunt_W": 0.21675,
+    "efuse_W": 1.08375,
+    "mcu_3v3_W": 0.4,
+    "total_W": 10.02532078853046
+   },
+   "plant peak A 7.0 A at 24 V": {
+    "i12_A": 7.0,
+    "i_in_A": 3.7634408602150535,
+    "buck_W": 6.322580645161285,
+    "hotswap_W": 0.43906810035842286,
+    "shunt_W": 0.147,
+    "efuse_W": 0.735,
+    "mcu_3v3_W": 0.4,
+    "total_W": 8.043648745519707
+   },
+   "hover holding 1.5 A at 28 V [assumed]": {
+    "i12_A": 1.5,
+    "i_in_A": 0.6912442396313364,
+    "buck_W": 1.3548387096774182,
+    "hotswap_W": 0.014812376563528637,
+    "shunt_W": 0.00675,
+    "efuse_W": 0.03375,
+    "mcu_3v3_W": 0.4,
+    "total_W": 1.8101510862409467
+   }
+  },
+  "C_assumed": {
+   "mass_g": 20.0,
+   "C_J_per_K": 18.0,
+   "R_to_air_K_per_W": 15.0
+  },
+  "C_burst_at_budget": {
+   "1.0": {
+    "adiabatic_dT_K": 0.55696226602947
+   },
+   "5.0": {
+    "adiabatic_dT_K": 2.78481133014735
+   },
+   "10.0": {
+    "adiabatic_dT_K": 5.5696226602947
+   },
+   "30.0": {
+    "adiabatic_dT_K": 16.7088679808841
+   },
+   "60.0": {
+    "adiabatic_dT_K": 33.4177359617682
+   }
+  },
+  "C_hover_board_C_end": 44.31697881287904,
+  "C_hover_board_C_end_after_10s_burst": 46.8481288171953,
+  "C_buck_note": "efficiency 0.93 at 12 V out is [assumed] and pessimistic for a sync buck (about 0.95 [recall class]); the real loss may be 30 percent lower",
+  "D_bms_path_mohm": 2.7500000000000004,
+  "D_bms_loss_W": {
+   "hover start 46 A": 5.819000000000001,
+   "hover end 51.6 A": 7.32204,
+   "max thrust 61.2 A": 10.299960000000002
+  },
+  "D_bms_box_assumed": {
+   "A_cm2": 51.919999999999995,
+   "R_K_per_W": 40.12583461736004,
+   "C_J_per_K": 40.0
+  },
+  "D_bms_box_C_end_hover": 60.48274579029663,
+  "D_bms_box_C_end_max_thrust_184s": 79.70628588927045,
+  "D_bms_fet_each_W_hover_end": 0.748845,
+  "D_bms_fet_junction_C_hover_end": 90.43654579029663,
+  "D_bms_fet_hot_note": "Rds(on) 3 mohm max per FET (circuit spec), x1.5 hot [assumed], 4 in parallel per position, 2 positions in series, 0.5 mohm shunt"
+ },
+ "passed": false,
+ "notes": "Lumped models, constants [assumed]. The ESC housing line passes at 60 C because the body3 housing is bigger; the held-for-ever hover line is a stage 6 fail that stays. R12 (stator to mast) decides the winding: bench-test it."
+}

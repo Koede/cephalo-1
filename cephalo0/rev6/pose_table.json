@@ -1,0 +1,1562 @@
+{
+ "note": "Rev 6.1 pose table.  Angles in deg, joint sign of the MJCF (swings negative).  Counts: 4096 per turn, from the stowed home.  See the script header for the rules.",
+ "counts_per_turn": 4096,
+ "deg_per_count": 0.08789,
+ "spool_radius_mm": 10.0,
+ "mm_per_winch_count": 0.01534,
+ "seam_ref": [
+  63.847,
+  86.574
+ ],
+ "design_play_mm": 0.02,
+ "stop_compliance": {
+  "model": "MuJoCo joint-range limit, solref 0.002 s damping ratio 1, solimp 0.99 0.995 0.0005 rad [sim, phys6/arm_gen.py]",
+  "plant_limit_beyond_cad_deg": {
+   "swing_hinges": 0.1,
+   "knuckle_curl": 0.5
+  },
+  "B_swing_hinge_stop": {
+   "penetration_deg": 0.0091,
+   "limit_force_Nm": 0.343,
+   "stiffness_Nm_per_deg": 37.8,
+   "source": "S3 payout run: stop force over penetration [sim]"
+  },
+  "reading": "A real stop (steel pad on a boss) is stiffer; the plant angle at a stop is the CAD stop - 0.1 deg (swing hinges) or -0.5 deg (knuckle curl) minus the penetration above [sim]."
+ },
+ "source_runs": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S6": true
+ },
+ "arms": {
+  "0": {
+   "group": "A",
+   "joints": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "poses": {
+    "stowed": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": -0.009,
+       "loaded_minus_cad_deg": -0.009,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.003,
+       "loaded_minus_cad_deg": 0.003,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.012,
+       "loaded_minus_cad_deg": 0.012,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.015,
+       "loaded_minus_cad_deg": 0.015,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.014,
+       "loaded_minus_cad_deg": 0.014,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.012,
+       "loaded_minus_cad_deg": 0.012,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.007,
+       "loaded_minus_cad_deg": 0.007,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.003,
+       "loaded_minus_cad_deg": 0.003,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_counts": 0,
+      "winch_counts": 0,
+      "note": "home; the stowed pose is the zero of both servos"
+     }
+    },
+    "propeller": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -63.233,
+       "mj_limit_deg": -63.333,
+       "loaded_deg": -63.358,
+       "loaded_minus_cad_deg": -0.125,
+       "loaded_source": "S3 A swing by the crank to the table goal, rotor at rest",
+       "lock_window_deg": [
+        -64.358,
+        -62.358
+       ]
+      },
+      "3": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.516,
+       "loaded_minus_cad_deg": -0.516,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.016,
+        -11.016
+       ]
+      },
+      "4": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.527,
+       "loaded_minus_cad_deg": -0.527,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.027,
+        -11.027
+       ]
+      },
+      "5": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.53,
+       "loaded_minus_cad_deg": -0.53,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.03,
+        -11.03
+       ]
+      },
+      "6": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.528,
+       "loaded_minus_cad_deg": -0.528,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.028,
+        -11.028
+       ]
+      },
+      "7": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -7.825,
+       "loaded_minus_cad_deg": 4.175,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.825,
+        -2.825
+       ]
+      },
+      "8": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -5.468,
+       "loaded_minus_cad_deg": 6.532,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.968,
+        2.032
+       ]
+      },
+      "9": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -2.012,
+       "loaded_minus_cad_deg": 9.988,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -13.012,
+        8.988
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -78.053,
+      "crank_counts": -888,
+      "winch_mm": 25.9,
+      "winch_counts": 1702,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 1.0806,
+     "lock_window_crank_counts": 24.6
+    },
+    "leg_end": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -134.515,
+       "mj_limit_deg": -134.615,
+       "loaded_deg": -134.208,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -135.708,
+        -132.708
+       ],
+       "loaded_minus_cad_deg": 0.307
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -175.761,
+      "crank_counts": -2000,
+      "winch_mm": 36.39,
+      "winch_counts": 2385,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 9.6287,
+     "lock_window_crank_counts": 328.7
+    },
+    "stance": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -134.515,
+       "mj_limit_deg": -134.615,
+       "loaded_deg": -134.208,
+       "loaded_minus_cad_deg": 0.307,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 17.3 N",
+       "lock_window_deg": [
+        -135.708,
+        -132.708
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -175.761,
+      "crank_counts": -2000,
+      "winch_mm": 36.39,
+      "winch_counts": 2385,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 9.6287,
+     "lock_window_crank_counts": 328.7
+    }
+   }
+  },
+  "1": {
+   "group": "B",
+   "joints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "poses": {
+    "stowed": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.001,
+       "loaded_minus_cad_deg": 0.001,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.002,
+       "loaded_minus_cad_deg": 0.002,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.008,
+       "loaded_minus_cad_deg": 0.008,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.013,
+       "loaded_minus_cad_deg": 0.013,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.01,
+       "loaded_minus_cad_deg": 0.01,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.007,
+       "loaded_minus_cad_deg": 0.007,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.002,
+       "loaded_minus_cad_deg": 0.002,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_counts": 0,
+      "winch_counts": 0,
+      "note": "home; the stowed pose is the zero of both servos"
+     }
+    },
+    "propeller": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": -0.249,
+       "loaded_minus_cad_deg": -0.249,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -1.749,
+        1.251
+       ]
+      },
+      "1": {
+       "cad_stop_deg": -87.453,
+       "mj_limit_deg": -87.553,
+       "loaded_deg": -87.562,
+       "loaded_minus_cad_deg": -0.109,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -88.562,
+        -86.562
+       ]
+      },
+      "2": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.516,
+       "loaded_minus_cad_deg": -0.516,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.016,
+        -11.016
+       ]
+      },
+      "3": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.521,
+       "loaded_minus_cad_deg": -0.521,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.021,
+        -11.021
+       ]
+      },
+      "4": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.519,
+       "loaded_minus_cad_deg": -0.519,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.019,
+        -11.019
+       ]
+      },
+      "5": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -4.014,
+       "loaded_minus_cad_deg": 7.986,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -13.014,
+        4.986
+       ]
+      },
+      "6": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -1.45,
+       "loaded_minus_cad_deg": 10.55,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.95,
+        10.05
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": 0.0,
+      "crank_counts": 0,
+      "winch_mm": 23.23,
+      "winch_counts": 1528,
+      "note": "B: the swing hinge is cord driven; the body hinge is held at 0 by L0, L0n and the detent"
+     }
+    },
+    "leg_end": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": -156.0,
+       "mj_limit_deg": -156.1,
+       "loaded_deg": -155.074,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -157.074,
+        -153.074
+       ],
+       "loaded_minus_cad_deg": 0.926
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.031,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -0.969,
+        1.031
+       ],
+       "loaded_minus_cad_deg": 0.031
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.11,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -0.89,
+        1.11
+       ],
+       "loaded_minus_cad_deg": 0.11
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -180.561,
+      "crank_counts": -2054,
+      "winch_mm": 10.62,
+      "winch_counts": 705,
+      "note": "B: the body-hinge crank swings the leg; the winch pays out the body-hinge cord"
+     },
+     "crank_deg_per_hinge_deg": 5.5454,
+     "lock_window_crank_counts": 252.4
+    },
+    "stance": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": -156.0,
+       "mj_limit_deg": -156.1,
+       "loaded_deg": -155.074,
+       "loaded_minus_cad_deg": 0.926,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -157.074,
+        -153.074
+       ]
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.031,
+       "loaded_minus_cad_deg": 0.031,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -0.969,
+        1.031
+       ]
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.11,
+       "loaded_minus_cad_deg": 0.11,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -0.89,
+        1.11
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -180.561,
+      "crank_counts": -2054,
+      "winch_mm": 10.62,
+      "winch_counts": 705,
+      "note": "B: the body-hinge crank swings the leg; the winch pays out the body-hinge cord"
+     },
+     "crank_deg_per_hinge_deg": 5.5454,
+     "lock_window_crank_counts": 252.4
+    }
+   }
+  },
+  "2": {
+   "group": "A",
+   "joints": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "poses": {
+    "stowed": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": -0.013,
+       "loaded_minus_cad_deg": -0.013,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.002,
+       "loaded_minus_cad_deg": 0.002,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.012,
+       "loaded_minus_cad_deg": 0.012,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.014,
+       "loaded_minus_cad_deg": 0.014,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.014,
+       "loaded_minus_cad_deg": 0.014,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.012,
+       "loaded_minus_cad_deg": 0.012,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.007,
+       "loaded_minus_cad_deg": 0.007,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.003,
+       "loaded_minus_cad_deg": 0.003,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_counts": 0,
+      "winch_counts": 0,
+      "note": "home; the stowed pose is the zero of both servos"
+     }
+    },
+    "propeller": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -63.233,
+       "mj_limit_deg": -63.333,
+       "loaded_deg": -63.354,
+       "loaded_minus_cad_deg": -0.121,
+       "loaded_source": "S3 A swing by the crank to the table goal, rotor at rest",
+       "lock_window_deg": [
+        -64.354,
+        -62.354
+       ]
+      },
+      "3": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.516,
+       "loaded_minus_cad_deg": -0.516,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.016,
+        -11.016
+       ]
+      },
+      "4": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.527,
+       "loaded_minus_cad_deg": -0.527,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.027,
+        -11.027
+       ]
+      },
+      "5": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.53,
+       "loaded_minus_cad_deg": -0.53,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.03,
+        -11.03
+       ]
+      },
+      "6": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.528,
+       "loaded_minus_cad_deg": -0.528,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.028,
+        -11.028
+       ]
+      },
+      "7": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -7.825,
+       "loaded_minus_cad_deg": 4.175,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.825,
+        -2.825
+       ]
+      },
+      "8": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -5.468,
+       "loaded_minus_cad_deg": 6.532,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.968,
+        2.032
+       ]
+      },
+      "9": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -2.012,
+       "loaded_minus_cad_deg": 9.988,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -13.012,
+        8.988
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -78.053,
+      "crank_counts": -888,
+      "winch_mm": 25.9,
+      "winch_counts": 1702,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 1.0806,
+     "lock_window_crank_counts": 24.6
+    },
+    "leg_end": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -134.515,
+       "mj_limit_deg": -134.615,
+       "loaded_deg": -134.207,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -135.707,
+        -132.707
+       ],
+       "loaded_minus_cad_deg": 0.308
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -175.761,
+      "crank_counts": -2000,
+      "winch_mm": 36.39,
+      "winch_counts": 2385,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 9.6287,
+     "lock_window_crank_counts": 328.7
+    },
+    "stance": {
+     "joints": {
+      "2": {
+       "cad_stop_deg": -134.515,
+       "mj_limit_deg": -134.615,
+       "loaded_deg": -134.207,
+       "loaded_minus_cad_deg": 0.308,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 17.5 N",
+       "lock_window_deg": [
+        -135.707,
+        -132.707
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "7": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "8": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "9": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -175.761,
+      "crank_counts": -2000,
+      "winch_mm": 36.39,
+      "winch_counts": 2385,
+      "note": "A: the crank drives the exit hinge in both modes; the winch curls the knuckles (propeller) or stays on the exit hinge cord (leg). 0.2 mm slack included"
+     },
+     "crank_deg_per_hinge_deg": 9.6287,
+     "lock_window_crank_counts": 328.7
+    }
+   }
+  },
+  "3": {
+   "group": "B",
+   "joints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "poses": {
+    "stowed": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.0,
+       "loaded_minus_cad_deg": 0.0,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.002,
+       "loaded_minus_cad_deg": 0.002,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.008,
+       "loaded_minus_cad_deg": 0.008,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.012,
+       "loaded_minus_cad_deg": 0.012,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.01,
+       "loaded_minus_cad_deg": 0.01,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.006,
+       "loaded_minus_cad_deg": 0.006,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.003,
+       "loaded_minus_cad_deg": 0.003,
+       "loaded_source": "S6 stowed after return (all joints within 0.015 deg)",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_counts": 0,
+      "winch_counts": 0,
+      "note": "home; the stowed pose is the zero of both servos"
+     }
+    },
+    "propeller": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": -0.249,
+       "loaded_minus_cad_deg": -0.249,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -1.749,
+        1.251
+       ]
+      },
+      "1": {
+       "cad_stop_deg": -87.453,
+       "mj_limit_deg": -87.553,
+       "loaded_deg": -87.562,
+       "loaded_minus_cad_deg": -0.109,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -88.562,
+        -86.562
+       ]
+      },
+      "2": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.516,
+       "loaded_minus_cad_deg": -0.516,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.016,
+        -11.016
+       ]
+      },
+      "3": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.521,
+       "loaded_minus_cad_deg": -0.521,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.021,
+        -11.021
+       ]
+      },
+      "4": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -12.519,
+       "loaded_minus_cad_deg": -0.519,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -14.019,
+        -11.019
+       ]
+      },
+      "5": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -4.014,
+       "loaded_minus_cad_deg": 7.986,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -13.014,
+        4.986
+       ]
+      },
+      "6": {
+       "cad_stop_deg": -12.0,
+       "mj_limit_deg": -12.5,
+       "loaded_deg": -1.45,
+       "loaded_minus_cad_deg": 10.55,
+       "loaded_source": "S3 cord payout to the stops, rotor at rest",
+       "lock_window_deg": [
+        -12.95,
+        10.05
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": 0.0,
+      "crank_counts": 0,
+      "winch_mm": 23.23,
+      "winch_counts": 1528,
+      "note": "B: the swing hinge is cord driven; the body hinge is held at 0 by L0, L0n and the detent"
+     }
+    },
+    "leg_end": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": -156.0,
+       "mj_limit_deg": -156.1,
+       "loaded_deg": -155.057,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -157.057,
+        -153.057
+       ],
+       "loaded_minus_cad_deg": 0.943
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.034,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -0.966,
+        1.034
+       ],
+       "loaded_minus_cad_deg": 0.034
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.119,
+       "loaded_source": "S2 stand-up end (the foot load is on: no run without ground contact)",
+       "lock_window_deg": [
+        -0.881,
+        1.119
+       ],
+       "loaded_minus_cad_deg": 0.119
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "the leg end is read at stance (S2): no ground-free run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -180.561,
+      "crank_counts": -2054,
+      "winch_mm": 10.62,
+      "winch_counts": 705,
+      "note": "B: the body-hinge crank swings the leg; the winch pays out the body-hinge cord"
+     },
+     "crank_deg_per_hinge_deg": 5.5454,
+     "lock_window_crank_counts": 252.4
+    },
+    "stance": {
+     "joints": {
+      "0": {
+       "cad_stop_deg": -156.0,
+       "mj_limit_deg": -156.1,
+       "loaded_deg": -155.057,
+       "loaded_minus_cad_deg": 0.943,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -157.057,
+        -153.057
+       ]
+      },
+      "1": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.034,
+       "loaded_minus_cad_deg": 0.034,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -0.966,
+        1.034
+       ]
+      },
+      "2": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": 0.119,
+       "loaded_minus_cad_deg": 0.119,
+       "loaded_source": "S2 stand-up end, play 0.02 mm, foot load 8.4 N",
+       "lock_window_deg": [
+        -0.881,
+        1.119
+       ]
+      },
+      "3": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "4": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "5": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      },
+      "6": {
+       "cad_stop_deg": 0.0,
+       "mj_limit_deg": 0.0,
+       "loaded_deg": null,
+       "loaded_source": "not covered by a rev 6.1 run",
+       "lock_window_deg": [
+        -1.0,
+        1.0
+       ]
+      }
+     },
+     "servo_goal": {
+      "crank_deg": -180.561,
+      "crank_counts": -2054,
+      "winch_mm": 10.62,
+      "winch_counts": 705,
+      "note": "B: the body-hinge crank swings the leg; the winch pays out the body-hinge cord"
+     },
+     "crank_deg_per_hinge_deg": 5.5454,
+     "lock_window_crank_counts": 252.4
+    }
+   }
+  }
+ },
+ "why_cad_and_loaded_differ": {
+  "A_exit_leg": "Toggle, not a stop: the crank sits at its end dead centre (crank -24.931 deg) and the exit hinge follows the linkage; the load takes up the lost motion of the coupler and its elasticity.  Offset = play / 2 / (dL/dtheta = 0.1140 mm/deg) plus the stretch of the chain (coupler/coupler_analysis_out.txt).",
+  "B_body_leg": "The B body hinge is driven through its crank-rocker with the same lost motion in the lever pin; the foot load on the leg and the cord take the rest.  The plant shows the angle at the end of the stand-up with 8 to 17 N on the feet.",
+  "prop": "Propeller stop: the plant limit is 0.1 deg beyond the CAD stop and the soft limit penetrates under the cord or crank force (stop_compliance); the rotor is at rest in S3 so no centrifugal load is on the stop.",
+  "stowed": "Stowed: end faces and the ball-plunger detent hold the pose; the plant settles within the detent seat (0.3 deg half width)."
+ }
+}

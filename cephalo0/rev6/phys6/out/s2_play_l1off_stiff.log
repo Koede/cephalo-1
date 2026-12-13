@@ -1,0 +1,25 @@
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P1 belly height >= 50 mm  50.4 mm (max 50.4)
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P2 crank torque < 3.9 N m, winch force < 235 N  crank 3.75 N m, winch 25 N
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P3 tilt < 8 deg  6.0 deg
+FAIL  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P4 foot slip < 30 mm (as written before the run)  84.4 mm
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)  84.4 mm
+FAIL  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)  feet [24.1, 1.6, 24.2, 1.7] N
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P5 unpowered sag < 2 mm in 3 s  -0.16 mm
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P6 coupler pin < 2.1 kN  700 N
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s  max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s
+PASS  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P8 sequence under 40 s  17.4 s
+FAIL  [S2_sync_mu0.6_play0.02s] [play 0.02s mm] P10 every foot between 5 and 20 N  feet [24.1, 1.6, 24.2, 1.7] N
+  play 0.02s mm: belly 50.4 mm, feet [24.1, 1.6, 24.2, 1.7] N, crank 3.75 N m, coupler 700 N, tilt 6.0, sag -0.16 mm, total 17.4 s
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P1 belly height >= 50 mm  50.1 mm (max 50.1)
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P2 crank torque < 3.9 N m, winch force < 235 N  crank 3.70 N m, winch 25 N
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P3 tilt < 8 deg  6.0 deg
+FAIL  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P4 foot slip < 30 mm (as written before the run)  78.3 mm
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)  78.3 mm
+FAIL  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)  feet [24.1, 1.5, 24.3, 1.7] N
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P5 unpowered sag < 2 mm in 3 s  -0.16 mm
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P6 coupler pin < 2.1 kN  692 N
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s  max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s
+PASS  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P8 sequence under 40 s  17.4 s
+FAIL  [S2_sync_mu0.6_play0.05s] [play 0.05s mm] P10 every foot between 5 and 20 N  feet [24.1, 1.5, 24.3, 1.7] N
+  play 0.05s mm: belly 50.1 mm, feet [24.1, 1.5, 24.3, 1.7] N, crank 3.70 N m, coupler 692 N, tilt 6.0, sag -0.16 mm, total 17.4 s
+done

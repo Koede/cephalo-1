@@ -1,0 +1,9 @@
+== landing
+PASS  [landing_bare] L1 landing on mu 0.6: touch-down speed below 0.5 m/s, tilt below 10 deg, blade strike below 20 N, slide below 0.3 m  touch-down 0.16238999865264728 m/s, tilt 0.056851499914287645, blade force peak 0.0 N, slide 0.024898999145461682, end tilt 1.2 deg
+   landing: 30 s wall
+== slick
+PASS  [landing_bare_slick] L2 landing on a slick floor (mu 0.05): reported  touch-down 0.16232061393169883 m/s, tilt 0.056851499914287645, slide 0.0373555836974656 m, end tilt 2.1 deg, blade force 0.0 N
+   slick: 29 s wall
+== land_bowl_slick
+FAIL  [landing_bowl_slick] L2 landing on a slick floor (mu 0.05): reported  touch-down None m/s, tilt None, slide None m, end tilt 1.3 deg, blade force 29.8 N
+   land_bowl_slick: 196 s wall

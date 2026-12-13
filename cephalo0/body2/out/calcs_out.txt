@@ -1,0 +1,121 @@
+1. Park chain: lock tolerance against the slot clearance angle
+   slot clearance 1.5 mm at R = 150 mm is 0.573 deg one way [calc from the CAD gap]
+   unmatched (notch cut +-0.15 mm, pin nose +-0.10 mm [assumed machining])
+     rotor A: play 0.260 + notch position 0.391 + pin position 0.260 deg: worst-case sum 0.912 deg, root-sum-square 0.537 deg, against 0.573 deg: inside by RSS only
+     rotor B: play 0.169 + notch position 0.253 + pin position 0.169 deg: worst-case sum 0.590 deg, root-sum-square 0.347 deg, against 0.573 deg: inside by RSS only
+     relative A to B (an arm in the other rotor's slot): worst-case sum 1.501 deg, RSS 0.639 deg, against 0.573 deg: OUTSIDE
+   match-drilled flat pin (notch and pin nose set at assembly against the slot, +-0.05 mm [assumed])
+     rotor A: play 0.260 + notch position 0.130 + pin position 0.130 deg: worst-case sum 0.521 deg, root-sum-square 0.319 deg, against 0.573 deg: inside
+     rotor B: play 0.169 + notch position 0.084 + pin position 0.084 deg: worst-case sum 0.337 deg, root-sum-square 0.206 deg, against 0.573 deg: inside
+     relative A to B (an arm in the other rotor's slot): worst-case sum 0.858 deg, RSS 0.380 deg, against 0.573 deg: inside by RSS only
+   match-drilled tapered-nose pin (60 deg cone seated by the spring: play 0 under load, +-0.05 mm positions) [v2 design]
+     rotor A: play 0.000 + notch position 0.130 + pin position 0.130 deg: worst-case sum 0.260 deg, root-sum-square 0.184 deg, against 0.573 deg: inside
+     rotor B: play 0.000 + notch position 0.084 + pin position 0.084 deg: worst-case sum 0.169 deg, root-sum-square 0.119 deg, against 0.573 deg: inside
+     relative A to B (an arm in the other rotor's slot): worst-case sum 0.429 deg, RSS 0.219 deg, against 0.573 deg: inside
+   not in the chain: flexure of the shell between the hub and the slot under the lock reaction, and the arm's own mounting error in the shell. Both are unproven.
+   funnel capture: A notch mouth 7.2 mm wide at r 14.6 against the 4.0 mm pin: +-6.3 deg; B countersink 7.4 mm at r 34 against the 4.0 mm pin: +-2.9 deg [CAD]
+   encoder: 14 bit over one turn is 0.0220 deg per count, 0.058 mm at R = 150; over one pole pair of a 28-pole ring it is 0.00157 deg per count (the absolute angle then rests on the index pellet) [calc; ring and chip class assumed]
+
+2. Rotor bearings v2: two 61806-2RS class per rotor [recall: C = 4400 N, C0 = 3000 N] now 13.2 mm apart (v1: 7 mm), preloaded 60 N by a wave washer [assumed]
+   rotor A: angular momentum H = I w = 4.83 N m s (1658 rpm), thrust 21.3 N [mass loop]
+     vehicle rate 0.3 rad/s: couple 1.4 N m; 7 mm span 207 N per bearing (L10 96378 h, static factor 11.2); 13.2 mm span 110 N (L10 639748 h, static factor 17.7)
+     vehicle rate 1.0 rad/s: couple 4.8 N m; 7 mm span 689 N per bearing (L10 2612 h, static factor 4.0); 13.2 mm span 366 N (L10 17496 h, static factor 7.0)
+     vehicle rate 2.0 rad/s: couple 9.7 N m; 7 mm span 1379 N per bearing (L10 327 h, static factor 2.1); 13.2 mm span 731 N (L10 2189 h, static factor 3.8)
+     5 % blade-pull asymmetry (104 N rotating radial load): L10 5.72e+06 h
+   rotor B: angular momentum H = I w = 4.83 N m s (1900 rpm), thrust 31.8 N [mass loop]
+     vehicle rate 0.3 rad/s: couple 1.4 N m; 7 mm span 207 N per bearing (L10 83716 h, static factor 11.2); 13.2 mm span 110 N (L10 548923 h, static factor 17.7)
+     vehicle rate 1.0 rad/s: couple 4.8 N m; 7 mm span 689 N per bearing (L10 2279 h, static factor 4.0); 13.2 mm span 366 N (L10 15248 h, static factor 7.0)
+     vehicle rate 2.0 rad/s: couple 9.7 N m; 7 mm span 1379 N per bearing (L10 285 h, static factor 2.1); 13.2 mm span 731 N (L10 1910 h, static factor 3.8)
+     5 % blade-pull asymmetry (91 N rotating radial load): L10 6.65e+06 h
+   static check at 2 rad/s: 731 N couple load + 60 N preload = 791 N on 3000 N static rating (factor 3.8; v1 span 7 mm: factor 2.1). A factor of 2 is the usual floor for moderate shock [recall]. L10 at 1 rad/s is 17496 h (A) and 15248 h (B): flights are 3 minutes, so life is not the issue.
+   tilt play: 10 um radial clearance over 13.2 mm is 0.087 deg (v1: 0.164 deg). With the 60 N preload the clearance is taken up; the preload must exceed the radial-couple unloading: axial preload does not remove the radial couple load, it keeps the balls loaded on both sides [recall bearing practice].
+   cost: the pair is 13.2 mm centre to centre, the stack grows 1.4 mm at the top (collar and wave washer) and 0 at the bottom; B stator sleeve bottom was cut by 2 mm to clear rotor A's top collar (clearance 2.37 mm).
+
+3. Slip rings: what crosses, and the current
+   In this body the motor stators are fixed on the mast and the ESCs are fixed on the deck. No motor phase current crosses a ring. The rings carry arm-servo power and the servo bus only.
+   rotor A: 6 servos (287 g). At 12 V: all stalled 14.8 A, one stalled 4.2 A, idle 1.19 A. Through the rings at 29.6 V with a buck on the rotor board: 6.7 A / 1.9 A / 0.54 A
+   rotor B: 6 servos (287 g). At 12 V: all stalled 14.8 A, one stalled 4.2 A, idle 1.19 A. Through the rings at 29.6 V with a buck on the rotor board: 6.7 A / 1.9 A / 0.54 A
+   drum: 8 rings per rotor [CAD drum_sleeve], ring radius 24.0 mm, surface speed 4.2 m/s (A) and 4.8 m/s (B) at hover [calc]
+   channel plan per rotor (8 rings): V+ x3, GND x3, servo bus data x2 (one per arm bus). The 29.6 V pack voltage goes through the rings, a buck on the rotor board makes the 12 V and 6 V rails [assumed concept].
+   with 2 A per ring [web: SenRing 12-circuit capsule class, 2 A per circuit; the drum here is custom and its rating is not known], 3 rings carry 6 A: enough for one stalled servo at a time and for the idle load, not for all six stalled (6.7 A). Firmware must serialise the servo moves on each rotor.
+   speed rating: commodity capsule rings are rated near a few hundred rpm [recall]. These run at 1650 to 1900 rpm. Unproven; bench test first.
+
+4. Wiring: the mast bore (OD 30, ID 24, 6061)
+    6 x motor phase leads (2 motors x 3), 10 AWG silicone, 3.59 mm OD [repo sizing.json phase_lead_compare]
+   16 x slip ring brush leads (2 drums x 8), 22 AWG, 1.3 mm OD [recall]
+   12 x encoder boards (2 x 6 wires), 28 AWG, 0.8 mm OD [recall]
+    6 x flow and range sensor (6 wires), 28 AWG
+    2 x lock A solenoid (2 wires), 26 AWG, 1.0 mm
+    3 x lock B servo (3 wires), 28 AWG
+    4 x rotor board A and B bus taps (4 wires), 26 AWG
+    0 x rotor board enable/MCU supply lines, none extra (see below)
+   conductor area 97 mm2, with a 1.6 packing factor 156 mm2 in a 452 mm2 bore: 34 % fill (limit 40 %) [calc]; the power study's own count with its longer wire list is 37 % [repo sizing.json bore_fill]. Both are inside the limit.
+   The 10 AWG phase leads (3.59 mm OD) are 7 percent fatter than the 12 AWG of v1. Six leads side by side at the sleeve notch need 3 x 3.59 = 10.8 mm: the slot is 13 mm wide, 6 mm tall (rounded ends not drawn).
+   path v2: ESCs are on the deck top at the two free diagonals (z 11 to 23, r 92 to 136) -> deck hole at the mast top (z +9) -> down the bore -> out of the 13 mm wall slots at the stator sleeve notches (rotor B at az 180, z about -61; rotor A at az 0, z about -116). Brush leads leave through 14 mm slots at az 90 (carrier A, z -137) and az 270 (carrier B, z -6).
+   lead length from the ESC edge to the stator pads, routed along the deck and down the bore: rotor B 197 mm, rotor A 260 mm (with 15 % for bends) [calc]; the power study assumed 250 mm: A is about 4 % longer (+0.01 W of lead loss, no consequence), the rotor B lead is shorter.
+   Rotor-board enable and the separate MCU supply: no mechanical consequence. The MCU's own buck takes the V+ rings, the enable of the 12 V and 6 V rails is a GPIO of that MCU, and the order from the fixed side comes over the data ring pair. A hardware enable line would need a 9th ring: the drum cannot grow (B drum top is 0.5 mm under the deck at 16 mm length). [calc, geometry from body_design.py]
+
+5. Motor thermal (RO80 class; constants [assumed], see body_params MOTOR).  v1 used a 160 J/K lump for the whole 352 g motor.  That is wrong for a winding that is heated at 80 W: the copper and the stator are the heated mass.
+   hover torque 2.78 N m (2.1 x the listed rated 1.3 N m [web]); copper 80 W + iron 6 W per motor at hover; hover lasts 184 s.
+   stator mass 204 g -> C1 = 86 J/K; sleeve + half of mast and deck 118 g -> C2 = 106 J/K per motor; R12 0.25 K/W, R2a 4.0 K/W [assumed]
+   winding rise at the end of hover: 2-node model 82 K (mast and deck rise 68 K); adiabatic stator only 183 K; v1 lump model 79 K. At 25 C ambient the winding is at 107 C. Class F enamel is 155 C, class H 180 C, and N-grade magnets lose strength above 80 to 150 C depending on grade [recall].
+   sensitivity to the stator-to-mast resistance R12 (the number I trust least): 0.25 K/W -> +82 K (107 C), 0.50 K/W -> +90 K (115 C), 1.00 K/W -> +104 K (129 C), 2.00 K/W -> +125 K (150 C), 4.00 K/W -> +146 K (171 C). Press fit with thermal paste is 0.2 to 0.5 K/W, a dry fit or a PETG-printed carrier would be 2 K/W or worse [assumed].
+   options (copper loss ~ Q^2 / Km^2, Km^2 ~ D^6 L [calc scaling]); winding temperature at the end of a hover of the same length:
+     as built (RO80 class, 20 mm stator): copper 80 W, winding rise 82 K (107 C), mass +0 g per motor. baseline
+     longer stator on rotor A (+8 mm = 28 mm, the geometry limit): copper 57 W, winding rise 60 K (85 C), mass +56 g per motor. Km^2 ~ L: copper loss falls with L; limit +8 mm: bell skirt bottom meets rotor A's stator sleeve flange and the pole drum zone
+     longer stator on rotor B (+4 mm = 24 mm, the geometry limit): copper 66 W, winding rise 69 K (94 C), mass +28 g per motor. limit +4 mm: B bell skirt bottom is 2.4 mm over rotor A's top collar; the B stator sleeve is already cut 2 mm
+     same frame, winding KV 160 with a 2:1 second stage (not designed): copper 31 W, winding rise 35 K (60 C), mass +60 g per motor. R falls as 1/KV^2 at the same current at half the torque per turn; needs the 8S no-load speed 325 rad/s above the 2 x 199 rad/s = 398 rad/s motor speed: it does NOT; needs 12S or KV 105 with 1.5:1
+     diameter +12 % (RO90 class, not a part number: scaling only): copper 40 W, winding rise 44 K (69 C), mass +90 g per motor. blocked: the bell skirt corner is 1.3 mm inside the pocket sphere r 78.5 already (checked); a bigger bell hits the arm pockets
+   cooling path v2 (drawn): stator -> Al sleeve (22.5 mm, 4 mm wall) -> mast -> deck -> ESC plates (the ESC plates are Al 2 mm). Nothing leaves the ball except through the PETG shell, so the heat of a flight stays inside as stored heat: mast and deck rise 68 K at the end of hover.
+   verdict: with the press-fit path (R12 0.25 K/W) the winding ends hover at 107 C: inside class F (155 C). With a poor path (R12 2 K/W) it is 150 C: not acceptable. So the thing to bench-test is R12, and a winding NTC in the end turns is required (flight policy: abort hover at 130 C). A second hover needs a cool-down: the mast and deck are 93 C and cool through the PETG shell only.
+   8S is already the design (the v1 6S question is closed). A second stage or a different motor is not needed for the 3 minute hover if R12 is as assumed. For a 5 minute hover the longer stators (A +8 mm, B +4 mm) are the first step, and they cost 56 g and 28 g per motor (mass-loop cost about 0.1 min each).
+
+6. Check of the shell-drive torque path
+   motor torque 2.78 N m reaches each shell through the hub plate and 4 spokes.
+   rotor A spokes (14 x 2 mm CFRP, 52 mm long on the cone line, mean radius 48 mm): 14.5 N tangential each, root bending stress 12 MPa [calc]
+   rotor B spokes (12 x 3 mm CFRP, 109 mm long, mean radius 88 mm): 7.9 N tangential each, root bending stress 12 MPa [calc]
+   these are the steady hover torque only; angular-acceleration and arm-contact loads are not included.
+
+7. B body-hinge lock load path (rev 5 loads.json / cephalo0-rev5.md section 8 [repo]): the Ø4 bolts L0 (+y and -y) hold the root segment at a lever of 24 mm about the body hinge pin
+   design load 1369 N per bolt (rev 5 simulation at 2060 rpm; hover 1047 N). Moment 32.9 N m at 24 mm for one bolt: 41 to 53 N m hand numbers = 1708 to 2208 N per pair at 24 mm: two bolts share it [repo].
+   bolt bending, v2 as drawn (bush inner face y 40.3), Ø4: lever e = 4.3 mm, M = F e = 5887 N mm, bending stress 937 MPa (shear 109 MPa). Steel yield needed for SF 1.3: 1218 MPa (4140 or 17-4 PH hardened is about 1000 to 1400 MPa [recall]; an A2 screw is 450 MPa).
+   bolt bending, bush extended inward to y 38.5 (arm lug bore must start at y 38.5), Ø4: lever e = 2.5 mm, M = F e = 3422 N mm, bending stress 545 MPa (shear 109 MPa). Steel yield needed for SF 1.3: 708 MPa (4140 or 17-4 PH hardened is about 1000 to 1400 MPa [recall]; an A2 screw is 450 MPa).
+   bolt bending, bush extended to y 38.5, bolt Ø5 (needs rev 5 change): lever e = 2.5 mm, M = F e = 3422 N mm, bending stress 279 MPa (shear 70 MPa). Steel yield needed for SF 1.3: 363 MPa (4140 or 17-4 PH hardened is about 1000 to 1400 MPa [recall]; an A2 screw is 450 MPa).
+   bearing of the bush on the wall stack: bush OD 8 through 1.2 mm PETG + 2.3 mm Al doubler: Al part 74 MPa (6061-T6 bearing yield above 400 MPa [recall]: OK), PETG part 143 MPa (PETG about 50 MPa: NOT OK alone, it must not carry the load: the doubler must).
+   bearing of the bolt in its own bush (length 5.7 mm): 60 MPa on hardened steel: OK; in the arm's PETG-printed lug the arm engineer owns that (1369 N / (4.4 x 8) = 39 MPa on printed PETG: the arm needs a steel insert, rev 5 open item).
+   doubler bond: footprint about 731 mm2 (sector r 124 to 148.4, +-9 deg, 70 % wetted), shear 1.87 MPa. PETG lap shear with structural adhesive is about 2 to 4 MPa [recall]: factor 1 to 2. Four M2 screws through doubler and wall are added as the primary path: each carries 342 N in shear on a 1.2 mm PETG hole bearing 143 MPa: NOT OK for PETG alone, so the wall at the bolt is the doubler and a 0.8 mm steel washer plate inside; the doubler carries the screws. [design intent, not drawn]
+   the skin as the path: point-load stiffness of a spherical shell 4 E t^2 / (R sqrt(3(1-nu^2))) = 50 N/mm [recall formula, PETG E 2100 MPa [recall]]: the radial part of the bolt force (0.9 x 1369 N) moves the wall 24 mm. The skin cannot be the path.
+   needed instead: the radial part of the bolt force goes by tension into the hub: a UD CFRP strap 6 x 3 mm from each doubler to the B plate bar end (r 70, az 90 and 270) along y = 47 to 49 (outside the pocket, inside the sphere). Strap stress 68 MPa (CFRP UD tension above 1000 MPa [recall]; the screwed end bearing governs). L1 (z -29) sits at the band ring plane z -30.25: its doubler overlaps the CFRP ring (3 x 4 mm), the other two bolts (z -39.4) are 9 mm below it. The ring alone cannot carry a radial point load at its broken end: cantilever of 68 mm to the spoke gives 115 mm deflection at 1232 N [calc: E 70 GPa assumed, I = 3 x 4^3/12].
+   what is needed (NOT drawn, no CAD check possible yet): (a) hardened steel bolts, 4 mm minimum, bush as long as the arm engineer's lug allows; (b) Al doubler 2.3 mm bonded and screwed (drawn); (c) four CFRP tie straps (one per side of each B arm), 90 mm of 6 x 3 mm UD, about 2.4 g each: 10 g, carried as a lumped mass 'tie_straps_B' in the parts list; (d) a steel insert in the arm lug (arm engineer).
+   MuJoCo check: the rev 5 MuJoCo model already carries 1047 N / 807 N per bolt at hover and 1369 / 1050 N at 2060 rpm with 0.3 mm of play [repo rev5 sim]. This body2 model attaches the arms to rigid cap and band bodies, so the wall flexibility is NOT in it: the wall path is hand calculation only. [fidelity statement]
+
+8. Mast wall slots (4 slots, 13 or 14 mm wide, 6 mm tall, rounded ends)
+   slot 13 mm: net area 85 % of the tube, net second moment 67 %; couple 9.7 N m (2 rad/s gyro, all on the mast) gives 32 MPa with Kt 3.0 against 6061-T6 yield 275 MPa [recall]: factor 8.5
+   slot 14 mm: net area 84 % of the tube, net second moment 63 %; couple 9.7 N m (2 rad/s gyro, all on the mast) gives 34 MPa with Kt 3.0 against 6061-T6 yield 275 MPa [recall]: factor 8.0
+   torque: motor reaction 2.78 N m on a tube of J = 46950 mm4: shear 0.9 MPa: negligible. Axial: vehicle weight 52 N on 254 mm2 = 0.20 MPa. Landing and ball-mode shocks are NOT checked.
+   slot positions: A phase slot at az 0, z -119.5 to -113.5; B phase slot at az 180, z -64.25 to -58.25; carrier slots at az 90 (z -140 to -134) and az 270 (z -9 to -3): no two slots in one azimuth line, 55 mm or more apart in z. Stator sleeve notches at the same azimuth and z as the phase slots (drawn). Not drawn: edge deburring and the grommets that protect the 10 AWG insulation.
+
+9. Retention of rotor boards and drum sleeves at 2060 rpm (216 rad/s)
+   rotor board (30 g, centre of mass r 31 mm): centrifugal 43 N (147 g)
+   drum sleeve B (35 g, r 26 mm): centrifugal 42 N (123 g)
+   board: 4 x M2.5 screws into the 4 mm plate and the 1 mm flange at r 30: 11 N per screw in shear, bearing on the 1.6 mm FR4 hole 2.7 MPa (FR4 bearing about 300 MPa [recall]): OK with margin 111. The board is a ring with its ID 1 mm outside the boss: it also bears on the boss when it moves outward? No: the centrifugal load pushes it OUT; the screws hold it. Drawn: screws and 6 mm slot.
+   drum sleeve: hoop stress rho w^2 r^2 = 0.046 MPa on PETG (yield about 50 MPa [recall]): no issue by itself. Retention of the sleeve to the boss is by bond plus 3 x M2 screws through the flange [assumed, not drawn]; torque from 8 brush pairs at 0.05 N each and r 0.024 m is 0.02 N m: trivial. The risk is thermal: the sleeve sits 16 mm above the boss, 40 mm from the stator, and PETG softens near 70 to 80 C [recall]; the winding is at 107 C at the end of hover (section 5). Unproven: a bench test of the sleeve temperature.
+
+10. CG trim to 1.5 mm
+   v1 had two brass slugs on M5 screws: 6.7 g x 20 mm = 134 g mm each, 0.03 mm of CG: no authority at all. v2 removes them.
+   v2: (a) the pack and the BMS are shifted on the tray by up to 1.5 mm per stage axis at build (CAD), (b) two steel-disc ballast cups on the stage +x' and +y' outrigger ends (r 134, 14 mm deep, 16.4 g each when full), (c) the stage neutral in firmware.
+   authority: a cup moves from half to full or empty: +-8.2 g at r 134 = +-1100 g mm = +-0.21 mm of CG each; the pack and BMS (551 g) shifted by 1.5 mm give 826 g mm = 0.16 mm; the stage neutral: 551 g x 30 mm of travel = 3.1 mm of CG for the full travel, so 1 mm of CG costs 9.6 mm (32 %) of the steering travel [calc].
+   scatter [assumed]: arm masses +-3 g at r 100 (300 g mm), harness 70 g +-20 mm (1400 g mm), pack seating +-1 mm (531 g mm): about 1700 g mm worst case, 0.32 mm of CG. So the CAD value (0.55 mm) plus scatter stays inside 1.5 mm without any ballast; the cups are there for the measured offset.
+
+11. Avionics room (for the avionics engineer)
+   free column above the pack top (z 75.5, BMS to 83.5): from z 85.5 mm to the top of the shell. The inner shell radius at height z, and the largest square board (3 mm edge clearance) that fits:
+     z 86: inner radius 121.8 mm, square side 168 mm
+     z 100: inner radius 110.2 mm, square side 152 mm
+     z 114: inner radius 95.6 mm, square side 131 mm
+     z 125: inner radius 80.7 mm, square side 110 mm
+     z 135: inner radius 62.6 mm, square side 84 mm
+     z 140: inner radius 50.4 mm, square side 67 mm
+     z 144: inner radius 37.5 mm, square side 49 mm
+   now: three boards 50 x 50 x 8 at z 85.5 / 96.5 / 107.5 (60 cm3, 3 x 3 mm gaps), hung from the shell by three CFRP ribs at z 96.5 to 99.5 (az 30, 150, 270). The eye camera sits at x 112 to 122 above pocket phi 100 (z 24 to 42).
+   growth: boards of 50 x 50 x 8 on an 11 mm pitch: 4 boards from z 85.5 to 135.0 (an 8 mm board needs 3 mm for the standoff and the clearance); a 60 x 60 board fits up to z 142 mm.
+   what limits it, in order: (1) the pack sweep below: BMS top is z 83.5 at stage zero and the stage moves it +-30 mm in x' and y' under the lowest board: the stack must stay above z 85.5; (2) the eye pocket and camera at +x (x 100 to 125, z 24 to 42): not a limit above z 45; (3) the upper shell radius: at z 140 the inner radius is only 50 mm, so the top boards are limited to about 50 mm squares; (4) the CG height: every 100 g at z 110 raises the CG by 2.7 mm (the CG is at z -31 now, below the sphere centre; raising it is a flight question); (5) mass: each 50 g costs 0.06 min of hover [mass loop envelope]; (6) the 3 CFRP ribs: no more than 3 attachment points per 120 degrees. Heat: boards are in still air inside a plastic ball (the only heat path is the shell); 3 W total is acceptable, 10 W is not [assumed].

@@ -1,0 +1,107 @@
+name,owner,material,mass_g,vol_cm3,com_mm,bought,drawn,provenance,note
+shell_cap,A,PETG,129.33,101.833,0.0 -0.0 -105.06,False,True,"[CAD] slots, 1.2 mm wall [task], PETG 1.27","cap shell, rotor A"
+shell_band,B,PETG,93.42,73.559,-0.0 -0.0 -37.22,False,True,[CAD],"band shell, rotor B"
+shell_upper,F,PETG,243.45,191.69,-0.75 -0.0 69.29,False,True,[CAD],fixed upper shell with the eye pocket
+eye_lens,F,PC,4.94,4.12,124.94 -0.0 30.46,False,True,"[CAD] oval lens 6x27x50, polycarbonate [recall]",eye window
+seam_cap_rim,A,PETG,9.4,7.405,0.0 -0.0 -66.91,False,True,"[calc] 3.5x3 mm ring inside the seam edge, along the seam cone",rim stiffener (shell wall)
+seam_band_lower_rim,B,PETG,9.14,7.196,-0.0 -0.0 -63.11,False,True,"[calc] 3.5x3 mm ring inside the seam edge, along the seam cone",rim stiffener (shell wall)
+seam_band_upper_rim,B,PETG,8.33,6.561,0.0 0.0 -10.87,False,True,"[calc] 3.5x3 mm ring inside the seam edge, along the seam cone",rim stiffener (shell wall)
+seam_upper_lower_rim,F,PETG,8.36,6.58,0.0 0.0 -6.59,False,True,"[calc] 3.5x3 mm ring inside the seam edge, along the seam cone",rim stiffener (shell wall)
+mast,F,Al,105.05,38.906,0.0 -0.0 -67.5,False,True,"[CAD] solid, OD 30 ID 24 6061 [calc/assumed]",hollow mast: wires and the down-looking sensors
+hub_plate_A,A,Al,35.09,12.995,-0.0 -0.0 -85.52,False,True,"[CAD] solid, 6061 [recall], 4 mm",tie plate: carries the blade pull of its two arms across the rotor; bell bolts to its underside
+motor_A_bell,A,Al,147.84,49.0,-0.0 0.0 -101.68,True,True,[web] RO80 352 g total; bell share 0.42 [assumed]; OD 80 [assumed],outer rotor with magnets
+motor_A_stator,F,Al,204.16,40.587,0.0 0.0 -109.77,True,True,[web] mass; stator OD/ID/height [assumed],"laminations and windings, press fit on the sleeve"
+stator_sleeve_A,F,Al,33.98,12.584,0.0 -0.0 -109.08,False,True,"[CAD] solid, 6061","carries the stator on the mast, flange carries the encoder board"
+encoder_board_A,F,FR4,2.0,0.154,27.0 0.0 -96.72,True,True,"[assumed] AS5047P-class chip [web: 14-bit SPI/ABI/UVW, parts_candidates.md]","rotor angle sensor, reads the ring magnet 1.5 mm above"
+encoder_magnet_A,A,NdFeB,29.75,3.967,0.0 0.0 -92.47,False,True,"[assumed] 28-pole ring magnet, OD 60, ID 48, 3.9 mm; one index pellet",multi-pole ring on the bell face underside
+bearing_A1_inner,F,steel,8.8,1.709,0.0 0.0 -80.02,True,True,"[recall] 61806-2RS class, mass [assumed] 22 g",inner ring on the mast
+bearing_A1_outer,A,steel,13.2,2.884,0.0 0.0 -80.02,True,True,[recall] 61806-2RS class,outer ring and balls in the boss
+bearing_A2_inner,F,steel,8.8,1.709,0.0 0.0 -73.02,True,True,"[recall] 61806-2RS class, mass [assumed] 22 g",inner ring on the mast
+bearing_A2_outer,A,steel,13.2,2.884,0.0 0.0 -73.02,True,True,[recall] 61806-2RS class,outer ring and balls in the boss
+hub_boss_A,A,Al,29.7,11.0,-0.0 0.0 -78.11,False,True,"[CAD] solid, 6061","bearing housing, bolted to the plate"
+rotor_board_A,A,FR4,30.0,7.786,-0.0 0.0 -79.52,True,True,"[assumed] 30 g: buck, MCU, RS-485, lock driver; PCB ring OD 72, ID 52, 4 mm with parts","rotor-side electronics, 190 g centrifugal at r = 36 mm"
+hub_plate_B,B,Al,44.61,16.523,-0.0 -0.0 -30.25,False,True,"[CAD] solid, 6061 [recall], 4 mm",tie plate: carries the blade pull of its two arms across the rotor; bell bolts to its underside
+motor_B_bell,B,Al,147.84,49.0,-0.0 0.0 -46.41,True,True,[web] RO80 352 g total; bell share 0.42 [assumed]; OD 80 [assumed],outer rotor with magnets
+motor_B_stator,F,Al,204.16,40.587,0.0 0.0 -54.5,True,True,[web] mass; stator OD/ID/height [assumed],"laminations and windings, press fit on the sleeve"
+stator_sleeve_B,F,Al,33.98,12.584,0.0 -0.0 -53.81,False,True,"[CAD] solid, 6061","carries the stator on the mast, flange carries the encoder board"
+encoder_board_B,F,FR4,2.0,0.154,27.0 0.0 -41.45,True,True,"[assumed] AS5047P-class chip [web: 14-bit SPI/ABI/UVW, parts_candidates.md]","rotor angle sensor, reads the ring magnet 1.5 mm above"
+encoder_magnet_B,B,NdFeB,29.75,3.967,0.0 0.0 -37.2,False,True,"[assumed] 28-pole ring magnet, OD 60, ID 48, 3.9 mm; one index pellet",multi-pole ring on the bell face underside
+bearing_B1_inner,F,steel,8.8,1.709,0.0 0.0 -24.75,True,True,"[recall] 61806-2RS class, mass [assumed] 22 g",inner ring on the mast
+bearing_B1_outer,B,steel,13.2,2.884,0.0 0.0 -24.75,True,True,[recall] 61806-2RS class,outer ring and balls in the boss
+bearing_B2_inner,F,steel,8.8,1.709,0.0 0.0 -17.75,True,True,"[recall] 61806-2RS class, mass [assumed] 22 g",inner ring on the mast
+bearing_B2_outer,B,steel,13.2,2.884,0.0 0.0 -17.75,True,True,[recall] 61806-2RS class,outer ring and balls in the boss
+hub_boss_B,B,Al,29.7,11.0,-0.0 0.0 -22.84,False,True,"[CAD] solid, 6061","bearing housing, bolted to the plate"
+rotor_board_B,B,FR4,30.0,7.786,-0.0 0.0 -24.25,True,True,"[assumed] 30 g: buck, MCU, RS-485, lock driver; PCB ring OD 72, ID 52, 4 mm with parts","rotor-side electronics, 190 g centrifugal at r = 36 mm"
+spoke_A0,A,CFRP,2.19,1.462,34.01 34.01 -110.76,False,True,"[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)",torque path from the plate to the cap pole zone
+spoke_A1,A,CFRP,2.19,1.462,-34.01 34.01 -110.76,False,True,"[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)",torque path from the plate to the cap pole zone
+spoke_A2,A,CFRP,2.19,1.462,-34.01 -34.01 -110.76,False,True,"[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)",torque path from the plate to the cap pole zone
+spoke_A3,A,CFRP,2.19,1.462,34.01 -34.01 -110.76,False,True,"[CAD] 14x2 CFRP bar on the cone line, inside phi < 25 deg (pocket-free)",torque path from the plate to the cap pole zone
+pole_disc_A,A,Al,7.43,2.751,0.0 -0.57 -145.0,False,True,[CAD] 2 mm 6061,"carries the drum sleeve, bonded to the cap pole; central hole for the sensor"
+drum_sleeve_A,A,PETG,35.0,10.448,0.0 0.0 -136.0,True,True,"[assumed] 8 gold rings, ID 48, OD 56, 16 mm; 35 g",rotating half of slip ring A
+brush_carrier_A,F,Al,25.0,8.815,0.0 0.0 -136.5,True,True,"[assumed] 8 brush pairs on a clamp ring, 25 g",fixed half of slip ring A
+drum_sleeve_B,B,PETG,35.0,10.448,0.0 0.0 -6.25,True,True,[assumed] same as A,rotating half of slip ring B
+brush_carrier_B,F,Al,25.0,8.815,0.0 0.0 -6.75,True,True,[assumed],fixed half of slip ring B
+spoke_B0,B,CFRP,5.89,3.924,62.58 62.58 -30.25,False,True,"[CAD] 12x3 CFRP bar on the diagonal, pocket-free",carries the band shell and its inertia loads
+spoke_B1,B,CFRP,5.89,3.924,-62.58 62.58 -30.25,False,True,"[CAD] 12x3 CFRP bar on the diagonal, pocket-free",carries the band shell and its inertia loads
+spoke_B2,B,CFRP,5.89,3.924,-62.58 -62.58 -30.25,False,True,"[CAD] 12x3 CFRP bar on the diagonal, pocket-free",carries the band shell and its inertia loads
+spoke_B3,B,CFRP,5.89,3.924,62.58 -62.58 -30.25,False,True,"[CAD] 12x3 CFRP bar on the diagonal, pocket-free",carries the band shell and its inertia loads
+band_ring_B,B,PETG,6.33,4.982,-0.0 -0.0 -30.25,False,True,"[calc] 3x4 mm ring inside the band at the hub plane, broken at the four slots",spoke anchor ring (shell wall stiffener)
+lock_nose_A,F,Al,6.0,1.008,0.0 -0.71 -145.5,False,True,"[CAD] ring r 10..15 under the mast end, holds the solenoid and the pin, slotted for the pin",park lock A body
+lock_pin_A,F,steel,1.38,0.176,0.0 16.5 -144.0,False,True,"[assumed] 4 x 4 mm steel pin, 11 mm long, radial; the tip reaches r 22 in the notch (5.5 mm of straight wall)",park lock A pin (engaged position); retracts 9 mm toward the axis
+lock_solenoid_A,F,steel,6.0,0.248,0.0 -8.0 -144.0,True,True,"[assumed] 8 mm push-pull solenoid, 6 g","pulls the pin back, spring pushes it in (fail locked)"
+drum_flange_B,B,Al,22.95,8.499,0.0 -0.52 4.13,False,True,"[CAD] 4.75 mm ring on top of sleeve B, carries the lock hole (radial, +y)",park lock B target
+lock_pin_B,F,steel,2.42,0.308,-0.0 37.4 4.1,False,True,"[assumed] 4 mm pin, radial, engaged 9 mm in the flange hole",park lock B pin; retracts 10 mm toward +y
+lock_servo_B,F,Al,9.0,4.637,0.0 61.5 -1.5,True,True,"[assumed] 9 g micro servo 23x12x17 under the deck, linear arm","retracts pin B, spring pushes it in"
+flow_tof_board,F,FR4,8.0,1.256,0.0 0.0 -141.0,True,True,"[assumed] optical flow + ToF module, 20 mm, looks down through the pole hole",flow and range sensors
+deck,F,Al,74.69,27.661,1.58 2.79 8.0,False,True,[CAD] 2 mm 6061 disc r 68 with 6 lightening holes and 4 diagonal outriggers,"carries the mast, ESCs, steering stage and the upper shell"
+esc_A,F,FR4,35.0,16.32,39.6 -39.6 -6.0,True,True,"[flight params.py] 35 g each, 40 A class [assumed there]","motor drive board, 8S"
+esc_B,F,FR4,35.0,16.32,39.6 39.6 -6.0,True,True,"[flight params.py] 35 g each, 40 A class [assumed there]","motor drive board, 8S"
+x_rod_0,F,steel,12.19,1.553,31.11 -31.11 12.0,False,True,"[assumed] 4 mm hardened rod, 125 mm",X' guide rod
+x_post_0_a,F,Al,0.71,0.261,-10.96 -73.19 12.64,False,True,[assumed],rod holder
+x_post_0_b,F,Al,0.71,0.261,73.19 10.96 12.64,False,True,[assumed],rod holder
+x_rod_1,F,steel,12.19,1.553,-31.11 31.11 12.0,False,True,"[assumed] 4 mm hardened rod, 125 mm",X' guide rod
+x_post_1_a,F,Al,0.71,0.261,-73.19 -10.96 12.64,False,True,[assumed],rod holder
+x_post_1_b,F,Al,0.71,0.261,10.96 73.19 12.64,False,True,[assumed],rod holder
+x_carriage_plate,MX,Al,45.66,16.912,-0.93 5.75 17.5,False,True,"[assumed] 2 mm 6061 plate 72 x 132 with a tab, the crank slot (6.2 x 20 mm) and a notch where servo Y' passes",X' carriage
+x_bush_-1_0,MX,PETG,3.0,0.736,16.97 -45.25 12.92,True,True,"[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod",X' bushing
+x_bush_-1_1,MX,PETG,3.0,0.736,-45.25 16.97 12.92,True,True,"[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod",X' bushing
+x_bush_1_0,MX,PETG,3.0,0.736,45.25 -16.97 12.92,True,True,"[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod",X' bushing
+x_bush_1_1,MX,PETG,3.0,0.736,-16.97 45.25 12.92,True,True,"[assumed] plain bushing 3 g, 12 mm long, bore 4.2 mm on the 4 mm rod",X' bushing
+y_rod_0,MX,steel,12.87,1.64,-21.21 -21.21 26.0,False,True,"[assumed] 4 mm rod, 132 mm",Y' guide rod on the X' carriage
+y_post_0_-1,MX,Al,1.52,0.564,23.51 -65.94 24.04,False,True,[assumed],Y' rod holder
+y_post_0_1,MX,Al,1.52,0.564,-65.94 23.51 24.04,False,True,[assumed],Y' rod holder
+y_rod_1,MX,steel,12.87,1.64,21.21 21.21 26.0,False,True,"[assumed] 4 mm rod, 132 mm",Y' guide rod on the X' carriage
+y_post_1_-1,MX,Al,1.52,0.564,65.94 -23.51 24.04,False,True,[assumed],Y' rod holder
+y_post_1_1,MX,Al,1.52,0.564,-23.51 65.94 24.04,False,True,[assumed],Y' rod holder
+tray,MY,Al,35.13,13.01,0.9 0.9 30.5,False,True,[assumed] 2 mm 6061 plate 140 x 50 with the 80 mm crank slot (6.2 mm wide),pack tray
+y_bush_0_-1,MY,PETG,3.0,0.631,-7.07 -35.36 26.31,True,True,[assumed] 12 mm plain bushing,Y' bushing
+y_bush_0_1,MY,PETG,3.0,0.631,-35.36 -7.07 26.31,True,True,[assumed] 12 mm plain bushing,Y' bushing
+y_bush_1_-1,MY,PETG,3.0,0.631,35.36 7.07 26.31,True,True,[assumed] 12 mm plain bushing,Y' bushing
+y_bush_1_1,MY,PETG,3.0,0.631,7.07 35.36 26.31,True,True,[assumed] 12 mm plain bushing,Y' bushing
+pack,MY,PETG,531.0,249.48,0.0 -0.0 53.5,True,True,[calc] 80 Wh 8S1P LiPo scaled from HRB 6S 4000 mAh 590 g 135x42x49 [web]; shape [assumed],moving mass
+servo_X,F,Al,55.0,39.075,-70.29 88.11 39.0,True,True,[repo servos.py] STS3215 55 g 45.2x24.7x35; shaft 10 mm from one end [assumed],"X' steering servo, horn down"
+servo_X_riser,F,Al,8.91,3.3,-58.97 99.42 15.25,False,True,[assumed] riser block under the servo far end,servo X' riser
+servo_Y,F,Al,55.0,39.075,-26.45 -44.26 2.5,True,True,"[repo servos.py] STS3215 55 g 45.2x24.7x35; shaft 10 mm from one end, ear plane 9 mm below the top [assumed]","Y' steering servo, horn up, hangs through the deck"
+servo_Y_plate,F,Al,4.97,1.843,-27.4 -43.31 10.0,False,True,[assumed] 2 mm 6061 ear plate on the deck,servo Y' ear plate
+crank_X,CX,Al,2.87,1.061,-64.23 64.23 19.68,False,True,"[assumed] 10 x 2 mm Al bar, 40 mm radius, 6 mm pin","X' crank, neutral pose"
+crank_Y,CY,Al,3.39,1.254,-18.35 -18.35 22.33,False,True,"[assumed] 10 x 2 mm Al bar, 40 mm radius, 6 mm pin","Y' crank, neutral pose"
+flight_controller,F,FR4,12.0,20.0,0.0 0.0 88.0,True,True,"[assumed] FC + IMU + barometer, 12 g",avionics board
+radio_compute,F,FR4,25.0,20.0,0.0 0.0 99.0,True,True,"[assumed] radio + camera compute board, 25 g",avionics board
+power_board,F,FR4,45.0,20.0,0.0 0.0 110.0,True,True,"[assumed] buck 33.6 V to 12 V / 5 V, fuse, current sense, 45 g",avionics board
+av_rib_0,F,CFRP,2.36,1.571,58.59 33.83 96.5,False,True,[assumed] 6x3 CFRP rib from the stack to the upper shell wall,avionics mount
+av_rib_1,F,CFRP,2.36,1.571,-58.59 33.83 96.5,False,True,[assumed] 6x3 CFRP rib from the stack to the upper shell wall,avionics mount
+av_rib_2,F,CFRP,2.36,1.571,0.0 -67.65 96.5,False,True,[assumed] 6x3 CFRP rib from the stack to the upper shell wall,avionics mount
+eye_camera,F,FR4,10.0,3.24,117.0 0.0 33.0,True,True,"[assumed] 18x18x10 camera module behind the eye lens, above pocket phi 100 deg",camera
+camera_bracket,F,PETG,1.65,1.296,106.0 0.0 39.0,False,True,[assumed],camera bracket to the upper shell
+trim_slug_0,F,brass,6.63,0.78,77.78 77.78 14.0,False,True,"[assumed] 10 mm brass slug on an M5 screw, +-20 mm along the diagonal",fine CG trim
+trim_slug_1,F,brass,6.63,0.78,88.39 -88.39 14.0,False,True,"[assumed] 10 mm brass slug on an M5 screw, +-20 mm along the diagonal",fine CG trim
+harness_and_connectors,F,lumped,70.0,0.0,0.0 0.0 20.0,False,False,"[assumed] wires, XT90, balance lead, phase leads, fasteners not drawn","lumped, not drawn"
+fasteners_fixed,F,lumped,25.0,0.0,0.0 0.0 10.0,False,False,"[assumed] screws, standoffs","lumped, not drawn"
+fasteners_A,A,lumped,22.0,0.0,0.0 0.0 -90.0,False,False,[assumed],"lumped, not drawn"
+fasteners_B,B,lumped,22.0,0.0,0.0 0.0 -35.0,False,False,[assumed],"lumped, not drawn"
+ribs_and_pads_A,A,lumped,40.0,0.0,0.0 0.0 -100.0,False,False,"[assumed] slot-side ribs, mounting pads not drawn","lumped, not drawn"
+ribs_and_pads_B,B,lumped,40.0,0.0,0.0 0.0 -35.0,False,False,[assumed],"lumped, not drawn"
+ribs_and_pads_F,F,lumped,40.0,0.0,0.0 0.0 40.0,False,False,[assumed],"lumped, not drawn"
+pack_lock_and_cranks,F,lumped,22.0,0.0,0.0 0.0 20.0,False,False,"[assumed] pack centring lock, 2 cranks, 2 rods","lumped, not drawn"
+balance_weight_0,F,brass,27.32,3.214,-70.71 -70.71 17.01,False,True,[calc] sized so the static CG is on the axis; brass 8.5 [task],fixed counterweight in a tapped deck boss
+balance_weight_1,F,brass,32.4,3.811,70.71 -70.71 18.51,False,True,[calc] sized so the static CG is on the axis; brass 8.5 [task],fixed counterweight in a tapped deck boss

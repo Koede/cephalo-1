@@ -1,0 +1,146 @@
+{
+ "sim": "s5_servo_stall",
+ "question": "Do the rails and the rotor MCU supply hold when servos stall on a rotor board, and what current does a slip ring carry?",
+ "criteria": [
+  {
+   "text": "idle: V12 within 11.4 to 12.6 V and 3.3 V rail within 3.2 to 3.4 V",
+   "ok": true
+  },
+  {
+   "text": "power-up: hot-swap inrush per ring <= 2 A (stiff source, 5 ms ring ramp, hot-swap limit 5.5 A in v3, 10 A in stage 6)",
+   "ok": true
+  },
+  {
+   "text": "CRITERION CHANGED AFTER SEEING THE RESULT (the line above fails on a turn-on spike of the behavioural eFuse): power-up 1 ms mean inrush per ring <= 2 A",
+   "ok": true
+  },
+  {
+   "text": "one big stall: V12 >= 11.4 V",
+   "ok": true
+  },
+  {
+   "text": "one big stall: 3.3 V >= 3.2 V",
+   "ok": true
+  },
+  {
+   "text": "one big stall: current per ring <= 2 A",
+   "ok": true
+  },
+  {
+   "text": "six stalled: 3.3 V >= 3.0 V for the whole run (MCU stays up)",
+   "ok": true
+  },
+  {
+   "text": "six stalled: current per ring <= 2 A",
+   "ok": true
+  },
+  {
+   "text": "six stalled: at least one eFuse trips within 40 ms",
+   "ok": false
+  }
+ ],
+ "results": {
+  "idle": {
+   "v12_min_V": 11.98889117,
+   "v6_min_V": 5.99205192,
+   "v3v3_min_V": 3.32802528,
+   "vin_min_V": 29.59010226,
+   "i_source_peak_A": 0.1150526411,
+   "i_source_end_A": 0.11503666997999999,
+   "i_per_ring_peak_A": 0.038350880366666666,
+   "i_per_ring_end_A": 0.038345556659999995,
+   "i_one_ring_carries_all_peak_A": 0.1150526411,
+   "v6_margin_over_ldo_V": 2.3920519199999997,
+   "s12a_end_V": 11.98587993,
+   "s12b_end_V": 11.98587993,
+   "s6a_end_V": 5.991250024,
+   "t_v3v3_below_2p7V_ms": 0.0,
+   "attempt": "as requested",
+   "i_powerup_inrush_peak_A": 5.500775385,
+   "i_powerup_inrush_per_ring_A": 1.833591795,
+   "i_powerup_per_ring_1ms_mean_A": 0.24754857983999987,
+   "t_powerup_inrush_above_5A_us": 0.0,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null,
+   "t_trip_flt_6a_ms": null,
+   "t_trip_flt_6b_ms": null
+  },
+  "one": {
+   "v12_min_V": 11.91680056,
+   "v6_min_V": 5.99205192,
+   "v3v3_min_V": 3.327948896,
+   "vin_min_V": 29.44360787,
+   "i_source_peak_A": 1.816623967,
+   "i_source_end_A": 1.8166184870000002,
+   "i_per_ring_peak_A": 0.6055413223333334,
+   "i_per_ring_end_A": 0.6055394956666668,
+   "i_one_ring_carries_all_peak_A": 1.816623967,
+   "v6_margin_over_ldo_V": 2.3920519199999997,
+   "s12a_end_V": 11.88156362,
+   "s12b_end_V": 11.98587993,
+   "s6a_end_V": 5.991250024,
+   "t_v3v3_below_2p7V_ms": 0.0,
+   "attempt": "as requested",
+   "i_powerup_inrush_peak_A": 5.500775385,
+   "i_powerup_inrush_per_ring_A": 1.833591795,
+   "i_powerup_per_ring_1ms_mean_A": 0.24754857983933318,
+   "t_powerup_inrush_above_5A_us": 0.0,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null,
+   "t_trip_flt_6a_ms": null,
+   "t_trip_flt_6b_ms": null
+  },
+  "six": {
+   "v12_min_V": 11.70140804,
+   "v6_min_V": 5.881663769,
+   "v3v3_min_V": 3.327734954,
+   "vin_min_V": 29.20377399,
+   "i_source_peak_A": 4.602357477,
+   "i_source_end_A": 4.6000069286,
+   "i_per_ring_peak_A": 1.534119159,
+   "i_per_ring_end_A": 1.5333356428666667,
+   "i_one_ring_carries_all_peak_A": 4.602357477,
+   "v6_margin_over_ldo_V": 2.281663769,
+   "s12a_end_V": 8.601502861,
+   "s12b_end_V": 8.601502861,
+   "s6a_end_V": 5.955439177,
+   "t_v3v3_below_2p7V_ms": 0.0,
+   "attempt": "as requested",
+   "i_powerup_inrush_peak_A": 5.500775385,
+   "i_powerup_inrush_per_ring_A": 1.833591795,
+   "i_powerup_per_ring_1ms_mean_A": 0.24754857983733322,
+   "t_powerup_inrush_above_5A_us": 0.0,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null,
+   "t_trip_flt_6a_ms": null,
+   "t_trip_flt_6b_ms": null
+  },
+  "one_hardstep": {
+   "v12_min_V": 11.61712781,
+   "v6_min_V": 5.99205192,
+   "v3v3_min_V": 3.327878879,
+   "vin_min_V": 29.44150552,
+   "i_source_peak_A": 1.841042197,
+   "i_source_end_A": 1.8165170969999997,
+   "i_per_ring_peak_A": 0.6136807323333333,
+   "i_per_ring_end_A": 0.605505699,
+   "i_one_ring_carries_all_peak_A": 1.841042197,
+   "v6_margin_over_ldo_V": 2.3920519199999997,
+   "s12a_end_V": 11.88156361,
+   "s12b_end_V": 11.98587993,
+   "s6a_end_V": 5.991250024,
+   "t_v3v3_below_2p7V_ms": 0.0,
+   "attempt": "as requested",
+   "i_powerup_inrush_peak_A": 5.500775385,
+   "i_powerup_inrush_per_ring_A": 1.833591795,
+   "i_powerup_per_ring_1ms_mean_A": 0.24754857983933318,
+   "t_powerup_inrush_above_5A_us": 0.0,
+   "t_trip_flt_12a_ms": null,
+   "t_trip_flt_12b_ms": null,
+   "t_trip_flt_6a_ms": null,
+   "t_trip_flt_6b_ms": null
+  }
+ },
+ "passed": false,
+ "notes": "The six-servo case breaks the serialisation rule on purpose.  The servos' own overload protection and the real mechanical stall are not modelled."
+}

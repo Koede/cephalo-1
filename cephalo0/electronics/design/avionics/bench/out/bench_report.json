@@ -1,0 +1,105 @@
+{
+ "calibration_insn_per_iteration_expected_2": 2.0,
+ "kernels": {
+  "controller_fly": {
+   "instructions_per_call": 547.0,
+   "static_instructions": 676,
+   "cpi_table": 1.862,
+   "cpi_low": 1.339,
+   "cycles_low": 732,
+   "cycles_table": 1019,
+   "cycles_high": 1222,
+   "microseconds_at_170MHz_table": 5.99
+  },
+  "foc_step": {
+   "instructions_per_call": 264.72,
+   "static_instructions": 332,
+   "cpi_table": 1.651,
+   "cpi_low": 1.223,
+   "cycles_low": 324,
+   "cycles_table": 437,
+   "cycles_high": 524,
+   "microseconds_at_170MHz_table": 2.57
+  },
+  "gyro_chain_run_3axis": {
+   "instructions_per_call": 158.0,
+   "static_instructions": 54,
+   "cpi_table": 1.963,
+   "cpi_low": 1.111,
+   "cycles_low": 176,
+   "cycles_table": 310,
+   "cycles_high": 372,
+   "microseconds_at_170MHz_table": 1.82
+  },
+  "gyro_chain_set_rotor_hz": {
+   "instructions_per_call": 218.0,
+   "static_instructions": 396,
+   "cpi_table": 1.977,
+   "cpi_low": 1.467,
+   "cycles_low": 320,
+   "cycles_table": 431,
+   "cycles_high": 517,
+   "microseconds_at_170MHz_table": 2.54
+  },
+  "madgwick_update": {
+   "instructions_per_call": 127.02,
+   "static_instructions": 122,
+   "cpi_table": 2.541,
+   "cpi_low": 1.705,
+   "cycles_low": 217,
+   "cycles_table": 323,
+   "cycles_high": 387,
+   "microseconds_at_170MHz_table": 1.9
+  },
+  "complementary_update": {
+   "instructions_per_call": 86.0,
+   "static_instructions": 81,
+   "cpi_table": 2.63,
+   "cpi_low": 1.741,
+   "cycles_low": 150,
+   "cycles_table": 226,
+   "cycles_high": 271,
+   "microseconds_at_170MHz_table": 1.33
+  }
+ },
+ "flight_mcu_load_percent_at_170MHz": {
+  "cycles_low": {
+   "load_1kHz_gyro_chain_madgwick_percent": 0.584,
+   "load_500Hz_controller_and_notch_update_percent": 0.309,
+   "total_percent": 0.894
+  },
+  "cycles_table": {
+   "load_1kHz_gyro_chain_madgwick_percent": 0.725,
+   "load_500Hz_controller_and_notch_update_percent": 0.426,
+   "total_percent": 1.152
+  },
+  "cycles_high": {
+   "load_1kHz_gyro_chain_madgwick_percent": 0.799,
+   "load_500Hz_controller_and_notch_update_percent": 0.511,
+   "total_percent": 1.311
+  }
+ },
+ "esc_mcu_load_percent_at_170MHz": {
+  "cycles_low": {
+   "foc_10kHz_percent": 3.376,
+   "foc_20kHz_percent": 6.753
+  },
+  "cycles_table": {
+   "foc_10kHz_percent": 4.041,
+   "foc_20kHz_percent": 8.082
+  },
+  "cycles_high": {
+   "foc_10kHz_percent": 4.553,
+   "foc_20kHz_percent": 9.106
+  }
+ },
+ "allowances_cycles": {
+  "per_1kHz_tick": 600,
+  "per_20kHz_tick": 250,
+  "note": "[assumed] interrupt entry and exit, DMA, SPI and CAN drivers"
+ },
+ "provenance": {
+  "instructions": "[sim] QEMU icount, exact for QEMU",
+  "cycles": "[calc] from the table in this file, [recall] of the Cortex-M4 TRM, not verified, no hardware"
+ }
+}

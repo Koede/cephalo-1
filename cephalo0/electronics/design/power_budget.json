@@ -1,0 +1,321 @@
+{
+ "meta": {
+  "file": "power_budget.json",
+  "written_by": "power_budget.py",
+  "tags": "[calc] [sim] [repo file] [assumed], see each entry",
+  "fidelity": "Quasi-steady energy bookkeeping. Rotor power from the sizing.py drive point (Id = 0 FOC, copper, iron, inverter conduction and switching, logic) with the loss part scaled by the simulated/calculated loss ratio of sim S2 (if sims/out/s2_hover.json exists). Pack: stage 1 equivalent circuit, DC resistance only (the 2 s RC pair is not stepped), no temperature, no ageing. Durations of the non-flight phases are assumed. No aerodynamic model: speed scales come from the flight study."
+ },
+ "loss_calibration": {
+  "factor": 0.9523164432290578,
+  "detail": {
+   "p_calc_esc_W": 1209.1523366486354,
+   "p_sim_esc_W_with_iron_added": 1200.4236987963143,
+   "p_sim_esc_W_as_simulated": 1189.530726715811,
+   "p_shaft_W": 1026.0989227799744,
+   "loss_calc_W": 183.05341386866098,
+   "loss_sim_W": 174.3247760163399,
+   "note": "sim motor model has no iron loss: calculated iron loss added; 10 W per rotor unexplained gap between circuit electromagnetic power and te*w is NOT corrected"
+  },
+  "note": "1.0 means the sizing.py calculation is used unchanged; the factor is simulated loss divided by calculated loss at hover (sim S2 at SOC 50 percent)"
+ },
+ "fixed_loads_W": {
+  "avionics_idle": 7.8433794466403155,
+  "avionics_flight": 10.313735177865613,
+  "steering_hold": 3.913043478260869,
+  "steering_move_peak": 70.43478260869566,
+  "steering_flight_mean": 10.76086956521739,
+  "esc_logic_bridge_off_both": 0.54,
+  "bms": 0.15,
+  "power_board_quiescent": 0.3,
+  "rotor_boards_idle_both": 7.553754940711461,
+  "rotor_boards_one_stall_each_both": 114.85375494071147,
+  "ball_idle_total": 16.38713438735178,
+  "prov": "[calc] from repo arms/actuators.json currents, sizing.json fixed rails; converter efficiencies and quiescent currents [assumed]"
+ },
+ "ball_idle_drain": {
+  "W": 16.38713438735178,
+  "hours_to_flat_on_pack": 4.38929701189958,
+  "note": "rotor boards cannot be switched off (no switch between the rings and the bus); 80 Wh pack, 90 percent usable"
+ },
+ "hover_endurance": {
+  "start_soc": 0.9410216368987,
+  "minutes": 3.1,
+  "energy_Wh": 63.52397904340359,
+  "soc_end": 0.1265746429953878,
+  "limit": "bus 26.4 V < cut-off 26.4 V",
+  "v_end": 26.387604792361664,
+  "i_end": 46.58681108904028
+ },
+ "phases": [
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 2.7311890645586536,
+   "pack_loss_Wh": 0.0015991070195186877,
+   "soc_end": 0.9697678917956833,
+   "i_pack_peak_A": 0.4915227768995138,
+   "p_bus_peak_W": 16.38713438735178,
+   "v_bus_min_V": 33.339521905212635,
+   "name": "ball_idle",
+   "duration_s": 600.0,
+   "description": "rolling or waiting as a ball: compute and IMU on, camera off, steering servos unpowered, rotor boards powered (no switch in the ring path), ESC logic off. 10 minutes shown; the idle drain is per hour in the notes.",
+   "prov": "[calc] loads; duration [assumed]",
+   "soc_start": 1.0,
+   "mean_bus_power_W": 16.38713438735192
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.3729767445440349,
+   "pack_loss_Wh": 0.0009055777630924392,
+   "soc_end": 0.9656142136232101,
+   "i_pack_peak_A": 2.0196738522607456,
+   "p_bus_peak_W": 67.13581401792548,
+   "v_bus_min_V": 33.24091854869371,
+   "name": "deploy",
+   "duration_s": 20.0,
+   "description": "arms deployed by spin to 200 rpm and cord payout: 4 winch moves in turn (about 3 s each), rotor spin-up energy in 10 s, steering servos holding",
+   "prov": "[calc] winch loads from repo arms notes (227 N / 103 N cord force of 294 N stall); durations [assumed]",
+   "soc_start": 0.9697678917956833,
+   "mean_bus_power_W": 67.13581401792628
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.8276774437810223,
+   "pack_loss_Wh": 0.021911785313760243,
+   "soc_end": 0.9561491440497486,
+   "i_pack_peak_A": 38.7911766373928,
+   "p_bus_peak_W": 1226.6375225490128,
+   "v_bus_min_V": 31.621560078345077,
+   "name": "spool",
+   "duration_s": 7.0,
+   "description": "both rotors from 0 to 0.88 of hover speed in 7 s (linear speed ramp, flight controller constants)",
+   "prov": "[calc] drive model; ramp [repo flight_params.json controller constants]",
+   "soc_start": 0.9656142136232101,
+   "mean_bus_power_W": 425.6626853730972
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 1.2991283363936077,
+   "pack_loss_Wh": 0.053777941559143005,
+   "soc_end": 0.9410216368987,
+   "i_pack_peak_A": 37.67250829078335,
+   "p_bus_peak_W": 1188.4726286164537,
+   "v_bus_min_V": 31.547478055959857,
+   "name": "lift",
+   "duration_s": 4.499999999999998,
+   "description": "collective from 0.88 to 0.97 at 0.02 per s until the robot leaves the floor",
+   "prov": "[calc]; rates [repo flight_params.json]",
+   "soc_start": 0.9561491440497486,
+   "mean_bus_power_W": 1039.3026691148866
+  },
+  {
+   "name": "hover",
+   "duration_s": 186.0,
+   "energy_pack_terminal_Wh": 63.52397904340359,
+   "soc_start": 0.9410216368987,
+   "soc_end": 0.1265746429953878,
+   "mean_bus_power_W": 1229.4963685820048,
+   "description": "hover at speed scale 1 until the loaded bus reaches 26.4 V (3.3 V per cell)",
+   "prov": "[calc] + [sim] loss factor"
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 1.9814359200653398,
+   "pack_loss_Wh": 0.11683254606663761,
+   "soc_end": 0.9174320052752296,
+   "i_pack_peak_A": 46.00374847434033,
+   "p_bus_peak_W": 1426.6415561738165,
+   "v_bus_min_V": 31.011084923026402,
+   "name": "climb",
+   "duration_s": 5.0,
+   "description": "climb at speed scale 1.05 (thrust x 1.10, about 1 m/s2 of 1.8 m/s2 available at the 2060 rpm cap), 5 s",
+   "prov": "[calc]; scale and duration [assumed]; the flight study's 3 m/s2 is NOT reachable (see sizing.json climb_limit)",
+   "soc_start": 0.9410216368987,
+   "mean_bus_power_W": 1426.6338624470447
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.8832608712586923,
+   "pack_loss_Wh": 0.05949845871388683,
+   "soc_end": 0.9067851172784509,
+   "i_pack_peak_A": 51.817165349043314,
+   "p_bus_peak_W": 1589.873218030499,
+   "v_bus_min_V": 30.682224780839313,
+   "name": "climb_peak_limit",
+   "duration_s": 2.0,
+   "description": "the extreme: rotor B at the 2060 rpm cap (scale 1.088), 2 s, for the peak current",
+   "prov": "[calc]; this is the worst steady current the bus must carry",
+   "soc_start": 0.9174320052752296,
+   "mean_bus_power_W": 1589.8695682656462
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 1.9889798197122164,
+   "pack_loss_Wh": 0.07139726071502674,
+   "soc_end": 0.8834591170745734,
+   "i_pack_peak_A": 28.411391692717007,
+   "p_bus_peak_W": 895.0458617769369,
+   "v_bus_min_V": 31.502730607101192,
+   "name": "descent",
+   "duration_s": 8.0,
+   "description": "descent at speed scale 0.90 (flight study landing_final_descent), 8 s",
+   "prov": "[calc]; scale [repo flight_params.json]; duration [assumed]",
+   "soc_start": 0.9067851172784509,
+   "mean_bus_power_W": 895.0409188704974
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.9944823645945469,
+   "pack_loss_Wh": 0.03596677489198943,
+   "soc_end": 0.8717523864961652,
+   "i_pack_peak_A": 28.48165153189898,
+   "p_bus_peak_W": 895.0363070322106,
+   "v_bus_min_V": 31.424861244315984,
+   "name": "landing",
+   "duration_s": 4.0,
+   "description": "last metres with ground effect: same drive power (ground effect helps thrust, not modelled in the drive)",
+   "prov": "[calc]; duration [assumed]",
+   "soc_start": 0.8834591170745734,
+   "mean_bus_power_W": 895.0341281350921
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.03586248353096094,
+   "pack_loss_Wh": 2.9061487904204138e-05,
+   "soc_end": 0.8713448283878935,
+   "i_pack_peak_A": 0.6602701396295749,
+   "p_bus_peak_W": 21.517490118577076,
+   "v_bus_min_V": 32.588919030395175,
+   "name": "landing_brake",
+   "duration_s": 6.0,
+   "description": "rotors brake to rest by drag and phase-short braking (flight study assumption); only logic draws from the pack",
+   "prov": "[repo flight_params.json landing_brake] [assumed there]; the regeneration option is simulated in S4 and is NOT used here",
+   "soc_start": 0.8717523864961652,
+   "mean_bus_power_W": 21.517490118576564
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 0.24195600750181528,
+   "pack_loss_Wh": 0.0007983521930027493,
+   "soc_end": 0.8685870951996216,
+   "i_pack_peak_A": 2.681240024619415,
+   "p_bus_peak_W": 87.10416270065339,
+   "v_bus_min_V": 32.48652187079662,
+   "name": "leg_stand_up",
+   "duration_s": 10.0,
+   "description": "stand-up from the belly: the two swing servos per rotor lift in turn (one at a time per rotor), 59 percent of stall each",
+   "prov": "[calc]; servo torque fraction from repo arms notes (2.91 of 4.9 N m); duration [assumed]",
+   "soc_start": 0.8713448283878935,
+   "mean_bus_power_W": 87.1041627006535
+  },
+  {
+   "energy_at_bus_Wh": null,
+   "energy_pack_terminal_Wh": 3.142915019762784,
+   "pack_loss_Wh": 0.0022498879855865554,
+   "soc_end": 0.8327271057488029,
+   "i_pack_peak_A": 0.5829769555399351,
+   "p_bus_peak_W": 18.857490118577076,
+   "v_bus_min_V": 32.34688771035691,
+   "name": "leg_stand",
+   "duration_s": 600.0,
+   "description": "standing on the legs, over-centre toggle holds, servos unpowered but the boards are on; 10 minutes shown",
+   "prov": "[calc] loads; duration [assumed]",
+   "soc_start": 0.8685870951996216,
+   "mean_bus_power_W": 18.857490118576706
+  }
+ ],
+ "usable_energy_Wh": {
+  "nominal_pack_Wh": 79.92000000000002,
+  "to_26p4V_loaded_hover": 68.75495063268092,
+  "note": "terminal energy from full to the flight cut-off while hovering; not the cell energy: the pack resistance loss is separate"
+ },
+ "comparison": {
+  "this_design_min": 3.1,
+  "this_design_hover_electrical_W_at_start": 1229.5349943250367,
+  "body_engineer_min": 2.99,
+  "body_engineer_basis": "64 Wh usable (80 percent of 80 Wh) at 1285 W (efficiency 0.80), no pack resistance [repo body/cephalo0-body.md]",
+  "flight_study_60Wh_min": 2.33,
+  "flight_study_80Wh_min": 2.94,
+  "flight_study_basis": "efficiency 0.72 at 21 V (6S), 80 percent usable, mass 4.75 / 4.93 kg [repo flight/cephalo0-flight.md]",
+  "this_design_shaft_W": 1026.0989227799741,
+  "this_design_system_efficiency_shaft_to_pack_terminal_at_start": 0.8345422680248801
+ },
+ "sensitivity_pack_resistance": [
+  {
+   "pack_R_mohm": 25.0,
+   "soc_at_hover_start": 0.9413656813061063,
+   "hover_min": 3.35,
+   "limit": "bus 26.4 V < cut-off 26.4 V",
+   "soc_end": 0.07652682039108054
+  },
+  {
+   "pack_R_mohm": 40.0,
+   "soc_at_hover_start": 0.9410216368987,
+   "hover_min": 3.1,
+   "limit": "bus 26.4 V < cut-off 26.4 V",
+   "soc_end": 0.1265746429953878
+  },
+  {
+   "pack_R_mohm": 60.0,
+   "soc_at_hover_start": 0.9405283579887225,
+   "hover_min": 2.5166666666666666,
+   "limit": "bus 26.4 V < cut-off 26.4 V",
+   "soc_end": 0.26732211553559404
+  },
+  {
+   "pack_R_mohm": 88.0,
+   "soc_at_hover_start": 0.9397576286924515,
+   "hover_min": 1.4916666666666667,
+   "limit": "bus 26.4 V < cut-off 26.4 V",
+   "soc_end": 0.5328243441410603
+  }
+ ],
+ "sensitivity_loss_factor": [
+  {
+   "loss_factor": 1.0,
+   "hover_min": 3.066666666666667
+  },
+  {
+   "loss_factor": 0.9523164432290578,
+   "hover_min": 3.1
+  },
+  {
+   "loss_factor": 1.4284746648435869,
+   "hover_min": 2.816666666666667
+  }
+ ],
+ "sensitivity_cutoff": [
+  {
+   "v_cut": 24.0,
+   "hover_min": 3.466666666666667
+  },
+  {
+   "v_cut": 26.4,
+   "hover_min": 3.1
+  },
+  {
+   "v_cut": 28.0,
+   "hover_min": 2.175
+  }
+ ],
+ "peak_currents": {
+  "max_thrust_soc90": {
+   "bus_V": 30.619407817772196,
+   "pack_A": 51.91886148161432,
+   "power_W": 1560.6464334561797
+  },
+  "max_thrust_soc15": {
+   "bus_V": 25.931906439634986,
+   "pack_A": 61.303814929325796,
+   "power_W": 1560.6464334561797
+  }
+ },
+ "regen_energy_J_returned_to_pack_S4": {
+  "a_bms_closed": 391.96664981703304,
+  "b_bms_charge_oc_trip_at_25A": 11.960738661191776
+ },
+ "sim_links": {
+  "s2": true,
+  "s3": true,
+  "s4": true
+ }
+}

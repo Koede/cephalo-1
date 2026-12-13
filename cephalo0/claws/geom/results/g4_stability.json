@@ -1,0 +1,314 @@
+{
+ "tags": "[calc] closed form / script, [repo] existing stance numbers, [assumed] CG model and friction",
+ "design_point": {
+  "theta1": 15.0,
+  "phi2": 80.0,
+  "L1": 90.0,
+  "L2": 50.0
+ },
+ "foot_radius_mm": 230.61573324936268,
+ "dome_base_height_mm": 222.53410170983727,
+ "support_polygon_point_feet": {
+  "vertices_mm": [
+   [
+    163.06994882893233,
+    163.0699488289323
+   ],
+   [
+    -163.0699488289323,
+    163.06994882893233
+   ],
+   [
+    -163.06994882893235,
+    -163.0699488289323
+   ],
+   [
+    163.06994882893227,
+    -163.06994882893235
+   ]
+  ],
+  "shape": "square, feet at the lune spines (pole points)",
+  "inscribed_margin_mm": 163.0699488289323,
+  "margin_calc_rho_cos45": 163.0699488289323,
+  "area_mm2": 106367.23284428241,
+  "vertex_distance_mm": 230.61573324936268,
+  "feet_spacing_mm": 326.13989765786465,
+  "claw_to_claw_gap_mm_calc": 326.13989765786465
+ },
+ "support_polygon_flat_toe_pad_calc": {
+  "c=1.0": {
+   "pad_sector_radius_mm": 17.291616465790582,
+   "margin_mm": 180.36156529472288,
+   "margin_gain_mm": 17.291616465790582,
+   "area_mm2": 129863.32135718608,
+   "height_lost_mm": 1.0
+  },
+  "c=2.0": {
+   "pad_sector_radius_mm": 24.413111231467404,
+   "margin_mm": 187.4830600603997,
+   "margin_gain_mm": 24.41311123146741,
+   "area_mm2": 140085.60485483953,
+   "height_lost_mm": 2.0
+  },
+  "c=3.0": {
+   "pad_sector_radius_mm": 29.8496231131986,
+   "margin_mm": 192.9195719421309,
+   "margin_gain_mm": 29.84962311319859,
+   "area_mm2": 148103.452557714,
+   "height_lost_mm": 3.0
+  }
+ },
+ "support_polygon_note": "The lune extends OUTWARD from its spine (pole), so the polygon edge between two neighbouring feet is the line through the two spines; a toe pad or rocker adds support only outward of that edge: the pad margin gain is the pad radius if the load can sit at the pad's outer rim, 0 if it sits at the pole.  Rounding the pole tip with a 5 mm sphere changes the margin by < 5 mm.",
+ "tip_angle_table": [
+  {
+   "M_kg": 2.0,
+   "z_dome_cg_mm": 15.0,
+   "cg_height_mm": 165.8179458139456,
+   "cg_above_dome_base_mm": -56.71615589589166,
+   "tip_angle_point_feet_deg": 44.52128075224622,
+   "tip_angle_toward_vertex_deg": 54.28300780576646,
+   "tip_angle_pad2mm_best_case_deg": 48.85386235389985,
+   "m_dome_kg": 0.8199999999999998
+  },
+  {
+   "M_kg": 2.0,
+   "z_dome_cg_mm": 45.0,
+   "cg_height_mm": 178.11794581394562,
+   "cg_above_dome_base_mm": -44.41615589589165,
+   "tip_angle_point_feet_deg": 42.474622244775006,
+   "tip_angle_toward_vertex_deg": 52.3190033377283,
+   "tip_angle_pad2mm_best_case_deg": 46.7903172074228,
+   "m_dome_kg": 0.8199999999999998
+  },
+  {
+   "M_kg": 2.0,
+   "z_dome_cg_mm": 75.0,
+   "cg_height_mm": 190.4179458139456,
+   "cg_above_dome_base_mm": -32.116155895891666,
+   "tip_angle_point_feet_deg": 40.576058694825335,
+   "tip_angle_toward_vertex_deg": 50.45372900655317,
+   "tip_angle_pad2mm_best_case_deg": 44.85750264902861,
+   "m_dome_kg": 0.8199999999999998
+  },
+  {
+   "M_kg": 3.0,
+   "z_dome_cg_mm": 15.0,
+   "cg_height_mm": 189.72333111257618,
+   "cg_above_dome_base_mm": -32.8107705972611,
+   "tip_angle_point_feet_deg": 40.679535773461744,
+   "tip_angle_toward_vertex_deg": 50.55649591954792,
+   "tip_angle_pad2mm_best_case_deg": 44.96330948600295,
+   "m_dome_kg": 1.8199999999999998
+  },
+  {
+   "M_kg": 3.0,
+   "z_dome_cg_mm": 45.0,
+   "cg_height_mm": 207.92333111257616,
+   "cg_above_dome_base_mm": -14.610770597261109,
+   "tip_angle_point_feet_deg": 38.106352959699464,
+   "tip_angle_toward_vertex_deg": 47.9621540846729,
+   "tip_angle_pad2mm_best_case_deg": 42.31631981268018,
+   "m_dome_kg": 1.8199999999999998
+  },
+  {
+   "M_kg": 3.0,
+   "z_dome_cg_mm": 75.0,
+   "cg_height_mm": 226.12333111257618,
+   "cg_above_dome_base_mm": 3.5892294027389084,
+   "tip_angle_point_feet_deg": 35.79744284942712,
+   "tip_angle_toward_vertex_deg": 45.56353266545779,
+   "tip_angle_pad2mm_best_case_deg": 39.913067425966545,
+   "m_dome_kg": 1.8199999999999998
+  },
+  {
+   "M_kg": 4.0,
+   "z_dome_cg_mm": 15.0,
+   "cg_height_mm": 201.67602376189146,
+   "cg_above_dome_base_mm": -20.858077947945816,
+   "tip_angle_point_feet_deg": 38.95809613643404,
+   "tip_angle_toward_vertex_deg": 48.829943097214155,
+   "tip_angle_pad2mm_best_case_deg": 43.196156156000995,
+   "m_dome_kg": 2.82
+  },
+  {
+   "M_kg": 4.0,
+   "z_dome_cg_mm": 45.0,
+   "cg_height_mm": 222.82602376189143,
+   "cg_above_dome_base_mm": 0.29192205205416144,
+   "tip_angle_point_feet_deg": 36.19764781754039,
+   "tip_angle_toward_vertex_deg": 45.984191623980195,
+   "tip_angle_pad2mm_best_case_deg": 40.33152326038875,
+   "m_dome_kg": 2.82
+  },
+  {
+   "M_kg": 4.0,
+   "z_dome_cg_mm": 75.0,
+   "cg_height_mm": 243.97602376189144,
+   "cg_above_dome_base_mm": 21.441922052054167,
+   "tip_angle_point_feet_deg": 33.75817897082497,
+   "tip_angle_toward_vertex_deg": 43.38748538844237,
+   "tip_angle_pad2mm_best_case_deg": 37.76852988904967,
+   "m_dome_kg": 2.82
+  },
+  {
+   "M_kg": 5.0,
+   "z_dome_cg_mm": 15.0,
+   "cg_height_mm": 208.8476393514806,
+   "cg_above_dome_base_mm": -13.686462358356664,
+   "tip_angle_point_feet_deg": 37.98300988428391,
+   "tip_angle_toward_vertex_deg": 47.83573431841279,
+   "tip_angle_pad2mm_best_case_deg": 42.1886082430266,
+   "m_dome_kg": 3.82
+  },
+  {
+   "M_kg": 5.0,
+   "z_dome_cg_mm": 45.0,
+   "cg_height_mm": 231.76763935148063,
+   "cg_above_dome_base_mm": 9.233537641643352,
+   "tip_angle_point_feet_deg": 35.12992756385138,
+   "tip_angle_toward_vertex_deg": 44.85726298690268,
+   "tip_angle_pad2mm_best_case_deg": 39.213347335100885,
+   "m_dome_kg": 3.82
+  },
+  {
+   "M_kg": 5.0,
+   "z_dome_cg_mm": 75.0,
+   "cg_height_mm": 254.6876393514806,
+   "cg_above_dome_base_mm": 32.15353764164334,
+   "tip_angle_point_feet_deg": 32.63039092213186,
+   "tip_angle_toward_vertex_deg": 42.16035524256826,
+   "tip_angle_pad2mm_best_case_deg": 36.57378179708675,
+   "m_dome_kg": 3.82
+  }
+ ],
+ "reference_cases_at_4kg": {
+  "cg_model": "dome (incl. shoulder servos) at +45 mm above the dome base [assumed; solid hemisphere 3R/8 = 56], claws at their shell CG 68.6 mm below the claw top, links and elbow servos at the elbow",
+  "cg_height_mm": 222.82602376189143,
+  "tip_angle_deg": 36.19764781754039,
+  "tip_angle_if_CG_at_dome_base_plane_deg": 36.23345191438296,
+  "note": "the 'CG at the dome base plane' row is the same convention legs_up used (CG at the ball centre): height = dome base height"
+ },
+ "cg_offset_sensitivity_4kg": {
+  "d=0": {
+   "margin_mm": 163.0699488289323,
+   "tip_angle_deg": 36.19764781754039
+  },
+  "d=5": {
+   "margin_mm": 158.0699488289323,
+   "tip_angle_deg": 35.35140503779904
+  },
+  "d=10": {
+   "margin_mm": 153.0699488289323,
+   "tip_angle_deg": 34.48705114770432
+  },
+  "d=20": {
+   "margin_mm": 143.0699488289323,
+   "tip_angle_deg": 32.703310923708976
+  },
+  "d=40": {
+   "margin_mm": 123.0699488289323,
+   "tip_angle_deg": 28.91248822717177
+  }
+ },
+ "rocker_foot_idealised_upper_bound_deg_4kg": {
+  "value": 65.9347586122948,
+  "note": "[calc] idealised: claw leans with the body (bars are stiff), contact rolls out along the 150 mm face, legs rigid, no slip, dome never touches; treat as an upper bound, not a design value"
+ },
+ "slope": {
+  "tip_limit_worst_direction_deg_4kg": 36.19764781754039,
+  "tip_limit_along_a_leg_deg_4kg": 45.984191623980195,
+  "friction_slip_limits": {
+   "mu=0.3": {
+    "slip_limit_deg": 16.69924423399362
+   },
+   "mu=0.5": {
+    "slip_limit_deg": 26.56505117707799
+   },
+   "mu=0.8": {
+    "slip_limit_deg": 38.659808254090095
+   },
+   "mu=1.0": {
+    "slip_limit_deg": 45.0
+   }
+  },
+  "reading": "slope limit = min(tip, slip); with mu below ~0.73 the feet slip before the robot tips.  mu values [assumed]: PETG tip on a smooth floor 0.3 to 0.5, rubber 0.8 to 1.0.  Static, rigid legs, no levelling."
+ },
+ "one_leg_lifted": {
+  "cg_on_axis_margin_mm": -2.842170943040401e-14,
+  "verdict": "CG on the axis lies exactly ON the hypotenuse (the line through the two neighbouring feet): margin 0.0 mm, not inside.",
+  "max_margin_mm_calc": 95.47491356523615,
+  "cg_shift_for_max_margin_mm": 95.47491356523615,
+  "shift_needed": {
+   "margin=10.0": {
+    "cg_shift_mm": 10.0,
+    "dome_tilt_deg": 2.5721874252592447,
+    "leg_i_plus_2_retraction_mm": 10.349587061509261,
+    "check_margin": 10.0
+   },
+   "margin=20.0": {
+    "cg_shift_mm": 20.0,
+    "dome_tilt_deg": 5.149577186772724,
+    "leg_i_plus_2_retraction_mm": 20.699174123018523,
+    "check_margin": 20.0
+   },
+   "margin=40.0": {
+    "cg_shift_mm": 40.0,
+    "dome_tilt_deg": 10.341350813155014,
+    "leg_i_plus_2_retraction_mm": 41.398348246037045,
+    "check_margin": 40.0
+   }
+  },
+  "vertical_travel_of_attach_at_fixed_radius_mm": {
+   "down_to": -102.26256184541204,
+   "up_to": 102.26256184541204,
+   "from_stance_z": -72.53410170983727,
+   "note": "chain reach |A-P0| <= L1+L2 = 140 mm; elbow/pin stops not applied"
+  },
+  "planar_legs_note": "Each leg moves only in its radial plane (shoulder and elbow axes tangential).  The feet cannot be placed off their radial lines, so the body cannot be translated sideways over the triangle; the shift has to come from tilting the dome with leg lengths (above).  A third axis per leg (hip yaw about the vertical) would give real body translation: not designed."
+ },
+ "existing_cephalo0": {
+  "rev6_1_stance": {
+   "foot_radius_A_B_mean_mm": [
+    261.6,
+    271.0,
+    266.3
+   ],
+   "belly_clearance_mm": 60.1,
+   "ball_centre_height_mm": 210.15,
+   "tip_angle_deg": 41.4,
+   "reach_mm": 317.4,
+   "tag": "[repo] legs_up/cephalo0-legs-up.md section 2 (rev 6.1 CAD)"
+  },
+  "rev5_stance": {
+   "foot_radius_mm": 267.8,
+   "tip_angle_deg": 42.0,
+   "tag": "[repo] rev5/cephalo0-rev5.md"
+  },
+  "stage0_stance": {
+   "foot_radius_A_B_mm": [
+    213.4,
+    223.4
+   ],
+   "belly_clearance_mm": 104.6,
+   "tip_angle_deg": 31.2,
+   "tag": "[repo] cephalo0_joints.json / cephalo0-joints.md"
+  },
+  "note": "The repo has no 42 deg limit: 42.0 (rev 5) and 41.4 (rev 6.1) are the achieved tip angles of those stances, with the CG taken at the ball centre.  The brief's '213/223 mm and 42 deg' mixes the Stage 0 radius with the rev 5 angle.",
+  "one_leg_lift": "same geometry (four legs at 90 deg, A feet 261.6 / B feet 271.0): lifting any foot leaves the CG on the line through the two feet next to it: margin 0, same as the claw tetrapod [calc]"
+ },
+ "comparison": {
+  "claw": {
+   "foot_radius_mm": 230.61573324936268,
+   "dome_base_or_ball_centre_height_mm": 222.53410170983727,
+   "tip_angle_CG_at_ball_centre_convention_deg": 36.23345191438296,
+   "tip_angle_with_CG_model_4kg_deg": 36.19764781754039,
+   "reach_to_claw_outer_edge_mm": 380.6157332493627
+  },
+  "rev6_1": {
+   "foot_radius_mm": 266.3,
+   "height_mm": 210.15,
+   "tip_angle_deg": 41.4,
+   "reach_mm": 317.4
+  }
+ }
+}

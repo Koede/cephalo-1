@@ -1,0 +1,66 @@
+{
+ "sim": "s3_spoolup",
+ "question": "What is the pack current peak and bus minimum during spool-up of both rotors at the 45 A current limit, at full and nearly empty pack?",
+ "criteria": [
+  {
+   "text": "soc90: pack current peak <= 65 A (flight study peak 68 A at 27 V on 8S)",
+   "ok": true
+  },
+  {
+   "text": "soc90: bus never below 26.4 V",
+   "ok": true
+  },
+  {
+   "text": "soc90: modulation <= 1.0 (current loop not voltage-starved)",
+   "ok": true
+  },
+  {
+   "text": "soc90: both rotors reach 95 % of hover speed within 4 s",
+   "ok": true
+  },
+  {
+   "text": "soc15: pack current peak <= 65 A (flight study peak 68 A at 27 V on 8S)",
+   "ok": true
+  },
+  {
+   "text": "soc15: bus never below 26.4 V",
+   "ok": false
+  },
+  {
+   "text": "soc15: modulation <= 1.0 (current loop not voltage-starved)",
+   "ok": true
+  },
+  {
+   "text": "soc15: both rotors reach 95 % of hover speed within 4 s",
+   "ok": true
+  }
+ ],
+ "results": {
+  "soc90": {
+   "i_pack_peak_A": 52.57158171228696,
+   "v_bus_min_V": 30.761159987206295,
+   "mod_max": 0.8479372882753164,
+   "t95_B_s": 2.8598000000018304,
+   "t95_A_s": 2.8574000000018254,
+   "iq_peak_A": 45.17463901715722,
+   "w_final_B": 198.30361847121117,
+   "w_final_A": 173.0924676815351,
+   "p_bus_peak_W": 1617.1628358321477,
+   "soc0": 0.9
+  },
+  "soc15": {
+   "i_pack_peak_A": 50.959148991911434,
+   "v_bus_min_V": 26.392425151641355,
+   "mod_max": 0.9396474233820309,
+   "t95_B_s": 3.183500000002513,
+   "t95_A_s": 3.176200000002498,
+   "iq_peak_A": 45.14391295488475,
+   "w_final_B": 197.35588590816897,
+   "w_final_A": 172.36834943426882,
+   "p_bus_peak_W": 1345.10498206598,
+   "soc0": 0.15
+  }
+ },
+ "passed": false,
+ "notes": ""
+}

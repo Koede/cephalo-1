@@ -1,0 +1,12 @@
+P2  take-off from the ground: RANGE_LOSS and FLOW_LOSS must not be judged while the controller is still in SPOOL or LIFT (open-loop climb).  On the ground the belly range reads below the 20 mm minimum of the sensor board and the flow is invalid too, so with the shipping matrix the take-off is aborted in every run: RANGE_LOSS and FLOW_LOSS are raised 10 ms after CMD_TAKEOFF and the FSM goes PROP_SPOOL -> SPINDOWN at once (cosim disagreement D4, traces/D4_takeoff_base.log).  P1 (matrix change in PROP_SPOOL only) was not enough: the same loss then fires on entry to PROP_FLY (traces/cp_hover_p1.log).  Supersedes P1.  Open point: LIFT has no timeout, so a range sensor that never turns valid lets the climb run to the speed limit.
+--- a/src/cx_flight.c
++++ b/src/cx_flight.c
+@@ -352,7 +352,7 @@
+   if (f->radio_seen && motors && (uint32_t)(now - f->radio.last_us) > (uint32_t)f->cfg.radio_timeout_ms * 1000u) m |= 1u << F_RADIO_LOSS;
+   if (f->imu_hot) m |= 1u << F_FC_TEMP;
+   for (int i = 0; i < 2; ++i) if (f->rstat_valid[i] && ((f->rstat[i][3] & (ROTOR_FL_BUSA_ERR | ROTOR_FL_BUSB_ERR)) || (f->rstat[i][1] & 0x0F))) { if (motors) m |= 1u << F_SERVO_FAULT; }
+-  if (fsm_is_air(s)) {
++  if (fsm_is_air(s) && f->cs.mode >= CTRL_FLY) {            /* P2: the loss of range or flow is judged only once the controller is in height control; in SPOOL and LIFT it is climbing open loop and the belly range reads below its 20 mm minimum */
+     const bool fresh = f->sens.last_us && (uint32_t)(now - f->sens.last_us) < 200000u;
+     if (!fresh || !(f->sens.last.valid & SENS_V_RANGE)) m |= 1u << F_RANGE_LOSS;
+     if (!fresh || !(f->sens.last.valid & SENS_V_FLOW)) m |= 1u << F_FLOW_LOSS;

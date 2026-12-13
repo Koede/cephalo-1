@@ -1,0 +1,73 @@
+{
+ "today_cg_z_mm_from_CAD_list_raw": -30.028256732411684,
+ "validation_gap_mm": -12.154256732411685,
+ "validation_note": "my sum of parts_table COMs gives -30.0 mm for today vs -17.9 mm in the repo robot CAD list; cause not found (probably the rev5 arm-lump COMs in parts_table versus the rev 6.1 arm models); treat every CG below as +-15 mm",
+ "drawn_only_today_cg_z_mm": -17.98,
+ "repo_MJCF_today_cg_z_mm": -17.874,
+ "repo_note": "body3 MJCF ball-mode CG z -17.874 mm incl. 24 g ballast and masses x1.05 [repo]; the raw CAD sum here has no ballast",
+ "claw_shell_centroid_z_mm": -55.46479089470326,
+ "z_assumptions_mm": {
+  "relocated_boards": {
+   "sensor_board": 0.0,
+   "sensor_sleeve": 0.0,
+   "rotor_board_A": 10.0,
+   "rotor_board_B": 10.0,
+   "rotor_board_screws_A": 10.0,
+   "rotor_board_screws_B": 10.0
+  },
+  "tip_pads": -145.0,
+  "leg_mechanism_case_a": 0.0,
+  "leg_mechanism_case_b": -60.0,
+  "dome_base": 0.0
+ },
+ "cases": {
+  "low | a: leg servos/links at the rim (z 0)": {
+   "raw_mass_g": 2461.1200000000003,
+   "cg_z_mm": 12.985870860111975,
+   "dome_side_mass_g": 1932.7200000000003,
+   "lunes_mass_g": 528.4,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 924.7965975603195,
+   "sign": "above the sphere centre: the closed ball is statically unstable claws-down"
+  },
+  "low | b: leg servos/links in the lower hemisphere (z -60)": {
+   "raw_mass_g": 2461.1200000000003,
+   "cg_z_mm": -4.664629724987489,
+   "dome_side_mass_g": 1932.7200000000003,
+   "lunes_mass_g": 528.4,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 395.8532665810923,
+   "sign": "below the centre: claws-down is the stable rest"
+  },
+  "planned | a: leg servos/links at the rim (z 0)": {
+   "raw_mass_g": 3720.6500000000005,
+   "cg_z_mm": 3.763392524463465,
+   "dome_side_mass_g": 2811.2500000000005,
+   "lunes_mass_g": 909.4,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 980.2640393559287,
+   "sign": "above the sphere centre: the closed ball is statically unstable claws-down"
+  },
+  "planned | b: leg servos/links in the lower hemisphere (z -60)": {
+   "raw_mass_g": 3720.6500000000005,
+   "cg_z_mm": -15.652569740194588,
+   "dome_side_mass_g": 2811.2500000000005,
+   "lunes_mass_g": 909.4,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 100.64004695400969,
+   "sign": "below the centre: claws-down is the stable rest"
+  },
+  "high | a: leg servos/links at the rim (z 0)": {
+   "raw_mass_g": 4728.950000000001,
+   "cg_z_mm": -0.5662173111321206,
+   "dome_side_mass_g": 3454.250000000001,
+   "lunes_mass_g": 1274.7,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 996.6105611684699,
+   "sign": "below the centre: claws-down is the stable rest"
+  },
+  "high | b: leg servos/links in the lower hemisphere (z -60)": {
+   "raw_mass_g": 4728.950000000001,
+   "cg_z_mm": -22.668375295462678,
+   "dome_side_mass_g": 3454.250000000001,
+   "lunes_mass_g": 1274.7,
+   "ballast_to_reach_minus17p9_g_at_z_minus100": 0.0,
+   "sign": "below the centre: claws-down is the stable rest"
+  }
+ }
+}

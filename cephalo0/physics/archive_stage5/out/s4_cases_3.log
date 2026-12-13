@@ -1,0 +1,12 @@
+== cg
+PASS  [cg0.001] H5 CG error 1 mm (x 0.8, y -0.6 mm): tilt below 10 deg, stage below 95 %  tilt max 1.4 deg, stage max 43 %, xy rms 0.51/0.37 m, xy max 0.86 m
+PASS  [cg0.002] H5 CG error 2 mm (x 1.6, y -1.2 mm): tilt below 10 deg, stage below 95 %  tilt max 2.0 deg, stage max 77 %, xy rms 1.03/0.47 m, xy max 2.04 m
+   cg: 92 s wall
+== cg_hi
+PASS  [cg0.003] H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %  tilt max 2.4 deg, stage max 89 %, xy rms 2.06/2.01 m, xy max 3.60 m
+PASS  [cg0.004] H5 CG error 4 mm (x 3.2, y -2.4 mm): tilt below 10 deg, stage below 95 %  tilt max 4.4 deg, stage max 89 %, xy rms 11.09/5.74 m, xy max 15.59 m
+   cg_hi: 92 s wall
+== draught_hi
+PASS  [draught1.5] H3 draught 1.5 m/s from 3 s: tilt below 20 deg, excursion below 1.5 m  tilt max 3.5 deg, excursion 1.23 m (end 1.02), stage max 53 %, z err rms 0.03 m, z end 1.02 m
+FAIL  [draught2.0] H3 draught 2.0 m/s from 3 s: tilt below 20 deg, excursion below 1.5 m  tilt max 4.9 deg, excursion 1.66 m (end 1.27), stage max 69 %, z err rms 0.03 m, z end 1.02 m
+   draught_hi: 105 s wall

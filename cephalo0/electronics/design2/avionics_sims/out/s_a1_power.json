@@ -1,0 +1,88 @@
+{
+ "sim": "s_a1_power",
+ "question": "Do the rails come up in order and does 3V3D survive a bus sag, and what exactly happens in a bus collapse?",
+ "criteria": [
+  {
+   "text": "power-up order: 12 V rail first, then 5 V (3.5 V), then the LDO output, then 3V3D",
+   "ok": true
+  },
+  {
+   "text": "3V3D never above 3.6 V during power-up (MCU absolute maximum margin)",
+   "ok": true
+  },
+  {
+   "text": "after 3V3D first crosses 3.0 V it never falls back below 3.0 V (one clean rise, no restart loop of the MCU)",
+   "ok": true
+  },
+  {
+   "text": "3V3D steady value between 3.1 and 3.4 V",
+   "ok": true
+  },
+  {
+   "text": "FAULT_N (ESC A) stays below 0.5 V through power-up, sag and collapse (MCU stub is not driving MOTOR_EN here, so this is the default state)",
+   "ok": true
+  },
+  {
+   "text": "2.8 A servo move: 5 V rail moves by less than 50 mV",
+   "ok": true
+  },
+  {
+   "text": "2.8 A servo move: 3V3D moves by less than 30 mV",
+   "ok": true
+  },
+  {
+   "text": "bus sag to 14.5 V for 20 ms: 12 V rail stays above 11.5 V",
+   "ok": true
+  },
+  {
+   "text": "bus sag to 14.5 V for 20 ms: 3V3D stays above the MCU brown-out level",
+   "ok": true
+  },
+  {
+   "text": "12 V buck turn-off by the enable divider: 12 V rail falls below 11 V within 10 ms of an 8 V bus",
+   "ok": true
+  },
+  {
+   "text": "brownout (8 V bus, 20 ms): the hold-up of 3V3D above the MCU brown-out level is MEASURED and recorded (it is short; the MCU resets and re-boots disarmed, that is the designed response)",
+   "ok": true
+  },
+  {
+   "text": "after the bus returns, 3V3D is back above 3.0 V within 30 ms",
+   "ok": true
+  },
+  {
+   "text": "through the collapse FAULT_N never goes high (motors stay disabled)",
+   "ok": true
+  }
+ ],
+ "results": {
+  "t_bus_21V_ms": 35.48566469549021,
+  "t_v12_ok_ms": 39.255060023652305,
+  "t_v5_ok_ms": 39.6634009462762,
+  "t_v3v3_ok_ms": 39.61330838929124,
+  "t_3v3d_ok_ms": 39.62461737122725,
+  "t_v5_3p5V_ms": 39.465880124837916,
+  "v3v3d_max_during_powerup_V": 3.283176846,
+  "v3v3d_dip_after_first_crossing_V": 0.28241530599999987,
+  "v3v3d_steady_V": 3.275714652,
+  "v3v3d_min_after_first_crossing_V": 3.00076154,
+  "por_ok_ms": 46.263108862360816,
+  "por_ok_after_3v3d_ms": 6.638491491133568,
+  "fault_n_A_max_V_whole_run": 0.008618355732,
+  "v12_during_servo_move_V": 11.988891114,
+  "v5_change_during_servo_move_mV": -0.6930999999994469,
+  "v3v3d_change_during_servo_move_mV": -1.2000000104706032e-05,
+  "sag_14p5V_v12_min_V": 11.98200621,
+  "sag_14p5V_3v3d_min_V": 3.275714683,
+  "collapse_v12_below_11V_after_ms": -0.05572357768951486,
+  "collapse_3v3d_below_BOR_after_ms": 0.7158807964244007,
+  "collapse_3v3d_min_V": 0.01452223662,
+  "collapse_3v3d_below_logic_min_after_ms": 1.0129759303784958,
+  "collapse_v5_min_V": 0.2689019492,
+  "collapse_v12_min_V": 0.9540094828,
+  "collapse_recovery_3v3d_ok_after_bus_back_ms": 1.0724945001685249,
+  "fault_n_A_peak_V_after_collapse": 0.008618355732
+ },
+ "passed": true,
+ "notes": "BOR 2.7 V [assumed], gate minimum supply 1.65 V [recall]. Averaged buck: no ripple. Loads assumed (150 mA on 3V3D, 1.4 A on 5 V)."
+}

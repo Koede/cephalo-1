@@ -1,0 +1,620 @@
+{
+ "review": "Cephalo-0 mechanics and electronics, adversarial review",
+ "date": "2026-12-06",
+ "reference": "committed stage 6 state (git HEAD 020cc5f, read-only copies) first; then the delivered working tree: rev6 6.1, body3, design2 v3",
+ "severity_scale": [
+  "stops the build",
+  "stops the flight",
+  "degrades",
+  "cosmetic"
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "stops the build",
+   "area": "geometry",
+   "status": "CONFIRMED",
+   "title": "Avionics rib av_rib_2 cuts through the stowed arm 3 tip segment",
+   "claim": "body2: 60 of 60 body checks, no part touches another. body3: the body fits the rev 6.1 arms (body3 checks 61 PASS, 1 FAIL).",
+   "did": "Voxel point test at 0.5 mm pitch of every arm segment against every body part in the stowed pose. Then the exact manifold3d boolean of the two MJCF meshes.",
+   "result": "Segment a3_seg5 against F:av_rib_2: 108 surface voxels, depth 1.5 mm. Exact overlap 306.5 mm3, box x -3..3, y -110..-91.5, z 246.5..249.5 in the file frame (robot at +150 mm) [CAD]. Identical in body2 and body3 (arm 3 seg 5 and the rib did not change). The body checks test the arm pocket parts and the swing pocket against the body. They never test a whole stowed arm segment against a rib.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_geom_voxel_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_check_rib_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_check_rib_body2_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_check.py"
+   ],
+   "fix": "Move the rib azimuth off the arm 3 slot or cut a 6 mm notch in the rib. Add a check of every stowed arm segment against every body solid (not only the pockets).",
+   "owner": "body engineer (body3)",
+   "rank": 1
+  },
+  {
+   "id": "F02",
+   "severity": "stops the flight",
+   "area": "geometry",
+   "status": "CONFIRMED",
+   "title": "Rotor B arm hub crosses the rotor A lock housing and cam sleeve in the propeller pose",
+   "claim": "body3 section 1 item 2: the annulus r 110 to 134 mm is a free layer, A hardware up to z -57 mm, B hardware down to z -58 mm, checked by turning both rotors through 360 deg. rev6: swept ring clearance 2.89 mm (A) and 1.40 mm (B).",
+   "did": "Turned each rotor through 360 deg in 6 deg steps in the propeller pose (body3 robot MJCF), voxel test of its arm segments against all the other bodies. Then exact manifold3d overlap of the flagged pairs at 2 deg steps.",
+   "result": "Rotor A sweep: 0 hits. Rotor B sweep: 32 hits, all arm 1 and arm 3 segment 0 (the B hub, 49184 mm3) against arm0/arm2 housing_L2 and cam_sleeve_L2 (rotor A lock hardware). Exact overlap: housing up to 14.1 mm3 (window 104 to 128 deg of relative angle), cam sleeve up to 12.8 mm3 (102 to 126 deg), repeated 180 deg later. Overlap box about 7 x 5 x 4 mm at r about 132 mm, z -62 to -58 mm, depth 1.0 mm [CAD]. With the body2 housing (1532 mm3) the same pair has 0.00 mm3. The body3 housing is 1778 mm3. So the body3 enlargement made it. Four crossings per relative turn. Relative speed at hover is 1744 + 2045 rpm [repo], which is 63 Hz, so about 250 strikes per second if the CAD is built as drawn.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_geom_sweep_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_geom_sweep_body3.json",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_check_rz_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_fine_housing.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_pair_fine_cam.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_fig_crossing.png"
+   ],
+   "fix": "Trim housing_L2 and cam_sleeve_L2 by 1.5 mm on the face that meets the B hub, or lower the B hub. Add the propeller-pose rotor sweep (both rotors, all relative angles, whole arm hardware) to body_checks.py as a new line. Keep the old sweep line.",
+   "owner": "body engineer (body3), with the arm engineer (B hub shape)",
+   "rank": 2
+  },
+  {
+   "id": "F03",
+   "severity": "stops the flight",
+   "area": "electronics",
+   "status": "PLAUSIBLE",
+   "title": "The motor model and the rotor position sensing are not the real RO80 and not a proven sensor set-up",
+   "claim": "body_spec.json motor: R 0.0425 ohm, L 60 uH, 14 pole pairs, Kt 0.0788 (the file tags R, L, pole pairs as [assumed]). firmware cx_esc.c line 13 uses the same. Encoder: AS5047P-class chip with a 28-pole ring magnet (body2 body_spec, tagged [assumed]).",
+   "did": "Searched public RO80 KV105 pages. Re-ran the copper loss, the two-node winding model of body2 section 5 and the pack flight time with the vendor numbers. Searched the AS5047P magnet requirement.",
+   "result": "Vendor [web]: 21 pole pairs (one third-party listing only, not the CubeMars page), phase-to-phase R 120 mohm, L 103 uH, Kt 0.087 (search-result text of an earlier search, page not opened), rated 1.3 N m at 15 A and 48 V, peak 4 N m at 50 A, no-load 5040 rpm, standard (Hall) version 352 g, Lite 265 g. (a) With the wrong pole-pair count the electrical angle is wrong and the motor cannot be commutated. (b) R 60 mohm per phase-equivalent (120 / 2) gives 89 W (Kt 0.087) to 109 W (Kt 0.0788) copper loss per motor at 2.74 N m, against 77 W in the repo [calc]. Winding after 164 s of hover: 94 C (repo R, no temperature feedback), 107 C (repo R with +0.393 %/K), 119 C (vendor R, Kt 0.087), 144 C and the 130 C abort at 144 s (vendor R, Kt 0.0788). With R12 0.5 K/W the vendor case reaches 132 C [calc, own two-node model, constants of body2 assumed there]. (c) Body3 power 1363 W gives 2.70 min of hover with the design pack (doc 2.73). With 60 mohm pack, 85 % usable capacity it is 1.68 min, with the vendor copper loss added 1.52 min [calc]. (d) The AS5047P is an on-axis chip made for a 2-pole diametric magnet [web: forum threads, datasheet reference magnet 8 mm x 3 mm]. A 28-pole ring is not a documented use. The hollow mast leaves no on-axis place. No Hall input appears in the ESC BOM, although the repo chose the 352 g Hall version.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_motor_thermal_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_motor_thermal.py",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_hover_time_out.txt",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_hover_time.py",
+    "/home/user/cephalo-1/cephalo0/body3/body_spec.json (motor)",
+    "/home/user/cephalo-1/cephalo0/firmware/src/cx_esc.c:13"
+   ],
+   "fix": "Buy one RO80. Measure R, L, Ke and the pole count (spin-down). Put the measured numbers into body_spec, the firmware defaults and the sims. Decide the angle sensor on a bench: 2-pole diametric magnet on a stub, or a magnetic encoder made for ring magnets, or the motor Halls for the start.",
+   "owner": "electronics engineer and body engineer; firmware engineer for the defaults",
+   "rank": 3
+  },
+  {
+   "id": "F04",
+   "severity": "stops the flight",
+   "area": "electronics",
+   "status": "PLAUSIBLE",
+   "title": "Slip rings are rated far below the rotor speed",
+   "claim": "The ring feeds and the signal path through slip rings at rotor speed (design2 and body3 use a commodity ring class).",
+   "did": "Searched public slip-ring ratings.",
+   "result": "Commodity rings are rated 250 to 800 rpm [web]. The ring in the design (SNM022A-12 class) is rated 250 to 300 rpm [web]. Some capsule rings go to 2500 rpm [web]. The rotors turn at 1744 rpm (A) and 2045 rpm (B) in hover and up to 2060 rpm [repo]. That is 2.5 to 8 times the rating. No sim models wear, noise or bounce at that speed. s6_ring_dropout models dropout only.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/electronics/design2/sims/out/s6_ring_dropout.json",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/boards/power/bom.csv"
+   ],
+   "fix": "Pick a ring rated 2500 rpm or more, or move the power across by a rotating transformer. Bench-run the ring at 2100 rpm for an hour with the real load before more design.",
+   "owner": "electronics engineer",
+   "rank": 4
+  },
+  {
+   "id": "F05",
+   "severity": "stops the flight",
+   "area": "loads",
+   "status": "PLAUSIBLE",
+   "title": "Printed PETG carries the hinge bearing loads at a strength the repo assumes and the web does not give",
+   "claim": "Insert-on-PETG margin 1.71 (PETG allowable 45 MPa [assumed]).",
+   "did": "Searched PETG print strength by build orientation. Recomputed the insert and the hinge-bush bearing stress. Searched creep data.",
+   "result": "PETG tensile strength [web]: 38.5 MPa flat, 44 MPa on edge, 19 MPa upright. A paper with Weibull values gives 47 / 50 / 30 MPa [web]. The insert margin 1.71 becomes 0.72 to 1.46 depending on orientation [calc]. Hinge bush bearing on PETG is 15.6 MPa at hover and 22 MPa at 2060 rpm [calc]. The A hinge pin load I get is 1302 N, the repo has 1317.6 N [calc]. No creep-rupture or fatigue data for PETG at 15 to 22 MPa for minutes of load was found. Build orientation is not specified in the repo.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/rev6/rev6_joints.py",
+    "/home/user/cephalo-1/cephalo0/rev6/parts_list.csv"
+   ],
+   "fix": "Specify print orientation per part. Use brass or steel bushes in the knuckle and swing hinges. Print and pull-test five coupons per orientation before the hover test.",
+   "owner": "arm engineer",
+   "rank": 5
+  },
+  {
+   "id": "F06",
+   "severity": "stops the flight",
+   "area": "electronics",
+   "status": "CONFIRMED (sim re-run)",
+   "title": "The spool-up has 0.085 V of margin and fails at a pack resistance of 60 mohm. The pack does not exist as a product.",
+   "claim": "design2 S3: bus never below 26.4 V in the spool-up at SOC 15 %, at the 40 mohm pack [assumed].",
+   "did": "Re-ran design2 s3 (ngspice co-simulation of pack, BMS board, ESC boards, harness and motors) unchanged, with only the pack cell resistance changed in-process. Same 70/30 split of R0 and R1 as the design.",
+   "result": "40 mohm: bus minimum 26.4855 V, identical to the design2 file (26.4855 V). Margin 0.085 V. 60 mohm: bus minimum 25.95 V, criterion FAIL. Modulation 0.90, both rotors 95 % of speed after 2.65 s, final rotor speed 97 % of target (193.6 against 199.0 rad/s) [sim]. The 8S 2.7 Ah 531 g pack is scaled from a 6S 4000 mAh listing. I found no product [web]. Per-cell R 3.5 + 1.5 mohm is [assumed].",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_spoolup_R40_soc15_cap2.7.json",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_spoolup_R60_soc15_cap2.7.json",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_spoolup_pack.py",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_fig_aero_spool.png",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/sims/out/s3_spoolup.json"
+   ],
+   "fix": "Choose a real pack with a datasheet. Measure its resistance at 15 % SOC and 45 A. Re-set the S3 pass line from the measured value, not from the design value.",
+   "owner": "electronics engineer (pack and sim), body engineer (pack mass)",
+   "rank": 6
+  },
+  {
+   "id": "F07",
+   "severity": "stops the flight",
+   "area": "aero",
+   "status": "PLAUSIBLE",
+   "title": "Hover torque, thrust and the coaxial wake are not measured. The thrust margin at the body3 mass is below the repo's own rule.",
+   "claim": "51.6 N at 1744 / 2045 rpm, 2.74 N m per rotor, 76 % of the 3.6 N m limit; thrust margin 31 % (physics doc).",
+   "did": "Wrote an independent blade-element model (momentum plus blade element, Prandtl tip loss) from the repo blade geometry. Four polars, pitch 14, 16 and 18 deg, wake gain 0 and 1 (full mean B induced velocity added to A: a bracket, not a model).",
+   "result": "The plan polar is calibrated by bisection so that the figure of merit is 0.45 (flight/mass_loop.json cd0 0.114): it is an input, not a result [repo]. My bracket over all cases: 1.63 to 3.26 N m per rotor, that is 45 to 91 % of 3.6 N m. At 16 deg: 1.66 to 3.06 N m. The repo value 2.74 N m is inside the bracket. Tip alpha 3.5 to 7 deg, Cl at the tip 0.31 to 0.6 (no stall problem in my model). The body3 closed-loop mass is 5.421 kg and Q is 2.827 N m (78.5 %). By interpolation of the physics doc (+0.25 kg gives 25 % margin, 5.26 kg gives 31 %) the thrust margin is about 27 %, below the 30 % rule [calc]. Pitch error from bore play of 2 to 3 deg moves the hover speed by -11 % and +16 % (physics doc). No wind-tunnel or bench thrust data exist.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_aero_bem.py",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_aero_bem.json",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_fig_aero_spool.png",
+    "/home/user/cephalo-1/cephalo0/flight/mass_loop.json",
+    "/home/user/cephalo-1/cephalo0/physics/cephalo0-physics.md:13"
+   ],
+   "fix": "Bench-test one rotor on a thrust and torque stand at 3 pitch settings before the flight design is frozen. Treat 3.3 N m as the design torque until measured.",
+   "owner": "flight engineer and physics engineer",
+   "rank": 7
+  },
+  {
+   "id": "F08",
+   "severity": "degrades",
+   "area": "loads",
+   "status": "PLAUSIBLE",
+   "title": "The F4 fall load (6.5 kN) is about 100 MPa on a printed bush",
+   "claim": "physics F4 fall: the structure survives.",
+   "did": "Read the physics F4 result and recomputed the bearing stress from the pin and bush geometry in rev6_joints.py (pin 4 mm, bush outer 6 mm).",
+   "result": "6.5 kN on a 4 mm pin over the bush length of 16 to 18 mm is 90 to 100 MPa [calc]. That is 2.3 to 5 times a PETG allowable. The physics doc has 1 of 5 seeds passing. This is the fall case, not hover.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/physics/cephalo0-physics.md",
+    "/home/user/cephalo-1/cephalo0/rev6/rev6_joints.py"
+   ],
+   "fix": "Metal bushes, or a limit on the fall height. State the F4 pass rate in the headline.",
+   "owner": "arm engineer and physics engineer",
+   "rank": 8
+  },
+  {
+   "id": "F09",
+   "severity": "degrades",
+   "area": "electronics",
+   "status": "CONFIRMED (repo's own open FAIL)",
+   "title": "Bus peak 43.3 V is above the 42 V input of the LT8648S / LT8640S class buck parts. The TVS does not protect the band between 36 and 58 V.",
+   "claim": "design2 V1 item 5 and S4: bus peak 43.3 V (case b) fails the 36 V stand-off line; the 45 V hard limit passes.",
+   "did": "Read s4_decel.json. Searched the LT8648S input rating.",
+   "result": "s4_decel.json: 43.34 V in case b (BMS charge-OC trip at 25 A regen), 33.78 V with the BMS closed [sim]. LT8648S VIN 42 V [web]. LT8640S class is also 42 V [recall]. SMCJ36A clamps near 58 V at its peak current [recall]. So the buck is over its rating by 1.3 V for the duration of the spike and the TVS does not clamp it. The 50 V hold-up cans run at 87 %.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/electronics/design2/sims/out/s4_decel.json",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/cephalo0-power2.md:73"
+   ],
+   "fix": "Use a 60 V input buck on those rails (the TPS54560B on the power board is a 60 V class part [recall]) or limit regen to the BMS charge limit in the controller.",
+   "owner": "electronics engineer",
+   "rank": 9
+  },
+  {
+   "id": "F10",
+   "severity": "degrades",
+   "area": "electronics",
+   "status": "CONFIRMED (reproduced)",
+   "title": "The undervoltage warning gives less than the 60 s needed at low pack resistance",
+   "claim": "design2: the 27.04 V warning gives 31 to 76 s before the 22.4 V BMS trip for a pack of 30 to 60 mohm.",
+   "did": "Rebuilt the flight with a constant-power pack model and the repo OCV table.",
+   "result": "At 100 % capacity: 27.7 s (30 mohm) to 72.7 s (60 mohm). At 85 % capacity: 23.6 s to 61.8 s [calc]. This is within 3.3 s of the design2 numbers at 100 %. At 30 mohm and 85 % the warning gives 24 s. The need is 60 s [assumed]. design2 offers a coulomb-counting estimator that costs 94 s of flight.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_uv_warning.py",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_uv_warning.json",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/sims/out/s_uv_estimator.json"
+   ],
+   "fix": "Accept the estimator and test it with a real pack. Do not rely on the fixed 27.04 V line.",
+   "owner": "electronics engineer and firmware engineer",
+   "rank": 10
+  },
+  {
+   "id": "F11",
+   "severity": "degrades",
+   "area": "electronics",
+   "status": "CONFIRMED",
+   "title": "The ESC watchdog is never started in the ARM build",
+   "claim": "cephalo0-firmware.md item 11: the independent watchdog is off by default (CX_IWDG_START, set only for the ESC).",
+   "did": "Searched all build files and sources for CX_IWDG_START.",
+   "result": "CX_IWDG_START is defined once, in cmake/host.cmake line 41, for one variant of the host test. No ARM target defines it. So an ESC firmware hang is caught only by the external FAULT_N path from the flight MCU. hal_stm32.c line 283 shows the start code behind the flag [repo].",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/firmware/cmake/host.cmake:41",
+    "/home/user/cephalo-1/cephalo0/firmware/targets/stm32/hal_stm32.c:283",
+    "/home/user/cephalo-1/cephalo0/firmware/cephalo0-firmware.md:105"
+   ],
+   "fix": "Define CX_IWDG_START in the ESC ARM target and test that a hung main loop resets the ESC.",
+   "owner": "firmware engineer",
+   "rank": 11
+  },
+  {
+   "id": "F12",
+   "severity": "degrades",
+   "area": "electronics",
+   "status": "CONFIRMED",
+   "title": "Part numbers: 15 distinct MPNs on 31 of 281 BOM lines, none verified by their owner",
+   "claim": "design2 BOMs: Candidate MPN column, 'MPN verified' column.",
+   "did": "Listed every MPN. Searched the public pages for the ones I could.",
+   "result": "All 15 are marked 'no' in the verified column. I checked by search: BSC030N08NS5 exists [web]. LMR36006 exists and is a 0.6 A part [web]; I did not check the rail load. TPS2663 exists [web]. STM32G071KBU6 exists, 36 KB RAM [web]. STS3250 exists [web]. LT8648S exists, 42 V VIN [web]. UCC27211 exists, 120 V boot, VDD 8 to 17 V [web]. Not checked (recall only): BQ76952, INA240A1, LT8640S, NCP18XH103F03RB, SMCJ36A, SN65HVD72, STM32G431CBT6, TCAN1042 or TJA1051T/3, TPS54560B. The other 250 lines have no part number. The pack and the slip ring have no part number. The hot-swap part is a family name (TPS2663 family).",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/electronics/design2/boards/*/bom.csv"
+   ],
+   "fix": "The owner reads the datasheet for each MPN and sets 'verified'. Fix the part numbers for the pack, the slip ring and the ring eFuse.",
+   "owner": "electronics engineer",
+   "rank": 12
+  },
+  {
+   "id": "F13",
+   "severity": "degrades",
+   "area": "mechanism",
+   "status": "PLAUSIBLE",
+   "title": "Several mechanical states rest on a bore, a speed threshold or a servo torque, not on a stop",
+   "claim": "rev6 section R2 and S3: joints reach their stops; the arm holds in the propeller pose.",
+   "did": "Read arm_gen.py, S3_deploy_p.json and the 6.1 note R2.5 and S3 D4.",
+   "result": "(a) The A propeller position is held by the L2 bolt in a bore (arm_gen.py line 156). Bore play is 2 to 3 deg [recall] and D1 moved by 0.74 deg with it. (b) The tail knuckles open by centrifugal force. They are closed at 200 rpm and open by 1658 rpm [sim]. Hover of rotor A is 1744 rpm, 5 % above that. I did not trace what the knuckles do between 1658 and 1744 rpm. (c) With the stiff coupler the B crank servo carries 2.3 N m (47 % of stall) of the body-hinge moment, if it is left enabled. A servo gear train will not hold that. The note says the bolts must carry it and the firmware must switch the servo off. (d) S3 D7: the L0 bolt load is 629 N in the sim against 1133 N by hand (two FAIL lines).",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/rev6/phys6/out/S3_deploy_p.json",
+    "/home/user/cephalo-1/cephalo0/rev6/phys6/arm_gen.py:156",
+    "/home/user/cephalo-1/cephalo0/rev6/cephalo0-rev6.md:76"
+   ],
+   "fix": "Make (a) a real stop (a boss, not a bore). Bench-test the knuckles with a spin rig from 1500 to 2100 rpm. Put the servo switch-off into the sequence list.",
+   "owner": "arm engineer, firmware engineer",
+   "rank": 13
+  },
+  {
+   "id": "F14",
+   "severity": "degrades",
+   "area": "mechanism",
+   "status": "CONFIRMED (the doc says so itself)",
+   "title": "The body3 park is not simulated and nothing in it is built",
+   "claim": "body3 section 1 item 2 and 3: park works in simulation.",
+   "did": "Read the body3 note, the park spec and the checks.",
+   "result": "The seam servo horn drawn is 8 mm, the stroke needs 11 mm; the force margin 1.76 is for the 11 mm horn. The A hardware and the B hardware have 2 mm of layer between them. The bistable detent is not in the simulation. A-to-B error 0.115 deg uses assumed tolerances. The pin catches a coasting rotor only up to 38 rpm (B) and 76 rpm (A), so the ESC must brake first [sim T4].",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/body3/cephalo0-body3.md",
+    "/home/user/cephalo-1/cephalo0/body3/park_spec.json"
+   ],
+   "fix": "Draw the 11 mm horn and rerun the 2 mm layer check with it. Build the pin on the bench before the next design stage.",
+   "owner": "body engineer (body3)",
+   "rank": 14
+  },
+  {
+   "id": "F15",
+   "severity": "degrades",
+   "area": "geometry",
+   "status": "PLAUSIBLE",
+   "title": "Body3: bush, rod and snap-cover overlaps in the voxel run that the body checks do not cover",
+   "claim": "body3: ARMS-IF 10 PASS, the real-pocket check passes with 129 solids.",
+   "did": "Voxel run of the body3 robot MJCF in stowed, propeller, leg and mid-deploy poses.",
+   "result": "L1 bush against B segments: 27.3 and 8.0 mm3. L1 rod: 4.0 mm3. snap_cover_A0 overlaps the segment solid by 101.9 of 112.9 mm3 [CAD, voxel estimate, pitch 0.5 mm]. Some of these may be bores that the segment mesh does not show. I did not run the exact boolean on them. body3 checks leave the covers out; that is a labelled changed criterion.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_geom_voxel_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/body3/out/checks_out.txt"
+   ],
+   "fix": "The owner runs the exact boolean on each pair in CAD. Put the covers back into the check.",
+   "owner": "body engineer (body3)",
+   "rank": 15
+  },
+  {
+   "id": "F16",
+   "severity": "degrades",
+   "area": "claims",
+   "status": "CONFIRMED",
+   "title": "The 6.1 headline says S2 passes. The pass line P4 (written before the run) fails in every variant, and the design needs 0.02 mm of lost motion.",
+   "claim": "rev6 6.1 item 4: with the model fixed, S2 passes with a real slot, lift 56.8 mm.",
+   "did": "Read S2_play_p.json for all 8 variants.",
+   "result": "P4 foot slip below 30 mm (written before the run) fails in all 8 variants: 64 to 88 mm. P4r (below 130 mm) was written after the run and passes. P9 (feet 5 to 20 N) fails at 0.1, 0.3, 0.86 mm and in the soft chain variants. Crank 3.82 N m against 3.9 N m at the design play (2 % margin on P2). The sweep uses friction 0.6 only. The as-printed lost motion is 0.86 mm and gives a lift of 47.8 mm (FAIL). The pass needs 0.02 mm from a cone seat and Belleville stack that is designed, not built. The 6.1 note says 'I cannot say that the chosen coupler meets S2' in section R2, which is honest. The headline sentence is not.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/rev6/phys6/out/S2_play_p.json",
+    "/home/user/cephalo-1/cephalo0/rev6/cephalo0-rev6.md:15",
+    "/home/user/cephalo-1/cephalo0/rev6/cephalo0-rev6.md:58"
+   ],
+   "fix": "Put P4 and the lost-motion condition into the headline. Bench test of the printed coupler is the gate.",
+   "owner": "arm engineer",
+   "rank": 16
+  },
+  {
+   "id": "F17",
+   "severity": "degrades",
+   "area": "claims",
+   "status": "CONFIRMED",
+   "title": "Criteria written or changed after a result (all labelled by their authors; listed here as separate lines)",
+   "claim": "Each doc says that lines changed after a result carry a label.",
+   "did": "Searched the three notes for criteria added or changed after a result and compared with the output files.",
+   "result": "(1) rev6 D4 as written FAILS (tail knuckles at 200 rpm); D4r and D4t were added and pass. (2) rev6 P4 fails, P4r added after the run. (3) body3 sweep annulus changed from 86..125 to 110..134 mm (note table row 8). (4) body3 generic pocket check stays FAIL, the real-pocket check was added and passes. (5) body3 checks leave out the covers. (6) design2: the ring-feed 1 ms mean line was added after the result. (7) design2: VPRE was changed to 1.0 V after VPRE 1.5 V gave 24.8 A; the stage 3/4 result of 4.4 A at 1.5 V was not reproduced and the cause is not isolated. (8) rev6 R2.3 lists the pass lines T1 to T4 only. The run file also holds P4, which fails (F16). None of these is hidden. The headline sentences of the notes often leave out the failing original line.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/rev6/cephalo0-rev6.md:349",
+    "/home/user/cephalo-1/cephalo0/body3/cephalo0-body3.md:33",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/cephalo0-power2.md:362",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/cephalo0-power2.md:364"
+   ],
+   "fix": "Print the original line next to the new one in every headline count.",
+   "owner": "all engineers",
+   "rank": 17
+  },
+  {
+   "id": "F18",
+   "severity": "degrades",
+   "area": "claims",
+   "status": "CONFIRMED",
+   "title": "Some reproduction criteria compare a number with the same engineer's own earlier number",
+   "claim": "design2 s_thermal3: reproduction 53.9 C and 101.6 C 'reproduces body3 thermal_v2 (101.5 C)'.",
+   "did": "Read the criteria in s_thermal3.json and rebuilt the winding model.",
+   "result": "The four reproduction lines pass against stage 6 or body3 values. They do not test the physics. My own two-node model gives 94 to 107 C with the repo R and 119 to 144 C with the vendor R. All constants (R12 0.25 K/W, R2a 4 K/W, C1 86 J/K, C2 106 J/K) are [assumed].",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/electronics/design2/sims/out/s_thermal3.json",
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_motor_thermal_out.txt"
+   ],
+   "fix": "Label such lines 'regression' and do not count them in the pass total.",
+   "owner": "electronics engineer",
+   "rank": 18
+  },
+  {
+   "id": "F19",
+   "severity": "degrades",
+   "area": "geometry",
+   "status": "CONFIRMED",
+   "title": "Clearances of 0.05 to 0.5 mm are used as pass margins on FDM parts",
+   "claim": "Ball 'does not stick out' by 0.13 mm and 0.009 mm margins (rev6). ESC box margin 0.05 mm (design2). Rotor sweep clearance 0.5 mm.",
+   "did": "Read the margins in the three notes. My B-sweep smallest clearance is 0.5 mm (a1_seg1 to shell_upper) and A is 1.5 mm (a0_seg4 to shell_band), at voxel pitch 0.5 mm.",
+   "result": "FDM tolerance on a 300 mm part is of the order of 0.2 to 0.5 mm [assumed]. Margins at or below 0.13 mm cannot be met by a printed part. The 0.5 mm clearance of my sweep is at the resolution of the test.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_geom_sweep_body3_out.txt",
+    "/home/user/cephalo-1/cephalo0/electronics/design2/cephalo0-power2.md:V1 item 1"
+   ],
+   "fix": "State a tolerance budget per fit and add it to each margin. Test fit on one printed shell half.",
+   "owner": "body engineer and arm engineer",
+   "rank": 19
+  },
+  {
+   "id": "F20",
+   "severity": "cosmetic",
+   "area": "geometry",
+   "status": "CONFIRMED",
+   "title": "The ball is a ball only without the B root ears; shell_band ears are 4.8 mm proud, the note says 3.87 mm",
+   "claim": "rev6: stowed radius 150.02 mm without the B root ears (limit 150.15); ears 3.87 mm.",
+   "did": "Vertex-exact radius of every stowed mesh from the shell centre.",
+   "result": "All A segments 150.000 mm, shell_upper and shell_cap 150.000 mm, B seg00 153.865 mm, shell_band 154.808 mm [CAD]. The ears are meant. The band value 154.81 is 4.81 mm proud.",
+   "evidence": [
+    "/home/user/cephalo-1/cephalo0/review_mech_elec/rev_ball_radius.py"
+   ],
+   "fix": "Correct the number in the note.",
+   "owner": "arm engineer",
+   "rank": 20
+  }
+ ],
+ "claims_sampled": [
+  {
+   "id": "C01",
+   "owner_doc": "rev6",
+   "claim": "158 of 160 CAD checks pass",
+   "checked_against": "rev6_checks.json: 160 checks, 158 ok; the two FAIL lines are the old rotor-ring line (780.2 mm3) and the open coupler lug slot (66.6 mm3)",
+   "verdict": "matches"
+  },
+  {
+   "id": "C02",
+   "owner_doc": "rev6",
+   "claim": "stage 6 count (HEAD) vs 6.1",
+   "checked_against": "HEAD rev6_checks.json: 154 checks, 140 ok, 14 FAIL. 6.1: 160 / 158",
+   "verdict": "matches the changelog"
+  },
+  {
+   "id": "C03",
+   "owner_doc": "rev6",
+   "claim": "S1 15 of 15",
+   "checked_against": "S1_stow_p.json: 15 checks, 15 ok",
+   "verdict": "matches"
+  },
+  {
+   "id": "C04",
+   "owner_doc": "rev6",
+   "claim": "S3 26 of 29 (D4 as written and two D7 L0 lines fail)",
+   "checked_against": "S3_deploy_p.json: 29 checks, 26 ok; fails D4, D7 arm 1 L0 (629 N), D7 arm 3 L0 (629 N)",
+   "verdict": "matches"
+  },
+  {
+   "id": "C05",
+   "owner_doc": "rev6",
+   "claim": "S6 3 of 3",
+   "checked_against": "phys6/out/s6_final.log read earlier",
+   "verdict": "matches"
+  },
+  {
+   "id": "C06",
+   "owner_doc": "rev6",
+   "claim": "A hinge pin load 1317.6 N",
+   "checked_against": "own hand calc 1302 N",
+   "verdict": "reproduced within 1.2 %"
+  },
+  {
+   "id": "C07",
+   "owner_doc": "rev6",
+   "claim": "bolt bending 363 MPa",
+   "checked_against": "own hand calc",
+   "verdict": "reproduced"
+  },
+  {
+   "id": "C08",
+   "owner_doc": "rev6",
+   "claim": "stowed radius 150.02 mm without B ears; ears 3.87 mm",
+   "checked_against": "vertex check: A 150.000, B seg00 153.865, band 154.808",
+   "verdict": "ears of the band 4.8 mm, differs from the note"
+  },
+  {
+   "id": "C09",
+   "owner_doc": "rev6",
+   "claim": "rotor ring: 0.0 mm3, clearance 2.89 / 1.40 mm",
+   "checked_against": "own A sweep 0 hits, min clearance 1.5 mm; B sweep min clearance 0.5 mm to shell_upper (different pair set)",
+   "verdict": "A matches; B hub hits found elsewhere (F02)"
+  },
+  {
+   "id": "C10",
+   "owner_doc": "rev6",
+   "claim": "S2 passes with a real slot, lift 56.8 mm",
+   "checked_against": "S2_play_p.json: P1 passes; P4 fails in 8 of 8; P9 fails in 5 of 8",
+   "verdict": "headline omits P4 (F16)"
+  },
+  {
+   "id": "C11",
+   "owner_doc": "rev6",
+   "claim": "P4r written after the run passes",
+   "checked_against": "S2_play_p.json check text 'P4r (written after the run)'",
+   "verdict": "criterion changed after result, labelled"
+  },
+  {
+   "id": "C12",
+   "owner_doc": "rev6",
+   "claim": "D4 fails as written; D4r and D4t pass",
+   "checked_against": "S3_deploy_p.json D4 FAIL; knuckles False after 1.7 s",
+   "verdict": "criterion changed after result, labelled"
+  },
+  {
+   "id": "C13",
+   "owner_doc": "rev6",
+   "claim": "design needs 0.02 mm lost motion; as printed 0.86 mm gives 47.8 mm lift",
+   "checked_against": "S2_play_p.json variant 0.86: 47.8 mm, FAIL",
+   "verdict": "matches; design is not built"
+  },
+  {
+   "id": "C14",
+   "owner_doc": "body2",
+   "claim": "60 of 60 body checks, nothing touches across a full turn",
+   "checked_against": "voxel and exact check of stowed arm 3 seg 5 against av_rib_2: 306.5 mm3",
+   "verdict": "contradicted for whole-arm vs rib (F01)"
+  },
+  {
+   "id": "C15",
+   "owner_doc": "body3",
+   "claim": "61 PASS 1 FAIL body checks",
+   "checked_against": "out/checks_out.txt: 61 PASS, 1 FAIL (generic pocket)",
+   "verdict": "matches"
+  },
+  {
+   "id": "C16",
+   "owner_doc": "body3",
+   "claim": "real pocket check passes (129 solids, each below 0.05 mm3)",
+   "checked_against": "checks_out.txt line 6",
+   "verdict": "matches; the check was added after the generic one failed (labelled)"
+  },
+  {
+   "id": "C17",
+   "owner_doc": "body3",
+   "claim": "free layer r 110..134: A hardware to z -57, B hardware to z -58",
+   "checked_against": "exact overlap of B hub with housing_L2 at z -62..-58",
+   "verdict": "contradicted (F02)"
+  },
+  {
+   "id": "C18",
+   "owner_doc": "body3",
+   "claim": "sweep annulus changed 86..125 to 110..134",
+   "checked_against": "note table row 8",
+   "verdict": "criterion changed, labelled"
+  },
+  {
+   "id": "C19",
+   "owner_doc": "body3",
+   "claim": "mass 5.421 kg, hover 2.73 min at 1363 W",
+   "checked_against": "body_mass_loop.json 5.4211 kg 2.7317 min; own model 2.70 min",
+   "verdict": "reproduced"
+  },
+  {
+   "id": "C20",
+   "owner_doc": "body2",
+   "claim": "hover 3.06 min at 1255 W, 40 mohm",
+   "checked_against": "own model 3.03 min",
+   "verdict": "reproduced"
+  },
+  {
+   "id": "C21",
+   "owner_doc": "body3",
+   "claim": "motor R, L, pole pairs [assumed]",
+   "checked_against": "vendor [web] 21 pole pairs, R_LL 120 mohm, L 103 uH",
+   "verdict": "tag honest, values differ (F03)"
+  },
+  {
+   "id": "C22",
+   "owner_doc": "body3",
+   "claim": "winding 101.5 C at end of hover",
+   "checked_against": "own two-node 94.4 C (no feedback) to 107.3 C (feedback)",
+   "verdict": "within 7 C of the repo; not independent"
+  },
+  {
+   "id": "C23",
+   "owner_doc": "physics",
+   "claim": "hover torque 76 % of 3.6 N m",
+   "checked_against": "2.74 / 3.6 = 76.1 %; body3 2.827 / 3.6 = 78.5 %",
+   "verdict": "arithmetic matches"
+  },
+  {
+   "id": "C24",
+   "owner_doc": "physics",
+   "claim": "thrust margin 31 %",
+   "checked_against": "interpolated 27 % at 5.421 kg",
+   "verdict": "lower than the rule 30 % (F07)"
+  },
+  {
+   "id": "C25",
+   "owner_doc": "flight",
+   "claim": "polar calibrated, FM 0.45",
+   "checked_against": "flight/mass_loop.py calibrate_plan forces FM 0.45",
+   "verdict": "an input, not a result"
+  },
+  {
+   "id": "C26",
+   "owner_doc": "design2",
+   "claim": "27.04 V warning gives 31 to 76 s",
+   "checked_against": "own model 27.7 to 72.7 s at 100 % capacity",
+   "verdict": "reproduced within 3.3 s"
+  },
+  {
+   "id": "C27",
+   "owner_doc": "design2",
+   "claim": "S3 SOC 15 %: bus minimum 26.485 V",
+   "checked_against": "own re-run 26.4855 V (40 mohm); 25.95 V at 60 mohm",
+   "verdict": "exact reproduction; not robust (F06)"
+  },
+  {
+   "id": "C28",
+   "owner_doc": "design2",
+   "claim": "S4 case b bus peak 43.3 V, FAIL vs 36 V",
+   "checked_against": "s4_decel.json 43.343 V, ok False",
+   "verdict": "matches"
+  },
+  {
+   "id": "C29",
+   "owner_doc": "design2",
+   "claim": "ESC housing 53.9 C; winding 101.6 C",
+   "checked_against": "s_thermal3.json reproduction lines pass",
+   "verdict": "circular (F18)"
+  },
+  {
+   "id": "C30",
+   "owner_doc": "design2",
+   "claim": "ring feed 1 ms mean line added after seeing the result",
+   "checked_against": "power2.md line 362 says so",
+   "verdict": "labelled"
+  },
+  {
+   "id": "C31",
+   "owner_doc": "design2",
+   "claim": "VPRE changed after the 1.5 V result; stage 3/4 4.4 A not reproduced",
+   "checked_against": "power2.md line 364",
+   "verdict": "labelled; cause not isolated"
+  },
+  {
+   "id": "C32",
+   "owner_doc": "design2",
+   "claim": "no datasheet read, so no [datasheet] tag",
+   "checked_against": "all 15 MPNs 'verified: no'; no [datasheet] tag in the V text",
+   "verdict": "consistent"
+  },
+  {
+   "id": "C33",
+   "owner_doc": "design2",
+   "claim": "ESC box 16.4 mm, 0.05 mm margin",
+   "checked_against": "power2.md V1 item 1",
+   "verdict": "margin below FDM tolerance (F19)"
+  },
+  {
+   "id": "C34",
+   "owner_doc": "firmware",
+   "claim": "IWDG start set only for the ESC",
+   "checked_against": "host.cmake:41 only; no ARM target",
+   "verdict": "contradicted (F11)"
+  },
+  {
+   "id": "C35",
+   "owner_doc": "body3",
+   "claim": "park A-to-B error 0.115 deg",
+   "checked_against": "tolerances [assumed], detent not simulated, horn 8 mm vs 11 mm",
+   "verdict": "unproven (F14)"
+  }
+ ]
+}

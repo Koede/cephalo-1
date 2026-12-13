@@ -1,0 +1,1056 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/user/cephalo-1/cephalo0/electronics/design/avionics/boards/sensor/sensor.kicad_sch</source>
+    <date>Sun Dec  6 04:07:26 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cephalo-0 sensor board: IMU 2, optical flow, time of flight, RS-485 link</title>
+        <company>Cephalo-0</company>
+        <rev>A</rev>
+        <date/>
+        <source>sensor.kicad_sch</source>
+        <comment number="1" value="Class parts; the part numbers in the BOM are [recall], none verified. MCU pin numbers from"/>
+        <comment number="2" value="generated from the Python circuit description (lib/circuit.py)"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>10u 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF 10 V</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF 10 V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dc8f24c0-7f8a-5646-95fd-813c31daeac0</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a8fc2e1-c3d7-5b77-accf-505cb5fe576a</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>10u 6.3V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">LDO output capacitor, MLCC 10 uF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="LDO output capacitor, MLCC 10 uF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec01a23a-434a-5cf7-80bf-bf48a70c75db</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>10u 6.3V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Spec">MLCC 10 uF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="MLCC 10 uF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57d098c1-232d-51bd-9274-35b31fb0bade</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63ca7f33-1fa5-53de-9b14-6a497987f0df</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">decoupling at VDD</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="decoupling at VDD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3333d281-bfa0-5905-8af3-1e79d611bd53</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff5bbd73-5ebc-5245-84e0-df805c0c28c5</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">reset capacitor</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="reset capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97501b63-d059-5604-9188-57f5b6bca66d</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">IMU decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="IMU decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa5756b7-271f-57f8-9e8e-18cf65b84493</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">IMU VDDIO decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="IMU VDDIO decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>003fa81c-57a6-541d-8eb7-31c95fb8ddb3</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">ToF decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="ToF decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>777a251c-caed-556f-8de2-bc3e9e509fe4</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">flow decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="flow decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0dff732-6559-52fa-99c4-609d327b4659</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">flow decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Spec" value="flow decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1450236e-7cfe-5ad9-b556-e60da6940fba</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>224fabde-6957-5162-8769-93e48ee03307</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SMF5.0A</value>
+      <footprint>Diode_SMD:D_SOD-123F</footprint>
+      <fields>
+        <field name="Spec">TVS 5 V working, SOD-123F</field>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Spec" value="TVS 5 V working, SOD-123F"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Zener diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30f7b3b7-52a7-5eae-b3c9-d8cebb49b885</tstamps>
+    </comp>
+    <comp ref="FB1">
+      <value>BLM18</value>
+      <footprint>Inductor_SMD:L_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">ferrite bead 600 ohm at 100 MHz, 1 A</field>
+      </fields>
+      <libsource lib="Device" part="FerriteBead" description="Ferrite bead"/>
+      <property name="Spec" value="ferrite bead 600 ohm at 100 MHz, 1 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Ferrite bead"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ac8f466-c6c5-52a5-b767-a332d9b55dcc</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>TO FLIGHT</value>
+      <footprint>Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">four wire pads for 28 AWG wires down the mast bore: twisted pair A and B, 5 V, ground</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="four wire pads for 28 AWG wires down the mast bore: twisted pair A and B, 5 V, ground"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11fddef2-ad5c-5145-b1e2-d5fb6ca9d3fa</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>SWD</value>
+      <footprint>Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical</footprint>
+      <fields>
+        <field name="Spec">five test pads at 1.27 mm for a pogo-pin programmer, no connector fitted in flight</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x05" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Spec" value="five test pads at 1.27 mm for a pogo-pin programmer, no connector fitted in flight"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5221cc50-09f8-59f7-88db-2b65bc262fae</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">RC filter of the sensor rail: 4.7 ohm with 10 uF = 3.4 kHz corner</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="RC filter of the sensor rail: 4.7 ohm with 10 uF = 3.4 kHz corner"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a1ee53c-aca9-55ad-9235-ede1e53ec98c</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">reset pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="reset pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4c26eb5-4dfc-5727-b81e-a9d4213e9d41</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">chip-select pull-up while the MCU boots</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="chip-select pull-up while the MCU boots"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a770c1b6-4ea5-5dec-af08-3c8fdf478e02</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">I2C pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="I2C pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b28c5f7a-bec6-5f21-b8f7-2a250e9a917d</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">I2C pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="I2C pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f8b5f6bd-f36d-58cf-b8ab-6904b3af8919</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">open-drain interrupt pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="open-drain interrupt pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9e4a35b-6116-5c31-b8e8-3066f20bc5ba</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">sensor held in reset until the MCU drives XSHUT</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="sensor held in reset until the MCU drives XSHUT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03c80870-cca9-5e74-8640-158461157f60</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">chip-select pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="chip-select pull-up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>420f6868-5eb3-52fb-ab76-8510a3be56c1</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>120R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Spec">bus termination at the far end (the flight board has the other)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Spec" value="bus termination at the far end (the flight board has the other)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b96b263-f23b-51cb-9809-1d1e04b605f6</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>3V3</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de8be238-f34c-5331-8d29-dba84528a64d</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81c862da-f4e8-5e96-bfee-8a67b2ded2de</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>LINK_TX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c2ed6fa-14dd-55be-9bf0-5f51a6f20ddf</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>LINK_RX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="test point"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d71e4a9-7bf7-5c2e-9ab9-b056f31f166d</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>LDO 3V3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Spec">LDO 3.3 V, 300 mA or more, 5 V input, dropout under 0.3 V, SOT-23-5 or SC-70</field>
+      </fields>
+      <libsource lib="Cephalo0" part="LDO" description="generic LDO regulator"/>
+      <property name="Spec" value="LDO 3.3 V, 300 mA or more, 5 V input, dropout under 0.3 V, SOT-23-5 or SC-70"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="generic LDO regulator"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17e43aad-b8b1-5dfb-9be1-7118f8f1ab74</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>STM32G031K8U6</value>
+      <footprint>Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm</footprint>
+      <fields>
+        <field name="Spec">Cortex-M0+ 64 MHz, 64 KB flash, 8 KB RAM, UFQFPN32 5 x 5 mm [kicad-lib description]</field>
+      </fields>
+      <libsource lib="Cephalo0" part="MCU_SENSOR" description="STM32G031K8Ux with real pin numbers"/>
+      <property name="Spec" value="Cortex-M0+ 64 MHz, 64 KB flash, 8 KB RAM, UFQFPN32 5 x 5 mm [kicad-lib description]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="STM32G031K8Ux with real pin numbers"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4035521-9735-5a84-9b76-de072faafa39</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>IMU2</value>
+      <footprint>Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y</footprint>
+      <fields>
+        <field name="Spec">6-axis IMU, same class as IMU 1, SPI at 10 MHz, 3.3 V, LGA 2.5 x 3 mm</field>
+      </fields>
+      <libsource lib="Cephalo0" part="IMU6" description="6-axis MEMS IMU, SPI, gyro +-2000 dps, accel +-16 g, data-ready output, programmable filters (class of ICM-42688-P or LSM6DSO)"/>
+      <property name="Spec" value="6-axis IMU, same class as IMU 1, SPI at 10 MHz, 3.3 V, LGA 2.5 x 3 mm"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="6-axis MEMS IMU, SPI, gyro +-2000 dps, accel +-16 g, data-ready output, programmable filters (class of ICM-42688-P or LSM6DSO)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ca94d94-d375-5d71-81a2-2d9960bff354</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>ToF</value>
+      <footprint>Package_LGA:LGA-12_2x2mm_P0.5mm</footprint>
+      <fields>
+        <field name="Spec">time-of-flight ranging, 4 m class, I2C 400 kHz, 2.8 V supply or 3.3 V with its own regulator inside [recall]</field>
+      </fields>
+      <libsource lib="Cephalo0" part="TOF" description="time-of-flight range sensor 4 m class, I2C (class of VL53L1X)"/>
+      <property name="Spec" value="time-of-flight ranging, 4 m class, I2C 400 kHz, 2.8 V supply or 3.3 V with its own regulator inside [recall]"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="time-of-flight range sensor 4 m class, I2C (class of VL53L1X)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>770dc7d3-1ef9-5ece-91dc-0bfc7aaca075</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>flow</value>
+      <footprint>Package_LGA:LGA-16_3x3mm_P0.5mm</footprint>
+      <fields>
+        <field name="Spec">optical flow sensor, SPI, 3.3 V, motion interrupt, with lens, looks down</field>
+      </fields>
+      <libsource lib="Cephalo0" part="FLOW" description="optical flow sensor with lens, SPI, motion interrupt (class of PMW3901 or PAA5100)"/>
+      <property name="Spec" value="optical flow sensor, SPI, 3.3 V, motion interrupt, with lens, looks down"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="optical flow sensor with lens, SPI, motion interrupt (class of PMW3901 or PAA5100)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0817d3ce-293c-5fdc-ad5f-1156d7755b13</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>RS-485</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Spec">3.3 V half-duplex RS-485 transceiver, 1 Mbit/s, fail-safe receiver, 15 kV ESD</field>
+      </fields>
+      <libsource lib="Cephalo0" part="RS485" description="RS-485 transceiver"/>
+      <property name="Spec" value="3.3 V half-duplex RS-485 transceiver, 1 Mbit/s, fail-safe receiver, 15 kV ESD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="RS-485 transceiver"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80c3d89d-0b55-5b73-8f76-77955183c323</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>ESD LINK</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Spec">4-line ESD array, 2 lines used</field>
+      </fields>
+      <libsource lib="Cephalo0" part="ESD4" description="4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)"/>
+      <property name="Spec" value="4-line ESD array, 2 lines used"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="ki_description" value="4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13a6a2a8-75bc-52d4-8462-95281e5d62fe</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Cephalo0" part="ESD4">
+      <description>4-line ESD protection array, 5 V working voltage, IEC 61000-4-2 +-15 kV air (class of TPD4E05U06)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESD4</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="IO3" type="passive"/>
+        <pin num="4" name="IO4" type="passive"/>
+        <pin num="5" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="FLOW">
+      <description>optical flow sensor with lens, SPI, motion interrupt (class of PMW3901 or PAA5100)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">FLOW</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="VDDIO" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="SCK" type="input"/>
+        <pin num="5" name="MOSI" type="input"/>
+        <pin num="6" name="MISO" type="output"/>
+        <pin num="7" name="NCS" type="input"/>
+        <pin num="8" name="MOTION" type="output"/>
+        <pin num="9" name="NRESET" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="IMU6">
+      <description>6-axis MEMS IMU, SPI, gyro +-2000 dps, accel +-16 g, data-ready output, programmable filters (class of ICM-42688-P or LSM6DSO)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">IMU6</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="VDDIO" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="SCK" type="input"/>
+        <pin num="5" name="SDI" type="input"/>
+        <pin num="6" name="SDO" type="output"/>
+        <pin num="7" name="CS" type="input"/>
+        <pin num="8" name="INT1" type="output"/>
+        <pin num="9" name="INT2" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="LDO">
+      <description>generic LDO regulator</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LDO</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="MCU_SENSOR">
+      <description>STM32G031K8Ux with real pin numbers</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MCU_SENSOR</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PB9_TOF_SDA" type="bidirectional"/>
+        <pin num="2" name="PC14_FLOW_RST" type="output"/>
+        <pin num="3" name="PC15_IMU2_CS" type="output"/>
+        <pin num="4" name="VDD" type="power_in"/>
+        <pin num="5" name="VSS" type="power_in"/>
+        <pin num="6" name="PF2_NRST" type="bidirectional"/>
+        <pin num="7" name="PA0_(nc)" type="bidirectional"/>
+        <pin num="8" name="PA1_(nc)" type="bidirectional"/>
+        <pin num="9" name="PA2_(nc)" type="bidirectional"/>
+        <pin num="10" name="PA3_FLOW_MISO" type="input"/>
+        <pin num="11" name="PA4_FLOW_MOSI" type="output"/>
+        <pin num="12" name="PA5_IMU2_SCK" type="output"/>
+        <pin num="13" name="PA6_IMU2_MISO" type="input"/>
+        <pin num="14" name="PA7_IMU2_MOSI" type="output"/>
+        <pin num="15" name="PB0_TOF_XSHUT" type="output"/>
+        <pin num="16" name="PB1_(nc)" type="bidirectional"/>
+        <pin num="17" name="PB2_FLOW_MOTION" type="input"/>
+        <pin num="18" name="PA8_IMU2_INT" type="input"/>
+        <pin num="19" name="PA9_LINK_TX" type="output"/>
+        <pin num="20" name="PC6_FLOW_CS" type="output"/>
+        <pin num="21" name="PA10_LINK_RX" type="input"/>
+        <pin num="22" name="PA11_(nc)" type="bidirectional"/>
+        <pin num="23" name="PA12_LINK_DE" type="output"/>
+        <pin num="24" name="PA13_SWDIO" type="bidirectional"/>
+        <pin num="25" name="PA14_SWCLK" type="input"/>
+        <pin num="26" name="PA15_TOF_INT" type="input"/>
+        <pin num="27" name="PB3_(nc)" type="bidirectional"/>
+        <pin num="28" name="PB4_(nc)" type="bidirectional"/>
+        <pin num="29" name="PB5_(nc)" type="bidirectional"/>
+        <pin num="30" name="PB6_TOF_SCL" type="bidirectional"/>
+        <pin num="31" name="PB7_(nc)" type="bidirectional"/>
+        <pin num="32" name="PB8_FLOW_SCK" type="output"/>
+        <pin num="33" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="RS485">
+      <description>RS-485 transceiver</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RS485</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RO" type="output"/>
+        <pin num="2" name="RE_N" type="input"/>
+        <pin num="3" name="DE" type="input"/>
+        <pin num="4" name="DI" type="input"/>
+        <pin num="5" name="A" type="bidirectional"/>
+        <pin num="6" name="B" type="bidirectional"/>
+        <pin num="7" name="VCC" type="power_in"/>
+        <pin num="8" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Cephalo0" part="TOF">
+      <description>time-of-flight range sensor 4 m class, I2C (class of VL53L1X)</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TOF</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+        <pin num="5" name="GPIO1" type="output"/>
+        <pin num="6" name="XSHUT" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x05">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="FerriteBead">
+      <description>Ferrite bead</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Cephalo0">
+      <uri>/home/user/cephalo-1/cephalo0/electronics/design/avionics/boards/sensor/Cephalo0.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U2" pin="4" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U6" pin="7" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="2" name="/3V3S">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="VDDIO" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="VDDIO" pintype="power_in"/>
+    </net>
+    <net code="3" name="/5V_F">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="4" name="/FLOW_CS">
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="20" pinfunction="PC6_FLOW_CS" pintype="output"/>
+      <node ref="U5" pin="7" pinfunction="NCS" pintype="input"/>
+    </net>
+    <net code="5" name="/FLOW_MISO">
+      <node ref="U2" pin="10" pinfunction="PA3_FLOW_MISO" pintype="input"/>
+      <node ref="U5" pin="6" pinfunction="MISO" pintype="output"/>
+    </net>
+    <net code="6" name="/FLOW_MOSI">
+      <node ref="U2" pin="11" pinfunction="PA4_FLOW_MOSI" pintype="output"/>
+      <node ref="U5" pin="5" pinfunction="MOSI" pintype="input"/>
+    </net>
+    <net code="7" name="/FLOW_MOTION">
+      <node ref="U2" pin="17" pinfunction="PB2_FLOW_MOTION" pintype="input"/>
+      <node ref="U5" pin="8" pinfunction="MOTION" pintype="output"/>
+    </net>
+    <net code="8" name="/FLOW_RST">
+      <node ref="U2" pin="2" pinfunction="PC14_FLOW_RST" pintype="output"/>
+      <node ref="U5" pin="9" pinfunction="NRESET" pintype="input"/>
+    </net>
+    <net code="9" name="/FLOW_SCK">
+      <node ref="U2" pin="32" pinfunction="PB8_FLOW_SCK" pintype="output"/>
+      <node ref="U5" pin="4" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="10" name="/IMU2_CS">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="PC15_IMU2_CS" pintype="output"/>
+      <node ref="U3" pin="7" pinfunction="CS" pintype="input"/>
+    </net>
+    <net code="11" name="/IMU2_INT">
+      <node ref="U2" pin="18" pinfunction="PA8_IMU2_INT" pintype="input"/>
+      <node ref="U3" pin="8" pinfunction="INT1" pintype="output"/>
+    </net>
+    <net code="12" name="/IMU2_MISO">
+      <node ref="U2" pin="13" pinfunction="PA6_IMU2_MISO" pintype="input"/>
+      <node ref="U3" pin="6" pinfunction="SDO" pintype="output"/>
+    </net>
+    <net code="13" name="/IMU2_MOSI">
+      <node ref="U2" pin="14" pinfunction="PA7_IMU2_MOSI" pintype="output"/>
+      <node ref="U3" pin="5" pinfunction="SDI" pintype="input"/>
+    </net>
+    <net code="14" name="/IMU2_SCK">
+      <node ref="U2" pin="12" pinfunction="PA5_IMU2_SCK" pintype="output"/>
+      <node ref="U3" pin="4" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="15" name="/LINK_A">
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="A" pintype="bidirectional"/>
+      <node ref="U7" pin="1" pinfunction="IO1" pintype="passive"/>
+    </net>
+    <net code="16" name="/LINK_B">
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="B" pintype="bidirectional"/>
+      <node ref="U7" pin="2" pinfunction="IO2" pintype="passive"/>
+    </net>
+    <net code="17" name="/LINK_DE">
+      <node ref="U2" pin="23" pinfunction="PA12_LINK_DE" pintype="output"/>
+      <node ref="U6" pin="2" pinfunction="RE_N" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="DE" pintype="input"/>
+    </net>
+    <net code="18" name="/LINK_RX">
+      <node ref="TP4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U2" pin="21" pinfunction="PA10_LINK_RX" pintype="input"/>
+      <node ref="U6" pin="1" pinfunction="RO" pintype="output"/>
+    </net>
+    <net code="19" name="/LINK_TX">
+      <node ref="TP3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U2" pin="19" pinfunction="PA9_LINK_TX" pintype="output"/>
+      <node ref="U6" pin="4" pinfunction="DI" pintype="input"/>
+    </net>
+    <net code="20" name="/NRST">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J2" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="PF2_NRST" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/SB_5V">
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="22" name="/SWCLK">
+      <node ref="J2" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U2" pin="25" pinfunction="PA14_SWCLK" pintype="input"/>
+    </net>
+    <net code="23" name="/SWDIO">
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U2" pin="24" pinfunction="PA13_SWDIO" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="/TOF_INT">
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="26" pinfunction="PA15_TOF_INT" pintype="input"/>
+      <node ref="U4" pin="5" pinfunction="GPIO1" pintype="output"/>
+    </net>
+    <net code="25" name="/TOF_SCL">
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="30" pinfunction="PB6_TOF_SCL" pintype="bidirectional"/>
+      <node ref="U4" pin="3" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="26" name="/TOF_SDA">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="PB9_TOF_SDA" pintype="bidirectional"/>
+      <node ref="U4" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/TOF_XSHUT">
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="PB0_TOF_XSHUT" pintype="output"/>
+      <node ref="U4" pin="6" pinfunction="XSHUT" pintype="input"/>
+    </net>
+    <net code="28" name="GND">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="33" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U2" pin="5" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="5" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="29" name="unconnected-(U2-PA0_(nc)-Pad7)">
+      <node ref="U2" pin="7" pinfunction="PA0_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U2-PA1_(nc)-Pad8)">
+      <node ref="U2" pin="8" pinfunction="PA1_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(U2-PA2_(nc)-Pad9)">
+      <node ref="U2" pin="9" pinfunction="PA2_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(U2-PA11_(nc)-Pad22)">
+      <node ref="U2" pin="22" pinfunction="PA11_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U2-PB1_(nc)-Pad16)">
+      <node ref="U2" pin="16" pinfunction="PB1_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U2-PB3_(nc)-Pad27)">
+      <node ref="U2" pin="27" pinfunction="PB3_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U2-PB4_(nc)-Pad28)">
+      <node ref="U2" pin="28" pinfunction="PB4_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U2-PB5_(nc)-Pad29)">
+      <node ref="U2" pin="29" pinfunction="PB5_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U2-PB7_(nc)-Pad31)">
+      <node ref="U2" pin="31" pinfunction="PB7_(nc)" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U3-INT2-Pad9)">
+      <node ref="U3" pin="9" pinfunction="INT2" pintype="output+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U7-IO3-Pad3)">
+      <node ref="U7" pin="3" pinfunction="IO3" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U7-IO4-Pad4)">
+      <node ref="U7" pin="4" pinfunction="IO4" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

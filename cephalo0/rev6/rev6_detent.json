@@ -1,0 +1,137 @@
+{
+ "sets": {
+  "none": {
+   "torques": {
+    "A2": 0.0,
+    "B0": 0.0,
+    "B1": 0.0,
+    "knuckle": 0.0
+   },
+   "n": 15,
+   "passed": 12,
+   "fails": [
+    "U1 stowed hold: every",
+    "S1a drop 20 mm,",
+    "S1b drop 20 mm,"
+   ],
+   "details": [
+    [
+     "U1 stowed hold: every joint within 0.3 deg, max radius <= 15",
+     "max |q| 0.199 deg, radius 153.87 mm, 150.44 mm without the ears"
+    ],
+    [
+     "S1a drop 20 mm, y90, bolts in",
+     "end |q| 1.08 deg, peak |q| 11.32 deg (arm 0 j7), end joint arm 0 j3, pin 116 N, cord 25 N, bolt contact 27 N, "
+    ],
+    [
+     "S1b drop 20 mm, x90, lock failure (B L0 + L0n out)",
+     "end |q| 3.75 deg, peak |q| 8.90 deg (arm 3 j5), end joint arm 3 j0, pin 209 N, cord 28 N, bolt contact 64 N, b"
+    ]
+   ]
+  },
+  "dD exits only": {
+   "torques": {
+    "A2": 0.3,
+    "B0": 0.6,
+    "B1": 0.3,
+    "knuckle": 0.0
+   },
+   "n": 15,
+   "passed": 14,
+   "fails": [
+    "S1a drop 20 mm,"
+   ],
+   "details": [
+    [
+     "S1a drop 20 mm, y90, bolts in",
+     "end |q| 1.12 deg, peak |q| 11.42 deg (arm 0 j7), end joint arm 0 j3, pin 120 N, cord 25 N, bolt contact 51 N, "
+    ]
+   ]
+  },
+  "dC half": {
+   "torques": {
+    "A2": 0.15,
+    "B0": 0.3,
+    "B1": 0.15,
+    "knuckle": 0.02
+   },
+   "n": 15,
+   "passed": 14,
+   "fails": [
+    "U1 stowed hold: every"
+   ],
+   "details": [
+    [
+     "U1 stowed hold: every joint within 0.3 deg, max radius <= 15",
+     "max |q| 0.117 deg, radius 153.86 mm, 150.22 mm without the ears"
+    ]
+   ]
+  },
+  "dA CHOSEN": {
+   "torques": {
+    "A2": 0.3,
+    "B0": 0.6,
+    "B1": 0.3,
+    "knuckle": 0.05
+   },
+   "n": 15,
+   "passed": 15,
+   "fails": [],
+   "details": []
+  },
+  "dB strong": {
+   "torques": {
+    "A2": 0.8,
+    "B0": 1.5,
+    "B1": 0.8,
+    "knuckle": 0.1
+   },
+   "n": 15,
+   "passed": 15,
+   "fails": [],
+   "details": []
+  }
+ },
+ "hardware": {
+  "A exit hinge (canted pin, j2)": {
+   "Th_Nm": 0.3,
+   "r_mm": 11.0,
+   "n": 2,
+   "F_tangential_N": 13.6,
+   "F_spring_N": 10.1,
+   "dimple_depth_mm": 0.58,
+   "restoring_torque_Nm": 0.164
+  },
+  "B body hinge (j0)": {
+   "Th_Nm": 0.6,
+   "r_mm": 20.0,
+   "n": 2,
+   "F_tangential_N": 15.0,
+   "F_spring_N": 11.1,
+   "dimple_depth_mm": 1.05,
+   "restoring_torque_Nm": 0.328
+  },
+  "B swing hinge (canted pin, j1)": {
+   "Th_Nm": 0.3,
+   "r_mm": 8.0,
+   "n": 2,
+   "F_tangential_N": 18.8,
+   "F_spring_N": 13.9,
+   "dimple_depth_mm": 0.42,
+   "restoring_torque_Nm": 0.164
+  },
+  "knuckle seat (A j3, B j2): one \u00d82 plunger": {
+   "Th_Nm": 0.05,
+   "r_mm": 7.0,
+   "n": 1,
+   "F_tangential_N": 7.1,
+   "F_spring_N": 5.3,
+   "dimple_depth_mm": 0.37,
+   "restoring_torque_Nm": 0.027
+  }
+ },
+ "crank_torque_A_swing": {
+  "without": 0.3668187644887128,
+  "with_detent": 0.6564375036236703
+ }
+}

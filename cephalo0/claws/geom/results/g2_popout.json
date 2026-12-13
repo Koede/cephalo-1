@@ -1,0 +1,659 @@
+{
+ "tags": "[CAD] = manifold3d intersection volumes on 128-segment sphere solids; EPS 1e-3 mm3 counted as zero",
+ "design_point": {
+  "theta1": 15.0,
+  "phi2": 80.0,
+  "L1": 90.0,
+  "L2": 50.0
+ },
+ "T1_free_directions_max_overlap_mm3_by_step_mm": {
+  "out_and_down_0deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "out_and_down_15deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "out_and_down_30deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "out_and_down_45deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "out_and_down_60deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "out_and_down_90deg": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "slide_along_seam_x_only": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "slide_along_seam_y_only": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  },
+  "down_only": {
+   "1": 0.0,
+   "10": 0.0,
+   "50": 0.0,
+   "150": 0.0
+  }
+ },
+ "T1_blocked_directions_overlap_mm3_by_step_mm": {
+  "up": {
+   "1": {
+    "dome": 17660.422783489856,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 0.0
+   },
+   "5": {
+    "dome": 88217.45072654141,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 0.0
+   }
+  },
+  "inward_along_bisector": {
+   "1": {
+    "dome": 0.0,
+    "lune1": 12414.293745092367,
+    "lune2": 74.98842766855773,
+    "lune3": 12414.293745092396
+   },
+   "5": {
+    "dome": 0.0,
+    "lune1": 60545.213076621105,
+    "lune2": 1873.5534585698288,
+    "lune3": 60545.2130766211
+   }
+  },
+  "toward_neighbour_1(-x)": {
+   "1": {
+    "dome": 0.0,
+    "lune1": 17660.422783489863,
+    "lune2": 0.0,
+    "lune3": 0.0
+   },
+   "5": {
+    "dome": 0.0,
+    "lune1": 88217.45072654141,
+    "lune2": 0.0,
+    "lune3": 0.0
+   }
+  },
+  "toward_neighbour_3(-y)": {
+   "1": {
+    "dome": 0.0,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 17660.422783489892
+   },
+   "5": {
+    "dome": 0.0,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 88217.45072654143
+   }
+  },
+  "up_and_out_45": {
+   "1": {
+    "dome": 12383.406302140911,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 0.0
+   },
+   "5": {
+    "dome": 59790.88442548821,
+    "lune1": 0.0,
+    "lune2": 0.0,
+    "lune3": 0.0
+   }
+  }
+ },
+ "T1_analytic": "Lune 0 = {x>=0, y>=0, z<=0} inside the ball.  Any displacement n = (nx, ny, nz) with nx>=0, ny>=0, nz<=0 moves it away from the seam planes x=0, y=0 and the dome plane z=0, so its overlap with the other three lunes and the dome is exactly zero for every step length: the whole octant of directions out-and-down is free.  Out along the bisector is nx=ny>0.",
+ "stance_offset": {
+  "slide_out_mm": 230.61573324936268,
+  "drop_mm": 72.53410170983727,
+  "foot_radius_mm": 230.61573324936268,
+  "chord_heading_deg_ccw": 322.816043507097
+ },
+ "T2_four_lunes_pop_out_together": {
+  "P1_slide_out_then_drop": {
+   "max_lune_lune_overlap_mm3": 0.0,
+   "max_lune_dome_overlap_mm3": 0.0
+  },
+  "P2_drop_then_slide_out": {
+   "max_lune_lune_overlap_mm3": 0.0,
+   "max_lune_dome_overlap_mm3": 0.0
+  },
+  "P3_straight_diagonal": {
+   "max_lune_lune_overlap_mm3": 0.0,
+   "max_lune_dome_overlap_mm3": 0.0
+  },
+  "P5_polar_path_of_the_two_link_leg (folded chain rotated about the shoulder)": {
+   "max_lune_lune_overlap_mm3": 0.0,
+   "max_lune_dome_overlap_mm3": 7.84242284906127e-12
+  },
+  "P4_wrong_way_slide_in_then_out (control: first 5 mm inward)": {
+   "max_lune_lune_overlap_mm3": 124691.1087250931,
+   "max_lune_dome_overlap_mm3": 0.0
+  }
+ },
+ "T2b_min_slide_before_drop": {
+  "solids_only_mm": 0.0,
+  "note": "the dome has a flat base and the lunes are octants: a straight drop of any depth has zero overlap (T1 down_only), so on the solids alone the slide may be zero.  A zero slide puts all four poles on the axis (a monopod), so the slide is set by the stance, not by a collision.",
+  "chain_limited_formula": "s >= (P0u - A0u) - sqrt((L1+L2)^2 - d^2), the two-link chain must still reach: A0u = a_c = 15 mm, P0u = 150 mm",
+  "chain_limited_min_slide_mm_for_drop_d": {
+   "drop=10": 0.0,
+   "drop=20": 0.0,
+   "drop=40": 0.8359213500126259,
+   "drop=60": 8.50889359326483,
+   "drop=73": 15.255254440343052
+  }
+ },
+ "T3_leg_chain_paths": {
+  "polar_path_elbow_arch": {
+   "reachable_all_steps": true,
+   "n_unreachable_steps": 0,
+   "dome_relief_union_mm3": 5814.686191474373,
+   "own_lune_groove_union_mm3": 34456.99614335286,
+   "own_lune_groove_bbox_mm": [
+    6.619369335861677,
+    6.6193693358616805,
+    -28.292856850905753,
+    108.52557825280148,
+    108.52557825280148,
+    0.0
+   ],
+   "dome_relief_bbox_mm": [
+    10.193539340669435,
+    10.193539340669442,
+    0.0,
+    106.6885382581663,
+    106.6885382581663,
+    10.584901759326838
+   ],
+   "max_chain_dome_mm3": 5814.686191474374,
+   "max_chain_own_lune_mm3": 33161.31380852562,
+   "max_chain_neighbour_lunes_mm3": 0.0,
+   "max_chain_vs_next_leg_mm3": 0.0,
+   "deepest_elbow_below_claw_top_mm": 17.707955091578942
+  },
+  "straight_diagonal_elbow_arch": {
+   "reachable_all_steps": true,
+   "n_unreachable_steps": 0,
+   "dome_relief_union_mm3": 5814.686191474358,
+   "own_lune_groove_union_mm3": 67848.3372098846,
+   "own_lune_groove_bbox_mm": [
+    0.0,
+    0.0,
+    -51.666771917421045,
+    108.52557825280148,
+    108.5255782528015,
+    0.0
+   ],
+   "dome_relief_bbox_mm": [
+    10.193539340669439,
+    10.193539340669444,
+    0.0,
+    106.6885382581663,
+    106.6885382581663,
+    10.584901759326836
+   ],
+   "max_chain_dome_mm3": 5814.686191474357,
+   "max_chain_own_lune_mm3": 35274.70658688359,
+   "max_chain_neighbour_lunes_mm3": 0.0,
+   "max_chain_vs_next_leg_mm3": 0.0,
+   "deepest_elbow_below_claw_top_mm": 49.99884720346559
+  },
+  "slide_then_drop_elbow_arch": {
+   "reachable_all_steps": false,
+   "n_unreachable_steps": 3,
+   "dome_relief_union_mm3": 6783.553180689343,
+   "own_lune_groove_union_mm3": 70457.01738132944,
+   "own_lune_groove_bbox_mm": [
+    0.0,
+    0.0,
+    -55.852030617804196,
+    108.52557825280148,
+    108.5255782528015,
+    0.0
+   ],
+   "dome_relief_bbox_mm": [
+    10.193539340669439,
+    10.193539340669444,
+    0.0,
+    110.51597267066587,
+    110.51597267066587,
+    13.963877367677721
+   ],
+   "max_chain_dome_mm3": 5814.686191474357,
+   "max_chain_own_lune_mm3": 37444.500323173816,
+   "max_chain_neighbour_lunes_mm3": 0.0,
+   "max_chain_vs_next_leg_mm3": 0.0,
+   "deepest_elbow_below_claw_top_mm": 49.06275392952326
+  },
+  "drop_then_slide_elbow_arch": {
+   "reachable_all_steps": false,
+   "n_unreachable_steps": 5,
+   "dome_relief_union_mm3": 5814.686191474358,
+   "own_lune_groove_union_mm3": 35639.56323099011,
+   "own_lune_groove_bbox_mm": [
+    6.619369335861677,
+    6.6193693358616805,
+    -28.292856850905775,
+    108.98462711439504,
+    108.98462711439504,
+    0.0
+   ],
+   "dome_relief_bbox_mm": [
+    10.193539340669439,
+    10.193539340669444,
+    0.0,
+    106.6885382581663,
+    106.6885382581663,
+    10.584901759326836
+   ],
+   "max_chain_dome_mm3": 5814.686191474357,
+   "max_chain_own_lune_mm3": 33161.313808525614,
+   "max_chain_neighbour_lunes_mm3": 0.0,
+   "max_chain_vs_next_leg_mm3": 0.0,
+   "deepest_elbow_below_claw_top_mm": 17.707955091578935
+  }
+ },
+ "T3_closed_state_static": {
+  "elbow_down_into_lune (continuous branch to the arch stance)": {
+   "elbow": [
+    61.75925925925925,
+    -17.707955091578935
+   ],
+   "bulge_mm": 17.707955091578935,
+   "into_dome_mm3": 5814.686191474357,
+   "into_own_lune_mm3": 33161.313808525614,
+   "chain_volume_mm3": 38975.99999999998,
+   "chain_vs_next_leg_mm3": 0.0
+  },
+  "elbow_up_into_dome (other branch: ends as an inboard-pointing knee, not the sketch)": {
+   "elbow": [
+    61.75925925925925,
+    17.707955091578935
+   ],
+   "bulge_mm": 17.707955091578935,
+   "into_dome_mm3": 33161.31380852561,
+   "into_own_lune_mm3": 5814.686191474362,
+   "chain_volume_mm3": 38975.99999999997,
+   "chain_vs_next_leg_mm3": 0.0
+  }
+ },
+ "T3_chain_steps_polar": [
+  {
+   "t": 0.0,
+   "A": [
+    15.0,
+    1.6532731788489267e-14
+   ],
+   "elbow": [
+    61.75925925925925,
+    -17.707955091578924
+   ],
+   "reach_ok": true,
+   "chain_dome": 5814.686191474374,
+   "chain_own_lune": 33161.31380852562,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.05,
+   "A": [
+    16.790551115358284,
+    -16.68845700506923
+   ],
+   "elbow": [
+    65.0564795618465,
+    -29.742197894120043
+   ],
+   "reach_ok": true,
+   "chain_dome": 1959.0768304741764,
+   "chain_own_lune": 21238.728089701024,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.1,
+   "A": [
+    20.62438046038875,
+    -32.93319876629112
+   ],
+   "elbow": [
+    69.94794581658124,
+    -41.1298993557605
+   ],
+   "reach_ok": true,
+   "chain_dome": 1083.3681549048906,
+   "chain_own_lune": 13073.737811481113,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.15000000000000002,
+   "A": [
+    26.419218505139455,
+    -48.486538067326656
+   ],
+   "elbow": [
+    76.31712514437392,
+    -51.68011177435808
+   ],
+   "reach_ok": true,
+   "chain_dome": 605.9043181088441,
+   "chain_own_lune": 8599.668408843227,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.2,
+   "A": [
+    34.06308808610909,
+    -63.11431354629653
+   ],
+   "elbow": [
+    84.02709406158728,
+    -61.21744589609524
+   ],
+   "reach_ok": true,
+   "chain_dome": 312.13823495514305,
+   "chain_own_lune": 5990.584941752756,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.25,
+   "A": [
+    43.41638404894891,
+    -76.59941183051842
+   ],
+   "elbow": [
+    92.9219429614228,
+    -69.58516655653652
+   ],
+   "reach_ok": true,
+   "chain_dome": 126.04291019651836,
+   "chain_own_lune": 4499.576024322932,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.30000000000000004,
+   "A": [
+    54.31436510260954,
+    -88.74498348198071
+   ],
+   "elbow": [
+    102.82888032325235,
+    -76.64780145863251
+   ],
+   "reach_ok": true,
+   "chain_dome": 21.822183089559203,
+   "chain_own_lune": 3067.620970367401,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.35000000000000003,
+   "A": [
+    66.57001416930466,
+    -99.37730522454902
+   ],
+   "elbow": [
+    113.56082902945522,
+    -82.2932975337567
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 1856.1951188915168,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.4,
+   "A": [
+    79.9772181307898,
+    -108.34824702175816
+   ],
+   "elbow": [
+    124.91937799971782,
+    -86.43472913174983
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 1182.168231694759,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.45,
+   "A": [
+    94.31421332258466,
+    -115.53730926854003
+   ],
+   "elbow": [
+    136.6979863269172,
+    -89.01155224037561
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 760.3307439517312,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.5,
+   "A": [
+    109.347239478175,
+    -120.8532025387669
+   ],
+   "elbow": [
+    148.6853544223572,
+    -89.99039786002272
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 474.51649974134455,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.55,
+   "A": [
+    124.83434212419141,
+    -124.23494987378251
+   ],
+   "elbow": [
+    160.66888621303855,
+    -89.36540083820603
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 273.10967552423364,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.6000000000000001,
+   "A": [
+    140.52926170871814,
+    -125.65249938119905
+   ],
+   "elbow": [
+    172.4381723436671,
+    -87.15806573046405
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 131.5631411536217,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.65,
+   "A": [
+    156.18534702583722,
+    -125.10684281154673
+   ],
+   "elbow": [
+    183.78842868660627,
+    -83.41667751049619
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 40.00420023779097,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.7000000000000001,
+   "A": [
+    171.55943078170182,
+    -122.62964366567027
+   ],
+   "elbow": [
+    194.523828318634,
+    -78.21527160249975
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.5666519110053503,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.75,
+   "A": [
+    186.41560641625261,
+    -118.28238613230731
+   ],
+   "elbow": [
+    204.4606690426521,
+    -71.65218438698649
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.8,
+   "A": [
+    200.52884751988944,
+    -112.15506364075172
+   ],
+   "elbow": [
+    213.43032280329442,
+    -63.84821179226454
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.8500000000000001,
+   "A": [
+    213.68841432071162,
+    -104.36443292096482
+   ],
+   "elbow": [
+    221.28191810299276,
+    -54.94440964791808
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.9,
+   "A": [
+    225.700995705916,
+    -95.05186608322956
+   ],
+   "elbow": [
+    227.88471181408858,
+    -45.09957500505266
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 0.9500000000000001,
+   "A": [
+    236.39354000810695,
+    -84.38083926062426
+   ],
+   "elbow": [
+    233.13011259106113,
+    -34.48745250953595
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  },
+  {
+   "t": 1.0,
+   "A": [
+    245.61573324936262,
+    -72.53410170983736
+   ],
+   "elbow": [
+    236.9333243660161,
+    -23.293714059226964
+   ],
+   "reach_ok": true,
+   "chain_dome": 0.0,
+   "chain_own_lune": 0.0,
+   "chain_neighbour_lunes": 0.0,
+   "chain_vs_next_leg": 0.0
+  }
+ ],
+ "T3_assumptions": "link envelope = box 14.0 mm tangential x 24.0 mm in-plane (link 10 mm + parallelogram bar offset 14 mm) [assumed]; each link trimmed 6.0 mm at both pin ends; shoulder pin at the rim (150, 0) [assumed]; attach 15 mm from the spine [assumed]",
+ "T3_cost_per_leg_mm3": {
+  "dome_interior_relief": 5814.686191474373,
+  "lune_top_groove": 34456.99614335286,
+  "four_legs_dome": 23258.744765897492,
+  "four_legs_lune": 137827.98457341144,
+  "lune_volume_mm3": 1764644.1582014493,
+  "groove_fraction_of_lune_solid": 0.019526314120163424
+ }
+}

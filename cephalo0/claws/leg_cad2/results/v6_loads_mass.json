@@ -1,0 +1,215 @@
+{
+ "tags": "[calc]; E_PETG 2000 MPa [assumed]; PETG allowables 19 to 44 MPa [repo review]; stud A2-70 yield 450 MPa [assumed]; masses: PETG 1.27, steel 7.85, alu 2.70 g/cm3 [assumed]; chain tension from v2 sizing",
+ "chain_tension_N": {
+  "new": {
+   "stage1_tight": 110.66,
+   "stage1_slack": 20.0,
+   "stage1_sum": 130.66,
+   "stage2_tight": 110.66,
+   "stage2_slack": 20.0,
+   "stage2_sum": 130.66
+  },
+  "worn": {
+   "stage1_tight": 98.66,
+   "stage1_slack": 8.0,
+   "stage1_sum": 106.66,
+   "stage2_tight": 102.79509619030549,
+   "stage2_slack": 12.135096190305482,
+   "stage2_sum": 114.93019238061096
+  }
+ },
+ "chain_safety_on_WLL_623N": {
+  "new": 5.629857220314477,
+  "worn": 6.060600389406072
+ },
+ "elbow_stud": {
+  "arms_from_horn_face_mm": [
+   7.800000000000001,
+   4.6
+  ],
+  "cases": {
+   "new_t0.0_d4": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 1160.6705129221273,
+    "sigma_aligned_MPa": 257.86029231839933,
+    "sigma_vector_MPa": 184.72644943256213,
+    "safety_aligned": 1.7451310395799577,
+    "safety_vector": 2.436034478994742
+   },
+   "new_t0.0_d5": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 1160.6705129221273,
+    "sigma_aligned_MPa": 132.02446966702047,
+    "sigma_vector_MPa": 94.57994210947183,
+    "safety_aligned": 3.4084590616796047,
+    "safety_vector": 4.757879841786604
+   },
+   "new_t0.5_d4": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 1059.5730719339172,
+    "sigma_aligned_MPa": 257.86029231839933,
+    "sigma_vector_MPa": 168.6362919653473,
+    "safety_aligned": 1.7451310395799577,
+    "safety_vector": 2.668464745966245
+   },
+   "new_t0.5_d5": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 1059.5730719339172,
+    "sigma_aligned_MPa": 132.02446966702047,
+    "sigma_vector_MPa": 86.34178148625783,
+    "safety_aligned": 3.4084590616796047,
+    "safety_vector": 5.211845206965322
+   },
+   "new_t1.0_d4": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 939.2346988201123,
+    "sigma_aligned_MPa": 257.86029231839933,
+    "sigma_vector_MPa": 149.48384504064842,
+    "safety_aligned": 1.7451310395799577,
+    "safety_vector": 3.010358743967508
+   },
+   "new_t1.0_d5": {
+    "aligned_Nmm": 1620.184,
+    "vector_Nmm": 939.2346988201123,
+    "sigma_aligned_MPa": 132.02446966702047,
+    "sigma_vector_MPa": 76.535728660812,
+    "safety_aligned": 3.4084590616796047,
+    "safety_vector": 5.879606921811539
+   },
+   "worn_t0.0_d4": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 966.3133251538416,
+    "sigma_aligned_MPa": 216.5504944436491,
+    "sigma_vector_MPa": 153.7935422737998,
+    "safety_aligned": 2.0780372778927054,
+    "safety_vector": 2.926000619706526
+   },
+   "worn_t0.0_d5": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 966.3133251538416,
+    "sigma_aligned_MPa": 110.87385315514834,
+    "sigma_vector_MPa": 78.74229364418551,
+    "safety_aligned": 4.05866655838419,
+    "safety_vector": 5.7148449603643074
+   },
+   "worn_t0.5_d4": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 878.9703349877337,
+    "sigma_aligned_MPa": 216.5504944436491,
+    "sigma_vector_MPa": 139.89247364443696,
+    "safety_aligned": 2.0780372778927054,
+    "safety_vector": 3.21675632917722
+   },
+   "worn_t0.5_d5": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 878.9703349877337,
+    "sigma_aligned_MPa": 110.87385315514834,
+    "sigma_vector_MPa": 71.62494650595173,
+    "safety_aligned": 4.05866655838419,
+    "safety_vector": 6.2827272054242576
+   },
+   "worn_t1.0_d4": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 774.5163872108686,
+    "sigma_aligned_MPa": 216.5504944436491,
+    "sigma_vector_MPa": 123.26811153028618,
+    "safety_aligned": 2.0780372778927054,
+    "safety_vector": 3.650579167747191
+   },
+   "worn_t1.0_d5": {
+    "aligned_Nmm": 1360.6268849508106,
+    "vector_Nmm": 774.5163872108686,
+    "sigma_aligned_MPa": 110.87385315514834,
+    "sigma_vector_MPa": 63.11327310350652,
+    "safety_aligned": 4.05866655838419,
+    "safety_vector": 7.130037437006232
+   }
+  },
+  "note": "stud screwed into the elbow horn, cantilevered to t = 14.4; earlier note 258 MPa, safety 1.75 (aligned, 131 N both stages, 4 mm); same numbers here at the new-chain state because the preload is the same 20 N; thread-root notch not included"
+ },
+ "links": {
+  "link1_5x14_L92": {
+   "compression_N": 130.66,
+   "buckling_load_pinned_N": 340.1033337646971,
+   "buckling_safety": 2.602964440262491,
+   "buckling_safety_fixed_pinned_K0p7": 5.31217232706631,
+   "axial_MPa": 1.8665714285714285,
+   "bending_from_servo_torque_MPa": 7.7468053740107905,
+   "combined_MPa": 9.61337680258222,
+   "combined_safety_vs_19": 1.9764126997390208,
+   "combined_safety_vs_44": 4.576955725711416,
+   "combined_safety_with_SCF2_at_holes_vs_19": 1.094458560787339,
+   "in_plane_buckling_N": 2666.4101367152252
+  },
+  "link2_3x12_L53.9": {
+   "compression_N": 130.66,
+   "buckling_load_pinned_N": 183.44926447961606,
+   "buckling_safety": 1.4040200863279968,
+   "buckling_safety_fixed_pinned_K0p7": 2.865347114955096,
+   "axial_MPa": 3.6294444444444443,
+   "bending_from_servo_torque_MPa": 4.168172525624741,
+   "combined_MPa": 7.7976169700691855,
+   "combined_safety_vs_19": 2.4366418705779824,
+   "combined_safety_vs_44": 5.642749595022696,
+   "combined_safety_with_SCF2_at_holes_vs_19": 1.5878601246359418,
+   "in_plane_buckling_N": 2935.188231673857
+  },
+  "link2_4x12_L53.9_proposed": {
+   "compression_N": 130.66,
+   "buckling_load_pinned_N": 434.8427009887195,
+   "buckling_safety": 3.328047612036733,
+   "buckling_safety_fixed_pinned_K0p7": 6.791933902115783,
+   "axial_MPa": 2.7220833333333334,
+   "bending_from_servo_torque_MPa": 3.1261293942185557,
+   "combined_MPa": 5.848212727551889,
+   "combined_safety_vs_19": 3.24885582743731,
+   "combined_safety_vs_44": 7.523666126696928,
+   "combined_safety_with_SCF2_at_holes_vs_19": 2.117146832847922,
+   "in_plane_buckling_N": 3913.5843088984757
+  }
+ },
+ "links_note": "Euler pinned-pinned, E 2000 MPa [assumed], weak axis (out of plane). Link 2 is 3.9 mm longer than the earlier CAD so its buckling safety fell (earlier 1.63 at L = 50); a 4 mm thick link 2 (not modelled, stack grows 1 mm) gives the proposed row. Compression is the tight + slack sum because both strands pull the sprocket centres together.",
+ "wrist_joint_summary": {
+  "screw_force_N_equal": 53.949567164519195,
+  "screw_shear_safety": 6.676235212446304,
+  "bearing_safety_19": {
+   "equal_share": 2.817446144405126,
+   "two_carry": 1.8782974296034172
+  },
+  "pin_bending_MPa": 22.05119822704638,
+  "link2_bush_bearing_safety": {
+   "no_bush": 1.8274809160305345,
+   "with_bush": 2.2625954198473286
+  }
+ },
+ "mass_change_vs_earlier_chain_leg": {
+  "tensioner_stage1_g": 0.8538761582330826,
+  "tensioner_stage2_g": 0.5872649516234298,
+  "wrist_screws_3xM2x8_g": 0.8400000000000001,
+  "wrist_link2_bush_g": 0.5,
+  "wrist_pin_nut_g": 0.3,
+  "take_up_slot_screws_8xM2_g": 0.96,
+  "link1_longer_2mm_g": 0.1778,
+  "link2_longer_3p9mm_g": 0.178308,
+  "chain_links_same_count_g": 0.0,
+  "total_new_parts_per_leg_g": 4.397249109856513,
+  "four_legs_g": 17.58899643942605
+ },
+ "mass_totals": {
+  "earlier_chain_drive_four_legs_g": 297.0,
+  "earlier_net_vs_planned_3p91kg_g": 77.0,
+  "now_chain_four_legs_g": 314.58899643942607,
+  "now_net_vs_planned_g": 94.58899643942605,
+  "option_sts3250_added_g": 78.0,
+  "option_lock_added_g": 81.6,
+  "recommended_total_vs_planned_3p91kg_g": 176.18899643942603,
+  "robot_mass_kg_estimate": 4.086188996439426,
+  "note": "earlier 297 g chain drive and 3.91 kg planned mass [calc, earlier notes]; the planned mass carried 12 servos so the net is +77 g only if that held; here 8 servos + 4 lock servos (14 g each inside the lock figure)"
+ },
+ "dome_pocket_per_leg_mm3": 3492.7999999999993,
+ "relief_total_per_leg_mm3": {
+  "old": 4412.387075145618,
+  "final": 4476.0445375483,
+  "note": "slot + groove + two neighbour windows + S1 pocket in the 2 mm base plate (the pocket is cut before the relief is built, as in the earlier note)"
+ }
+}

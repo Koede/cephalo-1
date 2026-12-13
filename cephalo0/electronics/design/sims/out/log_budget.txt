@@ -1,0 +1,18 @@
+loss factor sim/calc at hover: 0.952
+ball idle 16.4 W (4.4 h to flat)
+  ball_idle             600.0 s  mean    16.4 W    2.731 Wh  soc 1.000->0.970
+  deploy                 20.0 s  mean    67.1 W    0.373 Wh  soc 0.970->0.966
+  spool                   7.0 s  mean   425.7 W    0.828 Wh  soc 0.966->0.956
+  lift                    4.5 s  mean  1039.3 W    1.299 Wh  soc 0.956->0.941
+  hover                 186.0 s  mean  1229.5 W   63.524 Wh  soc 0.941->0.127
+  climb                   5.0 s  mean  1426.6 W    1.981 Wh  soc 0.941->0.917
+  climb_peak_limit        2.0 s  mean  1589.9 W    0.883 Wh  soc 0.917->0.907
+  descent                 8.0 s  mean   895.0 W    1.989 Wh  soc 0.907->0.883
+  landing                 4.0 s  mean   895.0 W    0.994 Wh  soc 0.883->0.872
+  landing_brake           6.0 s  mean    21.5 W    0.036 Wh  soc 0.872->0.871
+  leg_stand_up           10.0 s  mean    87.1 W    0.242 Wh  soc 0.871->0.869
+  leg_stand             600.0 s  mean    18.9 W    3.143 Wh  soc 0.869->0.833
+hover endurance 3.10 min, ends at SOC 0.127 (bus 26.4 V < cut-off 26.4 V)
+sensitivity R: [(25.0, 3.35), (40.0, 3.1), (60.0, 2.52), (88.0, 1.49)]
+sensitivity loss factor: [(1.0, 3.07), (0.95, 3.1), (1.43, 2.82)]
+comparison: {'this_design_min': 3.1, 'this_design_hover_electrical_W_at_start': 1229.5349943250367, 'body_engineer_min': 2.99, 'flight_study_60Wh_min': 2.33, 'flight_study_80Wh_min': 2.94, 'this_design_shaft_W': 1026.0989227799741, 'this_design_system_efficiency_shaft_to_pack_terminal_at_start': 0.8345422680248801}

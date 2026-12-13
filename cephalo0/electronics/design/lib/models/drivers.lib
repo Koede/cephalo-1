@@ -1,0 +1,44 @@
+* drivers.lib : MCU timer (3 complementary channels), half-bridge gate driver with dead time, behavioral.
+* Logic helper used below:  step(x, w) = max(0, min(1, x/w + 0.5))  -- exactly 0 or 1 outside +-w/2 (no tails).
+
+* MCU_TIM3 : center-aligned PWM timer of the MCU, three channels.  da,db,dc = duty 0..1 (set by firmware);
+*            ea,eb,ec = 1 -> the channel drives high/low as a complementary pair, 0 -> both outputs low (gate driver off).
+*            Outputs are logic levels 0..VDD.  Edge width about 40 ns.  Dead band between the two outputs of a channel: max(TDMCU*FSW, 0.003)
+*            of the period (in duty units), so duty 0 and duty 1 give a clean constant output (no 1 ns glitch at the counter valley).
+.subckt MCU_TIM3 da db dc ea eb ec hia loa hib lob hic loc vdd gnd PARAMS: FSW=20k TDMCU=0
+Vtri tri 0 PULSE(0 1 0 ({0.5/FSW}) ({0.5/FSW}) 1n ({1/FSW}))
+Bhia hia 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(da)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloa loa 0 V = V(vdd)*max(0,min(1,V(ea)))*max(0,min(1,(V(tri)-V(da)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhib hib 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(db)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Blob lob 0 V = V(vdd)*max(0,min(1,V(eb)))*max(0,min(1,(V(tri)-V(db)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bhic hic 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(dc)-V(tri)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+Bloc loc 0 V = V(vdd)*max(0,min(1,V(ec)))*max(0,min(1,(V(tri)-V(dc)-max(({TDMCU*FSW}),0.003))/0.002+0.5))
+.ends MCU_TIM3
+
+* HBDRV : half-bridge gate driver.  Interlock (HIN and LIN both high -> both off), turn-on delayed by TDEAD (dead
+*         time, turn-off immediate), under-voltage lockout on VCC and on the bootstrap supply VB-VS, push-pull output
+*         stages (Ron_up, Ron_down) drawing their current from VB (high side) and VCC (low side).
+*         Dead time = RC delay with a 0.5 threshold: delay = TDEAD (closed form: R*C*ln2).  Valid when the input
+*         pulses are longer than about 5*TDEAD.
+.subckt HBDRV hin lin vcc gnd vb vs ho lo PARAMS: TDEAD=100n VTH=1.65 UVLO=7 RUP=2 RDN=1.2
+.model SWU SW(Vt=0.5 Vh=0.05 Ron={RUP} Roff=1e7)
+.model SWD SW(Vt=0.5 Vh=0.05 Ron={RDN} Roff=1e7)
+Rhin hin gnd 200k
+Rlin lin gnd 200k
+Bhi hi 0 V = max(0,min(1,(V(hin,gnd)-({VTH}))/0.1+0.5))
+Bli li 0 V = max(0,min(1,(V(lin,gnd)-({VTH}))/0.1+0.5))
+Bhc hc 0 V = V(hi)*(1-V(li))
+Blc lc 0 V = V(li)*(1-V(hi))
+Rhd hc hf 1k
+Chd hf 0 {TDEAD/0.693147/1k}
+Rld lc lf 1k
+Cld lf 0 {TDEAD/0.693147/1k}
+Bhe he 0 V = V(hc)*max(0,min(1,(V(hf)-0.5)/0.05+0.5))*max(0,min(1,(V(vb,vs)-({UVLO}))/0.4+0.5))
+Ble le 0 V = V(lc)*max(0,min(1,(V(lf)-0.5)/0.05+0.5))*max(0,min(1,(V(vcc,gnd)-({UVLO}))/0.4+0.5))
+Bhn hn 0 V = 1-V(he)
+Bln ln 0 V = 1-V(le)
+Shu vb ho he 0 SWU
+Shd ho vs hn 0 SWD
+Slu vcc lo le 0 SWU
+Sld lo gnd ln 0 SWD
+.ends HBDRV

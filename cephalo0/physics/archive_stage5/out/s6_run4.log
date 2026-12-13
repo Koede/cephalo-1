@@ -1,0 +1,9 @@
+  t= 21.880s  brake to < 4 rad/s: True in 1.20 s, regen peak -20.9 / -20.9 A on the bus
+  t= 24.340s  park: pins in True after 2.5 s, angle error A -0.15 B 0.00 deg
+  t= 38.140s  cord reeled in: all knuckles within 1 deg of stowed False after 12.0 s, A exit hinge -61.5 deg
+  t= 40.620s  arm 0: exit hinge back to stowed True in 2.48 s, q2 0.00 deg
+  t= 43.100s  arm 2: exit hinge back to stowed True in 2.48 s, q2 -0.86 deg
+  t= 45.100s  stowed: max |q| 0.86 deg, bolts in True, max radius 153.86 mm (without the B root hinge ears 152.05)
+PASS  [S6] R0 brake to standstill within 4 s from 2060 rpm; bus regen current below 40 A  1.20 s, regen {'A': -20.91723685192134, 'B': -20.91036840781276}
+PASS  [S6] R1 both pins in, both rotors within 0.6 deg of the index  A -0.15, B 0.00 deg, 2.5 s
+FAIL  [S6] R2 arms back to stowed within 0.5 deg, all bolts in, max radius <= 150.15 mm  max |q| 0.86 deg, radius 153.86 mm (152.05 without the B root ears), bolts in True

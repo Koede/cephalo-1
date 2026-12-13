@@ -1,0 +1,22 @@
+== hold
+PASS  [hold] H1 hold 10 s at 1.0 m: xy rms below 0.15 m, tilt max below 6 deg, stage below 80 %, torque below 3.6 N m, bus below 80 A  rms 0.083/0.112 m (about the mean: 0.071/0.111), tilt 1.0 deg, stage 34 %, torque 2.99 N m, bus 25.2 A, z err rms 0.016 m
+   hold: 36 s wall
+== impulse
+PASS  [impulse] H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s  peak tilt 3.8 deg, peak excursion 0.52 m, back within 0.1 m at 0.9299999999908408 s, stage max 55 %
+   impulse: 42 s wall
+== yaw
+PASS  [yaw] H4 yaw step 90 deg: within 5 deg in 6 s, tilt below 6 deg  reached at 2.5799999999869954 s, final yaw 90.9 deg, tilt max 1.0 deg, xy excursion 0.33 m
+   yaw: 38 s wall
+== draught1
+PASS  [draught1.0] H3 draught 1.0 m/s from 3 s: tilt below 20 deg, excursion below 1.5 m  tilt max 2.2 deg, excursion 0.72 m (end 0.43), stage max 34 %, z err rms 0.02 m, z end 1.01 m
+   draught1: 54 s wall
+== cg
+PASS  [cg0.001] H5 CG error 1 mm (x 0.8, y -0.6 mm): tilt below 10 deg, stage below 95 %  tilt max 1.6 deg, stage max 44 %, xy rms 0.53/0.35 m, xy max 0.87 m
+PASS  [cg0.002] H5 CG error 2 mm (x 1.6, y -1.2 mm): tilt below 10 deg, stage below 95 %  tilt max 2.1 deg, stage max 74 %, xy rms 1.11/0.49 m, xy max 2.24 m
+   cg: 100 s wall
+== cg3
+PASS  [cg0.003] H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %  tilt max 2.1 deg, stage max 89 %, xy rms 6.93/2.39 m, xy max 8.50 m
+   cg3: 49 s wall
+== landing
+PASS  [landing_bare] L1 landing on mu 0.6: touch-down speed below 0.5 m/s, tilt below 10 deg, blade strike below 20 N, slide below 0.3 m  touch-down 0.0013618846244059417 m/s, tilt 3.844401555753986, blade force peak 0.0 N, slide 0.01156875316010172, end tilt 1.1 deg
+   landing: 35 s wall

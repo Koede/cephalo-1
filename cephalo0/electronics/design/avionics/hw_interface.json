@@ -1,0 +1,2596 @@
+{
+ "meta": {
+  "file": "hw_interface.json",
+  "purpose": "INTERFACE FILE for the firmware engineer: final signal names, directions, nets, pins, peripherals, rates, scaling, bus addresses and boot modes of the flight, ESC, rotor and sensor MCUs of Cephalo-0. Written by hw_interface.py from pinmap.json.",
+  "tags": "[kicad-lib] pin-to-function data from the KiCad 7 symbol library (not a datasheet); [recall] unverified memory; [assumed] chosen here; [repo] from another engineer's file. Alternate-function numbers (AF0..AF15) are NOT in this file: read them from the datasheet.",
+  "power_interface": "../hw_interface_power.json (67 signals and 10 ADC channels, see coverage below)",
+  "changes_for_other_boards": [
+   "ESC board: replace the RS-485 transceiver (U10) by a CAN FD transceiver; MCU pins CMD_TX/CMD_RX become FDCAN1_TX/FDCAN1_RX; delete CMD_DE; connector J5 pins 1 and 2 become CAN_H and CAN_L; FAULT_N (J5.3) goes to the MCU twice, to a GPIO (input only: the ESC must NOT drive the line) and to the TIM1 break pin (active low); the 10 k pull-UP on FAULT_N becomes a 10 k pull-DOWN; ESC faults reach the flight board by CAN telemetry, not on this line",
+   "ESC MCU: pin map in this file (G431CB); the old stub symbol MCU_ESC has 27 named pins in a different order",
+   "rotor board: MCU STM32G071KB (same UFQFPN32 package) instead of STM32G031K8, because the G031K8 has USART2_TX and LPUART1_TX on one pin; USART3 serves servo bus B; the board has no spare GPIO",
+   "power board: add two ring-feed switches (eFuse class) from VBUS to the ring brush carriers A and B with EN_RING_A, EN_RING_B, FLT_RING_A, FLT_RING_B on a second 6-pin connector; today J6 has no pin for them"
+  ]
+ },
+ "mcus": {
+  "FC": {
+   "part": "STM32G474VETx",
+   "library": "G4",
+   "package": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+   "description": "STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 86 GPIO, LQFP100",
+   "role": "flight computer (fixed body)",
+   "boards": [
+    "flight"
+   ],
+   "why": "Cortex-M4F 170 MHz with single-precision FPU, 512 KB flash, 128 KB RAM, 3 FDCAN, 6 UART, 3 SPI, 4 I2C, 5 ADC, 86 GPIO in LQFP100 [kicad-lib description and function lists]",
+   "reserved": {
+    "PA13": "SWDIO",
+    "PA14": "SWCLK",
+    "PG10": "NRST",
+    "PB8": "BOOT0 (G4 default): must be low at reset",
+    "PF0": "HSE crystal in",
+    "PF1": "HSE crystal out",
+    "PC14": "LSE (weak drive)",
+    "PC15": "LSE (weak drive)",
+    "PC13": "weak drive pin, not used",
+    "PB3": "SWO (trace) kept free on the flight board"
+   },
+   "signals": [
+    {
+     "signal": "IMU1_SCK",
+     "net": "IMU1_SCK",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PA5",
+     "pin_number": "27",
+     "function": "SPI1_SCK",
+     "peripheral": "SPI1",
+     "rate": "up to 10 MHz"
+    },
+    {
+     "signal": "IMU1_MISO",
+     "net": "IMU1_MISO",
+     "dir": "in",
+     "kind": "spi",
+     "pin": "PA6",
+     "pin_number": "28",
+     "function": "SPI1_MISO",
+     "peripheral": "SPI1"
+    },
+    {
+     "signal": "IMU1_MOSI",
+     "net": "IMU1_MOSI",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PA7",
+     "pin_number": "29",
+     "function": "SPI1_MOSI",
+     "peripheral": "SPI1"
+    },
+    {
+     "signal": "IMU1_CS",
+     "net": "IMU1_CS",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE6",
+     "pin_number": "5",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "chip select, software"
+    },
+    {
+     "signal": "IMU1_INT",
+     "net": "IMU1_INT",
+     "dir": "in",
+     "kind": "tim_capture",
+     "pin": "PD3",
+     "pin_number": "85",
+     "function": "TIM2_CH1",
+     "peripheral": "TIM2",
+     "rate": "2 kHz",
+     "note": "data-ready, input capture on the 32-bit timer: time stamp of every sample"
+    },
+    {
+     "signal": "BARO_SCL",
+     "net": "BARO_SCL",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PA15",
+     "pin_number": "78",
+     "function": "I2C1_SCL",
+     "peripheral": "I2C1",
+     "rate": "400 kHz"
+    },
+    {
+     "signal": "BARO_SDA",
+     "net": "BARO_SDA",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PB7",
+     "pin_number": "94",
+     "function": "I2C1_SDA",
+     "peripheral": "I2C1"
+    },
+    {
+     "signal": "BMS_SCL",
+     "net": "BMS_SCL",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PC4",
+     "pin_number": "30",
+     "function": "I2C2_SCL",
+     "peripheral": "I2C2",
+     "rate": "100 kHz"
+    },
+    {
+     "signal": "BMS_SDA",
+     "net": "BMS_SDA",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PA8",
+     "pin_number": "69",
+     "function": "I2C2_SDA",
+     "peripheral": "I2C2"
+    },
+    {
+     "signal": "BMS_ALERT",
+     "net": "BMS_ALERT",
+     "dir": "in",
+     "kind": "gpio_exti",
+     "pin": "PD0",
+     "pin_number": "82",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "BMS J3.3; HIGH = discharge switch open or not yet closed [repo hw_interface_power.json]"
+    },
+    {
+     "signal": "ESCA_CAN_TX",
+     "net": "ESCA_TXD",
+     "dir": "out",
+     "kind": "can",
+     "pin": "PA12",
+     "pin_number": "73",
+     "function": "FDCAN1_TX",
+     "peripheral": "FDCAN1",
+     "rate": "1 Mbit/s nominal, 4 Mbit/s data"
+    },
+    {
+     "signal": "ESCA_CAN_RX",
+     "net": "ESCA_RXD",
+     "dir": "in",
+     "kind": "can",
+     "pin": "PA11",
+     "pin_number": "72",
+     "function": "FDCAN1_RX",
+     "peripheral": "FDCAN1"
+    },
+    {
+     "signal": "ESCB_CAN_TX",
+     "net": "ESCB_TXD",
+     "dir": "out",
+     "kind": "can",
+     "pin": "PB13",
+     "pin_number": "52",
+     "function": "FDCAN2_TX",
+     "peripheral": "FDCAN2",
+     "rate": "1 Mbit/s nominal, 4 Mbit/s data"
+    },
+    {
+     "signal": "ESCB_CAN_RX",
+     "net": "ESCB_RXD",
+     "dir": "in",
+     "kind": "can",
+     "pin": "PB12",
+     "pin_number": "51",
+     "function": "FDCAN2_RX",
+     "peripheral": "FDCAN2"
+    },
+    {
+     "signal": "ESCA_FLT_RD",
+     "net": "ESCA_FAULT_N",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PC6",
+     "pin_number": "65",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "read-back of ESC A FAULT_N"
+    },
+    {
+     "signal": "ESCB_FLT_RD",
+     "net": "ESCB_FAULT_N",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PC7",
+     "pin_number": "66",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "read-back of ESC B FAULT_N"
+    },
+    {
+     "signal": "WD_KICK",
+     "net": "WD_KICK",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB5",
+     "pin_number": "92",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "toggle at 1 kHz from the control tick"
+    },
+    {
+     "signal": "WD_ARM",
+     "net": "WD_ARM_N",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PD11",
+     "pin_number": "58",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "active low: low arms the external watchdog after boot; 10 k pull-up keeps it disarmed in reset"
+    },
+    {
+     "signal": "KILL_REQ",
+     "net": "KILL_REQ",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PD14",
+     "pin_number": "61",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "firmware kill request (high = kill)"
+    },
+    {
+     "signal": "MOTOR_EN_REQ",
+     "net": "MOTOR_EN",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE11",
+     "pin_number": "42",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "firmware part of the arming gate"
+    },
+    {
+     "signal": "KILL_RD",
+     "net": "KILL_STATE",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PA4",
+     "pin_number": "26",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "state of the hardware kill chain (high = FAULT_N released, motors enabled)"
+    },
+    {
+     "signal": "ESTOP_RD",
+     "net": "ESTOP_OK",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD15",
+     "pin_number": "62",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "e-stop loop closed"
+    },
+    {
+     "signal": "ARMSW_RD",
+     "net": "ARMSW_OK",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD5",
+     "pin_number": "87",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "arm switch closed"
+    },
+    {
+     "signal": "RINGA_TX",
+     "net": "RINGA_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA2",
+     "pin_number": "22",
+     "function": "USART2_TX",
+     "peripheral": "USART2",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board A through the ring set A"
+    },
+    {
+     "signal": "RINGA_RX",
+     "net": "RINGA_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PA3",
+     "pin_number": "25",
+     "function": "USART2_RX",
+     "peripheral": "USART2",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board A through the ring set A"
+    },
+    {
+     "signal": "RINGA_DE",
+     "net": "RINGA_DE",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PF9",
+     "pin_number": "10",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board A through the ring set A"
+    },
+    {
+     "signal": "RINGB_TX",
+     "net": "RINGB_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PB10",
+     "pin_number": "47",
+     "function": "USART3_TX",
+     "peripheral": "USART3",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board B through the ring set B"
+    },
+    {
+     "signal": "RINGB_RX",
+     "net": "RINGB_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PE15",
+     "pin_number": "46",
+     "function": "USART3_RX",
+     "peripheral": "USART3",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board B through the ring set B"
+    },
+    {
+     "signal": "RINGB_DE",
+     "net": "RINGB_DE",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PE10",
+     "pin_number": "41",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to rotor board B through the ring set B"
+    },
+    {
+     "signal": "EN_RING_A",
+     "net": "EN_RING_A",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PD6",
+     "pin_number": "88",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "ring-feed switch A (request to the power board)"
+    },
+    {
+     "signal": "EN_RING_B",
+     "net": "EN_RING_B",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE0",
+     "pin_number": "97",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_RING_A",
+     "net": "FLT_RING_A",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PE4",
+     "pin_number": "3",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_RING_B",
+     "net": "FLT_RING_B",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PE5",
+     "pin_number": "4",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "STEER_TX",
+     "net": "STEER_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PC1",
+     "pin_number": "16",
+     "function": "LPUART1_TX",
+     "peripheral": "LPUART1",
+     "rate": "1 Mbit/s"
+    },
+    {
+     "signal": "STEER_RX",
+     "net": "STEER_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PC0",
+     "pin_number": "15",
+     "function": "LPUART1_RX",
+     "peripheral": "LPUART1"
+    },
+    {
+     "signal": "STEER_DIR",
+     "net": "STEER_DIR",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PB0",
+     "pin_number": "32",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "tri-state buffer enable, as on the rotor board"
+    },
+    {
+     "signal": "EN_S1",
+     "net": "EN_S1",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE13",
+     "pin_number": "44",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.4"
+    },
+    {
+     "signal": "EN_S2",
+     "net": "EN_S2",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE7",
+     "pin_number": "38",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.5"
+    },
+    {
+     "signal": "FLT_S1",
+     "net": "FLT_S1",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD8",
+     "pin_number": "55",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.8"
+    },
+    {
+     "signal": "FLT_S2",
+     "net": "FLT_S2",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PE12",
+     "pin_number": "43",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.9"
+    },
+    {
+     "signal": "EN_SOL",
+     "net": "EN_SOL",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PF2",
+     "pin_number": "19",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.6, pulse only"
+    },
+    {
+     "signal": "EN_LOCKB",
+     "net": "EN_LOCKB",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PD13",
+     "pin_number": "60",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.7"
+    },
+    {
+     "signal": "FLT_LOCKB",
+     "net": "FLT_LOCKB",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PE14",
+     "pin_number": "45",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "power board J6.10"
+    },
+    {
+     "signal": "LOCKB_PWM",
+     "net": "LOCKB_PWM",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PE2",
+     "pin_number": "1",
+     "function": "TIM3_CH1",
+     "peripheral": "TIM3",
+     "note": "50 Hz servo signal for park lock B"
+    },
+    {
+     "signal": "PARK_A_IN",
+     "net": "PARK_A_IN",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PE9",
+     "pin_number": "40",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "PARK_A_OUT",
+     "net": "PARK_A_OUT",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PF10",
+     "pin_number": "11",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "PARK_B_IN",
+     "net": "PARK_B_IN",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD10",
+     "pin_number": "57",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "PARK_B_OUT",
+     "net": "PARK_B_OUT",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD9",
+     "pin_number": "56",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "ROT_IDX_A",
+     "net": "ROT_IDX_A",
+     "dir": "in",
+     "kind": "tim_capture",
+     "pin": "PA0",
+     "pin_number": "20",
+     "function": "TIM5_CH1",
+     "peripheral": "TIM5",
+     "note": "index pulse of rotor A encoder, one per turn"
+    },
+    {
+     "signal": "ROT_IDX_B",
+     "net": "ROT_IDX_B",
+     "dir": "in",
+     "kind": "tim_capture",
+     "pin": "PA1",
+     "pin_number": "21",
+     "function": "TIM5_CH2",
+     "peripheral": "TIM5",
+     "note": "index pulse of rotor B encoder"
+    },
+    {
+     "signal": "RADIO_TX",
+     "net": "RADIO_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PC10",
+     "pin_number": "79",
+     "function": "UART4_TX",
+     "peripheral": "UART4",
+     "rate": "416.7 kbaud [recall CRSF]"
+    },
+    {
+     "signal": "RADIO_RX",
+     "net": "RADIO_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PC11",
+     "pin_number": "80",
+     "function": "UART4_RX",
+     "peripheral": "UART4"
+    },
+    {
+     "signal": "COMP_TX",
+     "net": "COMP_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA9",
+     "pin_number": "70",
+     "function": "USART1_TX",
+     "peripheral": "USART1",
+     "rate": "921.6 kbaud"
+    },
+    {
+     "signal": "COMP_RX",
+     "net": "COMP_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PC5",
+     "pin_number": "31",
+     "function": "USART1_RX",
+     "peripheral": "USART1"
+    },
+    {
+     "signal": "COMP_EN",
+     "net": "COMP_EN",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PD4",
+     "pin_number": "86",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "5 V load switch of the compute board"
+    },
+    {
+     "signal": "CAM_EN",
+     "net": "CAM_EN",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE1",
+     "pin_number": "98",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "5 V load switch of the camera"
+    },
+    {
+     "signal": "COMP_PG",
+     "net": "COMP_PG",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PC8",
+     "pin_number": "67",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "high = compute 5 V rail present (divider on the switched output)"
+    },
+    {
+     "signal": "CAM_PG",
+     "net": "CAM_PG",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD1",
+     "pin_number": "83",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "high = camera 5 V rail present"
+    },
+    {
+     "signal": "COMP_HB",
+     "net": "COMP_HB",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PD7",
+     "pin_number": "89",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "heartbeat from the compute board"
+    },
+    {
+     "signal": "SENS_TX",
+     "net": "SENS_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PC12",
+     "pin_number": "81",
+     "function": "UART5_TX",
+     "peripheral": "UART5",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the sensor board up the mast"
+    },
+    {
+     "signal": "SENS_RX",
+     "net": "SENS_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PD2",
+     "pin_number": "84",
+     "function": "UART5_RX",
+     "peripheral": "UART5",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the sensor board up the mast"
+    },
+    {
+     "signal": "SENS_DE",
+     "net": "SENS_DE",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PB4",
+     "pin_number": "91",
+     "function": "UART5_DE",
+     "peripheral": "UART5",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the sensor board up the mast"
+    },
+    {
+     "signal": "ADC_IIN",
+     "net": "ADC_IIN",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PB14",
+     "pin_number": "53",
+     "function": "ADC1_IN5",
+     "peripheral": "ADC1",
+     "scale": "power board J6.11: 0.1 V/A, zero at Vcc/2"
+    },
+    {
+     "signal": "ADC_V12S",
+     "net": "V12_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PC2",
+     "pin_number": "17",
+     "function": "ADC1_IN8",
+     "peripheral": "ADC1",
+     "scale": "ratio 0.25"
+    },
+    {
+     "signal": "ADC_V5S",
+     "net": "V5_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PC3",
+     "pin_number": "18",
+     "function": "ADC1_IN9",
+     "peripheral": "ADC1",
+     "scale": "ratio 0.5"
+    },
+    {
+     "signal": "ADC_VBUS",
+     "net": "VBUS_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PB1",
+     "pin_number": "33",
+     "function": "ADC1_IN12",
+     "peripheral": "ADC1",
+     "scale": "47k/4k7 ratio 0.0909"
+    },
+    {
+     "signal": "ADC_BMS_TEMP",
+     "net": "TEMP_FET",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PB2",
+     "pin_number": "34",
+     "function": "ADC2_IN12",
+     "peripheral": "ADC2",
+     "scale": "NTC 10k to the BMS 3.3 V"
+    },
+    {
+     "signal": "ADC_NTC_FC",
+     "net": "NTC_FC",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PB11",
+     "pin_number": "50",
+     "function": "ADC2_IN14",
+     "peripheral": "ADC2",
+     "scale": "NTC 10k to 3V3"
+    },
+    {
+     "signal": "LED_STATUS",
+     "net": "LED_ST",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC9",
+     "pin_number": "68",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LED_ARM",
+     "net": "LED_ARM",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE3",
+     "pin_number": "2",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LED_ERR",
+     "net": "LED_ERR",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PE8",
+     "pin_number": "39",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "BUZZER",
+     "net": "BUZZER",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PD12",
+     "pin_number": "59",
+     "function": "TIM4_CH1",
+     "peripheral": "TIM4",
+     "note": "piezo, 2 to 4 kHz"
+    },
+    {
+     "signal": "SB_PWR_EN",
+     "net": "SB_PWR_EN",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB6",
+     "pin_number": "93",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "load switch of the sensor-board 5 V"
+    },
+    {
+     "signal": "SWDIO",
+     "net": "SWDIO",
+     "dir": "bidir",
+     "kind": "debug",
+     "pin": "PA13",
+     "pin_number": "76",
+     "function": "SYS_JTMS-SWDIO",
+     "peripheral": "SYS"
+    },
+    {
+     "signal": "SWCLK",
+     "net": "SWCLK",
+     "dir": "in",
+     "kind": "debug",
+     "pin": "PA14",
+     "pin_number": "77",
+     "function": "SYS_JTCK-SWCLK",
+     "peripheral": "SYS"
+    },
+    {
+     "signal": "NRST",
+     "net": "NRST",
+     "dir": "bidir",
+     "kind": "reset",
+     "pin": "PG10",
+     "pin_number": "14",
+     "function": "NRST",
+     "peripheral": "NRST"
+    }
+   ],
+   "gpio_total": 86,
+   "gpio_used": 76,
+   "free_pins": [
+    "PA10",
+    "PB15",
+    "PB9"
+   ],
+   "rejected_options": [],
+   "dma": [
+    {
+     "request": "SPI1_RX",
+     "use": "IMU1 read, highest priority"
+    },
+    {
+     "request": "SPI1_TX",
+     "use": "IMU1 write"
+    },
+    {
+     "request": "USART1_RX",
+     "use": "compute link"
+    },
+    {
+     "request": "USART1_TX",
+     "use": "compute link"
+    },
+    {
+     "request": "USART2_RX",
+     "use": "ring A"
+    },
+    {
+     "request": "USART2_TX",
+     "use": "ring A"
+    },
+    {
+     "request": "USART3_RX",
+     "use": "ring B"
+    },
+    {
+     "request": "USART3_TX",
+     "use": "ring B"
+    },
+    {
+     "request": "UART4_RX",
+     "use": "radio"
+    },
+    {
+     "request": "UART5_RX",
+     "use": "sensor board"
+    },
+    {
+     "request": "UART5_TX",
+     "use": "sensor board"
+    },
+    {
+     "request": "LPUART1_RX",
+     "use": "steering servo bus"
+    },
+    {
+     "request": "LPUART1_TX",
+     "use": "steering servo bus"
+    },
+    {
+     "request": "ADC1",
+     "use": "slow monitors, scan"
+    },
+    {
+     "request": "I2C2_RX",
+     "use": "BMS"
+    },
+    {
+     "request": "I2C2_TX",
+     "use": "BMS"
+    }
+   ],
+   "dma_channels_available": 16,
+   "timers": {
+    "TIM2": "32-bit time stamp, capture of IMU1_INT",
+    "TIM5": "32-bit, capture of ROT_IDX_A and ROT_IDX_B",
+    "TIM3": "LOCKB_PWM 50 Hz",
+    "TIM4": "BUZZER",
+    "TIM6": "1 kHz control tick (no pins)",
+    "TIM7": "spare (no pins)"
+   }
+  },
+  "ESC": {
+   "part": "STM32G431CBTx",
+   "library": "G4",
+   "package": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+   "description": "STMicroelectronics Arm Cortex-M4 MCU, 128KB flash, 32KB RAM, 170 MHz, 1.71-3.6V, 38 GPIO, LQFP48",
+   "role": "ESC motor controller (one per rotor)",
+   "boards": [
+    "esc_A",
+    "esc_B"
+   ],
+   "why": "Cortex-M4F 170 MHz, advanced timer TIM1 with 3 complementary pairs and break inputs, 2 ADC, 1 FDCAN, 128 KB flash, 32 KB RAM, LQFP48 [kicad-lib]",
+   "reserved": {
+    "PA13": "SWDIO",
+    "PA14": "SWCLK",
+    "PG10": "NRST",
+    "PB8": "BOOT0 (G4 default): must be low at reset",
+    "PF0": "HSE crystal in",
+    "PF1": "HSE crystal out",
+    "PC14": "LSE (weak drive)",
+    "PC15": "LSE (weak drive)",
+    "PC13": "weak drive pin, not used"
+   },
+   "signals": [
+    {
+     "signal": "PWM_AH",
+     "net": "PWM_AH",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PA8",
+     "pin_number": "30",
+     "function": "TIM1_CH1",
+     "peripheral": "TIM1",
+     "rate": "20 kHz centre aligned"
+    },
+    {
+     "signal": "PWM_AL",
+     "net": "PWM_AL",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PA7",
+     "pin_number": "15",
+     "function": "TIM1_CH1N",
+     "peripheral": "TIM1"
+    },
+    {
+     "signal": "PWM_BH",
+     "net": "PWM_BH",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PA9",
+     "pin_number": "31",
+     "function": "TIM1_CH2",
+     "peripheral": "TIM1"
+    },
+    {
+     "signal": "PWM_BL",
+     "net": "PWM_BL",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PB0",
+     "pin_number": "16",
+     "function": "TIM1_CH2N",
+     "peripheral": "TIM1"
+    },
+    {
+     "signal": "PWM_CH",
+     "net": "PWM_CH",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PA10",
+     "pin_number": "32",
+     "function": "TIM1_CH3",
+     "peripheral": "TIM1"
+    },
+    {
+     "signal": "PWM_CL",
+     "net": "PWM_CL",
+     "dir": "out",
+     "kind": "tim_pwm",
+     "pin": "PB1",
+     "pin_number": "17",
+     "function": "TIM1_CH3N",
+     "peripheral": "TIM1"
+    },
+    {
+     "signal": "FAULT_N",
+     "net": "FAULT_N",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PA4",
+     "pin_number": "12",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "note": "read-back of the line the flight board drives (push-pull, high = run); the ESC board pull-down holds it low when the flight board is dead; same net as FAULT_BRK"
+    },
+    {
+     "signal": "FAULT_BRK",
+     "net": "FAULT_N",
+     "dir": "in",
+     "kind": "tim_break",
+     "pin": "PA6",
+     "pin_number": "14",
+     "function": "TIM1_BKIN",
+     "peripheral": "TIM1",
+     "note": "TIM1 break input on the same net as FAULT_N: forces all six gate signals low in hardware"
+    },
+    {
+     "signal": "BMS_ALERT",
+     "net": "BMS_ALERT",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB11",
+     "pin_number": "25",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "CAN_TX",
+     "net": "CMD_TX",
+     "dir": "out",
+     "kind": "can",
+     "pin": "PA12",
+     "pin_number": "34",
+     "function": "FDCAN1_TX",
+     "peripheral": "FDCAN1",
+     "rate": "1 Mbit/s nominal, 4 Mbit/s data"
+    },
+    {
+     "signal": "CAN_RX",
+     "net": "CMD_RX",
+     "dir": "in",
+     "kind": "can",
+     "pin": "PA11",
+     "pin_number": "33",
+     "function": "FDCAN1_RX",
+     "peripheral": "FDCAN1"
+    },
+    {
+     "signal": "ENC_SCK",
+     "net": "ENC_SCK",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PB3",
+     "pin_number": "40",
+     "function": "SPI3_SCK",
+     "peripheral": "SPI3"
+    },
+    {
+     "signal": "ENC_MISO",
+     "net": "ENC_MISO",
+     "dir": "in",
+     "kind": "spi",
+     "pin": "PB4",
+     "pin_number": "41",
+     "function": "SPI3_MISO",
+     "peripheral": "SPI3"
+    },
+    {
+     "signal": "ENC_MOSI",
+     "net": "ENC_MOSI",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PB5",
+     "pin_number": "42",
+     "function": "SPI3_MOSI",
+     "peripheral": "SPI3"
+    },
+    {
+     "signal": "ENC_CS",
+     "net": "ENC_CS",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB12",
+     "pin_number": "26",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "ENC_A",
+     "net": "ENC_A",
+     "dir": "in",
+     "kind": "tim_encoder",
+     "pin": "PB6",
+     "pin_number": "43",
+     "function": "TIM4_CH1",
+     "peripheral": "TIM4",
+     "note": "timer in encoder mode"
+    },
+    {
+     "signal": "ENC_B",
+     "net": "ENC_B",
+     "dir": "in",
+     "kind": "tim_encoder",
+     "pin": "PB7",
+     "pin_number": "44",
+     "function": "TIM4_CH2",
+     "peripheral": "TIM4"
+    },
+    {
+     "signal": "ENC_I",
+     "net": "ENC_I",
+     "dir": "in",
+     "kind": "gpio_exti",
+     "pin": "PB13",
+     "pin_number": "27",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "ADC_IA",
+     "net": "IA",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA0",
+     "pin_number": "8",
+     "function": "ADC1_IN1",
+     "peripheral": "ADC1",
+     "scale": "0.02 V/A, zero 2048"
+    },
+    {
+     "signal": "ADC_IB",
+     "net": "IB",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA1",
+     "pin_number": "9",
+     "function": "ADC2_IN2",
+     "peripheral": "ADC2",
+     "scale": "0.02 V/A, zero 2048"
+    },
+    {
+     "signal": "ADC_IC",
+     "net": "IC",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA2",
+     "pin_number": "10",
+     "function": "ADC1_IN3",
+     "peripheral": "ADC1",
+     "scale": "0.02 V/A, zero 2048"
+    },
+    {
+     "signal": "ADC_VBUS",
+     "net": "VBUS_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA5",
+     "pin_number": "13",
+     "function": "ADC2_IN13",
+     "peripheral": "ADC2",
+     "scale": "ratio 0.0909"
+    },
+    {
+     "signal": "ADC_V12",
+     "net": "V12_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PB2",
+     "pin_number": "18",
+     "function": "ADC2_IN12",
+     "peripheral": "ADC2",
+     "scale": "ratio 0.25"
+    },
+    {
+     "signal": "ADC_NTC",
+     "net": "NTC_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA3",
+     "pin_number": "11",
+     "function": "ADC1_IN4",
+     "peripheral": "ADC1",
+     "scale": "NTC 10k"
+    },
+    {
+     "signal": "SWDIO",
+     "net": "SWDIO",
+     "dir": "bidir",
+     "kind": "debug",
+     "pin": "PA13",
+     "pin_number": "37",
+     "function": "SYS_JTMS-SWDIO",
+     "peripheral": "SYS"
+    },
+    {
+     "signal": "SWCLK",
+     "net": "SWCLK",
+     "dir": "in",
+     "kind": "debug",
+     "pin": "PA14",
+     "pin_number": "38",
+     "function": "SYS_JTCK-SWCLK",
+     "peripheral": "SYS"
+    },
+    {
+     "signal": "NRST",
+     "net": "NRST",
+     "dir": "bidir",
+     "kind": "reset",
+     "pin": "PG10",
+     "pin_number": "7",
+     "function": "NRST",
+     "peripheral": "NRST"
+    }
+   ],
+   "gpio_total": 38,
+   "gpio_used": 27,
+   "free_pins": [
+    "PA15",
+    "PB10",
+    "PB14",
+    "PB15",
+    "PB9"
+   ],
+   "rejected_options": [],
+   "dma": [
+    {
+     "request": "ADC1",
+     "use": "phase currents, triggered by TIM1 TRGO"
+    },
+    {
+     "request": "ADC2",
+     "use": "phase currents and bus, simultaneous mode"
+    },
+    {
+     "request": "SPI3_RX",
+     "use": "encoder"
+    },
+    {
+     "request": "SPI3_TX",
+     "use": "encoder"
+    }
+   ],
+   "dma_channels_available": 16,
+   "timers": {
+    "TIM1": "PWM 20 kHz and break",
+    "TIM4": "encoder interface",
+    "TIM6": "speed loop 2 kHz (no pins)",
+    "TIM7": "spare"
+   }
+  },
+  "ROTOR": {
+   "part": "STM32G071KBUx",
+   "library": "G0",
+   "package": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+   "description": "STMicroelectronics Arm Cortex-M0+ MCU, 128KB flash, 36KB RAM, 64 MHz, 1.7-3.6V, 30 GPIO, UFQFPN32",
+   "role": "rotor-board MCU (one per rotor)",
+   "boards": [
+    "rotor_A",
+    "rotor_B"
+   ],
+   "why": "Cortex-M0+ 64 MHz, 128 KB flash, 36 KB RAM, USART1 to USART4 and LPUART1, same UFQFPN32 5 x 5 mm package as the G031K8 now on the rotor board, so the board footprint does not change [kicad-lib]",
+   "reserved": {
+    "PA13": "SWDIO",
+    "PA14": "SWCLK and BOOT0 (G0 default)",
+    "PF2": "NRST"
+   },
+   "signals": [
+    {
+     "signal": "RS485_TX",
+     "net": "RS485_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA9",
+     "pin_number": "19",
+     "function": "USART1_TX",
+     "peripheral": "USART1",
+     "rate": "1 Mbit/s",
+     "note": "ring-side RS-485"
+    },
+    {
+     "signal": "RS485_RX",
+     "net": "RS485_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PA10",
+     "pin_number": "21",
+     "function": "USART1_RX",
+     "peripheral": "USART1",
+     "rate": "1 Mbit/s",
+     "note": "ring-side RS-485"
+    },
+    {
+     "signal": "RS485_DE",
+     "net": "RS485_DE",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PA0",
+     "pin_number": "7",
+     "function": "GPIO",
+     "peripheral": "GPIO",
+     "rate": "1 Mbit/s",
+     "note": "ring-side RS-485"
+    },
+    {
+     "signal": "BUSA_TX",
+     "net": "BUSA_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA2",
+     "pin_number": "9",
+     "function": "USART2_TX",
+     "peripheral": "USART2",
+     "rate": "1 Mbit/s"
+    },
+    {
+     "signal": "BUSA_RX",
+     "net": "BUSA_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PA3",
+     "pin_number": "10",
+     "function": "USART2_RX",
+     "peripheral": "USART2"
+    },
+    {
+     "signal": "BUSA_DIR",
+     "net": "BUSA_DIR",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC14",
+     "pin_number": "2",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "BUSB_TX",
+     "net": "BUSB_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA5",
+     "pin_number": "12",
+     "function": "USART3_TX",
+     "peripheral": "USART3",
+     "rate": "1 Mbit/s"
+    },
+    {
+     "signal": "BUSB_RX",
+     "net": "BUSB_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PB9",
+     "pin_number": "1",
+     "function": "USART3_RX",
+     "peripheral": "USART3"
+    },
+    {
+     "signal": "BUSB_DIR",
+     "net": "BUSB_DIR",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC15",
+     "pin_number": "3",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "EN_12A",
+     "net": "EN_12A",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC6",
+     "pin_number": "20",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "EN_12B",
+     "net": "EN_12B",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PA8",
+     "pin_number": "18",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "EN_6A",
+     "net": "EN_6A",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB2",
+     "pin_number": "17",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "EN_6B",
+     "net": "EN_6B",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB8",
+     "pin_number": "32",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_12A",
+     "net": "FLT_12A",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB4",
+     "pin_number": "28",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_12B",
+     "net": "FLT_12B",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB6",
+     "pin_number": "30",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_6A",
+     "net": "FLT_6A",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB3",
+     "pin_number": "27",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLT_6B",
+     "net": "FLT_6B",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB5",
+     "pin_number": "29",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "ADC_I12",
+     "net": "ADC_I12",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA1",
+     "pin_number": "8",
+     "function": "ADC1_IN1",
+     "peripheral": "ADC1",
+     "scale": "0.1 V/A zero Vcc/2"
+    },
+    {
+     "signal": "ADC_VIN",
+     "net": "VIN_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA7",
+     "pin_number": "14",
+     "function": "ADC1_IN7",
+     "peripheral": "ADC1",
+     "scale": "ratio 0.0909"
+    },
+    {
+     "signal": "ADC_V12",
+     "net": "V12_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA6",
+     "pin_number": "13",
+     "function": "ADC1_IN6",
+     "peripheral": "ADC1",
+     "scale": "ratio 0.25"
+    },
+    {
+     "signal": "ADC_NTC",
+     "net": "NTC_S",
+     "dir": "in",
+     "kind": "adc",
+     "pin": "PA4",
+     "pin_number": "11",
+     "function": "ADC1_IN4",
+     "peripheral": "ADC1",
+     "scale": "NTC 10k"
+    },
+    {
+     "signal": "LOCK1",
+     "net": "LOCK1",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PA11",
+     "pin_number": "22",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LOCK2",
+     "net": "LOCK2",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PA12",
+     "pin_number": "23",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LOCK3",
+     "net": "LOCK3",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB7",
+     "pin_number": "31",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LOCK4",
+     "net": "LOCK4",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB0",
+     "pin_number": "15",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LOCK5",
+     "net": "LOCK5",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PA15",
+     "pin_number": "26",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LOCK6",
+     "net": "LOCK6",
+     "dir": "in",
+     "kind": "gpio",
+     "pin": "PB1",
+     "pin_number": "16",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "SWDIO",
+     "net": "SWDIO",
+     "dir": "bidir",
+     "kind": "debug",
+     "pin": "PA13",
+     "pin_number": "24",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "SWCLK",
+     "net": "SWCLK",
+     "dir": "in",
+     "kind": "debug",
+     "pin": "PA14",
+     "pin_number": "25",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "NRST",
+     "net": "NRST",
+     "dir": "bidir",
+     "kind": "reset",
+     "pin": "PF2",
+     "pin_number": "6",
+     "function": "NRST",
+     "peripheral": "NRST"
+    }
+   ],
+   "gpio_total": 30,
+   "gpio_used": 30,
+   "free_pins": [],
+   "rejected_options": [
+    {
+     "part": "STM32G031K8Ux",
+     "result": "no allocation",
+     "clash_on_single_pin": {}
+    }
+   ],
+   "dma": [
+    {
+     "request": "USART1_RX",
+     "use": "ring RS-485"
+    },
+    {
+     "request": "USART1_TX",
+     "use": "ring RS-485"
+    },
+    {
+     "request": "USART2_RX",
+     "use": "servo bus A"
+    },
+    {
+     "request": "USART2_TX",
+     "use": "servo bus A"
+    },
+    {
+     "request": "USART3_RX",
+     "use": "servo bus B"
+    },
+    {
+     "request": "USART3_TX",
+     "use": "servo bus B"
+    },
+    {
+     "request": "ADC1",
+     "use": "monitors"
+    }
+   ],
+   "dma_channels_available": 7,
+   "timers": {
+    "TIM14": "servo serialisation tick (no pins)",
+    "TIM16": "spare"
+   }
+  },
+  "SENSOR": {
+   "part": "STM32G031K8Ux",
+   "library": "G0",
+   "package": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+   "description": "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 8KB RAM, 64 MHz, 1.7-3.6V, 30 GPIO, UFQFPN32",
+   "role": "sensor-board MCU (mast end)",
+   "boards": [
+    "sensor"
+   ],
+   "why": "same part as the rotor board: one firmware toolchain, one spare type; 2 SPI, 1 I2C, 1 UART needed [kicad-lib]",
+   "reserved": {
+    "PA13": "SWDIO",
+    "PA14": "SWCLK and BOOT0 (G0 default)",
+    "PF2": "NRST"
+   },
+   "signals": [
+    {
+     "signal": "IMU2_SCK",
+     "net": "IMU2_SCK",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PA5",
+     "pin_number": "12",
+     "function": "SPI1_SCK",
+     "peripheral": "SPI1"
+    },
+    {
+     "signal": "IMU2_MISO",
+     "net": "IMU2_MISO",
+     "dir": "in",
+     "kind": "spi",
+     "pin": "PA6",
+     "pin_number": "13",
+     "function": "SPI1_MISO",
+     "peripheral": "SPI1"
+    },
+    {
+     "signal": "IMU2_MOSI",
+     "net": "IMU2_MOSI",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PA7",
+     "pin_number": "14",
+     "function": "SPI1_MOSI",
+     "peripheral": "SPI1"
+    },
+    {
+     "signal": "IMU2_CS",
+     "net": "IMU2_CS",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC15",
+     "pin_number": "3",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "IMU2_INT",
+     "net": "IMU2_INT",
+     "dir": "in",
+     "kind": "gpio_exti",
+     "pin": "PA8",
+     "pin_number": "18",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLOW_SCK",
+     "net": "FLOW_SCK",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PB8",
+     "pin_number": "32",
+     "function": "SPI2_SCK",
+     "peripheral": "SPI2"
+    },
+    {
+     "signal": "FLOW_MISO",
+     "net": "FLOW_MISO",
+     "dir": "in",
+     "kind": "spi",
+     "pin": "PA3",
+     "pin_number": "10",
+     "function": "SPI2_MISO",
+     "peripheral": "SPI2"
+    },
+    {
+     "signal": "FLOW_MOSI",
+     "net": "FLOW_MOSI",
+     "dir": "out",
+     "kind": "spi",
+     "pin": "PA4",
+     "pin_number": "11",
+     "function": "SPI2_MOSI",
+     "peripheral": "SPI2"
+    },
+    {
+     "signal": "FLOW_CS",
+     "net": "FLOW_CS",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC6",
+     "pin_number": "20",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLOW_MOTION",
+     "net": "FLOW_MOTION",
+     "dir": "in",
+     "kind": "gpio_exti",
+     "pin": "PB2",
+     "pin_number": "17",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "FLOW_RST",
+     "net": "FLOW_RST",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PC14",
+     "pin_number": "2",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "TOF_SCL",
+     "net": "TOF_SCL",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PB6",
+     "pin_number": "30",
+     "function": "I2C1_SCL",
+     "peripheral": "I2C1",
+     "rate": "400 kHz"
+    },
+    {
+     "signal": "TOF_SDA",
+     "net": "TOF_SDA",
+     "dir": "bidir",
+     "kind": "i2c",
+     "pin": "PB9",
+     "pin_number": "1",
+     "function": "I2C1_SDA",
+     "peripheral": "I2C1"
+    },
+    {
+     "signal": "TOF_INT",
+     "net": "TOF_INT",
+     "dir": "in",
+     "kind": "gpio_exti",
+     "pin": "PA15",
+     "pin_number": "26",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "TOF_XSHUT",
+     "net": "TOF_XSHUT",
+     "dir": "out",
+     "kind": "gpio",
+     "pin": "PB0",
+     "pin_number": "15",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "LINK_TX",
+     "net": "LINK_TX",
+     "dir": "out",
+     "kind": "uart",
+     "pin": "PA9",
+     "pin_number": "19",
+     "function": "USART1_TX",
+     "peripheral": "USART1",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the flight board"
+    },
+    {
+     "signal": "LINK_RX",
+     "net": "LINK_RX",
+     "dir": "in",
+     "kind": "uart",
+     "pin": "PA10",
+     "pin_number": "21",
+     "function": "USART1_RX",
+     "peripheral": "USART1",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the flight board"
+    },
+    {
+     "signal": "LINK_DE",
+     "net": "LINK_DE",
+     "dir": "out",
+     "kind": "uart_de",
+     "pin": "PA12",
+     "pin_number": "23",
+     "function": "USART1_DE",
+     "peripheral": "USART1",
+     "rate": "1 Mbit/s",
+     "note": "RS-485 to the flight board"
+    },
+    {
+     "signal": "SWDIO",
+     "net": "SWDIO",
+     "dir": "bidir",
+     "kind": "debug",
+     "pin": "PA13",
+     "pin_number": "24",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "SWCLK",
+     "net": "SWCLK",
+     "dir": "in",
+     "kind": "debug",
+     "pin": "PA14",
+     "pin_number": "25",
+     "function": "GPIO",
+     "peripheral": "GPIO"
+    },
+    {
+     "signal": "NRST",
+     "net": "NRST",
+     "dir": "bidir",
+     "kind": "reset",
+     "pin": "PF2",
+     "pin_number": "6",
+     "function": "NRST",
+     "peripheral": "NRST"
+    }
+   ],
+   "gpio_total": 30,
+   "gpio_used": 21,
+   "free_pins": [
+    "PA0",
+    "PA1",
+    "PA11",
+    "PA2",
+    "PB1",
+    "PB3",
+    "PB4",
+    "PB5",
+    "PB7"
+   ],
+   "rejected_options": [],
+   "dma": [
+    {
+     "request": "SPI1_RX",
+     "use": "IMU2 (writes by polling)"
+    },
+    {
+     "request": "SPI2_RX",
+     "use": "flow (writes by polling)"
+    },
+    {
+     "request": "USART1_RX",
+     "use": "link"
+    },
+    {
+     "request": "USART1_TX",
+     "use": "link"
+    }
+   ],
+   "dma_channels_available": 5,
+   "timers": {
+    "TIM14": "sample tick (no pins)",
+    "TIM16": "spare"
+   }
+  }
+ },
+ "coverage_of_hw_interface_power": {
+  "total": 77,
+  "covered": 77,
+  "missing": [],
+  "rows": [
+   {
+    "power_signal": "esc.PWM_AH",
+    "mcu": "ESC",
+    "signal": "PWM_AH",
+    "pin": "PA8",
+    "function": "TIM1_CH1"
+   },
+   {
+    "power_signal": "esc.PWM_AL",
+    "mcu": "ESC",
+    "signal": "PWM_AL",
+    "pin": "PA7",
+    "function": "TIM1_CH1N"
+   },
+   {
+    "power_signal": "esc.PWM_BH",
+    "mcu": "ESC",
+    "signal": "PWM_BH",
+    "pin": "PA9",
+    "function": "TIM1_CH2"
+   },
+   {
+    "power_signal": "esc.PWM_BL",
+    "mcu": "ESC",
+    "signal": "PWM_BL",
+    "pin": "PB0",
+    "function": "TIM1_CH2N"
+   },
+   {
+    "power_signal": "esc.PWM_CH",
+    "mcu": "ESC",
+    "signal": "PWM_CH",
+    "pin": "PA10",
+    "function": "TIM1_CH3"
+   },
+   {
+    "power_signal": "esc.PWM_CL",
+    "mcu": "ESC",
+    "signal": "PWM_CL",
+    "pin": "PB1",
+    "function": "TIM1_CH3N"
+   },
+   {
+    "power_signal": "esc.FAULT_N",
+    "mcu": "ESC",
+    "signal": "FAULT_N",
+    "pin": "PA4",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "esc.BMS_ALERT",
+    "mcu": "ESC",
+    "signal": "BMS_ALERT",
+    "pin": "PB11",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "esc.CMD_TX",
+    "mcu": "ESC",
+    "signal": "CAN_TX",
+    "pin": "PA12",
+    "function": "FDCAN1_TX"
+   },
+   {
+    "power_signal": "esc.CMD_RX",
+    "mcu": "ESC",
+    "signal": "CAN_RX",
+    "pin": "PA11",
+    "function": "FDCAN1_RX"
+   },
+   {
+    "power_signal": "esc.CMD_DE",
+    "mcu": null,
+    "served_by": "dropped: CAN FD has no driver-enable line; the transceiver standby pin is tied low on the ESC board"
+   },
+   {
+    "power_signal": "esc.ENC_CS",
+    "mcu": "ESC",
+    "signal": "ENC_CS",
+    "pin": "PB12",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "esc.ENC_SCK",
+    "mcu": "ESC",
+    "signal": "ENC_SCK",
+    "pin": "PB3",
+    "function": "SPI3_SCK"
+   },
+   {
+    "power_signal": "esc.ENC_MOSI",
+    "mcu": "ESC",
+    "signal": "ENC_MOSI",
+    "pin": "PB5",
+    "function": "SPI3_MOSI"
+   },
+   {
+    "power_signal": "esc.ENC_MISO",
+    "mcu": "ESC",
+    "signal": "ENC_MISO",
+    "pin": "PB4",
+    "function": "SPI3_MISO"
+   },
+   {
+    "power_signal": "esc.ENC_A",
+    "mcu": "ESC",
+    "signal": "ENC_A",
+    "pin": "PB6",
+    "function": "TIM4_CH1"
+   },
+   {
+    "power_signal": "esc.ENC_B",
+    "mcu": "ESC",
+    "signal": "ENC_B",
+    "pin": "PB7",
+    "function": "TIM4_CH2"
+   },
+   {
+    "power_signal": "esc.ENC_I",
+    "mcu": "ESC",
+    "signal": "ENC_I",
+    "pin": "PB13",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "esc.SWDIO",
+    "mcu": "ESC",
+    "signal": "SWDIO",
+    "pin": "PA13",
+    "function": "SYS_JTMS-SWDIO"
+   },
+   {
+    "power_signal": "esc.SWCLK",
+    "mcu": "ESC",
+    "signal": "SWCLK",
+    "pin": "PA14",
+    "function": "SYS_JTCK-SWCLK"
+   },
+   {
+    "power_signal": "esc.NRST",
+    "mcu": "ESC",
+    "signal": "NRST",
+    "pin": "PG10",
+    "function": "NRST"
+   },
+   {
+    "power_signal": "esc.adc.ADC_IA",
+    "mcu": "ESC",
+    "signal": "ADC_IA",
+    "pin": "PA0",
+    "function": "ADC1_IN1"
+   },
+   {
+    "power_signal": "esc.adc.ADC_IB",
+    "mcu": "ESC",
+    "signal": "ADC_IB",
+    "pin": "PA1",
+    "function": "ADC2_IN2"
+   },
+   {
+    "power_signal": "esc.adc.ADC_IC",
+    "mcu": "ESC",
+    "signal": "ADC_IC",
+    "pin": "PA2",
+    "function": "ADC1_IN3"
+   },
+   {
+    "power_signal": "esc.adc.ADC_VBUS",
+    "mcu": "ESC",
+    "signal": "ADC_VBUS",
+    "pin": "PA5",
+    "function": "ADC2_IN13"
+   },
+   {
+    "power_signal": "esc.adc.ADC_V12",
+    "mcu": "ESC",
+    "signal": "ADC_V12",
+    "pin": "PB2",
+    "function": "ADC2_IN12"
+   },
+   {
+    "power_signal": "esc.adc.ADC_NTC",
+    "mcu": "ESC",
+    "signal": "ADC_NTC",
+    "pin": "PA3",
+    "function": "ADC1_IN4"
+   },
+   {
+    "power_signal": "rotor.RS485_DI",
+    "mcu": "ROTOR",
+    "signal": "RS485_TX",
+    "pin": "PA9",
+    "function": "USART1_TX"
+   },
+   {
+    "power_signal": "rotor.RS485_RO",
+    "mcu": "ROTOR",
+    "signal": "RS485_RX",
+    "pin": "PA10",
+    "function": "USART1_RX"
+   },
+   {
+    "power_signal": "rotor.RS485_DE",
+    "mcu": "ROTOR",
+    "signal": "RS485_DE",
+    "pin": "PA0",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.BUSA_TX",
+    "mcu": "ROTOR",
+    "signal": "BUSA_TX",
+    "pin": "PA2",
+    "function": "USART2_TX"
+   },
+   {
+    "power_signal": "rotor.BUSA_RX",
+    "mcu": "ROTOR",
+    "signal": "BUSA_RX",
+    "pin": "PA3",
+    "function": "USART2_RX"
+   },
+   {
+    "power_signal": "rotor.BUSA_DIR",
+    "mcu": "ROTOR",
+    "signal": "BUSA_DIR",
+    "pin": "PC14",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.BUSB_TX",
+    "mcu": "ROTOR",
+    "signal": "BUSB_TX",
+    "pin": "PA5",
+    "function": "USART3_TX"
+   },
+   {
+    "power_signal": "rotor.BUSB_RX",
+    "mcu": "ROTOR",
+    "signal": "BUSB_RX",
+    "pin": "PB9",
+    "function": "USART3_RX"
+   },
+   {
+    "power_signal": "rotor.BUSB_DIR",
+    "mcu": "ROTOR",
+    "signal": "BUSB_DIR",
+    "pin": "PC15",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.EN_12A",
+    "mcu": "ROTOR",
+    "signal": "EN_12A",
+    "pin": "PC6",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.EN_12B",
+    "mcu": "ROTOR",
+    "signal": "EN_12B",
+    "pin": "PA8",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.EN_6A",
+    "mcu": "ROTOR",
+    "signal": "EN_6A",
+    "pin": "PB2",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.EN_6B",
+    "mcu": "ROTOR",
+    "signal": "EN_6B",
+    "pin": "PB8",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.FLT_12A",
+    "mcu": "ROTOR",
+    "signal": "FLT_12A",
+    "pin": "PB4",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.FLT_12B",
+    "mcu": "ROTOR",
+    "signal": "FLT_12B",
+    "pin": "PB6",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.FLT_6A",
+    "mcu": "ROTOR",
+    "signal": "FLT_6A",
+    "pin": "PB3",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.FLT_6B",
+    "mcu": "ROTOR",
+    "signal": "FLT_6B",
+    "pin": "PB5",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK1",
+    "mcu": "ROTOR",
+    "signal": "LOCK1",
+    "pin": "PA11",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK2",
+    "mcu": "ROTOR",
+    "signal": "LOCK2",
+    "pin": "PA12",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK3",
+    "mcu": "ROTOR",
+    "signal": "LOCK3",
+    "pin": "PB7",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK4",
+    "mcu": "ROTOR",
+    "signal": "LOCK4",
+    "pin": "PB0",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK5",
+    "mcu": "ROTOR",
+    "signal": "LOCK5",
+    "pin": "PA15",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.LOCK6",
+    "mcu": "ROTOR",
+    "signal": "LOCK6",
+    "pin": "PB1",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.SWDIO",
+    "mcu": "ROTOR",
+    "signal": "SWDIO",
+    "pin": "PA13",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.SWCLK",
+    "mcu": "ROTOR",
+    "signal": "SWCLK",
+    "pin": "PA14",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "rotor.NRST",
+    "mcu": "ROTOR",
+    "signal": "NRST",
+    "pin": "PF2",
+    "function": "NRST"
+   },
+   {
+    "power_signal": "rotor.adc.ADC_VIN",
+    "mcu": "ROTOR",
+    "signal": "ADC_VIN",
+    "pin": "PA7",
+    "function": "ADC1_IN7"
+   },
+   {
+    "power_signal": "rotor.adc.ADC_V12",
+    "mcu": "ROTOR",
+    "signal": "ADC_V12",
+    "pin": "PA6",
+    "function": "ADC1_IN6"
+   },
+   {
+    "power_signal": "rotor.adc.ADC_I12",
+    "mcu": "ROTOR",
+    "signal": "ADC_I12",
+    "pin": "PA1",
+    "function": "ADC1_IN1"
+   },
+   {
+    "power_signal": "rotor.adc.ADC_NTC",
+    "mcu": "ROTOR",
+    "signal": "ADC_NTC",
+    "pin": "PA4",
+    "function": "ADC1_IN4"
+   },
+   {
+    "power_signal": "power_board.EN_S1",
+    "mcu": "FC",
+    "signal": "EN_S1",
+    "pin": "PE13",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.EN_S2",
+    "mcu": "FC",
+    "signal": "EN_S2",
+    "pin": "PE7",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.EN_SOL",
+    "mcu": "FC",
+    "signal": "EN_SOL",
+    "pin": "PF2",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.EN_LOCKB",
+    "mcu": "FC",
+    "signal": "EN_LOCKB",
+    "pin": "PD13",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.FLT_S1",
+    "mcu": "FC",
+    "signal": "FLT_S1",
+    "pin": "PD8",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.FLT_S2",
+    "mcu": "FC",
+    "signal": "FLT_S2",
+    "pin": "PE12",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.FLT_LOCKB",
+    "mcu": "FC",
+    "signal": "FLT_LOCKB",
+    "pin": "PE14",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "power_board.ADC_IIN",
+    "mcu": "FC",
+    "signal": "ADC_IIN",
+    "pin": "PB14",
+    "function": "ADC1_IN5"
+   },
+   {
+    "power_signal": "power_board.V12_S",
+    "mcu": "FC",
+    "signal": "ADC_V12S",
+    "pin": "PC2",
+    "function": "ADC1_IN8"
+   },
+   {
+    "power_signal": "power_board.V5_S",
+    "mcu": "FC",
+    "signal": "ADC_V5S",
+    "pin": "PC3",
+    "function": "ADC1_IN9"
+   },
+   {
+    "power_signal": "power_board.V5",
+    "mcu": null,
+    "served_by": "supply: flight board input J1 pin 1 (reverse and over-voltage protected)"
+   },
+   {
+    "power_signal": "power_board.V3V3",
+    "mcu": null,
+    "served_by": "supply: flight board input J1 pin 2 (ferrite filtered to 3V3D and 3V3A)"
+   },
+   {
+    "power_signal": "power_board.GND",
+    "mcu": null,
+    "served_by": "ground: J1 pins 3 and 14"
+   },
+   {
+    "power_signal": "bms.SCL",
+    "mcu": "FC",
+    "signal": "BMS_SCL",
+    "pin": "PC4",
+    "function": "I2C2_SCL"
+   },
+   {
+    "power_signal": "bms.SDA",
+    "mcu": "FC",
+    "signal": "BMS_SDA",
+    "pin": "PA8",
+    "function": "I2C2_SDA"
+   },
+   {
+    "power_signal": "bms.ALERT",
+    "mcu": "FC",
+    "signal": "BMS_ALERT",
+    "pin": "PD0",
+    "function": "GPIO"
+   },
+   {
+    "power_signal": "bms.DFETOFF",
+    "mcu": null,
+    "served_by": "hardware: driven by the kill chain on the flight board (U-KILL stage 2), not by an MCU pin; the MCU can request it through KILL_REQ"
+   },
+   {
+    "power_signal": "bms.TEMP_FET",
+    "mcu": "FC",
+    "signal": "ADC_BMS_TEMP",
+    "pin": "PB2",
+    "function": "ADC2_IN12"
+   },
+   {
+    "power_signal": "bms.V3V3B",
+    "mcu": null,
+    "served_by": "not connected: BMS internal regulator, not rated for other loads [repo hw_interface_power.json]"
+   },
+   {
+    "power_signal": "bms.GND",
+    "mcu": null,
+    "served_by": "ground: BMS connector J3.7 and J3.8"
+   }
+  ]
+ },
+ "esc_can_frames": {
+  "bus": "FDCAN, 11-bit identifiers, nominal 1 Mbit/s, data phase 4 Mbit/s, one bus per ESC, 120 ohm at both ends [assumed]",
+  "node_ids": {
+   "flight": 1,
+   "esc_A": 16,
+   "esc_B": 17
+  },
+  "frames": [
+   {
+    "id": "0x100 + node",
+    "name": "CMD",
+    "from": "flight",
+    "rate_Hz": 500,
+    "len": 8,
+    "fields": "u8 mode (0 coast, 1 speed, 2 brake, 3 park creep, 4 arm), u8 seq, i16 omega_cmd [0.01 rad/s], i16 torque_limit [0.001 N m], u16 flags (bit0 arm)"
+   },
+   {
+    "id": "0x180 + node",
+    "name": "TELEM",
+    "from": "esc",
+    "rate_Hz": 500,
+    "len": 16,
+    "fields": "f32 omega [rad/s], u16 angle [14-bit raw], i16 iq [0.01 A], u16 vbus [0.01 V], i16 ibus [0.01 A], u8 temp [degC + 40], u8 state, u8 seq_echo, u8 fault_bits"
+   },
+   {
+    "id": "0x080",
+    "name": "BROADCAST_STOP",
+    "from": "flight",
+    "rate_Hz": 0,
+    "len": 1,
+    "fields": "u8 0xA5 = coast now (sent on every CAN bus; software twin of the hardware kill)"
+   }
+  ],
+  "watchdog": "ESC: no CMD for 20 ms -> coast. Flight: no TELEM for 20 ms -> collective to zero [repo controller_spec.md section 4]",
+  "prov": "[assumed] layout chosen here; the ESC firmware engineer may change field order but must keep the rates and the two watchdogs"
+ },
+ "ring_rs485_frames": {
+  "bus": "UART 1 Mbit/s 8N1, RS-485, half-duplex master (flight) and one slave (rotor board) per ring set",
+  "addresses": {
+   "rotor_A": 33,
+   "rotor_B": 34,
+   "sensor_board": 49
+  },
+  "frame": "0x7E, addr, cmd, len(u8), payload(len), CRC-16/CCITT-FALSE over addr..payload (2 bytes, little-endian); slave answers within 200 us of the end of the request; retry once after 400 us, then flag the link",
+  "rates": "status poll 50 Hz per rotor; servo move commands on demand; the flight board never sends two big-servo moves to one rotor at once (serialisation rule)",
+  "commands": [
+   "0x01 STATUS",
+   "0x02 SERVO_MOVE(bus, id, position u16, speed u16)",
+   "0x03 SERVO_READ(bus, id, address, count)",
+   "0x04 EFUSE_ENABLE(mask)",
+   "0x05 LOCK_STATE",
+   "0x06 SHED_LOAD",
+   "0x07 RELAY(bus, raw Feetech packet) for commissioning"
+  ],
+  "prov": "[assumed]; sim S7 of the power design shows 2 bit errors for a 2 us open of the data rings, so CRC and one retry are required [repo cephalo0-power.md]"
+ },
+ "steering_servo_bus": {
+  "bus": "LPUART1, 1 Mbit/s, single-wire half-duplex through the tri-state buffer (TX, RX, DIR as on the rotor board)",
+  "servo_ids": {
+   "slide_x_pitch": 1,
+   "slide_y_roll": 2
+  },
+  "protocol": "Feetech serial packet: 0xFF 0xFF ID LEN INSTR PARAMS CHECKSUM (checksum = ~sum(ID..PARAMS) & 0xFF); SYNC_WRITE of two goal positions every 10 ms (24 bytes, 0.24 ms); position read-back of one servo per tick",
+  "scaling": "4096 counts per turn: crank angle per count 0.0879 deg; slide = 40 mm x sin(theta) [repo body_spec.json steering]",
+  "prov": "packet format [recall]; ids [assumed]; rates [repo flight_params.json]"
+ },
+ "sensor_board_link": {
+  "bus": "UART5, RS-485 at 1 Mbit/s, same frame as the ring links, address 0x31",
+  "stream": "sensor board sends one packet per 1 ms: gyro2 (3 x f32), accel2 (3 x f32), flow vx vy (rotation-compensated, 50 Hz latched), flow quality, range (30 Hz latched, tilt-corrected), validity bits, sensor time stamp u32 [us]",
+  "prov": "[assumed]; fields follow controller_spec.md section 1"
+ },
+ "i2c_devices": {
+  "BARO (I2C1, 400 kHz)": "address 0x76 or 0x77 [recall: BMP388 / DPS310 class]",
+  "BMS (I2C2, 100 kHz)": "address belongs to the real monitor IC; BQ76952 class answers at 0x08 [recall]",
+  "TOF on the sensor board (I2C1, 400 kHz)": "0x29 [recall: VL53L1X class]"
+ },
+ "spi_devices": {
+  "IMU1 (SPI1)": "mode 3, up to 10 MHz used, burst read of accel, gyro and temperature (14 bytes) on every data-ready edge [recall: ICM-42688-P class]",
+  "IMU2 (sensor board SPI1)": "same part",
+  "FLOW (sensor board SPI2)": "mode 3, 2 MHz [recall: PMW3901 class]",
+  "ENCODER (ESC SPI3)": "mode 1, 14-bit angle frame 16 bit [recall: AS5047P class]"
+ },
+ "analog_scaling_flight": {
+  "ADC_IIN": "I[A] = (code - 2048) x 0.008056640625 (power board J6.11, 0.1 V/A, zero at Vcc/2); VDDA must equal the power board V3V3 so the zero tracks (ratiometric)",
+  "ADC_V12S": "V = code x 0.00322265625",
+  "ADC_V5S": "V = code x 0.001611328125",
+  "ADC_VBUS": "V = code x 0.0088623046875 (100 k / 10 k divider, 12-bit, 3.3 V reference)",
+  "ADC_BMS_TEMP": "R_ntc = 10k x code / (4096 - code); T[K] = 1 / (1/298.15 + ln(R_ntc/10k)/3380) [B constant recall]",
+  "ADC_NTC_FC": "same law",
+  "reference": "VDDA = 3V3A, filtered from the power-board 3.3 V; ADC oversampling 16x at 1 kHz [assumed]"
+ },
+ "boot_modes": {
+  "FC": "BOOT0 pulled low by 10 k; jumper JP1 pulls it high for the ROM bootloader on UART1 (compute link) or SWD; PB8 is BOOT0 and is not used",
+  "ESC": "BOOT0 (PB8) pulled low; CAN FD and SWD flash; PB8 is not used",
+  "ROTOR": "BOOT0 is on PA14 with SWCLK: pulled low by the SWD header; reflash only at standstill with the rings powered",
+  "SENSOR": "same as the rotor",
+  "all": "[recall] boot pin behaviour of G0 and G4 follows the option bytes nBOOT0 and nSWBOOT0; confirm in the reference manual"
+ },
+ "loop_rates": {
+  "esc_current_loop_Hz": 20000,
+  "esc_current_loop_min_Hz": 10000,
+  "esc_speed_loop_Hz": 2000,
+  "esc_telemetry_Hz": 500,
+  "imu_read_Hz": 2000,
+  "attitude_filter_Hz": 1000,
+  "control_Hz": 500,
+  "slide_servo_Hz": 100,
+  "slide_servo_target_Hz": 500,
+  "flow_Hz": 50,
+  "range_Hz": 30,
+  "bms_poll_Hz": 20,
+  "ring_status_Hz": 50,
+  "host_Hz": 10,
+  "watchdog_kick_Hz": 1000
+ },
+ "kill_and_arm": {
+  "stage1": "hardware, no firmware: FAULT_N of both ESCs driven low by the flight board (ESC TIM1 break, active low, holds all six gate signals low, 10 k pull-downs hold them if the ESC MCU is in reset); the line is push-pull from the flight board with a 10 k pull-down on the ESC board, so a dead or unpowered flight board also reads as FAULT_N low",
+  "stage2": "BMS DFETOFF high if stage 1 lasted more than 20 ms [assumed]",
+  "sources": [
+   "external watchdog timeout (WD_KICK stops)",
+   "e-stop loop open (ESTOP_OK low)",
+   "KILL_REQ high from firmware",
+   "arm switch open (ARMSW_OK low)"
+  ],
+  "arm_gate": "FAULT_N driven high only when ESTOP_OK and ARMSW_OK and watchdog healthy and MOTOR_EN high",
+  "esc_rule": "ESC firmware treats FAULT_N low as break held; it must not start the bridge until FAULT_N is high and an arm command has arrived on CAN"
+ }
+}

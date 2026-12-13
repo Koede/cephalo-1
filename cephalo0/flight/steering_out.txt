@@ -1,0 +1,55 @@
+vehicle: m 4.75 kg, T 46.6 N, rpm A 1582 B 1804, Q each 2.51 N m, I_t 0.0573, CG -58 mm
+
+DISTURBANCES (moment about the centre of gravity)
+  CG offset from the mast axis (build error, pack shift): 1 mm -> 0.047 N m, 2 mm -> 0.093 N m, 4 mm -> 0.186 N m
+  steady wind 0.3 m/s (held still in it): moment [ 0.0063  0.012  -0.0005] N m, side force [ 0.157 -0.   ] N
+  steady wind 1.0 m/s (held still in it): moment [ 0.0209  0.0399 -0.0032] N m, side force [ 0.537 -0.   ] N
+  ground effect, plane height 0.15 m: dT/dz -64.2 N/m -> moment per 1 deg of tilt -0.0418 N m (sign: restoring if negative dT/dz)
+  ground effect, plane height 0.30 m: dT/dz -14.9 N/m -> moment per 1 deg of tilt -0.0097 N m (sign: restoring if negative dT/dz)
+  1 % rpm noise on both rotors in step: thrust +0.95 N (+2.0 %); tilt moment 1.3e-15 N m (axisymmetric, none)
+  static trim after a careful balance (1 mm): 0.047 N m ; unbalanced (4 mm): 0.186 N m
+
+OPTION 1  differential rpm (yaw and heave only)
+  A +1 %, B -1 %: yaw torque on the body -0.126 N m, thrust change +0.19 N, pitch/roll moment 0 (axisymmetric)
+  A +5 %, B -5 %: yaw torque on the body -0.624 N m, thrust change +1.02 N, pitch/roll moment 0 (axisymmetric)
+  pitch and roll authority: none.  Yaw authority is large: -0.126 N m per 1 % differential.
+
+OPTION 2  moving mass (battery on a cross slide or a 2-axis hanging gimbal)
+  0.44 kg through +-25 mm: moment 0.108 N m (2 mm-equivalent of CG offset at the vehicle level: 2.3 mm)
+  0.44 kg through +-40 mm: moment 0.173 N m (4 mm-equivalent of CG offset at the vehicle level: 3.7 mm)
+  0.60 kg through +-40 mm: moment 0.235 N m (5 mm-equivalent of CG offset at the vehicle level: 5.1 mm)
+  hanging-gimbal version: STS3215 (stall 2.94 N m, 269 deg/s no load [repo servos.py]); pack at 0.10 m below the pivot, +-14 deg gives +-24 mm; holding torque 0.10 N m
+  slew: 0.44 kg through 50 mm in 0.25 s needs 1.4 N peak force (bang-bang); a 1 Hz sinusoid of +-10 mm needs 0.17 N
+
+OPTION 3 and 4  cyclic pitch (servo once per rev, or swashplate)
+  rotor A: 1 deg of 1P cyclic pitch gives 0.462 N m about the CG ( thrust-line tilt 0.83 deg of the rotor's own thrust)
+  rotor B: 1 deg of 1P cyclic pitch gives 0.421 N m about the CG ( thrust-line tilt 0.82 deg of the rotor's own thrust)
+  both rotors in the same sense: 0.883 N m per degree.  A swashplate limited to +-6 deg of cyclic: 5.30 N m (far more than the need of 0.06 N m)
+  1P frequency: rotor A 26.4 Hz, rotor B 30.1 Hz.  For +-2 deg of 1P cyclic, the servo rate needed is 331 deg/s peak, and the phase must follow the rotor within about 10 deg (1 ms).
+    STS3215_12V: no-load speed 269 deg/s, backlash 0.5 deg [repo servos.py]; needs 1.2x its no-load speed for +-2 deg at 1P
+    STS3032: no-load speed 498 deg/s, backlash 0.8 deg [repo servos.py]; needs 0.7x its no-load speed for +-2 deg at 1P
+    XL330_M077: no-load speed 2292 deg/s, backlash 0.4 deg [repo servos.py]; needs 0.1x its no-load speed for +-2 deg at 1P
+  Also: there is no feathering axis.  The blade chain has flap hinges only (axes along the chord).  Pitch comes from the cant of the exit hinge, so a servo on a blade joint would change flap and pitch together (dpitch/dflap = sin(cant) = 0.32 at the cant of 18.4 deg), and the servo sits in the rotating frame: its power and bus pass the slip rings.
+  Swashplate (option 4) needs a real feathering bearing in every blade root that takes 1.6 kN of centrifugal pull inside a 25 mm thick segment, a pitch horn and link that fold into the slot, and the propeller moment (about 1.3 N m per blade, see below) as hinge moment. Mass, volume and parts below.
+  propeller (tennis-racket) moment on a pitched blade: m c^2/12 Om^2 sin(2 theta)/2 with m 0.33 kg, c 0.08 m, Om 166 rad/s, theta 18 deg: 1.42 N m per blade [calc, uniform mass over the chord]
+
+OPTION 5  retractable control vanes in the slipstream
+  vane 60 cm2, CL 0.8: slipstream dynamic pressure 89 Pa (momentum theory: v_i 7.1 m/s, far wake 14.2 m/s, 85 % developed at the vane [assumed]) -> 0.43 N; a pair on opposite sides, lever 150 mm: 0.129 N m per axis
+  vane 100 cm2, CL 0.8: slipstream dynamic pressure 89 Pa (momentum theory: v_i 7.1 m/s, far wake 14.2 m/s, 85 % developed at the vane [assumed]) -> 0.72 N; a pair on opposite sides, lever 150 mm: 0.215 N m per axis
+  Download cost: the vanes sit in the wake; a deflected pair adds about 1 % of thrust of drag. Needs: a fixed tail under the cap (the cap turns about it), 4 vane servos, retraction for belly take-off, and a keep-out under the ball for the wake to reach the vanes (the wake annulus is r = 0.15 to 0.33 m, the ball's lower cap fills the middle).
+
+OPTION 6  trailing-edge flaps on the outer 3 segments (25 % chord, thin-airfoil effectiveness 0.45 [recall])
+  1 deg of 1P flap on both rotors: 0.298 N m; +-10 deg: 2.98 N m.  Needs a flap actuator at 26 Hz with +-10 deg (1656 deg/s), one per blade, in the rotating frame, 13 to 20 mm of thickness at the tip: none exists in the repo parts; a piezo or voice-coil flap is a research item.
+
+OPTION 7  others considered
+  (a) Knuckle bending as pitch actuator: the knuckle axes lie along the chord, so bending only flaps the blade (changes cone, not pitch). At 1P the flap velocity changes the angle of attack by beta*(1P)/Om: 2 deg of 1P flap is about 2 deg of effective cyclic, but it needs the cord drive at 26 Hz. Not credible.
+  (b) Tilting the rotor head on a gimbal against the body: thrust-line shift = T*beta*lever; lever from the head gimbal to the CG is about 40 mm, so 3 deg of tilt gives 0.098 N m. Same order as a moving mass, but the cap and band seams would have to open 8 mm. Not better.
+  (c) Moving the whole pack is the cheapest thing that works in still air: it is a pure internal mass move, no aerodynamics, no new parts in the rotating frame, bandwidth set by the slide.
+
+SUMMARY (authority against need; need = 0.06 N m for 1 mm CG offset plus draught plus 3 deg of tilt capture at 1 Hz, see the note)
+  1 differential rpm                 yaw +-0.3 N m, pitch/roll 0          no                     n/a (none for pitch/roll)
+  2 moving mass 0.44 kg x +-25 mm    0.11 N m per axis                    yes (about 2 to 3x)    slide 1 to 2 Hz
+  3 servo cyclic once per rev        0.88 N m/deg                         if it could run        servo 1.2 to 2.6x too slow, no pitch axis
+  4 swashplate per rotor             5.3 N m at +-6 deg                   far more than needed   servos 5 Hz, but 2 feathering bearings per rotor, mass 0.35 to 0.5 kg
+  5 vanes in the slipstream          0.13 N m per axis per 6 cm2 pair     yes                    10 Hz; tail through the cap and retraction
+  6 trailing-edge flaps              3.0 N m at +-10 deg                  if it could run        no actuator for 26 Hz

@@ -1,0 +1,454 @@
+{
+ "frame": "arm frame: x outward, z up, y across the arm; polar angle phi from the bottom pole; mm; poses are STOWED unless 'leg_end' is given",
+ "zone": "pocket: radius 78.5 to 123.5 mm (45 mm below the slot floor), |y| <= 45, polar angle 25 to 100 deg; parts attach to the cap/band shell wall; rotor A parts below z = -32.8 and rotor B parts below z = +6.0 for r 86 to 125 (rev 5 body check)",
+ "arms": {
+  "A": {
+   "parts": [
+    {
+     "id": "servo_S_L",
+     "model": "STS3250",
+     "kind": "obox",
+     "center_xyz_mm": [
+      67.09092537186096,
+      20.0,
+      -66.81502624969464
+     ],
+     "size_xyz_mm": [
+      45.2,
+      35.0,
+      24.7
+     ],
+     "rotation_about_y_deg": -51.91122711902468,
+     "shaft_axis_point_xz_mm": [
+      74.0,
+      -58.0
+     ],
+     "mass_g": 74.5,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      82.46306610107422,
+      111.61222076416016
+     ],
+     "polar_range_deg": [
+      29.428804397583008,
+      59.857460021972656
+     ],
+     "y_range_mm": [
+      2.5,
+      37.5
+     ],
+     "in_zone": true,
+     "z_top_mm": -41.40907287597656,
+     "rotor_sweep_limit_z_mm": -32.8,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "servo_W",
+     "model": "STS3215",
+     "kind": "obox",
+     "center_xyz_mm": [
+      70.39186797296111,
+      -18.0,
+      -71.90566683702481
+     ],
+     "size_xyz_mm": [
+      45.2,
+      35.0,
+      24.7
+     ],
+     "rotation_about_y_deg": -38.0,
+     "shaft_axis_point_xz_mm": [
+      61.56614753256583,
+      -78.80107536067219
+     ],
+     "mass_g": 55.0,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      88.38825225830078,
+      117.32417297363281
+     ],
+     "polar_range_deg": [
+      30.589550018310547,
+      59.087867736816406
+     ],
+     "y_range_mm": [
+      -35.5,
+      -0.5
+     ],
+     "in_zone": true,
+     "z_top_mm": -48.25978469848633,
+     "rotor_sweep_limit_z_mm": -32.8,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "servo_Lk",
+     "model": "SCS0009",
+     "kind": "obox",
+     "center_xyz_mm": [
+      86.56302207244451,
+      30.0,
+      -72.63499989457895
+     ],
+     "size_xyz_mm": [
+      23.2,
+      25.3,
+      12.1
+     ],
+     "rotation_about_y_deg": -49.99999999999999,
+     "shaft_axis_point_xz_mm": [
+      86.56302207244451,
+      -72.63499989457895
+     ],
+     "mass_g": 14.0,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      107.57723999023438,
+      119.61380767822266
+     ],
+     "polar_range_deg": [
+      43.809791564941406,
+      56.19021224975586
+     ],
+     "y_range_mm": [
+      17.350000381469727,
+      42.650001525878906
+     ],
+     "in_zone": true,
+     "z_top_mm": -59.86001968383789,
+     "rotor_sweep_limit_z_mm": -32.8,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "crank",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      74.0,
+      0.0,
+      -58.0
+     ],
+     "to_xyz_mm": [
+      63.408338247428375,
+      0.0,
+      -52.08768509032483
+     ],
+     "radius_mm": 2.5,
+     "mounted_on": "S_L horn",
+     "sweeps_to_leg_end_xyz_mm": [
+      84.99974348001801,
+      0.0,
+      -63.11316043615463
+     ]
+    },
+    {
+     "id": "coupler",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      63.408338247428375,
+      0.0,
+      -52.08768509032483
+     ],
+     "to_xyz_mm": [
+      107.67433526459199,
+      0.0,
+      -76.7971691229811
+     ],
+     "radius_mm": 2.5,
+     "mounted_on": "crank pin / lever pin on the first swinging segment",
+     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev6_features.py (apply_body_features / features)"
+    },
+    {
+     "id": "bolt_L2",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      108.81278574343044,
+      34.0,
+      -79.05711643333764
+     ],
+     "to_xyz_mm": [
+      108.81278574343044,
+      50.0,
+      -79.05711643333764
+     ],
+     "radius_mm": 2.0,
+     "retracted_offset_y_mm": 8.0,
+     "mounted_on": "shell wall via bolt housing",
+     "note": "extended pose; locks hinge 2 at 11.0 mm from its pin; sits in a blind bore (\u00d84.4) in segment 2; bore positions [[108.8, -79.1], [107.9, -90.6]]"
+    }
+   ],
+   "linkage": {
+    "a_mm": 12.130076927705606,
+    "b_mm": 50.69553326560076,
+    "lever_c_mm": 13.3,
+    "crank_axis_xz": [
+     74.0,
+     -58.0
+    ],
+    "lever_pin_stowed_xz": [
+     107.67433526459199,
+     -76.7971691229811
+    ],
+    "crank_pin_stowed_xz": [
+     63.408338247428375,
+     -52.08768509032483
+    ],
+    "crank_start_deg": 150.82954176300075,
+    "crank_end_deg": -24.931059618864506
+   },
+   "pocket_overlaps_mm3": {
+    "servo_S_L~servo_W": 0.0,
+    "servo_S_L~servo_Lk": 0.0,
+    "servo_W~servo_Lk": 0.0
+   },
+   "pocket_zone": {
+    "r_lo": 78.5,
+    "r_hi": 121.5,
+    "note": "r_hi = slot floor radius minus 2 mm cover wall"
+   }
+  },
+  "B": {
+   "parts": [
+    {
+     "id": "servo_S_L",
+     "model": "STS3250",
+     "kind": "obox",
+     "center_xyz_mm": [
+      96.27821784008316,
+      20.0,
+      -36.638705893323944
+     ],
+     "size_xyz_mm": [
+      45.2,
+      35.0,
+      24.7
+     ],
+     "rotation_about_y_deg": -75.40737256239153,
+     "shaft_axis_point_xz_mm": [
+      99.1,
+      -25.8
+     ],
+     "mass_g": 74.5,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      90.7720718383789,
+      119.62765502929688
+     ],
+     "polar_range_deg": [
+      54.834598541259766,
+      82.62215423583984
+     ],
+     "y_range_mm": [
+      2.5,
+      37.5
+     ],
+     "in_zone": true,
+     "z_top_mm": -11.656227111816406,
+     "rotor_sweep_limit_z_mm": 6.0,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "servo_W",
+     "model": "STS3215",
+     "kind": "obox",
+     "center_xyz_mm": [
+      78.63027406794407,
+      -18.0,
+      -62.791082169365424
+     ],
+     "size_xyz_mm": [
+      45.2,
+      35.0,
+      24.7
+     ],
+     "rotation_about_y_deg": -44.99999999999999,
+     "shaft_axis_point_xz_mm": [
+      70.71067811865474,
+      -70.71067811865476
+     ],
+     "mass_g": 55.0,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      88.38824462890625,
+      117.32418060302734
+     ],
+     "polar_range_deg": [
+      37.58955001831055,
+      66.0878677368164
+     ],
+     "y_range_mm": [
+      -35.5,
+      -0.5
+     ],
+     "in_zone": true,
+     "z_top_mm": -38.077701568603516,
+     "rotor_sweep_limit_z_mm": 6.0,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "servo_Lk",
+     "model": "SCS0009",
+     "kind": "obox",
+     "center_xyz_mm": [
+      101.72735047631578,
+      -20.0,
+      -21.622815845046983
+     ],
+     "size_xyz_mm": [
+      23.2,
+      25.3,
+      12.1
+     ],
+     "rotation_about_y_deg": -78.0,
+     "shaft_axis_point_xz_mm": [
+      101.72735047631578,
+      -21.622815845046983
+     ],
+     "mass_g": 14.0,
+     "mounted_on": "shell wall",
+     "note": "long side tangent to the sphere; shaft axis along y through shaft_axis_point; W and Lk positions are mine, to confirm with the body engineer",
+     "radius_range_mm": [
+      98.63449096679688,
+      110.65966796875
+     ],
+     "polar_range_deg": [
+      71.24604797363281,
+      84.75395202636719
+     ],
+     "y_range_mm": [
+      -32.650001525878906,
+      -7.349999904632568
+     ],
+     "in_zone": true,
+     "z_top_mm": -9.018438339233398,
+     "rotor_sweep_limit_z_mm": 6.0,
+     "rotor_sweep_clear": true
+    },
+    {
+     "id": "crank",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      99.1,
+      0.0,
+      -25.8
+     ],
+     "to_xyz_mm": [
+      91.63511534529098,
+      0.0,
+      -19.484085505291713
+     ],
+     "radius_mm": 2.5,
+     "mounted_on": "S_L horn",
+     "sweeps_to_leg_end_xyz_mm": [
+      106.50265661678783,
+      0.0,
+      -32.188736481222506
+     ]
+    },
+    {
+     "id": "coupler",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      91.63511534529098,
+      0.0,
+      -19.484085505291713
+     ],
+     "to_xyz_mm": [
+      131.15396612346538,
+      0.0,
+      -52.92032651762056
+     ],
+     "radius_mm": 2.5,
+     "mounted_on": "crank pin / lever pin on the first swinging segment",
+     "note": "rev 5: the slit in the slot floor and the lug slot are CUT in rev6_features.py (apply_body_features / features)"
+    },
+    {
+     "id": "bolt_L0",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      124.5787159369098,
+      32.0,
+      -41.081366201694024
+     ],
+     "to_xyz_mm": [
+      124.5787159369098,
+      46.0,
+      -41.081366201694024
+     ],
+     "radius_mm": 2.5,
+     "retracted_offset_y_mm": 9.0,
+     "mounted_on": "shell wall via bolt housing",
+     "note": "extended pose; locks hinge 0 at 23.5 mm from its pin; sits in a blind bore (\u00d85.4) in segment 0; bore positions [[124.6, -41.1]]"
+    },
+    {
+     "id": "bolt_L0n",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      124.5787159369098,
+      -32.0,
+      -41.081366201694024
+     ],
+     "to_xyz_mm": [
+      124.5787159369098,
+      -46.0,
+      -41.081366201694024
+     ],
+     "radius_mm": 2.5,
+     "retracted_offset_y_mm": -9.0,
+     "mounted_on": "shell wall via bolt housing",
+     "note": "extended pose; locks hinge 0 at 23.5 mm from its pin; sits in a blind bore (\u00d85.4) in segment 0; bore positions [[124.6, -41.1]]"
+    },
+    {
+     "id": "bolt_L1n",
+     "kind": "capsule",
+     "from_xyz_mm": [
+      135.67885369778617,
+      -24.5,
+      -28.839430633331414
+     ],
+     "to_xyz_mm": [
+      135.67885369778617,
+      -39.5,
+      -28.839430633331414
+     ],
+     "radius_mm": 2.0,
+     "retracted_offset_y_mm": -8.0,
+     "mounted_on": "shell wall via bolt housing",
+     "note": "extended pose; locks hinge 1 at 6.8 mm from its pin; sits in a blind bore (\u00d84.4) in segment 1; bore positions [[135.7, -28.8], [140.6, -36.8]]"
+    }
+   ],
+   "linkage": {
+    "a_mm": 9.778306541143824,
+    "b_mm": 51.76602920702105,
+    "lever_c_mm": 10.0,
+    "crank_axis_xz": [
+     99.1,
+     -25.8
+    ],
+    "lever_pin_stowed_xz": [
+     131.15396612346538,
+     -52.92032651762056
+    ],
+    "crank_pin_stowed_xz": [
+     91.63511534529098,
+     -19.484085505291713
+    ],
+    "crank_start_deg": 139.76599615424635,
+    "crank_end_deg": -40.79527474331682
+   },
+   "pocket_overlaps_mm3": {
+    "servo_S_L~servo_W": 0.0,
+    "servo_S_L~servo_Lk": 0.0,
+    "servo_W~servo_Lk": 0.0
+   },
+   "pocket_zone": {
+    "r_lo": 78.5,
+    "r_hi": 121.5,
+    "note": "r_hi = slot floor radius minus 2 mm cover wall"
+   }
+  }
+ }
+}

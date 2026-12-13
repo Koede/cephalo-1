@@ -1,0 +1,149 @@
+{
+"wrist_key": {
+"4legs": {
+"wrist_Nm": 0.9081446128940667,
+"Lc3.0": {
+"face_force_N": 55.03906744812525,
+"avg_bearing_MPa": 3.0577259693402916,
+"peak_bearing_MPa_x2": 6.115451938680583,
+"SF_peak_vs_19": 3.106884035801821,
+"SF_peak_vs_44": 7.194889346067375
+},
+"Lc4.0": {
+"face_force_N": 58.589975025423655,
+"avg_bearing_MPa": 2.4412489593926523,
+"peak_bearing_MPa_x2": 4.882497918785305,
+"SF_peak_vs_19": 3.8914507115093513,
+"SF_peak_vs_44": 9.011780595074287
+},
+"Lc6.0": {
+"face_force_N": 67.26997132548642,
+"avg_bearing_MPa": 1.8686103145968451,
+"peak_bearing_MPa_x2": 3.7372206291936902,
+"SF_peak_vs_19": 5.083992058584797,
+"SF_peak_vs_44": 11.773455293564794
+},
+"key_bar_root_bending_MPa": 3.3801908668513647,
+"key_bar_shear_MPa": 3.6618734390889784
+},
+"3legs": {
+"wrist_Nm": 1.1841326128940666,
+"Lc3.0": {
+"face_force_N": 71.7656129026707,
+"avg_bearing_MPa": 3.9869784945928166,
+"peak_bearing_MPa_x2": 7.973956989185633,
+"SF_peak_vs_19": 2.382756770041274,
+"SF_peak_vs_44": 5.517963046411371
+},
+"Lc4.0": {
+"face_force_N": 76.39565244477849,
+"avg_bearing_MPa": 3.183152185199104,
+"peak_bearing_MPa_x2": 6.366304370398208,
+"SF_peak_vs_19": 2.9844630251022015,
+"SF_peak_vs_44": 6.911388058131414
+},
+"Lc6.0": {
+"face_force_N": 87.71352688104197,
+"avg_bearing_MPa": 2.4364868578067216,
+"peak_bearing_MPa_x2": 4.872973715613443,
+"SF_peak_vs_19": 3.8990565327948112,
+"SF_peak_vs_44": 9.029394075945879
+},
+"key_bar_root_bending_MPa": 4.407441487198759,
+"key_bar_shear_MPa": 4.774728277798656
+}
+},
+"wrist_key_note": "bar 4 x 6 x 19.5 mm aluminium [assumed 6061] in a 4.2 mm wide open-top keyway 6.3 mm deep in the PETG wall; wall ligament to the outer lune face 3.8 mm in t (2.7 mm normal); torque = couple on the two end faces; the older 3-dowel PETG hole gave 35 to 69 MPa peak.",
+"pad_loads": {
+"4legs": {
+"stage1_T0_0N": {
+"strand_tension_N": 97.82795296455515,
+"pad_force_N": 13.662481240366178,
+"pad_pressure_MPa_6x4p7": 0.48448515036759493
+},
+"stage1_T0_20N": {
+"strand_tension_N": 117.82795296455515,
+"pad_force_N": 16.455646348362734,
+"pad_pressure_MPa_6x4p7": 0.5835335584525791
+},
+"stage2_T0_0N": {
+"strand_tension_N": 97.82795296455515,
+"pad_force_N": 17.857256594259415,
+"pad_pressure_MPa_6x4p7": 0.6332360494418231
+},
+"stage2_T0_20N": {
+"strand_tension_N": 117.82795296455515,
+"pad_force_N": 21.508003860887683,
+"pad_pressure_MPa_6x4p7": 0.7626951723719035
+}
+},
+"3legs": {
+"stage1_T0_0N": {
+"strand_tension_N": 127.55817511137866,
+"pad_force_N": 17.81455219804087,
+"pad_pressure_MPa_6x4p7": 0.6317217091503855
+},
+"stage1_T0_20N": {
+"strand_tension_N": 147.55817511137866,
+"pad_force_N": 20.607717306037426,
+"pad_pressure_MPa_6x4p7": 0.7307701172353697
+},
+"stage2_T0_0N": {
+"strand_tension_N": 127.55817511137866,
+"pad_force_N": 23.284132956197766,
+"pad_pressure_MPa_6x4p7": 0.8256784736240341
+},
+"stage2_T0_20N": {
+"strand_tension_N": 147.55817511137866,
+"pad_force_N": 26.934880222826035,
+"pad_pressure_MPa_6x4p7": 0.9551375965541146
+}
+}
+},
+"pad_note": "pad at the free-new deflection (3.22 / 2.47 mm), taut strand carries delta T = wrist moment / pitch radius plus an assumed assembly tension T0 on both strands; the pad holds the strand shape (screw adjusted, no spring).  Orientation slop with zero residual slack: roller-to-tooth clearance only, about 0.15 mm / 9.28 mm = 0.9 deg per stage [assumed clearance], not 5.6 / 10.6 deg; it grows with chain stretch until the pads are re-set (screw range 7 mm, one service per 0.26 percent stretch).",
+"elbow_stud_cage": {
+"4legs": {
+"chain_force_each_N": 137.82795296455515,
+"resultant_on_spool_N": 148.1098102941999,
+"load_point_from_horn_face_mm": 12.059999999999999,
+"span_mm": 23.12,
+"stud_bending_MPa_simply_supported": 135.99362875837616,
+"stud_SF_vs_450": 3.308978546337109,
+"cage_plate_reaction_N": 77.25797197872191,
+"bush_bearing_MPa_4x4": 4.8286232486701195,
+"horn_root_reaction_N": 70.85183831547799,
+"post_lateral_each_N": 38.628985989360956,
+"post_bending_MPa_guided": 100.87321265158485
+},
+"3legs": {
+"chain_force_each_N": 167.55817511137866,
+"resultant_on_spool_N": 180.05788372530455,
+"load_point_from_horn_face_mm": 12.059999999999999,
+"span_mm": 23.12,
+"stud_bending_MPa_simply_supported": 165.32817742267306,
+"stud_SF_vs_450": 2.7218590745698688,
+"cage_plate_reaction_N": 93.92292723733445,
+"bush_bearing_MPa_4x4": 5.870182952333403,
+"horn_root_reaction_N": 86.1349564879701,
+"post_lateral_each_N": 46.961463618667224,
+"post_bending_MPa_guided": 122.63210086177702
+}
+},
+"elbow_note": "stud \u00d84 steel fixed in the S2 horn (rotates with link 2), spool on a bush around it, free end in a bush in the cage plate; the plate is held by two \u00d84 steel posts from the link-1 plate.  The S2 shaft screw and spline are NOT modelled: the stud must be the horn screw's replacement (a custom stepped hub).  The root reaction (about 70 N) loads the STS3215 output shaft sideways (no limit in the repo).",
+"mass_g": {
+"sprocket_W_alu": 7.625230476442519,
+"spool_E_alu": 8.279569088499613,
+"sprocket_S_alu": 4.420236033804284,
+"lug_alu": 0.8460399688199353,
+"wrist_pin_steel": 4.201137390492607,
+"elbow_stud_steel": 2.435982479430594,
+"cage_posts_steel": 5.558986608982633,
+"cage_plate_alu": 3.538050132588549,
+"pads_posts_petg_est": 1.6,
+"adjust_screws_inserts_est": 1.5,
+"lock_bracket_elbow_petg": 0.3581400000000004,
+"lock_rib_shoulder_petg": 2.130933,
+"chain_g": 54.4319968,
+"chain_drive_per_leg_g": 94.43722897906073,
+"earlier_leg_cad3_chain_drive_per_leg_g": 82.24668515560924,
+"extra_for_lock_brackets_g": 2.48907300000000

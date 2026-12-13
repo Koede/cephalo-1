@@ -1,0 +1,21 @@
+[s7_signal_integrity] PASS
+   ok   RS-485 through the ring: 0 bit errors with ring noise and 2 A in the neighbouring power ring
+   ok   RS-485 eye opening >= 400 mV at the receiver (2 x the 200 mV threshold)
+   ok   TTL servo bus: high level at the far servo >= 0.7 Vcc (2.31 V)
+   ok   TTL servo bus: low level at the far servo <= 0.3 Vcc (0.99 V)
+   ok   TTL servo bus: 10-90 percent rise time <= 40 percent of a bit (400 ns)
+   ok   TTL servo bus: 0 bit errors
+   rs485_clean_bit_errors = 0
+   rs485_clean_eye_min_mV = 2144.3317291500002
+   rs485_clean_mean_amplitude_mV = 2178.8891083711865
+   rs485_no_ring_noise_eye_min_mV = 2144.5231529999996
+   rs485_no_ring_noise_errors = 0
+   rs485_bounce_2us_both_rings_bit_errors = 2
+   rs485_bounce_2us_one_ring_bit_errors = 2
+   bounce_bit_index = 56
+   ttl_far_servo_high_min_V = 3.299995636
+   ttl_far_servo_low_max_V = 4.364239902e-06
+   ttl_rise_10_90_ns = 7.1895299999996185
+   ttl_bit_errors = 0
+   bit_time_ns = 1000.0
+   bits = 127

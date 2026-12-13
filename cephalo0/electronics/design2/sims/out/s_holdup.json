@@ -1,0 +1,112 @@
+{
+ "sim": "s_holdup",
+ "question": "Does the ESC logic survive the hard BMS trip with the hold-up path, how long, and what is the charge stress?",
+ "criteria": [
+  {
+   "text": "H1 replay of the stage 6 hard trip: the 3.3 V rail never below 2.7 V (no MCU reset) [reset level assumed]",
+   "ok": true
+  },
+  {
+   "text": "H1 replay: the 12 V rail never below 8 V [assumed]",
+   "ok": true
+  },
+  {
+   "text": "H2 bus collapses to 0 V: with the fitted 200 uF the 3.3 V rail holds above 2.7 V for at least 15 ms (safe-state write [assumed])",
+   "ok": true
+  },
+  {
+   "text": "H2: without the hold-up (0 uF, the stage 6 behaviour) the rail does NOT hold 15 ms: this shows the bench can detect the difference",
+   "ok": true
+  },
+  {
+   "text": "hold-up charge current (peak through the 4.7 ohm at a 30 V step) at most 8 A, the Schottky surge class [assumed]",
+   "ok": true
+  },
+  {
+   "text": "hold-up cans at the S4 TVS peak 43.3 V: at most 90 percent of the 50 V rating [assumed derating]",
+   "ok": true
+  },
+  {
+   "text": "fitted 200 uF at least the sizing minimum (calc)",
+   "ok": true
+  }
+ ],
+ "results": {
+  "calc_C_needed_uF": 83.30440819160013,
+  "calc_assumptions": {
+   "P_logic_W": 1.6,
+   "hold_ms": 15.0,
+   "V0_V": 28.2,
+   "Vmin_V": 14.8,
+   "note": "P_logic 1.6 W is the sizing.py logic loss; 15 ms = UV detect 1 ms + safe-state write + one CAN fault frame [assumed]; Vmin = buck dropout 13.8 V + 1 V [web/recall class, S-LOGIC-SAG]"
+  },
+  "calc_C_fitted_uF": 200.0,
+  "calc_charge_peak_A_at_30V_step": 6.382978723404255,
+  "calc_charge_energy_in_R_mJ_at_30V_step": 90.00000000000001,
+  "calc_tau_charge_ms": 0.9400000000000001,
+  "calc_can_voltage_fraction_of_50V_rating_at_43p3V_S4_peak": 0.866,
+  "calc_diode_drop_note": "D7 Schottky about 0.4 V at 0.1 A [recall class]; R42 4.7 ohm x 0.1 A = 0.47 V: VHU runs about 0.9 V under the bus at full logic load",
+  "H1_replay": {
+   "attempt": "tmax 5e-05 ",
+   "t_trip_s": 0.082535,
+   "vbus_min_V": 8.934215373,
+   "vbus_end_V": 19.07445201,
+   "vhu_min_V": 18.4046797,
+   "vhu_end_V": 18.4046797,
+   "v12_min_V": 11.9888882,
+   "v3v3_min_V": 3.328025245,
+   "v3v3_end_V": 3.32802528,
+   "v12_end_V": 11.98889119,
+   "vhu_max_V": 28.9080335,
+   "i_charge_peak_A": 1.175513344680851,
+   "stage6_values": "logic down 3.1 ms after the trip, 3.3 V rail 0 V, MCUs reset twice (stage 6 s9_bms_cutoff.json)"
+  },
+  "H2_collapse_to_0V_hold_time_vs_C_uF": {
+   "0": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 2.5892316299999973,
+    "t_v12_below_8_ms": 1.6303306499999977,
+    "t_v12_below_11p4_ms": 0.5998291199999992,
+    "vhu_end_V": -0.1065751641,
+    "vhu_peak_after_collapse_V": 37.18493962
+   },
+   "50": {
+    "attempt": "tmax 2.5e-05 ",
+    "t_v3v3_below_2p7_ms": 12.518930300000001,
+    "t_v12_below_8_ms": 11.567252559999998,
+    "t_v12_below_11p4_ms": 11.400081739999997,
+    "vhu_end_V": 13.21461329,
+    "vhu_peak_after_collapse_V": 28.86790422
+   },
+   "100": {
+    "attempt": "tmax 2.5e-05 ",
+    "t_v3v3_below_2p7_ms": 23.641564819999996,
+    "t_v12_below_8_ms": 22.683548939999998,
+    "t_v12_below_11p4_ms": 22.588388639999998,
+    "vhu_end_V": 13.63470039,
+    "vhu_peak_after_collapse_V": 28.86825055
+   },
+   "200": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 46.28849914,
+    "t_v12_below_8_ms": 45.132673919999995,
+    "t_v12_below_11p4_ms": 44.967534570000005,
+    "vhu_end_V": 13.7824899,
+    "vhu_peak_after_collapse_V": 28.86680155
+   },
+   "300": {
+    "attempt": "tmax 5e-05 ",
+    "t_v3v3_below_2p7_ms": 68.7464355,
+    "t_v12_below_8_ms": 67.7318105,
+    "t_v12_below_11p4_ms": 67.34291846999999,
+    "vhu_end_V": 13.76405751,
+    "vhu_peak_after_collapse_V": 28.86685262
+   }
+  },
+  "H2_hold_time_200uF_ms": 46.28849914,
+  "note_model_artifact": "In the 0 uF case VHU shows a spike to about 60 V and the 12 V rail goes negative at the collapse: this is the behavioural buck model with almost no input capacitance (constant-power load, 1.5 nH ESL), not a physical result; the 0 uF line is only used to show the old behaviour (rail gone within about 1 ms, stage 6: 3.1 ms). Hold time is measured from the START of the 1 ms collapse ramp.",
+  "note_regain_control": "With the hold-up the MCU is never reset in H1, so the ESC keeps its state, sees the bus below 21 V on its ADC (cx_esc.c UV trip) and can open the bridge and send a fault frame. The bridge can only drive the motor again when the bus is back above the 21 V level, which needs the BMS to close again. The bench cannot say how fast the BMS retries (not modelled)."
+ },
+ "passed": true,
+ "notes": "Replay of a stage 6 bus trace, not a co-simulation; the full S9 co-simulation with the v3 netlist runs too (s9_bms_cutoff.json). Loads and reset thresholds [assumed]. The MCU is a constant load."
+}

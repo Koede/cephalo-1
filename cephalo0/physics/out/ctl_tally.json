@@ -1,0 +1,26 @@
+{
+ "cmdnom": {
+  "n": 11,
+  "n_pass": 8,
+  "fails": [
+   {
+    "file": "S4_cg_3.json",
+    "label": "H5 CG error 3 mm (x 2.4, y -1.8 mm): tilt below 10 deg, stage below 95 %",
+    "ok": false,
+    "detail": "tilt max 13.8 deg, stage max 89 %, xy rms 15.92/1.90 m, xy max 21.99 m"
+   },
+   {
+    "file": "S4_impulse.json",
+    "label": "H2 tap (q +0.6, p -0.4 rad/s, u +0.15 m/s): peak tilt below 15 deg, back within 0.1 m inside 8 s",
+    "ok": false,
+    "detail": "peak tilt 4.8 deg, peak excursion 0.38 m, back within 0.1 m at 8.15999999997399 s, stage max 55 %"
+   },
+   {
+    "file": "S4_takeoff_cup.json",
+    "label": "H0 tilt below 12 deg during the lift, blades clear of the floor, drift below 0.5 m",
+    "ok": false,
+    "detail": "tilt 5.8 deg, blade tip height min 79.8025470103341 mm, drift 1.1327563205482403"
+   }
+  ]
+ }
+}

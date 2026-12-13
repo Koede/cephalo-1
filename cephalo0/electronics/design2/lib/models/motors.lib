@@ -1,0 +1,83 @@
+* motors.lib : BLDC motor, brushed DC motor, H bridge, averaged 3-phase inverter.
+* Mechanical node w: voltage = rotor speed in rad/s.  Node th: voltage = rotor angle in rad (integral of w).
+* Rotor inertia J is a capacitor on w (J farad = J kg m^2); a load torque from Python is a current source on w
+* (Iload w 0 dc 0 external): positive value = torque that slows the rotor, in N m.
+* Torque produced is a current into w:  Te = KE * sum(f_k * i_k)   (power balance: e*i = Te*w).
+
+* BLDC : three phase, star, floating neutral.  R, L per phase.  KE = phase-to-neutral PEAK back-EMF per mechanical rad/s.
+*        P pole pairs.  SHAPE=0: trapezoidal (clipped sine, 120 deg flat top, f = limit(2 sin x, -1, 1)),
+*        SHAPE=1: sinusoidal.  Back-EMF of phase a = KE*w*f(P*th), b lags by 120 deg, c by 240 deg.
+*        B = viscous friction (N m s), TC = Coulomb friction (N m).  No cogging, no saturation, no iron loss.
+.subckt BLDC a b c w th PARAMS: R=0.05 L=50u KE=0.05 P=7 J=1e-3 B=1e-4 TC=0 SHAPE=0
+Vsa a a1 0
+Vsb b b1 0
+Vsc c c1 0
+Ra a1 a2 {R}
+Rb b1 b2 {R}
+Rc c1 c2 {R}
+La a2 a3 {L}
+Lb b2 b3 {L}
+Lc c2 c3 {L}
+Rn n 0 1e8
+Bfa fa 0 V = ({SHAPE})*sin(({P})*V(th)) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th))))
+Bfb fb 0 V = ({SHAPE})*sin(({P})*V(th)-2.0943951) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-2.0943951)))
+Bfc fc 0 V = ({SHAPE})*sin(({P})*V(th)-4.1887902) + (1-({SHAPE}))*max(-1,min(1,2*sin(({P})*V(th)-4.1887902)))
+Bea a3 n V = ({KE})*V(w)*V(fa)
+Beb b3 n V = ({KE})*V(w)*V(fb)
+Bec c3 n V = ({KE})*V(w)*V(fc)
+Bte 0 w I = ({KE})*(V(fa)*I(Vsa)+V(fb)*I(Vsb)+V(fc)*I(Vsc))
+Cj w 0 {J}
+Bfr w 0 I = ({B})*V(w) + ({TC})*tanh(V(w)/0.5)
+Rw w 0 1e12
+Cth th 0 1
+Bth 0 th I = V(w)
+Rth th 0 1e12
+.ends BLDC
+
+* DCM : brushed DC motor.  Ports p, n (armature), w, th as above.  KE in V per rad/s = N m per A.
+*       No-load speed V/KE (with B=TC=0), stall current V/R.  No commutation ripple, no brush drop.
+.subckt DCM p n w th PARAMS: R=1 L=100u KE=0.01 J=1e-6 B=1e-7 TC=0
+Vsa p a 0
+Ra a b {R}
+La b c {L}
+Be c n V = ({KE})*V(w)
+Bte 0 w I = ({KE})*I(Vsa)
+Cj w 0 {J}
+Bfr w 0 I = ({B})*V(w) + ({TC})*tanh(V(w)/0.5)
+Rw w 0 1e12
+Cth th 0 1
+Bth 0 th I = V(w)
+Rth th 0 1e12
+.ends DCM
+
+* HBRIDGE_DC : small H bridge as inside a bus servo.  ina/inb logic (threshold VTH).  ina high, inb low: oa=vcc, ob=gnd.
+*              Switches with RON, body diodes.  No dead time, no gate drive (the servo IC does that).
+.subckt HBRIDGE_DC vcc gnd oa ob ina inb PARAMS: RON=20m VTH=1.65
+.model SWHB SW(Vt=0.5 Vh=0.05 Ron={RON} Roff=1e7)
+.model DHB D(Is=1e-8 N=1.1 Rs=10m Cjo=50p)
+Bia ia 0 V = max(0,min(1,(V(ina,gnd)-({VTH}))/0.1+0.5))
+Bib ib 0 V = max(0,min(1,(V(inb,gnd)-({VTH}))/0.1+0.5))
+Bna na 0 V = 1-V(ia)
+Bnb nb 0 V = 1-V(ib)
+Sah vcc oa ia 0 SWHB
+Sal oa gnd na 0 SWHB
+Sbh vcc ob ib 0 SWHB
+Sbl ob gnd nb 0 SWHB
+Da1 gnd oa DHB
+Da2 oa vcc DHB
+Db1 gnd ob DHB
+Db2 ob vcc DHB
+.ends HBRIDGE_DC
+
+* INV3_AVG : averaged three phase inverter (continuous duty da, db, dc as voltages 0..1; 0.5 = zero volt).
+*            Phase voltage = d*Vbus minus the conduction drop; bus current = sum d*i (power conserving).  No ripple,
+*            no dead time, no phase-floating (six step) mode.
+.subckt INV3_AVG vbus gnd a b c da db dc PARAMS: RON=5m
+Vsa ai a 0
+Vsb bi b 0
+Vsc ci c 0
+Bpa ai gnd V = max(0,min(1,V(da)))*V(vbus,gnd) - I(Vsa)*({RON})
+Bpb bi gnd V = max(0,min(1,V(db)))*V(vbus,gnd) - I(Vsb)*({RON})
+Bpc ci gnd V = max(0,min(1,V(dc)))*V(vbus,gnd) - I(Vsc)*({RON})
+Bbus vbus gnd I = max(0,min(1,V(da)))*I(Vsa)+max(0,min(1,V(db)))*I(Vsb)+max(0,min(1,V(dc)))*I(Vsc)
+.ends INV3_AVG

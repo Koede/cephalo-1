@@ -1,0 +1,37 @@
+--- design (h = 0 by ballast): z_cg -58 mm (rotor A plane -20 mm, B +37 mm from the CG), net spin momentum h = -0.084 N m s, I_t 0.0573 kg m2
+         +0.445   +0.992j  [u, v, x]   f  0.16 Hz, doubling time   1.56 s
+                   -0.001  [z, psi, w]   time const 726.308 s
+                   -0.223  [psi, r, OmA]   time const  4.477 s
+                   -0.361  [z, OmA, w]   time const  2.766 s
+         -0.421   +1.211j  [u, v, x]   f  0.19 Hz, damped, time const   2.38 s
+                   -0.755  [OmB, OmA, z]   time const  1.324 s
+                   -0.873  [OmA, z, w]   time const  1.145 s
+         -5.325   +1.495j  [q, p, u]   f  0.24 Hz, damped, time const   0.19 s
+derivatives about hover per unit state (SI): Mu -0.6961, Mq -5.193, Xu -0.1088, Xq -0.0004741, Lv +0.6961, Lp -5.193, Mv_cross -0.3644, Mp_cross -1.714, Mtheta +0, Mphi +0, Mw -2.197e-13, Zw -0.4826, Yr -3.899e-15, Nr +0
+--- as built from the mass list (no ballast), h nonzero: z_cg -58 mm (rotor A plane -20 mm, B +37 mm from the CG), net spin momentum h = -0.084 N m s, I_t 0.0573 kg m2
+         +0.445   +0.992j  [u, v, x]   f  0.16 Hz, doubling time   1.56 s
+                   -0.001  [z, psi, w]   time const 726.308 s
+                   -0.223  [psi, r, OmA]   time const  4.477 s
+                   -0.361  [z, OmA, w]   time const  2.766 s
+         -0.421   +1.211j  [u, v, x]   f  0.19 Hz, damped, time const   2.38 s
+                   -0.755  [OmB, OmA, z]   time const  1.324 s
+                   -0.873  [OmA, z, w]   time const  1.145 s
+         -5.325   +1.495j  [q, p, u]   f  0.24 Hz, damped, time const   0.19 s
+
+CG height sweep (rotor A plane z=-78 mm, rotor B plane z=-21 mm, in the 300 mm ball whose centre is z=0), h = 0:
+ z_cg mm  A->CG mm  B->CG mm  max Re(lambda)                pitch/roll modes (Re, Im)
+    -130        52       109           0.482 (+0.48, +1.34)   (-0.29, +1.63)
+    -100        22        79           0.463 (+0.46, +1.21)   (-0.34, +1.47)
+     -80         2        59           0.452 (+0.45, +1.11)   (-0.38, +1.36)
+     -60       -18        39           0.445 (+0.45, +1.00)   (-0.42, +1.22)
+     -40       -38        19           0.445 (+0.44, +0.88)   (-0.47, +1.07)
+     -20       -58        -1           0.459 (+0.46, +0.74)   (-0.53, +0.91)
+       0       -78       -21           0.498 (+0.50, +0.58)   (-0.63, +0.72)
+      30      -108       -51           0.633 (+0.63, +0.36)   (-0.84, +0.45)
+
+net spin momentum h = I_A OmA - I_B OmB (N m s) at the design CG:
+   h 0.00: nutation h/I_t =  0.00 rad/s (0.00 Hz);  top modes (+0.35, +1.09j)  (-0.23, +1.22j)  (-5.43, +0.11j)
+   h 0.25: nutation h/I_t =  4.37 rad/s (0.69 Hz);  top modes (+0.09, +1.01j)  (-0.08, +1.14j)  (-5.31, +3.99j)
+   h 0.50: nutation h/I_t =  8.73 rad/s (1.39 Hz);  top modes (+0.18, +0.81j)  (-0.29, +0.89j)  (-0.84, +0.03j)
+   h 1.00: nutation h/I_t = 17.46 rad/s (2.78 Hz);  top modes (+0.20, +0.59j)  (-0.32, +0.61j)  (-0.86, +0.06j)
+   h 2.00: nutation h/I_t = 34.92 rad/s (5.56 Hz);  top modes (+0.16, +0.41j)  (-0.27, +0.42j)  (-0.93, +0.07j)

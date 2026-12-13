@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/user/cephalo-1/cephalo0/electronics/design/sims/switching.py", line 179, in <module>
+    main(t_ms)
+    ~~~~^^^^^^
+  File "/home/user/cephalo-1/cephalo0/electronics/design/sims/switching.py", line 151, in main
+    a, info = run(t_end_ms=t_end_ms)
+              ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cephalo-1/cephalo0/electronics/design/sims/switching.py", line 82, in run
+    es.advance(T_PWM, (0.5, 0.5, 0.5), 1.0, 0.0, 0.0)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cephalo-1/cephalo0/electronics/design/sims/switching.py", line 63, in advance
+    o = self.sim.advance(dt, v)
+  File "/home/user/cephalo-1/cephalo0/electronics/design/cosim/ngspice_bridge.py", line 258, in advance
+    self._wait_arrival(self.stall_timeout)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cephalo-1/cephalo0/electronics/design/cosim/ngspice_bridge.py", line 274, in _wait_arrival
+    raise RuntimeError("ngspice stalled at t=%g (no window end within %g s; typical cause: DC operating point or a time step "
+                       "that does not converge).  ngspice log tail:\n%s" % (self.latest_time, timeout, "\n".join(self._log[-30:])))
+RuntimeError: ngspice stalled at t=0 (no window end within 900 s; typical cause: DC operating point or a time step that does not converge).  ngspice log tail:
+stderr Error: -1.75336e+255, -2.16825e+247 out of range for *
+stderr Warning: Dynamic gmin stepping failed
+stderr Warning: True gmin stepping failed
+stderr Warning: source stepping failed

@@ -1,0 +1,11 @@
+FAIL  [S2_sync_mu0.6] [sync] P1 belly height >= 50 mm  47.6 mm (max 47.6)
+PASS  [S2_sync_mu0.6] [sync] P2 crank torque < 3.9 N m, winch force < 235 N  crank 3.68 N m, winch 25 N
+PASS  [S2_sync_mu0.6] [sync] P3 tilt < 8 deg  6.0 deg
+FAIL  [S2_sync_mu0.6] [sync] P4 foot slip < 30 mm (as written before the run)  65.8 mm
+PASS  [S2_sync_mu0.6] [sync] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)  65.8 mm
+FAIL  [S2_sync_mu0.6] [sync] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)  feet [24.4, 1.0, 24.9, 1.3] N
+PASS  [S2_sync_mu0.6] [sync] P5 unpowered sag < 2 mm in 3 s  -0.05 mm
+PASS  [S2_sync_mu0.6] [sync] P6 coupler pin < 2.1 kN  640 N
+FAIL  [S2_sync_mu0.6] [sync] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s  max |q| 0.91 deg, bolts in True, touch-down -0.08 m/s
+PASS  [S2_sync_mu0.6] [sync] P8 sequence under 40 s  27.9 s
+  sync: belly 47.6 mm, crank 3.68 N m, winch 25 N, tilt 6.0, slip 65.8 mm, first contact {0: {'t': 6.192000000004218, 'swing_deg': -107.12810314761472}, 1: {'t': 7.192000000006328, 'swing_deg': -153.70552184106032}, 2: {'t': 6.082000000003986, 'swing_deg': -103.49030504143566}, 3: {'t': 6.57200000000502, 'swing_deg': -129.71716288017515}}

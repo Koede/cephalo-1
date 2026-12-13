@@ -1,0 +1,1226 @@
+<mujoco model="cephalo0_phys">
+  <compiler angle="radian" meshdir="/home/user/cephalo-1/cephalo0/body2/stl" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.0002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <geom solref="0.001 1" solimp="0.99 0.999 0.0002" friction="0.3 0.005 0.0001" margin="0" gap="0" />
+    <joint solreflimit="0.0006 1" solimplimit="0.999 0.9999 0.0001" solreffriction="0.0006 1" solimpfriction="0.999 0.9999 0.0001" />
+  </default>
+  <asset>
+    <mesh name="shell_cap" file="shell_cap.stl" scale="0.001 0.001 0.001" />
+    <mesh name="shell_band" file="shell_band.stl" scale="0.001 0.001 0.001" />
+    <mesh name="shell_upper" file="shell_upper.stl" scale="0.001 0.001 0.001" />
+    <mesh name="eye_lens" file="eye_lens.stl" scale="0.001 0.001 0.001" />
+    <mesh name="seam_cap_rim" file="seam_cap_rim.stl" scale="0.001 0.001 0.001" />
+    <mesh name="seam_band_lower_rim" file="seam_band_lower_rim.stl" scale="0.001 0.001 0.001" />
+    <mesh name="seam_band_upper_rim" file="seam_band_upper_rim.stl" scale="0.001 0.001 0.001" />
+    <mesh name="seam_upper_lower_rim" file="seam_upper_lower_rim.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mast" file="mast.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hub_plate_A" file="hub_plate_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="motor_A_bell" file="motor_A_bell.stl" scale="0.001 0.001 0.001" />
+    <mesh name="motor_A_stator" file="motor_A_stator.stl" scale="0.001 0.001 0.001" />
+    <mesh name="stator_sleeve_A" file="stator_sleeve_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="encoder_board_A" file="encoder_board_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="encoder_magnet_A" file="encoder_magnet_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_A1_inner" file="bearing_A1_inner.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_A1_outer" file="bearing_A1_outer.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_A2_inner" file="bearing_A2_inner.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_A2_outer" file="bearing_A2_outer.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hub_boss_A" file="hub_boss_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="preload_wave_A" file="preload_wave_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="preload_collar_A" file="preload_collar_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_stop_A" file="bearing_stop_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor_board_A" file="rotor_board_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor_board_screws_A" file="rotor_board_screws_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hub_plate_B" file="hub_plate_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="motor_B_bell" file="motor_B_bell.stl" scale="0.001 0.001 0.001" />
+    <mesh name="motor_B_stator" file="motor_B_stator.stl" scale="0.001 0.001 0.001" />
+    <mesh name="stator_sleeve_B" file="stator_sleeve_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="encoder_board_B" file="encoder_board_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="encoder_magnet_B" file="encoder_magnet_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_B1_inner" file="bearing_B1_inner.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_B1_outer" file="bearing_B1_outer.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_B2_inner" file="bearing_B2_inner.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_B2_outer" file="bearing_B2_outer.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hub_boss_B" file="hub_boss_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="preload_wave_B" file="preload_wave_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="preload_collar_B" file="preload_collar_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearing_stop_B" file="bearing_stop_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor_board_B" file="rotor_board_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor_board_screws_B" file="rotor_board_screws_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_A0" file="spoke_A0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_A1" file="spoke_A1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_A2" file="spoke_A2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_A3" file="spoke_A3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pole_disc_A" file="pole_disc_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="drum_sleeve_A" file="drum_sleeve_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="brush_carrier_A" file="brush_carrier_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="drum_sleeve_B" file="drum_sleeve_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="brush_carrier_B" file="brush_carrier_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_B0" file="spoke_B0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_B1" file="spoke_B1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_B2" file="spoke_B2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="spoke_B3" file="spoke_B3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="band_ring_B" file="band_ring_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="lock_nose_A" file="lock_nose_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="lock_pin_A" file="lock_pin_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="lock_solenoid_A" file="lock_solenoid_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="drum_flange_B" file="drum_flange_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="lock_pin_B" file="lock_pin_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="lock_servo_B" file="lock_servo_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="flow_tof_board" file="flow_tof_board.stl" scale="0.001 0.001 0.001" />
+    <mesh name="deck" file="deck.stl" scale="0.001 0.001 0.001" />
+    <mesh name="esc_plate_A" file="esc_plate_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="esc_A" file="esc_A.stl" scale="0.001 0.001 0.001" />
+    <mesh name="esc_plate_B" file="esc_plate_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="esc_B" file="esc_B.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_rod_0" file="x_rod_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_post_0_a" file="x_post_0_a.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_post_0_b" file="x_post_0_b.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_rod_1" file="x_rod_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_post_1_a" file="x_post_1_a.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_post_1_b" file="x_post_1_b.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_carriage_plate" file="x_carriage_plate.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_bush_-1_0" file="x_bush_-1_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_bush_-1_1" file="x_bush_-1_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_bush_1_0" file="x_bush_1_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="x_bush_1_1" file="x_bush_1_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_rod_0" file="y_rod_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_post_0_-1" file="y_post_0_-1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_post_0_1" file="y_post_0_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_rod_1" file="y_rod_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_post_1_-1" file="y_post_1_-1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_post_1_1" file="y_post_1_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="tray" file="tray.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_bush_0_-1" file="y_bush_0_-1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_bush_0_1" file="y_bush_0_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_bush_1_-1" file="y_bush_1_-1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="y_bush_1_1" file="y_bush_1_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pack" file="pack.stl" scale="0.001 0.001 0.001" />
+    <mesh name="servo_X" file="servo_X.stl" scale="0.001 0.001 0.001" />
+    <mesh name="servo_X_riser" file="servo_X_riser.stl" scale="0.001 0.001 0.001" />
+    <mesh name="servo_Y" file="servo_Y.stl" scale="0.001 0.001 0.001" />
+    <mesh name="servo_Y_plate" file="servo_Y_plate.stl" scale="0.001 0.001 0.001" />
+    <mesh name="crank_X" file="crank_X.stl" scale="0.001 0.001 0.001" />
+    <mesh name="crank_Y" file="crank_Y.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bms" file="bms.stl" scale="0.001 0.001 0.001" />
+    <mesh name="flight_controller" file="flight_controller.stl" scale="0.001 0.001 0.001" />
+    <mesh name="radio_compute" file="radio_compute.stl" scale="0.001 0.001 0.001" />
+    <mesh name="power_board" file="power_board.stl" scale="0.001 0.001 0.001" />
+    <mesh name="av_rib_0" file="av_rib_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="av_rib_1" file="av_rib_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="av_rib_2" file="av_rib_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="eye_camera" file="eye_camera.stl" scale="0.001 0.001 0.001" />
+    <mesh name="camera_bracket" file="camera_bracket.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ballast_cup_0" file="ballast_cup_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ballast_fill_0" file="ballast_fill_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ballast_cup_1" file="ballast_cup_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ballast_fill_1" file="ballast_fill_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_bush_L2" file="arm0_bush_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_housing_L2" file="arm0_housing_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_cam_sleeve_L2" file="arm0_cam_sleeve_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_cam_lever_L2" file="arm0_cam_lever_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_doubler_p" file="arm0_doubler_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_Lk_shaft_extension" file="arm0_Lk_shaft_extension.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_Lk_horn" file="arm0_Lk_horn.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm0_Lk_link" file="arm0_Lk_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_bush_L0" file="arm1_bush_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_housing_L0" file="arm1_housing_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_sleeve_L0" file="arm1_cam_sleeve_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_lever_L0" file="arm1_cam_lever_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_bush_L0n" file="arm1_bush_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_housing_L0n" file="arm1_housing_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_sleeve_L0n" file="arm1_cam_sleeve_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_lever_L0n" file="arm1_cam_lever_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_bush_L1" file="arm1_bush_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_housing_L1" file="arm1_housing_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_sleeve_L1" file="arm1_cam_sleeve_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_lever_L1" file="arm1_cam_lever_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_doubler_p" file="arm1_doubler_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_doubler_n" file="arm1_doubler_n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cross_torque_tube" file="arm1_cross_torque_tube.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_Lk_horn" file="arm1_Lk_horn.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_tube_lever_L0" file="arm1_tube_lever_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_link_L0" file="arm1_cam_link_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_tube_lever_L1" file="arm1_tube_lever_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_link_L1" file="arm1_cam_link_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_tube_lever_L0n" file="arm1_tube_lever_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm1_cam_link_L0n" file="arm1_cam_link_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_bush_L2" file="arm2_bush_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_housing_L2" file="arm2_housing_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_cam_sleeve_L2" file="arm2_cam_sleeve_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_cam_lever_L2" file="arm2_cam_lever_L2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_doubler_p" file="arm2_doubler_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_Lk_shaft_extension" file="arm2_Lk_shaft_extension.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_Lk_horn" file="arm2_Lk_horn.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm2_Lk_link" file="arm2_Lk_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_bush_L0" file="arm3_bush_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_housing_L0" file="arm3_housing_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_sleeve_L0" file="arm3_cam_sleeve_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_lever_L0" file="arm3_cam_lever_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_bush_L0n" file="arm3_bush_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_housing_L0n" file="arm3_housing_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_sleeve_L0n" file="arm3_cam_sleeve_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_lever_L0n" file="arm3_cam_lever_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_bush_L1" file="arm3_bush_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_housing_L1" file="arm3_housing_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_sleeve_L1" file="arm3_cam_sleeve_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_lever_L1" file="arm3_cam_lever_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_doubler_p" file="arm3_doubler_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_doubler_n" file="arm3_doubler_n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cross_torque_tube" file="arm3_cross_torque_tube.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_Lk_horn" file="arm3_Lk_horn.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_tube_lever_L0" file="arm3_tube_lever_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_link_L0" file="arm3_cam_link_L0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_tube_lever_L1" file="arm3_tube_lever_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_link_L1" file="arm3_cam_link_L1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_tube_lever_L0n" file="arm3_tube_lever_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm3_cam_link_L0n" file="arm3_cam_link_L0n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="notchA_p" file="../mjcf/contact/notchA_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="notchA_n" file="../mjcf/contact/notchA_n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_0" file="../mjcf/contact/ringA_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_1" file="../mjcf/contact/ringA_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_2" file="../mjcf/contact/ringA_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_3" file="../mjcf/contact/ringA_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_4" file="../mjcf/contact/ringA_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_5" file="../mjcf/contact/ringA_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_6" file="../mjcf/contact/ringA_6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_7" file="../mjcf/contact/ringA_7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_8" file="../mjcf/contact/ringA_8.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_9" file="../mjcf/contact/ringA_9.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_10" file="../mjcf/contact/ringA_10.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_11" file="../mjcf/contact/ringA_11.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_12" file="../mjcf/contact/ringA_12.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_13" file="../mjcf/contact/ringA_13.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_14" file="../mjcf/contact/ringA_14.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_15" file="../mjcf/contact/ringA_15.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_16" file="../mjcf/contact/ringA_16.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_17" file="../mjcf/contact/ringA_17.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_18" file="../mjcf/contact/ringA_18.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_19" file="../mjcf/contact/ringA_19.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_20" file="../mjcf/contact/ringA_20.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_21" file="../mjcf/contact/ringA_21.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_22" file="../mjcf/contact/ringA_22.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_23" file="../mjcf/contact/ringA_23.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_24" file="../mjcf/contact/ringA_24.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringA_25" file="../mjcf/contact/ringA_25.stl" scale="0.001 0.001 0.001" />
+    <mesh name="holeB_p" file="../mjcf/contact/holeB_p.stl" scale="0.001 0.001 0.001" />
+    <mesh name="holeB_n" file="../mjcf/contact/holeB_n.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_0" file="../mjcf/contact/ringB_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_1" file="../mjcf/contact/ringB_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_2" file="../mjcf/contact/ringB_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_3" file="../mjcf/contact/ringB_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_4" file="../mjcf/contact/ringB_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_5" file="../mjcf/contact/ringB_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_6" file="../mjcf/contact/ringB_6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_7" file="../mjcf/contact/ringB_7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_8" file="../mjcf/contact/ringB_8.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_9" file="../mjcf/contact/ringB_9.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_10" file="../mjcf/contact/ringB_10.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_11" file="../mjcf/contact/ringB_11.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_12" file="../mjcf/contact/ringB_12.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_13" file="../mjcf/contact/ringB_13.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_14" file="../mjcf/contact/ringB_14.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_15" file="../mjcf/contact/ringB_15.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_16" file="../mjcf/contact/ringB_16.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_17" file="../mjcf/contact/ringB_17.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_18" file="../mjcf/contact/ringB_18.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_19" file="../mjcf/contact/ringB_19.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_20" file="../mjcf/contact/ringB_20.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_21" file="../mjcf/contact/ringB_21.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_22" file="../mjcf/contact/ringB_22.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_23" file="../mjcf/contact/ringB_23.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_24" file="../mjcf/contact/ringB_24.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ringB_25" file="../mjcf/contact/ringB_25.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg00" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg00.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg01" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg01.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg02" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg02.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg03" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg03.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg04" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg04.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg05" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg05.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg06" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg06.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg07" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg07.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg08" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg08.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_A_seg09" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_A_seg09.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg00" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg00.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg01" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg01.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg02" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg02.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg03" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg03.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg04" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg04.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg05" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg05.stl" scale="0.001 0.001 0.001" />
+    <mesh name="arm_B_seg06" file="/home/user/cephalo-1/cephalo0/rev6/phys6/mjcf/arm_meshes/arm_B_seg06.stl" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="1 1 0.01" pos="0 0 0" contype="8" conaffinity="0" condim="6" friction="0.6 0.005 0.0005" solref="0.002 1" rgba="0.6 0.6 0.6 1" />
+    <body name="F" pos="0 0 0.15">
+      <freejoint name="Ffree" />
+      <inertial pos="-0.00255561324 -0.0013208001 -0.0121849997" mass="1.55628623" fullinertia="0.0116858355 0.0115761442 0.00745340615 0.000338875104 0.000158908889 -8.68334398e-05" />
+      <geom type="mesh" mesh="shell_upper" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 0.25" />
+      <geom type="mesh" mesh="eye_lens" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 0.25" />
+      <geom type="mesh" mesh="seam_upper_lower_rim" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="mast" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="motor_A_stator" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="stator_sleeve_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="encoder_board_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_A1_inner" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_A2_inner" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="preload_wave_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="preload_collar_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_stop_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="motor_B_stator" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="stator_sleeve_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="encoder_board_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_B1_inner" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_B2_inner" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="preload_wave_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="preload_collar_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="bearing_stop_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="brush_carrier_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="brush_carrier_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="lock_nose_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="lock_solenoid_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="lock_servo_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="flow_tof_board" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="deck" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="esc_plate_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="esc_A" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="esc_plate_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="esc_B" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_rod_0" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_post_0_a" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_post_0_b" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_rod_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_post_1_a" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="x_post_1_b" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="servo_X" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="servo_X_riser" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="servo_Y" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="servo_Y_plate" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="flight_controller" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="radio_compute" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="power_board" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="av_rib_0" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="av_rib_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="av_rib_2" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="eye_camera" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="camera_bracket" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="ballast_cup_0" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="ballast_fill_0" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="ballast_cup_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <geom type="mesh" mesh="ballast_fill_1" contype="0" conaffinity="0" group="1" rgba="0.55 0.58 0.62 1" />
+      <body name="rotorA">
+        <inertial pos="1.17016021e-10 -7.38921746e-06 -0.0984960792" mass="0.569215324" fullinertia="0.00118062604 0.00135505469 0.00207333144 -0.000131267589 1.7947077e-12 -1.9559758e-07" />
+        <joint name="hingeA" type="hinge" axis="0 0 1" pos="0 0 0" damping="0.0002" frictionloss="0.004" />
+        <geom type="mesh" mesh="shell_cap" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 0.25" />
+        <geom type="mesh" mesh="seam_cap_rim" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="hub_plate_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="motor_A_bell" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="encoder_magnet_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="bearing_A1_outer" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="bearing_A2_outer" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="hub_boss_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="rotor_board_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="rotor_board_screws_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="spoke_A0" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="spoke_A1" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="spoke_A2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="spoke_A3" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="pole_disc_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="drum_sleeve_A" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_bush_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_housing_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_cam_sleeve_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_cam_lever_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_doubler_p" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_Lk_shaft_extension" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_Lk_horn" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm0_Lk_link" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_bush_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_housing_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_cam_sleeve_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_cam_lever_L2" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_doubler_p" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_Lk_shaft_extension" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_Lk_horn" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom type="mesh" mesh="arm2_Lk_link" contype="0" conaffinity="0" group="1" rgba="0.85 0.45 0.2 1" />
+        <geom name="notchA_p" type="mesh" mesh="notchA_p" group="2" contype="2" conaffinity="1" />
+        <geom name="notchA_n" type="mesh" mesh="notchA_n" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_0" type="mesh" mesh="ringA_0" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_1" type="mesh" mesh="ringA_1" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_2" type="mesh" mesh="ringA_2" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_3" type="mesh" mesh="ringA_3" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_4" type="mesh" mesh="ringA_4" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_5" type="mesh" mesh="ringA_5" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_6" type="mesh" mesh="ringA_6" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_7" type="mesh" mesh="ringA_7" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_8" type="mesh" mesh="ringA_8" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_9" type="mesh" mesh="ringA_9" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_10" type="mesh" mesh="ringA_10" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_11" type="mesh" mesh="ringA_11" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_12" type="mesh" mesh="ringA_12" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_13" type="mesh" mesh="ringA_13" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_14" type="mesh" mesh="ringA_14" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_15" type="mesh" mesh="ringA_15" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_16" type="mesh" mesh="ringA_16" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_17" type="mesh" mesh="ringA_17" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_18" type="mesh" mesh="ringA_18" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_19" type="mesh" mesh="ringA_19" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_20" type="mesh" mesh="ringA_20" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_21" type="mesh" mesh="ringA_21" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_22" type="mesh" mesh="ringA_22" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_23" type="mesh" mesh="ringA_23" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_24" type="mesh" mesh="ringA_24" group="2" contype="2" conaffinity="1" />
+        <geom name="ringA_25" type="mesh" mesh="ringA_25" group="2" contype="2" conaffinity="1" />
+        <geom name="ball_cap" type="sphere" size="0.15" contype="0" conaffinity="8" condim="6" friction="0.8 0.005 0.0005" solref="0.002 1" rgba="0.5 0.7 0.9 0.08" group="3" />
+        <body name="a0_mount" pos="0 0 0" euler="0 0 0">
+          <inertial pos="0.0904065784 -3.88135477e-05 -0.0972320485" mass="0.05912936" fullinertia="3.93830981e-05 2.9125478e-05 4.06235096e-05 -4.19910157e-06 -4.86635903e-06 1.48324306e-06" />
+          <geom type="mesh" mesh="arm_A_seg00" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
+          <geom type="mesh" mesh="arm_A_seg01" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
+          <body name="a0_servo_S_L" pos="0.06709093 0.02 -0.06681503" quat="0.8991334 0 -0.4376747 0">
+            <inertial pos="0 0 0" mass="0.0745" diaginertia="1.13928504e-05 1.64715154e-05 2.02890817e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a0_servo_W" pos="0.07039187 -0.018 -0.07190567" quat="0.9455186 0 -0.3255682 0">
+            <inertial pos="0 0 0" mass="0.055" diaginertia="8.41082917e-06 1.21601792e-05 1.49785167e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a0_servo_Lk" pos="0.08656302 0.03 -0.072635" quat="0.9063078 0 -0.4226183 0">
+            <inertial pos="0 0 0" mass="0.014" diaginertia="9.17583333e-07 7.98758333e-07 1.37471833e-06" />
+            <geom type="box" size="0.01160 0.01265 0.00605" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <site name="a0_guide" pos="0.08613639 0 -0.09236997" size="0.0015" rgba="1 0 0 1" />
+          <body name="a0_winch" pos="0.0336134 0 -0.06336419">
+            <joint name="a0_winch" type="slide" axis="-0.8753832 0 0.4834296" range="-0.05400 0.01200" limited="true" damping="0" armature="119.0250" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
+            <site name="a0_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
+          </body>
+          <body name="a0_bolt_L2" pos="0.1088128 -1.064909e-18 -0.07905712">
+            <joint name="a0_bolt_L2" type="slide" axis="0.17047779 0.9570163 0.23464255" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.042 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a0_boltg_L2" type="capsule" fromto="0.0061372 0.03445259 0.008447132 0.008182934 0.04593678 0.01126284" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a0_crank" pos="0.07408658 0.0009939113 -0.05788083">
+            <joint name="a0_crank" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" ref="2.63247212" range="-0.487489659 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+            <geom type="capsule" fromto="0 0 0 -0.01055522 0.0004183625 0.005962476" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a0_coupler" pos="-0.01055522 0.0004183625 0.005962476">
+              <joint name="a0_coupler" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" damping="0.0005" />
+              <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+              <geom type="capsule" fromto="0 0 0 0.04411369 -0.001748473 -0.02491912" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a0_cslot" pos="0.04411369 -0.001748473 -0.02491912">
+                <joint name="a0_cslot" type="slide" axis="0.8701691 -0.03448969 -0.4915447" range="-0.000010000 0.000010000" limited="true" solreflimit="0.0004 1" solimplimit="0.9999 0.9999 0.0002" damping="0.02" armature="3.0" frictionloss="0.3" />
+                <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
+                <site name="a0_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
+              </body>
+            </body>
+          </body>
+          <site name="a0_su_2" pos="0.1048783 0 -0.07681659" size="0.0012" rgba="1 0.4 0 1" />
+          <geom name="a0_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" zaxis="-0.17047779 -0.9570163 -0.23464255" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <body name="a0_seg2" pos="0.117712 0 -0.08552275">
+            <joint name="a0_j2" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" range="-2.34947497 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="0.00186981254 -0.00490116951 0.013946494" mass="0.0298126437" fullinertia="1.76680136e-05 6.47407287e-06 1.62033601e-05 -1.55648973e-06 -2.22506804e-06 -8.7878562e-07" />
+            <geom type="mesh" mesh="arm_A_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_2" />
+            <site name="a0_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+            <site name="a0_sd_2" pos="-0.01224587 0 0.00951518" size="0.0012" rgba="1 0.4 0 1" />
+            <site name="a0_su_3" pos="0.005413296 0 0.03015653" size="0.0012" rgba="1 0.4 0 1" />
+            <geom name="a0_drum_3" type="cylinder" size="0.010479 0.0015" pos="0.01520889 0 0.02634257" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <site name="a0_lp" pos="-0.01006692 -0.0003361993 0.008685275" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a0_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.004277883 0.03662523 0.01141457" quat="-0.11714663 0.071517851 0.9822346 0.12797284" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a0_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.004471452 0.03749574 0.008004727" quat="0.041725962 0.091096069 0.98831528 0.11486234" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a0_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.0005401468 0.0385907 0.0006825311" quat="0.41515515 0.12798995 0.89786099 0.071487222" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <body name="a0_seg3" pos="0.01520889 0 0.02634257">
+              <joint name="a0_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="0.000347632848 -4.70500622e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.65522332e-15 -8.69697262e-07 4.19691523e-14" />
+              <geom type="mesh" mesh="arm_A_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_3" />
+              <site name="a0_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+              <site name="a0_sd_3" pos="-0.009388859 0 0.004727507" size="0.0012" rgba="1 0.4 0 1" />
+              <site name="a0_su_4" pos="-0.0009748938 0 0.03062303" size="0.0012" rgba="1 0.4 0 1" />
+              <geom name="a0_drum_4" type="cylinder" size="0.010479 0.0015" pos="0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+              <body name="a0_seg4" pos="0.009399612 0 0.02892903">
+                <joint name="a0_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                <inertial pos="-0.00268879578 -1.14598183e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184571e-14 -4.20719141e-07 4.23392346e-14" />
+                <geom type="mesh" mesh="arm_A_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_4" />
+                <site name="a0_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                <site name="a0_sd_4" pos="-0.01016659 0 0.002672147" size="0.0012" rgba="1 0.4 0 1" />
+                <site name="a0_su_5" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
+                <geom name="a0_drum_5" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                <body name="a0_seg5" pos="0.003179524 0 0.03025115">
+                  <joint name="a0_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                  <inertial pos="-0.00561373334 -3.94437783e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912566e-06 1.09741782e-05 1.09790301e-14 1.271573e-07 -9.96786764e-15" />
+                  <geom type="mesh" mesh="arm_A_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_5" />
+                  <site name="a0_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                  <site name="a0_sd_5" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
+                  <site name="a0_su_6" pos="-0.01334612 0 0.027579" size="0.0012" rgba="1 0.4 0 1" />
+                  <geom name="a0_drum_6" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                  <body name="a0_seg6" pos="-0.003179524 0 0.03025115">
+                    <joint name="a0_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                    <inertial pos="-0.00834643356 -2.72656844e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.64026606e-14 6.56905717e-07 4.84784837e-14" />
+                    <geom type="mesh" mesh="arm_A_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_6" />
+                    <site name="a0_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                    <site name="a0_sd_6" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
+                    <site name="a0_tip_anchor" pos="-0.01214176 0 0.006620256" size="0.0015" rgba="1 0 0 1" />
+                    <body name="a0_seg7" pos="-0.009399612 0 0.02892903">
+                      <joint name="a0_j7" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40973129e-14 1.05653085e-06 1.95162974e-14" />
+                      <geom type="mesh" mesh="arm_A_seg07" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_7" />
+                      <site name="a0_pin7" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      <body name="a0_seg8" pos="-0.01520889 0 0.02634257">
+                        <joint name="a0_j8" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                        <inertial pos="-0.0128935455 7.2142536e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.56605391e-06 -1.01697143e-14 1.25377155e-06 2.47703639e-15" />
+                        <geom type="mesh" mesh="arm_A_seg08" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_8" />
+                        <site name="a0_pin8" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                        <body name="a0_seg9" pos="-0.02035347 0 0.02260482">
+                          <joint name="a0_j9" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                          <inertial pos="-0.0118827908 -3.04224155e-10 0.00581959894" mass="0.019246539" fullinertia="7.25786008e-06 1.80101721e-06 7.75985173e-06 -4.84428199e-14 6.56981058e-07 3.92295731e-14" />
+                          <geom type="mesh" mesh="arm_A_seg09" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a0_foot_0_9" />
+                          <site name="a0_pin9" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="a2_mount" pos="0 0 0" euler="0 0 3.14159265">
+          <inertial pos="0.0904065784 -3.88135477e-05 -0.0972320485" mass="0.05912936" fullinertia="3.93830981e-05 2.9125478e-05 4.06235096e-05 -4.19910157e-06 -4.86635903e-06 1.48324306e-06" />
+          <geom type="mesh" mesh="arm_A_seg00" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
+          <geom type="mesh" mesh="arm_A_seg01" contype="0" conaffinity="0" rgba="0.82 0.78 0.55 1" density="0" />
+          <body name="a2_servo_S_L" pos="0.06709093 0.02 -0.06681503" quat="0.8991334 0 -0.4376747 0">
+            <inertial pos="0 0 0" mass="0.0745" diaginertia="1.13928504e-05 1.64715154e-05 2.02890817e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a2_servo_W" pos="0.07039187 -0.018 -0.07190567" quat="0.9455186 0 -0.3255682 0">
+            <inertial pos="0 0 0" mass="0.055" diaginertia="8.41082917e-06 1.21601792e-05 1.49785167e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a2_servo_Lk" pos="0.08656302 0.03 -0.072635" quat="0.9063078 0 -0.4226183 0">
+            <inertial pos="0 0 0" mass="0.014" diaginertia="9.17583333e-07 7.98758333e-07 1.37471833e-06" />
+            <geom type="box" size="0.01160 0.01265 0.00605" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <site name="a2_guide" pos="0.08613639 0 -0.09236997" size="0.0015" rgba="1 0 0 1" />
+          <body name="a2_winch" pos="0.0336134 0 -0.06336419">
+            <joint name="a2_winch" type="slide" axis="-0.8753832 0 0.4834296" range="-0.05400 0.01200" limited="true" damping="0" armature="119.0250" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
+            <site name="a2_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
+          </body>
+          <body name="a2_bolt_L2" pos="0.1088128 -1.064909e-18 -0.07905712">
+            <joint name="a2_bolt_L2" type="slide" axis="0.17047779 0.9570163 0.23464255" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.042 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a2_boltg_L2" type="capsule" fromto="0.0061372 0.03445259 0.008447132 0.008182934 0.04593678 0.01126284" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a2_crank" pos="0.07408658 0.0009939113 -0.05788083">
+            <joint name="a2_crank" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" ref="2.63247212" range="-0.487489659 2.68483126" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+            <geom type="capsule" fromto="0 0 0 -0.01055522 0.0004183625 0.005962476" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a2_coupler" pos="-0.01055522 0.0004183625 0.005962476">
+              <joint name="a2_coupler" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" damping="0.0005" />
+              <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+              <geom type="capsule" fromto="0 0 0 0.04411369 -0.001748473 -0.02491912" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a2_cslot" pos="0.04411369 -0.001748473 -0.02491912">
+                <joint name="a2_cslot" type="slide" axis="0.8701691 -0.03448969 -0.4915447" range="-0.000010000 0.000010000" limited="true" solreflimit="0.0004 1" solimplimit="0.9999 0.9999 0.0002" damping="0.02" armature="3.0" frictionloss="0.3" />
+                <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
+                <site name="a2_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
+              </body>
+            </body>
+          </body>
+          <site name="a2_su_2" pos="0.1048783 0 -0.07681659" size="0.0012" rgba="1 0.4 0 1" />
+          <geom name="a2_drum_2" type="cylinder" size="0.015469 0.0015" pos="0.117712 0 -0.08552275" zaxis="-0.17047779 -0.9570163 -0.23464255" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <body name="a2_seg2" pos="0.117712 0 -0.08552275">
+            <joint name="a2_j2" type="hinge" axis="-0.17047779 -0.9570163 -0.23464255" range="-2.34947497 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="0.00186981254 -0.00490116951 0.013946494" mass="0.0298126437" fullinertia="1.76680136e-05 6.47407287e-06 1.62033601e-05 -1.55648973e-06 -2.22506804e-06 -8.7878562e-07" />
+            <geom type="mesh" mesh="arm_A_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_2" />
+            <site name="a2_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+            <site name="a2_sd_2" pos="-0.01224587 0 0.00951518" size="0.0012" rgba="1 0.4 0 1" />
+            <site name="a2_su_3" pos="0.005413296 0 0.03015653" size="0.0012" rgba="1 0.4 0 1" />
+            <geom name="a2_drum_3" type="cylinder" size="0.010479 0.0015" pos="0.01520889 0 0.02634257" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <site name="a2_lp" pos="-0.01006692 -0.0003361993 0.008685275" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a2_jaw_L2_0" type="box" size="0.003000 0.003000 0.002000" pos="-0.004277883 0.03662523 0.01141457" quat="-0.11714663 0.071517851 0.9822346 0.12797284" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a2_jaw_L2_1" type="box" size="0.003000 0.003000 0.002000" pos="-0.004471452 0.03749574 0.008004727" quat="0.041725962 0.091096069 0.98831528 0.11486234" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a2_jaw_L2_2" type="box" size="0.003000 0.003000 0.002000" pos="-0.0005401468 0.0385907 0.0006825311" quat="0.41515515 0.12798995 0.89786099 0.071487222" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <body name="a2_seg3" pos="0.01520889 0 0.02634257">
+              <joint name="a2_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="0.000347632848 -4.70500622e-11 0.0170949867" mass="0.0272497268" fullinertia="1.47851889e-05 4.14050525e-06 1.30084383e-05 9.65522332e-15 -8.69697262e-07 4.19691523e-14" />
+              <geom type="mesh" mesh="arm_A_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_3" />
+              <site name="a2_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+              <site name="a2_sd_3" pos="-0.009388859 0 0.004727507" size="0.0012" rgba="1 0.4 0 1" />
+              <site name="a2_su_4" pos="-0.0009748938 0 0.03062303" size="0.0012" rgba="1 0.4 0 1" />
+              <geom name="a2_drum_4" type="cylinder" size="0.010479 0.0015" pos="0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+              <body name="a2_seg4" pos="0.009399612 0 0.02892903">
+                <joint name="a2_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                <inertial pos="-0.00268879578 -1.14598183e-11 0.0167960103" mass="0.0259283923" fullinertia="1.42794456e-05 3.91306386e-06 1.18796113e-05 1.05184571e-14 -4.20719141e-07 4.23392346e-14" />
+                <geom type="mesh" mesh="arm_A_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_4" />
+                <site name="a2_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                <site name="a2_sd_4" pos="-0.01016659 0 0.002672147" size="0.0012" rgba="1 0.4 0 1" />
+                <site name="a2_su_5" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
+                <geom name="a2_drum_5" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                <body name="a2_seg5" pos="0.003179524 0 0.03025115">
+                  <joint name="a2_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                  <inertial pos="-0.00561373334 -3.94437783e-11 0.0159865979" mass="0.0245900323" fullinertia="1.35421782e-05 3.69912566e-06 1.09741782e-05 1.09790301e-14 1.271573e-07 -9.96786764e-15" />
+                  <geom type="mesh" mesh="arm_A_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_5" />
+                  <site name="a2_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                  <site name="a2_sd_5" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
+                  <site name="a2_su_6" pos="-0.01334612 0 0.027579" size="0.0012" rgba="1 0.4 0 1" />
+                  <geom name="a2_drum_6" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                  <body name="a2_seg6" pos="-0.003179524 0 0.03025115">
+                    <joint name="a2_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                    <inertial pos="-0.00834643356 -2.72656844e-10 0.0145458494" mass="0.0230275343" fullinertia="1.25042936e-05 3.44990513e-06 1.03137368e-05 1.64026606e-14 6.56905717e-07 4.84784837e-14" />
+                    <geom type="mesh" mesh="arm_A_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_6" />
+                    <site name="a2_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                    <site name="a2_sd_6" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
+                    <site name="a2_tip_anchor" pos="-0.01214176 0 0.006620256" size="0.0015" rgba="1 0 0 1" />
+                    <body name="a2_seg7" pos="-0.009399612 0 0.02892903">
+                      <joint name="a2_j7" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                      <inertial pos="-0.0107831597 -1.55198419e-11 0.0128107095" mass="0.0216640381" fullinertia="1.13067836e-05 3.2637903e-06 9.86764433e-06 -1.40973129e-14 1.05653085e-06 1.95162974e-14" />
+                      <geom type="mesh" mesh="arm_A_seg07" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_7" />
+                      <site name="a2_pin7" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      <body name="a2_seg8" pos="-0.01520889 0 0.02634257">
+                        <joint name="a2_j8" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                        <inertial pos="-0.0128935455 7.2142536e-11 0.0106878154" mass="0.023089058" fullinertia="9.98569681e-06 3.09957282e-06 9.56605391e-06 -1.01697143e-14 1.25377155e-06 2.47703639e-15" />
+                        <geom type="mesh" mesh="arm_A_seg08" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_8" />
+                        <site name="a2_pin8" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                        <body name="a2_seg9" pos="-0.02035347 0 0.02260482">
+                          <joint name="a2_j9" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                          <inertial pos="-0.0118827908 -3.04224155e-10 0.00581959894" mass="0.019246539" fullinertia="7.25786008e-06 1.80101721e-06 7.75985173e-06 -4.84428199e-14 6.56981058e-07 3.92295731e-14" />
+                          <geom type="mesh" mesh="arm_A_seg09" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a2_foot_2_9" />
+                          <site name="a2_pin9" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="rotorB">
+        <inertial pos="-1.34817925e-11 -1.76416009e-05 -0.032540774" mass="0.671182138" fullinertia="0.0031667508 0.00166343182 0.00450013772 7.79295183e-05 1.40125828e-13 4.3389333e-07" />
+        <joint name="hingeB" type="hinge" axis="0 0 1" pos="0 0 0" damping="0.0002" frictionloss="0.004" />
+        <geom type="mesh" mesh="shell_band" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 0.25" />
+        <geom type="mesh" mesh="seam_band_lower_rim" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="seam_band_upper_rim" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="hub_plate_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="motor_B_bell" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="encoder_magnet_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="bearing_B1_outer" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="bearing_B2_outer" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="hub_boss_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="rotor_board_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="rotor_board_screws_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="drum_sleeve_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="spoke_B0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="spoke_B1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="spoke_B2" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="spoke_B3" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="band_ring_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="drum_flange_B" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_bush_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_housing_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_sleeve_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_lever_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_bush_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_housing_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_sleeve_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_lever_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_bush_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_housing_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_sleeve_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_lever_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_doubler_p" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_doubler_n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cross_torque_tube" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_Lk_horn" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_tube_lever_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_link_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_tube_lever_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_link_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_tube_lever_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm1_cam_link_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_bush_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_housing_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_sleeve_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_lever_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_bush_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_housing_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_sleeve_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_lever_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_bush_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_housing_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_sleeve_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_lever_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_doubler_p" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_doubler_n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cross_torque_tube" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_Lk_horn" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_tube_lever_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_link_L0" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_tube_lever_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_link_L1" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_tube_lever_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom type="mesh" mesh="arm3_cam_link_L0n" contype="0" conaffinity="0" group="1" rgba="0.25 0.5 0.8 1" />
+        <geom name="holeB_p" type="mesh" mesh="holeB_p" group="2" contype="2" conaffinity="1" />
+        <geom name="holeB_n" type="mesh" mesh="holeB_n" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_0" type="mesh" mesh="ringB_0" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_1" type="mesh" mesh="ringB_1" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_2" type="mesh" mesh="ringB_2" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_3" type="mesh" mesh="ringB_3" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_4" type="mesh" mesh="ringB_4" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_5" type="mesh" mesh="ringB_5" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_6" type="mesh" mesh="ringB_6" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_7" type="mesh" mesh="ringB_7" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_8" type="mesh" mesh="ringB_8" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_9" type="mesh" mesh="ringB_9" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_10" type="mesh" mesh="ringB_10" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_11" type="mesh" mesh="ringB_11" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_12" type="mesh" mesh="ringB_12" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_13" type="mesh" mesh="ringB_13" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_14" type="mesh" mesh="ringB_14" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_15" type="mesh" mesh="ringB_15" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_16" type="mesh" mesh="ringB_16" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_17" type="mesh" mesh="ringB_17" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_18" type="mesh" mesh="ringB_18" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_19" type="mesh" mesh="ringB_19" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_20" type="mesh" mesh="ringB_20" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_21" type="mesh" mesh="ringB_21" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_22" type="mesh" mesh="ringB_22" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_23" type="mesh" mesh="ringB_23" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_24" type="mesh" mesh="ringB_24" group="2" contype="2" conaffinity="1" />
+        <geom name="ringB_25" type="mesh" mesh="ringB_25" group="2" contype="2" conaffinity="1" />
+        <geom name="ball_band" type="sphere" size="0.15" contype="0" conaffinity="8" condim="6" friction="0.8 0.005 0.0005" solref="0.002 1" rgba="0.5 0.7 0.9 0.08" group="3" />
+        <body name="a1_mount" pos="0 0 0" euler="0 0 1.57079633">
+          <inertial pos="0.0786302741 -0.018 -0.0627910822" mass="0.0064" fullinertia="2.304e-08 2.304e-08 2.304e-08 0 0 0" />
+          <body name="a1_servo_S_L" pos="0.09627822 0.02 -0.03663871" quat="0.7911842 0 -0.6115779 0">
+            <inertial pos="0 0 0" mass="0.0745" diaginertia="1.13928504e-05 1.64715154e-05 2.02890817e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a1_servo_W" pos="0.07863027 -0.018 -0.06279108" quat="0.9238795 0 -0.3826834 0">
+            <inertial pos="0 0 0" mass="0.055" diaginertia="8.41082917e-06 1.21601792e-05 1.49785167e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a1_servo_Lk" pos="0.1017274 -0.02 -0.02162282" quat="0.777146 0 -0.6293204 0">
+            <inertial pos="0 0 0" mass="0.014" diaginertia="9.17583333e-07 7.98758333e-07 1.37471833e-06" />
+            <geom type="box" size="0.01160 0.01265 0.00605" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <site name="a1_guide" pos="0.1220801 0 -0.0556435" size="0.0015" rgba="1 0 0 1" />
+          <body name="a1_winch" pos="0.06450563 0 -0.07253068">
+            <joint name="a1_winch" type="slide" axis="-0.959575 0 -0.281453" range="-0.05400 0.01200" limited="true" damping="0" armature="119.0250" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
+            <site name="a1_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
+          </body>
+          <body name="a1_bolt_L0" pos="0.1245787 0 -0.04108137">
+            <joint name="a1_bolt_L0" type="slide" axis="0 1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a1_boltg_L0" type="capsule" fromto="0 0.0345 0 0 0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a1_bolt_L0n" pos="0.1245787 0 -0.04108137">
+            <joint name="a1_bolt_L0n" type="slide" axis="0 -1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a1_boltg_L0n" type="capsule" fromto="0 -0.0345 0 0 -0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a1_bolt_L1" pos="0.1356789 -8.667038e-19 -0.02883943">
+            <joint name="a1_bolt_L1" type="slide" axis="0.051477044 -0.96886467 0.24218045" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.032 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a1_boltg_L1" type="capsule" fromto="0.001364142 -0.02567491 0.006417782 0.001930389 -0.03633243 0.009081767" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a1_crank" pos="0.0991 0 -0.0258">
+            <joint name="a1_crank" type="hinge" axis="0 -1 0" ref="2.43937681" range="-0.764372182 2.49173676" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+            <geom type="capsule" fromto="0 0 0 -0.007464885 0 0.006315914" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a1_coupler" pos="-0.007464885 0 0.006315914">
+              <joint name="a1_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
+              <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+              <geom type="capsule" fromto="0 0 0 0.03951885 0 -0.03343624" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a1_cslot" pos="0.03951885 0 -0.03343624">
+                <joint name="a1_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000010000 0.000010000" limited="true" solreflimit="0.0004 1" solimplimit="0.9999 0.9999 0.0002" damping="0.02" armature="3.0" frictionloss="0.3" />
+                <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
+                <site name="a1_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
+              </body>
+            </body>
+          </body>
+          <site name="a1_su_0" pos="0.1332656 0 -0.059881" size="0.0012" rgba="1 0.4 0 1" />
+          <geom name="a1_drum_0" type="cylinder" size="0.003892 0.0015" pos="0.1370318 0 -0.0610105" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <body name="a1_seg0" pos="0.1370318 0 -0.0610105">
+            <joint name="a1_j0" type="hinge" axis="0 -1 0" range="-2.72445896 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="-0.00524700144 -0.00309886983 0.0201368752" mass="0.0340731549" fullinertia="2.03294732e-05 5.401879e-06 1.86789215e-05 2.09350778e-07 -8.30003911e-07 1.51240747e-06" />
+            <geom type="mesh" mesh="arm_B_seg00" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_0" />
+            <site name="a1_pin0" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+            <site name="a1_sd_0" pos="-0.003359459 0 0.002043046" size="0.0012" rgba="1 0.4 0 1" />
+            <site name="a1_su_1" pos="-0.005477107 0 0.03253651" size="0.0012" rgba="1 0.4 0 1" />
+            <geom name="a1_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" zaxis="0.051477044 -0.96886467 0.24218045" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <site name="a1_lp" pos="-0.005877853 0 0.00809017" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a1_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01623662 0.036 0.01698889" quat="-0.39311585 0 0.91948895 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a1_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01623662 -0.036 0.01698889" quat="-0.39311585 0 0.91948895 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <body name="a1_seg1" pos="0.005288657 0 0.03075935">
+              <joint name="a1_j1" type="hinge" axis="0.051477044 -0.96886467 0.24218045" range="-1.52809336 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="-0.00405797991 0.00395769986 0.0162253504" mass="0.028503404" fullinertia="1.59023643e-05 5.0338285e-06 1.31720173e-05 5.31337467e-07 -5.81620828e-07 1.54040944e-06" />
+              <geom type="mesh" mesh="arm_B_seg01" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_1" />
+              <site name="a1_pin1" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+              <site name="a1_sd_1" pos="-0.01055785 0 0.002755311" size="0.0012" rgba="1 0.4 0 1" />
+              <site name="a1_su_2" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
+              <geom name="a1_drum_2" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+              <geom name="a1_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.004726962 -0.02802622 0.004086702" quat="0.20869598 -0.051031563 0.96998883 -0.11385713" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a1_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.003793761 -0.02834093 0.002629312" quat="0.33257552 -0.065348999 0.93478653 -0.10628817" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a1_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.003987504 -0.02842934 0.0006216455" quat="0.82128753 -0.1155779 0.55670381 -0.047004411" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <body name="a1_seg2" pos="0.003179524 0 0.03025115">
+                <joint name="a1_j2" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                <inertial pos="-0.00659518739 2.7740348e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.34181302e-15 6.66755336e-08 -3.29553521e-14" />
+                <geom type="mesh" mesh="arm_B_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_2" />
+                <site name="a1_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                <site name="a1_sd_2" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
+                <site name="a1_su_3" pos="-0.01334612 0 0.027579" size="0.0012" rgba="1 0.4 0 1" />
+                <geom name="a1_drum_3" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                <body name="a1_seg3" pos="-0.003179524 0 0.03025115">
+                  <joint name="a1_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                  <inertial pos="-0.00903796625 -1.78474212e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.80469103e-14 6.14683858e-07 1.01721351e-14" />
+                  <geom type="mesh" mesh="arm_B_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_3" />
+                  <site name="a1_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                  <site name="a1_sd_3" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
+                  <site name="a1_su_4" pos="-0.01878847 0 0.02420152" size="0.0012" rgba="1 0.4 0 1" />
+                  <geom name="a1_drum_4" type="cylinder" size="0.010479 0.0015" pos="-0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                  <body name="a1_seg4" pos="-0.009399612 0 0.02892903">
+                    <joint name="a1_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61715385e-15 1.03917671e-06 3.95447154e-15" />
+                    <geom type="mesh" mesh="arm_B_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_4" />
+                    <site name="a1_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                    <site name="a1_sd_4" pos="-0.009795596 0 -0.003813962" size="0.0012" rgba="1 0.4 0 1" />
+                    <site name="a1_tip_anchor" pos="-0.01325286 0 0.003951174" size="0.0015" rgba="1 0 0 1" />
+                    <body name="a1_seg5" pos="-0.01520889 0 0.02634257">
+                      <joint name="a1_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                      <inertial pos="-0.0130549882 1.28827743e-10 0.0103806488" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.67038561e-14 1.25729354e-06 1.95901958e-15" />
+                      <geom type="mesh" mesh="arm_B_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_5" />
+                      <site name="a1_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      <body name="a1_seg6" pos="-0.02035347 0 0.02260482">
+                        <joint name="a1_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                        <inertial pos="-0.0119177712 -2.03497962e-10 0.005690415" mass="0.0158358474" fullinertia="7.42268981e-06 1.81595788e-06 7.91418507e-06 -7.00472493e-14 6.59880076e-07 4.85973439e-14" />
+                        <geom type="mesh" mesh="arm_B_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a1_foot_1_6" />
+                        <site name="a1_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="a3_mount" pos="0 0 0" euler="0 0 4.71238898">
+          <inertial pos="0.0786302741 -0.018 -0.0627910822" mass="0.0064" fullinertia="2.304e-08 2.304e-08 2.304e-08 0 0 0" />
+          <body name="a3_servo_S_L" pos="0.09627822 0.02 -0.03663871" quat="0.7911842 0 -0.6115779 0">
+            <inertial pos="0 0 0" mass="0.0745" diaginertia="1.13928504e-05 1.64715154e-05 2.02890817e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a3_servo_W" pos="0.07863027 -0.018 -0.06279108" quat="0.9238795 0 -0.3826834 0">
+            <inertial pos="0 0 0" mass="0.055" diaginertia="8.41082917e-06 1.21601792e-05 1.49785167e-05" />
+            <geom type="box" size="0.02260 0.01750 0.01235" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <body name="a3_servo_Lk" pos="0.1017274 -0.02 -0.02162282" quat="0.777146 0 -0.6293204 0">
+            <inertial pos="0 0 0" mass="0.014" diaginertia="9.17583333e-07 7.98758333e-07 1.37471833e-06" />
+            <geom type="box" size="0.01160 0.01265 0.00605" rgba="0.2 0.2 0.25 0.5" contype="0" conaffinity="0" density="0" />
+          </body>
+          <site name="a3_guide" pos="0.1220801 0 -0.0556435" size="0.0015" rgba="1 0 0 1" />
+          <body name="a3_winch" pos="0.06450563 0 -0.07253068">
+            <joint name="a3_winch" type="slide" axis="-0.959575 0 -0.281453" range="-0.05400 0.01200" limited="true" damping="0" armature="119.0250" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="1e-5" diaginertia="1e-12 1e-12 1e-12" />
+            <site name="a3_anchor" pos="0 0 0" size="0.0015" rgba="1 0 0 1" />
+          </body>
+          <body name="a3_bolt_L0" pos="0.1245787 0 -0.04108137">
+            <joint name="a3_bolt_L0" type="slide" axis="0 1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a3_boltg_L0" type="capsule" fromto="0 0.0345 0 0 0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a3_bolt_L0n" pos="0.1245787 0 -0.04108137">
+            <joint name="a3_bolt_L0n" type="slide" axis="0 -1 0" range="0 0.00900" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.039 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a3_boltg_L0n" type="capsule" fromto="0 -0.0345 0 0 -0.0435 0" size="0.002500" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a3_bolt_L1" pos="0.1356789 -8.667038e-19 -0.02883943">
+            <joint name="a3_bolt_L1" type="slide" axis="0.051477044 -0.96886467 0.24218045" range="0 0.00800" limited="true" damping="2" solreflimit="0.002 1" />
+            <inertial pos="0 -0.032 0" mass="0.003" diaginertia="1e-9 1e-9 1e-9" />
+            <geom name="a3_boltg_L1" type="capsule" fromto="0.001364142 -0.02567491 0.006417782 0.001930389 -0.03633243 0.009081767" size="0.002000" contype="2" conaffinity="4" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.8 0.8 0.9 1" density="0" />
+          </body>
+          <body name="a3_crank" pos="0.0991 0 -0.0258">
+            <joint name="a3_crank" type="hinge" axis="0 -1 0" ref="2.43937681" range="-0.764372182 2.49173676" limited="true" damping="0.0" armature="0.01190" solreflimit="0.002 1" />
+            <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+            <geom type="capsule" fromto="0 0 0 -0.007464885 0 0.006315914" size="0.0025" rgba="0.2 0.5 0.9 1" contype="0" conaffinity="0" density="0" />
+            <body name="a3_coupler" pos="-0.007464885 0 0.006315914">
+              <joint name="a3_coupler" type="hinge" axis="0 -1 0" damping="0.0005" />
+              <inertial pos="0 0 0" mass="0.0045" diaginertia="1e-6 1e-6 1e-6" />
+              <geom type="capsule" fromto="0 0 0 0.03951885 0 -0.03343624" size="0.0025" rgba="0.2 0.7 0.5 1" contype="0" conaffinity="0" density="0" />
+              <body name="a3_cslot" pos="0.03951885 0 -0.03343624">
+                <joint name="a3_cslot" type="slide" axis="0.7634128 0 -0.6459109" range="-0.000010000 0.000010000" limited="true" solreflimit="0.0004 1" solimplimit="0.9999 0.9999 0.0002" damping="0.02" armature="3.0" frictionloss="0.3" />
+                <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9" />
+                <site name="a3_cp" pos="0 0 0" size="0.0015" rgba="0 1 0 1" />
+              </body>
+            </body>
+          </body>
+          <site name="a3_su_0" pos="0.1332656 0 -0.059881" size="0.0012" rgba="1 0.4 0 1" />
+          <geom name="a3_drum_0" type="cylinder" size="0.003892 0.0015" pos="0.1370318 0 -0.0610105" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+          <body name="a3_seg0" pos="0.1370318 0 -0.0610105">
+            <joint name="a3_j0" type="hinge" axis="0 -1 0" range="-2.72445896 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+            <inertial pos="-0.00524700144 -0.00309886983 0.0201368752" mass="0.0340731549" fullinertia="2.03294732e-05 5.401879e-06 1.86789215e-05 2.09350778e-07 -8.30003911e-07 1.51240747e-06" />
+            <geom type="mesh" mesh="arm_B_seg00" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_0" />
+            <site name="a3_pin0" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+            <site name="a3_sd_0" pos="-0.003359459 0 0.002043046" size="0.0012" rgba="1 0.4 0 1" />
+            <site name="a3_su_1" pos="-0.005477107 0 0.03253651" size="0.0012" rgba="1 0.4 0 1" />
+            <geom name="a3_drum_1" type="cylinder" size="0.010878 0.0015" pos="0.005288657 0 0.03075935" zaxis="0.051477044 -0.96886467 0.24218045" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+            <site name="a3_lp" pos="-0.005877853 0 0.00809017" size="0.0015" rgba="0 1 0 1" />
+            <geom name="a3_jaw_L0_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01623662 0.036 0.01698889" quat="-0.39311585 0 0.91948895 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <geom name="a3_jaw_L0n_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.01623662 -0.036 0.01698889" quat="-0.39311585 0 0.91948895 0" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+            <body name="a3_seg1" pos="0.005288657 0 0.03075935">
+              <joint name="a3_j1" type="hinge" axis="0.051477044 -0.96886467 0.24218045" range="-1.52809336 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+              <inertial pos="-0.00405797991 0.00395769986 0.0162253504" mass="0.028503404" fullinertia="1.59023643e-05 5.0338285e-06 1.31720173e-05 5.31337467e-07 -5.81620828e-07 1.54040944e-06" />
+              <geom type="mesh" mesh="arm_B_seg01" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_1" />
+              <site name="a3_pin1" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+              <site name="a3_sd_1" pos="-0.01055785 0 0.002755311" size="0.0012" rgba="1 0.4 0 1" />
+              <site name="a3_su_2" pos="-0.007320476 0 0.02975115" size="0.0012" rgba="1 0.4 0 1" />
+              <geom name="a3_drum_2" type="cylinder" size="0.010479 0.0015" pos="0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+              <geom name="a3_jaw_L1_0" type="box" size="0.003000 0.004000 0.002000" pos="-0.004726962 -0.02802622 0.004086702" quat="0.20869598 -0.051031563 0.96998883 -0.11385713" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a3_jaw_L1_1" type="box" size="0.003000 0.004000 0.002000" pos="-0.003793761 -0.02834093 0.002629312" quat="0.33257552 -0.065348999 0.93478653 -0.10628817" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <geom name="a3_jaw_L1_2" type="box" size="0.003000 0.004000 0.002000" pos="0.003987504 -0.02842934 0.0006216455" quat="0.82128753 -0.1155779 0.55670381 -0.047004411" contype="4" conaffinity="2" friction="0.15 0.005 0.0001" solref="0.0006 1" solimp="0.95 0.99 0.001" rgba="0.9 0.3 0.3 1" density="0" />
+              <body name="a3_seg2" pos="0.003179524 0 0.03025115">
+                <joint name="a3_j2" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                <inertial pos="-0.00659518739 2.7740348e-11 0.0157187631" mass="0.0271587477" fullinertia="1.50896397e-05 4.12870227e-06 1.25962567e-05 7.34181302e-15 6.66755336e-08 -3.29553521e-14" />
+                <geom type="mesh" mesh="arm_B_seg02" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_2" />
+                <site name="a3_pin2" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                <site name="a3_sd_2" pos="-0.0105 0 0.0005" size="0.0012" rgba="1 0.4 0 1" />
+                <site name="a3_su_3" pos="-0.01334612 0 0.027579" size="0.0012" rgba="1 0.4 0 1" />
+                <geom name="a3_drum_3" type="cylinder" size="0.010479 0.0015" pos="-0.003179524 0 0.03025115" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                <body name="a3_seg3" pos="-0.003179524 0 0.03025115">
+                  <joint name="a3_j3" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                  <inertial pos="-0.00903796625 -1.78474212e-10 0.014308891" mass="0.0252558592" fullinertia="1.37940586e-05 3.80773807e-06 1.15389779e-05 1.80469103e-14 6.14683858e-07 1.01721351e-14" />
+                  <geom type="mesh" mesh="arm_B_seg03" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_3" />
+                  <site name="a3_pin3" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                  <site name="a3_sd_3" pos="-0.01037451 0 -0.001693999" size="0.0012" rgba="1 0.4 0 1" />
+                  <site name="a3_su_4" pos="-0.01878847 0 0.02420152" size="0.0012" rgba="1 0.4 0 1" />
+                  <geom name="a3_drum_4" type="cylinder" size="0.010479 0.0015" pos="-0.009399612 0 0.02892903" euler="1.57079633 0 0" rgba="0.3 0.3 1 0.4" contype="0" conaffinity="0" density="0" />
+                  <body name="a3_seg4" pos="-0.009399612 0 0.02892903">
+                    <joint name="a3_j4" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" />
+                    <inertial pos="-0.0111909929 -5.72333236e-11 0.0124181503" mass="0.0231227687" fullinertia="1.22122551e-05 3.46772252e-06 1.07220843e-05 2.61715385e-15 1.03917671e-06 3.95447154e-15" />
+                    <geom type="mesh" mesh="arm_B_seg04" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_4" />
+                    <site name="a3_pin4" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                    <site name="a3_sd_4" pos="-0.009795596 0 -0.003813962" size="0.0012" rgba="1 0.4 0 1" />
+                    <site name="a3_tip_anchor" pos="-0.01325286 0 0.003951174" size="0.0015" rgba="1 0 0 1" />
+                    <body name="a3_seg5" pos="-0.01520889 0 0.02634257">
+                      <joint name="a3_j5" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                      <inertial pos="-0.0130549882 1.28827743e-10 0.0103806488" mass="0.023373664" fullinertia="1.05355938e-05 3.21260711e-06 1.00706109e-05 -1.67038561e-14 1.25729354e-06 1.95901958e-15" />
+                      <geom type="mesh" mesh="arm_B_seg05" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_5" />
+                      <site name="a3_pin5" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      <body name="a3_seg6" pos="-0.02035347 0 0.02260482">
+                        <joint name="a3_j6" type="hinge" axis="0 -1 0" range="-0.218166156 0" limited="true" solreflimit="0.002 1" solimplimit="0.99 0.995 0.0005" damping="0.002" stiffness="0.5" springref="0" />
+                        <inertial pos="-0.0119177712 -2.03497962e-10 0.005690415" mass="0.0158358474" fullinertia="7.42268981e-06 1.81595788e-06 7.91418507e-06 -7.00472493e-14 6.59880076e-07 4.85973439e-14" />
+                        <geom type="mesh" mesh="arm_B_seg06" contype="0" conaffinity="8" rgba="0.82 0.78 0.55 1" density="0" condim="3" friction="0.6 0.005 0.0001" solref="0.003 1" name="a3_foot_3_6" />
+                        <site name="a3_pin6" pos="0 0 0" size="0.0008" rgba="1 1 0 1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="carriage">
+        <inertial pos="-0.000476475782 0.00293430457 0.0197757889" mass="0.0895025906" fullinertia="0.000108965967 0.000113636158 0.00021843056 5.74394502e-05 -9.70528774e-08 5.97685575e-07" />
+        <joint name="slideX" type="slide" axis="0.707107 0.707107 0" range="-0.0335 0.0335" damping="1.0" frictionloss="0.2" />
+        <geom type="mesh" mesh="x_carriage_plate" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="x_bush_-1_0" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="x_bush_-1_1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="x_bush_1_0" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="x_bush_1_1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_rod_0" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_post_0_-1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_post_0_1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_rod_1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_post_1_-1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom type="mesh" mesh="y_post_1_1" contype="0" conaffinity="0" group="1" rgba="0.3 0.7 0.35 1" />
+        <geom name="slotX_left" type="box" pos="-0.059644 0.051796 0.017500" size="0.002450 0.010000 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+        <geom name="slotX_right" type="box" pos="-0.051796 0.059644 0.017500" size="0.002450 0.010000 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+        <geom name="slotX_near" type="box" pos="-0.047659 0.047659 0.017500" size="0.008000 0.001400 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+        <geom name="slotX_far" type="box" pos="-0.063922 0.063922 0.017500" size="0.008000 0.001600 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+        <body name="tray">
+          <inertial pos="0.00283441792 0.00090463412 0.0521987993" mass="0.605688299" fullinertia="0.000644117904 0.000644417037 0.0010289612 -0.000418022143 -1.60278617e-05 -1.34038704e-05" />
+          <joint name="slideY" type="slide" axis="-0.707107 0.707107 0" range="-0.0335 0.0335" damping="1.0" frictionloss="0.2" />
+          <geom type="mesh" mesh="tray" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="y_bush_0_-1" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="y_bush_0_1" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="y_bush_1_-1" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="y_bush_1_1" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="pack" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom type="mesh" mesh="bms" contype="0" conaffinity="0" group="1" rgba="0.9 0.8 0.2 1" />
+          <geom name="slotY_up" type="box" pos="-0.021814 -0.001945 0.030500" size="0.039900 0.010950 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+          <geom name="slotY_dn" type="box" pos="-0.001945 -0.021814 0.030500" size="0.039900 0.010950 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+          <geom name="slotY_end0" type="box" pos="-0.044795 -0.044795 0.030500" size="0.006650 0.025000 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+          <geom name="slotY_end1" type="box" pos="0.032916 0.032916 0.030500" size="0.023450 0.025000 0.001000" euler="0 0 0.785398163" group="2" contype="2" conaffinity="1" />
+        </body>
+      </body>
+      <body name="crankX">
+        <inertial pos="-0.0642345322 0.0642345322 0.0196783404" mass="0.0028660375" fullinertia="3.25809815e-07 3.25809815e-07 6.48306082e-07 3.012837e-07 4.64539108e-09 -4.64539108e-09" />
+        <joint name="hingeCX" type="hinge" axis="0 0 1" pos="-0.079196 0.079196 0" range="-0.86552 0.86552" damping="0.6255" armature="0.0003" />
+        <geom type="mesh" mesh="crank_X" contype="0" conaffinity="0" group="1" rgba="0.7 0.3 0.6 1" />
+        <geom name="pinX" type="cylinder" fromto="-0.050912 0.050912 0.016600 -0.050912 0.050912 0.020800" size="0.003000" group="2" contype="1" conaffinity="2" />
+      </body>
+      <body name="crankY">
+        <inertial pos="-0.0183453854 -0.0183453854 0.0223254593" mass="0.00338679177" fullinertia="4.2603625e-07 4.2603625e-07 8.07063643e-07 -3.79504091e-07 -4.29742467e-08 -4.29742467e-08" />
+        <joint name="hingeCY" type="hinge" axis="0 0 1" pos="-0.035355 -0.035355 0" range="-0.86552 0.86552" damping="0.6255" armature="0.0003" />
+        <geom type="mesh" mesh="crank_Y" contype="0" conaffinity="0" group="1" rgba="0.7 0.3 0.6 1" />
+        <geom name="pinY" type="cylinder" fromto="-0.007071 -0.007071 0.020200 -0.007071 -0.007071 0.031300" size="0.003000" group="2" contype="1" conaffinity="2" />
+      </body>
+      <body name="lockA">
+        <inertial pos="0 0.0165 -0.144" mass="0.0013816" fullinertia="1.57732667e-08 3.68426667e-09 1.57732667e-08 0 0 0" />
+        <joint name="slideLA" type="slide" axis="0 1 0" range="-0.0095 0.0005" stiffness="250.0" springref="0.006000" damping="0.3" />
+        <geom type="mesh" mesh="lock_pin_A" contype="0" conaffinity="0" group="1" rgba="0.7 0.3 0.6 1" />
+        <geom name="pinA" type="box" pos="0 0.016500 -0.144000" size="0.002000 0.005500 0.002000" group="2" contype="1" conaffinity="2" />
+      </body>
+      <body name="lockB">
+        <inertial pos="-3.84370298e-21 0.0373999996 0.00409999999" mass="0.00241857072" fullinertia="1.26350904e-07 4.78220088e-09 1.26350904e-07 -2.01357153e-24 -4.24839423e-25 0" />
+        <joint name="slideLB" type="slide" axis="0 1 0" range="-0.0005 0.0105" stiffness="250.0" springref="-0.006000" damping="0.3" />
+        <geom type="mesh" mesh="lock_pin_B" contype="0" conaffinity="0" group="1" rgba="0.7 0.3 0.6 1" />
+        <geom name="pinB" type="cylinder" fromto="0 0.025000 0.004100 0 0.049800 0.004100" size="0.002000" group="2" contype="1" conaffinity="2" />
+      </body>
+      <geom name="ball_upper" type="sphere" size="0.15" contype="0" conaffinity="8" condim="6" friction="0.8 0.005 0.0005" solref="0.002 1" rgba="0.5 0.7 0.9 0.08" group="3" />
+      <site name="imu" pos="0 0 0.092" size="0.003" />
+    </body>
+  </worldbody>
+  <contact>
+    
+  </contact>
+  <tendon>
+    <spatial name="a0_cord" width="0.001" stiffness="60000.0" damping="1.0" springlength="0 0.206704" rgba="1 0.2 0.2 1">
+      <site site="a0_anchor" />
+      <site site="a0_guide" />
+      <site site="a0_su_2" />
+      <geom geom="a0_drum_2" />
+      <site site="a0_sd_2" />
+      <site site="a0_su_3" />
+      <geom geom="a0_drum_3" />
+      <site site="a0_sd_3" />
+      <site site="a0_su_4" />
+      <geom geom="a0_drum_4" />
+      <site site="a0_sd_4" />
+      <site site="a0_su_5" />
+      <geom geom="a0_drum_5" />
+      <site site="a0_sd_5" />
+      <site site="a0_su_6" />
+      <geom geom="a0_drum_6" />
+      <site site="a0_sd_6" />
+      <site site="a0_tip_anchor" />
+    </spatial>
+    <spatial name="a1_cord" width="0.001" stiffness="60000.0" damping="1.0" springlength="0 0.197674" rgba="1 0.2 0.2 1">
+      <site site="a1_anchor" />
+      <site site="a1_guide" />
+      <site site="a1_su_0" />
+      <geom geom="a1_drum_0" />
+      <site site="a1_sd_0" />
+      <site site="a1_su_1" />
+      <geom geom="a1_drum_1" />
+      <site site="a1_sd_1" />
+      <site site="a1_su_2" />
+      <geom geom="a1_drum_2" />
+      <site site="a1_sd_2" />
+      <site site="a1_su_3" />
+      <geom geom="a1_drum_3" />
+      <site site="a1_sd_3" />
+      <site site="a1_su_4" />
+      <geom geom="a1_drum_4" />
+      <site site="a1_sd_4" />
+      <site site="a1_tip_anchor" />
+    </spatial>
+    <spatial name="a2_cord" width="0.001" stiffness="60000.0" damping="1.0" springlength="0 0.206704" rgba="1 0.2 0.2 1">
+      <site site="a2_anchor" />
+      <site site="a2_guide" />
+      <site site="a2_su_2" />
+      <geom geom="a2_drum_2" />
+      <site site="a2_sd_2" />
+      <site site="a2_su_3" />
+      <geom geom="a2_drum_3" />
+      <site site="a2_sd_3" />
+      <site site="a2_su_4" />
+      <geom geom="a2_drum_4" />
+      <site site="a2_sd_4" />
+      <site site="a2_su_5" />
+      <geom geom="a2_drum_5" />
+      <site site="a2_sd_5" />
+      <site site="a2_su_6" />
+      <geom geom="a2_drum_6" />
+      <site site="a2_sd_6" />
+      <site site="a2_tip_anchor" />
+    </spatial>
+    <spatial name="a3_cord" width="0.001" stiffness="60000.0" damping="1.0" springlength="0 0.197674" rgba="1 0.2 0.2 1">
+      <site site="a3_anchor" />
+      <site site="a3_guide" />
+      <site site="a3_su_0" />
+      <geom geom="a3_drum_0" />
+      <site site="a3_sd_0" />
+      <site site="a3_su_1" />
+      <geom geom="a3_drum_1" />
+      <site site="a3_sd_1" />
+      <site site="a3_su_2" />
+      <geom geom="a3_drum_2" />
+      <site site="a3_sd_2" />
+      <site site="a3_su_3" />
+      <geom geom="a3_drum_3" />
+      <site site="a3_sd_3" />
+      <site site="a3_su_4" />
+      <geom geom="a3_drum_4" />
+      <site site="a3_sd_4" />
+      <site site="a3_tip_anchor" />
+    </spatial>
+  </tendon>
+  <equality>
+    <connect name="a0_coupler_pin" site1="a0_cp" site2="a0_lp" solref="0.0004 1" solimp="0.9999 0.9999 0.0005" />
+    <connect name="a1_coupler_pin" site1="a1_cp" site2="a1_lp" solref="0.0004 1" solimp="0.9999 0.9999 0.0005" />
+    <connect name="a2_coupler_pin" site1="a2_cp" site2="a2_lp" solref="0.0004 1" solimp="0.9999 0.9999 0.0005" />
+    <connect name="a3_coupler_pin" site1="a3_cp" site2="a3_lp" solref="0.0004 1" solimp="0.9999 0.9999 0.0005" />
+    <weld name="stand" body1="F" active="false" solref="0.004 1" />
+  </equality>
+  <actuator>
+    <general name="motorA" joint="hingeA" gainprm="1" biasprm="0 0 0" biastype="none" ctrlrange="-6 6" forcerange="-3.9 3.9" />
+    <general name="motorB" joint="hingeB" gainprm="1" biasprm="0 0 0" biastype="none" ctrlrange="-6 6" forcerange="-3.9 3.9" />
+    <position name="servoX" joint="hingeCX" kp="20.0" kv="0" forcerange="-2.94 2.94" ctrlrange="-0.86552 0.86552" />
+    <position name="servoY" joint="hingeCY" kp="20.0" kv="0" forcerange="-2.94 2.94" ctrlrange="-0.86552 0.86552" />
+    <general name="pullA" joint="slideLA" gainprm="-6" ctrlrange="0 1" />
+    <general name="pullB" joint="slideLB" gainprm="6" ctrlrange="0 1" />
+    <general name="a0_winch_motor" joint="a0_winch" gainprm="24.50000" biastype="affine" biasprm="0 0 -6228.8136" ctrlrange="-12 12" ctrllimited="true" forcerange="-294.000 294.000" />
+    <general name="a0_crank_motor" joint="a0_crank" gainprm="0.40833" biastype="affine" biasprm="0 0 -0.93511" ctrlrange="-12 12" ctrllimited="true" forcerange="-4.900 4.900" />
+    <position name="a0_bolt_L2_act" joint="a0_bolt_L2" kp="30000" kv="60" ctrlrange="0 0.00800" forcerange="-400 400" />
+    <general name="a1_winch_motor" joint="a1_winch" gainprm="24.50000" biastype="affine" biasprm="0 0 -6228.8136" ctrlrange="-12 12" ctrllimited="true" forcerange="-294.000 294.000" />
+    <general name="a1_crank_motor" joint="a1_crank" gainprm="0.40833" biastype="affine" biasprm="0 0 -0.93511" ctrlrange="-12 12" ctrllimited="true" forcerange="-4.900 4.900" />
+    <position name="a1_bolt_L0_act" joint="a1_bolt_L0" kp="30000" kv="60" ctrlrange="0 0.00900" forcerange="-400 400" />
+    <position name="a1_bolt_L0n_act" joint="a1_bolt_L0n" kp="30000" kv="60" ctrlrange="0 0.00900" forcerange="-400 400" />
+    <position name="a1_bolt_L1_act" joint="a1_bolt_L1" kp="30000" kv="60" ctrlrange="0 0.00800" forcerange="-400 400" />
+    <general name="a2_winch_motor" joint="a2_winch" gainprm="24.50000" biastype="affine" biasprm="0 0 -6228.8136" ctrlrange="-12 12" ctrllimited="true" forcerange="-294.000 294.000" />
+    <general name="a2_crank_motor" joint="a2_crank" gainprm="0.40833" biastype="affine" biasprm="0 0 -0.93511" ctrlrange="-12 12" ctrllimited="true" forcerange="-4.900 4.900" />
+    <position name="a2_bolt_L2_act" joint="a2_bolt_L2" kp="30000" kv="60" ctrlrange="0 0.00800" forcerange="-400 400" />
+    <general name="a3_winch_motor" joint="a3_winch" gainprm="24.50000" biastype="affine" biasprm="0 0 -6228.8136" ctrlrange="-12 12" ctrllimited="true" forcerange="-294.000 294.000" />
+    <general name="a3_crank_motor" joint="a3_crank" gainprm="0.40833" biastype="affine" biasprm="0 0 -0.93511" ctrlrange="-12 12" ctrllimited="true" forcerange="-4.900 4.900" />
+    <position name="a3_bolt_L0_act" joint="a3_bolt_L0" kp="30000" kv="60" ctrlrange="0 0.00900" forcerange="-400 400" />
+    <position name="a3_bolt_L0n_act" joint="a3_bolt_L0n" kp="30000" kv="60" ctrlrange="0 0.00900" forcerange="-400 400" />
+    <position name="a3_bolt_L1_act" joint="a3_bolt_L1" kp="30000" kv="60" ctrlrange="0 0.00800" forcerange="-400 400" />
+  </actuator>
+  <sensor>
+    <jointpos name="encA" joint="hingeA" />
+    <jointvel name="velA" joint="hingeA" />
+    <jointpos name="encB" joint="hingeB" />
+    <jointvel name="velB" joint="hingeB" />
+    <jointpos name="posCX" joint="hingeCX" />
+    <jointpos name="posCY" joint="hingeCY" />
+    <jointpos name="posX" joint="slideX" />
+    <jointpos name="posY" joint="slideY" />
+    <jointpos name="posLA" joint="slideLA" />
+    <jointpos name="posLB" joint="slideLB" />
+    <actuatorfrc name="tauA" actuator="motorA" />
+    <actuatorfrc name="tauB" actuator="motorB" />
+    <subtreecom name="cg" body="F" />
+    <subtreelinvel name="vcg" body="F" />
+    <framequat name="quatF" objtype="body" objname="F" />
+    <frameangvel name="wF" objtype="body" objname="F" />
+    <tendonpos name="a0_cord_len" tendon="a0_cord" />
+    <jointpos name="a0_q2" joint="a0_j2" />
+    <force name="a0_F2" site="a0_pin2" />
+    <torque name="a0_T2" site="a0_pin2" />
+    <jointpos name="a0_q3" joint="a0_j3" />
+    <force name="a0_F3" site="a0_pin3" />
+    <torque name="a0_T3" site="a0_pin3" />
+    <jointpos name="a0_q4" joint="a0_j4" />
+    <force name="a0_F4" site="a0_pin4" />
+    <torque name="a0_T4" site="a0_pin4" />
+    <jointpos name="a0_q5" joint="a0_j5" />
+    <force name="a0_F5" site="a0_pin5" />
+    <torque name="a0_T5" site="a0_pin5" />
+    <jointpos name="a0_q6" joint="a0_j6" />
+    <force name="a0_F6" site="a0_pin6" />
+    <torque name="a0_T6" site="a0_pin6" />
+    <jointpos name="a0_q7" joint="a0_j7" />
+    <force name="a0_F7" site="a0_pin7" />
+    <torque name="a0_T7" site="a0_pin7" />
+    <jointpos name="a0_q8" joint="a0_j8" />
+    <force name="a0_F8" site="a0_pin8" />
+    <torque name="a0_T8" site="a0_pin8" />
+    <jointpos name="a0_q9" joint="a0_j9" />
+    <force name="a0_F9" site="a0_pin9" />
+    <torque name="a0_T9" site="a0_pin9" />
+    <jointpos name="a0_winch_x" joint="a0_winch" />
+    <jointpos name="a0_bolt_L2_x" joint="a0_bolt_L2" />
+    <tendonpos name="a1_cord_len" tendon="a1_cord" />
+    <jointpos name="a1_q0" joint="a1_j0" />
+    <force name="a1_F0" site="a1_pin0" />
+    <torque name="a1_T0" site="a1_pin0" />
+    <jointpos name="a1_q1" joint="a1_j1" />
+    <force name="a1_F1" site="a1_pin1" />
+    <torque name="a1_T1" site="a1_pin1" />
+    <jointpos name="a1_q2" joint="a1_j2" />
+    <force name="a1_F2" site="a1_pin2" />
+    <torque name="a1_T2" site="a1_pin2" />
+    <jointpos name="a1_q3" joint="a1_j3" />
+    <force name="a1_F3" site="a1_pin3" />
+    <torque name="a1_T3" site="a1_pin3" />
+    <jointpos name="a1_q4" joint="a1_j4" />
+    <force name="a1_F4" site="a1_pin4" />
+    <torque name="a1_T4" site="a1_pin4" />
+    <jointpos name="a1_q5" joint="a1_j5" />
+    <force name="a1_F5" site="a1_pin5" />
+    <torque name="a1_T5" site="a1_pin5" />
+    <jointpos name="a1_q6" joint="a1_j6" />
+    <force name="a1_F6" site="a1_pin6" />
+    <torque name="a1_T6" site="a1_pin6" />
+    <jointpos name="a1_winch_x" joint="a1_winch" />
+    <jointpos name="a1_bolt_L0_x" joint="a1_bolt_L0" />
+    <jointpos name="a1_bolt_L0n_x" joint="a1_bolt_L0n" />
+    <jointpos name="a1_bolt_L1_x" joint="a1_bolt_L1" />
+    <tendonpos name="a2_cord_len" tendon="a2_cord" />
+    <jointpos name="a2_q2" joint="a2_j2" />
+    <force name="a2_F2" site="a2_pin2" />
+    <torque name="a2_T2" site="a2_pin2" />
+    <jointpos name="a2_q3" joint="a2_j3" />
+    <force name="a2_F3" site="a2_pin3" />
+    <torque name="a2_T3" site="a2_pin3" />
+    <jointpos name="a2_q4" joint="a2_j4" />
+    <force name="a2_F4" site="a2_pin4" />
+    <torque name="a2_T4" site="a2_pin4" />
+    <jointpos name="a2_q5" joint="a2_j5" />
+    <force name="a2_F5" site="a2_pin5" />
+    <torque name="a2_T5" site="a2_pin5" />
+    <jointpos name="a2_q6" joint="a2_j6" />
+    <force name="a2_F6" site="a2_pin6" />
+    <torque name="a2_T6" site="a2_pin6" />
+    <jointpos name="a2_q7" joint="a2_j7" />
+    <force name="a2_F7" site="a2_pin7" />
+    <torque name="a2_T7" site="a2_pin7" />
+    <jointpos name="a2_q8" joint="a2_j8" />
+    <force name="a2_F8" site="a2_pin8" />
+    <torque name="a2_T8" site="a2_pin8" />
+    <jointpos name="a2_q9" joint="a2_j9" />
+    <force name="a2_F9" site="a2_pin9" />
+    <torque name="a2_T9" site="a2_pin9" />
+    <jointpos name="a2_winch_x" joint="a2_winch" />
+    <jointpos name="a2_bolt_L2_x" joint="a2_bolt_L2" />
+    <tendonpos name="a3_cord_len" tendon="a3_cord" />
+    <jointpos name="a3_q0" joint="a3_j0" />
+    <force name="a3_F0" site="a3_pin0" />
+    <torque name="a3_T0" site="a3_pin0" />
+    <jointpos name="a3_q1" joint="a3_j1" />
+    <force name="a3_F1" site="a3_pin1" />
+    <torque name="a3_T1" site="a3_pin1" />
+    <jointpos name="a3_q2" joint="a3_j2" />
+    <force name="a3_F2" site="a3_pin2" />
+    <torque name="a3_T2" site="a3_pin2" />
+    <jointpos name="a3_q3" joint="a3_j3" />
+    <force name="a3_F3" site="a3_pin3" />
+    <torque name="a3_T3" site="a3_pin3" />
+    <jointpos name="a3_q4" joint="a3_j4" />
+    <force name="a3_F4" site="a3_pin4" />
+    <torque name="a3_T4" site="a3_pin4" />
+    <jointpos name="a3_q5" joint="a3_j5" />
+    <force name="a3_F5" site="a3_pin5" />
+    <torque name="a3_T5" site="a3_pin5" />
+    <jointpos name="a3_q6" joint="a3_j6" />
+    <force name="a3_F6" site="a3_pin6" />
+    <torque name="a3_T6" site="a3_pin6" />
+    <jointpos name="a3_winch_x" joint="a3_winch" />
+    <jointpos name="a3_bolt_L0_x" joint="a3_bolt_L0" />
+    <jointpos name="a3_bolt_L0n_x" joint="a3_bolt_L0n" />
+    <jointpos name="a3_bolt_L1_x" joint="a3_bolt_L1" />
+    <gyro name="imu_gyro" site="imu" />
+    <accelerometer name="imu_acc" site="imu" />
+  </sensor>
+</mujoco>

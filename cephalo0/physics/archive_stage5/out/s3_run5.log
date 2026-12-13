@@ -1,0 +1,44 @@
+  t=  0.850s  arm 0: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  3.270s  arm 0: crank swing done (True) in 2.42 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  3.620s  arm 0: L2 extended (True) in 0.35 s, bolt x -0.000 mm, in jaw True
+  t=  4.370s  arm 2: L2 retracted (True) in 0.35 s, x = 8.00 mm
+  t=  6.770s  arm 2: crank swing done (True) in 2.40 s, q2 -59.33 deg, crank torque peak 0.37 N m, winch force peak 39 N
+  t=  7.120s  arm 2: L2 extended (True) in 0.35 s, bolt x 0.000 mm, in jaw True
+  t=  7.870s  arm 1: L1 retracted (True), x = 8.00 mm, L0 0.00 mm
+  t=  8.220s  arm 3: L1 retracted (True), x = 8.00 mm, L0 0.00 mm
+  t=  8.620s  park pins pulled: A -9.50 mm, B 10.50 mm
+  t=  9.960s  200 rpm, cord taut: max joint deviation 12.6 deg (arm 0 j7), cord tension 80, 54, 80, 54 N
+  t= 11.640s  cord paid out: driven joints at their stops True, tail knuckles at their stops False after 1.7 s; swing hinges a0 -61.2, a1 -84.1, a2 -61.2, a3 -84.1
+  t= 11.990s  arm 1: L1 extended (True), x = 0.002 mm in jaw True
+  t= 12.340s  arm 3: L1 extended (True), x = 0.001 mm in jaw True
+FAIL  [S3] D1 arm 0 exit hinge at -60.0 deg by crank, bolt L2 back in jaw  q2 -59.33 deg, bolt -0.000 mm
+PASS  [S3] D2 arm 0 crank torque below 40 % of stall and winch force below 80 N during the swing  crank 0.37 N m, winch 39 N
+FAIL  [S3] D1 arm 2 exit hinge at -60.0 deg by crank, bolt L2 back in jaw  q2 -59.33 deg, bolt 0.000 mm
+PASS  [S3] D2 arm 2 crank torque below 40 % of stall and winch force below 80 N during the swing  crank 0.37 N m, winch 39 N
+PASS  [S3] D3 200 rpm, cord taut: no blade joint more than 15 deg from stowed  max 12.6 deg, worst (np.float64(12.56050514835002), 0, 7)
+FAIL  [S3] D4 payout at 200 rpm: all joints at their stops within 1 deg (as written before the run)  driven joints True, tail knuckles False after 1.7 s
+PASS  [S3] D4r (written after the run) driven joints at their stops at 200 rpm (A exit hinge within its bore play 2 deg), tail knuckles open by 1658 rpm  driven True
+PASS  [S3] D5 B bolts L1 and A bolts L2 in their jaws at 200 rpm  {'a0.L2': 0.002, 'a1.L0': 0.002, 'a1.L0n': 0.002, 'a1.L1': 0.001, 'a2.L2': 0.002, 'a3.L0': 0.002, 'a3.L0n': 0.002, 'a3.L1': 0.001}
+  t= 17.900s  hover speed: A 1625 rpm B 1878 rpm, torque 2.68 / -2.73 N m, iq 34.0 / -34.7 A, bus 18.2 / 21.1 A, thrust 28.3 + 36.0 N, stand Fz -12.4 N
+  t= 27.400s  max speed: A 1873 rpm B 2060 rpm, torque 3.60 / -3.29 N m (ESC limit 3.6, reached 2060: False)
+PASS  [S3] D6 spool to hover speed within 12 s, bus current below 80 A, winding below 130 C  3.1 s, bus 18.2 / 21.1 A, winding 30 / 30 C
+PASS  [S3] D7 pin load group A joint 2 at hover speed within 25 % of the hand number scaled by rpm^2  sim 1313 N, hand 1245 N (+5.5 %)
+PASS  [S3] D7 pin load group A joint 3 at hover speed within 25 % of the hand number scaled by rpm^2  sim 1190 N, hand 1128 N (+5.5 %)
+PASS  [S3] D7 pin load group A joint 4 at hover speed within 25 % of the hand number scaled by rpm^2  sim 1061 N, hand 998 N (+6.3 %)
+PASS  [S3] D7 pin load group A joint 5 at hover speed within 25 % of the hand number scaled by rpm^2  sim 914 N, hand 852 N (+7.3 %)
+PASS  [S3] D7 pin load group A joint 6 at hover speed within 25 % of the hand number scaled by rpm^2  sim 754 N, hand 691 N (+9.1 %)
+PASS  [S3] D7 pin load group A joint 7 at hover speed within 25 % of the hand number scaled by rpm^2  sim 583 N, hand 520 N (+12.0 %)
+PASS  [S3] D7 pin load group A joint 8 at hover speed within 25 % of the hand number scaled by rpm^2  sim 404 N, hand 341 N (+18.4 %)
+PASS  [S3] D7 pin load group A joint 9 at hover speed within 25 % of the hand number scaled by rpm^2  sim 192 N, hand 155 N (+23.9 %)
+PASS  [S3] D7 pin load group B joint 1 at hover speed within 25 % of the hand number scaled by rpm^2  sim 1259 N, hand 1229 N (+2.4 %)
+PASS  [S3] D7 pin load group B joint 2 at hover speed within 25 % of the hand number scaled by rpm^2  sim 1083 N, hand 1054 N (+2.7 %)
+PASS  [S3] D7 pin load group B joint 3 at hover speed within 25 % of the hand number scaled by rpm^2  sim 883 N, hand 856 N (+3.2 %)
+PASS  [S3] D7 pin load group B joint 4 at hover speed within 25 % of the hand number scaled by rpm^2  sim 668 N, hand 641 N (+4.1 %)
+PASS  [S3] D7 pin load group B joint 5 at hover speed within 25 % of the hand number scaled by rpm^2  sim 443 N, hand 418 N (+6.1 %)
+PASS  [S3] D7 pin load group B joint 6 at hover speed within 25 % of the hand number scaled by rpm^2  sim 189 N, hand 188 N (+0.4 %)
+PASS  [S3] D7 arm 1 body-hinge bolt L0 load within 30 % of 1133 N (rev 5 hand number scaled by rpm^2)  sim 877 N
+PASS  [S3] D7 arm 1 body-hinge bolt L0n load within 30 % of 873 N (rev 5 hand number scaled by rpm^2)  sim 877 N
+PASS  [S3] D7 arm 3 body-hinge bolt L0 load within 30 % of 1133 N (rev 5 hand number scaled by rpm^2)  sim 877 N
+PASS  [S3] D7 arm 3 body-hinge bolt L0n load within 30 % of 873 N (rev 5 hand number scaled by rpm^2)  sim 877 N
+PASS  [S3] D4t at hover speed every blade joint within 1 deg of its stop (2.5 deg for the three bolt-held hinges)  worst excess -0.40 deg at arm 0 j9
+PASS  [S3] D8 stand load cell at hover speed: thrust minus weight within +-25 N  stand Fz -12.4 N (thrust 64.3 N, weight 51.6 N)

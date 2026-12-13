@@ -1,0 +1,8 @@
+# size of each kernel object (text = code + constants, data, bss), arm-none-eabi-size, -O2, Cortex-M4F hard float
+   text	   data	    bss	    dec	    hex	filename
+   2644	      0	      0	   2644	    a54	out/controller.o
+   2428	      0	      0	   2428	    97c	out/foc.o
+   1876	      0	      0	   1876	    754	out/imu_filter.o
+# whole benchmark image including start-up, newlib-nano libm (sinf, cosf, sqrtf) and the benchmark loop
+   text	   data	    bss	    dec	    hex	filename
+  13772	      0	      4	  13776	   35d0	out/bench.elf

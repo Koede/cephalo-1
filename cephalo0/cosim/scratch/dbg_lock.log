@@ -1,0 +1,27 @@
+t 10.177399999999999 HOLD_FAULT seq fail LOCK step 8.0 state 3.0
+ 5.00 sel0=   16.3 sel2=    0.0 bolt0=  0.00 bolt2=  0.00 sw0= -59.4 sw2=  -0.1 lock= 10 crank0= -74.7
+ 5.25 sel0=    0.0 sel2=    0.0 bolt0= -0.00 bolt2=  0.00 sw0= -59.4 sw2=  -0.1 lock= 10 crank0= -74.7
+ 5.50 sel0=    0.0 sel2=    0.0 bolt0=  0.00 bolt2=  0.00 sw0= -59.4 sw2=  -0.1 lock= 10 crank0= -74.7
+ 5.75 sel0=    0.0 sel2=   54.7 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2=  -0.1 lock=  2 crank0= -74.7
+ 6.00 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2=  -0.1 lock=  2 crank0= -74.7
+ 6.25 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2=  -1.4 lock=  2 crank0= -74.7
+ 6.50 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2=  -7.5 lock=  2 crank0= -74.7
+ 6.75 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2= -15.9 lock=  2 crank0= -74.7
+ 7.00 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2= -24.9 lock=  2 crank0= -74.7
+ 7.25 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2= -34.2 lock=  2 crank0= -74.7
+ 7.50 sel0=    0.0 sel2=   89.9 bolt0= -0.00 bolt2=  8.00 sw0= -59.4 sw2= -43.6 lock=  2 crank0= -74.7
+ 7.75 sel0=    0.0 sel2=   89.9 bolt0= -0.00 bolt2=  8.00 sw0= -59.4 sw2= -53.0 lock=  2 crank0= -74.7
+ 8.00 sel0=    0.0 sel2=   89.9 bolt0= -0.00 bolt2=  8.00 sw0= -59.4 sw2= -59.4 lock=  2 crank0= -74.7
+ 8.25 sel0=    0.0 sel2=   89.9 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2= -59.4 lock=  2 crank0= -74.7
+ 8.50 sel0=    0.0 sel2=   80.7 bolt0=  0.00 bolt2=  8.00 sw0= -59.4 sw2= -59.4 lock=  2 crank0= -74.7
+ 8.75 sel0=    0.0 sel2=    0.0 bolt0=  0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+ 9.00 sel0=    0.0 sel2=    0.0 bolt0= -0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+ 9.25 sel0=    0.0 sel2=    0.0 bolt0= -0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+ 9.50 sel0=    0.0 sel2=    0.0 bolt0=  0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+ 9.75 sel0=    0.0 sel2=    0.0 bolt0=  0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+10.00 sel0=    0.0 sel2=    0.0 bolt0= -0.00 bolt2=  0.00 sw0= -59.4 sw2= -59.4 lock= 18 crank0= -74.7
+Traceback (most recent call last):
+  File "/home/user/cephalo-1/cephalo0/cosim/scratch/dbg_lock.py", line 17, in <module>
+    print(f"{tt:5.2f} sel0={A[i,C.index('sel0')]:7.1f} sel2={A[i,C.index('sel2')]:7.1f} bolt0={A[i,C.index('bolt0')]:6.2f} bolt2={A[i,C.index('bolt2')]:6.2f} sw0={A[i,C.index('sw0')]:6.1f} sw2={A[i,C.index('sw2')]:6.1f} lock={int(A[i,C.index('lockbits0')]):3d} crank0={A[i,C.index('crank0')]:6.1f}")
+                            ~^^^^^^^^^^^^^^^^^^^
+IndexError: index 1018 is out of bounds for axis 0 with size 1018

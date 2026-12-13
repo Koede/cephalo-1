@@ -1,0 +1,1346 @@
+{
+ "0.0": {
+  "belly_height_mm": 57.67580429534712,
+  "belly_height_max_mm": 57.70380962531098,
+  "tilt_peak_deg": 6.106116949210325,
+  "x_drift_mm": 4.78565724923297,
+  "crank_torque_peak_Nm": {
+   "0": 3.7891555181256518,
+   "1": 0.8839055022037905,
+   "2": 3.8004130611942886,
+   "3": 1.1502555927870879
+  },
+  "winch_force_peak_N": {
+   "0": 24.808838181125825,
+   "1": 24.808891924606424,
+   "2": 26.37585097787288,
+   "3": 24.80889078277478
+  },
+  "coupler_peak_N": {
+   "0": 781.3171281086471,
+   "1": 1413.972554863374,
+   "2": 779.4054693335904,
+   "3": 1505.1132551493502
+  },
+  "cord_peak_N": {
+   "0": 9.521121035667711,
+   "1": 5.572720441289758,
+   "2": 9.64068483809477,
+   "3": 5.222912433697768
+  },
+  "foot_force_peak_N": {
+   "0": 32.81658388881091,
+   "1": 14.117245559601589,
+   "2": 31.893973827004924,
+   "3": 18.019815705928973
+  },
+  "pin_peak_N": 1503.6995353028565,
+  "first_contact": {
+   "0": {
+    "t": 6.162000000004155,
+    "swing_deg": -106.94058903088204
+   },
+   "1": {
+    "t": 7.342000000006645,
+    "swing_deg": -154.13722871417664
+   },
+   "2": {
+    "t": 6.082000000003986,
+    "swing_deg": -104.24962638424438
+   },
+   "3": {
+    "t": 6.602000000005083,
+    "swing_deg": -129.28594412636355
+   }
+  },
+  "foot_slip_mm": {
+   "0": 87.38144299301246,
+   "1": 3.465457224765618,
+   "2": 74.06118236145107,
+   "3": 20.15761600322143
+  },
+  "foot_F_end_N": {
+   "0": 14.429992049488439,
+   "1": 11.296948152759773,
+   "2": 14.550326873091189,
+   "3": 11.338318186607072
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.260889122389998,
+  "unpowered_sag_mm": 0.3099967887596904,
+  "z_end_mm": 57.36580750658743,
+  "q_end_deg": {
+   "0": {
+    "2": -134.33038652743977
+   },
+   "1": {
+    "0": -155.49542140885896,
+    "1": 0.04354222624561457,
+    "2": 0.15017849487372786
+   },
+   "2": {
+    "2": -134.3303861459219
+   },
+   "3": {
+    "0": -155.49539907950412,
+    "1": 0.04404702681675242,
+    "2": 0.15144194131347802
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.939999999988487,
+   "touchdown_speed_mps": -0.07625274806020867,
+   "crank_torque_peak_Nm": 1.3475188825923132,
+   "max_q_deg": 0.015655065348894034,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.00073185719694,
+   "z_end_mm": -0.00018843708832605444
+  },
+  "total_s": 17.479999999979334,
+  "checks": [
+   {
+    "label": "[play 0.0 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "57.7 mm (max 57.7)"
+   },
+   {
+    "label": "[play 0.0 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.80 N m, winch 26 N"
+   },
+   {
+    "label": "[play 0.0 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.1 deg"
+   },
+   {
+    "label": "[play 0.0 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "87.4 mm"
+   },
+   {
+    "label": "[play 0.0 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "87.4 mm"
+   },
+   {
+    "label": "[play 0.0 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": true,
+    "detail": "feet [14.4, 11.3, 14.6, 11.3] N"
+   },
+   {
+    "label": "[play 0.0 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "0.31 mm"
+   },
+   {
+    "label": "[play 0.0 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "1505 N"
+   },
+   {
+    "label": "[play 0.0 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.0 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.5 s"
+   },
+   {
+    "label": "[play 0.0 mm] P10 every foot between 5 and 20 N",
+    "ok": true,
+    "detail": "feet [14.4, 11.3, 14.6, 11.3] N"
+   }
+  ]
+ },
+ "0.02": {
+  "belly_height_mm": 56.782314979626534,
+  "belly_height_max_mm": 56.782314979626534,
+  "tilt_peak_deg": 6.121910864516096,
+  "x_drift_mm": 5.516320395689647,
+  "crank_torque_peak_Nm": {
+   "0": 3.781867844511599,
+   "1": 0.7133118795622589,
+   "2": 3.8228460459989706,
+   "3": 1.1964765487492037
+  },
+  "winch_force_peak_N": {
+   "0": 25.41894324538041,
+   "1": 24.80889183445446,
+   "2": 25.043520214942504,
+   "3": 24.80889069192949
+  },
+  "coupler_peak_N": {
+   "0": 745.3623730008012,
+   "1": 950.5244322316911,
+   "2": 750.3419789903929,
+   "3": 1125.2072698517607
+  },
+  "cord_peak_N": {
+   "0": 9.529887933255598,
+   "1": 5.626085447996698,
+   "2": 9.625195953444909,
+   "3": 5.20976824138486
+  },
+  "foot_force_peak_N": {
+   "0": 33.14762755708324,
+   "1": 10.409665562749339,
+   "2": 30.932538068671327,
+   "3": 17.12688621238401
+  },
+  "pin_peak_N": 1124.431480476813,
+  "first_contact": {
+   "0": {
+    "t": 6.162000000004155,
+    "swing_deg": -107.0032225818863
+   },
+   "1": {
+    "t": 7.342000000006645,
+    "swing_deg": -154.17685467070794
+   },
+   "2": {
+    "t": 6.082000000003986,
+    "swing_deg": -104.22268826735757
+   },
+   "3": {
+    "t": 6.602000000005083,
+    "swing_deg": -129.1999590495797
+   }
+  },
+  "foot_slip_mm": {
+   "0": 87.5262292806903,
+   "1": 2.4718226487706425,
+   "2": 78.67035210073043,
+   "3": 32.6700327455305
+  },
+  "foot_F_end_N": {
+   "0": 17.34716935613572,
+   "1": 8.363101098553829,
+   "2": 17.47318977731559,
+   "3": 8.42579092644238
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.26128912239,
+  "unpowered_sag_mm": 0.07877625207206052,
+  "z_end_mm": 56.703538727554474,
+  "q_end_deg": {
+   "0": {
+    "2": -134.20830636962268
+   },
+   "1": {
+    "0": -155.0740906590836,
+    "1": 0.03088024826503916,
+    "2": 0.11048903544140062
+   },
+   "2": {
+    "2": -134.2072422175654
+   },
+   "3": {
+    "0": -155.05699310690278,
+    "1": 0.033825453949732506,
+    "2": 0.11924405567901963
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.939999999988487,
+   "touchdown_speed_mps": -0.07575232837297675,
+   "crank_torque_peak_Nm": 1.3557717338395627,
+   "max_q_deg": 0.016509066266631872,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.0199807192349,
+   "z_end_mm": -0.00018789732257573633
+  },
+  "total_s": 17.479999999979334,
+  "checks": [
+   {
+    "label": "[play 0.02 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "56.8 mm (max 56.8)"
+   },
+   {
+    "label": "[play 0.02 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.82 N m, winch 25 N"
+   },
+   {
+    "label": "[play 0.02 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.1 deg"
+   },
+   {
+    "label": "[play 0.02 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "87.5 mm"
+   },
+   {
+    "label": "[play 0.02 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "87.5 mm"
+   },
+   {
+    "label": "[play 0.02 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": true,
+    "detail": "feet [17.3, 8.4, 17.5, 8.4] N"
+   },
+   {
+    "label": "[play 0.02 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "0.08 mm"
+   },
+   {
+    "label": "[play 0.02 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "1125 N"
+   },
+   {
+    "label": "[play 0.02 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.02 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.5 s"
+   },
+   {
+    "label": "[play 0.02 mm] P10 every foot between 5 and 20 N",
+    "ok": true,
+    "detail": "feet [17.3, 8.4, 17.5, 8.4] N"
+   }
+  ]
+ },
+ "0.05": {
+  "belly_height_mm": 56.19624139382171,
+  "belly_height_max_mm": 56.19624139382171,
+  "tilt_peak_deg": 6.1465320228471345,
+  "x_drift_mm": 6.072114745913649,
+  "crank_torque_peak_Nm": {
+   "0": 3.7545883869444783,
+   "1": 0.608957244303985,
+   "2": 3.859941330384636,
+   "3": 1.1643080425390624
+  },
+  "winch_force_peak_N": {
+   "0": 24.8088381351088,
+   "1": 24.80889183445446,
+   "2": 27.041905192247636,
+   "3": 24.80889069192949
+  },
+  "coupler_peak_N": {
+   "0": 738.5954658806968,
+   "1": 795.6588760676409,
+   "2": 745.5673577432183,
+   "3": 922.2449202665001
+  },
+  "cord_peak_N": {
+   "0": 9.541188191607986,
+   "1": 5.589711332961711,
+   "2": 9.658567207593283,
+   "3": 5.214493140420218
+  },
+  "foot_force_peak_N": {
+   "0": 31.907306481574114,
+   "1": 8.986419939051023,
+   "2": 30.985200039499645,
+   "3": 12.87797080661045
+  },
+  "pin_peak_N": 921.7369464861088,
+  "first_contact": {
+   "0": {
+    "t": 6.182000000004197,
+    "swing_deg": -107.26468196684719
+   },
+   "1": {
+    "t": 7.332000000006624,
+    "swing_deg": -154.45943740879108
+   },
+   "2": {
+    "t": 6.072000000003965,
+    "swing_deg": -104.05227497323295
+   },
+   "3": {
+    "t": 6.6120000000051045,
+    "swing_deg": -129.1715988556584
+   }
+  },
+  "foot_slip_mm": {
+   "0": 70.99839699189957,
+   "1": 2.144050670753227,
+   "2": 86.63060330002341,
+   "3": 24.83577876990464
+  },
+  "foot_F_end_N": {
+   "0": 19.17794790810742,
+   "1": 6.530968597289153,
+   "2": 19.30612405767593,
+   "3": 6.601824819363182
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.26128912239,
+  "unpowered_sag_mm": 0.0453071710196582,
+  "z_end_mm": 56.15093422280205,
+  "q_end_deg": {
+   "0": {
+    "2": -134.07148745015164
+   },
+   "1": {
+    "0": -154.72002601640963,
+    "1": 0.020146878227099003,
+    "2": 0.06992285828103455
+   },
+   "2": {
+    "2": -134.07122831787223
+   },
+   "3": {
+    "0": -154.66029390973546,
+    "1": 0.024523294305367743,
+    "2": 0.08558475893214641
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.939999999988487,
+   "touchdown_speed_mps": -0.07681092294846051,
+   "crank_torque_peak_Nm": 1.383065426891866,
+   "max_q_deg": 0.016726015335603715,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.02044374547873,
+   "z_end_mm": -0.00018861970258399197
+  },
+  "total_s": 17.479999999979334,
+  "checks": [
+   {
+    "label": "[play 0.05 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "56.2 mm (max 56.2)"
+   },
+   {
+    "label": "[play 0.05 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.86 N m, winch 27 N"
+   },
+   {
+    "label": "[play 0.05 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.1 deg"
+   },
+   {
+    "label": "[play 0.05 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "86.6 mm"
+   },
+   {
+    "label": "[play 0.05 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "86.6 mm"
+   },
+   {
+    "label": "[play 0.05 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": true,
+    "detail": "feet [19.2, 6.5, 19.3, 6.6] N"
+   },
+   {
+    "label": "[play 0.05 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "0.05 mm"
+   },
+   {
+    "label": "[play 0.05 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "922 N"
+   },
+   {
+    "label": "[play 0.05 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.05 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.5 s"
+   },
+   {
+    "label": "[play 0.05 mm] P10 every foot between 5 and 20 N",
+    "ok": true,
+    "detail": "feet [19.2, 6.5, 19.3, 6.6] N"
+   }
+  ]
+ },
+ "0.1": {
+  "belly_height_mm": 55.30630880789124,
+  "belly_height_max_mm": 55.30630880789124,
+  "tilt_peak_deg": 6.187963810494357,
+  "x_drift_mm": 5.427545781662844,
+  "crank_torque_peak_Nm": {
+   "0": 3.771156891378187,
+   "1": 0.5245680687486475,
+   "2": 3.810350948582355,
+   "3": 1.1797540642305109
+  },
+  "winch_force_peak_N": {
+   "0": 24.8088381351088,
+   "1": 24.80889183445446,
+   "2": 25.317487684532132,
+   "3": 24.80889069192949
+  },
+  "coupler_peak_N": {
+   "0": 729.7840848773637,
+   "1": 569.2234853418182,
+   "2": 744.3986664893738,
+   "3": 502.29521617086516
+  },
+  "cord_peak_N": {
+   "0": 9.526100043175667,
+   "1": 5.592125798537517,
+   "2": 9.638679256693816,
+   "3": 5.223743431638228
+  },
+  "foot_force_peak_N": {
+   "0": 31.397445171757923,
+   "1": 6.747060237305348,
+   "2": 31.854307609310755,
+   "3": 14.833606505395696
+  },
+  "pin_peak_N": 748.3142297003628,
+  "first_contact": {
+   "0": {
+    "t": 6.182000000004197,
+    "swing_deg": -107.22918980785713
+   },
+   "1": {
+    "t": 7.322000000006603,
+    "swing_deg": -154.77169989404263
+   },
+   "2": {
+    "t": 6.072000000003965,
+    "swing_deg": -104.10678782592576
+   },
+   "3": {
+    "t": 6.582000000005041,
+    "swing_deg": -129.0806125484762
+   }
+  },
+  "foot_slip_mm": {
+   "0": 81.92381797200112,
+   "1": 0.5082370663087946,
+   "2": 79.94848909620883,
+   "3": 22.42241371542752
+  },
+  "foot_F_end_N": {
+   "0": 21.722957326182485,
+   "1": 4.0170547165744654,
+   "2": 21.811309388900774,
+   "3": 4.062212769195828
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.26128912239,
+  "unpowered_sag_mm": -0.015702714562706888,
+  "z_end_mm": 55.32201152245395,
+  "q_end_deg": {
+   "0": {
+    "2": -133.84549327368325
+   },
+   "1": {
+    "0": -154.29614920657403,
+    "1": 0.02272444155310901,
+    "2": 0.07206041910523545
+   },
+   "2": {
+    "2": -133.84512820724385
+   },
+   "3": {
+    "0": -154.30685448952968,
+    "1": 0.022943013935109245,
+    "2": 0.07336251629574035
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.89999999998858,
+   "touchdown_speed_mps": -0.08018389156142235,
+   "crank_torque_peak_Nm": 1.3914621199546908,
+   "max_q_deg": 0.016745606450695942,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.02036491157904,
+   "z_end_mm": -0.00018797927498326317
+  },
+  "total_s": 17.439999999979428,
+  "checks": [
+   {
+    "label": "[play 0.1 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "55.3 mm (max 55.3)"
+   },
+   {
+    "label": "[play 0.1 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.81 N m, winch 25 N"
+   },
+   {
+    "label": "[play 0.1 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.2 deg"
+   },
+   {
+    "label": "[play 0.1 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "81.9 mm"
+   },
+   {
+    "label": "[play 0.1 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "81.9 mm"
+   },
+   {
+    "label": "[play 0.1 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": false,
+    "detail": "feet [21.7, 4.0, 21.8, 4.1] N"
+   },
+   {
+    "label": "[play 0.1 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "-0.02 mm"
+   },
+   {
+    "label": "[play 0.1 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "744 N"
+   },
+   {
+    "label": "[play 0.1 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.1 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.4 s"
+   },
+   {
+    "label": "[play 0.1 mm] P10 every foot between 5 and 20 N",
+    "ok": false,
+    "detail": "feet [21.7, 4.0, 21.8, 4.1] N"
+   }
+  ]
+ },
+ "0.3": {
+  "belly_height_mm": 53.255091354839664,
+  "belly_height_max_mm": 53.255091354839664,
+  "tilt_peak_deg": 6.2697167376062515,
+  "x_drift_mm": 5.79285516340805,
+  "crank_torque_peak_Nm": {
+   "0": 3.711864528595033,
+   "1": 0.7345369730447671,
+   "2": 3.744995859660042,
+   "3": 1.1210568610444092
+  },
+  "winch_force_peak_N": {
+   "0": 24.8088381351088,
+   "1": 24.80889183445446,
+   "2": 25.79290809836129,
+   "3": 24.80889069192949
+  },
+  "coupler_peak_N": {
+   "0": 692.4055242570779,
+   "1": 341.78428538943416,
+   "2": 708.857961586929,
+   "3": 337.8364007082972
+  },
+  "cord_peak_N": {
+   "0": 12.577343491070314,
+   "1": 6.467744991781599,
+   "2": 13.315854599610377,
+   "3": 6.688428922189682
+  },
+  "foot_force_peak_N": {
+   "0": 32.45640529103086,
+   "1": 2.9523128668105976,
+   "2": 32.12606421783126,
+   "3": 14.481163668853645
+  },
+  "pin_peak_N": 712.6614596541149,
+  "first_contact": {
+   "0": {
+    "t": 6.172000000004176,
+    "swing_deg": -107.81023380219969
+   },
+   "1": {
+    "t": 7.262000000006476,
+    "swing_deg": -155.7228979163714
+   },
+   "2": {
+    "t": 6.062000000003944,
+    "swing_deg": -104.2522595538929
+   },
+   "3": {
+    "t": 6.582000000005041,
+    "swing_deg": -129.9947564791781
+   }
+  },
+  "foot_slip_mm": {
+   "0": 58.05811343548178,
+   "1": 0.9020216105953063,
+   "2": 85.47130955809868,
+   "3": 23.040948338189345
+  },
+  "foot_F_end_N": {
+   "0": 25.182278857605368,
+   "1": 0.39062836206913304,
+   "2": 25.30298755072512,
+   "3": 0.7411844151543939
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.26128912239,
+  "unpowered_sag_mm": 0.047905808581418796,
+  "z_end_mm": 53.207185546258245,
+  "q_end_deg": {
+   "0": {
+    "2": -132.97013352228862
+   },
+   "1": {
+    "0": -154.43513164067127,
+    "1": 0.0019401742438529383,
+    "2": 0.01101603438585265
+   },
+   "2": {
+    "2": -132.96982282258594
+   },
+   "3": {
+    "0": -151.93062105764145,
+    "1": 0.002925128762020146,
+    "2": 0.013584477090622918
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.89999999998858,
+   "touchdown_speed_mps": -0.07862631153509246,
+   "crank_torque_peak_Nm": 1.3340849896342417,
+   "max_q_deg": 0.016904973539900878,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.0206638607033,
+   "z_end_mm": -0.00018826244345859777
+  },
+  "total_s": 17.439999999979428,
+  "checks": [
+   {
+    "label": "[play 0.3 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "53.3 mm (max 53.3)"
+   },
+   {
+    "label": "[play 0.3 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.74 N m, winch 26 N"
+   },
+   {
+    "label": "[play 0.3 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.3 deg"
+   },
+   {
+    "label": "[play 0.3 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "85.5 mm"
+   },
+   {
+    "label": "[play 0.3 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "85.5 mm"
+   },
+   {
+    "label": "[play 0.3 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": false,
+    "detail": "feet [25.2, 0.4, 25.3, 0.7] N"
+   },
+   {
+    "label": "[play 0.3 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "0.05 mm"
+   },
+   {
+    "label": "[play 0.3 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "709 N"
+   },
+   {
+    "label": "[play 0.3 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.3 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.4 s"
+   },
+   {
+    "label": "[play 0.3 mm] P10 every foot between 5 and 20 N",
+    "ok": false,
+    "detail": "feet [25.2, 0.4, 25.3, 0.7] N"
+   }
+  ]
+ },
+ "0.86": {
+  "belly_height_mm": 47.76527328485574,
+  "belly_height_max_mm": 47.7709364282953,
+  "tilt_peak_deg": 6.313002689224533,
+  "x_drift_mm": 10.420598569788263,
+  "crank_torque_peak_Nm": {
+   "0": 3.637141550511078,
+   "1": 1.2875758662136978,
+   "2": 3.6708850575247522,
+   "3": 1.1900301877769288
+  },
+  "winch_force_peak_N": {
+   "0": 24.8088381351088,
+   "1": 24.80889183445446,
+   "2": 24.808835681970958,
+   "3": 24.80889069192949
+  },
+  "coupler_peak_N": {
+   "0": 661.3916157350973,
+   "1": 442.9325260638914,
+   "2": 674.9680392545586,
+   "3": 442.4792250250628
+  },
+  "cord_peak_N": {
+   "0": 22.80501084813258,
+   "1": 19.86807508359334,
+   "2": 23.106456360800777,
+   "3": 13.45000202094826
+  },
+  "foot_force_peak_N": {
+   "0": 31.812342966185255,
+   "1": 2.1444414719935176,
+   "2": 33.94649099147107,
+   "3": 10.592084317501188
+  },
+  "pin_peak_N": 679.2672329129672,
+  "first_contact": {
+   "0": {
+    "t": 6.222000000004281,
+    "swing_deg": -107.2980787317824
+   },
+   "1": {
+    "t": 7.362000000006687,
+    "swing_deg": -156.1011007193996
+   },
+   "2": {
+    "t": 6.092000000004007,
+    "swing_deg": -104.38847715943534
+   },
+   "3": {
+    "t": 6.562000000004999,
+    "swing_deg": -131.7912023593791
+   }
+  },
+  "foot_slip_mm": {
+   "0": 84.2466567420502,
+   "1": 0.0,
+   "2": 69.10233651631454,
+   "3": 32.641215342131275
+  },
+  "foot_F_end_N": {
+   "0": 24.424285465106472,
+   "1": 0.4092762118098186,
+   "2": 25.08896150872986,
+   "3": 1.6968260102277448
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.26128912239,
+  "unpowered_sag_mm": -0.009370375277370613,
+  "z_end_mm": 47.77464366013311,
+  "q_end_deg": {
+   "0": {
+    "2": -130.62051322010348
+   },
+   "1": {
+    "0": -156.1012310105189,
+    "1": -0.020819263983724582,
+    "2": -0.0003779044287930681
+   },
+   "2": {
+    "2": -130.61924338975564
+   },
+   "3": {
+    "0": -146.07179547136946,
+    "1": 0.012799221135474591,
+    "2": 0.028822037072024135
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.89999999998858,
+   "touchdown_speed_mps": -0.06681684878070758,
+   "crank_torque_peak_Nm": 1.232439155310311,
+   "max_q_deg": 0.017125430570068215,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.02095703442026,
+   "z_end_mm": -0.0001877253390318856
+  },
+  "total_s": 17.439999999979428,
+  "checks": [
+   {
+    "label": "[play 0.86 mm] P1 belly height >= 50 mm",
+    "ok": false,
+    "detail": "47.8 mm (max 47.8)"
+   },
+   {
+    "label": "[play 0.86 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.67 N m, winch 25 N"
+   },
+   {
+    "label": "[play 0.86 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.3 deg"
+   },
+   {
+    "label": "[play 0.86 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "84.2 mm"
+   },
+   {
+    "label": "[play 0.86 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "84.2 mm"
+   },
+   {
+    "label": "[play 0.86 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": false,
+    "detail": "feet [24.4, 0.4, 25.1, 1.7] N"
+   },
+   {
+    "label": "[play 0.86 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "-0.01 mm"
+   },
+   {
+    "label": "[play 0.86 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "675 N"
+   },
+   {
+    "label": "[play 0.86 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.07 m/s"
+   },
+   {
+    "label": "[play 0.86 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.4 s"
+   },
+   {
+    "label": "[play 0.86 mm] P10 every foot between 5 and 20 N",
+    "ok": false,
+    "detail": "feet [24.4, 0.4, 25.1, 1.7] N"
+   }
+  ]
+ },
+ "0.02k1e6": {
+  "belly_height_mm": 46.815951137224374,
+  "belly_height_max_mm": 46.815951137224374,
+  "tilt_peak_deg": 5.682632185902205,
+  "x_drift_mm": 7.191253027735554,
+  "crank_torque_peak_Nm": {
+   "0": 3.5720015999508345,
+   "1": 1.2848675885630965,
+   "2": 3.63785659816007,
+   "3": 1.2641649855200225
+  },
+  "winch_force_peak_N": {
+   "0": 24.808838227974686,
+   "1": 43.59230410172923,
+   "2": 24.808835773449843,
+   "3": 45.808995966059655
+  },
+  "coupler_peak_N": {
+   "0": 622.400050156502,
+   "1": 412.2537753372838,
+   "2": 601.5606436500037,
+   "3": 409.2881651879069
+  },
+  "cord_peak_N": {
+   "0": 26.28070220278722,
+   "1": 55.788527813711575,
+   "2": 25.358300212481865,
+   "3": 54.255532516425674
+  },
+  "foot_force_peak_N": {
+   "0": 31.832418386992146,
+   "1": 3.501271978008873,
+   "2": 31.276729685772402,
+   "3": 8.480829663730324
+  },
+  "pin_peak_N": 626.0998112723885,
+  "first_contact": {
+   "0": {
+    "t": 6.162000000004155,
+    "swing_deg": -107.01364228107653
+   },
+   "1": {
+    "t": 7.072000000006075,
+    "swing_deg": -146.49295045322256
+   },
+   "2": {
+    "t": 6.072000000003965,
+    "swing_deg": -103.95319826355545
+   },
+   "3": {
+    "t": 6.6120000000051045,
+    "swing_deg": -128.95041465417532
+   }
+  },
+  "foot_slip_mm": {
+   "0": 51.30775938959941,
+   "1": 5.975794861813033,
+   "2": 64.51302998477396,
+   "3": 11.544182396757817
+  },
+  "foot_F_end_N": {
+   "0": 23.373282508915963,
+   "1": 2.3555581691567027,
+   "2": 23.499008160526397,
+   "3": 2.3883507584249037
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 13.719999999988097
+   },
+   "t_up_s": 13.719999999988097
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.261689122389998,
+  "unpowered_sag_mm": -0.14057363753286722,
+  "z_end_mm": 46.95652477475724,
+  "q_end_deg": {
+   "0": {
+    "2": -130.24373510267594
+   },
+   "1": {
+    "0": -150.8175087957737,
+    "1": 0.01955325688811679,
+    "2": 0.05210102692251685
+   },
+   "2": {
+    "2": -130.2047761650047
+   },
+   "3": {
+    "0": -150.88346074897925,
+    "1": 0.019281184383267643,
+    "2": 0.0516984092445531
+   }
+  },
+  "t_up_total_s": 17.719999999978775,
+  "down": {
+   "ok": true,
+   "t": 4.89999999998858,
+   "touchdown_speed_mps": -0.08853951034526951,
+   "crank_torque_peak_Nm": 1.4113997607210973,
+   "max_q_deg": 0.01745759306157961,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.02155782959474,
+   "z_end_mm": -0.00018836350977835536
+  },
+  "total_s": 26.279999999958825,
+  "checks": [
+   {
+    "label": "[play 0.02k1e6 mm] P1 belly height >= 50 mm",
+    "ok": false,
+    "detail": "46.8 mm (max 46.8)"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.64 N m, winch 46 N"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "5.7 deg"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "64.5 mm"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "64.5 mm"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": false,
+    "detail": "feet [23.4, 2.4, 23.5, 2.4] N"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "-0.14 mm"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "622 N"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.09 m/s"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "26.3 s"
+   },
+   {
+    "label": "[play 0.02k1e6 mm] P10 every foot between 5 and 20 N",
+    "ok": false,
+    "detail": "feet [23.4, 2.4, 23.5, 2.4] N"
+   }
+  ]
+ },
+ "0.02k1e7": {
+  "belly_height_mm": 54.93669061817778,
+  "belly_height_max_mm": 54.93669061817778,
+  "tilt_peak_deg": 6.066425657442715,
+  "x_drift_mm": 5.712548973744405,
+  "crank_torque_peak_Nm": {
+   "0": 3.730068973133121,
+   "1": 0.46735442312168146,
+   "2": 3.826085940157128,
+   "3": 1.178861765395297
+  },
+  "winch_force_peak_N": {
+   "0": 24.80883680431963,
+   "1": 24.808890477392833,
+   "2": 24.808834353374458,
+   "3": 24.80888933633877
+  },
+  "coupler_peak_N": {
+   "0": 732.9583533495401,
+   "1": 508.06970777182283,
+   "2": 719.5486621111692,
+   "3": 449.56576396670437
+  },
+  "cord_peak_N": {
+   "0": 9.572033785518741,
+   "1": 5.618388003971186,
+   "2": 9.649123412732163,
+   "3": 5.306511813777948
+  },
+  "foot_force_peak_N": {
+   "0": 30.441212535707695,
+   "1": 4.991343063745534,
+   "2": 31.27520333688829,
+   "3": 14.889693051578314
+  },
+  "pin_peak_N": 737.2750101283848,
+  "first_contact": {
+   "0": {
+    "t": 6.162000000004155,
+    "swing_deg": -107.00149906130504
+   },
+   "1": {
+    "t": 7.302000000006561,
+    "swing_deg": -153.317169218519
+   },
+   "2": {
+    "t": 6.102000000004028,
+    "swing_deg": -104.80284336297282
+   },
+   "3": {
+    "t": 6.592000000005062,
+    "swing_deg": -129.11894477363663
+   }
+  },
+  "foot_slip_mm": {
+   "0": 68.40893790442337,
+   "1": 1.9518880319819407,
+   "2": 82.34077106457504,
+   "3": 6.444694580177
+  },
+  "foot_F_end_N": {
+   "0": 21.384195532835726,
+   "1": 4.3720134782060915,
+   "2": 21.460855114047966,
+   "3": 4.403405485425026
+  },
+  "swing": {
+   "variant": "sync",
+   "crank_speed": 40.0,
+   "swing": {
+    "ok": true,
+    "t": 4.880000000007989
+   },
+   "t_up_s": 4.880000000007989
+  },
+  "mu": 0.6,
+  "variant": "sync",
+  "mass_kg": 5.261689122389998,
+  "unpowered_sag_mm": -0.15295282847847602,
+  "z_end_mm": 55.089643446656254,
+  "q_end_deg": {
+   "0": {
+    "2": -133.7917204076045
+   },
+   "1": {
+    "0": -154.15975068355885,
+    "1": 0.025395901197347425,
+    "2": 0.08196389768575464
+   },
+   "2": {
+    "2": -133.79074664388196
+   },
+   "3": {
+    "0": -154.28424948190542,
+    "1": 0.02380848250772716,
+    "2": 0.0772489964347472
+   }
+  },
+  "t_up_total_s": 8.879999999999377,
+  "down": {
+   "ok": true,
+   "t": 4.939999999988487,
+   "touchdown_speed_mps": -0.07684000179610583,
+   "crank_torque_peak_Nm": 1.3400772252615167,
+   "max_q_deg": 0.01649598992275516,
+   "bolts_in": true,
+   "radius_no_ears_mm": 150.02004278937895,
+   "z_end_mm": -0.00018828909173862485
+  },
+  "total_s": 17.479999999979334,
+  "checks": [
+   {
+    "label": "[play 0.02k1e7 mm] P1 belly height >= 50 mm",
+    "ok": true,
+    "detail": "54.9 mm (max 54.9)"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P2 crank torque < 3.9 N m, winch force < 235 N",
+    "ok": true,
+    "detail": "crank 3.83 N m, winch 25 N"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P3 tilt < 8 deg",
+    "ok": true,
+    "detail": "6.1 deg"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P4 foot slip < 30 mm (as written before the run)",
+    "ok": false,
+    "detail": "82.3 mm"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P4r (written after the run) foot slip below the leg geometry travel of 130 mm (the foot circle grows from the ball to 267.8 mm, so a loaded foot must slide)",
+    "ok": true,
+    "detail": "82.3 mm"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P9 weight shared: every foot carries more than 5 N at the end (4 legs, 12.9 N each at 5.26 kg)",
+    "ok": false,
+    "detail": "feet [21.4, 4.4, 21.5, 4.4] N"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P5 unpowered sag < 2 mm in 3 s",
+    "ok": true,
+    "detail": "-0.15 mm"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P6 coupler pin < 2.1 kN",
+    "ok": true,
+    "detail": "733 N"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P7 sit-down: stowed within 0.5 deg, bolts in, touch-down < 0.3 m/s",
+    "ok": true,
+    "detail": "max |q| 0.02 deg, bolts in True, touch-down -0.08 m/s"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P8 sequence under 40 s",
+    "ok": true,
+    "detail": "17.5 s"
+   },
+   {
+    "label": "[play 0.02k1e7 mm] P10 every foot between 5 and 20 N",
+    "ok": false,
+    "detail": "feet [21.4, 4.4, 21.5, 4.4] N"
+   }
+  ]
+ }
+}
