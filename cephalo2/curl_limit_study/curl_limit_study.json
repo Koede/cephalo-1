@@ -1,0 +1,229 @@
+{
+ "motor": {
+  "stall_Nm": 0.044145000000000004,
+  "stall_A": 1.5,
+  "noload_A": 0.15,
+  "rpm": 1100,
+  "OL": 25.6,
+  "model_OL": 24.7,
+  "model_stall_Nm": 0.05886
+ },
+ "z_motor_bottom_real": 23.4,
+ "lift_ring_top": 24.0,
+ "model_motor_into_ring_mm": 0.6,
+ "options": {
+  "A 4761 kit": {
+   "cup_z": [
+    16.9,
+    23.4
+   ],
+   "cup_r_out": 45.2,
+   "per_driver": {
+    "0": {
+     "frame_mm2_max": 23.4,
+     "z_hit": [
+      17.25,
+      21.25
+     ]
+    },
+    "60": {
+     "frame_mm2_max": 10.2,
+     "z_hit": [
+      17.25,
+      21.75
+     ]
+    },
+    "90": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "120": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "180": {
+     "frame_mm2_max": 25.5,
+     "z_hit": [
+      17.25,
+      21.25
+     ]
+    },
+    "240": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "270": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "300": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    }
+   },
+   "gap_between_30deg_neighbours": 0.0,
+   "frame_notches": [
+    0,
+    60,
+    180
+   ],
+   "below": 5.0,
+   "over": 4.2,
+   "plug": 5.5,
+   "down": 0.0,
+   "g": 0.75,
+   "usd": 4.48,
+   "note": "kit on the BOM's 3072 motor; same as the sleeve driver"
+  },
+  "B 5185 side": {
+   "cup_z": [
+    15.0,
+    23.4
+   ],
+   "cup_r_out": 45.2,
+   "per_driver": {
+    "0": {
+     "frame_mm2_max": 23.4,
+     "z_hit": [
+      15.25,
+      21.25
+     ]
+    },
+    "60": {
+     "frame_mm2_max": 10.2,
+     "z_hit": [
+      15.25,
+      21.75
+     ]
+    },
+    "90": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "120": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "180": {
+     "frame_mm2_max": 25.5,
+     "z_hit": [
+      15.25,
+      21.25
+     ]
+    },
+    "240": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "270": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "300": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    }
+   },
+   "gap_between_30deg_neighbours": 0.0,
+   "frame_notches": [
+    0,
+    60,
+    180
+   ],
+   "below": 6.9,
+   "over": 4.2,
+   "plug": 5.5,
+   "down": 0.0,
+   "g": 1.5,
+   "usd": 5.0,
+   "note": "pre-assembled; overhang side not stated (assumed as A)"
+  },
+  "C 5184 back": {
+   "cup_z": [
+    8.5,
+    23.4
+   ],
+   "cup_r_out": 39.2,
+   "per_driver": {
+    "0": {
+     "frame_mm2_max": 25.5,
+     "z_hit": [
+      8.75,
+      21.25
+     ]
+    },
+    "60": {
+     "frame_mm2_max": 10.2,
+     "z_hit": [
+      8.75,
+      21.75
+     ]
+    },
+    "90": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "120": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "180": {
+     "frame_mm2_max": 25.5,
+     "z_hit": [
+      8.75,
+      21.25
+     ]
+    },
+    "240": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "270": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    },
+    "300": {
+     "frame_mm2_max": 0.0,
+     "z_hit": null
+    }
+   },
+   "gap_between_30deg_neighbours": 0.0,
+   "frame_notches": [
+    0,
+    60,
+    180
+   ],
+   "below": 6.9,
+   "over": 3.5,
+   "plug": 0.0,
+   "down": 6.5,
+   "g": 1.5,
+   "usd": 5.0,
+   "note": "plug and cable bend straight down"
+  }
+ },
+ "stop": {
+  "stroke_mm": 11.08,
+  "bridge_top_now": 69.0,
+  "slider_bottom_at_100": 69.92,
+  "bridge_top_new": 71.58,
+  "grow_mm": 2.58,
+  "firmware_limit_all_four": 0.75,
+  "firmware_limit_one": 0.83,
+  "encoder_counts_per_mm": 896.0,
+  "counts_full_stroke": 9925
+ },
+ "loads": {
+  "winch_margin_real_motor": 1.67,
+  "winch_margin_in_model": 2.2,
+  "sleeve_margin_real_motor": 2.14,
+  "sleeve_margin_in_model": 2.86,
+  "nut_force_at_stall_N": 183.0,
+  "leg_SF_at_stall": 1.24,
+  "current_limit_for_110N_A": 0.96,
+  "slider_on_stop_MPa_at_110N": 5.3,
+  "slider_on_stop_MPa_at_stall": 8.8,
+  "screw_tension_MPa_at_stall": 89.0,
+  "backoff_torque_ratio": 0.39
+ }
+}

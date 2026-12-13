@@ -1,0 +1,128 @@
+<title>Hand3 curl limit study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A design study for stopping a robot hand's four fingers from curling into each other. It compares three motor encoder options under the hub, shows where each fits against the frame, explains a printed hard stop on the winch screw at 85 % curl, and lists motor loads, firmware limits and open questions. Reads like an engineering design review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering design review
+   IDEA a pharmacy-label style spec sheet: decision block, then the evidence boxes
+   PICTURE the plan section of the 8 curl drivers with encoder cups, and the winch leg section with the stop
+   COLOUR white, emerald for the chosen option, pale pink for problems, black ink
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT decision band with key figures, then figure beside its text, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mute:light-dark(#4a5550,#9db3a8);--em:light-dark(#00a86b,#1fc287);--emi:light-dark(#fff,#04140d);--pk:light-dark(#ffd6e0,#4a2430);--rule:light-dark(#d9dedb,#1f3a2e);--card:light-dark(#f4f7f5,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+.top{background:var(--em);color:var(--emi);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.top p{font-size:18px;max-width:72ch}
+.ask{background:var(--emi);color:var(--ink);border-radius:6px;padding:14px 16px;margin-top:18px;max-width:72ch;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:22px}
+.figs div{border-top:2px solid currentColor;padding-top:6px}
+.figs b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;white-space:nowrap}
+.figs span{font-size:14px}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.two.r{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.pick td{background:color-mix(in srgb,var(--em) 14%,transparent)}
+.bad{background:var(--pk);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.alt{background:var(--card)}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+
+<section class="band top"><div class="in">
+<h1>Hand3 curl limit study</h1>
+<p>Recommendation: fit a Pololu 4761 encoder kit to each of the 8 curl motors we already use, cap the curl in firmware at 75 % with all four fingers and 83 % solo, and add a printed stop on each winch leg so no finger can pass 85 % even if the firmware fails.</p>
+<div class="figs">
+<div><b>$36</b><span>8 encoder kits</span></div>
+<div><b>6 g</b><span>added mass</span></div>
+<div><b>+2.58 mm</b><span>leg bridge for the stop</span></div>
+<div><b>3</b><span>frame notches needed</span></div>
+<div><b>896</b><span>counts per mm of stroke</span></div>
+</div>
+<div class="ask">Approve option A and I'll build it in CAD: encoder cups in the lift ring, three frame notches, the bridge stop, and the motor length fix. Then I'll rerun every hand3 check.</div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><img src="fig_encoders.png" alt="Plan sections of the 8 curl drivers with encoder cups for options A, B and C; drivers 0, 60 and 180 meet the frame"></div>
+<div>
+<h2>All three encoders fit, but each needs the same three frame notches</h2>
+<p>Each curl motor stands on the lift ring with its back end pointing down. An encoder adds a board below that end, so the lift ring gets a printed cup under each motor. I checked each cup against the hub frame, slice by slice, using coordinate ranges.</p>
+<ul>
+<li>Cups under drivers 90, 120, 240, 270 and 300 are clear.</li>
+<li>Drivers 0 and 180 meet the frame side walls (23 to 26 mm²) and driver 60 meets a 3 × 3 mm post (10 mm²). Each needs a notch from z 17 to 22 mm for option A. Option C needs these notches over a range three times as tall.</li>
+<li>Cups on drivers 30° apart touch, so neighbouring cups share one wall.</li>
+<li>The encoder board's 4.2 mm overhang and its plug point radially outward, away from the hub centre.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Option A is the shortest, lightest and cheapest</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Option</th><th>Part</th><th>Below motor</th><th>Cup z (mm)</th><th>Extra cost × 8</th><th>Extra mass × 8</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr class="pick"><td data-l="Option"><b>A</b></td><td data-l="Part">4761 kit on the 3072 motor we already list (same as the sleeve driver)</td><td class="n" data-l="Below motor">5.0 mm</td><td class="n" data-l="Cup z">16.9–23.4</td><td class="n" data-l="Cost">$36</td><td class="n" data-l="Mass">6 g</td><td data-l="Verdict">Recommended</td></tr>
+<tr><td data-l="Option"><b>B</b></td><td data-l="Part">5185, the same motor with the encoder fitted, side plug</td><td class="n" data-l="Below motor">6.9 mm</td><td class="n" data-l="Cup z">15.0–23.4</td><td class="n" data-l="Cost">$40</td><td class="n" data-l="Mass">12 g</td><td data-l="Verdict">Works; no soldering, but which side the overhang faces isn't stated</td></tr>
+<tr><td data-l="Option"><b>C</b></td><td data-l="Part">5184, same, back plug</td><td class="n" data-l="Below motor">6.9 + 6.5 mm plug</td><td class="n" data-l="Cup z">8.5–23.4</td><td class="n" data-l="Cost">$40</td><td class="n" data-l="Mass">12 g</td><td data-l="Verdict"><span class="bad">Too tall</span>: plug and cable bend run 6.5 mm further down</td></tr>
+</tbody></table></div>
+<p class="note">Prices and sizes from Pololu product pages, read 2026-12-11. Counts: 12 CPR × 29.86 gear ratio is about 358 counts per output turn.</p>
+</div></section>
+
+<section class="band"><div class="in two r">
+<div>
+<h2>A 2.58 mm taller leg bridge stops the slider at 85 %</h2>
+<p>The winch slider travels down the M2 lead screw as the finger curls. Today it can run the full 11.08 mm stroke to 100 %, where it bottoms at z 69.92 mm. Raising the top of the leg bridge from z 69.0 to 71.58 mm stops it exactly at 85 %. The 0 % stop already exists: the leg top block sits 0.2 mm above the slider.</p>
+<ul>
+<li>Firmware stops at 75 % with all four fingers curling and at 83 % solo, 2 % short of the hard stop.</li>
+<li>The encoder gives 896 counts per mm, 9,925 over the full stroke.</li>
+<li>Homing: drive up gently against the straight (0 %) stop at low current, then zero the count.</li>
+<li>If the slider jams on the stop, the screw needs about 0.39 of its tightening torque to back off, so it releases.</li>
+</ul>
+</div>
+<div><img src="fig_stop.png" alt="Section of one winch leg showing slider positions at 0, 75, 85 and 100 percent and the added red stop block"></div>
+</div></section>
+
+<section class="band alt"><div class="in two">
+<div>
+<h2>With the real motor, every margin is lower than the model said</h2>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Model</th><th>Real motor</th></tr></thead>
+<tbody>
+<tr><td>Stall torque (kg·cm)</td><td class="n">0.60</td><td class="n">0.45</td></tr>
+<tr><td>Winch torque margin</td><td class="n">2.2</td><td class="n">1.67</td></tr>
+<tr><td>Sleeve torque margin</td><td class="n">2.86</td><td class="n">2.14</td></tr>
+<tr><td>Nut force at stall (N)</td><td class="n">–</td><td class="n">183</td></tr>
+<tr><td>Leg safety factor at stall</td><td class="n">–</td><td class="n">1.24</td></tr>
+<tr><td>Slider pressure on the stop (MPa)</td><td class="n">–</td><td class="n">5.3 at 110 N, 8.8 at stall</td></tr>
+<tr><td>Screw tension at stall (MPa)</td><td class="n">–</td><td class="n">89</td></tr>
+<tr><td>Motor length (mm)</td><td class="n">24.7</td><td class="n">25.6</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>Three corrections</h2>
+<ul>
+<li>I said earlier the leg safety factor falls to about 0.9 at stall. With the real motor it is 1.24.</li>
+<li>Setting each DRV8833 current limit to about 0.96 A caps the nut force at the 110 N working load, which keeps the leg at its normal margin even on the stop.</li>
+<li>The real motor is 0.9 mm longer than the model, so its end would sit 0.6 mm into the lift ring. The encoder cup pocket fixes this, and the CAD will use 25.6 mm.</li>
+</ul>
+<h2>Still open</h2>
+<ul>
+<li>How the motor seats in the cup: a ledge on the board rim, outside the 7.65 mm magnet (estimate).</li>
+<li>Pins: 9 encoders need 18 inputs on top of the motor PWM lines, and the parts list has no controller yet.</li>
+<li>8 more 6-wire cables that must flex with the 6 mm lift.</li>
+</ul>
+</div>
+</div></section>
