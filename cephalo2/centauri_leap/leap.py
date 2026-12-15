@@ -46,18 +46,30 @@ PSPEC = [
     ("ha0", 35.0, 0.0, 62.0), ("ha1", 95.0, 60.0, 140.0),        # hind absorb target
     ("kth", 0.6, 0.0, 2.0), ("kthd", 0.08, 0.0, 0.3),            # pitch feedback on the fore pivot while landing (deg/deg, deg/(deg/s))
     ("tst", 0.35, 0.1, 0.8),        # after hind touchdown: time to walk the targets back to the stand
+    # back joint (design study only; ignored when the model has no back joint). + = back rounds (rear end drops)
+    ("sg", 10.0, -20.0, 24.0), ("sp", -10.0, -24.0, 24.0), ("sx", -10.0, -24.0, 24.0), ("sl", 5.0, -24.0, 24.0),
+    ("ksp", 1.0, 0.2, 2.0),
 ]
+STUDY = os.environ.get("CENT_STUDY", "0") == "1"
+HEAD = float(os.environ.get("CENT_HEAD", "0.8")) if STUDY else 1.0     # study: motors may use this share of their peak
 PN = [p[0] for p in PSPEC]; P0 = np.array([p[1] for p in PSPEC]); LO = np.array([p[2] for p in PSPEC]); HI = np.array([p[3] for p in PSPEC])
 
 
+def pad(x):
+    x = np.asarray(x, float)
+    return np.r_[x, P0[len(x):]] if len(x) < len(P0) else x
+
+
 def pdict(x):
-    return dict(zip(PN, np.clip(x, LO, HI)))
+    return dict(zip(PN, np.clip(pad(x), LO, HI)))
 
 
 class Rollout:
-    def __init__(s, xml="centauri1_revC.xml", V_bus=39.6):
+    def __init__(s, xml="centauri1.xml", V_bus=39.6):
         s.sim = S.Sim(xml, V_bus)
         s.stop_jid = {s.sim.m.joint("%s_%s" % (t, jn)).id: t[:4] + "_" + jn for t in ("foreL", "hindL") for jn in ("q0", "q1")}
+        if s.sim.spine: s.stop_jid[s.sim.m.joint("spine").id] = "spine_q"
+        s.sim.mot.head = HEAD
 
     def contacts(s):
         """per tag: (normal force N, tangential N, sole in contact) ; any non-sole floor contact -> flag"""
@@ -97,7 +109,7 @@ class Rollout:
         for step in range(n):
             t = step * dt
             pitch = -d.qpos[root[2]] * D; pitch_rate = -d.qvel[vroot[2]] * D
-            cf, bad = s.contacts() if step % 2 == 0 or record else (cf, bad)
+            cf, bad = s.contacts() if step % 2 == 0 else (cf, bad)   # same contact sampling in search and record, so the replay matches the search
             if bad and mon["bad_contact"] is None and t > 0.05: mon["bad_contact"] = (bad, round(t, 3))
             con = {k: (cf[k + "L"][0] + cf[k + "R"][0]) > 5.0 for k in S.KINDS}
             # contact debouncing
@@ -167,6 +179,20 @@ class Rollout:
                     tg_, Ls = S.gas_torque(k, q1d)
                     d.qfrc_applied[va[(tag, "q1")]] = tg_
                     if Ls < mon["gas_min_mm"]: mon["gas_min_mm"] = Ls
+            if sim.spine:
+                sp = sim.spine; hk = ph["hind"]
+                if hk == "stand": sref = 0.0
+                elif hk == "gather": w = min((t - T_SETTLE0) / P["Tg"], 1.0); sref = (3 * w * w - 2 * w ** 3) * P["sg"]
+                elif hk == "push": sref = P["sp"]
+                elif hk == "ext": sref = P["sx"]
+                elif hk == "swing": sref = P["sl"]
+                else:
+                    sref = P["sl"]
+                    if settle_t is not None and t > settle_t:
+                        w = min((t - settle_t) / P["tst"], 1.0); sref = P["sl"] * (1 - (3 * w * w - 2 * w ** 3))
+                kps = P["ksp"] * sim.spine_nm / (8.0 / D); kds = 0.015 * kps
+                qs = d.qpos[sp["q"]]; ws = d.qvel[sp["v"]]
+                d.ctrl[sp["a"]] = mot.clip("spine", "q", kps * (min(max(sref, -24.0), 24.0) / D - qs) - kds * ws, ws)
             mujoco.mj_step(m, d)
             # ---------------- monitor (left legs; right identical by symmetry)
             if step % 2 == 0 or record:
@@ -192,6 +218,17 @@ class Rollout:
                     if gN > 50: mon["grip_max"] = max(mon["grip_max"], gT / gN)
                     if gN > 50:
                         vs = abs(d.cvel[sim.hoof_b[tag]][3]) if False else None
+                if sim.spine:
+                    sp = sim.spine; tau = d.actuator_force[sp["a"]]; w = d.qvel[sp["v"]]; a = mot.j[("spine", "q")]
+                    mon["tau_frac_j"]["spine_q"] = max(mon["tau_frac_j"].get("spine_q", 0.0), abs(tau) / a["peak"])
+                    mon["speed_frac"] = max(mon["speed_frac"], abs(w) / a["w_free"])
+                    I, Pw = mot.elec("spine", "q", tau, w); busP += Pw
+                    mon["phase_A_max"]["spine_q"] = max(mon["phase_A_max"].get("spine_q", 0.0), I)
+                    qd = d.qpos[sp["q"]] * D; mm = mon["q_minmax"].setdefault("spine_q", [1e9, -1e9]); mm[0] = min(mm[0], qd); mm[1] = max(mm[1], qd)
+                # push saturation: share of the push time with a leg motor at its limit
+                if "push" in (ph["fore"], ph["hind"]):
+                    sat = any(abs(d.actuator_force[act[(k + "L", jn)]]) >= 0.97 * HEAD * mot.j[(k, jn)]["peak"] for k in S.KINDS for jn in ("q0", "q1") if ph[k] == "push")
+                    mon["push_t"] = mon.get("push_t", 0.0) + mdt; mon["push_sat_t"] = mon.get("push_sat_t", 0.0) + mdt * sat
                 bA = busP / mot.V
                 mon["bus_A_max"] = max(mon["bus_A_max"], bA); mon["bus_A_min"] = min(mon["bus_A_min"], bA)
                 mon["energy_J"] += max(busP, 0.0) * mdt
@@ -229,7 +266,8 @@ class Rollout:
                 rec.append(dict(t=t, qpos=d.qpos.copy(), ph=dict(ph), tau={kk: float(d.actuator_force[act[kk]]) for kk in act},
                                 cf={tt: list(cf[tt]) for tt in S.TAGS}, com=d.subtree_com[sim.torso].copy(), pitch=pitch,
                                 tendon={tt: abs(d.qfrc_constraint[va[(tt, "sl")]]) / S.TENDON_R for tt in ("foreL", "hindL")},
-                                qvel={kk: float(d.qvel[va[kk]]) for kk in va}))
+                                qvel={kk: float(d.qvel[va[kk]]) for kk in va},
+                                spine=((float(d.actuator_force[sim.spine["a"]]), float(d.qvel[sim.spine["v"]])) if sim.spine else (0.0, 0.0))))
             if not np.isfinite(d.qpos).all():
                 mon["bad_contact"] = ("diverged", t); break
         # ---------------- outcome
@@ -271,6 +309,7 @@ def cost(o):
     pen += 0.5 * max(mon["tendon_N"] / DYNEEMA_PAIR_N * 3.0 - 1.0, 0.0)     # keep the tendon at SF >= 3
     pen += 1.0 * max(o["phase_end"]["fore"] != "land", 0) + 1.0 * max(o["phase_end"]["hind"] != "land", 0)
     pen += 5.0 * max(0.12 - o["flight"], 0.0) / 0.12                     # a real flight, long enough to reach full extension
+    if STUDY: pen += 2.0 * max(mon["speed_frac"] - 0.85, 0.0)          # study: keep 15 % speed margin on every motor
     gain = 1.5 * min(o.get("air_travel", 0.0), 2.0) + 0.7 * min(f["x"], 2.0) + 0.3 * min(o["dist"], 2.0)   # carry distance, not span
     return -gain + pen
 
@@ -298,7 +337,7 @@ def _eval(args):
     return (c,) + first
 
 
-def search(n_iter=60, seed=1, x0=None, sigma=0.25, xml="centauri1_revC.xml", popsize=16):
+def search(n_iter=60, seed=1, x0=None, sigma=0.25, xml="centauri1.xml", popsize=16):
     import cma, multiprocessing as mp
     span = HI - LO
     z0 = (np.array(x0 if x0 is not None else P0) - LO) / span
@@ -321,7 +360,7 @@ if __name__ == "__main__":
         n_it = int(sys.argv[2]) if len(sys.argv) > 2 else 60; sd = int(sys.argv[3]) if len(sys.argv) > 3 else 1
         start = json.load(open(os.path.join(HERE, "best_params.json")))["x"] if os.path.exists(os.path.join(HERE, "best_params.json")) and "--fresh" not in sys.argv else None
         xmls = os.environ.get("CENT_ROBUST")
-        b = search(n_it, sd, start, xml=xmls.split(",") if xmls else "centauri1_revC.xml", sigma=float(os.environ.get("CENT_SIGMA", 0.15)) if start is not None else 0.25)
+        b = search(n_it, sd, start, xml=xmls.split(",") if xmls else "centauri1.xml", sigma=float(os.environ.get("CENT_SIGMA", 0.15)) if start is not None else 0.25)
         prev = json.load(open(os.path.join(HERE, "best_params.json"))) if os.path.exists(os.path.join(HERE, "best_params.json")) else None
         if prev is None or b[0] < prev["cost"]:
             json.dump(dict(cost=b[0], x=b[1], params=pdict(np.array(b[1])), dist=b[2][1]), open(os.path.join(HERE, "best_params.json"), "w"), indent=1, default=float)
@@ -333,16 +372,23 @@ if __name__ == "__main__":
 
 
 # ------------------------------------------------------------------ record the best leap: numbers, joint angles, replay frames
-def report(x, xml="centauri1_revC.xml", V_bus=39.6, tag=""):
+def report(x, xml="centauri1.xml", V_bus=39.6, tag=""):
     R = Rollout(xml, V_bus); o = R.run(np.array(x), record=True); sim = R.sim; m = sim.m
     mon = o["mon"]; mot = sim.mot
     lim = {"%s_%s" % (k, j): dict(motor=mot.j[(k, j)]["name"], peak_joint_Nm=round(mot.j[(k, j)]["peak"], 1),
                                     rated_joint_Nm=round(mot.j[(k, j)]["rated"], 1), free_speed_deg_s=round(mot.j[(k, j)]["w_free"] * D))
            for k in S.KINDS for j in ("q0", "q1")}
+    if sim.spine:
+        a_ = mot.j[("spine", "q")]
+        lim["spine_q"] = dict(motor=a_["name"], peak_joint_Nm=round(a_["peak"], 1), rated_joint_Nm=round(a_["rated"], 1), free_speed_deg_s=round(a_["w_free"] * D))
+    RANGE_ = dict(RANGE, spine={"q": [-25, 25]})
     peak_tau = {}; peak_w = {}; rms_tau = {}
     for key in lim:
-        k, j = key.split("_"); a = sim.act[(k + "L", j)]; v = sim.va[(k + "L", j)]
-        tt = np.array([r["tau"][(k + "L", j)] for r in o["rec"]]); ww = np.array([r["qvel"][(k + "L", j)] for r in o["rec"]])
+        k, j = key.split("_")
+        if k == "spine":
+            tt = np.array([r["spine"][0] for r in o["rec"]]); ww = np.array([r["spine"][1] for r in o["rec"]])
+        else:
+            tt = np.array([r["tau"][(k + "L", j)] for r in o["rec"]]); ww = np.array([r["qvel"][(k + "L", j)] for r in o["rec"]])
         peak_tau[key] = float(np.abs(tt).max()); peak_w[key] = float(np.abs(ww).max() * D); rms_tau[key] = float(np.sqrt((tt ** 2).mean()))
     rec = o["rec"]
     # flight apex and hoof clearance
@@ -357,11 +403,15 @@ def report(x, xml="centauri1_revC.xml", V_bus=39.6, tag=""):
         joints={key: dict(lim[key], peak_Nm=round(peak_tau[key], 1), peak_frac=round(peak_tau[key] / lim[key]["peak_joint_Nm"], 2),
                           rms_Nm=round(rms_tau[key], 1), peak_speed_deg_s=round(peak_w[key]), speed_frac=round(peak_w[key] / lim[key]["free_speed_deg_s"], 2),
                           phase_A_peak=round(mon["phase_A_max"].get(key, 0), 1), range_used_deg=[round(v, 1) for v in mon["q_minmax"][key]], stop_load_Nm=round(mon["stop_Nm_j"].get(key, 0.0), 1),
-                          range_deg=RANGE[key.split("_")[0]][key.split("_")[1]]) for key in lim},
+                          range_deg=RANGE_[key.split("_")[0]][key.split("_")[1]]) for key in lim},
+        legk=sim.legk, spine_nm=sim.spine_nm, m_total_kg=round(sim.m_total, 2), motor_headroom=HEAD,
+        push_s={k: (round(o["st"]["lo"][k] - o["st"]["t_push_" + k], 3) if o["st"]["lo"][k] is not None and ("t_push_" + k) in o["st"] else None) for k in S.KINDS},
+        push_saturated_share=round(mon.get("push_sat_t", 0.0) / max(mon.get("push_t", 1e-9), 1e-9), 2),
+        speed_frac_max=round(mon["speed_frac"], 2),
         bus_A_peak=round(mon["bus_A_max"], 1), bus_A_regen_peak=round(mon["bus_A_min"], 1), energy_J=round(mon["energy_J"], 0),
         ground_force_peak_N=dict((k, round(v)) for k, v in mon["grf_max"].items()),
         landing_force_peak_N=dict((k, round(v)) for k, v in mon["grf_land"].items()),
-        landing_force_peak_bw=dict((k, round(v / (S.INFO["m_total"] * 9.81), 2)) for k, v in mon["grf_land"].items()),
+        landing_force_peak_bw=dict((k, round(v / (sim.m_total * 9.81), 2)) for k, v in mon["grf_land"].items()),
         grip_max=round(mon["grip_max"], 2), slip_peak_m_s=round(mon["slip_max"], 3), slide_mm=round(mon.get("slide_mm", 0.0), 1),
         tendon_peak_N=round(mon["tendon_N"]), tendon_SF=round(DYNEEMA_PAIR_N / max(mon["tendon_N"], 1), 1),
         gas_min_len_mm=round(mon["gas_min_mm"], 1), gas_bottom_mm=S.INFO["gas"]["fore"]["Lc"],
