@@ -10,22 +10,32 @@ Elbow / hock are slaved to the flex joint by equality constraints (the crossed D
 Body (chassis, Cephalo-2 docked, tail, battery) = 41.65 kg total - 17.47 kg legs; its centre of mass is placed so the robot's
 centre of mass at the stand is where the Nov 20 study put it (87.5 mm ahead of the body origin, 450 mm up: 60 % on the fores);
 its pitch inertia is an estimate (box 0.75 x 0.35 m: 1.4 kg m2), varied in the sensitivity runs.
-    python3 build_model.py -> centauri1_revC.xml, model_info.json, leg_meshes.json (viewer)"""
+    python3 build_model.py -> centauri1.xml, model_info.json, leg_meshes.json (viewer)"""
 import os, sys, json, io, contextlib
 import numpy as np
 import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SNAP = os.path.join(HERE, "legs_revC_snapshot")
+LEGS_REV = os.environ.get("CENT_LEGS", "D")                     # "D" (current) or "C"
+SNAP = os.path.join(HERE, "legs_rev%s_snapshot" % LEGS_REV)
 sys.path.insert(0, SNAP)
 with contextlib.redirect_stdout(io.StringIO()):
     import hippos_legs_cad as C
     import legs_cad_verify as V
 
 D2R = np.pi / 180
-M_TOTAL = 41.65                       # Centauri-1, rev C (hippos1-legs-v3-revC notes)
+M_TOTAL_C = 41.65                     # Centauri-1 with rev C legs (hippos1-legs-v3-revC notes)
+# the body (chassis, Cephalo-2 docked, tail, battery) does not change with the leg revision: 24.18 kg, CoM placed in the
+# rev C model so the whole robot's CoM sat where the Nov 20 study put it.  Rev D keeps that body and its CoM.
+M_BODY_FIXED = 24.176971308425323; C_BODY_FIXED = np.array([115.82669221391052, 0.0, 477.0743244378977])
 COM_ROBOT = np.array([87.5, 0.0, 450.0 + float(os.environ.get("CENT_DZ", "0"))])  # mm, body frame at the stand (study: 60 % weight on the fore pair; height est.)
 I_BODY_PITCH = float(os.environ.get("CENT_IBODY", "1.4"))   # kg m2 about the body's own CoM (est.)
+# design study (back joint + stronger leg motors, 2026-12-15); both off by default, so the default model is unchanged
+SPINE_NM = float(os.environ.get("CENT_SPINE_NM", "0"))      # >0: body split at a powered pitch joint ("back joint"), peak N m
+SPINE_X = np.array([float(os.environ.get("CENT_SPINE_X", "50")), 0.0, 470.0])   # hinge, mm, body frame (between the pivots)
+SPINE_REAR = 0.40                     # share of the 24.18 kg body behind the hinge (est.: battery + tail + hind half of the chassis)
+LEGK = float(os.environ.get("CENT_LEGK", "1"))              # leg motor torque x LEGK (same speed); motor mass grows x LEGK
+TORQUE_DENSITY = 65.0                 # N m per kg of motor (RobStride 03 / 04 / 06 average 58 to 85), for the added masses
 EXTRA_LEG = 0.045 + 0.055             # gas spring, toggle / lines / fasteners (est., as in hippos_legs_cad totals)
 
 # which CAD nodes ride on which sim body
@@ -99,7 +109,7 @@ def gas_table(L):
     return dict(q=q.tolist(), L=Ls.tolist(), Le=g["Le"], Lc=g["Lc"])
 
 
-def build(ibody=I_BODY_PITCH, out_xml="centauri1_revC.xml", info_out="model_info.json"):
+def build(ibody=I_BODY_PITCH, out_xml="centauri1.xml", info_out="model_info.json"):
     info = dict(legs={}, gas={})
     legs = {}
     for k in KINDS:
@@ -110,7 +120,6 @@ def build(ibody=I_BODY_PITCH, out_xml="centauri1_revC.xml", info_out="model_info
                                masses={g: round(v["m"], 4) for g, v in b.items()}, pivot=C.LEG[k]["pivot"].tolist(),
                                delta=C.LEG[k]["delta"], range=V.RANGE[k], stand=C.STAND[k], hoof_const=b["hoof"]["const"])
     m_legs = 2 * sum(v["m"] for v in legs["fore"].values()) + 2 * sum(v["m"] for v in legs["hind"].values())
-    m_body = M_TOTAL - m_legs
     # leg CoM at the stand pose (q0, q1 from C.STAND) to place the body CoM
     tot = np.zeros(3); mtot = 0.0
     for k in KINDS:
@@ -123,17 +132,26 @@ def build(ibody=I_BODY_PITCH, out_xml="centauri1_revC.xml", info_out="model_info
             Tr = T[nd] @ np.linalg.inv(T0[nd])
             c = (Tr @ np.r_[v["c"], 1])[:3] + [piv[0], 0, piv[2]]
             tot += 2 * v["m"] * c; mtot += 2 * v["m"]
-    c_body = (COM_ROBOT * M_TOTAL - tot) / m_body; c_body[1] = 0.0
+    if LEGS_REV == "C":
+        M_TOTAL = M_TOTAL_C; m_body = M_TOTAL - m_legs
+        c_body = (COM_ROBOT * M_TOTAL - tot) / m_body; c_body[1] = 0.0
+    else:
+        m_body = M_BODY_FIXED; M_TOTAL = m_body + m_legs
+        c_body = C_BODY_FIXED + [0.0, 0.0, float(os.environ.get("CENT_DZ", "0"))]
+    com_robot = (c_body * m_body + tot) / M_TOTAL; com_robot[1] = 0.0
     info.update(m_legs=m_legs, m_body=m_body, c_body_mm=c_body.tolist(), i_body_pitch=ibody, m_total=M_TOTAL,
-                com_robot_mm=COM_ROBOT.tolist())
+                com_robot_mm=com_robot.tolist(), legs_rev=LEGS_REV)
 
     A = C.S.ACT
     ACT = dict(fore=dict(q0=("RobStride 03", 1.0), q1=("RobStride 04", 22 / 46)), hind=dict(q0=("RobStride 06", 1.0), q1=("RobStride 06", 1.0)))
+    # study: swap motors / reductions, e.g. CENT_ACT="fore.q0=RobStride 04:1;hind.q1=RobStride 06:1.5" (ratio = joint/motor torque)
+    for it in filter(None, os.environ.get("CENT_ACT", "").split(";")):
+        kj, v = it.split("="); kk, jj = kj.strip().split("."); nn, rr = v.rsplit(":", 1); ACT[kk][jj] = (nn.strip(), float(rr))
     arm = {k: {j: A[n]["j_rotor"] * A[n]["gear"] ** 2 * r ** 2 for j, (n, r) in ACT[k].items()} for k in KINDS}
     info["act"] = {k: {j: dict(name=n, ratio=r, armature=arm[k][j]) for j, (n, r) in ACT[k].items()} for k in KINDS}
 
     X = []
-    X.append('<mujoco model="centauri1_revC">')
+    X.append('<mujoco model="centauri1">')
     X.append('  <compiler angle="degree" autolimits="true"/>')
     X.append('  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81"><flag warmstart="enable"/></option>')
     X.append('  <default><geom contype="0" conaffinity="0" group="1"/><joint damping="0.05"/></default>')
@@ -144,19 +162,48 @@ def build(ibody=I_BODY_PITCH, out_xml="centauri1_revC.xml", info_out="model_info
     X.append('      <joint name="rootz" type="slide" axis="0 0 1" pos="%s" damping="0"/>' % fmt(COM_ROBOT * 1e-3))
     X.append('      <joint name="rooty" type="hinge" axis="0 1 0" pos="%s" damping="0"/>' % fmt(COM_ROBOT * 1e-3))
     # body inertial: body + the four leg torso-group masses (rocker, cradle, yoke)
-    items = [(m_body, c_body, np.diag([0.8e6, ibody * 1e6, 1.4e6]))]
+    motor_m = {k: 2 * sum(A[n]["m"] for n, r in ACT[k].values()) for k in KINDS}       # both sides
+    extra = {k: motor_m[k] * (LEGK - 1.0) for k in KINDS}                               # bigger leg motors (study)
+    spine_m = SPINE_NM / TORQUE_DENSITY if SPINE_NM > 0 else 0.0
+    front, rear = [], []
+    if SPINE_NM > 0:
+        m_r = SPINE_REAR * m_body; m_f = m_body - m_r
+        c_r = np.array([-130.0, 0.0, c_body[2]]); c_f = (c_body * m_body - c_r * m_r) / m_f
+        I_pts = (m_f * (c_f[0] - c_body[0]) ** 2 + m_r * (c_r[0] - c_body[0]) ** 2) * 1e-6
+        I_own = max(ibody - I_pts, 0.1)
+        def seg(fr):
+            ix, iy = 0.8e6 * fr, I_own * fr * 1e6
+            return np.diag([ix, iy, min(1.4e6 * fr, 0.98 * (ix + iy))])
+        front.append((m_f, c_f, seg(m_f / m_body))); rear.append((m_r, c_r, seg(m_r / m_body)))
+        front.append((spine_m, SPINE_X.copy(), np.eye(3) * 200.0))
+    else:
+        front.append((m_body, c_body, np.diag([0.8e6, ibody * 1e6, 1.4e6])))
     for k in KINDS:
-        piv = C.LEG[k]["pivot"]; v = legs[k]["torso"]
+        piv = C.LEG[k]["pivot"]; v = legs[k]["torso"]; tgt = rear if (SPINE_NM > 0 and k == "hind") else front
         for s in SIDES:
             c = v["c"] * [1, s, 1] + [piv[0], s * piv[1], piv[2]]; I = v["I"].copy()
             if s < 0: I[0, 1] = I[1, 0] = -I[0, 1]; I[1, 2] = I[2, 1] = -I[1, 2]
-            items.append((v["m"], c, I))
-    m, c, I = combine(items)
+            tgt.append((v["m"], c, I))
+            if extra[k] > 0: tgt.append((extra[k] / 2, np.array([piv[0], s * piv[1], piv[2]]), np.eye(3) * 500.0))
+    info.update(spine_nm=SPINE_NM, legk=LEGK, added_motor_kg=extra, spine_motor_kg=spine_m, m_total=M_TOTAL + sum(extra.values()) + spine_m)
+    m, c, I = combine(front)
     X.append('      <inertial pos="%s" mass="%.5f" fullinertia="%s"/>' % (fmt(c * 1e-3), m, fmt(I[[0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]] * 1e-6)))
-    X.append('      <geom name="bodybox" type="box" size="0.36 0.13 0.09" pos="0.05 0 0.52" contype="1" conaffinity="0" rgba=".8 .8 .8 .3"/>')
+    if SPINE_NM > 0:
+        X.append('      <geom name="bodybox" type="box" size="0.18 0.13 0.09" pos="0.23 0 0.52" contype="1" conaffinity="0" rgba=".8 .8 .8 .3"/>')
+    else:
+        X.append('      <geom name="bodybox" type="box" size="0.36 0.13 0.09" pos="0.05 0 0.52" contype="1" conaffinity="0" rgba=".8 .8 .8 .3"/>')
+    HO = SPINE_X * 1e-3
     eq = []; acts = []
     for k in KINDS:
         piv = C.LEG[k]["pivot"] * 1e-3; b = legs[k]; rg = V.RANGE[k]
+        if SPINE_NM > 0 and k == "hind":
+            # rear half of the body on a powered pitch joint; the hind legs ride on it
+            mr, cr, Ir = combine(rear)
+            X.append('      <body name="rear" pos="%s">' % fmt(HO))
+            X.append('        <inertial pos="%s" mass="%.5f" fullinertia="%s"/>' % (fmt(cr * 1e-3 - HO), mr, fmt(Ir[[0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]] * 1e-6)))
+            X.append('        <joint name="spine" axis="0 -1 0" range="-25 25" solreflimit="0.005 1" armature="0.05"/>')
+            X.append('        <geom name="rearbox" type="box" size="0.18 0.13 0.09" pos="%s" contype="1" conaffinity="0" rgba=".8 .8 .8 .3"/>' % fmt(np.array([-0.13, 0, 0.52]) - HO))
+            piv = piv - HO
         jl = dict(q0=rg["q0"], q1=rg["q1"])
         for s in SIDES:
             tag = "%s%s" % (k, "L" if s > 0 else "R")
@@ -193,12 +240,15 @@ def build(ibody=I_BODY_PITCH, out_xml="centauri1_revC.xml", info_out="model_info
             X.append(ind + '</body>')
             eq.append('    <joint name="%s_tendon" joint1="%s_sl" joint2="%s_q1" polycoef="0 1 0 0 0" solref="0.002 1"/>' % (tag, tag, tag))
             for j in ("q0", "q1"):
-                n, r = ACT[k][j]; pk = A[n]["peak"] / r * (C.S.BELT_EFF if r != 1 else 1.0)
+                n, r = ACT[k][j]; pk = LEGK * A[n]["peak"] / r * (C.S.BELT_EFF if r != 1 else 1.0)
                 acts.append('    <motor name="%s_%s_m" joint="%s_%s" ctrlrange="%.2f %.2f" gear="1"/>' % (tag, j, tag, j, -pk, pk))
+    if SPINE_NM > 0: X.append('      </body>')
     X.append('    </body>')
     X.append('  </worldbody>')
     X.append('  <equality>'); X += eq; X.append('  </equality>')
+    if SPINE_NM > 0: acts.append('    <motor name="spine_m" joint="spine" ctrlrange="%.2f %.2f" gear="1"/>' % (-SPINE_NM, SPINE_NM))
     X.append('  <actuator>'); X += acts; X.append('  </actuator>')
+    X.append('  <custom><numeric name="legk" data="%g"/><numeric name="spine_nm" data="%g"/><numeric name="m_total" data="%g"/></custom>' % (LEGK, SPINE_NM, info["m_total"]))
     X.append('  <sensor>')
     for k in KINDS:
         for s in SIDES:
@@ -242,8 +292,8 @@ def export_meshes():
 
 
 if __name__ == "__main__":
-    xo = os.environ.get("CENT_XML", "centauri1_revC.xml")
-    info = build(out_xml=xo, info_out="model_info.json" if xo == "centauri1_revC.xml" else xo.replace(".xml", "_info.json"))
+    xo = os.environ.get("CENT_XML", "centauri1.xml")
+    info = build(out_xml=xo, info_out="model_info.json" if xo == "centauri1.xml" else xo.replace(".xml", "_info.json"))
     print("legs %.2f kg, body %.2f kg, body CoM %s mm" % (info["m_legs"], info["m_body"], np.round(info["c_body_mm"], 1)))
     for k in KINDS:
         print(k, info["legs"][k]["masses"], {j: round(v["armature"], 4) for j, v in info["act"][k].items()})

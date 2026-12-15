@@ -103,6 +103,23 @@ ul.est { margin: 0; padding-left: 18px; color: var(--ink2); font-size: 12.5px; d
         <table id="loads"></table>
       </div>
       <div class="card">
+        <h2>Why it moves so abruptly</h2>
+        <p class="note">Each leg drives two joints in the plane of the leap: the pivot at the body and the flex joint. The elbow or hock follows the flex joint through its tendon, the hoof swings freely, and the Hippos-1 body has no back joint. A real horse gets much of its reach and smoothness in a bound from flexing and stretching its back and from its fetlocks.</p>
+        <p class="note">Without those, the legs alone have to throw the whole robot. The fores push for only 44 ms and the hinds for about 100 ms, with all four motors at full torque, and the fore pivot then swings forward at its top speed. That is the snap you see. A smoother, longer bound probably needs a powered back joint, or stronger leg motors, as well as a gentler controller.</p>
+        <p class="note">The replay itself now blends between the saved frames (20 ms apart), so it no longer jumps from frame to frame.</p>
+      </div>
+      <div class="card">
+        <h2>Back joint and stronger legs (Dec 15 study)</h2>
+        <p class="note">Tested in the leap model only, on the rev D legs; the leg and body CAD are unchanged. Every motor was held to 80 % of its torque.</p>
+        <ul class="est">
+          <li>Today: 92 mm of air travel, 625 mm span.</li>
+          <li>120 N m back joint plus legs twice as strong: about 255 mm of air travel, 709 mm span, about 9 kg heavier.</li>
+          <li>Bigger RobStride motors don't get there because they are slower; two of today's motors per joint do.</li>
+          <li>Stronger motors make the bound bigger, not smoother. The snap is the controller going straight to full torque.</li>
+        </ul>
+        <p class="note">The replay above is still the first (rev C) leap. Full table in the repo: cephalo2/centauri_leap/README.md.</p>
+      </div>
+      <div class="card">
         <h2>Estimated, not measured</h2>
         <ul class="est" id="est"></ul>
       </div>
@@ -234,11 +251,21 @@ ul.est { margin: 0; padding-left: 18px; color: var(--ink2); font-size: 12.5px; d
   // ---------- playback
   const T0 = frames[0].f[0], T1 = frames[frames.length - 1].f[0];
   let t = T0, speed = 0.25, playing = true, camMode = "follow";
-  function frameAt(tt) { const i = Math.min(frames.length - 1, Math.max(0, Math.round((tt - T0) / (frames[1].f[0] - T0)))); return frames[i]; }
-  const q = new THREE.Quaternion();
+  // Saved frames are 20 ms apart; blend between neighbours so playback does not jump frame to frame.
+  const DT = frames[1].f[0] - T0;
+  function frameAt(tt) {
+    const u = Math.min(frames.length - 1, Math.max(0, (tt - T0) / DT)), i = Math.min(frames.length - 2, Math.floor(u)), a = u - i;
+    const A = frames[i], B = frames[i + 1], near = a < 0.5 ? A : B;
+    return { f: A.f.map((v, k) => v + (B.f[k] - v) * a), qa: A.f, qb: B.f, a, ph: near.ph,
+      pitch: A.pitch + (B.pitch - A.pitch) * a, tq: A.tq.map((v, k) => v + (B.tq[k] - v) * a),
+      gf: Math.round(A.gf + (B.gf - A.gf) * a), gh: Math.round(A.gh + (B.gh - A.gh) * a) };
+  }
+  const q = new THREE.Quaternion(), qB = new THREE.Quaternion();
   function apply(fr) {
     const f = fr.f;
-    names.forEach((n, i) => { const o = 1 + i * 7; const ob = objs[n]; ob.position.set(f[o], f[o + 1], f[o + 2]); q.set(f[o + 4], f[o + 5], f[o + 6], f[o + 3]); ob.quaternion.copy(q); });
+    names.forEach((n, i) => { const o = 1 + i * 7; const ob = objs[n]; ob.position.set(f[o], f[o + 1], f[o + 2]);
+      q.set(fr.qa[o + 4], fr.qa[o + 5], fr.qa[o + 6], fr.qa[o + 3]); qB.set(fr.qb[o + 4], fr.qb[o + 5], fr.qb[o + 6], fr.qb[o + 3]);
+      q.slerp(qB, fr.a); ob.quaternion.copy(q); });
     $("clock").textContent = f[0].toFixed(3) + " s";
     $("phase").innerHTML = `fore <b>${fr.ph[0]}</b> hind <b>${fr.ph[1]}</b> pitch <b>${fr.pitch.toFixed(1)}&deg;</b>`;
     keys.forEach((k, i) => {
