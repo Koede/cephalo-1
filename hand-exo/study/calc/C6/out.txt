@@ -1,0 +1,136 @@
+== 0 ARM GEOMETRY (deploy C switchblade) ==
+  pivot (x-10, y+30), pin axis y; pivot->bit tip 120 mm (calc); deployed tip 16 mm past fingertip (calc)
+  arm box 16.0x14.0 wall 2.0 (guess): A 104 mm2, I_lat 2659, I_vert 3339 mm4, J 4342 mm4 (calc)
+  stowed: arm points -x, pod x-50..-110, bit nose x~-130 = 20 mm past wrist crease x-110 (guess crease) (calc)
+  swing over the top: peak height ~140 mm above dorsum at 90 deg (calc, 20 mm boss guess)
+
+== 1 MASS BUDGET ==
+  H dorsal plate PETG 65x55x2.5 +15% ribs                     9.8 g x=  -40 (calc from guessed geometry (as C2))
+  H radial pivot boss + lugs + landing stop                   3.0 g x=  -10 (guess)
+  H 2x 20x40 foam pads                                        1.5 g x=  -40 (guess)
+  H palm strap + magnetic buckle                              8.0 g x=  -50 (guess (as C2))
+  H TPU thumb-web + index/middle web loops (push path)        4.0 g x=  -20 (guess)
+  H arm servo ES08MA II                                      12.0 g x=  -20 (looked up: https://www.getfpv.com/electronics/servos/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model.html)
+  H servo slip clutch (torque limit) washers/spring           1.5 g x=  -10 (guess)
+  H 2x MR63ZZ bearings + 3 mm steel pin                       1.4 g x=  -10 (looked up: https://www.lily-bearing.com/products/mr63zz/ (0.28 g) + pin calc)
+  H over-centre toggle latch + spring                         2.0 g x=   -5 (guess)
+  H cradle: 2.2 g servo + 3 petals + links (plate-mounted)    8.0 g x=    5 (seed wrap 8 g (guess); servo 2.2 g brief)
+  H electronics block incl. 8.3 g cell (ON PLATE as specified)  25.0 g x=  -55 (guess (seed 25 g))
+  H armour cover scales (look)                                6.0 g x=  -35 (guess)
+  H cable loop across pivot                                   1.0 g x=  -10 (guess)
+  A ARM box PETG x-10..80                                     8.9 g x=   35 (calc from guessed section)
+  A POD: Pololu HP 6V 298:1                                   9.5 g x=   55 (looked up: https://www.pololu.com/product/994/specs (seed))
+  A POD: motor clamp + shell                                  4.0 g x=   60 (guess)
+  A POD: dovetail seat + module shell                         5.0 g x=   70 (iface.md A 3+2 g (guess))
+  A POD: 6 pogo pins + pads                                   1.0 g x=   70 (guess)
+  A POD: magnetic hex bit holder                              2.0 g x=   90 (guess)
+  A POD: H4 bit 28 mm                                         3.0 g x=  100 (guess (seed))
+  A POD: TPU sleeve + thermistor                              1.0 g x=   60 (guess)
+  A wiring along arm                                          1.5 g x=   30 (guess)
+  O thumb rocker ring on middle finger + lead                 3.0 g x=   40 (guess (as C2))
+  m_f = 0 g (calc: finger bare); plate zone 83.1 g; moving arm+pod 35.9 g; other 3.0 g
+  m_t = 122.1 g (calc)  [seed guess was ~150 g]
+  arm CoM deployed x=58, stowed x=-78 (calc)
+  M_MCP = 0 (calc); M_wrist stowed 0.078, deployed 0.126 N*m (calc)
+  FIX cell rule: electronics to wrist pod x~-130 + 6 g strap (guess) -> m_t 128 g
+
+== 2 DRIVE (D1 Pololu HP 6V 298:1, DRV8830 1 A cap, U3V40F6 6 V) ==
+  298:1 stall 0.39 N*m (seed, pololu 994) -> 1 A cap 0.234 N*m, rpm@0.1 = 74 (calc, linear T-n, I_free 0.1 A guess)
+  alt 150:1 stall 0.235 -> 0.141 N*m, rpm@0.1 = 121 (calc)
+  M3x10 into PETG: 20 turns -> 16.1 s at 74 rpm (calc) -> NOT a <=5 s burst, 8 kPa rule applies
+  M2x6 into brass insert: 15 turns -> 12.1 s at 74 rpm (calc) -> NOT a <=5 s burst, 8 kPa rule applies
+  cell current at 1 A motor cap 1.91 A (calc, 85 % boost guess)
+
+== 3 REACTION PATHS (arm root -> plate -> hand) ==
+  TWIST about x: pads 20x40 at y+/-25 (L 50 mm): T_anchor 8 kPa = 0.240, 16 kPa = 0.560 N*m (calc)
+  T_usable = min(0.234, 0.240) = 0.234 N*m (calc); pad p at T_drive 7.8 kPa
+  pivot: twist about x is a moment across the y-pin: 0.234/20 mm bearing span = 11.7 N per bearing (calc)
+  PUSH 30 N along arm: line 8 mm below pin -> 0.24 N*m onto landing stop (design sense), 67 N -> 0.54 N*m (calc); servo carries 0
+  pin 3 mm double shear at 67 N: 4.7 MPa (calc) trivial
+  AXIAL push into hand, no fingertip cup: split between thumb-web loop (y+35) and index/middle web loop (y-10) to balance yaw
+    thumb web 18.7 N -> 31 kPa; index/middle web 11.3 N -> 19 kPa (calc, 2 legs, r15 w20 as C4)
+    -> FAILS 16 kPa burst (and drive is >5 s). At 15 N push (0.1 N*m level): 16 kPa worst
+    FIX as C4: wrist cuff + hinged link, 14.2 kPa during push (C4 calc), +~25 g (guess), still >5 s
+  NOT SCORED (as C2/C4): plate yaw from 3 N lateral at 120 mm = 0.36 N*m on skin-held plate
+  deployed arm weight pitch on plate (palm down): 0.034 N*m -> 1.1 kPa extra on front pads (calc, 40 mm x-spacing)
+
+== 4 BIT-TIP LATERAL DEFLECTION (3 N lateral = 10 % of 30 N push, guess as C2; + 0.2 N*m) ==
+  arm bending (y) 0.32 mm [z: 0.26] (calc, PETG E 2 GPa)
+  pivot bearing play 2x0.01 mm / 20 mm span x 120 mm = 0.12 mm (calc, play guess)
+  over-centre latch lash 0.15 mm at tip (guess, preloaded toggle)
+  arm torsion 0.41 deg x 3 mm offset = 0.02 mm (calc)
+  plate roll 0.92 deg x 19 mm = 0.30 mm (calc, C2 tissue guess)
+  TOTAL = 0.92 mm (calc); no finger-friction path (finger bare)
+  arm root bending at 3x(3 N x 120 mm): 2.8 MPa vs 15 MPa (calc) pass
+
+== 5 DEPLOY SWING / WRAP ==
+  180 deg flip 0.30 s no-load at 6 V (calc from 0.10 s/60 deg, looked up: https://rees52.com/products/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-rs1343); loaded ~0.4 s (guess)
+  arm inertia 176 kg*mm2 (calc); avg tip speed 1.26 m/s, peak ~1.9 m/s (calc)
+  servo torque needed ~0.048 N*m (accel + gravity) vs 2.0 kg*cm = 0.196 N*m at 6 V (looked up: https://rees52.com/products/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-rs1343) -> 25 %
+  slip clutch set ~0.08 N*m -> 0.7 N static at tip; tip KE at peak 22 mJ (calc) - low energy, but bit point near face
+  servo stall (failed clutch) 0.196 N*m -> 1.6 N at tip (calc)
+  landing beside index: pod inner face to finger side ~1 mm (calc: y18 - 7 half-pod - 10 half-finger) -> closing rigid edge at ~1 m/s
+  cradle: 2.2 g servo ~0.1 kg*cm (brief) on 8 mm horn -> stall 1.23 N on 540 mm2 = 2.3 kPa (calc) -> naturally safe; squeeze target 0.8-1.6 N marginal
+  cradle close ~0.15-0.2 s (guess), petal tip speed < 0.2 m/s (guess)
+
+== 6 ENERGY / RUNTIME ==
+  session base 89 mAh / 140 mAh with margins (seed) + 60 flips x 0.4 s x 0.5 A = 3.3 mAh (calc, 0.5 A guess)
+  BT2.0 300 mAh (seed looked up betafpv) -> 62 min (calc)
+  peak 1.91 A motor; servo never with motor (firmware) vs 9 A rating
+  10 s stall 1 A: 3.75 W, ~8 K rise in 9.5 g motor (calc) -> pod sits ~1 mm from index side: air gap + TPU + 40 C lockout
+
+== 7 COST (USD) ==
+  Pololu 298:1 HP 6V                                         $ 23.95 (looked up: https://www.pololu.com/product/994/specs (C2))
+  XIAO nRF52840 Sense (IMU for clear-zone)                   $ 16.82 (looked up: https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense (C2))
+  U3V40F6 boost                                              $  9.95 (looked up: https://www.pololu.com/product/4013)
+  DRV8830 breakout                                           $  8.00 (guess)
+  BETAFPV BT2.0 300 mAh pack                                 $ 20.00 (guess (as C2))
+  1S PCM + 3 A polyfuse + thermistor                         $  4.00 (guess)
+  ES08MA II servo                                            $ 16.49 (looked up: https://racedayquads.com/products/emax-es08ma-ii-12g-analog-metal-gear-servo)
+  2.2 g micro servo (cradle)                                 $  5.00 (guess)
+  magnetic buckle                                            $ 12.00 (guess (as C2))
+  MR63ZZ bearings 10-pack + 3 mm pin                         $  6.00 (guess)
+  pogo pins + pads                                           $  8.00 (guess)
+  magnetic hex bit holder                                    $  3.00 (guess)
+  springs, toggle, clutch washers, screws, inserts, magnets  $ 10.00 (guess)
+  SPDT rocker ring + wire/JST + cradle microswitch           $  6.00 (guess)
+  TPU web loops, foam liner, Velcro                          $  6.00 (guess)
+  laser Picotronic DI650-1-3 1 mW                            $ 25.00 (guess (as C2))
+  tester module (INA219/ADC parts)                           $  5.00 (guess)
+  filament 130 g (x3 iterations, guess) x $0.03 = $3.89   TOTAL = $189 (calc)
+
+== 8 BUILD EFFORT / PARTS ==
+  plate + palm strap + web loops fit                                              10 h (guess)
+  arm, bearings, over-centre latch, landing stop                                  14 h (guess)
+  servo mount + slip clutch + current limit                                        6 h (guess)
+  cradle petals + 2.2 g servo + press switch                                      10 h (guess)
+  pod: motor, bit holder, dovetail, pogo                                           8 h (guess)
+  wiring incl. 180 deg cable loop + dead-man brake                                 8 h (guess)
+  firmware: arm sequence, IMU clear-zone, cradle, drive limit, ID, BLE, thermistor  16 h (guess)
+  laser + tester modules                                                           6 h (guess)
+  fit on Forest + swing/push tests                                                10 h (guess)
+  total 88 h -> 3 deductions (calc)
+  actuators 3 (drive motor, arm servo, cradle servo); bought lines 17; printed parts ~9 (guess)
+
+== SCORES ==
+K1 T_usable 0.234 N*m -> 8.68; rpm@0.1 74; defl 0.92 mm; pen -3 -> 5.68
+   alt 150:1: T 0.141, 121 rpm -> 5.23
+   PASS  1 plate buckle + cradle bias-open/pull tab; arm not on finger, slide off ~6 s (guess)
+   PASS  2 cradle 2.2 g servo stall 2.3 kPa; arm servo never squeezes
+   PASS  3 SPDT rocker in series with DRV8830 enable, release = brake (design, power.md)
+   FAIL  4 arm rigid on plate: dead battery -> cradle opens, index curls, latched arm tip ~85 mm past fist front; 120 mm swing only gated by momentary press + firmware IMU
+   FAIL  5 electronics/cell on plate distal of wrist crease (as specified)
+   PASS  6 pod beside index: 1 mm air gap + TPU sleeve + 40 C thermistor lockout (design)
+   PASS  7 Class 2 1 mW, DET + pull-down, arrives OFF
+   FAIL  8 arm lands beside index/thumb web at ~1 m/s, rigid edge, ~1 mm gap
+K2 5/8 -> 6.25  MUST FIX BEFORE BUILD (check 5)
+   fixed variant: wrist pod (5) + TPU bumper and stop keeping pod >=12 mm off skin, slow last 30 deg (8) -> 7/8 = 8.75; check 4 is inherent
+K3 points {'auto-wrap': 2, 'extend': 1, 'aim': 1, 'holster': 1, 'look': 2, 'tech': 2} = 9/12 -> 7.50
+   extend=1: servo flip beside (y+18) not along the finger, armed by a press, not by straightening; aim=1: plate-fixed, finger is sight line
+K4 m_f 0 g->10.0, m_t 122 g->8.20, p_c 5.0 kPa (web loop preload)->9.25, don+doff 15 s (guess) -1 (pen pinch/write vs thumb-web loop, guess)->8.00 => 8.86
+   note: stowed arm runs 20 mm past wrist crease -> wrist extension limited to ~40 deg (guess)
+K5 deductions {'bench: arm lash/stiffness + over-centre latch under 30-67 N': 1, 'bench: cradle press trigger + 2.2 g servo petals squeeze': 1, 'bench: push path via web loops / plate yaw on skin': 1, 'build hours': 3} -> 4  (no precision parts: bought MR63 bearings; all hobby-source parts)
+K6 swap 4 s (guess, as C2 dovetail; arm-tip seat reachable deployed) ->8.0, seat A passes x3 (iface calc) ->10, types driver/laser/tester/light ->8 => 8.67
+K7 cost $189 -> 2.96
+WEIGHTED TOTAL = 65.0 / 100
+  with fixes (wrist pod +6 g, landing bumper): 69.9 / 100

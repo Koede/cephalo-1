@@ -1,0 +1,141 @@
+== 0 GEOMETRY: bevel axes must intersect -> hinge pin must sit on the shaft line ==
+  straight bevel needs pinion axis (y) to intersect shaft axis (x): hinge pin at z=+12, i.e. 24 mm above the anatomical MCP axis (calc)
+   MCP flex 15 deg: finger slides   6.2 mm distal and  0.8 mm down relative to carrier (calc, 2-hinge offset model)
+   MCP flex 30 deg: finger slides  12.0 mm distal and  3.2 mm down relative to carrier (calc, 2-hinge offset model)
+   MCP flex 60 deg: finger slides  20.8 mm distal and 12.0 mm down relative to carrier (calc, 2-hinge offset model)
+   MCP flex 80 deg: finger slides  23.6 mm distal and 19.8 mm down relative to carrier (calc, 2-hinge offset model)
+  with fingertip 6 mm short of sleeve end, flexion inside the sleeve is limited to ~14 deg (calc) -> fist/mug impossible while inserted;
+  fixes: (a) prismatic slide between hinge and sleeve (+1 mechanism) or (b) lateral hinge coaxial with the anatomical axis, bevel on the radial side,
+  shaft along the radial side of the finger at z~-10 (bit 15 mm off the finger line, blocks thumb pinch when inserted). Stowed state = carrier flipped up, finger out.
+
+== 1 MASS BUDGET ==
+  F carrier tube PETG OD14/ID10 x100 + bosses                  9.2 g  x=  50  (calc from guessed geometry)
+  F driven bevel steel m0.8 z20                                2.5 g  x=   6  (guess)
+  F 2x 684ZZ bearings 4x9x4                                    2.4 g  x=  25  (guess 1.2 g each)
+  F steel shaft 4 mm x 45                                      4.4 g  x=  22  (calc (steel 7.85))
+  F hinge distal half + lock disc                              2.0 g  x=   3  (guess)
+  F iface C carrier half: mag pogo + 2 pins + latch            4.0 g  x=  60  (iface.md C 4 g (guess))
+  F driver module: shell, spline nut, hex plunger, spring, pawl  10.0 g  x=  72  (deploy.md plunger ~5 g + 5 g shell (guess))
+  F H4 bit 28 mm                                               3.0 g  x= 100  (guess (seed))
+  F deploy tendon + return spring + pulley                     1.0 g  x=  40  (guess)
+  F jamming sleeve grains                                      2.6 g  x=  78  (calc 7.5 mL x 0.35 g/cm3 (guess bulk))
+  F jamming sleeve TPU walls                                   2.1 g  x=  78  (calc from guessed geometry)
+  F sleeve rigid cup PETG + filter + fitting                   3.5 g  x=  78  (guess)
+  F vacuum tube + 6-wire flex along carrier                    1.5 g  x=  45  (guess)
+  F carrier armour shells (look)                               3.0 g  x=  50  (guess)
+  H dorsal plate PETG                                          9.8 g  x= -50  (calc from guessed geometry (C2))
+  H 2x 20x40 foam pads                                         1.5 g  x= -45  (guess)
+  H palm/thumb-web strap + one-hand magnetic buckle            8.0 g  x= -50  (guess)
+  H GM2804 gimbal BLDC + AS5048A encoder                      51.0 g  x=   0  (looked up: https://ca.robotshop.com/products/ipower-gm2804-gimbal-motor-w-as5048a-encoder + https://iflight-rc.eu/en/products/ipower-gm2804-gimbal-motor-w-encoder (search snippets; iflight/robotshop pages not fetchable here) (42.3 g bare / 51 g with encoder housing))
+  H printed 5:1 planetary + housing                            8.0 g  x=   0  (guess)
+  H bevel pinion steel m0.8 z20                                2.5 g  x=   0  (guess)
+  H hinge proximal half + 2x MR83 bearings                     3.0 g  x=   0  (guess)
+  H hinge lock: 2.2 g servo + 2 mm steel pin                   2.7 g  x=  -8  (brief 2.2 g + 0.5 g (guess))
+  H motor/gear bracket + gear cover                            5.0 g  x=  -5  (guess)
+  H ZR320-02PM pump                                           15.0 g  x= -40  (guess (wrap.md gives flow/current only))
+  H NO valve (Adafruit FA0520E class 6 V)                      6.0 g  x= -35  (guess (wrap.md 5-10 g))
+  H vacuum pressure sensor                                     1.0 g  x= -35  (guess)
+  H push sensor: sprung shaft stop + hall                      1.0 g  x=  -5  (guess)
+  H SparkFun TMC6300 board                                     2.0 g  x= -60  (guess)
+  H U3V40F9 9 V boost                                          2.0 g  x= -60  (guess)
+  H electronics block (MCU, cell 8.3 g, PCM, fuse, wiring)    25.0 g  x= -40  (seed 25 g (guess); layout puts cell on plate)
+  H dorsal armour + LED arc                                    8.0 g  x= -45  (guess)
+  O rocker ring (arm/dead-man) on middle finger                3.0 g  x=  40  (guess)
+  m_f = 51.2 g (seed guessed ~25 g); m_hand = 151.5 g; other = 3.0 g; m_t = 205.7 g (seed guessed ~180 g) (calc)
+  M_MCP (finger holds carrier, hinge free) = 0.027 N*m = 3 % of ~0.9 N*m extension capacity (calc)
+  M_wrist = 0.217 N*m (calc); fix for K2 check 5 moves the 25 g block to a wrist band at x~-130: +6 g band (guess)
+
+== 2 DRIVE: GM2804 (FOC, SimpleFOC) -> printed 5:1 planetary -> steel bevel 1:1 at hinge -> shaft ==
+  ke = 0.0562 N*m/A (calc from 1700 rpm @ 10 V no-load, looked up: https://ca.robotshop.com/products/ipower-gm2804-gimbal-motor-w-as5048a-encoder + https://iflight-rc.eu/en/products/ipower-gm2804-gimbal-motor-w-encoder (search snippets; iflight/robotshop pages not fetchable here))
+  stall at 9 V: 1.00 A x ke = 0.0562 N*m motor -> 0.227 N*m at bit (calc, eff 0.81 guess)
+  (with robotshop 5.57 ohm it would be 0.366 N*m; iFlight 'load torque 250-350 g*cm' = 0.025-0.034 N*m is consistent with ~half stall)
+  T_drive = min(stall chain 0.227, limiter 0.2) = 0.200 N*m (calc); bit free speed 306 rpm, at 0.1 N*m 171 rpm (calc)
+  TMC6300 1.4 A RMS / 2 A peak (looked up: https://www.sparkfun.com/sparkfun-brushless-motor-driver-3-phase-tmc6300.html) vs 1.00 A stall -> OK
+  cell current at seat/stall: 9 V x 1.00 A / 0.85 / 3.7 V = 2.86 A (calc); U3V40F9 3.5 A cont (looked up: https://www.pololu.com/product/4015)
+   -> a 3 A-hold polyfuse sits right at this; use 4 A hold or a boost input limit
+  M3x10 into PETG: 20 turns at 171 rpm -> 7.0 s (calc)
+  M2x6 into brass insert: 15 turns at 171 rpm -> 5.3 s (calc)
+  bevel m0.8 z20 (r 8 mm), face 3 mm, 0.3 N*m: Ft 37.5 N, Lewis 49 MPa vs steel 150 MPa -> OK (calc, Y 0.32 guess)
+  bevel m0.8 z20 (r 8 mm), face 3 mm, 0.3 N*m: Ft 37.5 N, Lewis 49 MPa vs PETG printed 15 MPa -> FAIL: buy metal (calc, Y 0.32 guess)
+  printed planetary sun r 4 mm, 3 planets: 4.1 N per mesh, Lewis 2.9 MPa vs 15 MPa PETG -> OK (calc)
+  bevel reaction on carrier about the hinge = T_bit / ratio = 0.20 N*m (calc, r x F at mesh) -> hinge MUST be locked to drive;
+   lock pin 2 mm steel at r 6 mm: 33 N, shear 10.6 MPa, PETG bearing 4.2 MPa (calc) -> OK
+   lock-release fault mid-drive: finger gets 0.20 N*m = 22 % of MCP extension capacity -> resistible; hinge-angle sensor must stop drive
+  axial push: shaft line passes through hinge pin -> 30 N push gives ZERO moment about the hinge (calc, geometry)
+  bevel orbit: carrier swing phi with pinion held spins bit by phi (1:1); max ~14 deg while inserted, harmless
+
+== 3 ANCHOR: twist -> bevel mesh + hinge -> plate couple on dorsum; push -> fingertip end wall in frozen sleeve ==
+  plate couple at 8 kPa: 0.240 N*m; at 16 kPa (<=5 s drive) 0.560 N*m (calc)
+  M2x6 run-down 5.3 s, M3x10 7.0 s -> M3x10 exceeds 5 s, so the 8 kPa figure governs
+  plate roll at 0.2 N*m 0.92 deg (C2 pad model); finger-in-sleeve shape path in parallel takes 6 % (calc)
+  T_anchor = 0.255 N*m (calc) -> T_usable = min(0.200, 0.255) = 0.200 N*m
+  push via frozen conformal cup, fingertip end ~250 mm2 (guess): 30 N -> 120 kPa, 67 N peak -> 268 kPa vs 200 kPa design (calc) -> peak over design, < 615 PPT
+  wrap skin pressure: vacuum pulls inner wall onto grains (wrap.md) -> squeeze ~0; press-in residual 5 N / 2000 mm2 = 2.5 kPa (calc, guess area)
+
+== 4 BIT-TIP LATERAL DEFLECTION (30 N push, 10 % side load, + 0.2 N*m) ==
+  carrier+shaft cantilever from hinge (sleeve support ignored) EI 5.30e+06 N*mm2: 0.26 mm (calc)
+  spline play 0.15 mm (deploy.md calc); plate roll x 25 mm offset 0.38 mm; lock lash 0.15 mm (guess); hinge bearing play 0.11 mm
+  TOTAL 1.05 mm (calc) -> -2
+
+== 5 STROKE / TIMES ==
+  deploy G tendon on HINGE angle: carrier swing last 60 deg from stow to point, r 13.0 mm, 2:1 -> 27 mm stroke (calc); bit x85->x112, tip 18 mm past fingertip
+   with finger in sleeve only 14 deg swing -> 7 mm, so tendon cannot retract the bit by curling (pawl + flip-up stow retracts)
+  freeze: 3 mL air at 1.8 L/min -> 0.10 s ideal, ~0.5 s real (wrap.md guess); vent through NO valve ~0.3 s (guess)
+  powered closing edges: none (sleeve soft, carrier moved by finger, lock pin enclosed)
+  hardware short-brake (low sides on): tau = J/b = 3.1e-06/3.51e-04 = 8.7 ms (calc) -> stop <20 ms
+  10 s stall heat: 9.0 W x 10 s into ~15 g stator (c 0.45) = +13 K stator (calc) -> needs 1 mm gap + TPU liner + 40 C thermistor lockout
+
+== 6 ENERGY / RUNTIME (30 min: 20 screws, 10 laser, 5 tester) ==
+  per screw 20 J (calc, 0.05 N*m run-down 6.5 s + 0.5 s seat at stall) -> drive 30.7 mAh
+  pump 17.0 + valve hold 15.0 + logic 13.5 + laser/tester 1.8 = TOTAL 78 mAh/30 min (calc)
+  x1.5 = 117 mAh vs BT2.0 300 mAh -> 92 min to 80 % DoD (calc)
+
+== 7 COST (USD) ==
+  iPower GM2804 + AS5048A                      $ 45.00 (guess (retailer pages not fetchable))
+  SparkFun TMC6300 ROB-21867                   $ 17.00 (guess)
+  XIAO nRF52840 Sense                          $ 16.82 (looked up (C3): https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense)
+  Pololu U3V40F9                               $  9.95 (looked up: https://www.pololu.com/product/4015)
+  BETAFPV BT2.0 300 mAh                        $ 20.00 (guess (as C3))
+  1S PCM + 4 A polyfuse + 2 thermistors        $  5.00 (guess)
+  ZR320-02PM pump                              $  6.00 (guess)
+  NO valve 6 V FA0520E class                   $  4.00 (guess)
+  vacuum pressure sensor                       $  5.00 (guess)
+  steel bevel pair m0.8 1:1                    $  8.00 (guess)
+  bearings 2x684ZZ + 2xMR83                    $  6.00 (guess)
+  2.2 g servo (hinge lock)                     $  5.00 (guess)
+  palm buckle + Velcro + EVA/TPU liner         $ 14.00 (guess (as C3))
+  Adafruit 5467 mag pogo x3 sets               $ 13.00 (guess)
+  pins, magnets, springs, screws, inserts      $ 10.00 (guess)
+  4 mm hex steel + magnetic bit holder         $  6.00 (guess)
+  TPU film, grains, filter, silicone tube      $  8.00 (guess)
+  rocker ring + flex wire + JST                $  8.00 (guess)
+  hall push sensor + spring                    $  4.00 (guess)
+  LEDs + diffuser                              $  5.00 (guess)
+  laser Picotronic DI650-1-3 1 mW              $ 25.00 (guess (as C3))
+  tester module parts                          $  5.00 (guess)
+  filament 187 g (x3 iterations, guess) x $0.03 = $5.62  TOTAL $251 (calc)
+
+== 8 BUILD EFFORT / PART COUNT ==
+  plate + straps fit                                                                             8 h (guess)
+  lockable hinge + lock servo + angle sensor                                                    12 h (guess)
+  motor mount + printed planetary + bevel housing (coaxial with hinge)                          16 h (guess)
+  carrier tube + shaft + bearings                                                                8 h (guess)
+  jamming sleeve (heat-sealed TPU, grains, filter) + pump/valve plumbing + leak hunt            16 h (guess)
+  tendon deploy + spline plunger + pawl across interface                                        12 h (guess)
+  iface C + driver/laser/tester modules                                                         12 h (guess)
+  electronics, wiring across MCP, hardware brake/dead-man                                       10 h (guess)
+  firmware: SimpleFOC tuning, torque est., seat detect, haptic click, push-to-drive, pump ctrl, app  50 h (guess)
+  fit on Forest + tests                                                                         14 h (guess)
+  total 158 h (guess) -> 6 hour deductions; actuators 3 (BLDC, pump+valve, lock servo); bought-part lines 22; printed parts ~15 (guess)
+
+== SCORES ==
+K1 T_usable 0.200 N*m -> 8.00; rpm@0.1 171; defl 1.05 mm; pen -2 -> 6.00
+K2 doff dead 5.0 s (guess); passes 7/8 -> 8.75. FAIL check 5: cell on plate x-70..-10 is distal of crease -> MUST FIX BEFORE BUILD (wrist band, then 8/8 -> 10)
+   check 3 pass needs rocker wired to TMC6300 enable AND low-side brake; check 6 pass needs the gap/liner/thermistor rule; check 8 needs a closed gear cover at the knuckle (hair)
+K3 {'auto-wrap (press-in, sleeve flows then freezes)': 2, 'extend (tendon on carrier swing, by the finger)': 2, 'aim (bit on index carrier, only ~15 deg range inserted)': 2, 'holster (mag pogo, one free hand)': 2, 'look (knuckle motor + bevel + plate)': 2, 'tech (FOC torque, seat detect, haptic, app)': 2} = 12/12 -> 10.00 (wrap 'closes visibly' is the softest point: it stiffens, it does not visibly close)
+K4 m_f 51 g->3.84; m_t 212 g (with wrist band)->5.15; p 5.0 kPa (thumb-web strap, as C3)->9.25; don 13+doff 5 s, blocked 1 (stowed = finger out, carrier flipped up) ->7.40 => 6.41
+K5 deductions {'jamming sleeve hold/leak bench test': 1, 'offset/lockable MCP hinge alignment (24 mm off-axis)': 1, 'FOC torque estimate + seat detection through printed planetary+bevel friction': 1, 'tendon deploy + pawl across a detachable interface': 1, 'custom precision: bevel pinion coaxial with hinge pin (<0.05 mm)': 1, 'custom precision: hex spline 0.05 mm': 1, 'bought parts >2 weeks': 0, 'build hours': 6} = 12 -> 0
+   seat: 0.9 N*m on pins 12 mm apart -> 75 N, steel shear 11 MPa, PETG bearing 5.0 MPa; 1.2 N*m bend at 20 mm -> 60 N on latch, 6x3.5 mm hook 14.7 MPa vs 15; 90 N push on 240 mm2 face (calc) -> pass
+K6 swap 3.0 s (guess)->9.0; seat->10; types 5->10 => 9.67
+K7 $251 -> 1.30
+WEIGHTED TOTAL (as specified) = 66.7 / 100;  with cell moved to wrist band = 69.2 / 100

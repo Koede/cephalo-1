@@ -1,0 +1,108 @@
+== 1 MASS BUDGET ==
+  F finger splint PETG x0-60                                     6.6 g  x=   30  (calc from guessed geometry)
+  F MCP hinge distal half + manual lock lever                    2.5 g  x=    3  (guess)
+  F proximal phalanx strap                                       1.0 g  x=   25  (guess)
+  F TPU/foam liner on splint                                     1.5 g  x=   30  (guess)
+  F fingertip cup PETG                                           3.0 g  x=   85  (guess)
+  F 2 spring-steel petals + trigger latch                        1.5 g  x=   85  (guess (wrap.md B ~6 g total))
+  F 2x N52 6x3 magnets                                           1.3 g  x=   85  (calc (density guess); 1.34 kg pull each looked up jc-magnetics via wrap.md)
+  F ratchet/slip housing PETG                                    4.0 g  x=   75  (calc + 1.5 g slip collar flange (guess))
+  F HF0612 one-way needle clutch                                 4.5 g  x=   70  (looked up: https://www.motion.com/products/sku/00137143 (0.01 lb))
+  F 1 N*m slip: 3 steel balls + disc springs                     2.5 g  x=   70  (guess)
+  F 6 mm hardened dowel 25 mm (clutch shaft, slides for deploy)   5.5 g  x=   80  (calc)
+  F magnetic H4 holder 7 mm OD                                   3.0 g  x=   95  (guess (seed))
+  F H4 bit 28 mm                                                 3.0 g  x=  105  (guess (seed))
+  F pen-click heart cam, 2 mm steel pin, spring, thumb button    2.0 g  x=   60  (guess)
+  F dovetail seat + module shell                                 5.0 g  x=   62  (iface.md option A 3+2 g (guess))
+  H dorsal plate PETG                                            9.8 g  x=  -40  (calc from guessed geometry)
+  H 2x 20x40 foam pads                                           1.5 g  x=  -40  (guess)
+  H palm/thumb-web strap + Fidlock buckle                        8.0 g  x=  -50  (guess (as C2))
+  H MCP hinge proximal half + lever detent                       3.5 g  x=   -3  (guess)
+  H armour cover scales (look)                                   6.0 g  x=  -35  (guess)
+  H optional CR2032 + holder + LED + switch                      4.5 g  x=  -45  (guess (CR2032 ~3 g))
+  m_f finger = 46.9 g (calc); m_hand = 33.3 g; m_t = 80.2 g (calc)  [concept guess was 30 / 80 g]
+  M_MCP = 0.030 N*m (calc) = 3 % of ~0.9 N*m MCP extension capacity
+  M_wrist = 0.104 N*m (calc)
+
+== 2 DRIVE: forearm pronation/supination -> plate -> locked MCP lever -> splint -> needle clutch -> bit ==
+  forearm torque available 13.1 N*m (looked up) >> slip cap 1.0 N*m -> T_drive = 1.0 N*m (calc)
+  HF0612 rating ~1.79 N*m if '15.8 in' is in*lb (looked up, unit unconfirmed) -> SF 1.8 over slip
+  slip collar: 3 balls at r 9 mm, 45 deg ramp -> 37 N spring per ball (calc) -> needs ~18-20 mm OD collar + disc springs
+  ratchet speed: 90 deg stroke per 1.0 s cycle (guess) -> 15 rpm at bit, independent of 0.1 N*m load
+  M3x10 into PETG: 20 turns -> 80 s (calc) vs ~7 s for Xiaomi at 170 rpm
+  M2x6 into brass insert: 15 turns -> 60 s (calc) vs ~5 s for Xiaomi at 170 rpm
+  20-screw session: 23 min of wrist ratcheting (calc, 10+10 screws)
+
+== 3 TWIST PATH: hand drives plate via 2 dorsal pads + palm strap (couple, as C2) ==
+  8 kPa continuous: T_anchor = 6 kPa x 800 mm2 x 50 mm = 0.240 N*m (calc)  <- applies: a screw takes 40-80 s, not <=5 s
+  16 kPa burst (seating stroke only): 0.560 N*m (calc, for info)
+  pad pressure at 0.2 N*m 7.0 kPa; at slip 1 N*m 27.0 kPa (calc) -> user feels pads before slip
+  T_usable = min(1.00, 0.240) = 0.240 N*m (calc)
+  manual MCP lock lever must carry up to slip 1.0 N*m roll (calc) - 4x the 0.24 N*m comfort level
+  push 30 N on fingertip cup end wall 150 mm2 -> 200 kPa (calc) vs 200 kPa limit; 67 N peak -> 447 kPa
+  pen-click latch takes the push: 2 mm steel pin x 4 mm in PETG cam -> 67 N gives 8.4 MPa vs 15 MPa allowable (calc, guess allowable) SF 1.8
+
+== 4 BIT-TIP LATERAL DEFLECTION (30 N push + 0.2 N*m) ==
+  splint bending 0.18 mm (calc, F_lat 3.0 N = 10 % push guess)
+  splint torsion 3.7 deg x 5.0 mm = 0.33 mm (calc, open U J=240 mm4)
+  plate roll on pads 0.92 deg x 25 mm = 0.40 mm (calc on guessed tissue stiffness)
+  lever lash 0.15 mm (guess) + dowel bushing play 0.11 mm (guess)  TOTAL = 1.17 mm
+  AXIS ORBIT: bit 40 mm off forearm axis -> uncompensated tip travel 57 mm per 90 deg stroke (calc)
+  AXIS ORBIT: bit 10 mm off forearm axis -> uncompensated tip travel 14 mm per 90 deg stroke (calc)
+  forearm axis runs radial head -> ulnar fovea; hand can shift to align it with index (looked up:
+  https://storage.imrpress.com/IMR/hmed/application/10.12968/hmed.2014.75.2.72.pdf) -> user must compensate
+  10-40 mm per stroke with shoulder/wrist while holding 30 N push: NOT in the structural number above. Bench-test it.
+
+== 5 STROKE / TIMES ==
+  pen-click stroke 25.0 mm: stowed tip x~85 (inside cup) -> x~110, 16 mm past fingertip (calc, <=20 mm rule)
+  moving mass 11.5 g, 3 N spring (guess) -> 3.6 m/s, 75 mJ, ~14 ms (calc) -> add TPU end stop
+  snap wrap: 15 mm petal x 60 deg in 0.05 s (guess) -> 0.31 m/s average (calc) > 0.2 m/s pinch limit
+  petal squeeze 0.8-1.6 N on 360 mm2 -> 2.2-4.4 kPa (calc); break-away <= 2x13 N magnet pull (looked up via wrap.md)
+  re-arm: other hand (or bench edge) pushes petals open to latch, ~2 s (guess)
+
+== 6 ENERGY / RUNTIME ==
+  no motor, no LiPo. Optional CR2032 220 mAh (guess) at 5 mA LED glow -> 44 h (calc)
+  laser module own coin cell: 10 uses x 10 s x 30 mA (guess) = 0.83 mAh per session (calc)
+  human energy per M3: 20 turns x 0.15 N*m x 2 pi = 19 J (calc, 0.15 N*m running guess)
+
+== 7 COST (USD) ==
+  HF0612 one-way needle clutch                                           $  5.00 (guess (Amazon/VXB hobby sources))
+  6 mm hardened dowel pins (pack)                                        $  4.00 (guess)
+  Fidlock-type magnetic buckle                                           $ 12.00 (guess (as C2))
+  N52 6x3 magnets (pack)                                                 $  4.00 (guess)
+  spring steel strip / music wire + spring assortment + disc springs     $  8.00 (guess)
+  steel balls, pins, screws, inserts                                     $  6.00 (guess)
+  magnetic H4 bit holder                                                 $  3.00 (guess)
+  foam/TPU liner + Velcro                                                $  6.00 (guess)
+  CR2032 + holder + LED + slide switch (glow)                            $  3.00 (guess)
+  laser module Picotronic DI650-1-3 1 mW + coin cell + momentary switch  $ 28.00 (guess (25 as C2 + 3))
+  analog battery tester module (self-powered by cell under test)         $  5.00 (guess)
+  light module: LED + coin cell + switch                                 $  3.00 (guess)
+  filament 157 g (x3 iterations, guess) x $0.03 = $4.71   TOTAL = $92 (calc)
+  without laser module: $64 (calc)
+
+== 8 BUILD EFFORT / PARTS ==
+  plate fit + straps + Fidlock                                           8 h (guess)
+  splint + manual MCP lock lever                                        10 h (guess)
+  snap petals + trigger latch + magnets                                  8 h (guess)
+  pen-click cam + dowel + holder                                         8 h (guess)
+  needle-clutch ratchet + 1 N*m slip collar + dovetail module            8 h (guess)
+  armour scales + LED glow                                               4 h (guess)
+  laser / tester / light modules (self-powered)                          5 h (guess)
+  fit on Forest + bench tests (axis-orbit mock-up, slip calibration)     8 h (guess)
+  total 59 h, 0 h firmware; above 20 h -> 1 deduction (calc)
+  bought lines 12; printed parts ~10 (guess); actuators 0; springs 4 (petal, pen-click, slip, lever detent)
+
+== SCORES ==
+K1 T_usable 0.240 N*m -> 8.80; rpm 15 (-2); structural defl 1.17 mm (-2) -> 4.80
+K2 passes 7/8 (fail 8: rigid spring-steel petals close at ~0.31 m/s; pass if TPU-edged soft petals) -> 8.75
+   1 buckle + peel magnets + lever, no power needed; 2 no actuator; 3 cannot spin in free air; 4 tip 16 mm past;
+   5 no LiPo (CR2032 primary only); 6 no motor; 7 laser module momentary switch -> arrives OFF
+K3 points {'auto-wrap (spring snap, manual re-arm)': 1, 'extend (thumb button)': 1, 'aim (rides on index)': 2, 'holster (dovetail needs caddy)': 1, 'look (plate + moving petals/bit)': 2, 'tech (unpowered)': 0} = 7/12 -> 5.83
+K4 m_f 47 g->4.46, m_t 80 g->9.99, p 5.0 kPa (thumb-web strap)->9.25, don+doff 20 s (guess) - 3 blocked (fist, pen pinch, write)->5.00 => 7.18
+K5 deductions {'manual MCP lock-lever hinge alignment': 1, 'snap petals trigger latch + re-arm fit': 1, 'pen-click cam holding 30-67 N': 1, 'forearm-axis orbit usability (D7 killer risk)': 1, '1 N*m ball slip calibration in 20 mm collar': 1, 'build hours': 1} -> 4
+   seat at slip 1 N*m: dovetail flank 1.1 MPa at 0.9 N*m (iface calc) -> 1.22 MPa at 1 N*m, pass
+K6 swap 3 s (no pins, iface guess)->9.0, seat->10, types driver/laser/tester/light->8 => 9.00
+K7 cost $92 -> 6.50
+WEIGHTED TOTAL = 64.6 / 100
+  with TPU-edged soft petals (K2 8/8): 67.1 / 100

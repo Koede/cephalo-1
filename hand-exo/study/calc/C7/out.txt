@@ -1,0 +1,122 @@
+================================================================================
+C7 DOCK AND DRAW - rough calc
+================================================================================
+
+1. MASS BUDGET (g, centroid x mm, zone)
+  driver module mass = 59 (Xiaomi, looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/) - 12 Al tube (guess) + shell 11.7 (calc) + pen-click 6 (guess) + strike 1.5 = 66.2 g
+  fingertip cap shell PETG 1.2 mm (sensor housing)                     2.8 g x=   85 [finger] (calc)
+  cap liner TPU 1.5 mm                                                 2.0 g x=   82 [finger] (calc)
+  spring-snap petals + music wire + trigger latch                      3.5 g x=   84 [finger] (guess (wrap.md B ~6 g incl magnets))
+  2x N52 6x3 petal magnets                                             1.3 g x=   86 [finger] (calc)
+  Picotronic DI650-1-3(5x12) laser 1 mW                                1.0 g x=   88 [finger] (guess mass; part looked up in seed)
+  VL53L4CD ToF bare module on flex (no breakout)                       0.5 g x=   90 [finger] (guess)
+  LED + 2 gold tester pogo probes + fuse                               0.8 g x=   92 [finger] (guess)
+  flex/wire lead on finger 6 cond x 90 mm                              1.4 g x=   45 [finger] (guess 0.25 g/100 mm/cond)
+  dorsal plate C-lite + pad liners + ribs                             17.4 g x=  -40 [hand] (calc + guess ribs)
+  palm strap + buckle                                                  6.0 g x=  -40 [hand] (guess)
+  dock U-saddle PETG x -50..+60                                        9.1 g x=    5 [hand] (calc)
+  dock: 2x N52 6.35x3.18 + steel plate + 2 steel pins 3 mm + end stop   4.0 g x=  -20 [hand] (guess)
+  dock pogo half (Adafruit 5467 style) for charge/ID                   2.0 g x=  -45 [hand] (guess (iface.md C 3-4 g))
+  lead across hand x -110..0, 6 cond                                   1.7 g x=  -55 [hand] (guess)
+  wrist band electronics (cell 300 mAh+PCM+fuse+XIAO+INA219+wiring)   25.0 g x= -135 [arm] (guess (seed))
+  wrist band housing + strap                                          10.0 g x= -135 [arm] (guess)
+  DRIVER MODULE (docked, body x -50..+80, bit tip x~98 out)           66.2 g x=   15 [hand] (calc/looked up/guess)
+  m_f (distal MCP) = 13.1 g  m_hand = 106.4 g (incl module 66.2)  m_arm = 35.0 g  m_t = 154.5 g (calc)
+  M_MCP (finger only, palm down) = 10.4 N*mm ; M_wrist = 137.8 N*mm (calc)
+  m_t with module drawn (held, not worn) = 88.3 g (calc)
+
+2. TORQUE AND REACTION
+  T_drive = 0.2 N*m (Xiaomi gear II, its own current limit kept) (looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/); rpm 170 at bit (looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/)
+  DRAWN friction-only anchor at 8 kPa: A=3519 mm^2 -> T = 0.141 N*m (calc)
+  DRAWN friction-only anchor at 16 kPa: A=3519 mm^2 -> T = 0.281 N*m (calc)
+  + faceted (hex) shell gives form lock, so grip friction is not the limit; forearm supination 16.2 N*m (looked up PubMed 12121684)
+  grip normal force needed for 0.2 N*m by friction alone: 40 N (calc) ~ normal pen-driver pinch/grip
+  DOCKED twist anchor at 8 kPa: p*A_pad*lever = 0.320 N*m (calc)
+  DOCKED twist anchor at 16 kPa: p*A_pad*lever = 0.640 N*m (calc)
+  DOCKED axial push by pad friction at 8 kPa: 12.4 N (calc) vs 30 N needed at 0.2 N*m
+  DOCKED axial push by pad friction at 16 kPa: 24.8 N (calc) vs 30 N needed at 0.2 N*m
+  DOCKED T_usable (push-limited, 30 N ~ 0.2 N*m scaled) = 0.165 N*m (calc); concept runs docked at 0.05
+  T_usable (DRAWN, scoring mode) = 0.20 N*m (calc) ; rpm @0.1 N*m ~ 170 (looked up no-load, guess holds)
+  DRAWN tip deflection: bit 0.0036 mm + shell play 0.05 (guess) = 0.05 mm (calc)
+  DOCKED tip deflection: plate pitch K=9154 N*mm/rad, M=652 N*mm -> 9.6 mm (calc, guess k)
+  K1 score (drawn) = 8.0 ; docked-only score would be 5.0
+
+3. STROKE / TIME
+  spring-snap wrap close <0.05 s (guess wrap.md); pen-click bit 30 mm in 0.01 s (calc deploy.md)
+  draw module from dock to palm ~0.8 s, re-dock ~1.5 s (guess)
+  snap petal edge speed ~1.0 m/s (guess wrap.md) vs 0.2 m/s limit
+
+4. ENERGY / RUNTIME
+  module: 1.1 mAh/screw (guess 1 A x 4 s) -> 20 screws 22 mAh of 350 (calc)
+  wrist band: XIAO 6 mA x 0.5 h + laser 30 mA x 10 x 10 s + ToF 20 mA x 2 min + tester ~= 4.6 mAh of 300 (calc, guesses)
+
+5. SAFETY CHECKS (K2)
+  [PASS] 1 off <=10 s, power dead, no tool: peel cup open vs ~13 N magnet (looked up wrap.md), 2 velcro straps; ~8 s (guess)
+  [PASS] 2 wrap actuator stall <=34 kPa: spring snap, no actuator
+  [PASS] 3 dead-man in series + brake <=20 ms: DPDT momentary on module: NO feeds motor, NC shorts it (dyn. brake); Xiaomi rocker is momentary (guess, verify)
+  [FAIL] 4 no rigid point >20 mm past fist, docked: docked module+bit reaches x~98 vs fist front x~25: 73 mm past (calc)
+  [FAIL] 5 no cell distal of wrist crease: module's own 350 mAh cell sits at x -50..+80 when docked, 60-190 mm distal of crease (calc)
+  [PASS] 6 skin <=41 C after 10 s stall: Xiaomi own current limit; 1 mm air gap in shell + TPU grip + thermistor lockout (design req.)
+  [PASS] 7 laser Class 2 <=1 mW, OFF at power-up: Picotronic DI650-1-3 1 mW (looked up seed); fixed, enable pulled low
+  [FAIL] 8 no closing edge >0.2 m/s: spring snap ~1.0 m/s (guess)
+  passes 5/8 -> K2 = 6.25; check 5 FAIL = MUST FIX BEFORE BUILD
+  Fixes: (a) holster the module on the wrist band/forearm (x<-110): fixes 4 and 5, loses docked finger-sighted mode;
+         (b) cell-less module fed by dock pogo + coiled cord when drawn: fixes 5, adds entanglement; (c) damped snap or 2.2 g servo petals: fixes 8.
+  With (a)+(c): 8/8 -> K2 = 10, K3 aim/extend points drop by 1.
+
+6. WISHES (K3)
+  1  press-in auto-wrap (spring snap, manual re-arm)
+  1  extend (pen-click by button; draw is held)
+  1  finger aiming (docked: hand pose, finger = sight line)
+  1  holster swap (driver one-hand draw; laser/tester fixed, not detachable)
+  2  Iron-Man look (plate over back of hand + moving petals + quick-draw)
+  2  tech (ToF, tester, laser, Xiaomi 2-level limit)
+  points 8/12 -> K3 = 6.67
+
+7. WEARABILITY (K4)
+  cup squeeze 1.2 N/300 mm^2 = 4.0 kPa ; plate under 3 g module rock = 4.7 kPa (calc)
+  don 12 s + doff 7 s = 19 s (guess per step); blocked: ['thumb-index pen pinch (closed sensor cap)', 'write with pen']
+  subs: m_f 13.1 g->10.0, m_t 154 g->6.9, p 4.7 kPa->9.5, time->6.2; K4 = 8.14
+
+8. BUILDABILITY (K5)
+  -1 harvested Xiaomi core fit + reshell + keep its board (unproven)
+  -1 pen-click hex slide in front of chuck under 30-50 N push (unproven; printed cam crushes, deploy.md)
+  -1 spring-snap trigger latch + magnetic break-away (unproven)
+  -1 magnetic quick-draw dock retention of a ~67 g cantilevered module during hand motion (unproven)
+  -1 sliding hex carrier / steel cam pin (custom precision +/-0.05 mm or metal part)
+  hours {'plate_band': 8, 'wrap': 8, 'module_reshell': 10, 'pen_click': 6, 'dock': 4, 'sensor_tip_hw': 8, 'firmware': 12, 'test': 10} = 66 h (guess) -> -2
+  long-lead: none counted (Xiaomi on Amazon/eBay; Picotronic laser ships from DE, check lead time)
+  K5 = 3
+
+9. MODULE SWAP (K6)
+  twist 0.9 N*m: pins carry 75 N, shear 10.6 MPa steel -> PASS (calc)
+  push 90 N: rear end stop in saddle (form) -> PASS (calc, PETG stop 18x6 mm bearing 0.83 MPa)
+  pull 45 N: magnets only 25.0 N -> FAIL (no latch by design: quick-draw)
+  bend 1.2 N*m: magnets x 80 mm lever = 2.0 N*m -> PASS (upward pry)
+  swap 1.0 s->10; seat->5; types ['driver (dock)', 'laser (fixed tip)', 'tester (fixed tip)', 'light (fixed tip)']->8; K6 = 7.67
+
+10. COST (K7)
+  $ 45.00  Xiaomi Electric Precision Screwdriver (donor) (looked up: https://ebay.com/itm/267033291410 ($45-55 range))
+  $ 15.99  XIAO nRF52840 Sense (guess (seeed list price))
+  $  3.00  BETAFPV BT2.0 300 mAh 1S (1 of 8-pack) (guess)
+  $  2.00  PCM + 3 A polyfuse (guess)
+  $ 20.00  Picotronic DI650-1-3(5x12) 1 mW laser (guess)
+  $ 14.95  VL53L4CD ToF (looked up: https://www.adafruit.com/product/5396)
+  $  8.00  INA219 breakout + MOSFET + 3 ohm load + probes (guess)
+  $  5.00  LED, switch DPDT momentary, wire, flex (guess)
+  $  5.00  N52 magnets 2x6x3 + 2x6.35x3.18 + steel pins/plate (guess)
+  $  5.00  magnetic pogo pair (Adafruit 5467-style) (guess)
+  $  6.00  music wire, springs, velcro straps, buckle (guess)
+  $  2.53  filament 84 g incl 50 % waste + 20 g band (calc at $0.03/g (guess))
+  total $132 -> K7 = 4.75 ; part count 17 mass lines, 12 BOM lines
+
+SUMMARY
+  K1: 8.00 x w22
+  K2: 6.25 x w20
+  K3: 6.67 x w18
+  K4: 8.14 x w15
+  K5: 3.00 x w12
+  K6: 7.67 x w8
+  K7: 4.75 x w5
+  WEIGHTED TOTAL = 66.4 / 100
+  with fixes (a) forearm holster + (c) damped snap: K2 10, K3 5.83 -> 72.4 / 100
