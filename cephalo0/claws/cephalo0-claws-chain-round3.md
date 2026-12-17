@@ -2,6 +2,7 @@
 
 Status 2026-12-12. CAD (manifold3d solids) and hand calculation only. Nothing is built, printed or measured. Tags: [CAD] solid model, [calc] hand calculation, [assumed] my number with no source, [repo] from the repo, [web] from a web page.
 Builds on `cephalo0-claws-chain-fixes.md` (round 2, leg_cad4, commit 63e0698). Code: `leg_cad5/` (imports leg_cad4 read-only and patches it; run with `ZV=10 N1=40 N2=28`). Figures: `leg_cad5/figures/fig1_wrist_journal.png`, `fig2_elbow_sleeve.png`.
+3D viewer (added 2026-12-16): `leg_cad5/z12_export3d.py` bakes the 41 poses of the same solids (dome and lunes with the relief cuts) into a JSON, `z13_build_viewer.py` embeds it in `leg_cad5/viewer/viewer_template.html` (three.js r147 from a CDN) to give one self-contained page: `ZV=10 N1=40 N2=28 python3 z12_export3d.py model3d.json && python3 z13_build_viewer.py model3d.json index.html`. The chain is a solid band there, not links.
 
 ## Outcome
 
