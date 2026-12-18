@@ -1,0 +1,679 @@
+{
+ "note": "Supplier hosts (pololu.com, adafruit.com, digikey, ti.com and others) were blocked by the session proxy, so every 'looked up' value comes from a web search summary of the named page, not a page load. Re-check prices and stock on the live pages.",
+ "sources": {
+  "S1": "Pololu item 997 product page, https://www.pololu.com/product/997 (and /specs, /supply-outlook)",
+  "S2": "Pololu micro metal gearmotor category, https://www.pololu.com/category/60/micro-metal-gearmotors",
+  "S3": "Pololu micro metal gearmotor datasheet, https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors.pdf (a third-party mirror was what the search tool read: https://git.wmi.amu.edu.pl/s442333/EmpatycznyRobot_v2/raw/branch/master/datasheets/POLOLU_N20_MOTOR.pdf)",
+  "S4": "BETAFPV BT2.0 300mAh 1S 30C page, https://betafpv.com/products/bt2-0-300mah-1s-30c-battery-8pcs ; Amain listing https://www.amainhobbies.com/betafpv-1s-30c-lihv-battery-3.7v-300mah-8-bfpv-00313630/p-qqqcqawapzzvqctz",
+  "S5": "Interlink FSR 402 page https://www.interlinkelectronics.com/fsr-402 ; FSR 400 page https://www.interlinkelectronics.com/fsr-400 ; FSR 400 series datasheet PDS-10004 https://www.digikey.de/de/datasheets/interlink-electronics/interlink-electronics-datasheet_fsr",
+  "S6": "HobbyKing 2.2 g single chip digital servo listing, https://hobbyking.com/2-2g-single-chip-digital-servo.html (retailer listing, no maker datasheet found)",
+  "S7": "Emax ES9251 family, https://servodatabase.com/servo/emax/es9251 (listings disagree on mass 2.5 to 3.6 g)",
+  "S8": "Mill-Max 0906 series, https://www.mouser.com/new/mill-max/millmax_0900_0906/ ; sheet https://www.mill-max.com/products/datasheet/0906-4-15-20-75-14-11-0 ; 815/817 https://www.mouser.in/new/mill-max/millmax-815-817-spring-loaded-connectors/",
+  "S9": "Harwin P70 pogo pins, https://farnell.com/datasheets/4396193.pdf",
+  "S10": "Picotronic DI650-1-3(5x12) https://media.picotronic.de/datasheets/DI650-1-3(5x12).pdf ; (8x21) https://media.picotronic.de/datasheets/DI650-1-3%288x21%29.pdf",
+  "S11": "Seibersdorf Laboratories IEC 60825-1 white paper, https://www.seibersdorf-laboratories.at/fileadmin/user_upload/docs/le/las/publ/whitepaper_iec-60825-1.pdf",
+  "S12": "K&S 8129 3/16 round tube https://www.partssource.com/parts/k-s-precision-metals/8129 ; hex listing https://industrialmetalsupply.com/hobby-metals-ks274 ; McMaster 260 brass hex tube https://www.mcmaster.com/brass-alloy-260-tubing",
+  "S13": "McMaster 4 mm hex bit https://www.mcmaster.com/product/7397A44/ ; PB Swiss E6.3 (ISO 1173) https://www.pbswisstools.com/en/tools/quality-hand-tools/precisionbits/product/pb-e6-100 ; ASME B18.3 table as quoted by the search tool",
+  "S14": "Liros DC 35 SK75 kiteline, https://www.liros.com/catalog/en/dc-35-p3399/",
+  "S15": "Ruthex M3 https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces ; generic metric insert table https://www.albanycountyfasteners.com/media/64/3d/5a/1764619189/heat-set-insert-specs.pdf ; McMaster https://www.mcmaster.com/products/94459A170/",
+  "S16": "NSK 693ZZ https://www.oss.nsk.com/products/bearings/ball-bearings/deep-groove-ball-bearings/extra-small-ball-bearings-and-miniature-ball-bearings-metric-series/693zzmc3-apn.html ; EZO MR series https://aimsindustrial.com.au/products/ezo-ball-bearing-metal-shields-mr-series",
+  "S17": "McMaster springs https://www.mcmaster.com/springs/length~30millimeters ; Century Spring 75226SCS https://www.centuryspring.com/shop/75226scs",
+  "S18": "Bambu TPU 95A TDS https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf ; HF store page https://eu.store.bambulab.com/en/products/tpu-95a-hf",
+  "S19": "Polymaker PolyLite PETG TDS V5.4 https://polymaker.com/wp-content/uploads/lana-downloads/PolyLite_PETG_TDS_EN_V5.4.pdf ; V5.2 https://cdn.shopify.com/s/files/1/0789/2979/files/PolyLite_PETG_TDS_V5.2.pdf",
+  "S20": "XIAO nRF52840 https://shop.pimoroni.com/products/seeed-xiao-ble-nrf52840-supports-arduino-micropython-bluetooth5-0-with-onboard-antenna ; Farnell https://es.farnell.com/en-ES/seeed-studio/102010448/xiao-board-arm-arduino-board/dp/4060351 ; XIAO ESP32-C3 datasheet https://files.seeedstudio.com/Bazaar/product_pdf/113991054.pdf",
+  "S21": "Pololu DRV8833 carrier 2130, https://www.pololu.com/product/2130",
+  "S22": "Adafruit DRV8871 breakout 3190, https://www.adafruit.com/products/3190",
+  "S23": "Adafruit INA219 breakout 904, https://www.adafruit.com/products/904",
+  "S24": "Pololu U3V16F6 https://www.pololu.com/product/4942 ; U3V40F6 https://www.pololu.com/product/4013 ; Adafruit PowerBoost 500 Basic https://www.adafruit.com/products/1903",
+  "S25": "Adafruit Micro-Lipo USB-C charger 4410 (MCP73831), https://www.adafruit.com/products/4410",
+  "S26": "1S protection DW01A + FS8205 modules: https://docs.soldered.com/battery-protection/hardware/ ; https://jlcpcb.com/partdetail/HL-DW01A/C18164398",
+  "S27": "BETAFPV 1S voltage tester https://betafpv.com/products/whoop-lipo-battery-voltage-checker ; Tlera divider add-on https://www.tindie.com/products/tleracorp/battery-voltage-monitor-add-on/ ; TI SBOA236 https://ti.com/lit/SBOA236",
+  "S28": "Fingertip PDT/PPT review https://mdpi.com/2313-7673/10/8/519 ; palm 200 kPa rule (Gust et al.) https://asiachapter.designsociety.org/download-publication/35345/DEVELOPING+A+COMFORT+EVALUATION+METHOD+FOR+WORK+EQUIPMENT+HANDLES ; soft robotic suits review https://arxiv.org/pdf/2105.10588 ; Landis capillary pressure via https://www.ccjm.org/content/68/8/704.full.pdf"
+ },
+ "parts": [
+  {
+   "id": "motor",
+   "part": "Pololu 150:1 Micro Metal Gearmotor HP 6V, item 997",
+   "status": "sold by Pololu, in stock (110 units on the supply-outlook page, undated)",
+   "size_mm": [
+    26,
+    12,
+    10
+   ],
+   "size_note": "body 10 x 12 x 25 or 26 mm (page text gives both), output shaft 3 mm D, 9 to 10 mm long (not a 10 mm D shaft)",
+   "mass_g": 9.5,
+   "voltage_v": 6,
+   "current_a": {
+    "free_run": 0.1,
+    "stall": 1.6
+   },
+   "extra": {
+    "stall_torque_kg_cm": 2.4,
+    "stall_torque_Nm": 0.2354,
+    "free_rpm": 210,
+    "gearbox_limit_kg_mm": 20,
+    "gearbox_limit_Nm": 0.196,
+    "mount": "2 x M1.6 on the brass face plate, max screw penetration 1.3 mm; hole spacing NOT verified",
+    "gearbox_length_mm": 9
+   },
+   "price_usd": 23.95,
+   "price_note": "1 pc; 18.65 at 100",
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "tags": "looked up S1 S3; stall torque Nm calc",
+   "cad_envelope_mm": [
+    36,
+    12,
+    10
+   ],
+   "cad_note": "CAD mod_motor 25x12x10 plus a 4 mm shaft stub: shaft stub must be 9 to 10 mm long, reserve 36 mm along x"
+  },
+  {
+   "id": "cell",
+   "part": "BETAFPV BT2.0 300 mAh 1S 30C HV pack",
+   "status": "sold by BETAFPV (page shows stock); Amain marks it discontinued",
+   "size_mm": [
+    67.3,
+    11.8,
+    6.1
+   ],
+   "mass_g": 8.28,
+   "voltage_v": {
+    "nominal": 3.8,
+    "max_charge": 4.35
+   },
+   "extra": {
+    "c_rating": "30C cont, 60C burst",
+    "cont_current_a_calc": 9.0,
+    "connector": "BT2.0 (1.0 mm bullet style)"
+   },
+   "price_usd": null,
+   "price_note": "not retrieved",
+   "sources": [
+    "S4"
+   ],
+   "cad_envelope_mm": [
+    68,
+    12.5,
+    6.6
+   ],
+   "cad_note": "CAD cell 67 x 12 x 6.1 is 0.3 mm short in x; add lead exit and swell margin (guess 0.5 mm)"
+  },
+  {
+   "id": "servo_petal",
+   "part": "2.2 g micro servo: HobbyKing 2.2 g single chip digital (retailer listing only)",
+   "status": "listed by HobbyKing, stock unverified",
+   "size_mm": [
+    16,
+    8.2,
+    16.5
+   ],
+   "mass_g": 2.2,
+   "voltage_v": "2.5 to 4.8",
+   "extra": {
+    "torque_kg_cm_3v7": 0.095,
+    "torque_kg_cm_4v2": 0.11,
+    "torque_mNm_3v7": 9.3,
+    "force_at_10mm_arm_N": 0.93,
+    "datasheet": "none found"
+   },
+   "sources": [
+    "S6"
+   ],
+   "alt": {
+    "part": "Emax ES9251 II",
+    "size_mm": [
+     18.0,
+     7.9,
+     16.8
+    ],
+    "mass_g": "2.5 to 3.6",
+    "stall_kgf_cm": 0.27,
+    "voltage_v": "4.5 to 6",
+    "force_at_10mm_arm_N": 2.6
+   },
+   "cad_envelope_mm": [
+    16.5,
+    8.5,
+    17
+   ],
+   "cad_note": "CAD wrap_servo 16 x 8 x 16.5 fits; lockout_servo is 16 x 8 x 8.2 and matches no 2.2 g servo found"
+  },
+  {
+   "id": "fsr",
+   "part": "Interlink FSR 400 (or 402)",
+   "status": "sold by Interlink",
+   "size_mm": {
+    "FSR400": {
+     "active_dia": 5.08,
+     "thickness": 0.3,
+     "note": "active area Ø5.1 to 5.6 by revision; body size not verified (guess 7.6 dia)"
+    },
+    "FSR402": {
+     "active_dia": 12.7,
+     "thickness": 0.53,
+     "length": 56
+    }
+   },
+   "mass_g": null,
+   "sources": [
+    "S5"
+   ],
+   "cad_envelope_mm": [
+    0.6,
+    9,
+    9
+   ],
+   "cad_note": "CAD fsr 0.6 x 9 x 9 fits a FSR 400 only; a FSR 402 (guess 18 mm body) needs a larger seat"
+  },
+  {
+   "id": "pogo",
+   "part": "Mill-Max 0906 spring-loaded pin (e.g. 0906-4-15-20-75-14-11-0)",
+   "status": "sold (Mill-Max, Mouser, Farnell)",
+   "size_mm": {
+    "plunger_dia": 1.067,
+    "body_dia": 1.499,
+    "flange_dia": 1.83,
+    "height_0906-3": 5.51,
+    "height_0906-1": 6.25
+   },
+   "extra": {
+    "current_family_a": "2 cont / 3 peak",
+    "per_part_sheet_a": "6.0 to 6.5 at 30 C rise",
+    "travel_max_mm": 1.397,
+    "travel_mid_mm": 0.711,
+    "contact_res_mohm_max": "20 family, 40 on 0906-1 sheet",
+    "pitch": "individual pins, 2.54 mm grid is a board choice"
+   },
+   "alt": [
+    {
+     "part": "Mill-Max 815/817 strips, 2.54 mm grid",
+     "current": "2 A cont / 3 A peak, 20 mohm"
+    },
+    {
+     "part": "Harwin P70 series",
+     "current": "1 to 11 A by variant, 2 A parts exist"
+    }
+   ],
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "cad_envelope_mm": [
+    14.3,
+    1.6,
+    6.3
+   ],
+   "cad_note": "CAD hw_pogo 13.7 x 1.0 x 0.8 is too small: reserve a pocket per pin of dia 1.6 and depth 6.3"
+  },
+  {
+   "id": "laser",
+   "part": "Picotronic DI650-1-3(5x12) red laser module",
+   "status": "sold (Picotronic, Conrad)",
+   "size_mm": [
+    12,
+    5,
+    5
+   ],
+   "extra": {
+    "wavelength_nm": 650,
+    "power_mw_max": 1,
+    "class": 2,
+    "supply_v": "2.7 to 3.3 (3.0 typ)",
+    "current_ma": "10 typ to 35 max",
+    "lead_mm": 100,
+    "alt": "DI650-1-3(8x21): dia 8 x 21, aluminium, 3 V"
+   },
+   "mass_g": null,
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "cad_envelope_mm": [
+    12.5,
+    5.4,
+    5.4
+   ],
+   "cad_note": "CAD laser_diode 32 x 5 x 5 is longer than the 12 mm module; keeps room for a driver"
+  },
+  {
+   "id": "tester",
+   "part": "Battery tester: BETAFPV 1S voltage tester (commercial) or divider 27k/100k into the XIAO ADC plus spring probes",
+   "status": "BETAFPV page lists it; Tlera add-on sold",
+   "size_mm": null,
+   "extra": {
+    "divider_ratio_calc": 0.787,
+    "full_scale_v_calc": 3.3,
+    "note": "a pulsed-load tester needs INA219-class sensing"
+   },
+   "sources": [
+    "S27"
+   ],
+   "cad_envelope_mm": [
+    44,
+    16,
+    13.7
+   ],
+   "cad_note": "keep CAD tester_body 44 x 16 x 13.7; probes 16 x 7.6 x 1.6; probe mass unknown"
+  },
+  {
+   "id": "hextube",
+   "part": "3/16 in brass hex tube, K&S hobby line (K&S part number for hex NOT verified; 8165 not confirmed)",
+   "status": "a K&S 3/16 x 12 in hex listing exists at one retailer",
+   "size_mm": {
+    "across_flats": 4.76,
+    "across_corners_calc": 5.5,
+    "wall_mm": 0.36,
+    "wall_status": "unverified (guess, copied from the round tube 8129)"
+   },
+   "mass_g": 2.0,
+   "mass_note": "calc, 43 mm long",
+   "sources": [
+    "S12"
+   ],
+   "alt": {
+    "part": "McMaster 260 brass hex tube, 0.014 in wall, 12 in (3/16 in size not seen)"
+   },
+   "cad_envelope_mm": [
+    43,
+    5.5,
+    4.8
+   ],
+   "cad_note": "inner AF calc 4.04 vs a 4.00 mm rod = 0.02 mm per side: fit is a risk"
+  },
+  {
+   "id": "hexrod_bit",
+   "part": "4 mm hex rod and H4 insert bit on 1/4 in hex shank (McMaster 7397A44 type)",
+   "status": "sold (McMaster)",
+   "size_mm": {
+    "shank_AF": 6.35,
+    "shank_AF_min": 6.312,
+    "shank_across_corners_calc": 7.33,
+    "bit_length_mcmaster": 51,
+    "std_insert_length": "25 mm class unverified"
+   },
+   "mass_g": 1.5,
+   "mass_note": "calc, 14 mm steel hex rod 4 mm AF",
+   "sources": [
+    "S13"
+   ],
+   "cad_envelope_mm": [
+    28,
+    7.6,
+    7.6
+   ],
+   "cad_note": "a 1/4 in bit shank cannot enter a 4.76 mm AF tube; CAD bit 28 x 15.1 x 9 has a collar, keep a dia 7.6 socket"
+  },
+  {
+   "id": "dyneema",
+   "part": "0.4 mm class Dyneema SK75 braid (Liros DC 35, dia 0.38 mm)",
+   "status": "sold (Liros)",
+   "size_mm": {
+    "dia": 0.38
+   },
+   "extra": {
+    "breaking_load_N": 350,
+    "fishing_braid_label": "80 lb at 0.4 mm (marketing label)"
+   },
+   "sources": [
+    "S14"
+   ],
+   "cad_envelope_mm": [
+    null,
+    1.0,
+    1.0
+   ],
+   "cad_note": "tendon channel dia 1.0 minimum (guess)"
+  },
+  {
+   "id": "inserts",
+   "part": "Heat-set inserts M2, M2.5, M3 (Ruthex RX-M3x5.7; McMaster)",
+   "status": "sold",
+   "size_mm": {
+    "M3_Ruthex": {
+     "OD": 4.6,
+     "L": 5.7,
+     "hole": 4.0,
+     "min_wall": 1.6
+    },
+    "generic_M2": {
+     "hole": 3.2,
+     "OD": 3.5,
+     "L": "3 to 5"
+    },
+    "generic_M2.5": {
+     "hole": 3.7,
+     "OD": 4.0,
+     "L": "3.5 to 6"
+    },
+    "generic_M3": {
+     "hole": 4.0,
+     "OD": 4.6,
+     "L": "4 to 6"
+    },
+    "McMaster_M2.5_installed_L": 5.56,
+    "McMaster_M3_installed_L": 6.35
+   },
+   "extra": {
+    "Ruthex_M2_M2.5": "not verified"
+   },
+   "sources": [
+    "S15"
+   ],
+   "cad_envelope_mm": [
+    null,
+    8.6,
+    null
+   ],
+   "cad_note": "boss dia at least hole + 2 x 1.6 mm wall = 7.2 mm for M3 (calc); 7.6 with margin"
+  },
+  {
+   "id": "bearings",
+   "part": "MR63ZZ, MR84ZZ, 693ZZ",
+   "status": "sold",
+   "size_mm": {
+    "693ZZ": [
+     3,
+     8,
+     4
+    ],
+    "MR63ZZ": [
+     3,
+     6,
+     "2.5 (2.0 in some catalogs)"
+    ],
+    "MR84ZZ": [
+     4,
+     8,
+     "3 (2.0 in Misumi)"
+    ]
+   },
+   "mass_g": null,
+   "sources": [
+    "S16"
+   ],
+   "cad_envelope_mm": null,
+   "cad_note": "reserve the wider width until the supplier drawing is chosen"
+  },
+  {
+   "id": "springs",
+   "part": "small compression and torsion springs",
+   "status": "compression: McMaster 302 SS 3 mm OD x 0.3 mm wire x 30 mm; Century 75226SCS 3 mm OD, 0.51 mm wire; torsion: no verified part",
+   "size_mm": null,
+   "sources": [
+    "S17"
+   ],
+   "cad_envelope_mm": null,
+   "cad_note": "no torsion spring chosen; use a printed TPU flexure or a custom spring"
+  },
+  {
+   "id": "tpu",
+   "part": "TPU 95A (Bambu TPU 95A and 95A HF)",
+   "extra": {
+    "HF_tensile_xy_MPa": 27.3,
+    "HF_tensile_z_MPa": 22.3,
+    "HF_elong_pct": ">650",
+    "std_tensile_xy_MPa": 29.6,
+    "std_tensile_z_MPa": 23.2,
+    "std_elong_pct": ">700",
+    "z_to_xy_HF_calc": 0.82,
+    "z_to_xy_std_calc": 0.78
+   },
+   "sources": [
+    "S18"
+   ]
+  },
+  {
+   "id": "petg",
+   "part": "PETG (Polymaker PolyLite PETG)",
+   "extra": {
+    "V5.4_xy_MPa": 50.8,
+    "V5.4_z_MPa": 42.8,
+    "V5.4_z_to_xy_calc": 0.84,
+    "V5.2_xy_MPa": 31.9,
+    "V5.2_z_MPa": 13.4,
+    "V5.2_z_to_xy_calc": 0.42,
+    "elong_xy_pct": 8.4,
+    "elong_z_pct_V5.2": 1.3
+   },
+   "sources": [
+    "S19"
+   ]
+  },
+  {
+   "id": "mcu",
+   "part": "Seeed XIAO nRF52840 (or XIAO ESP32-C3)",
+   "status": "sold",
+   "size_mm": {
+    "nRF52840": [
+     21,
+     17.5,
+     "3.5 unverified (one site gives 20 x 17.5 x 3.5)"
+    ],
+    "ESP32-C3": [
+     21,
+     17.8,
+     "unverified"
+    ]
+   },
+   "mass_g": {
+    "nRF52840": 4,
+    "nRF52840_Plus": 5,
+    "ESP32-C3": null
+   },
+   "sources": [
+    "S20"
+   ],
+   "cad_envelope_mm": [
+    21.5,
+    18,
+    4
+   ],
+   "cad_note": "CAD hw_xiao 18 x 18 x 3.5 is 3 mm short in x"
+  },
+  {
+   "id": "driver",
+   "part": "Pololu DRV8833 dual motor driver carrier 2130 (preferred) vs Adafruit DRV8871 3190 (rejected)",
+   "status": "both sold",
+   "size_mm": {
+    "DRV8833_carrier": [
+     20.3,
+     12.7,
+     null
+    ],
+    "DRV8871": [
+     24.4,
+     20.4,
+     9.7
+    ]
+   },
+   "mass_g": {
+    "DRV8833_carrier": 1.0
+   },
+   "extra": {
+    "DRV8833_v": "2.7 to 10.8",
+    "DRV8833_a": "1.2 per channel cont, 2 peak",
+    "DRV8833_current_limit": "off by default (sense pins grounded)",
+    "DRV8871_v": "6.5 to 45",
+    "DRV8871_a": "3.6 peak"
+   },
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "cad_envelope_mm": [
+    21,
+    13,
+    3
+   ],
+   "cad_note": "CAD hw_drv 15 x 12 x 2.5 is 5 mm short; DRV8871 cannot run from a 6 V rail"
+  },
+  {
+   "id": "ina219",
+   "part": "Adafruit INA219 high-side breakout 904",
+   "status": "sold",
+   "size_mm": [
+    25.6,
+    20.4,
+    4.7
+   ],
+   "mass_g": 1.9,
+   "extra": {
+    "v_max": 26,
+    "i_max_a": 3.2
+   },
+   "sources": [
+    "S23"
+   ],
+   "cad_envelope_mm": [
+    26,
+    21,
+    5
+   ],
+   "cad_note": "not in the CAD yet"
+  },
+  {
+   "id": "boost",
+   "part": "1S boost: Pololu U3V16F6 (6 V) rejected on current; U3V40F6 (6 V) candidate; Adafruit PowerBoost 500 Basic rejected (5.2 V)",
+   "status": "all sold",
+   "size_mm": {
+    "U3V16F6": [
+     13.1,
+     8.1,
+     3.0
+    ],
+    "U3V40F6": [
+     15.2,
+     15.2,
+     5.6
+    ],
+    "PowerBoost500": [
+     28,
+     22,
+     2
+    ]
+   },
+   "mass_g": {
+    "U3V16F6": 0.4,
+    "U3V40F6": 1.5,
+    "PowerBoost500": 3
+   },
+   "extra": {
+    "U3V16F6_switch_limit_a": 1.6,
+    "U3V16F6_max_out_a_calc": 0.84,
+    "U3V40F6_switch_limit": "not verified",
+    "PowerBoost_out_v": 5.2
+   },
+   "sources": [
+    "S24"
+   ],
+   "cad_envelope_mm": [
+    16,
+    16,
+    6
+   ],
+   "cad_note": "CAD hw_boost 15 x 13 x 5.5 is 2 mm too narrow for U3V40F6"
+  },
+  {
+   "id": "charger",
+   "part": "Adafruit Micro-Lipo USB-C charger 4410 (MCP73831)",
+   "status": "sold",
+   "size_mm": [
+    24,
+    19,
+    7.2
+   ],
+   "mass_g": 3,
+   "extra": {
+    "term_v": 4.2,
+    "charge_current": "not verified for 4410; MCP73831 PROG resistor sets it, need <= 0.3 A for a 300 mAh cell"
+   },
+   "sources": [
+    "S25"
+   ],
+   "cad_envelope_mm": [
+    24,
+    19,
+    7.2
+   ],
+   "cad_note": "off-board accessory, or leave USB-C off the finger"
+  },
+  {
+   "id": "protection",
+   "part": "1S protection module DW01A + FS8205 (generic)",
+   "status": "generic, many sellers",
+   "size_mm": {
+    "3A_diy": [
+     29,
+     6.4,
+     null
+    ],
+    "5A_TDT": [
+     35,
+     8,
+     2.2
+    ]
+   },
+   "extra": {
+    "overcharge_v": "4.25 +-0.05",
+    "overdischarge_v": "2.45 +-0.1"
+   },
+   "sources": [
+    "S26"
+   ],
+   "cad_envelope_mm": [
+    35,
+    8,
+    2.5
+   ],
+   "cad_note": "overcharge cut 4.25 V sits below the HV cell's 4.35 V: needs an HV-rated part"
+  }
+ ],
+ "claims": [
+  {
+   "claim": "20 kg·mm gearbox limit on item 997",
+   "verdict": "PASS",
+   "detail": "Pololu: 20 kg·mm (2 kg·cm, 0.196 N·m) instantaneous for every micro metal ratio except 380:1 and 1000:1 (25 kg·mm). Stall torque 0.235 N·m is 120 % of it, so the current cap is required.",
+   "tag": "looked up S2 S3; calc"
+  },
+  {
+   "claim": "2.1 A (7 C) draw on the 300 mAh cell",
+   "verdict": "PASS (arithmetic) with caveats",
+   "detail": "6 V x 1.1 A / 0.85 / 3.7 V = 2.10 A = 7.0 C against 30 C (9 A). 0.85 efficiency is a guess; at 3.4 V sag it is 2.28 A. The Pololu U3V16F6 switch limit 1.6 A gives only 0.84 A out at 6 V (calc), so that board cannot deliver it.",
+   "tag": "calc; looked up S4 S24"
+  },
+  {
+   "claim": "1.1 A cap gives 0.157 N·m",
+   "verdict": "PASS (calc)",
+   "detail": "kt = 0.2354 / (1.6 - 0.1) = 0.157 N·m/A; (1.1 - 0.1) x 0.157 = 0.157 N·m, which is 80 % of the gearbox limit. Stall current is Pololu's extrapolated value. Linear model gives 70 rpm at 0.157 N·m, not the 115 rpm in the study table.",
+   "tag": "calc; looked up S1"
+  },
+  {
+   "claim": "pogo 2 A rating",
+   "verdict": "PASS for the Mill-Max class, source unverified",
+   "detail": "Mill-Max 0906 family and 815/817 are 2 A continuous, 3 A peak, 20 mohm max; the CCP Contact Probes source in the CAD could not be found. At 1.1 A it is fine; at 2.1 A (cell side) use two pins in parallel.",
+   "tag": "looked up S8"
+  },
+  {
+   "claim": "202 kPa fingertip contact limit (200 kPa)",
+   "verdict": "FAIL (marginal)",
+   "detail": "30 N / 148 mm2 = 202.7 kPa (calc). Sources: finger pressure discomfort threshold about 188 kPa, pain threshold about 496 kPa (single cited study); palm design rule 200 kPa. So the CAD value is over both discomfort figures but well under pain.",
+   "tag": "calc; looked up S28"
+  },
+  {
+   "claim": "8 kPa continuous dorsal pad limit",
+   "verdict": "FAIL (no source found)",
+   "detail": "No study gives 8 kPa. Landis nail-bed arterial pressure 32 mmHg = 4.27 kPa (calc) is the usual capillary closing benchmark; 8 kPa is 1.9 x that. A 4.3 kPa limit would need 3230 mm2 of pad for 13.9 N (calc) against 1512 mm2 now.",
+   "tag": "calc; looked up S28"
+  },
+  {
+   "claim": "16 kPa burst dorsal pad limit",
+   "verdict": "FAIL (no source found)",
+   "detail": "A soft robotic suit review puts the pain threshold at 10 to 18 kPa (chronic-pain groups), so 16 kPa lies inside the pain band. No dorsal-hand algometer value was found.",
+   "tag": "looked up S28"
+  }
+ ]
+}

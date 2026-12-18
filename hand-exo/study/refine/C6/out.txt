@@ -1,0 +1,159 @@
+== 0 GEOMETRY (deployed) ==
+  pin (x-10, z+21), bit axis y+22 z0, V-block x+20, cup floor x98, bit tip x120 (layout, guess)
+  pin->bit tip 130 mm; tip 26 mm past fingertip (calc)
+  pod inner face y+15 vs finger half-width 8.5 at the middle phalanx -> 6.5 mm gap (calc, finger 17 mm at DIP brief)
+  stowed (180 deg about the pin): (x,z)->(2*-10-x, 2*21-z): pod x-124..-70 z+34..+50, bit nose x-140 (calc)
+  swing peak height at 90 deg: pin z+21 + 130 = z+151 (calc)
+
+== 1 MASS BUDGET ==
+  H plate PETG 70x84x2.5 +15% ribs, 25% pocketed                         12.08 g x=  -40 (calc from layout (guess pocketing))
+  H radial outrigger + V-block post                                       3.35 g x=   -5 (calc from layout)
+  H pivot boss + fork bushing block                                       3.00 g x=  -10 (guess)
+  H 2 foam pads 28x55x3 + TPU liner                                       1.50 g x=  -40 (guess)
+  H palm strap 20 mm + side-release buckle                                6.00 g x=  -45 (guess)
+  H ES08MA II arm servo 23x11.5x24                                       12.00 g x=  -33 (looked up: https://www.fpvfaster.com.au/collections/motor/products/emax-es08-ma-ii-mini-metal-gear-analog-servo)
+  H m0.5 22T gear pair + friction clutch washers                          2.00 g x=  -15 (guess)
+  H 2x MR63ZZ + 3x24 steel pin                                            1.89 g x=  -10 (looked up: https://www.lily-bearing.com/products/mr63zz/ (0.28 g) + pin calc)
+  H over-centre toggle + spring                                           2.00 g x=    5 (guess)
+  H plate electronics: XIAO nRF52840 Sense, DRV8833 carrier, LDO, OR gate, box  8.00 g x=  -59 (guess)
+  H armour scales                                                         6.00 g x=  -35 (guess)
+  H Adafruit 5467 plate half + 250 mm 6-core lead                         6.00 g x=  -95 (guess)
+  H cable loop across pivot                                               1.00 g x=  -10 (guess)
+  A ARM spine CF 10x10x1, 60 mm                                           3.35 g x=   20 (looked up: https://www.easycomposites.co.uk/10mm-8mm-carbon-fibre-box-section (1.55 g/cm3 guess))
+  A ARM printed root fork + crank                                         4.00 g x=   35 (guess)
+  A ARM module seat (dovetail) + latch button                             3.00 g x=   70 (guess (iface.md A))
+  A MODULE shell                                                          5.00 g x=   75 (guess (iface.md A))
+  A MODULE Pololu 150:1 HP 6V gearmotor                                   9.50 g x=   73 (guess (9.5 g listed for the 10x12 HPCB family, looked up: https://www.pololu.com/product/997/specs))
+  A MODULE MR117ZZ nose bearing                                           0.72 g x=   93 (looked up: https://www.lily-bearing.com/products/mr117zz/ (0.71 g))
+  A MODULE D-shaft->holder coupling                                       1.00 g x=   88 (guess)
+  A MODULE magnetic H4 holder                                             2.00 g x=   98 (guess)
+  A MODULE H4 bit 28 mm                                                   3.00 g x=  106 (looked up via widen/deploy.md (calc 3.0 g))
+  A MODULE 6 pogo + ID EEPROM + thermistor + TPU sleeve                   2.00 g x=   70 (guess)
+  A CRADLE thrust cup + bracket                                           3.00 g x=   94 (guess)
+  A CRADLE 3 TPU petals + links                                           2.00 g x=   92 (guess)
+  A CRADLE 2.2 g servo 16x8.2x16.5                                        2.20 g x=   78 (brief (HobbyKing))
+  A CRADLE FSR + wire                                                     1.00 g x=   96 (guess)
+  A wiring along arm                                                      1.50 g x=   40 (guess)
+  W BAND PETG shell + strap + buckle                                     13.00 g x= -160 (guess)
+  W BAND BETAFPV BT2.0 300 mAh 67.3x11.8x6.1                              8.28 g x= -160 (looked up: https://betafpv.com/products/bt2-0-300mah-1s-30c-battery-8pcs)
+  W BAND PCM + 4 A-hold polyfuse                                          1.00 g x= -185 (guess)
+  W BAND U3V40F6 6 V boost                                                1.50 g x= -185 (looked up: https://www.pololu.com/product/4013 (15.2x15.2x5.6 mm, 1.5 g, 4 A in))
+  W BAND box + charge port + band half of 5467                            7.00 g x= -175 (guess)
+  W BAND module rack + parked laser module                                9.00 g x= -170 (guess)
+  O rocker ring on middle finger                                          3.00 g x=   30 (guess (power.md A))
+  m_f = 0 g (calc: nothing rides on the index; cup and petals hang on the arm)
+  plate 64.8 g, arm+module+cradle 43.3 g, wrist band 39.8 g, other 3.0 g -> m_t = 150.9 g (calc)
+  arm CoM x=71 deployed, x=-91 stowed (calc)
+  wrist moment (palm down, hand parts only): stowed 0.057, deployed 0.126 N*m (calc)
+
+== 2 DRIVE: Pololu 150:1 HP 6V (#997) on U3V40F6 6 V, DRV8833 ==
+  kt 0.157 N*m/A at the bit (calc, linear, efficiency inside the stall figure, looked up: https://www.pololu.com/product/997/specs)
+  hardware chop 1.54 A with 0.13 ohm 1206 -> ceiling 0.225 N*m (calc, looked up: https://www.pololu.com/product/2130 + https://www.ti.com/document-viewer/DRV8833/datasheet); stall 0.235 = absolute fault ceiling
+  firmware loop reads the sense-resistor voltage (ADC, RC filtered): steps 0.05/0.10/0.15/0.20 N*m -> T_drive 0.20 (design)
+  rpm @0.02 run-down 192, @0.10 121, @0.20 31 (calc)
+  1S DIRECT (no boost) @3.7 V: stall 0.145 N*m, rpm@0.1 40 -> cannot reach 0.2: boost required (calc)
+  cell current at chop: 2.94 A @3.7 V, 3.10 A @3.5 V vs U3V40F6 4 A in / BT2.0 9 A (30C) (calc; 85 % boost guess)
+  torque margin: 0.20 set = 85 % of extrapolated stall; Pololu calls stall figures theoretical and warns stalls may damage the gearbox (looked up: https://www.pololu.com/product/997/specs) -> seat bursts <=1 s, firmware stall stop 0.5 s
+  seating overshoot full speed: KE 55.1 mJ over 5 deg -> +0.631 N*m (calc; rotor J 1.2e-08 kg m2 guess, ratio 150.58 looked up)
+  seating overshoot soft-finish 40 rpm: KE 2.4 mJ over 5 deg -> +0.027 N*m (calc; rotor J 1.2e-08 kg m2 guess, ratio 150.58 looked up)
+  M3x10, 0.5 pitch: 20 turns -> 8.6 s (18 fast + 2 soft-finish turns) (calc)
+  M2x6, 0.4 pitch: 15 turns -> 7.1 s (13 fast + 2 soft-finish turns) (calc)
+
+== 3 LOAD PATHS ==
+  TWIST: arm -> pin (bearings 20 mm span: 10 N each) + V-block -> plate -> 2 pads 28x55 at y-2/-58 (L 56)
+    T_anchor @8 kPa = 0.517 N*m (calc); pads at 0.20 N*m: 4.3 kPa; worst fault (stall + full-speed overshoot): 11.9 kPa < 34 (calc)
+  PUSH (new path): bit -x at y+22, fingertip pulp +x into the cup at y 0 -> no net x-force on arm or plate
+    pulp 167 kPa at 30 N vs 200 kPa design (C2 rule); 67 N peak (looked up: https://www.eng.mu.edu/nagurka/Hickok_Screwdriver-bit-head%20_HFES%202014_Final.pdf) -> 372 kPa < 615 kPa PPT (looked up: https://pesquisa.bvsalud.org/paraguay/resource/es/mdl-15629873 (via widen/attach.md)) (calc)
+    in-plane couple 0.66 N*m -> 6.1 N lateral at cup (onto finger side) and 6.1 N at the pin (calc, lever 108 mm)
+    cup side wall on the finger: 61 kPa over 100 mm2 (guess area) (calc)
+    plate: 6.1 N toward ulnar; pad friction 0.5 x 6.2 N = 3.1 N; rest on ulnar flange 25x50 -> 4.4 kPa (calc) PASS 8
+    about the pin: bit push +0.63 N*m (into stop), fingertip push -0.63 (lift) -> net 0 (calc: both forces at z 0)
+  PUSH with no finger in cup: 0.63 N*m into the V-block (21 N), but 30 N would go plate->skin by friction
+    -> 19 kPa pads equivalent (fails) -> HARD RULE: spin enabled only if cup FSR >2 N (finger seated)
+  REJECTED push paths (for the record):
+    web loops (rough C6): 31 / 19 kPa (calc, calc/C6)
+    wrist cuff + hinged strut: push line is 42 mm radial of forearm axis -> 1.26 N*m yaw on a 100 mm cuff -> +25 kPa at cuff ends (calc, 6M/(wL^2), 30 mm strips) + 7.5 kPa axial -> fails 16
+  LATCH: push loads none of it (net 0 about pin). Toggle preloads V-block 20 N (guess); lift breakaway 0.5 N*m = 3.8 N up at tip (design: folds up if snagged)
+  V-block lateral at 3 N tip side load: 13 N vs 20 N preload x tan45 -> holds (calc)
+  pin 3 mm double shear at 19 N: 1.4 MPa (calc) trivial
+  arm weight pitch on plate, deployed: 0.047 N*m -> 0.8 kPa (calc)
+
+== 4 BIT-TIP LATERAL DEFLECTION (3 N side = 10 % of push, guess as all concepts; + 0.20 N*m) ==
+  stepped cantilever V-block->tip (CF EI 5.41e+07, pod 1.15e+07, bit 3.08e+06 N mm2): 0.043 mm (calc)
+  pin + V-block give 2x0.01 mm over 30 mm, x100 lever: 0.067 mm (calc on guessed give)
+  module seat + nose bearing 0.05 mm (guess)
+  plate roll: dp 2.32 kPa -> 0.38 deg x 54 mm (roll centre to bit axis) = 0.36 mm (calc, tissue guess)
+  TOTAL 0.52 mm (calc); tissue x0.7 -> 0.41, x1.3 -> 0.62
+  not counted (helps): finger seated in the cup adds lateral stiffness ~2 N/mm (guess)
+
+== 5 ARM SWING, LATCH, CRADLE ==
+  ES08MA II @4.8 V: stall 0.157 N*m, 180 deg in 0.47 s loaded; need 0.052 N*m (33 %) (calc; looked up: https://manuals.plus/asin/B08VDZDRJV (0.12 s/60 deg, 1.6 kg*cm @4.8 V))
+  ES08MA II @6.0 V: stall 0.196 N*m, 180 deg in 0.39 s loaded; need 0.060 N*m (31 %) (calc; looked up: https://rees52.com/products/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-rs1343)
+  arm inertia 311 kg mm2, moving mass 43.3 g (calc); peak tip speed 1.6 m/s, KE 23 mJ (calc)
+  friction clutch 0.08 N*m -> 0.62 N at tip if blocked; clutch failed: 1.5 N (calc)
+  HELD ARM SWITCH: rocker both ends held 1.5 s arms; swing runs only while held: P-FET cuts servo V+ on release (hardware) -> arm stops in ~1 gear-train friction stop (guess)
+  cradle 2.2 g servo 0.1 kg*cm on 8 mm horn: stall 1.23 N on 540 mm2 = 2.3 kPa (calc); bias-open springs + back-drivable, pull tab
+  petal tip speed ~0.1 m/s (guess: 12 mm in 0.12 s)
+
+== 6 ENERGY / RUNTIME (30 min session, guess duty from power.md) ==
+  screws 20 x (7.6 s @0.35 A + 1 s @1.54 A at 6 V): 44.6 mAh; swings 50 x 0.4 s @0.6 A: 6.4; cradle 0.6; MCU+LED+laser 11.5 (calc)
+  session 63 mAh; usable 300 x 0.8 x 0.8 = 192 mAh -> 91 min (calc, looked up: https://betafpv.com/products/bt2-0-300mah-1s-30c-battery-8pcs)
+  brown-out stow reserve: 1 swing = 0.127 mAh -> firmware stows at 3.45 V loaded, refuses to arm < 3.55 V (guess thresholds)
+  10 s stall at 1.54 A: 8.9 W -> 21 K adiabatic in 9.5 g (c 0.45 J/gK guess) -> firmware stall stop 0.5 s + 40 C thermistor; motor >=6 mm from skin (calc)
+
+== 7 COST (USD) ==
+  Pololu 150:1 Micro Metal Gearmotor HP 6V #997        $ 23.95 (guess (family price; 994 looked up $23.95))
+  Seeed XIAO nRF52840 Sense                            $ 16.82 (looked up: https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense (rough C6))
+  Pololu U3V40F6 #4013                                 $  9.95 (looked up: https://www.pololu.com/product/4013)
+  Pololu DRV8833 carrier #2130 + 0.13 ohm 1206         $  6.50 (guess)
+  BETAFPV BT2.0 300 mAh (2 of an 8-pack)               $  8.00 (guess)
+  1S PCM + 4 A-hold polyfuse + 10k NTC                 $  4.00 (guess)
+  EMAX ES08MA II                                       $ 16.49 (looked up: https://racedayquads.com/products/emax-es08ma-ii-12g-analog-metal-gear-servo)
+  2.2 g micro servo                                    $  5.00 (guess)
+  FSR (Interlink 400 class)                            $  6.00 (guess)
+  Adafruit 5467 magnetic connector pair                $  5.00 (guess)
+  MR63ZZ x2, MR117ZZ x1, 3 mm pin                      $  5.00 (guess)
+  CF square tube 10x10x1, 1 m                          $ 10.00 (guess (RMRC 10x8 round $8.10 looked up via search))
+  pogo pins + pads + ID EEPROMs                        $  8.00 (guess)
+  magnetic H4 holder                                   $  3.00 (guess)
+  P-FET, OR gate, LDO, passives, wire, JST             $  6.00 (guess)
+  springs, screws, inserts, magnets                    $  8.00 (guess)
+  strap, buckle, foam, TPU                             $  8.00 (guess)
+  rocker switch ring parts                             $  4.00 (guess)
+  laser module: Class 2 650 nm <=1 mW                  $ 25.00 (guess (rough C6))
+  tester module: INA219 + probes                       $  5.00 (guess)
+  filament 480 g (x3 iterations, guess) x $0.03 = $14.40 -> TOTAL $198 (calc)
+
+== 8 BUILD ==
+  printed parts: 18: plate (PETG); radial outrigger + V-block post; pivot boss/fork block; arm root fork + crank; servo gear pair m0.5 22T x2 (PETG or nylon); over-centre toggle link; module seat (dovetail); driver module shell; laser module shell; tester module shell; thrust cup + bracket; 3 petals (TPU); petal link set; wrist band shell + battery box; band module rack; armour scales x4; rocker ring; pad liners (TPU)
+  plate + strap + outrigger fit on Forest                                           10 h (guess)
+  arm: CF spine bond, fork, bearings, V-block, toggle                               12 h (guess)
+  servo gear + clutch + held-switch power cut                                        6 h (guess)
+  cup + petals + 2.2 g servo + FSR                                                  10 h (guess)
+  driver module: motor, coupling, nose bearing, holder, pogo, ID                     8 h (guess)
+  wrist band: cell, PCM, fuse, boost, connector                                      6 h (guess)
+  plate electronics + wiring + dead-man OR-gate brake                                8 h (guess)
+  firmware: arm sequence, torque loop, soft-finish, interlocks, BLE, thermistor     18 h (guess)
+  laser + tester modules                                                             6 h (guess)
+  tests on Forest: push/pulp, wobble, swing clearance                               10 h (guess)
+  total 94 h -> 3 hour deductions (calc)
+
+== SCORES (seed rules) ==
+K1 T_usable 0.200 -> 8.00; rpm@0.1 121; defl 0.52 mm; pen -1 -> 7.00
+   PASS 1 band + palm buckles, arm on plate, petals bias-open + pull tab: off in ~8 s (guess)
+   PASS 2 cradle stall 2.3 kPa
+   PASS 3 rocker release forces IN1=IN2=1 through a hardware OR gate = brake, any firmware state
+   FAIL 4 INHERENT: firmware hang or dead cell while deployed leaves the latched arm ~95 mm ahead of the fist front (swing clause now passes: held switch)
+   PASS 5 cell, PCM, fuse in wrist band x-195..-128, proximal of crease x-110
+   PASS 6 motor >=6 mm from skin + TPU sleeve + 40 C lockout
+   PASS 7 Class 2 <=1 mW, DET pin, arrives OFF
+   PASS 8 arm lands on V-block with 6.5 mm side gap, root shrouded; petals TPU <0.2 m/s
+K2 7/8 -> 8.75
+K3 {'auto-wrap': 2, 'extend': 1, 'aim': 1, 'holster': 2, 'look': 2, 'tech': 2} = 10/12 -> 8.33
+K4 m_f 0->10.0; m_t 151->6.97; p_c 3.0->10.0; don+doff 18 s (guess) - 2 (pen pinch + writing: palm strap through thumb web, score.md rule) ->6.40 => 8.34
+K5 {'bench: V-block landing + toggle stiffness/lash': 1, 'bench: thrust cup pulp comfort + petals + FSR trigger': 1, 'custom coupling D-shaft->H4 holder (score.md CORR 5)': 1, 'hours': 3} -> 4
+K6 swap 3 s (guess, dovetail A, spare on band rack) ->9.0; seat passes (iface calc) ->10; 4 types ->8 => 9.00
+K7 $198 -> 2.72
+TOTAL refined = 73.8 / 100  (rough: 63.7 spec / 68.3 fixed)
+  tissue x1.3 case: 73.8; push-path gate: pulp 167 kPa <=200 -> no -2
+  tissue x0.7 case (defl 0.41): 76.0

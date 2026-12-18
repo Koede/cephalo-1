@@ -1,0 +1,137 @@
+== 0 TELESCOPE GEOMETRY (deploy D) ==
+  1/4   hex a=6.35 mm, ID flats 5.64 mm, I=37.0 mm4, A=7.38 mm2 (calc)
+  7/32  hex a=5.56 mm, ID flats 4.85 mm, I=24.2 mm4, A=6.41 mm2 (calc)
+  3/16  hex a=4.76 mm, ID flats 4.05 mm, I=14.7 mm4, A=5.43 mm2 (calc)
+  across-flats clearance: 7/32 on 1/4 0.083, 3/16 in 7/32 0.083, H4 bit in 3/16 0.051 mm (calc, nominal)
+  stages: outer x-60..0 fixed; middle -> x-10..50; inner -> x40..100; bit tip x0 -> x110; stroke 110 mm (calc)
+  tip past fingertip (x94) deployed = 16 mm (calc)
+  spring pocket: stowed stack fills x-60..0, so a 30 mm spring pocket pushes the pod rear to x~-95 (calc) vs wrist crease -110 (guess)
+
+== 1 MASS BUDGET ==
+  F index trigger ring, spring snap + N52 break-away       4.0 g  x=   22  (guess (seed 3-5 g))
+  F trigger cord + guide eyelet on ring                    0.5 g  x=   15  (guess)
+  H dorsal plate PETG                                     12.8 g  x=  -40  (calc from guessed geometry)
+  H 4x 20x40 foam pads                                     2.0 g  x=  -40  (guess)
+  H palm/thumb-web strap + magnetic buckle                 8.0 g  x=  -50  (guess (as C2))
+  H bayonet seat on plate, r=12 + latch pin                4.0 g  x=  -40  (iface.md B 4 g (guess))
+  H wrist hinge plate side + pins                          3.0 g  x=  -95  (guess)
+  H armour cover scales (look)                             6.0 g  x=  -35  (guess)
+  H POD: harvested Xiaomi gear core (motor+planetary)     25.0 g  x=  -45  (guess (drive.md D2 ~25 g; tool 59 g looked up mi.com))
+  H POD: 1:1 spur pair (core beside barrel)                2.0 g  x=  -70  (guess)
+  H POD: shell PETG                                       13.6 g  x=  -40  (calc from guessed geometry)
+  H POD: 2 bushings + thrust washer                        2.0 g  x=  -35  (guess)
+  H POD: outer 1/4 hex 62 mm                               3.9 g  x=  -30  (calc)
+  H POD: middle 7/32 hex 60 mm                             3.3 g  x=  -30  (calc (stowed position))
+  H POD: inner 3/16 hex 60 mm                              2.8 g  x=  -30  (calc (stowed position))
+  H POD: H4 bit 28 mm                                      3.0 g  x=  -14  (guess (seed))
+  H POD: collars, ball detents, plugs, swivel              2.5 g  x=  -30  (guess)
+  H POD: deploy spring 0.25 wire                           0.4 g  x=  -45  (calc ~96 coils (guess))
+  H POD: retract reel Pololu HP 150:1 + spool + spool pawl  11.0 g  x=  -75  (9.5 g looked up seed (pololu 997) + 1.5 g (guess))
+  H POD: Dyneema cord                                      0.3 g  x=  -40  (guess)
+  W BRACER: PETG half shell                               19.4 g  x= -160  (calc from guessed geometry)
+  W BRACER: strap + buckle + liner                        10.0 g  x= -160  (guess)
+  W BRACER: wrist hinge forearm side                       3.0 g  x= -120  (guess)
+  W BRACER: electronics block incl. 8.3 g cell (no boost)  22.0 g  x= -165  (seed 25 g minus boost ~3 g (guess))
+  W wiring across wrist + bayonet ring contacts            3.0 g  x= -100  (guess)
+  O thumb rocker ring on middle finger + lead              3.0 g  x=   40  (guess (as C2))
+  m_f = 4.5 g; m_hand = 105.5 g (pod 69.7 g); bracer/forearm = 57.4 g; other = 3.0 g; m_t = 170.5 g (calc)
+  M_MCP = 0.0009 N*m (calc) vs 0.9 N*m capacity
+  M_wrist stowed = 0.073 N*m, deployed (+10.5 g moved 110 mm) = 0.084 N*m (calc)
+  plate-only variant (no bracer, electronics on plate at x-55): m_t ~ 141 g (calc) BUT fails cell rule + push path
+
+== 2 DRIVE (D2 harvested Xiaomi core, its own 2-step limiter, 1S, no boost) ==
+  T_drive = 0.2 N*m (looked up mi.com, limiter high setting); low 0.05 N*m
+  rpm at 0.1 N*m ~ 153 (guess: 170 rpm rated, looked up, x0.9 droop)
+  M3x10 into PETG: 20 turns -> 7.8 s (calc)
+  M2x6 into brass insert: 15 turns -> 5.9 s (calc)
+  3/16 hex torsion at 0.2 N*m: Am=16.8 mm2, tau=16.7 MPa (calc) vs brass yield ~100 MPa soft (guess) -> SF 6.0
+  7/32 hex torsion at 0.2 N*m: Am=23.4 mm2, tau=12.0 MPa (calc) vs brass yield ~100 MPa soft (guess) -> SF 8.3
+  1/4 hex torsion at 0.2 N*m: Am=31.1 mm2, tau=9.0 MPa (calc) vs brass yield ~100 MPa soft (guess) -> SF 11.1
+  hex-in-hex rotational lash ~ clearance/(a/2) = 2.0 deg per joint (calc, nominal)
+
+== 3 REACTION PATHS ==
+  TWIST about x into plate pads: T_anchor 8 kPa = 0.240 N*m, 16 kPa burst = 0.560 N*m (calc)
+  T_usable = min(0.2, 0.240) = 0.200 N*m (calc)
+  PITCH from 30 N push at z=22: 0.66 N*m -> 14.7 N on front pad pair (calc)
+  worst pad (front, loaded side) during drive = 13.7 kPa (calc) vs 16 kPa burst; drive lasts 7.8 s (> 5 s burst rule)
+  AXIAL 30 N by strap friction alone needs 60 N normal (mu 0.5, looked up seed) -> on 4800 mm2 dorsal+palmar = 12.5 kPa CONTINUOUS (fails 8 kPa)
+  AXIAL via thumb-web loop: 2 legs x 15 N over r15 x w20 -> 50 kPa (calc) FAIL
+  AXIAL via wrist hinge -> bracer taper (5 deg, mu 0.5): N=51 N on 3612 mm2 -> 14.2 kPa during push (calc) -> under 16 kPa but push lasts 7.8 s > 5 s; bracer is REQUIRED
+
+== 4 BIT-TIP LATERAL DEFLECTION (3 N lateral = 10 % of 30 N push, guess as C2; + 0.2 N*m) ==
+  brass/steel cantilever bending x-10..110: 0.64 mm (calc, E brass 100 GPa guess)
+  play pod bushings 0.05/52 mm: 0.12 mm (calc from nominal clearances, bushing clr guess)
+  play joint 1/4-7/32 clr/overlap: 0.91 mm (calc from nominal clearances, bushing clr guess)
+  play joint 7/32-3/16 clr/overlap: 0.50 mm (calc from nominal clearances, bushing clr guess)
+  play bit in 3/16, 18 mm engaged: 0.03 mm (calc from nominal clearances, bushing clr guess)
+  plate roll 0.92 deg x z 22 mm = 0.35 mm (calc on C2 tissue-stiffness guess)
+  TOTAL = 2.54 mm (sliding fits); bending alone 0.64 mm already > 0.5
+  with conical seats closed by the push (play -> ~0.1 mm total, guess): 1.21 mm
+  NOT SCORED (as C2): plate yaw moment 0.45 N*m from the lateral load on a 150 mm lever; skin shear on dorsum is loose
+
+== 5 DEPLOY / RETRACT ==
+  spring k=0.0117 N/mm, F stowed 1.52 N, F at full out 0.23 N, stress 887 MPa (calc) vs ~1200 allowable (guess)
+  stored 97 mJ into 10.5 g moving -> 4.3 m/s frictionless, ~51 ms (calc)
+  end force 0.23 N is too weak to seat ball detents (detent entry ~1-2 N, guess) -> BENCH TEST / bigger pocket
+  push hold: ball detents between stages set ~60 N (guess) > 50 N design hold; 67 N peak human push (looked up Hickok) collapses it = overload slip
+  SAME-DIRECTION PROBLEM: push and retract both collapse the stages -> reel must overpull detents (>60 N)
+  retract reel Pololu HP 150:1 at 1S: stall 0.145 N*m -> 72 N on r=2.0 mm spool (calc) > 60 N detent
+  retract speed 27 mm/s free -> 4.8 s for 110 mm at 85 % (calc); closing speed 0.027 m/s < 0.2
+  finger cord stroke r*theta = 13.6 mm at 60 deg MCP (calc, r 13 mm guess) -> trips spool pawl; mechanical fist-retract would need 8:1 drum
+
+== 6 ENERGY / RUNTIME ==
+  session 140 mAh with margins (seed calc) + reel 30 retracts x 4.8 s x 0.6 A = 24 mAh (calc, 0.6 A guess)
+  BT2.0 300 mAh (looked up seed) -> 55 min per charge (calc); Xiaomi 350 mAh cell discarded (cell rule)
+  peak cell current ~2 A driver (guess, no boost) + 1.6 A reel stall (seed) never together by firmware vs 9 A rating
+
+== 7 COST (USD) ==
+  Xiaomi Electric Precision Screwdriver (harvest)                $ 45.00 (looked up: https://ebay.com/itm/267033291410 ($45-50))
+  brass hex tube 3 sizes x 12 in                                 $ 15.00 (guess (~$5 each; 3/16 listed at onlinemetals))
+  XIAO nRF52840 Sense                                            $ 16.82 (looked up: https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense (C2))
+  DRV8833-class dual driver (core + reel)                        $  6.00 (guess)
+  Pololu HP 150:1 reel motor                                     $ 23.95 (guess (same price as 994 looked up in C2))
+  BETAFPV BT2.0 300 mAh pack                                     $ 20.00 (guess (as C2))
+  1S PCM + 3 A polyfuse + thermistor                             $  4.00 (guess)
+  2 magnetic buckles + straps + liner                            $ 18.00 (guess)
+  music wire springs, balls, bushings, swivel, Dyneema, magnets, screws $ 10.00 (guess)
+  bayonet ring contacts / pogo                                   $  8.00 (guess)
+  rocker SPDT switch ring + wire                                 $  5.00 (guess)
+  laser Picotronic DI650-1-3 1 mW                                $ 25.00 (guess (as C2))
+  tester module (INA219 + MOSFET)                                $  5.00 (guess)
+  filament 66 g x $0.03 = $1.97   TOTAL = $204 (calc)
+
+== 8 BUILD EFFORT / PARTS ==
+  plate + palm strap fit                                           8 h (guess)
+  bracer + wrist hinge                                            10 h (guess)
+  Xiaomi teardown + pod + spur                                    10 h (guess)
+  telescope: cut, solder collars, detents, spring, swivel         14 h (guess)
+  spool pawl + finger cord trigger + snap ring                    10 h (guess)
+  retract reel + fist switch                                       6 h (guess)
+  bayonet + contacts + trigger pass-through                        6 h (guess)
+  wiring + dead-man SPDT brake                                     8 h (guess)
+  firmware (core gate, reel, fist interlock, ID, BLE, laser off)  12 h (guess)
+  laser + tester modules                                           6 h (guess)
+  fit on Forest + tests                                           10 h (guess)
+  total 100 h -> 4 deductions (calc)
+  actuators 2 (core motor, reel motor) + 2 springs; bought lines 13; printed parts ~10 (guess)
+
+== SCORES ==
+K1 T_usable 0.200 N*m -> 8.00; rpm@0.1 153; defl 2.54 mm; pen -2 -> 6.00  (cone seats: defl 1.21 -> 6.00)
+   PASS  1 plate buckle + bracer buckle + ring peel, ~8 s (guess)
+   PASS  2 spring-snap ring, no actuator
+   PASS  3 SPDT rocker cuts core motor and shorts it (brake) - design; NB whole 110 mm barrel spins
+   FAIL  4 barrel fixed to plate: in a fist the tip is ~95 mm past the knuckles; reel retract 4.8 s and needs power/firmware
+   PASS  5 cell in bracer proximal of crease (requires bracer); Xiaomi cell removed; PCM+fuse
+   PASS  6 motor in pod above plate, no skin contact
+   PASS  7 Class 2 1 mW, DET pin + pull-down -> off on hot-plug (design)
+   FAIL  8 spring-snap trigger ring closes >>0.2 m/s with rigid edges (as C1)
+K2 6/8 -> 7.50  (plate-only variant: check 5 fails too -> 5/8, MUST FIX)
+K3 points {'auto-wrap': 1, 'extend': 2, 'aim': 1, 'holster': 2, 'look': 2, 'tech': 2} = 10/12 -> 8.33
+K4 m_f 4.5 g->10.00, m_t 170 g->6.39, p_c 5.0 kPa->9.25, don+doff 30 s -1->5.00 => 7.66
+K5 deductions {'bench: telescope wobble/cone seats': 1, 'bench: harvested Xiaomi core fit + limiter gating': 1, 'bench: spring-out 110 mm + detent seat + spool pawl + finger cord trigger': 1, 'bench: push path plate->wrist hinge->bracer': 1, 'metalwork: soldered collars/detent seats on brass tube': 1, 'build hours': 4} -> 1
+   seat r=12: design 1.2 N*m -> 10.5 MPa (pass 15); C4 own case push@14 mm + 3 N@140 mm x3 = 2.52 N*m -> 22.1 MPa FAIL vs 15 (needs ring r >= 18 mm or 4 lugs)
+K6 swap 5 s (guess: twist + pin + cord pass-through) ->7.0, seat 10, types driver/laser/tester/light ->8 => 8.33
+K7 cost $204 -> 2.57
+WEIGHTED TOTAL = 63.8 / 100
+  with cone seats (K1 6.00): 63.8
+  + soft TPU saddle (no snap) + 8:1 flexion-drum mechanical retract (K2 8/8, K3 9/12): 67.3

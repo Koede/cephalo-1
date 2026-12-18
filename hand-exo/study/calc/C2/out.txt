@@ -1,0 +1,112 @@
+== 1 MASS BUDGET ==
+  F finger splint PETG x0-60                     6.6 g  x=   30  (calc from guessed geometry)
+  F fingertip cup + 3 iris petals                4.5 g  x=   85  (guess)
+  F Pololu HP 6V 298:1 motor                     9.5 g  x=   22  (looked up: https://www.pololu.com/product/994/specs)
+  F motor clamp + spline output                  3.0 g  x=   30  (guess)
+  F hex plunger + bit holder                     5.0 g  x=   75  (guess (deploy.md: ~5 g rod))
+  F H4 bit 28 mm                                 3.0 g  x=  100  (guess (seed))
+  F dovetail seat + module shell                 5.0 g  x=   62  (iface.md option A 3+2 g (guess))
+  F 6 pogo pins + pads                           1.0 g  x=   50  (guess)
+  F tendon cable, 2:1 pulley, spring, pawl       1.5 g  x=   50  (guess)
+  F Bowden sheath on finger                      1.0 g  x=   50  (guess)
+  F TPU/foam liner on splint                     1.5 g  x=   30  (guess)
+  F wiring along splint                          1.5 g  x=   25  (guess)
+  F MCP hinge distal half + lock ring            2.0 g  x=    3  (guess)
+  F proximal phalanx strap                       1.0 g  x=   25  (guess)
+  H dorsal plate PETG                            9.8 g  x=  -40  (calc from guessed geometry)
+  H 2x 20x40 foam pads                           1.5 g  x=  -40  (guess)
+  H palm/thumb-web strap + Fidlock buckle        8.0 g  x=  -50  (guess)
+  H electronics block incl. 8.3 g cell          25.0 g  x=  -55  (guess (seed: 25 g))
+  H wrap servo ES08MA II                        12.0 g  x=  -30  (looked up (seed, getfpv))
+  H hinge-lock 2.2 g servo + pin                 2.7 g  x=   -8  (brief 2.2 g + 0.5 g pin (guess))
+  H MCP hinge proximal half + bushing            3.0 g  x=   -3  (guess)
+  H Bowden anchor/guide on plate                 1.0 g  x=  -20  (guess)
+  H armour cover scales (look)                   6.0 g  x=  -35  (guess)
+  W thumb rocker ring on middle finger + lead    3.0 g  x=   40  (guess (not on index; counted in m_t))
+  m_f finger = 46.1 g (calc); hand = 69.0 g; other = 3.0 g; m_t = 118.1 g (calc)
+  M_MCP = 0.021 N*m (calc) vs ~0.9 N*m MCP extension capacity -> 2 %
+  M_wrist = 0.122 N*m (calc)
+  FIX for cell rule: wrist pod at x~-130 adds ~6 g strap (guess) -> m_t 124 g
+
+== 2 DRIVE (D1 Pololu HP 6V 298:1, DRV8830 1 A, U3V40F6 6 V) ==
+  298:1: stall 0.39 N*m (looked up pololu 994/997), 1 A cap -> 0.234 N*m (calc, I_free 0.1 A guess); rpm at 0.1 N*m = 74 (calc, linear T-n)
+  150:1: stall 0.235 N*m (looked up pololu 994/997), 1 A cap -> 0.141 N*m (calc, I_free 0.1 A guess); rpm at 0.1 N*m = 121 (calc, linear T-n)
+  T_drive = 0.234 N*m (calc); backstop 0.4 N*m above it; cell current at 1 A cap = 1.91 A (calc, 85 % boost guess)
+  M3x10 into PETG: 20 turns -> 16.1 s at 74 rpm (calc) -> drive is NOT a <=5 s burst
+  M2x6 into brass insert: 15 turns -> 12.1 s at 74 rpm (calc) -> drive is NOT a <=5 s burst
+
+== 3 ANCHOR: twist into dorsal plate via locked MCP hinge ==
+  8 kPa continuous: T_anchor = (8-2 kPa) x 800 mm2 x 50 mm = 0.240 N*m (calc)
+  16 kPa <=5 s burst: T_anchor = (16-2 kPa) x 800 mm2 x 50 mm = 0.560 N*m (calc)
+  pad pressure at 0.2 N*m = 7.0 kPa, at T_drive = 7.8 kPa (calc)
+  T_usable = min(0.234, 0.240) = 0.234 N*m (calc)
+  push 30 N on fingertip end wall ~150 mm2 -> 200 kPa (calc) vs 200 kPa design limit; 67 N peak -> 447 kPa (< 615 kPa PPT, > design)
+  push offset z=13 mm -> pitch moment 0.39 N*m into locked hinge/plate (calc)
+  MCP hinge lock must hold T_backstop 0.4 N*m roll + 0.39 N*m pitch (calc)
+
+== 4 BIT-TIP LATERAL DEFLECTION (30 N push + 0.2 N*m) ==
+  splint bending 0.19 mm (calc, F_lat 3.0 N guess, I=3662 mm4)
+  splint torsion 3.7 deg x 5.0 mm offset = 0.33 mm (calc, open section J=240 mm4)
+  plate roll on pads 0.92 deg x 25 mm = 0.40 mm (calc on guessed tissue stiffness)
+  hinge-lock lash 0.15 mm (guess)   TOTAL = 1.07 mm
+  (finger axial-roll 10-20 deg path NOT used: hinge is locked, twist bypasses finger skin)
+
+== 5 STROKE / TIMES ==
+  tendon stroke = 13 mm x 60 deg x 2:1 = 27.2 mm (calc) vs 27 mm needed (stowed x85 -> x112)
+  extended tip x=112 -> 18 mm past fingertip (calc); at x=120 it would be 26 mm (fails 20 mm rule)
+  wrap close 0.18 s (calc from 0.12 s/60deg, looked up getfpv ES08MA II); petal tip 15 mm -> 0.09 m/s (calc) < 0.2 m/s
+  servo stall cable force 19.6 N -> 36 kPa on 540 mm2 petals IF spring bottoms (FAIL 34 kPa)
+  with non-bottoming series spring 0.3 N/mm x 17 mm over-travel: 6.3 N -> 12 kPa (calc, pass)
+  normal squeeze 0.8-1.6 N on 540 mm2 = 1.5-3.0 kPa (calc)
+
+== 6 ENERGY / RUNTIME ==
+  session need 140 mAh incl. margins (seed calc); BT2.0 300 mAh -> 65 min at 89 mAh/30 min usage (calc)
+  peak cell current 1.91 A + servo ~0.5 A (guess) = 2.4 A vs 9 A (30C) cell rating
+  10 s stall at 1 A: 3.75 W in winding, ~8 K rise of 9.5 g motor (calc, c 0.5 J/gK guess) -> needs air gap + TPU + 40 C thermistor
+
+== 7 COST (USD) ==
+  Pololu 298:1 HP 6V                                   $ 23.95 (looked up: https://www.pololu.com/product/994/specs)
+  XIAO nRF52840 Sense                                  $ 16.82 (looked up: https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense)
+  U3V40F6 boost                                        $  9.95 (looked up: https://www.pololu.com/product/4013)
+  DRV8830 breakout                                     $  8.00 (guess)
+  BETAFPV BT2.0 300 mAh 8-pack                         $ 20.00 (guess)
+  1S PCM + 3 A polyfuse + thermistor                   $  4.00 (guess)
+  ES08MA II servo                                      $  8.00 (guess)
+  2.2 g micro servo (hinge lock)                       $  5.00 (guess)
+  Fidlock-type magnetic buckle                         $ 12.00 (guess)
+  pogo pins + pads                                     $  8.00 (guess)
+  magnetic 1/4 hex bit holder                          $  3.00 (guess)
+  Bowden + tendon (PTFE tube, Dyneema)                 $  5.00 (guess)
+  brass/steel hex tube + rod for spline                $  8.00 (guess)
+  springs, ball detent, bushings, screws, inserts, magnets $ 10.00 (guess)
+  SPDT micro switch rocker ring + wire/JST             $  5.00 (guess)
+  foam/TPU liner + Velcro                              $  6.00 (guess)
+  laser module Picotronic DI650-1-3 1 mW               $ 25.00 (guess)
+  tester module (INA219/ADC parts)                     $  5.00 (guess)
+  filament 141 g x $0.03 = $4.22 (calc)   TOTAL = $187 (calc)
+
+== 8 BUILD EFFORT / PARTS ==
+  plate fit + straps                                        8 h (guess)
+  splint + lockable MCP hinge                              12 h (guess)
+  iris petals + Bowden + trigger                           10 h (guess)
+  plunger/spline/pawl/tendon                               12 h (guess)
+  motor module + dovetail + pogo                            8 h (guess)
+  wiring + dead-man SPDT brake                              8 h (guess)
+  firmware (wrap, lock, soft-finish, ID, BLE, thermistor)  15 h (guess)
+  laser + tester modules                                    6 h (guess)
+  fit on Forest + tests                                     8 h (guess)
+  total 87 h; above 20 h -> 3 deductions (calc)
+  bought parts ~18 lines; printed parts ~12 (guess); actuators 3 (motor, wrap servo, lock servo)
+
+== SCORES ==
+K1 T_usable 0.234 N*m -> 8.68, rpm@0.1 74, defl 1.07 mm, penalties -4 -> 4.68
+K2 passes 7/8 (fail: 5 cell on hand plate distal of wrist crease) -> 8.75  MUST FIX BEFORE BUILD
+K3 points {'auto-wrap': 2, 'extend': 2, 'aim': 2, 'holster': 1, 'look': 2, 'tech': 2} = 11/12 -> 9.17
+   thumb-web strap p = T/(r w) = 1.5/(0.015*0.020) = 5.0 kPa (calc, guessed T, r, w)
+K4 m_f 46 g->4.59, m_t 118 g->8.37, p 5.0 kPa->9.25, don+doff 20 s guess minus 3 blocked->5.00 => 6.80
+K5 deductions {'lockable MCP hinge alignment+lock': 1, 'tendon stroke/pawl/module coupling': 1, 'servo Bowden iris trigger+squeeze': 1, 'hex plunger sliding through spline under drive': 1, 'spline 0.05 mm clearance (custom precision)': 1, 'build hours': 3} -> 2
+K6 swap 4 s (guess)->8.0, seat passes x3 (iface calc)->10, types driver/laser/tester/light (+gripper doubtful)->8 => 8.67
+K7 cost $187 -> 3.01
+WEIGHTED TOTAL = 65.3 / 100
+  if cell moved to wrist pod (K2 8/8): 67.8 / 100
+  alt 150:1 motor: T 0.141 N*m, 121 rpm -> K1 4.23 (vs 4.68)

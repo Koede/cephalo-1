@@ -1,0 +1,36 @@
+--- kinematics: cord change dL = R*theta; shuttle S moves 2*dL (cord from fixed anchor A round the sheave on B to S)
+ theta   0.0 deg  dL  0.00 mm  S travel  0.00 mm  S used  0.00  over-travel cord 0.00 mm
+ theta   4.4 deg  dL  1.00 mm  S travel  2.00 mm  S used  2.00  over-travel cord 0.00 mm
+ theta   8.8 deg  dL  2.00 mm  S travel  3.99 mm  S used  3.99  over-travel cord 0.00 mm
+ theta  30.0 deg  dL  6.81 mm  S travel 13.61 mm  S used 13.61  over-travel cord 0.00 mm
+ theta  55.0 deg  dL 12.48 mm  S travel 24.96 mm  S used 24.96  over-travel cord 0.00 mm
+ theta  60.0 deg  dL 13.61 mm  S travel 27.23 mm  S used 27.20  over-travel cord 0.01 mm
+ theta  75.0 deg  dL 17.02 mm  S travel 34.03 mm  S used 27.20  over-travel cord 3.42 mm
+ theta  90.0 deg  dL 20.42 mm  S travel 40.84 mm  S used 27.20  over-travel cord 6.82 mm
+full stroke at theta = 59.94 deg ; lost motion 4.0 mm of S = 8.81 deg of MCP
+over-travel from 59.9 to 90 deg = 6.82 mm of cord taken by the cartridge spring
+E=(19,19.4): |E|=27.15, tangent length 23.84 mm, cord leaves drum at psi=-17.0 deg from +z; drum anchor placed at psi=-45 deg (arc 29 deg at theta 0)
+turn angle at E guide hole = 17.1 deg = 0.30 rad
+--- capstan factor e^(mu*phi) at E (the only sliding bend; the drum arc rolls, the sheave is a bearing)
+  mu 0.050: factor 1.015   UHMWPE on PTFE (guess)
+  mu 0.085: factor 1.026   Dyneema on aluminium drum (looked up: Practical Sailor tech guide via search summary, https://www.practical-sailor.com/?p=818467)
+  mu 0.150: factor 1.046   printed PETG hole (guess)
+  mu 0.250: factor 1.077   dirty/worn (guess)
+
+--- return spring on S: F at extended 1.5 N (guess: drag 0.3 + 5x margin for hex-tube drag), rate 0.06 N/mm (guess) -> F stowed 3.13 N
+ wire 0.3 mm, mean dia 2.7, active coils 59.2, solid height 18.3 mm, working length stowed 19.5 / extended 46.7, free length 71.7 mm, stress 927 MPa (music wire ~1900 MPa tensile: guess)
+ NOTE: stowed length 19.5 is only 1.2 mm above solid -> use d=0.30 with the rear seat at x 25.5 as drawn, no spare
+ retract at extended: S force 1.50 N -> cord tension at B 2F = 3.00 N, at drum with mu 0.085: 3.08 N, MCP moment 40.0 N*mm
+ retract at stowed (theta>=60): S force 3.13 N -> cord tension at B 2F = 6.26 N, at drum with mu 0.085: 6.42 N, MCP moment 83.5 N*mm
+over-travel cartridge: preload 7.0 N (> 2*F_stow*e^(mu phi) = 6.55 N), rate 1.0 N/mm, peak at 90 deg 13.82 N -> MCP moment 180 N*mm (19 % of the ~0.96 N*m capacity quoted in refine/C2.md)
+extension moment authority: spring-only extension needs F_S>1.5 N; tendon moment at full retract 81 N*mm
+ extend, mu 0.085: tension B 2.40 N -> drum side 2.34 N (>0 means cord stays taut)
+ extend, mu 0.25: tension B 2.40 N -> drum side 2.23 N (>0 means cord stays taut)
+
+--- stops / pawl / peg (N and mm)
+ 30 N: pawl face 3.1 MPa (2.4x4.0), peg pocket 2.5 MPa (3.0 x 4.0), allowable bearing 15 MPa (guess)
+ 90 N: pawl face 9.4 MPa (2.4x4.0), peg pocket 7.5 MPa (3.0 x 4.0), allowable bearing 15 MPa (guess)
+
+--- cartridge spring (guess: custom, wire 0.45, mean dia 2.7): active coils 18.0, solid 9.0 mm, compressed length at preload 16.8, free length 23.8 mm, shear stress at 90 deg 1306 MPa
+B body length 30.0: bore 26.0 holds spring + piston 3.0 + front/rear walls
+B travel = stroke/2 = 13.6 mm; sheave P0 = 60.0, P extended = 73.6; A post x=82; S lug 20 mm ahead of S rear (x 65 stowed); check L2: stowed 27.0 extended 27.0
