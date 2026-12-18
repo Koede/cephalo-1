@@ -1,0 +1,20 @@
+T 0.135 N*m: hinge force 7.8 N, near row 10.0 N, far row -2.2 N (reverses with the twist direction)
+T 0.157 N*m: hinge force 9.1 N, near row 11.6 N, far row -2.5 N (reverses with the twist direction)
+T 0.196 N*m: hinge force 11.3 N, near row 14.5 N, far row -3.1 N (reverses with the twist direction)
+
+near row CAD: 2 pads 36x21                             1512 mm2: 7.7 kPa at 0.157, 9.6 kPa at 0.196 N*m
+near row one pad 84x21                                 1764 mm2: 6.6 kPa at 0.157, 8.2 kPa at 0.196 N*m
+near row one pad 84x21 minus 2 reliefs 14x14           1372 mm2: 8.5 kPa at 0.157, 10.6 kPa at 0.196 N*m
+near row one pad 84x26 (y -10..+16) minus 2 reliefs    1792 mm2: 6.5 kPa at 0.157, 8.1 kPa at 0.196 N*m
+area needed for 8 kPa at 0.157 N*m: 1450 mm2; for 4.3 kPa (capillary, G): 2698 mm2
+palm strap 30 mm wide, tension 15.1 N: mean hoop pressure 14.9 kPa (R 33.7 mm)
+palm strap 40 mm wide, tension 15.1 N: mean hoop pressure 11.2 kPa (R 33.7 mm)
+hook-and-loop shear 12 psi class = 83 kPa (L: VELCRO Hook 88/Loop 1000 sell sheet via search summary; 7.3 N/cm2 min for hook 088 alone = 73 kPa); 40 mm strap x 40 mm overlap = 132 N capacity at 12 psi
+
+yaw moment 0.34 N*m from a 3 N side load at the bit tip (x 112)
+  reacted over 45 mm (saddle at x -45 vs hinge): 7.5 N sideways
+  reacted over 80 mm (ulnar pads at x -90): 4.2 N sideways
+  saddle wedge pad on the radial face of the 2nd metacarpal 30x8 = 240 mm2: 31 kPa (project limit 16 kPa bursts, G) -> limit tip side load to about 1.5 N
+gap 14 mm plate edge to pod front: contact at about 33.0 deg of wrist extension (need >= 45 deg, G)
+gap 24 mm plate edge to pod front: contact at about 57.5 deg of wrist extension (need >= 45 deg, G)
+gap 30 mm plate edge to pod front: contact at about 75.5 deg of wrist extension (need >= 45 deg, G)

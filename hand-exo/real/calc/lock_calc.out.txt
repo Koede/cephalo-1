@@ -1,0 +1,41 @@
+dovetail flank 26.6 deg from vertical; vertical share of a flank normal 0.447
+
+== pogo geometry at nominal gap 0.40 mm ==
+  GND  pad depth 0.0  compression 1.00 mm (gap 0: 1.40, gap 0.75: 0.65)  force 0.73 N
+  V3   pad depth 0.1  compression 0.85 mm (gap 0: 1.25, gap 0.75: 0.50)  force 0.66 N
+  ID   pad depth 0.1  compression 0.85 mm (gap 0: 1.25, gap 0.75: 0.50)  force 0.66 N
+  DET  pad depth 0.1  compression 0.85 mm (gap 0: 1.25, gap 0.75: 0.50)  force 0.66 N
+  Mp   pad depth 0.3  compression 0.70 mm (gap 0: 1.10, gap 0.75: 0.35)  force 0.58 N
+  Mm   pad depth 0.3  compression 0.70 mm (gap 0: 1.10, gap 0.75: 0.35)  force 0.58 N
+  total eject force at nominal gap 3.86 N
+
+== gap stack: worst case +-0.30, RSS 0.158 mm (pogo sigma used 0.10) ==
+  worst-case gap range 0.10 .. 0.70 -> pogo compression min 0.40 (M+/M-), max 1.30 (GND) of 1.40 mm stroke
+
+== release force vs ramp angle (gate pressed; target pull 3..10 N) ==
+  phi 15 deg: pull mean 2.0 (p5 -0.3, p95 4.6) N, in 3..10 N:  25 %;  insert push mean 9.7 p95 12.3 N;  detent 2.9 dovetail 3.0 pogo 3.9 N
+  phi 20 deg: pull mean 2.6 (p5 0.1, p95 5.4) N, in 3..10 N:  39 %;  insert push mean 10.3 p95 13.1 N;  detent 3.5 dovetail 3.0 pogo 3.9 N
+  phi 25 deg: pull mean 3.3 (p5 0.7, p95 6.2) N, in 3..10 N:  55 %;  insert push mean 11.0 p95 13.9 N;  detent 4.2 dovetail 3.0 pogo 3.9 N
+  phi 30 deg: pull mean 4.1 (p5 1.2, p95 7.3) N, in 3..10 N:  71 %;  insert push mean 11.8 p95 15.0 N;  detent 5.0 dovetail 3.0 pogo 3.9 N
+  phi 35 deg: pull mean 5.1 (p5 1.9, p95 8.6) N, in 3..10 N:  83 %;  insert push mean 12.8 p95 16.3 N;  detent 5.9 dovetail 3.0 pogo 3.9 N
+  phi 40 deg: pull mean 6.3 (p5 2.8, p95 10.3) N, in 3..10 N:  87 %;  insert push mean 14.0 p95 18.0 N;  detent 7.2 dovetail 3.0 pogo 3.9 N
+
+static hold without the gate: (detent + dovetail friction) / pogo eject: mean 2.38, p1 1.19, fraction below 1.0: 0.12 %
+chosen ramp 35 deg: vertical plunger load both 4.9 N; groove half width at the lip 0.50 mm
+
+rear stop bearing at 90 N: 1.17 MPa (PETG Z design 13.4 MPa, L bom_verified S19 V5.2)
+gate tooth bearing at 40 N on 7.2 mm2: 5.6 MPa
+gate tooth bearing at 90 N on 7.2 mm2: 12.5 MPa
+tooth bending stress at 40 N, arm 1.8 mm: 27 MPa (stainless yield ~200+ MPa, G)
+
+== pins ==
+  P1 GND        0.100 A nominal -> drop 4.5 mV, heat 0 mW  (return of 3V3 loads (laser 35 mA + logic))
+  P2 3V3        0.100 A nominal -> drop 4.5 mV, heat 0 mW  (laser 10-35 mA, module logic)
+  P3 ID 1-wire  0.005 A nominal -> drop 0.2 mV, heat 0 mW  (signal)
+  P4 DET        0.005 A nominal -> drop 0.2 mV, heat 0 mW  (signal)
+  P5 M+         1.100 A nominal -> drop 49.5 mV, heat 54 mW  (motor, 1.1 A cap; 1.35 A chop; 1.6 A stall)
+  P6 M-         1.100 A nominal -> drop 49.5 mV, heat 54 mW  (motor return)
+  motor pin at 1.35 A: drop 61 mV per pin, pair 122 mV, 82 mW per pin; load on 2 A catalog rating 68 %
+  motor pin at 1.60 A: drop 72 mV per pin, pair 144 mV, 115 mW per pin; load on 2 A catalog rating 80 %
+  pad pitch 2.54, pad width 2.0 -> edge gap (creepage on the board face) 0.54 mm vs IPC-2221 0-15 V external 0.1 mm: x5.4
+  pogo plunger 1.067, pad tip margin each side 0.47 mm vs lateral stack +-(0.15 dovetail + 0.2 block) = 0.35
