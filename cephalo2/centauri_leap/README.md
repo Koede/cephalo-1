@@ -83,6 +83,61 @@ Same commands, changed robot. All nine cases land fores first and come to rest.
 An earlier tune that ignored these cases flipped over when the body pitch inertia was 1.0 kg m2; the final tune
 was searched over the baseline, both inertias and grip 0.5 at once.
 
+## Back joint and leg torque study (Dec 15, leap model only)
+
+Forest's question after the first replay: the bound looks snappy and short, so how much stronger do the leg motors
+need to be, and what does a powered back joint add? The leg and body CAD are not changed; only the leap model is.
+This runs on the Hippos-1 **rev D** legs (`legs_revD_snapshot/`, now in main); the rev C result above is kept as
+the record of the first leap (`centauri1_revC.xml`, `CENT_LEGS=C`).
+
+**Model changes** (`build_model.py`, env switches, default build unchanged):
+- `CENT_SPINE_NM`: the body splits at a powered pitch joint between the leg pairs (x 50, z 470 mm), rear segment
+  40 % of the 24.18 kg body plus the hind legs, range +-25 deg, motor mass = torque / 65 N m/kg.
+- `CENT_LEGK`: every leg motor k times stronger at the same speed, mass grown in step (65 N m/kg).
+- `CENT_ACT`: swap a joint's motor or reduction, e.g. `hind.q1=RobStride 06:1.5`.
+- Study rules (`CENT_STUDY=1`): every motor capped at 80 % of peak torque and penalised past 85 % of no-load speed.
+- Fix: the replay sampled foot contact every step while the search sampled every second step, so a replay could
+  differ from what was tuned. Both now sample the same way.
+
+**Runs**: `study_back_legs.py` (4 back-joint torques x 4 leg strengths, 40 CMA iterations each from the rev C bound),
+`study_refine.py` (each case warm-started from the best of all cases, 30 more iterations, then 12 runs with every
+timing and gain jittered +-3 %), `study_real.py` (real motors). Results: `study/results2.json`, `study/real.json`.
+
+| Back joint peak | Leg motors | Mass | Air travel | Span | Fore / hind push | Fore landing | Bus peak | Jittered runs that land |
+|---|---|---|---|---|---|---|---|---|
+| none | today | 45.6 kg | 92 mm | 625 mm | 30 / 211 ms | 7.0 bw | 82 A | 11 of 12 |
+| 60 N m | today | 46.5 kg | 153 mm | 752 mm | 33 / 147 ms | 3.9 bw | 127 A | 6 of 12 |
+| none | 1.5x | 49.1 kg | 154 mm | 629 mm | 46 / 135 ms | 7.0 bw | 98 A | 10 of 12 |
+| 120 N m | 1.5x | 51.0 kg | 263 mm | 777 mm | 8 / 207 ms | 10.0 bw | 171 A | 6 of 12 |
+| none | 2x | 52.7 kg | 141 mm | 682 mm | 25 / 78 ms | 7.9 bw | 119 A | 12 of 12 |
+| 120 N m | 2x | 54.5 kg | 255 mm | 709 mm | 23 / 105 ms | 5.1 bw | 127 A | 6 of 12 |
+| none | 3x | 59.7 kg | 313 mm | 821 mm | 20 / 86 ms | 9.6 bw | 184 A | 5 of 12 |
+| 120 N m | 3x | 61.6 kg | 320 mm | 861 mm | 29 / 88 ms | 5.8 bw | 181 A | 7 of 12 |
+
+All 16 cases are in `study/results2.json`. The 240 N m rows came out worse than 120 N m at every leg strength,
+which is most likely the search, not the physics; read the table as trends. The Nov 20 plan's 908 mm span is
+reached only near 3x leg torque.
+
+**What it says**
+- A back joint of about 120 N m peak (it uses 96 N m and half its speed) plus legs about twice as strong as today
+  roughly triples the air travel (92 to about 255 mm). Either one alone gives about 1.5x.
+- The joints need more torque **at today's speed**. The fore shoulder runs at 0.95 to 0.97 of its no-load speed
+  in every case, so it is speed-bound, not torque-bound.
+- Swapping to the bigger RobStride motors does not work, because they are slower. `study_real.py` put a RobStride
+  04 on the fore shoulder, a RobStride 03 on the hind hip, a 1.5:1 reduction on the hind flex and a RobStride 04 back
+  joint: 97 mm air travel, 510 mm span, no better than today, with the fore shoulder at full speed and the hind
+  flex at 0.95 of its speed. The off-the-shelf way to get "2x at the same speed" is **two of today's motors per
+  joint** (geared together), which is the 2x row: about +9 kg, 127 A bus peak, fore landing 5.1 bw, tendon SF 15.
+- Stronger motors make the bound bigger, not smoother. The fore push stays 8 to 46 ms in every case and the motors
+  still sit at their torque cap for most of it. The snap comes from the controller switching straight to full
+  torque; a smoother look needs ramped torque and a longer push, which is a controller change.
+- Only about half of the jittered runs land for the best cases, so the long bounds are timing-sensitive. A robust
+  tune (as was done for rev C) is needed before any of them is trusted on hardware.
+
+**Not checked**: back joint hardware and frame loads at the hinge, the doubled-motor gearing and its mass layout
+(added mass is placed at the pivots), the bigger battery current, and clearance of the split body against the
+neck and Cephalo-2.
+
 ## Estimates and what is not checked
 
 - Body (with Cephalo-2 docked) 24.18 kg, CoM placed so the whole robot's CoM sits at (87.5, 450) mm as in the

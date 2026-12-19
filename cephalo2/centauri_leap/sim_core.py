@@ -13,7 +13,7 @@ import numpy as np
 import mujoco
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INFO = json.load(open(os.path.join(HERE, "model_info.json")))
+INFO = json.load(open(os.path.join(HERE, os.environ.get("CENT_INFO", "model_info.json"))))   # study: CENT_INFO picks a swapped-motor build
 ACTT = json.load(open(os.path.join(HERE, "legs_revC_snapshot", "act_table.json")))
 EST_KT = {"RobStride 04": (2.4, 0.25)}
 BELT_EFF = 0.95
@@ -22,24 +22,33 @@ D = 180 / np.pi
 TENDON_R = 0.030                    # elbow / hock tendon drum radius (m)
 
 
-def load(xml="centauri1_revC.xml"):
+def load(xml="centauri1.xml"):
     return mujoco.MjModel.from_xml_path(os.path.join(HERE, xml))
 
 
+SPINE_W_FREE = float(os.environ.get("CENT_SPINE_WFREE", "600")) / D   # back joint no-load speed at the joint (rad/s, est.)
+SPINE_KT = 2.4                                                          # back joint motor: RobStride 04 class (est.)
+
+
 class Motors:
-    def __init__(s, V_bus=39.6):
-        s.V = V_bus; s.j = {}
+    def __init__(s, V_bus=39.6, legk=1.0, spine_nm=0.0):
+        s.V = V_bus; s.j = {}; s.legk = legk
         for k in KINDS:
             for jn in ("q0", "q1"):
                 a = INFO["act"][k][jn]; t = ACTT[a["name"]]; r = a["ratio"]; eff = BELT_EFF if r != 1 else 1.0
                 kt, rl = (t["kt"], t["r_ll"]) if t["kt"] else EST_KT[a["name"]]
                 w_m = t["w_free_48"] * 2 * np.pi / 60 * V_bus / 48.0          # motor output no-load speed (rad/s)
-                s.j[(k, jn)] = dict(name=a["name"], r=r, eff=eff, peak_m=t["peak"], rated_m=t["rated"], kt=kt, rl=rl,
-                                    peak=t["peak"] * r * eff, rated=t["rated"] * r * eff, w_free=w_m / r)
+                # study: a motor legk times stronger at the same speed; kt scales with it (same current per unit of its own peak)
+                s.j[(k, jn)] = dict(name=a["name"] + ("" if legk == 1 else " x%g" % legk), r=r, eff=eff, peak_m=legk * t["peak"],
+                                    rated_m=legk * t["rated"], kt=kt * legk, rl=rl / legk,
+                                    peak=legk * t["peak"] * r * eff, rated=legk * t["rated"] * r * eff, w_free=w_m / r)
+        if spine_nm > 0:
+            s.j[("spine", "q")] = dict(name="back joint motor", r=1.0, eff=1.0, peak_m=spine_nm, rated_m=spine_nm / 3, kt=SPINE_KT * spine_nm / 120.0,
+                                       rl=0.25 * 120.0 / spine_nm, peak=spine_nm, rated=spine_nm / 3, w_free=SPINE_W_FREE)
 
     def clip(s, k, jn, tau, w):
         """Joint torque command -> what the motor can give at joint speed w (rad/s)."""
-        a = s.j[(k, jn)]; pk = a["peak"]
+        a = s.j[(k, jn)]; pk = a["peak"] * getattr(s, "head", 1.0)
         if tau * w > 0:                                   # driving
             f = np.clip((a["w_free"] - abs(w)) / (0.5 * a["w_free"]), 0.0, 1.0); lim = pk * f
         else:
@@ -67,8 +76,14 @@ def gas_torque(k, q1_deg):
 
 class Sim:
     """Model + data + index helpers."""
-    def __init__(s, xml="centauri1_revC.xml", V_bus=39.6):
-        s.m = load(xml); s.d = mujoco.MjData(s.m); s.mot = Motors(V_bus)
+    def __init__(s, xml="centauri1.xml", V_bus=39.6):
+        s.m = load(xml); s.d = mujoco.MjData(s.m)
+        num = lambda n: float(s.m.numeric(n).data[0]) if any(s.m.numeric(i).name == n for i in range(s.m.nnumeric)) else None
+        s.legk = num("legk") or 1.0; s.spine_nm = num("spine_nm") or 0.0; s.m_total = num("m_total") or INFO["m_total"]
+        s.mot = Motors(V_bus, s.legk, s.spine_nm)
+        s.spine = None
+        if s.spine_nm > 0:
+            s.spine = dict(q=s.m.joint("spine").qposadr[0], v=s.m.joint("spine").dofadr[0], a=s.m.actuator("spine_m").id, b=s.m.body("rear").id)
         J = lambda n: s.m.joint(n)
         s.qa = {}; s.va = {}; s.act = {}
         for t in TAGS:
