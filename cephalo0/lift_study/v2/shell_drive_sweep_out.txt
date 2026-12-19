@@ -1,0 +1,26 @@
+disk A=0.342 m2 ideal single-rotor induced 409 W; coax shaft 1087 W; induced(k1.15*1.16) 546 W; profile 542 W
+O1 baseline coax: bus 1340 W, hover 2.69 min
+O2 rotor-side servo hold 7.7 W per rotor, 0.51 Wh per 4-min flight; 2S 300mAh = 2.22 Wh
+slip surface speed 12 mm capsule at rated 300 rpm: 0.19 m/s
+slip surface speed 12 mm capsule at 2045 rpm: 1.28 m/s
+slip surface speed 35 mm drum on mast at 2045 rpm: 3.75 m/s
+slip surface speed 38 mm CENO through-bore at rated 3000: 5.97 m/s
+O3 ratio 2 KV170 29.6V: motor 1.37 N m at 4090 rpm, 24.4 A phase-equiv, P 587 W, no-load 5032 rpm
+O3 ratio 2 KV170 44.4V: motor 1.37 N m at 4090 rpm, 24.4 A phase-equiv, P 587 W, no-load 7548 rpm
+O3 ratio 3 KV170 29.6V: motor 0.91 N m at 6135 rpm, 16.3 A phase-equiv, P 587 W, no-load 5032 rpm
+O3 ratio 3 KV170 44.4V: motor 0.91 N m at 6135 rpm, 16.3 A phase-equiv, P 587 W, no-load 7548 rpm
+O3 belt speed HTD5M 40T at 6135 rpm 20.4 m/s; at rotor pulley
+O4 seam polar 63.847: r 134.6 mm, pitch speed at 2045 rpm 28.8 m/s, tangential force for 2.74 N m 20.4 N
+O4 seam polar 86.574: r 149.7 mm, pitch speed at 2045 rpm 32.1 m/s, tangential force for 2.74 N m 18.3 N
+O5 single 2-blade rotor: 2679 rpm, P 1236 W (+14%), Q 4.41 N m
+   bus 1519 W hover 2.37 min
+   vi 7.9 m/s, far wake 15.9 m/s, q 151 Pa; vane force 22.0 N at r 0.2; CL needed with S 0.021 m2 = 6.96
+   flywheel to absorb 4.4 N m for 60s: H 264 N m s, I at 10000 rpm 0.252 kg m2 (ring r 0.12 m mass 17.5 kg)
+   flywheel to absorb 4.4 N m for 180s: H 793 N m s, I at 10000 rpm 0.757 kg m2 (ring r 0.12 m mass 52.6 kg)
+O6 plane spacing exits at polar 60/120: 150 mm (0.45 R); baseline 57 mm [repo] = 0.17 R
+gyro: H 4.83 at 1 rad/s = 4.8 N m; bearing pair span 13 mm -> 366 N
+gyro: H 4.83 at 1 rad/s = 4.8 N m; bearing pair span 30 mm -> 161 N
+gyro: H 4.83 at 2 rad/s = 9.7 N m; bearing pair span 13 mm -> 732 N
+gyro: H 4.83 at 2 rad/s = 9.7 N m; bearing pair span 30 mm -> 322 N
+O8 monocopter: I 0.090 kg m2, H 17.8 N m s, tilt 1 rad/s needs 17.8 N m; tip-prop force 21.9 N at 49.5 m/s; useful power 1085 W; prop eta 0.6 -> 1808 W shaft; centrifugal on 40 g motor 392 N
+   bus 2208 W hover 1.63 min

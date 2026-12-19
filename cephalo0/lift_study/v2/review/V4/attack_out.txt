@@ -1,0 +1,69 @@
+A r0 123 R 335; B r0 160 R 342 mm [calc, repo-V4 geometry]
+
+== 1. A/B blade gap sensitivity (box envelope, refine.py method) [calc]
+check pick: pitch 23.5+4 / 23.4+4, cone +6/+8 -> gap 8.1 mm (refine says 8.1)
+  cone error A +0.0 / B -1.0 deg -> gap +6.7 mm at r 223
+  cone error A +0.0 / B -2.0 deg -> gap +5.4 mm at r 223
+  cone error A +0.0 / B -3.0 deg -> gap +2.0 mm at r 335
+  cone error A +0.0 / B -3.5 deg -> gap +0.3 mm at r 335
+  cone error A +1.0 / B +0.0 deg -> gap +6.1 mm at r 223
+  cone error A +2.0 / B +0.0 deg -> gap +4.0 mm at r 225
+  cone error A +2.0 / B -2.0 deg -> gap -2.7 mm at r 335
+  cone error A -2.0 / B -2.0 deg -> gap +9.4 mm at r 223
+  pitch hover + 8 deg on both (climb + yaw collective), nominal cone -> gap +3.2 mm
+  pitch hover + 12 deg on both (climb + yaw collective), nominal cone -> gap -1.4 mm
+  pitch hover + 16 deg on both (climb + yaw collective), nominal cone -> gap -5.7 mm
+  max feather +30 deg on A only (spin-up/brown-out transient), B at hover+4 -> gap +6.6 mm
+  repo rev6 review: printed bore play 2-3 deg per hinge [repo stage7 review-mech-elec line 114/168]
+
+== 2. coning-induced gust/translation pitch moment (direction-independent: ADDS between counter-rotating rotors) [calc]
+  rotor A: cone 6 deg, Omega 180 rad/s, cbar 0.081, a 2.20/rad -> 0.108 N m at 3 m/s
+  rotor B: cone 8 deg, Omega 170 rad/s, cbar 0.08, a 2.20/rad -> 0.135 N m at 3 m/s
+  sum 0.242 N m at 3 m/s (0.081 N m per m/s); half lift slope (inflow feedback) 0.121
+  authority 0.305; left after 0.10 CG error 0.205; refine.py budget for gust+drag 0.041
+  speed at which coning moment alone uses the remaining authority: 2.5 m/s (half slope 5.1 m/s)
+
+== 3. profile drag sensitivity: flat box blade at alpha about 13 deg [calc]
+  model Cd at hover: A 0.127, B 0.162
+  alpha (geometric, from refine theta75 model) = Cl/a + alpha0 = 16.7 - 3.9 = 12.8 deg; flat plate normal-force drag Cl*tan(alpha) = 0.145
+  Cd 0.127 both rotors -> shaft 1742 W, bus 2192 W, hover 1.64 min (fixed rpm, no re-trim)
+  Cd 0.180 both rotors -> shaft 1936 W, bus 2427 W, hover 1.48 min (fixed rpm, no re-trim)
+  Cd 0.220 both rotors -> shaft 2149 W, bus 2683 W, hover 1.34 min (fixed rpm, no re-trim)
+  Cd 0.280 both rotors -> shaft 2469 W, bus 3069 W, hover 1.17 min (fixed rpm, no re-trim)
+
+== 4. thrust margin: motor voltage and pack current [calc]
+  pack 28.0 V (x0.95 modulation): max motor rpm 7933 vs hover 6349 -> thrust ratio 1.56
+  pack 26.4 V (x0.95 modulation): max motor rpm 7507 vs hover 6349 -> thrust ratio 1.40
+  thrust x1.3: bus 3205 W = 114 A at 28 V = 42 C on 2.7 Ah
+  thrust x1.5: bus 3950 W = 141 A at 28 V = 52 C on 2.7 Ah
+  thrust x1.81: bus 5205 W = 186 A at 28 V = 69 C on 2.7 Ah
+
+== 5. regen spin-down [calc]
+  rotor KE 1620 J [repo-V4]; regen share 9/14 over 0.7 s -> 1488 W into the pack = 50 A = 18 C charge (LiPo charge ratings are usually 1-5 C [guessed])
+
+== 6. root group CF and the shell/hub load path [calc]
+  A: root group 254 g at r 108 mm -> 883 N; total radial per root 2626 N (x1.3 3414); if a rim ring takes it: M 54 N m, PETG Z needed 4642 mm3 at 15 MPa [guessed allowable] = e.g. 12 x 48 mm section
+  B: root group 254 g at r 145 mm -> 1066 N; total radial per root 2738 N (x1.3 3560); if a rim ring takes it: M 75 N m, PETG Z needed 6499 mm3 at 15 MPa [guessed allowable] = e.g. 12 x 57 mm section
+
+== 7. knee GT2 belt [calc]
+  joint 1.41 N m -> servo 0.74 N m on 15T GT2 (r 4.77 mm) -> belt pull 155 N, about 7 teeth in mesh
+  joint 2.82 N m -> servo 1.48 N m on 15T GT2 (r 4.77 mm) -> belt pull 311 N, about 7 teeth in mesh
+
+== 8. printed hip gear 2.5:1 (Lewis, PETG) [calc, sizes guessed]
+  module 1.0, pinion 16T, face 8 mm, wheel PD 40 mm: Ft 155 N, sigma 66 MPa (x2 stumble 131)
+  module 1.25, pinion 16T, face 10 mm, wheel PD 50 mm: Ft 124 N, sigma 34 MPa (x2 stumble 67)
+  module 1.5, pinion 16T, face 12 mm, wheel PD 60 mm: Ft 104 N, sigma 19 MPa (x2 stumble 39)
+
+== 9. fragment energy if a knuckle lets go at hover [calc]
+  outboard of knuckle 1: 149 g at r 265 mm, v 48 m/s, KE 169 J
+  outboard of knuckle 2: 86 g at r 294 mm, v 53 m/s, KE 120 J
+  outboard of knuckle 3: 32 g at r 325 mm, v 58 m/s, KE 55 J
+
+== 10. tripod margin by walking direction [calc]
+  rf 230: inscribed r/2 115; walk along an edge-parallel axis 87.5 mm; walk toward an edge 83.5 mm
+  rf 220: inscribed r/2 110; walk along an edge-parallel axis 82.5 mm; walk toward an edge 78.5 mm
+
+== 11. seg 1 aspect and the C7 claim [calc]
+  seg 1 pitch 62 mm x width 60 mm (root chord) [repo-V4 mass budget line 251] -> longer than wide; refine.py C7 = 10 is hard-coded and its print uses the 90 mm chord
+  nearest row in refine's own grid with seg 1 wider than long (root chord 90): pA 46 pB 75 sA 50 c 90/90 D3 -> hover 1.40 min, TM 1.36, C1 0.00 [repo-V4 line 198]
+  C1 0.72 -> 0 costs 0.13 weighted points

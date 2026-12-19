@@ -1,0 +1,1239 @@
+{
+ "weights": {
+  "rolling": 0.18,
+  "walking": 0.18,
+  "hover": 0.15,
+  "control": 0.12,
+  "transform": 0.12,
+  "hinge": 0.08,
+  "mass": 0.07,
+  "build": 0.1
+ },
+ "central": {
+  "C1-current": {
+   "total": 3.238,
+   "mass": 5.68,
+   "scores": {
+    "rolling": 1.83,
+    "walking": 6.91,
+    "hover": 3.19,
+    "control": 2.38,
+    "transform": 1.4,
+    "hinge": 0.57,
+    "mass": 2.67,
+    "build": 5
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 0.0,
+     "slope_deg": 0.0,
+     "v_top": 0.0,
+     "steer": 0.0,
+     "s": 0.8333333333333333,
+     "m_add": 0.0
+    },
+    "walking": {
+     "DOF": 2,
+     "TM": 1.590909090909091,
+     "SSM_mm": 24.6,
+     "v": 0.03636363636363636
+    },
+    "hover": {
+     "t_min": 2.5536582054605064,
+     "P_ideal": 515.3337502230454,
+     "P_shaft": 1145.1861116067676,
+     "P_bus": 1409.7423031406838,
+     "t_range": [
+      1.9,
+      2.92
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.12949200000000002,
+     "TW": 1.0341968775082693,
+     "Q_hover": 2.9588176744186048,
+     "rpm": 1812.3008799942427,
+     "yaw": 1,
+     "landing": 0
+    },
+    "transform": {
+     "n_act": 22,
+     "n_pass": 1,
+     "n_slide": 2,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 1.4000000000000004
+    },
+    "hinge": {
+     "F_cf": 1628.3671991934802,
+     "ded_path": 2,
+     "ded_elec": 2
+    },
+    "mass": {
+     "M": 5.68,
+     "lo": 5.56,
+     "hi": 5.87
+    },
+    "build": {
+     "deductions": [
+      [
+       "machined Al doublers / steel plates",
+       1
+      ],
+      [
+       "CFRP ribs",
+       1
+      ],
+      [
+       "arms-as-blades spin rig",
+       2
+      ],
+      [
+       "custom coax+moving-mass firmware",
+       1
+      ]
+     ],
+     "total_deducted": 5
+    }
+   }
+  },
+  "C2-umbrella-pendulum-core": {
+   "total": 6.054,
+   "mass": 5.908,
+   "scores": {
+    "rolling": 6.71,
+    "walking": 8.49,
+    "hover": 4.76,
+    "control": 9.26,
+    "transform": 2.4,
+    "hinge": 8.15,
+    "mass": 0.77,
+    "build": 5
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 1.1796132600000002,
+     "slope_deg": 7.220442654028828,
+     "v_top": 0.94,
+     "steer": 0.7,
+     "s": 0.52,
+     "m_add": 0.87
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 3.4741325025685224,
+     "SSM_mm": 24.9,
+     "v": 0.049999999999999996
+    },
+    "hover": {
+     "t_min": 3.806767489160236,
+     "P_ideal": 433.3435479542064,
+     "P_shaft": 760.0179148735311,
+     "P_bus": 945.6842347873869,
+     "t_range": [
+      2.46,
+      5.19
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.358350827260912,
+     "TW": 1.5641800118194107,
+     "Q_hover": 1.956296575124172,
+     "rpm": 1854.9427964342278,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 17,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 2.4000000000000004
+    },
+    "hinge": {
+     "F_cf": 554.6711953125,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.908,
+     "lo": 5.3580000000000005,
+     "hi": 6.598
+    },
+    "build": {
+     "deductions": [
+      [
+       "CFRP spar",
+       1
+      ],
+      [
+       "machined hub lugs",
+       1
+      ],
+      [
+       "passive two-segment blades spin rig",
+       2
+      ],
+      [
+       "leg-as-mass firmware",
+       1
+      ]
+     ],
+     "total_deducted": 5
+    }
+   }
+  },
+  "C3-hemisphere-two-wheeler": {
+   "total": 5.357,
+   "mass": 5.858,
+   "scores": {
+    "rolling": 4.72,
+    "walking": 8.49,
+    "hover": 4.41,
+    "control": 6.07,
+    "transform": 3.1,
+    "hinge": 7.95,
+    "mass": 1.18,
+    "build": 5
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 0.3399165,
+     "slope_deg": 1.686644800456891,
+     "v_top": 2.04,
+     "steer": 0.7,
+     "s": 0.5733333333333333,
+     "m_add": 0.12
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 2.8877887788778884,
+     "SSM_mm": 24.9,
+     "v": 0.049999999999999996
+    },
+    "hover": {
+     "t_min": 3.525373898585757,
+     "P_ideal": 469.0660412302662,
+     "P_shaft": 822.6696723115438,
+     "P_bus": 1021.1682798934263,
+     "t_range": [
+      2.32,
+      4.72
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.24279750000000003,
+     "TW": 1.4765096583497355,
+     "Q_hover": 2.0724551192032834,
+     "rpm": 1895.316482373422,
+     "yaw": 1,
+     "landing": 0
+    },
+    "transform": {
+     "n_act": 18,
+     "n_pass": 0,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 1,
+     "raw": 3.0999999999999996
+    },
+    "hinge": {
+     "F_cf": 614.5331470988887,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.858,
+     "lo": 5.388,
+     "hi": 6.4479999999999995
+    },
+    "build": {
+     "deductions": [
+      [
+       "machined Al rim tie rings / lugs",
+       1
+      ],
+      [
+       "CFRP blades (same duty as C2/C6; added for consistency)",
+       1
+      ],
+      [
+       "hemisphere rotor with bolt-locked folding blades spin rig",
+       2
+      ],
+      [
+       "coax + moving-mass firmware",
+       1
+      ]
+     ],
+     "total_deducted": 5
+    }
+   }
+  },
+  "C4-tape-rotor-omni-cart": {
+   "total": 6.185,
+   "mass": 6.278,
+   "scores": {
+    "rolling": 6.89,
+    "walking": 8.49,
+    "hover": 6.96,
+    "control": 7.75,
+    "transform": 1.8,
+    "hinge": 9.07,
+    "mass": 0.0,
+    "build": 5
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 1.3078634587974798,
+     "slope_deg": 7.560506834751567,
+     "v_top": 0.76,
+     "steer": 1.0,
+     "s": 0.5933333333333333,
+     "m_add": 0.46
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 3.266742477146094,
+     "SSM_mm": 24.9,
+     "v": 0.049999999999999996
+    },
+    "hover": {
+     "t_min": 5.568116414425254,
+     "P_ideal": 278.3075096926183,
+     "P_shaft": 511.7267113702981,
+     "P_bus": 646.5382064702387,
+     "t_range": [
+      3.63,
+      7.4
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.2709481864655677,
+     "TW": 1.3817638252189157,
+     "Q_hover": 2.2145607984166165,
+     "rpm": 1103.2955476089057,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 19,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 1.8000000000000007
+    },
+    "hinge": {
+     "F_cf": 278.68876399635866,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.2780000000000005,
+     "lo": 5.788,
+     "hi": 6.948
+    },
+    "build": {
+     "deductions": [
+      [
+       "spring-steel strips",
+       1
+      ],
+      [
+       "machined steel lugs / hub seats / pawls",
+       1
+      ],
+      [
+       "flexible rolled blades spin rig",
+       2
+      ],
+      [
+       "leg-as-mass firmware",
+       1
+      ]
+     ],
+     "total_deducted": 5
+    }
+   }
+  },
+  "C5-band-single-rotor-monowheel": {
+   "total": 6.048,
+   "mass": 5.32,
+   "scores": {
+    "rolling": 4.17,
+    "walking": 8.49,
+    "hover": 6.3,
+    "control": 9.65,
+    "transform": 3.7,
+    "hinge": 7.81,
+    "mass": 5.67,
+    "build": 2
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 0.12085920000000001,
+     "slope_deg": 0.31161016158635907,
+     "v_top": 2.04,
+     "steer": 0.7,
+     "s": 0.9166666666666666,
+     "m_add": 0.18
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 3.849712171052632,
+     "SSM_mm": 24.9,
+     "v": 0.049999999999999996
+    },
+    "hover": {
+     "t_min": 5.041515234298585,
+     "P_ideal": 323.63400653426794,
+     "P_shaft": 539.3900108904465,
+     "P_bus": 714.0710347374086,
+     "t_range": [
+      3.58,
+      6.05
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.56,
+     "TW": 1.442011381102966,
+     "Q_hover": 3.0239012376342966,
+     "rpm": 1703.3609183896483,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 16,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 0,
+     "n_cross": 0,
+     "raw": 3.6999999999999993
+    },
+    "hinge": {
+     "F_cf": 657.0382441700959,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.319999999999999,
+     "lo": 4.84,
+     "hi": 5.97
+    },
+    "build": {
+     "deductions": [
+      [
+       "CFRP blade spars / hoop",
+       1
+      ],
+      [
+       "machined root lugs",
+       1
+      ],
+      [
+       "280 mm guide-roller ring (bearing >100 mm)",
+       1
+      ],
+      [
+       "passive Z-fold blades spin rig",
+       2
+      ],
+      [
+       "leg-vane stator thrust rig",
+       2
+      ],
+      [
+       "single-rotor H 4.8 N m s firmware",
+       1
+      ]
+     ],
+     "total_deducted": 8
+    }
+   }
+  },
+  "C6-eighths-bulge-roller": {
+   "total": 5.675,
+   "mass": 5.338,
+   "scores": {
+    "rolling": 2.62,
+    "walking": 7.61,
+    "hover": 5.51,
+    "control": 9.78,
+    "transform": 4.0,
+    "hinge": 8.33,
+    "mass": 5.52,
+    "build": 3
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 0.28801179,
+     "slope_deg": 1.5280685946107546,
+     "v_top": 0.13,
+     "steer": 0.7,
+     "s": 0.9,
+     "m_add": 0.35
+    },
+    "walking": {
+     "DOF": 2,
+     "TM": 2.066324681952674,
+     "SSM_mm": 25.0,
+     "v": 0.038636363636363635
+    },
+    "hover": {
+     "t_min": 4.40951162695517,
+     "P_ideal": 372.16836879840764,
+     "P_shaft": 652.7260622002841,
+     "P_bus": 816.4169424099808,
+     "t_range": [
+      2.79,
+      5.98
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.4162030514064019,
+     "TW": 1.731205603190161,
+     "Q_hover": 1.7675543530827402,
+     "rpm": 1763.19182099664,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 15,
+     "n_pass": 2,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 4.0
+    },
+    "hinge": {
+     "F_cf": 501.15687890624974,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.338,
+     "lo": 4.8580000000000005,
+     "hi": 6.048
+    },
+    "build": {
+     "deductions": [
+      [
+       "CFRP blade spars",
+       1
+      ],
+      [
+       "machined hub lugs",
+       1
+      ],
+      [
+       "passive two-segment blades spin rig",
+       2
+      ],
+      [
+       "bulge roller bench rig",
+       2
+      ],
+      [
+       "custom leg mixing firmware",
+       1
+      ]
+     ],
+     "total_deducted": 7
+    }
+   }
+  },
+  "C7-pole-to-pole-clean-ball": {
+   "total": 5.005,
+   "mass": 6.03,
+   "scores": {
+    "rolling": 4.45,
+    "walking": 7.45,
+    "hover": 5.01,
+    "control": 8.55,
+    "transform": 0.0,
+    "hinge": 8.55,
+    "mass": 0.0,
+    "build": 4
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 0.370818,
+     "slope_deg": 1.8217996531067993,
+     "v_top": 0.94,
+     "steer": 0.7,
+     "s": 0.9633333333333334,
+     "m_add": 0.46
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 1.586264629991682,
+     "SSM_mm": 25.0,
+     "v": 0.02857142857142857
+    },
+    "hover": {
+     "t_min": 4.011116997291792,
+     "P_ideal": 347.3827281743407,
+     "P_shaft": 720.0296547613606,
+     "P_bus": 897.5056081462176,
+     "t_range": [
+      2.26,
+      5.6
+     ]
+    },
+    "control": {
+     "M_ctrl": 1.2926049311698709,
+     "TW": 1.2580917556510463,
+     "Q_hover": 2.432255029297517,
+     "rpm": 1413.4571911373832,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 23,
+     "n_pass": 2,
+     "n_slide": 21,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": -28.4
+    },
+    "hinge": {
+     "F_cf": 433.7982,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.03,
+     "lo": 5.41,
+     "hi": 7.22
+    },
+    "build": {
+     "deductions": [
+      [
+       "CFRP 4-section telescoping blades",
+       1
+      ],
+      [
+       "two ~190 mm band bearings",
+       2
+      ],
+      [
+       "telescoping blades spin rig",
+       2
+      ],
+      [
+       "head-tilt + leg-swing control firmware",
+       1
+      ]
+     ],
+     "total_deducted": 6
+    }
+   }
+  },
+  "C8-popup-hoop-duct": {
+   "total": 5.042,
+   "mass": 5.88,
+   "scores": {
+    "rolling": 5.96,
+    "walking": 8.49,
+    "hover": 4.52,
+    "control": 9.3,
+    "transform": 0.0,
+    "hinge": 7.21,
+    "mass": 1.0,
+    "build": 0.0
+   },
+   "detail": {
+    "rolling": {
+     "T_drive": 1.0053287999999998,
+     "slope_deg": 6.095759314429549,
+     "v_top": 0.94,
+     "steer": 0.7,
+     "s": 0.33333333333333326,
+     "m_add": 0.77
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 3.759541984732825,
+     "SSM_mm": 24.9,
+     "v": 0.049999999999999996
+    },
+    "hover": {
+     "t_min": 3.614804813060308,
+     "P_ideal": 456.96936922294503,
+     "P_shaft": 761.6156153715751,
+     "P_bus": 995.9043948910276,
+     "t_range": [
+      2.46,
+      4.54
+     ]
+    },
+    "control": {
+     "M_ctrl": 0.62,
+     "TW": 1.3836045141960234,
+     "Q_hover": 3.151550862446971,
+     "rpm": 2307.71887009775,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 24,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 1,
+     "raw": -1.7000000000000002
+    },
+    "hinge": {
+     "F_cf": 838.0596661320893,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.88,
+     "lo": 5.1899999999999995,
+     "hi": 6.779999999999999
+    },
+    "build": {
+     "deductions": [
+      [
+       "spring-steel hoops",
+       1
+      ],
+      [
+       "CFRP blade spars",
+       1
+      ],
+      [
+       "machined hub lugs",
+       1
+      ],
+      [
+       "pop-up hoop rig",
+       2
+      ],
+      [
+       "passive two-segment blades spin rig",
+       2
+      ],
+      [
+       "fabric-fin stator thrust rig",
+       2
+      ],
+      [
+       "single-rotor + flap/pack mixing firmware (stock SingleCopter unverified, so deducted)",
+       1
+      ]
+     ],
+     "total_deducted": 10
+    }
+   }
+  }
+ },
+ "ranking": [
+  "C4-tape-rotor-omni-cart",
+  "C2-umbrella-pendulum-core",
+  "C5-band-single-rotor-monowheel",
+  "C6-eighths-bulge-roller",
+  "C3-hemisphere-two-wheeler",
+  "C8-popup-hoop-duct",
+  "C7-pole-to-pole-clean-ball",
+  "C1-current"
+ ],
+ "sensitivity": {
+  "central": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C6-eighths-bulge-roller": 5.67,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C8-popup-hoop-duct": 5.04,
+    "C7-pole-to-pole-clean-ball": 5.01,
+    "C1-current": 3.24
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": true
+  },
+  "weight rolling x0.7": {
+   "ranking": [
+    "C5-band-single-rotor-monowheel",
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C5-band-single-rotor-monowheel": 6.17,
+    "C4-tape-rotor-omni-cart": 6.14,
+    "C2-umbrella-pendulum-core": 6.01,
+    "C6-eighths-bulge-roller": 5.88,
+    "C3-hemisphere-two-wheeler": 5.4,
+    "C7-pole-to-pole-clean-ball": 5.04,
+    "C8-popup-hoop-duct": 4.98,
+    "C1-current": 3.33
+   },
+   "top3": [
+    "C5-band-single-rotor-monowheel",
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "weight rolling x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.23,
+    "C2-umbrella-pendulum-core": 6.1,
+    "C5-band-single-rotor-monowheel": 5.92,
+    "C6-eighths-bulge-roller": 5.47,
+    "C3-hemisphere-two-wheeler": 5.31,
+    "C8-popup-hoop-duct": 5.1,
+    "C7-pole-to-pole-clean-ball": 4.97,
+    "C1-current": 3.15
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": true
+  },
+  "weight walking x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.03,
+    "C2-umbrella-pendulum-core": 5.89,
+    "C5-band-single-rotor-monowheel": 5.89,
+    "C6-eighths-bulge-roller": 5.55,
+    "C3-hemisphere-two-wheeler": 5.15,
+    "C7-pole-to-pole-clean-ball": 4.84,
+    "C8-popup-hoop-duct": 4.81,
+    "C1-current": 3.0
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "weight walking x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.34,
+    "C2-umbrella-pendulum-core": 6.21,
+    "C5-band-single-rotor-monowheel": 6.21,
+    "C6-eighths-bulge-roller": 5.8,
+    "C3-hemisphere-two-wheeler": 5.56,
+    "C8-popup-hoop-duct": 5.27,
+    "C7-pole-to-pole-clean-ball": 5.17,
+    "C1-current": 3.48
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": true
+  },
+  "figure of merit x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.61,
+    "C2-umbrella-pendulum-core": 5.55,
+    "C5-band-single-rotor-monowheel": 5.46,
+    "C6-eighths-bulge-roller": 5.23,
+    "C3-hemisphere-two-wheeler": 4.84,
+    "C7-pole-to-pole-clean-ball": 4.6,
+    "C8-popup-hoop-duct": 4.57,
+    "C1-current": 3.1
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "added mass x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.32,
+    "C2-umbrella-pendulum-core": 6.19,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C6-eighths-bulge-roller": 5.68,
+    "C3-hemisphere-two-wheeler": 5.51,
+    "C7-pole-to-pole-clean-ball": 5.22,
+    "C8-popup-hoop-duct": 5.21,
+    "C1-current": 3.35
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "servo torque x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C6-eighths-bulge-roller": 5.53,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C8-popup-hoop-duct": 5.04,
+    "C7-pole-to-pole-clean-ball": 4.88,
+    "C1-current": 3.11
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": true
+  },
+  "figure of merit x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.56,
+    "C5-band-single-rotor-monowheel": 6.36,
+    "C2-umbrella-pendulum-core": 6.26,
+    "C6-eighths-bulge-roller": 5.91,
+    "C3-hemisphere-two-wheeler": 5.56,
+    "C7-pole-to-pole-clean-ball": 5.4,
+    "C8-popup-hoop-duct": 5.32,
+    "C1-current": 3.38
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "added mass x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.08,
+    "C5-band-single-rotor-monowheel": 6.04,
+    "C2-umbrella-pendulum-core": 5.97,
+    "C6-eighths-bulge-roller": 5.67,
+    "C3-hemisphere-two-wheeler": 5.21,
+    "C8-popup-hoop-duct": 4.91,
+    "C7-pole-to-pole-clean-ball": 4.91,
+    "C1-current": 3.13
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "servo torque x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C6-eighths-bulge-roller": 5.67,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C7-pole-to-pole-clean-ball": 5.12,
+    "C8-popup-hoop-duct": 5.04,
+    "C1-current": 3.35
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "worst combo: FM x0.7, added mass x1.3, servo x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.56,
+    "C5-band-single-rotor-monowheel": 5.46,
+    "C2-umbrella-pendulum-core": 5.45,
+    "C6-eighths-bulge-roller": 5.06,
+    "C3-hemisphere-two-wheeler": 4.7,
+    "C8-popup-hoop-duct": 4.47,
+    "C7-pole-to-pole-clean-ball": 4.42,
+    "C1-current": 2.86
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C5-band-single-rotor-monowheel",
+    "C2-umbrella-pendulum-core"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "best combo: FM x1.3, added mass x0.7, servo x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.67,
+    "C2-umbrella-pendulum-core": 6.41,
+    "C5-band-single-rotor-monowheel": 6.36,
+    "C6-eighths-bulge-roller": 5.92,
+    "C3-hemisphere-two-wheeler": 5.71,
+    "C7-pole-to-pole-clean-ball": 5.68,
+    "C8-popup-hoop-duct": 5.46,
+    "C1-current": 3.6
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": false
+  },
+  "C6 rolling by rubric bulge formula (not physics check)": {
+   "ranking": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C6-eighths-bulge-roller": 6.44,
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C8-popup-hoop-duct": 5.04,
+    "C7-pole-to-pole-clean-ball": 5.01,
+    "C1-current": 3.24
+   },
+   "top3": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core"
+   ],
+   "top3_same_as_central": false,
+   "order_same_as_central": false
+  },
+  "C5 fallback R 0.32 (blades do not fit)": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C5-band-single-rotor-monowheel",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C6-eighths-bulge-roller": 5.67,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C5-band-single-rotor-monowheel": 5.27,
+    "C8-popup-hoop-duct": 5.04,
+    "C7-pole-to-pole-clean-ball": 5.01,
+    "C1-current": 3.24
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C6-eighths-bulge-roller"
+   ],
+   "top3_same_as_central": false,
+   "order_same_as_central": false
+  },
+  "C3 k 1.28 (40 mm spacing)": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C8-popup-hoop-duct",
+    "C7-pole-to-pole-clean-ball",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 6.19,
+    "C2-umbrella-pendulum-core": 6.05,
+    "C5-band-single-rotor-monowheel": 6.05,
+    "C6-eighths-bulge-roller": 5.67,
+    "C3-hemisphere-two-wheeler": 5.17,
+    "C8-popup-hoop-duct": 5.04,
+    "C7-pole-to-pole-clean-ball": 5.01,
+    "C1-current": 3.24
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C2-umbrella-pendulum-core",
+    "C5-band-single-rotor-monowheel"
+   ],
+   "top3_same_as_central": true,
+   "order_same_as_central": true
+  }
+ },
+ "monte_carlo_independent_per_concept": {
+  "n": 3000,
+  "note": "FM, added mass and servo torque drawn independently per concept, uniform +-30 %",
+  "p_top3": {
+   "C1-current": 0.0,
+   "C2-umbrella-pendulum-core": 0.918,
+   "C3-hemisphere-two-wheeler": 0.013,
+   "C4-tape-rotor-omni-cart": 0.939,
+   "C5-band-single-rotor-monowheel": 0.852,
+   "C6-eighths-bulge-roller": 0.277,
+   "C7-pole-to-pole-clean-ball": 0.001,
+   "C8-popup-hoop-duct": 0.0
+  },
+  "p_rank1": {
+   "C1-current": 0.0,
+   "C2-umbrella-pendulum-core": 0.216,
+   "C3-hemisphere-two-wheeler": 0.0,
+   "C4-tape-rotor-omni-cart": 0.539,
+   "C5-band-single-rotor-monowheel": 0.241,
+   "C6-eighths-bulge-roller": 0.004,
+   "C7-pole-to-pole-clean-ball": 0.0,
+   "C8-popup-hoop-duct": 0.0
+  }
+ },
+ "top_three": [
+  "C4-tape-rotor-omni-cart",
+  "C2-umbrella-pendulum-core",
+  "C5-band-single-rotor-monowheel"
+ ]
+}

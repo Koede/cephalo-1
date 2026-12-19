@@ -1,0 +1,163 @@
+W_foot_static_N: 17.3 [calc M g/3]
+W_foot_dyn_N: 26.0 [calc x1.5 guessed]
+W_rotor_yaw_typ_Nm: 2.77 [calc 2 feet x 0.2 x F x r_foot]
+W_rotor_yaw_max_Nm: 8.3 [calc 2 feet x mu 0.6 x F x r_foot]
+W_knuckle_M_Nm (j0..j3): [3.12, 2.34, 1.56, 0.78] [calc F_foot_dyn x lever]
+W_knuckle_M_over_STS_stall: [1.06, 0.8, 0.53, 0.27] [calc]
+L_v_ms: 2.43 [calc sqrt(2gh)]
+L_legs_25mm_decel_g: 12.0 [calc v2/(2s)/g, stop distance guessed]
+L_legs_25mm_force_N: 624 [calc M a]
+L_ball_5mm_decel_g: 60.0 [calc v2/(2s)/g, stop distance guessed]
+L_ball_5mm_force_N: 3120 [calc M a]
+L_foot_4feet_N: 156 [calc]
+L_foot_2feet_N: 312 [calc]
+L_rotor_yaw_typ_Nm: 16.6 [calc 2 feet x 0.2 x F4 x r_foot]
+L_rotor_yaw_max_Nm: 49.8 [calc 2 feet x 0.6 x F4 x r_foot]
+L_knuckle_M_j0_Nm 4feet / 2feet: [18.7, 37.4] [calc lever 0.12 guessed]
+L_ball_rotor_yaw_bound_Nm: 199 [calc mu x F x R sin45, contact at 45 deg, friction bound]
+F_cf_per_arm_N: [1300.0, 2400.0] [repo task / v2 arm_form_sweep]
+F_drag_moment_per_arm_Nm: 1.37 [calc Q/2]
+F_root_offset_moment_e2mm_Nm: [2.6, 4.8] [calc F_cf x e]
+F_root_offset_moment_e5mm_Nm: [6.5, 12.0] [calc F_cf x e]
+F_pin_d4_shear_MPa: [52, 95] [calc F/(2 A) double shear]
+F_pin_d4_lug_bearing_MPa: [10.8, 20.0] [calc F/(d t), t 30 mm guessed]
+F_pin_d5_shear_MPa: [33, 61] [calc F/(2 A) double shear]
+F_pin_d5_lug_bearing_MPa: [8.7, 16.0] [calc F/(d t), t 30 mm guessed]
+PETG_yield_MPa: 39 [looked-up Prusament PETG V0 TDS]
+B_roll_centripetal_ms2_at_1ms: 6.7 [calc v2/R]
+B_drop_seg_inertial_N (90 g at legs-drop decel): 11 [calc]
+park_KE_hover_J A,B: [507, 594] [calc 0.5 I w2]
+{
+ "O1_pin": {
+  "T_cap_Nm": 86.1,
+  "pin_F_walk_typ/max_N": [
+   84,
+   251
+  ],
+  "pin_F_land_typ/max_N": [
+   503,
+   1509
+  ],
+  "SF_land_max": 1.73,
+  "SF_ball_bound": 0.43,
+  "catch_rad_s_energy_model": 8.8,
+  "catch_repo_rad_s": "B 2-4, A 4-8 [repo body3]",
+  "index_deg": "B 0.291 worst, A-B 0.115, A abs 0.406 [repo]",
+  "index_arc_mm": 1.06,
+  "mass_g": 97.0,
+  "actuators": "3 x SCS0009-class bus servo [repo]"
+ },
+ "O2_dog": {
+  "pitch_mm": 10.47,
+  "tooth_shear_cap_N": 613,
+  "T_cap_Nm": 196,
+  "axial_sep_N_flank15_walkmax/landmax": [
+   24,
+   141
+  ],
+  "axial_sep_N_flank30_walkmax/landmax": [
+   82,
+   490
+  ],
+  "axial_sep_N_flank45_walkmax/landmax": [
+   153,
+   920
+  ],
+  "catch_rad_s_energy": 4.5,
+  "catch_rad_s_timing (half pitch in 0.06 s)": 2.2,
+  "SF_land_max": 3.9,
+  "SF_ball_bound": 0.99,
+  "index_deg_single_tooth": 0.143,
+  "index_deg_averaged_sqrtN": 0.051,
+  "index_arc_mm_single": 0.38,
+  "ring_g_each": 19.2,
+  "mass_g": 115,
+  "actuators": "2 servos (SCS0009 class) or 1 STS3215 with cam"
+ },
+ "O3_cam_wedge": {
+  "self_locking": true,
+  "key_F_walk/land_N": [
+   104,
+   622
+  ],
+  "key_ejection_N_land (0 if self-locking)": 0,
+  "release_F_unloaded_vs_loaded_land_N": [
+   0,
+   36.0
+  ],
+  "key_bearing_land_MPa": 13.0,
+  "capture_deg (4 mm mouth)": 2.86,
+  "catch_rad_s_timing (capture in 0.1 s)": 0.5,
+  "index_deg": 0.143,
+  "index_arc_mm": 0.38,
+  "mass_g": 60,
+  "actuators": "1 STS3215 per rotor turning the cam ring; the same ring can drive the arm-root keys"
+ },
+ "O4_em_brake": {
+  "hold_at_rotor_Nm": 10.1,
+  "SF_walk_max": 1.22,
+  "slips_landing_above_Nm": 10.1,
+  "pinion_rpm_in_flight": 12433,
+  "stop_from_hover_s": 0.54,
+  "brake_heat_K (30 g steel disc)": 37,
+  "direct_on_rotor_needs_Nm": 12.4,
+  "index": "none; needs pin or detent",
+  "mass_g_guessed": 300,
+  "price": "GBP 300.25 each Warner FSB 1.69 N m [looked-up RS]"
+ },
+ "O5_esc_hold": {
+  "copper_W_at_0.5Nm": 2.6,
+  "copper_W_at_1.0Nm": 10.4,
+  "copper_W_at_2.77Nm": 79.2,
+  "copper_W_at_3.6Nm": 134.2,
+  "Wh_per_10min_walk_avg1Nm_2rotors": 4.16,
+  "SF_walk_max": 0.43,
+  "landing_slips": true,
+  "encoder_deg": 0.022,
+  "encoder_arc_mm": 0.058,
+  "mass_g": 0,
+  "actuators": "none (existing rotor motor + encoder)"
+ },
+ "O6_detent": {
+  "hold_per_plunger_Nm_r120": 3.25,
+  "hold_per_plunger_Nm_r40": 1.08,
+  "drag_W_if_not_retracted (20 N, mu .15, r .12, hover B)": 78,
+  "catch_rad_s": 0.82,
+  "arm_detents_repo_Nm": "A exit 0.30, B body 0.60, B swing 0.30, knuckle 0.05 [repo rev6]",
+  "knuckle_landing_ratio": 374,
+  "mass_g": "2-4 g each [guessed]",
+  "actuators": "none"
+ },
+ "O7_toggle": {
+  "link_F_N_walk_j0": 208,
+  "crank_T_into_stop_Nm_walk_j0_3deg": 0.09,
+  "crank_T_into_stop_Nm_walk_j0_5deg": 0.15,
+  "pin3_double_shear_MPa_walk_j0": 15,
+  "link_F_N_land_j0_4ft": 1248,
+  "crank_T_into_stop_Nm_land_j0_4ft_3deg": 0.52,
+  "crank_T_into_stop_Nm_land_j0_4ft_5deg": 0.87,
+  "pin3_double_shear_MPa_land_j0_4ft": 88,
+  "link_F_N_flight_flap": 73,
+  "crank_T_into_stop_Nm_flight_flap_3deg": 0.03,
+  "crank_T_into_stop_Nm_flight_flap_5deg": 0.05,
+  "pin3_double_shear_MPa_flight_flap": 5,
+  "repo_toggle_hold": "A leg crank toggle 0.19 N m vs 2.12 N m without [repo legs-up]",
+  "play_to_angle": "0.02 mm -> 0.18 deg, 0.3 mm -> 2.6 deg near toggle [repo rev6]",
+  "mass_g_per_joint_guessed": 8
+ },
+ "O8_ratchet": {
+  "step_deg": 10.0,
+  "pawl_F_walk/land_N": [
+   166,
+   996
+  ],
+  "pawl_pin4_bearing_land_MPa (4x8 mm)": 31.1,
+  "spring_N_for_release_at_60rad_s": 0.49,
+  "CF_margin_at_hover_A": 9.5,
+  "index_deg": 0.115,
+  "hold_reverse_press_W": 0.93,
+  "catch_rad_s_locked_dir": 5.0,
+  "mass_g_guessed": 45,
+  "actuators": "none for the centrifugal pawl; 1 small servo for the 2nd (forward) pawl"
+ }
+}

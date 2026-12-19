@@ -1,0 +1,1978 @@
+{
+ "note": "scoring_peel.py output; earlier scoring.py/scores.json belong to a different study and are untouched",
+ "weights": {
+  "walk": 0.17,
+  "hover": 0.15,
+  "ctrl": 0.13,
+  "roll": 0.14,
+  "hinge": 0.1,
+  "risk": 0.13,
+  "mass": 0.09,
+  "build": 0.09
+ },
+ "normalisation": [
+  "Battery 60 Wh, bus eff 0.83 + 30 W, rho 1.2, g 9.81, k 1.28 coax / 1.0 else: already the same in all eight (checked).",
+  "Rotor area: gross disc pi R^2 for every rotor (C1 FM 0.45 was calibrated on a gross disc); C2 had used an annulus, put back to gross. C8 keeps its 1.1 shroud factor, r 0.22.",
+  "FM: stated values ranged 0.45 to 0.70 with no whirl test; only 0.45 is anchored [repo]. Common rule [guessed]: 0.45 flat printed arms, +0.05 twisted foil or catalogue prop, +0.05 more if tip speed < 65 m/s. Stated FM and FM 0.60 kept as upside scenarios.",
+  "Motor class: repo spec 3.6 N m peak, 215 rad/s, 365 g, so 774 W per motor [repo]. C2 had used 2053 rpm as a hard speed cap and C1/C3/C5/C6/C7 had not; the 2053 rpm is a design requirement, not a hardware limit, so all use torque AND power limit. Belt concepts get torque x ratio but the same 774 W (C5 2:1 [guessed], C7 4:1 [guessed]). C4 small motors 400 W each [guessed, 600 W was generous]. C8 custom rim motor keeps its 2.8 N m.",
+  "Pack cap added to all: 8S 2.7 Ah at 30 C, 26 V loaded = 2106 W bus [guessed, from C4].",
+  "Servo class: STS3215 0.98 / 2.94 N m rated/stall at 55 g for all; C4 (60 g) and C5 (62 g) corrected to 55 g. C1 keeps its STS3250 crank servos as stated.",
+  "Mass margin: repo x1.05; C3, C5, C6, C7, C8 had none or 10 %; C4 margin on added items only. C7 contingency 10 % -> 5 %.",
+  "Spring relief: C2 used the optimum split (servo = tau3/2), C4 assumed 80 %, C6 60 %. All spring or toggle concepts now use the same C2 optimum. C8 toggle is treated as spring-equivalent (loaded transitions still pass mid-stroke) [guessed rule].",
+  "Walking cycle 3.2 s and 40 mm shift for every concept; foot radius, thigh offset and hip height are each concept's own geometry.",
+  "Pendulum offset capped at e <= 0.10 m for every element (C2, C4 slugs were 0.11).",
+  "Single-point flight failures recounted by one rule: each motor+ESC chain, each blade hinge/pawl, each load-holding lock or latch, belt, swash servo, slip ring, stage, shell-core lock. C6 gets +1 unproven (fresh sprung leg missing from its list). C1, C3, C6 get +1 custom electromechanical part (repo direct-drive hub motor is not a catalogue part); C8 +1 (custom ESC)."
+ ],
+ "results": {
+  "C1-current": {
+   "M": 6.1,
+   "fm": 0.45,
+   "hover": {
+    "T": 59.841,
+    "Pid": 510.86219669820287,
+    "Psh": 1453.1191372748883,
+    "Pbus": 1780.745948523962,
+    "minutes": 2.0216247033912924,
+    "min100": 3.369374505652154,
+    "Qh": 3.3998624663333565,
+    "rpm": 2040.7098453733697,
+    "caps": {
+     "torque": 1.058866361698003,
+     "power": 1.0430692824757248,
+     "pack30C": 1.1203046694323875
+    },
+    "tmax_w": 1.0430692824757248,
+    "limit": "power",
+    "tmax_52": 1.2003520948582662,
+    "score": 4.043249406782585
+   },
+   "walk": {
+    "score": 0.0,
+    "gate": "fewer than 2 DOF",
+    "dof": 1,
+    "tau": null,
+    "ratio": null,
+    "stall": null,
+    "cu": null,
+    "margin": 40.0,
+    "speed": 0.0
+   },
+   "ctrl": {
+    "score": 2.60747496221679,
+    "tmax_w": 1.0430692824757248,
+    "limit": "power",
+    "tmax_52": 1.2003520948582662,
+    "roll_pitch_Nm": 0.129,
+    "yaw_Nm": 0.2682691598327167,
+    "ratios": {
+     "roll_pitch": 0.43000000000000005,
+     "yaw": 0.8942305327757224
+    },
+    "cg_tol_mm": 2.155712638492004,
+    "crossings": 4,
+    "loops": 3,
+    "feasible": true
+   },
+   "roll": {
+    "score": 6.392297414783805,
+    "torque": 1.0751760000000001,
+    "slope": 6.306203614743936,
+    "v": 2.0,
+    "turn_r": 2.2,
+    "m_roll": 0.8
+   },
+   "hinge": {
+    "score": 0.0,
+    "F": 3013.0,
+    "ratio": 3.013,
+    "pin_MPa": 119.56349206349206,
+    "servo_penalty": 0.0
+   },
+   "risk": {
+    "score": 2.2,
+    "index": 103,
+    "act": 21,
+    "unproven": 8,
+    "rotfr": 14,
+    "single": 8
+   },
+   "mass": {
+    "score": 2.777777777777778,
+    "M": 6.1,
+    "delta": 0.7999999999999998,
+    "hover_delta_min": -0.9519999999999997
+   },
+   "build": {
+    "score": 1.6666666666666667,
+    "index": 40.0
+   }
+  },
+  "C2-sepfold-coax": {
+   "M": 6.29,
+   "fm": 0.5,
+   "hover": {
+    "T": 61.7049,
+    "Pid": 441.3050839956771,
+    "Psh": 1129.7410150289334,
+    "Pbus": 1391.1337530469077,
+    "minutes": 2.5878173052125,
+    "min100": 4.313028842020833,
+    "Qh": 2.89228740411008,
+    "rpm": 1864.9999999999998,
+    "caps": {
+     "torque": 1.2446895819842199,
+     "power": 1.2336577940424023,
+     "pack30C": 1.3250055488807155
+    },
+    "tmax_w": 1.2336577940424023,
+    "limit": "power",
+    "tmax_52": 1.4638986695309044,
+    "score": 5.175634610425
+   },
+   "walk": {
+    "score": 8.131217694917773,
+    "gate": null,
+    "dof": 3,
+    "F": 24.861683009708738,
+    "tau_raw": 3.033125327184466,
+    "tau": 1.516562663592233,
+    "ratio": 1.5475129220328907,
+    "stall": 0.5158376406776303,
+    "cu": 8.595095251201698,
+    "margin": 40.0,
+    "speed": 31.25,
+    "stride": 100.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 7.847674263828026,
+    "tmax_w": 1.2336577940424023,
+    "limit": "power",
+    "tmax_52": 1.4638986695309044,
+    "roll_pitch_Nm": 0.259,
+    "yaw_Nm": 1.1569149616440322,
+    "ratios": {
+     "roll_pitch": 0.8633333333333334,
+     "yaw": 3.8563832054801073
+    },
+    "cg_tol_mm": 4.197397613479643,
+    "crossings": 0,
+    "loops": 3,
+    "feasible": true
+   },
+   "roll": {
+    "score": 5.677090461877358,
+    "torque": 0.749484,
+    "slope": 4.0714448652434845,
+    "v": 1.9,
+    "turn_r": 0.6,
+    "m_roll": 1.01
+   },
+   "hinge": {
+    "score": 7.285714285714286,
+    "F": 490.0,
+    "ratio": 0.49,
+    "pin_MPa": 19.444444444444446,
+    "servo_penalty": 0.0
+   },
+   "risk": {
+    "score": 6.9,
+    "index": 56,
+    "act": 22,
+    "unproven": 6,
+    "rotfr": 0,
+    "single": 8
+   },
+   "mass": {
+    "score": 1.7222222222222203,
+    "M": 6.29,
+    "delta": 0.9900000000000002,
+    "hover_delta_min": -1.1781000000000001
+   },
+   "build": {
+    "score": 4.866666666666666,
+    "index": 30.4
+   }
+  },
+  "C3-single-rotor-vane-eighths": {
+   "M": 5.586,
+   "fm": 0.5,
+   "hover": {
+    "T": 54.798660000000005,
+    "Pid": 328.29316215967685,
+    "Psh": 656.5863243193537,
+    "Pbus": 821.0678606257273,
+    "minutes": 4.384534059409507,
+    "min100": 7.307556765682512,
+    "Qh": 3.9298860035119048,
+    "rpm": 1595.4502342599098,
+    "caps": {
+     "torque": 0.9160571061814248,
+     "power": 1.1159192051382867,
+     "pack30C": 1.9025777163497448
+    },
+    "tmax_w": 0.9160571061814248,
+    "limit": "torque",
+    "tmax_52": 0.9653596519657655,
+    "score": 0.0
+   },
+   "walk": {
+    "score": 9.112980978260868,
+    "gate": null,
+    "dof": 3,
+    "F": 22.634229130434786,
+    "tau_raw": 2.8292786413043483,
+    "tau": 1.1317114565217392,
+    "ratio": 1.1548076086956522,
+    "stall": 0.3849358695652174,
+    "cu": 4.786316340755955,
+    "margin": 40.0,
+    "speed": 37.1875,
+    "stride": 119.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 2.1,
+    "tmax_w": 0.9160571061814248,
+    "limit": "torque",
+    "tmax_52": 0.9653596519657655,
+    "roll_pitch_Nm": 0.259,
+    "yaw_Nm": 0.0,
+    "ratios": {
+     "roll_pitch": 0.8633333333333334,
+     "yaw": 0.0
+    },
+    "cg_tol_mm": 4.726392944644997,
+    "crossings": 0,
+    "loops": 3,
+    "feasible": false
+   },
+   "roll": {
+    "score": 6.48445472513303,
+    "torque": 0.8299259999999999,
+    "slope": 5.2216108003040675,
+    "v": 2.5,
+    "turn_r": 1.0,
+    "m_roll": 0.72
+   },
+   "hinge": {
+    "score": 9.200714285714286,
+    "F": 355.95,
+    "ratio": 0.35595,
+    "pin_MPa": 14.125,
+    "servo_penalty": 0.0
+   },
+   "risk": {
+    "score": 7.7,
+    "index": 48,
+    "act": 19,
+    "unproven": 5,
+    "rotfr": 0,
+    "single": 7
+   },
+   "mass": {
+    "score": 5.63333333333333,
+    "M": 5.586,
+    "delta": 0.2860000000000005,
+    "hover_delta_min": -0.34034000000000053
+   },
+   "build": {
+    "score": 4.666666666666667,
+    "index": 31.0
+   }
+  },
+  "C4-quad-elbow-pods": {
+   "M": 5.932,
+   "fm": 0.5,
+   "hover": {
+    "T": 58.19292000000001,
+    "Pid": 530.4075590366169,
+    "Psh": 1060.8151180732339,
+    "Pbus": 1308.0905037026914,
+    "minutes": 2.752103153267921,
+    "min100": 4.586838588779868,
+    "Qh": 0.3735260840714122,
+    "rpm": 6780.007218278608,
+    "caps": {
+     "power": 1.3151850237633058,
+     "pack30C": 1.3817956699781044
+    },
+    "tmax_w": 1.3151850237633058,
+    "limit": "power",
+    "tmax_52": 1.4718164783280032,
+    "score": 5.504206306535842
+   },
+   "walk": {
+    "score": 4.5,
+    "gate": null,
+    "dof": 3,
+    "F": 25.342078064516134,
+    "tau_raw": 5.955388345161291,
+    "tau": 2.9776941725806454,
+    "ratio": 3.038463441408822,
+    "stall": 1.012821147136274,
+    "cu": 33.135242723060394,
+    "margin": 40.0,
+    "speed": 37.5,
+    "stride": 120.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 9.111928474170199,
+    "tmax_w": 1.3151850237633058,
+    "limit": "power",
+    "tmax_52": 1.4718164783280032,
+    "roll_pitch_Nm": 2.5488498960000006,
+    "yaw_Nm": 0.24959386921458857,
+    "ratios": {
+     "roll_pitch": 8.496166320000002,
+     "yaw": 0.8319795640486286
+    },
+    "cg_tol_mm": 43.800000000000004,
+    "crossings": 0,
+    "loops": 1,
+    "feasible": true
+   },
+   "roll": {
+    "score": 6.492428129387556,
+    "torque": 1.03005,
+    "slope": 6.203645248123938,
+    "v": 1.07,
+    "turn_r": 0.0,
+    "m_roll": 0.86
+   },
+   "hinge": {
+    "score": 6.729510790299853,
+    "F": 423.93424467901025,
+    "ratio": 0.42393424467901025,
+    "pin_MPa": 16.82278748726231,
+    "servo_penalty": 1.5
+   },
+   "risk": {
+    "score": 6.8,
+    "index": 57,
+    "act": 23,
+    "unproven": 6,
+    "rotfr": 0,
+    "single": 8
+   },
+   "mass": {
+    "score": 3.7111111111111073,
+    "M": 5.932,
+    "delta": 0.6320000000000006,
+    "hover_delta_min": -0.7520800000000006
+   },
+   "build": {
+    "score": 6.333333333333333,
+    "index": 26.0
+   }
+  },
+  "C5-umbrella-spars": {
+   "M": 6.363,
+   "fm": 0.55,
+   "hover": {
+    "T": 62.42103000000001,
+    "Pid": 359.2078627126073,
+    "Psh": 835.974662312977,
+    "Pbus": 1037.198388328888,
+    "minutes": 3.470888540234085,
+    "min100": 5.784814233723475,
+    "Qh": 3.4106040421893336,
+    "rpm": 1170.3161506952404,
+    "caps": {
+     "torque": 2.005509849689051,
+     "power": 1.4572507854186225,
+     "pack30C": 1.6196016778450866
+    },
+    "tmax_w": 1.4572507854186225,
+    "limit": "power",
+    "tmax_52": 1.7492902883488348,
+    "score": 6.941777080468169
+   },
+   "walk": {
+    "score": 4.333333333333333,
+    "gate": null,
+    "dof": 3,
+    "F": 25.53587590909091,
+    "tau_raw": 4.7496729190909095,
+    "tau": 4.7496729190909095,
+    "ratio": 4.84660501948052,
+    "stall": 1.6155350064935066,
+    "cu": 84.30578587850708,
+    "margin": 40.0,
+    "speed": 24.999999999999996,
+    "stride": 80.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 7.1049999999999995,
+    "tmax_w": 1.4572507854186225,
+    "limit": "power",
+    "tmax_52": 1.7492902883488348,
+    "roll_pitch_Nm": 0.129,
+    "yaw_Nm": 1.3642416168757334,
+    "ratios": {
+     "roll_pitch": 0.43000000000000005,
+     "yaw": 4.547472056252445
+    },
+    "cg_tol_mm": 2.066611204589222,
+    "crossings": 0,
+    "loops": 3,
+    "feasible": true
+   },
+   "roll": {
+    "score": 6.42196377511112,
+    "torque": 0.9221400000000001,
+    "slope": 5.078774343111132,
+    "v": 2.0,
+    "turn_r": 1.1,
+    "m_roll": 0.72
+   },
+   "hinge": {
+    "score": 0.0,
+    "F": 1110.2109375,
+    "ratio": 1.1102109375,
+    "pin_MPa": 44.055989583333336,
+    "servo_penalty": 1.5
+   },
+   "risk": {
+    "score": 1.8,
+    "index": 107,
+    "act": 22,
+    "unproven": 7,
+    "rotfr": 12,
+    "single": 14
+   },
+   "mass": {
+    "score": 1.3166666666666624,
+    "M": 6.363,
+    "delta": 1.0630000000000006,
+    "hover_delta_min": -1.2649700000000006
+   },
+   "build": {
+    "score": 4.933333333333334,
+    "index": 30.2
+   }
+  },
+  "C6-flower-gore-rotors": {
+   "M": 6.2412,
+   "fm": 0.5,
+   "hover": {
+    "T": 61.226172000000005,
+    "Pid": 601.6267053204738,
+    "Psh": 1540.1643656204128,
+    "Pbus": 1885.6197176149553,
+    "minutes": 1.9091866543236489,
+    "min100": 3.1819777572060812,
+    "Qh": 5.379699014385577,
+    "rpm": 1366.9432321790107,
+    "caps": {
+     "torque": 0.66918241901144,
+     "power": 1.0033888181144872,
+     "pack30C": 1.0776860147984135
+    },
+    "tmax_w": 0.66918241901144,
+    "limit": "torque",
+    "tmax_52": 0.7879130362648173,
+    "score": 0.0
+   },
+   "walk": {
+    "score": 5.513809017857142,
+    "gate": null,
+    "dof": 3,
+    "F": 26.077814000000004,
+    "tau_raw": 5.085173730000001,
+    "tau": 2.5425868650000005,
+    "ratio": 2.5944763928571435,
+    "stall": 0.8648254642857145,
+    "cu": 24.159145669012,
+    "margin": 40.0,
+    "speed": 46.87499999999999,
+    "stride": 150.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 2.1,
+    "tmax_w": 0.66918241901144,
+    "limit": "torque",
+    "tmax_52": 0.7879130362648173,
+    "roll_pitch_Nm": 0.129,
+    "yaw_Nm": 0.0,
+    "ratios": {
+     "roll_pitch": 0.43000000000000005,
+     "yaw": 0.0
+    },
+    "cg_tol_mm": 2.1069421096585947,
+    "crossings": 0,
+    "loops": 3,
+    "feasible": false
+   },
+   "roll": {
+    "score": 6.867546864610514,
+    "torque": 0.8299259999999999,
+    "slope": 4.61153569053832,
+    "v": 2.0,
+    "turn_r": 0.8,
+    "m_roll": 0.6
+   },
+   "hinge": {
+    "score": 5.115714285714286,
+    "F": 606.9,
+    "ratio": 0.6069,
+    "pin_MPa": 24.083333333333332,
+    "servo_penalty": 0.5
+   },
+   "risk": {
+    "score": 0.3,
+    "index": 122,
+    "act": 25,
+    "unproven": 5,
+    "rotfr": 20,
+    "single": 11
+   },
+   "mass": {
+    "score": 1.9933333333333312,
+    "M": 6.2412,
+    "delta": 0.9412000000000003,
+    "hover_delta_min": -1.1200280000000002
+   },
+   "build": {
+    "score": 7.4,
+    "index": 22.8
+   }
+  },
+  "C7-slow-wings-belt": {
+   "M": 4.9119,
+   "fm": 0.55,
+   "hover": {
+    "T": 48.185739000000005,
+    "Pid": 243.62801365833195,
+    "Psh": 566.9888317866635,
+    "Pbus": 713.1190744417632,
+    "minutes": 5.04824527771623,
+    "min100": 8.41374212952705,
+    "Qh": 2.8303707778883127,
+    "rpm": 956.4726568164226,
+    "caps": {
+     "torque": 4.9350424718634445,
+     "power": 1.9141624424717072,
+     "pack30C": 2.0980731440233487
+    },
+    "tmax_w": 1.9141624424717072,
+    "limit": "power",
+    "tmax_52": 1.7737563818566193,
+    "score": 10.0
+   },
+   "walk": {
+    "score": 5.707405473069552,
+    "gate": null,
+    "dof": 3,
+    "F": 19.902805239130437,
+    "tau_raw": 2.8998387233413045,
+    "tau": 2.450363721223402,
+    "ratio": 2.5003711441055123,
+    "stall": 0.8334570480351708,
+    "cu": 22.43835847682672,
+    "margin": 40.0,
+    "speed": 28.749999999999996,
+    "stride": 92.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 9.4,
+    "tmax_w": 1.9141624424717072,
+    "limit": "power",
+    "tmax_52": 1.7737563818566193,
+    "roll_pitch_Nm": 2.64,
+    "yaw_Nm": 1.1321483111553252,
+    "ratios": {
+     "roll_pitch": 8.8,
+     "yaw": 3.7738277038510843
+    },
+    "cg_tol_mm": 54.787994431298436,
+    "crossings": 0,
+    "loops": 2,
+    "feasible": true
+   },
+   "roll": {
+    "score": 5.448790480783881,
+    "torque": 0.43164,
+    "slope": 2.8505687179822026,
+    "v": 0.71,
+    "turn_r": 1.1,
+    "m_roll": 0.1
+   },
+   "hinge": {
+    "score": 10.0,
+    "F": 276.8074232413525,
+    "ratio": 0.27680742324135255,
+    "pin_MPa": 10.984421557196528,
+    "servo_penalty": 0.0
+   },
+   "risk": {
+    "score": 6.8,
+    "index": 57,
+    "act": 18,
+    "unproven": 5,
+    "rotfr": 0,
+    "single": 12
+   },
+   "mass": {
+    "score": 9.37833333333333,
+    "M": 4.9119,
+    "delta": -0.38809999999999967,
+    "hover_delta_min": 0.4618389999999996
+   },
+   "build": {
+    "score": 3.5333333333333337,
+    "index": 34.4
+   }
+  },
+  "C8-rim-shroud-fan": {
+   "M": 6.258,
+   "fm": 0.5,
+   "hover": {
+    "T": 61.390980000000006,
+    "Pid": 759.2018692029511,
+    "Psh": 1518.4037384059022,
+    "Pbus": 1859.4020944649426,
+    "minutes": 1.936106241203266,
+    "min100": 3.2268437353387767,
+    "Qh": 2.963402349806923,
+    "rpm": 4892.9189907457085,
+    "caps": {
+     "torque": 0.944859883836709,
+     "pack30C": 1.0879579702996476
+    },
+    "tmax_w": 0.944859883836709,
+    "limit": "torque",
+    "tmax_52": 1.1154975813734949,
+    "score": 0.0
+   },
+   "walk": {
+    "score": 6.714424553571428,
+    "gate": null,
+    "dof": 3,
+    "F": 25.579575000000002,
+    "tau_raw": 4.14389115,
+    "tau": 2.071945575,
+    "ratio": 2.114230178571429,
+    "stall": 0.7047433928571428,
+    "cu": 16.04303980134975,
+    "margin": 40.0,
+    "speed": 32.18749999999999,
+    "stride": 103.0,
+    "cycle": 3.2
+   },
+   "ctrl": {
+    "score": 1.725,
+    "tmax_w": 0.944859883836709,
+    "limit": "torque",
+    "tmax_52": 1.1154975813734949,
+    "roll_pitch_Nm": 0.684,
+    "yaw_Nm": 0.084,
+    "ratios": {
+     "roll_pitch": 2.2800000000000002,
+     "yaw": 0.28
+    },
+    "cg_tol_mm": 11.141701924289203,
+    "crossings": 1,
+    "loops": 3,
+    "feasible": false
+   },
+   "roll": {
+    "score": 6.705432848649245,
+    "torque": 0.641574,
+    "slope": 3.421941749293513,
+    "v": 2.5,
+    "turn_r": 0.49,
+    "m_roll": 0.62
+   },
+   "hinge": {
+    "score": 1.6057142857142854,
+    "F": 852.6,
+    "ratio": 0.8526,
+    "pin_MPa": 33.833333333333336,
+    "servo_penalty": 0.5
+   },
+   "risk": {
+    "score": 4.0,
+    "index": 85,
+    "act": 33,
+    "unproven": 8,
+    "rotfr": 0,
+    "single": 14
+   },
+   "mass": {
+    "score": 1.8999999999999981,
+    "M": 6.258,
+    "delta": 0.9580000000000002,
+    "hover_delta_min": -1.1400200000000003
+   },
+   "build": {
+    "score": 5.333333333333333,
+    "index": 29.0
+   }
+  }
+ },
+ "totals": {
+  "C1-current": 2.526,
+  "C2-sepfold-coax": 6.192,
+  "C3-single-rotor-vane-eighths": 5.578,
+  "C4-quad-elbow-pods": 6.145,
+  "C5-umbrella-spars": 4.397,
+  "C6-flower-gore-rotors": 3.568,
+  "C7-slow-wings-belt": 7.501,
+  "C8-rim-shroud-fan": 3.636
+ },
+ "ranking": [
+  "C7-slow-wings-belt",
+  "C2-sepfold-coax",
+  "C4-quad-elbow-pods",
+  "C3-single-rotor-vane-eighths",
+  "C5-umbrella-spars",
+  "C8-rim-shroud-fan",
+  "C6-flower-gore-rotors",
+  "C1-current"
+ ],
+ "top_three": [
+  "C7-slow-wings-belt",
+  "C2-sepfold-coax",
+  "C4-quad-elbow-pods"
+ ],
+ "sensitivity": {
+  "base": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.526,
+    "C2-sepfold-coax": 6.192,
+    "C3-single-rotor-vane-eighths": 5.578,
+    "C4-quad-elbow-pods": 6.145,
+    "C5-umbrella-spars": 4.397,
+    "C6-flower-gore-rotors": 3.568,
+    "C7-slow-wings-belt": 7.501,
+    "C8-rim-shroud-fan": 3.636
+   }
+  },
+  "weight_walk_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.662,
+    "C2-sepfold-coax": 6.088,
+    "C3-single-rotor-vane-eighths": 5.388,
+    "C4-quad-elbow-pods": 6.233,
+    "C5-umbrella-spars": 4.401,
+    "C6-flower-gore-rotors": 3.463,
+    "C7-slow-wings-belt": 7.598,
+    "C8-rim-shroud-fan": 3.471
+   }
+  },
+  "weight_walk_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.404,
+    "C2-sepfold-coax": 6.286,
+    "C3-single-rotor-vane-eighths": 5.75,
+    "C4-quad-elbow-pods": 6.065,
+    "C5-umbrella-spars": 4.394,
+    "C6-flower-gore-rotors": 3.662,
+    "C7-slow-wings-belt": 7.414,
+    "C8-rim-shroud-fan": 3.785
+   }
+  },
+  "FM_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C5-umbrella-spars"
+   ],
+   "blocked": [
+    "C1-current",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 1.659,
+    "C2-sepfold-coax": 4.669,
+    "C3-single-rotor-vane-eighths": 5.578,
+    "C4-quad-elbow-pods": 5.502,
+    "C5-umbrella-spars": 3.862,
+    "C6-flower-gore-rotors": 3.568,
+    "C7-slow-wings-belt": 7.075,
+    "C8-rim-shroud-fan": 3.636
+   }
+  },
+  "FM_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C8-rim-shroud-fan",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors"
+   ],
+   "totals": {
+    "C1-current": 3.007,
+    "C2-sepfold-coax": 6.519,
+    "C3-single-rotor-vane-eighths": 7.368,
+    "C4-quad-elbow-pods": 6.385,
+    "C5-umbrella-spars": 4.698,
+    "C6-flower-gore-rotors": 3.568,
+    "C7-slow-wings-belt": 7.501,
+    "C8-rim-shroud-fan": 4.861
+   }
+  },
+  "added_mass_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C8-rim-shroud-fan",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors"
+   ],
+   "totals": {
+    "C1-current": 2.936,
+    "C2-sepfold-coax": 6.881,
+    "C3-single-rotor-vane-eighths": 7.466,
+    "C4-quad-elbow-pods": 6.895,
+    "C5-umbrella-spars": 4.921,
+    "C6-flower-gore-rotors": 3.981,
+    "C7-slow-wings-belt": 7.656,
+    "C8-rim-shroud-fan": 5.01
+   }
+  },
+  "added_mass_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C1-current",
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 1.43,
+    "C2-sepfold-coax": 5.619,
+    "C3-single-rotor-vane-eighths": 5.206,
+    "C4-quad-elbow-pods": 5.437,
+    "C5-umbrella-spars": 4.113,
+    "C6-flower-gore-rotors": 3.216,
+    "C7-slow-wings-belt": 7.076,
+    "C8-rim-shroud-fan": 3.247
+   }
+  },
+  "servo_torque_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.526,
+    "C2-sepfold-coax": 5.91,
+    "C3-single-rotor-vane-eighths": 5.368,
+    "C4-quad-elbow-pods": 6.145,
+    "C5-umbrella-spars": 4.397,
+    "C6-flower-gore-rotors": 3.395,
+    "C7-slow-wings-belt": 7.289,
+    "C8-rim-shroud-fan": 3.26
+   }
+  },
+  "servo_torque_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.526,
+    "C2-sepfold-coax": 6.344,
+    "C3-single-rotor-vane-eighths": 5.691,
+    "C4-quad-elbow-pods": 6.427,
+    "C5-umbrella-spars": 4.397,
+    "C6-flower-gore-rotors": 3.822,
+    "C7-slow-wings-belt": 7.746,
+    "C8-rim-shroud-fan": 3.843
+   }
+  },
+  "FM_upside_0.60_all": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C8-rim-shroud-fan",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors"
+   ],
+   "totals": {
+    "C1-current": 3.058,
+    "C2-sepfold-coax": 6.444,
+    "C3-single-rotor-vane-eighths": 7.229,
+    "C4-quad-elbow-pods": 6.306,
+    "C5-umbrella-spars": 4.489,
+    "C6-flower-gore-rotors": 3.568,
+    "C7-slow-wings-belt": 7.501,
+    "C8-rim-shroud-fan": 4.661
+   }
+  },
+  "all_adverse(FM0.7,mass1.3,servo0.7)": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C3-single-rotor-vane-eighths",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C5-umbrella-spars"
+   ],
+   "blocked": [
+    "C1-current",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C4-quad-elbow-pods",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 1.43,
+    "C2-sepfold-coax": 4.049,
+    "C3-single-rotor-vane-eighths": 4.977,
+    "C4-quad-elbow-pods": 4.031,
+    "C5-umbrella-spars": 3.46,
+    "C6-flower-gore-rotors": 3.128,
+    "C7-slow-wings-belt": 6.549,
+    "C8-rim-shroud-fan": 2.954
+   }
+  },
+  "all_favourable(FM1.3,mass0.7,servo1.3)": {
+   "rank": [
+    "C3-single-rotor-vane-eighths",
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C8-rim-shroud-fan",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C3-single-rotor-vane-eighths",
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors"
+   ],
+   "totals": {
+    "C1-current": 3.41,
+    "C2-sepfold-coax": 7.28,
+    "C3-single-rotor-vane-eighths": 8.014,
+    "C4-quad-elbow-pods": 7.446,
+    "C5-umbrella-spars": 5.209,
+    "C6-flower-gore-rotors": 4.216,
+    "C7-slow-wings-belt": 7.883,
+    "C8-rim-shroud-fan": 5.787
+   }
+  },
+  "w_walk_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.662,
+    "C2-sepfold-coax": 6.088,
+    "C3-single-rotor-vane-eighths": 5.388,
+    "C4-quad-elbow-pods": 6.233,
+    "C5-umbrella-spars": 4.401,
+    "C6-flower-gore-rotors": 3.463,
+    "C7-slow-wings-belt": 7.598,
+    "C8-rim-shroud-fan": 3.471
+   }
+  },
+  "w_walk_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.404,
+    "C2-sepfold-coax": 6.286,
+    "C3-single-rotor-vane-eighths": 5.75,
+    "C4-quad-elbow-pods": 6.065,
+    "C5-umbrella-spars": 4.394,
+    "C6-flower-gore-rotors": 3.662,
+    "C7-slow-wings-belt": 7.414,
+    "C8-rim-shroud-fan": 3.785
+   }
+  },
+  "w_hover_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.455,
+    "C2-sepfold-coax": 6.24,
+    "C3-single-rotor-vane-eighths": 5.841,
+    "C4-quad-elbow-pods": 6.175,
+    "C5-umbrella-spars": 4.277,
+    "C6-flower-gore-rotors": 3.736,
+    "C7-slow-wings-belt": 7.383,
+    "C8-rim-shroud-fan": 3.807
+   }
+  },
+  "w_hover_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.592,
+    "C2-sepfold-coax": 6.148,
+    "C3-single-rotor-vane-eighths": 5.338,
+    "C4-quad-elbow-pods": 6.117,
+    "C5-umbrella-spars": 4.507,
+    "C6-flower-gore-rotors": 3.414,
+    "C7-slow-wings-belt": 7.609,
+    "C8-rim-shroud-fan": 3.479
+   }
+  },
+  "w_ctrl_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.523,
+    "C2-sepfold-coax": 6.125,
+    "C3-single-rotor-vane-eighths": 5.719,
+    "C4-quad-elbow-pods": 6.025,
+    "C5-umbrella-spars": 4.287,
+    "C6-flower-gore-rotors": 3.627,
+    "C7-slow-wings-belt": 7.424,
+    "C8-rim-shroud-fan": 3.714
+   }
+  },
+  "w_ctrl_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.529,
+    "C2-sepfold-coax": 6.254,
+    "C3-single-rotor-vane-eighths": 5.448,
+    "C4-quad-elbow-pods": 6.256,
+    "C5-umbrella-spars": 4.499,
+    "C6-flower-gore-rotors": 3.513,
+    "C7-slow-wings-belt": 7.572,
+    "C8-rim-shroud-fan": 3.564
+   }
+  },
+  "w_roll_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.357,
+    "C2-sepfold-coax": 6.215,
+    "C3-single-rotor-vane-eighths": 5.538,
+    "C4-quad-elbow-pods": 6.13,
+    "C5-umbrella-spars": 4.308,
+    "C6-flower-gore-rotors": 3.423,
+    "C7-slow-wings-belt": 7.591,
+    "C8-rim-shroud-fan": 3.501
+   }
+  },
+  "w_roll_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.682,
+    "C2-sepfold-coax": 6.171,
+    "C3-single-rotor-vane-eighths": 5.615,
+    "C4-quad-elbow-pods": 6.159,
+    "C5-umbrella-spars": 4.479,
+    "C6-flower-gore-rotors": 3.701,
+    "C7-slow-wings-belt": 7.418,
+    "C8-rim-shroud-fan": 3.76
+   }
+  },
+  "w_hinge_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.605,
+    "C2-sepfold-coax": 6.158,
+    "C3-single-rotor-vane-eighths": 5.466,
+    "C4-quad-elbow-pods": 6.127,
+    "C5-umbrella-spars": 4.533,
+    "C6-flower-gore-rotors": 3.52,
+    "C7-slow-wings-belt": 7.424,
+    "C8-rim-shroud-fan": 3.699
+   }
+  },
+  "w_hinge_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.453,
+    "C2-sepfold-coax": 6.224,
+    "C3-single-rotor-vane-eighths": 5.684,
+    "C4-quad-elbow-pods": 6.162,
+    "C5-umbrella-spars": 4.269,
+    "C6-flower-gore-rotors": 3.613,
+    "C7-slow-wings-belt": 7.574,
+    "C8-rim-shroud-fan": 3.577
+   }
+  },
+  "w_risk_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.54,
+    "C2-sepfold-coax": 6.163,
+    "C3-single-rotor-vane-eighths": 5.492,
+    "C4-quad-elbow-pods": 6.118,
+    "C5-umbrella-spars": 4.503,
+    "C6-flower-gore-rotors": 3.7,
+    "C7-slow-wings-belt": 7.53,
+    "C8-rim-shroud-fan": 3.621
+   }
+  },
+  "w_risk_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.514,
+    "C2-sepfold-coax": 6.219,
+    "C3-single-rotor-vane-eighths": 5.658,
+    "C4-quad-elbow-pods": 6.17,
+    "C5-umbrella-spars": 4.3,
+    "C6-flower-gore-rotors": 3.445,
+    "C7-slow-wings-belt": 7.475,
+    "C8-rim-shroud-fan": 3.65
+   }
+  },
+  "w_mass_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.519,
+    "C2-sepfold-coax": 6.316,
+    "C3-single-rotor-vane-eighths": 5.577,
+    "C4-quad-elbow-pods": 6.213,
+    "C5-umbrella-spars": 4.483,
+    "C6-flower-gore-rotors": 3.611,
+    "C7-slow-wings-belt": 7.449,
+    "C8-rim-shroud-fan": 3.684
+   }
+  },
+  "w_mass_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C4-quad-elbow-pods",
+    "C2-sepfold-coax"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.533,
+    "C2-sepfold-coax": 6.075,
+    "C3-single-rotor-vane-eighths": 5.58,
+    "C4-quad-elbow-pods": 6.081,
+    "C5-umbrella-spars": 4.316,
+    "C6-flower-gore-rotors": 3.526,
+    "C7-slow-wings-belt": 7.55,
+    "C8-rim-shroud-fan": 3.59
+   }
+  },
+  "w_build_x0.7": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.55,
+    "C2-sepfold-coax": 6.229,
+    "C3-single-rotor-vane-eighths": 5.603,
+    "C4-quad-elbow-pods": 6.14,
+    "C5-umbrella-spars": 4.382,
+    "C6-flower-gore-rotors": 3.461,
+    "C7-slow-wings-belt": 7.611,
+    "C8-rim-shroud-fan": 3.589
+   }
+  },
+  "w_build_x1.3": {
+   "rank": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods",
+    "C3-single-rotor-vane-eighths",
+    "C5-umbrella-spars",
+    "C8-rim-shroud-fan",
+    "C6-flower-gore-rotors",
+    "C1-current"
+   ],
+   "top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "gated_top3": [
+    "C7-slow-wings-belt",
+    "C2-sepfold-coax",
+    "C4-quad-elbow-pods"
+   ],
+   "blocked": [
+    "C3-single-rotor-vane-eighths",
+    "C6-flower-gore-rotors",
+    "C8-rim-shroud-fan"
+   ],
+   "totals": {
+    "C1-current": 2.504,
+    "C2-sepfold-coax": 6.157,
+    "C3-single-rotor-vane-eighths": 5.554,
+    "C4-quad-elbow-pods": 6.15,
+    "C5-umbrella-spars": 4.411,
+    "C6-flower-gore-rotors": 3.669,
+    "C7-slow-wings-belt": 7.397,
+    "C8-rim-shroud-fan": 3.681
+   }
+  }
+ },
+ "top3_changes": {
+  "FM_x0.7": [
+   "C7-slow-wings-belt",
+   "C3-single-rotor-vane-eighths",
+   "C4-quad-elbow-pods"
+  ],
+  "FM_x1.3": [
+   "C7-slow-wings-belt",
+   "C3-single-rotor-vane-eighths",
+   "C2-sepfold-coax"
+  ],
+  "added_mass_x0.7": [
+   "C7-slow-wings-belt",
+   "C3-single-rotor-vane-eighths",
+   "C4-quad-elbow-pods"
+  ],
+  "FM_upside_0.60_all": [
+   "C7-slow-wings-belt",
+   "C3-single-rotor-vane-eighths",
+   "C2-sepfold-coax"
+  ],
+  "all_adverse(FM0.7,mass1.3,servo0.7)": [
+   "C7-slow-wings-belt",
+   "C3-single-rotor-vane-eighths",
+   "C2-sepfold-coax"
+  ],
+  "all_favourable(FM1.3,mass0.7,servo1.3)": [
+   "C3-single-rotor-vane-eighths",
+   "C7-slow-wings-belt",
+   "C4-quad-elbow-pods"
+  ]
+ },
+ "gated_top3_changes": {
+  "FM_x0.7": [
+   "C7-slow-wings-belt",
+   "C4-quad-elbow-pods",
+   "C5-umbrella-spars"
+  ],
+  "all_adverse(FM0.7,mass1.3,servo0.7)": [
+   "C7-slow-wings-belt",
+   "C5-umbrella-spars"
+  ]
+ },
+ "monte_carlo": {
+  "C1-current": {
+   "top3_freq": 0.0,
+   "top1_freq": 0.0,
+   "mean_rank": 7.9955
+  },
+  "C2-sepfold-coax": {
+   "top3_freq": 0.656,
+   "top1_freq": 0.0,
+   "mean_rank": 3.1685
+  },
+  "C3-single-rotor-vane-eighths": {
+   "top3_freq": 0.564,
+   "top1_freq": 0.0695,
+   "mean_rank": 2.9415
+  },
+  "C4-quad-elbow-pods": {
+   "top3_freq": 0.78,
+   "top1_freq": 0.0,
+   "mean_rank": 2.8215
+  },
+  "C5-umbrella-spars": {
+   "top3_freq": 0.0,
+   "top1_freq": 0.0,
+   "mean_rank": 5.2375
+  },
+  "C6-flower-gore-rotors": {
+   "top3_freq": 0.0,
+   "top1_freq": 0.0,
+   "mean_rank": 6.7705
+  },
+  "C7-slow-wings-belt": {
+   "top3_freq": 1.0,
+   "top1_freq": 0.9305,
+   "mean_rank": 1.0695
+  },
+  "C8-rim-shroud-fan": {
+   "top3_freq": 0.0,
+   "top1_freq": 0.0,
+   "mean_rank": 5.9955
+  }
+ },
+ "extra": {
+  "C1-current": {
+   "hover_other": {
+    "FM0.45": 2.0216247033912924,
+    "FM0.60": 2.6804472203086327,
+    "k1.12_at_central": 2.304881084187462
+   },
+   "hover_at_stated_FM_min": 2.0216247033912924,
+   "M_stated": 6.1,
+   "M_norm": 6.1,
+   "fm_central": 0.45,
+   "fm_stated": 0.45,
+   "peel": false,
+   "name": "Arms-as-legs-and-blades (non-peel baseline)"
+  },
+  "C2-sepfold-coax": {
+   "hover_other": {
+    "FM0.45": 2.334069028210219,
+    "FM0.60": 3.0920446883334005,
+    "k1.12_at_central": 2.948422184585306
+   },
+   "hover_at_stated_FM_min": 3.342537803845951,
+   "M_stated": 6.29,
+   "M_norm": 6.29,
+   "fm_central": 0.5,
+   "fm_stated": 0.65,
+   "peel": true,
+   "name": "Dome blade-garage coax, legs-only eighths"
+  },
+  "C3-single-rotor-vane-eighths": {
+   "hover_other": {
+    "FM0.45": 3.9605516314035056,
+    "FM0.60": 5.22327151816981
+   },
+   "hover_at_stated_FM_min": 5.22327151816981,
+   "M_stated": 5.32,
+   "M_norm": 5.586,
+   "fm_central": 0.5,
+   "fm_stated": 0.6,
+   "peel": true,
+   "name": "Single rotor, eighths as swirl vanes (doubling)"
+  },
+  "C4-quad-elbow-pods": {
+   "hover_other": {
+    "FM0.45": 2.482586449604643,
+    "FM0.60": 3.28744480523039
+   },
+   "hover_at_stated_FM_min": 3.28744480523039,
+   "M_stated": 5.779,
+   "M_norm": 5.932,
+   "fm_central": 0.5,
+   "fm_stated": 0.6,
+   "peel": true,
+   "name": "Quad pods on leg elbows, eighths hang as gear (doubling)"
+  },
+  "C5-umbrella-spars": {
+   "hover_other": {
+    "FM0.45": 2.854831231411842,
+    "FM0.60": 3.7764937190646326,
+    "k1.12_at_central": 3.950406639868023
+   },
+   "hover_at_stated_FM_min": 3.470888540234085,
+   "M_stated": 6.144,
+   "M_norm": 6.363,
+   "fm_central": 0.55,
+   "fm_stated": 0.55,
+   "peel": true,
+   "name": "Legs as rotor spars (doubling)"
+  },
+  "C6-flower-gore-rotors": {
+   "hover_other": {
+    "FM0.45": 1.7210060904411841,
+    "FM0.60": 2.283757120827046,
+    "k1.12_at_central": 2.176979675722713
+   },
+   "hover_at_stated_FM_min": 1.7210060904411841,
+   "M_stated": 5.944,
+   "M_norm": 6.2412,
+   "fm_central": 0.5,
+   "fm_stated": 0.45,
+   "peel": true,
+   "name": "Eight gores open as two coax petal rotors (full doubling)"
+  },
+  "C7-slow-wings-belt": {
+   "hover_other": {
+    "FM0.45": 4.162218713533609,
+    "FM0.60": 5.486195107097979,
+    "k1.12_at_central": 5.734957138470704
+   },
+   "hover_at_stated_FM_min": 6.352159311979739,
+   "M_stated": 5.146,
+   "M_norm": 4.9119,
+   "fm_central": 0.55,
+   "fm_stated": 0.7,
+   "peel": true,
+   "name": "Long slow coax wings, belt drive, swashplate, legs-only eighths"
+  },
+  "C8-rim-shroud-fan": {
+   "hover_other": {
+    "FM0.45": 1.7453115408889053,
+    "FM0.60": 2.3158545885728277
+   },
+   "hover_at_stated_FM_min": 2.126286268560971,
+   "M_stated": 5.96,
+   "M_norm": 6.258,
+   "fm_central": 0.5,
+   "fm_stated": 0.55,
+   "peel": true,
+   "name": "Equator band opens as shroud, rim-driven fan, legs-only eighths"
+  }
+ }
+}
