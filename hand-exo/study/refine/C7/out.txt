@@ -1,0 +1,121 @@
+==============================================================================
+C7-R HIDDEN-BLADE DOCK AND DRAW - refine calc
+==============================================================================
+
+0. KEY GEOMETRY (mm)
+  fingertip x=94 (brief); wrist crease x=-105 (guess: palm ~105-110, measure on Forest)
+  fist front x=15 (calc: MCP 90 deg puts dorsal proximal phalanx ~10 mm + 5 soft tissue ahead of MCP axis)
+  module body length 92 (Xiaomi 159 looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/; cell/board split guess), hex 19 AF shell, axis z=28 (calc)
+  PARKED  module x -88..4, bit tip x 22  -> 7 mm past fist front (check 4 limit 20) (calc)
+  EXTENDED module x 0..92, bit tip x 110 -> 16 mm past fingertip (calc)
+  rail x -95..30 (front 15 mm past fist front, rigid, <=20 OK); carriage 55 long
+  extended carriage x 0..55: rail engagement 30 mm (calc)
+  module rear when parked -88 is 17 mm distal of crease; rail end hood x -95 covers tail (check 8)
+
+1. FINGER-CABLE SLIDE (extend = straighten finger)
+  excursion = r*sum(theta): fist 66 mm, rest posture 24 mm, straight 0 (calc, r=14.0 guess)
+  needed to park: 4.0 release + 88/2 = 48 mm -> parked by sum(theta)=196 deg (fist is 270) (calc)
+  overtravel at full fist 18 mm into 0.05 N/mm cable fuse spring (+0.9 N) (guess k)
+  CF spring 0.400 lb = 1.78 N (looked up: https://www.mcmaster.com/product/1845N2/); resist: friction mu0.3 0.16 N + coiled cord 0.4 N (guess)
+  margin palm-down 3.2x; pointing straight up adds 0.54 N -> margin 1.62x (calc)
+  cable tension armed = 2 x 1.78 = 3.6 N; extension moment per joint 0.050 N*m (calc)
+  guide pressure rest (45 deg/guide): 2.7 N / 450 mm^2 = 6.1 kPa (calc) continuous while armed (<=8)
+  guide pressure fist (~95 deg/guide): 6.6 N / 450 mm^2 = 14.6 kPa (calc) transient, only while making a fist armed (<=16 kPa short-time)
+  disarmed (thumb park-lock engaged): cable slack, 0 kPa; armed only while working
+  retract speed: fast flexion ~300 mm/s cable (guess) -> carriage 600 mm/s, ~147 ms (calc)
+  extend time: CF spring 1.8 N on 55 g, s=88 -> ~89 ms free, finger-paced in practice (calc)
+
+2. MASS BUDGET (g, x centroid, zone)
+  module: Xiaomi core 36 (59 looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/ - cell 7 - tube 12 - board 4, guess) + hex shell 11.2 (calc) + buttons 1.5 + tail connector 1.5 + latch 1.0 = 51.2 g
+  cup shell PETG 1.2                                           2.5 g x=    84 [finger] (calc)
+  cup liner TPU 1.5                                            2.0 g x=    82 [finger] (calc)
+  3 TPU petals + hinge                                         2.0 g x=    84 [finger] (guess)
+  2.2 g micro servo (radial side of cup)                       2.2 g x=    74 [finger] (looked up brief: HobbyKing 2.2 g)
+  FSR pad in cup floor (Interlink 402 trimmed)                 0.4 g x=    88 [finger] (guess)
+  2 TPU cable guide bands (P1, P2)                             1.6 g x=    40 [finger] (guess)
+  Dyneema 0.5 mm cable + PTFE sleeve                           0.3 g x=    50 [finger] (guess)
+  3-cond lead to cup 100 mm                                    0.8 g x=    45 [finger] (guess 0.25 g/100 mm/cond)
+  dorsal plate PETG 2 mm 90x75 windowed 70 %                   9.0 g x=   -50 [hand] (calc)
+  4 EVA pads 25x35x3                                           1.1 g x=   -50 [hand] (calc (0.1 g/cc))
+  palm strap + side-release buckle + thumb-web TPU saddle      7.0 g x=   -45 [hand] (guess)
+  rail U-channel x-95..+30                                    11.4 g x=   -32 [hand] (calc)
+  carriage + hex socket + latch tab                            6.0 g x=    28 [hand] (guess)
+  pawl lever + steel pin 3x10 + 2:1 pulley + park lock         2.0 g x=   -20 [hand] (guess)
+  CF spring 1845N2 + drum                                      2.0 g x=   -80 [hand] (guess)
+  thumb dead-man paddle (DPDT momentary) + housing             2.0 g x=   -15 [hand] (guess)
+  rail end hood                                                1.5 g x=   -92 [hand] (guess)
+  DRIVER MODULE                                               51.2 g x=    46 [hand] (calc/guess)
+  coiled cord 6-cond 80 mm rest (stretches 400)                6.0 g x=  -100 [hand] (guess)
+  cord-end magnetic half (Adafruit 5467)                       1.5 g x=   -95 [hand] (guess mass; part looked up: https://www.digikey.com/en/products/detail/adafruit-industries-llc/5467/16637687)
+  LiPo 500 mAh 29x36x4.75 incl. PCM                           10.5 g x=  -134 [arm] (looked up: https://adafruit.com/products/1578)
+  XIAO nRF52840 21x17.5                                        3.0 g x=  -135 [arm] (guess)
+  DRV8833 carrier, channels paralleled                         1.0 g x=  -128 [arm] (looked up: https://www.pololu.com/product/2130)
+  PTC 2 A + NTC + MOSFETs + wiring                             2.0 g x=  -135 [arm] (guess)
+  wrist pod housing PETG                                      10.7 g x=  -135 [arm] (calc)
+  wrist strap velcro 25 mm                                     6.0 g x=  -135 [arm] (guess)
+  EXTENDED: m_f=11.7 g  hand=100.7  arm=33.2  m_t=145.6 g (calc)
+  EXTENDED: M_MCP=8.3 N*mm (finger only)  M_wrist=126.4 N*mm (calc)
+  PARKED: m_f=11.7 g  hand=100.7  arm=33.2  m_t=145.6 g (calc)
+  PARKED: M_MCP=8.3 N*mm (finger only)  M_wrist=77.0 N*mm (calc)
+
+3. DRIVE, MOTOR MARGIN AT 1S, LOAD PATHS
+  torque levels 0.05 / 0.20 N*m reproduce Xiaomi I/II (looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/); firmware current cut-off, calibrated vs stock tool before strip
+  cell 4.1 V: path 0.48 ohm (DRV8833 x2 parallel 0.18 guess, AWG24 cord 0.6 m, 2 pins/lead 0.1 guess, sense 0.1) -> motor 3.62 V; stall ~0.29 N*m, margin 1.47x over 0.20 (calc, stall guess)
+  cell 3.7 V: path 0.48 ohm (DRV8833 x2 parallel 0.18 guess, AWG24 cord 0.6 m, 2 pins/lead 0.1 guess, sense 0.1) -> motor 3.22 V; stall ~0.26 N*m, margin 1.31x over 0.20 (calc, stall guess)
+  cell 3.5 V: path 0.48 ohm (DRV8833 x2 parallel 0.18 guess, AWG24 cord 0.6 m, 2 pins/lead 0.1 guess, sense 0.1) -> motor 3.02 V; stall ~0.24 N*m, margin 1.22x over 0.20 (calc, stall guess)
+  low-voltage lockout 3.5 V cell (margin >= 1.2). DRV8833 2 A trip = hardware cap (Pololu: limit needs sense-resistor mod) looked up: https://www.pololu.com/product/2130
+  rpm at 0.1 N*m ~ 113 (calc, linear DC motor, stall guess); no-load 170 (looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/)
+  DRAWN (scoring mode): hex 19 AF shell held like the stock 16.4 mm Xiaomi, which is sold to be hand-held at 0.2 N*m (looked up: https://www.mi.com/global/product/xiaomi-electric-precision-screwdriver/specs/) -> T_anchor >= 0.20; friction-only grip at 8 kPa 0.14, 16 kPa 0.28 (calc/C7); hex adds form lock
+  DRAWN push 30 N: palm on tail cap, cord exits sideways 90 deg so palm never loads the connector (design)
+  DOCKED push capacity at 8 kPa: pad friction 12.4 + thumb-web saddle 3.2 = 15.6 N (calc)
+  DOCKED push capacity at 16 kPa: pad friction 24.8 + thumb-web saddle 6.4 = 31.2 N (calc)
+  DOCKED twist: plate pad couple 0.32 N*m at 8 kPa (calc/C7) > 0.05 used
+  DOCKED wobble at 15 N push: pitch 4.2 mm + yaw (10 % side load) 4.2 mm at bit, lever 160 (calc, k guess)
+  -> docked rating: 0.05 N*m, <=15 N push, +/-3-6 mm: spin screws in/out by eye, not final torque
+  DRAWN deflection 3 N side: bit 0.0038 + chuck/shell play 0.05-0.1 (guess) = ~0.1 mm (calc)
+  SEAT (design loads incl. x3): twist 0.9 N*m on hex flats r~8: 112 N, bearing 1.9 MPa (calc)
+    pull 45 N: steel spring tab 0.4x6 mm hooked in carriage window (design); magnet only 25 N (calc/C7) no longer load path
+    bend 1.2 N*m on 55 mm carriage: couple 27 N; push 90 N into steel pawl pin 3 mm in PETG: 5.0 MPa bearing (calc)
+    rail exit bending at 3 N side, lever 80 mm: 0.24 N*m over 30 mm engagement -> 8 N couple (calc)
+  HEAT 10 s stall at 1 A x 3.2 V = 32 J into ~20 g motor+gearbox (c 0.45): +3.6 K; shell 1 mm air gap + NTC 40 C lockout (calc/guess)
+
+4. ENERGY / RUNTIME (500 mAh, 80 % usable)
+  per 30 min session: screws 44.0, idle_ble 1.0, laser 2.5, servo 0.1, fsr 0.2 = 48 mAh (guess 1 A x 4 s per screw)
+  12 % of usable; ~364 screws per charge; XIAO charges ~100 mA -> ~5 h (guess)
+
+5. SAFETY CHECKS (worst single fault)
+  [PASS] 1 power dead: unclip palm buckle 1.5 + peel cup (servo back-drivable) 1 + wrist velcro 1.5 + slide off 2 = 6 s (guess) <= 10
+  [PASS] 2 wrap servo stall 0.1 kg*cm on 8 mm horn = 1.2 N / 150 mm^2 = 8 kPa <= 34 (calc)
+  [PASS] 3 2 momentary DPDT (thumb paddle, module button): NO in parallel feed DRV8833 VM, NC in series short motor (brake); no MCU in path. Brake <20 ms: bench verify
+  [PASS] 4 fist pulls cable 66 > 48 mm -> parked, tip 7 mm past fist; linear slide, no arc; works power dead
+  [PASS] 5 only cell is in wrist pod x -152..-116 (proximal of crease); PCM in pack + 2 A PTC
+  [PASS] 6 +3.6 K in 10 s stall (calc); motor never touches skin docked (10 mm gap); NTC 40 C lockout
+  [PASS] 7 laser module powered through H-bridge, which is OFF at hot plug; Class 2 1 mW Picotronic (seed, not re-verified)
+  [PASS] 8 TPU petals, servo-paced ~0.1 m/s; carriage tail runs inside rail hood, so no closing edge at wrist
+
+6. SCORES (seed rules)
+  K1 T_usable 0.2 drawn, rpm@0.1 113, defl ~0.1 -> 8.00 (docked-only would be 1)
+  K2 8/8 -> 10.00
+  K3 {'wrap': 2, 'extend': 2, 'aim': 1, 'holster': 2, 'look': 2, 'tech': 2} -> 9.17
+  K4 m_f 11.7->10.0, m_t 145.6->7.2, p 6.1 kPa armed rest->8.5, don+doff 19.5 s -3 blocked (pen pinch, write, type: pulp covered)->5.1 => 7.69
+  K5 deductions 3: harvested Xiaomi core: strip, reshell, current-vs-torque calibration; finger-cable slide: 2:1 reversing pulley, pawl release under load, travel map; servo TPU petal cup with FSR trigger (pressure and close-speed bench test); hours {'plate_rail': 10, 'slide_cable': 10, 'cup': 8, 'module_reshell': 8, 'wrist_pod': 6, 'firmware_app': 14, 'test': 10} = 66 -> 5
+  K6 swap 3.0 s, seat all pass 10, types driver/laser/tester/light 8 -> 9.00
+    $ 45.00  Xiaomi Electric Precision Screwdriver donor (looked up calc/C7 eBay range)
+    $  9.90  XIAO nRF52840 (guess)
+    $  7.95  Adafruit 1578 LiPo 500 mAh (guess price; part looked up: https://adafruit.com/products/1578)
+    $ 10.95  Pololu 2130 DRV8833 (looked up: https://www.pololu.com/product/2130)
+    $ 23.85  3x Adafruit 5467 magnetic pair (cord end + 4 module tails, 1 spare half) (looked up: https://www.digikey.com/en/products/detail/adafruit-industries-llc/5467/16637687)
+    $  6.00  coiled 6-cond cord (guess)
+    $  6.00  McMaster 1845N2 CF spring (guess price; part looked up: https://www.mcmaster.com/product/1845N2/)
+    $  4.00  2.2 g micro servo (guess)
+    $  7.00  FSR Interlink 402 (guess)
+    $ 20.00  Picotronic 1 mW Class 2 laser (guess)
+    $  4.00  tester parts (divider, probes, load R) (guess)
+    $  2.00  light module LED + resistor (guess)
+    $  5.00  2 DPDT momentary + rocker (guess)
+    $  4.00  PTC, NTC, 2 MOSFETs, wire (guess)
+    $  8.00  straps, buckle, EVA, Dyneema, PTFE, pins (guess)
+    $  4.95  filament 165 g incl 50 % waste at $0.03/g (guess)
+  K7 total $169 -> 3.50
+  WEIGHTED TOTAL C7-R = 80.6 / 100 (C7 rough: 66.0 as specified, 71.7 as fixed)
+  if K1 scored on finger-aimed docked mode only (score-stage case): K1=1 -> 65.2

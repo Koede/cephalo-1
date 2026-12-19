@@ -1,0 +1,19 @@
+thrust ball bearing F3-8M style 3.5 thick (guess: size not verified); engagement 6.0 mm: mouth x=68.5, hex rod 33.2 long (x 35.3..68.5), tube starts 26.6, motor rear 1.1, module rear x0 = -0.9
+thrust ball bearing F3-8M style 3.5 thick (guess: size not verified); engagement 8.0 mm: mouth x=68.5, hex rod 35.2 long (x 33.3..68.5), tube starts 24.6, motor rear -0.9, module rear x0 = -2.9
+PTFE thrust washer pair 1.0 thick; engagement 6.0 mm: mouth x=71.0, hex rod 33.2 long (x 37.8..71.0), tube starts 29.1, motor rear 3.6, module rear x0 = 1.6
+PTFE thrust washer pair 1.0 thick; engagement 8.0 mm: mouth x=71.0, hex rod 35.2 long (x 35.8..71.0), tube starts 27.1, motor rear 1.6, module rear x0 = -0.4
+rear limit from the hinge/plate: module rear must stay >= about 0 (plate ends x -5 and the lockout servo at x<=-6 sweep in at hyperextension)
+tip play at full extension: clearance 0.04 mm over 6.0 mm engagement = 6.7 mrad x 43.7 mm overhang = 0.29 mm (calc)
+coupler D flat [1.1 A]: chord 2.24 mm, force 140 N, bearing on the flat 7.8 MPa (retaining-compound + brass 360 yield ~120 MPa: guess), shaft shear 30 MPa
+coupler D flat [stall]: chord 2.24 mm, force 210 N, bearing on the flat 11.7 MPa (retaining-compound + brass 360 yield ~120 MPa: guess), shaft shear 44 MPa
+hex tube Bredt shear [1.1 A]: 13 MPa (brass tube, 100 MPa allowable guess)
+hex tube Bredt shear [stall]: 19 MPa (brass tube, 100 MPa allowable guess)
+hex flat bearing [1.1 A] 6.0 mm engaged: 1.9 MPa
+hex flat bearing [stall] 6.0 mm engaged: 2.8 MPa
+
+thrust path (push, rearward on the bit): bit -> holder -> shaft washer -> thrust bearing -> housing washer -> collar ledge -> collar -> peg D3 -> shuttle S -> pawl tooth -> splint -> cup -> fingertip
+The hex rod can never reach the coupler: S rear stop leaves a clearance of 0.7 mm between rod rear end and coupler sleeve end at the stowed stop (calc, 0.7 mm gap in the budget above); the motor bushing sees 0 N axial.
+ 30 N: PTFE washer pressure 0.74 MPa, v 0.064 m/s, pv 0.047 MPa*m/s (unfilled PTFE ~0.04 limit: guess), drag torque 0.0087 N*m = 6% of T_run
+      ball thrust bearing drag (mu_eff 0.003 guess) 0.26 N*mm; static load rating of a 3x8x3.5 thrust bearing not verified (guess >= 1000 N class) vs 30.0 N
+ 90 N: PTFE washer pressure 2.21 MPa, v 0.064 m/s, pv 0.141 MPa*m/s (unfilled PTFE ~0.04 limit: guess), drag torque 0.0261 N*m = 17% of T_run
+      ball thrust bearing drag (mu_eff 0.003 guess) 0.78 N*mm; static load rating of a 3x8x3.5 thrust bearing not verified (guess >= 1000 N class) vs 90.0 N

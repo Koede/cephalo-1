@@ -1,0 +1,24 @@
+hinge force line y_h = 15.65 mm
+[run 1.1 A] T=0.157 Nm  F_hinge=10.0 N  bearing A=24.5 N  bearing B=14.4 N  pin bending=27 MPa  pin shear=2.2 MPa  (A2-70 yield 450 MPa, guess: recalled ISO 3506-1)
+[stall] T=0.235 Nm  F_hinge=15.0 N  bearing A=36.6 N  bearing B=21.6 N  pin bending=40 MPa  pin shear=3.3 MPa  (A2-70 yield 450 MPa, guess: recalled ISO 3506-1)
+--- pad check, first CAD lever 13.7 mm, near row y -8..13, 2 x 36 mm
+first CAD: F_h=11.46 N  near row 13.86 N over 1512 mm2 = 9.17 kPa  far row +2.40 N (tension -> palm strap)
+--- same hinge lever as the new hinge (15.65), old pads
+new hinge, old pads: F_h=10.03 N  near row 12.50 N over 1512 mm2 = 8.27 kPa  far row +2.47 N (tension -> palm strap)
+--- FIX: near row widened to y -14..15, length 40 (x -94..-54 and -45..-5), far row unchanged
+new hinge, new pads: F_h=10.03 N  near row 12.98 N over 2320 mm2 = 5.60 kPa  far row +2.95 N (tension -> palm strap)
+   margin vs project continuous limit 8 kPa (guess, no source): 1.43x
+   margin vs capillary closing 32 mmHg (looked up: bom_verified.md S28 https://mdpi.com/2313-7673/10/8/519): 0.76x
+   stall torque case: near row 19.4 N -> 8.38 kPa (burst, 16 kPa guess limit)
+   strap tension for the far row: 2.95 N at 1.1 A ; strap slots 2 x (30 x 2.5) at plate ulnar edge
+
+--- fingertip push, 30 N
+fingertip full cross-section (equator x=86.5) = 164.9 mm2
+ cap rim at x= 90.0: ideal conformal projected area  129.0 mm2 ->  232.5 kPa at 30 N,  519.3 kPa at 67 N
+ cap rim at x= 88.0: ideal conformal projected area  158.3 mm2 ->  189.5 kPa at 30 N,  423.2 kPa at 67 N
+ cap rim at x= 86.5: ideal conformal projected area  164.9 mm2 ->  181.9 kPa at 30 N,  406.2 kPa at 67 N
+ first CAD: measured unloaded patch 148 mm2 -> 203 kPa (rim at x=90, 0.3 mm off the skin)
+ sleeve: perimeter 45.6 mm x 10 mm = 456 mm2, normal 3.65 N, friction share at mu 0.5 = 1.82 N
+ cap 165 mm2 + sleeve: 28.18 N / 164.9 = 170.8 kPa (limit 200)  margin 1.17x ; without sleeve credit 181.9 kPa
+ peak/mean factor for a real pulp (guess) 1.3 -> 222 kPa : above the 188 kPa discomfort value, so the spec also caps the push at 25 N
+ push that gives 150 kPa on the cap: 24.7 N ; 120 kPa: 19.8 N (the 250 mm2 'contoured' value in refine/C2.md cannot be reached: the fingertip section is 165 mm2)

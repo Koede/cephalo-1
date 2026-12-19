@@ -1,0 +1,12 @@
+servo stall torque 0.0093 N*m (0.93 N at a 10 mm arm); supply 3.7 V
+petal 14x1.8x10 TPU: k_p 0.53 N/mm (E 26 MPa, G); tissue 0.70 N/mm (C); series 0.30 N/mm
+target 1.0 N: open gap 1.5 + petal flex 1.9 = pin stroke 3.4 mm; tissue compresses 1.4 mm
+crank: servo shaft y 17.7 z -8.0, horn r 8, rod 7; horn -12.2 deg (open) -> 12.2 deg (closed): sweep 24.4 deg
+servo stall at the closed end: rod lever 7.8 mm -> rod force 0.96 N, y component 0.96 N, pad force 1.15 N (eta 0.8 guess; arm ratio 6/5)
+commanded for 1.0 N; width +-0.3 mm, horn +-2 deg, k +-15%: mean 0.97 p5 0.70 p95 1.15 N; inside 0.8..1.6 N: 85 %
+finger 1.0 mm wider than set (swelling, G): force 1.15 N, capped by the servo at 1.15 N
+back-drive: petal return force 1.00 N on lever 7.8 mm = 0.0078 N*m vs servo gear friction (unknown; if 20 % of stall = 0.0019 N*m): bench-test
+pad pressure at 1.0 N on 140 mm2: 7.1 kPa (8 kPa project limit has no source; capillary 4.3 kPa, G)
+hand pull-out, power dead, petal closed: 1.0 N x skin friction 0.4 x 2 faces = 0.8 N (G friction)
+hand pull-out, power dead, petal closed: 1.0 N x skin friction 0.8 x 2 faces = 1.6 N (G friction)
+FSR 400: active 5.08 mm, 0.2 N actuation, to 20 N family range (L, Interlink FSR 400 series via search summary); 10 k to 3.3 V divider; trigger at 3 N pad force

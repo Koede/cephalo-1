@@ -1,0 +1,25 @@
+allowable (ultimate, worst sheet): in-layer 31.9 MPa, across layers 13.4 MPa; target SF >= 3 at working load, >= 2 at overload (guess criteria)
+
+1. cup end wall (plate, normal along x). Tension on the rear face acts along y and z; z is across layers if the splint is printed with z up.
+   t=3.0: F=  30 N  sigma= 2.27 MPa   SF across layers  5.9  in layer  14.1
+   t=3.0: F=  90 N  sigma= 6.81 MPa   SF across layers  2.0  in layer   4.7
+   t=4.0: F=  30 N  sigma= 1.28 MPa   SF across layers 10.5  in layer  25.0
+   t=4.0: F=  90 N  sigma= 3.83 MPa   SF across layers  3.5  in layer   8.3
+
+2. pawl tooth and shuttle notch (push 30 N working, 90 N overload; tooth 2.4 high, 3.0 wide, contact on the notch rear face)
+   F=  30: PETG tooth bending   8.0 MPa -> SF  4.0 (in layer);  steel dowel D2.0 x 3.0 long: notch bearing   5.0 MPa -> SF vs XY  6.4; vs Z  2.7
+      shuttle section behind notch 26.6 mm2: tension  1.1 MPa -> SF 28.3
+      shear-out of the notch lip, 4.0 long x 3.5 wide:  2.1 MPa (shear allowable 0.6 x XY = 19)
+   F=  90: PETG tooth bending  24.0 MPa -> SF  1.3 (in layer);  steel dowel D2.0 x 3.0 long: notch bearing  15.0 MPa -> SF vs XY  2.1; vs Z  0.9
+      shuttle section behind notch 26.6 mm2: tension  3.4 MPa -> SF  9.4
+      shear-out of the notch lip, 4.0 long x 3.5 wide:  6.4 MPa (shear allowable 0.6 x XY = 19)
+
+3. hinge boss web (y 20.6..23.0, x -24..0, z -13..18.5). Load path z, across layers if the plate is printed flat.
+   1.1 A: R_A=24.5 N web 2.4 mm: sigma=3.14 MPa  SF across layers  4.3
+   1.1 A: R_A=24.5 N web 3.6 mm: sigma=1.49 MPa  SF across layers  9.0
+   stall: R_A=36.6 N web 2.4 mm: sigma=4.69 MPa  SF across layers  2.9
+   stall: R_A=36.6 N web 3.6 mm: sigma=2.22 MPa  SF across layers  6.0
+   bearing bore for MR63ZZ: press-fit hoop stress for 0.10 mm interference on D6 (E 2000 MPa guess, thick wall): 17.0 MPa (a mean hoop value, with creep in PETG): the spec uses a SLIP bore D6.05 + retaining compound instead
+
+4. heat-set insert pull-out and the arm slider (for reference)
+   slider screw lateral force 35 N (F 10 N, screws 14 mm apart, couple makes 2.4 F and 1.4 F): M2.5 shank in a PETG slot wall 3.8 x 2.7: bearing 3.7 MPa

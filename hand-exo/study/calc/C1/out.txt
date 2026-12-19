@@ -1,0 +1,139 @@
+==============================================================================
+C1 RING DRIVER - rough calc
+==============================================================================
+
+1. MASS BUDGET (g, x of centroid mm)
+  thimble shell PETG 1.5 mm                                        3.7 g  x=   85  [finger] (calc)
+  thimble liner TPU 2 mm                                           3.0 g  x=   82  [finger] (calc)
+  spring-snap petals+music wire+trigger latch                      3.5 g  x=   85  [finger] (guess (wrap.md B ~6 g incl magnets))
+  2x N52 6x3 petal magnets                                         1.3 g  x=   88  [finger] (calc)
+  proximal ring PETG                                               3.1 g  x=   20  [finger] (calc)
+  proximal ring liner TPU                                          2.4 g  x=   20  [finger] (calc)
+  base spine/module seat + 2 steel pins + seat pogo half           4.0 g  x=   50  [finger] (guess (iface.md C 4 g))
+  thumb wing PETG                                                  1.5 g  x=   80  [finger] (guess)
+  dead-man microswitch (side of thimble)                           1.0 g  x=   80  [finger] (guess)
+  lead on finger 4x26AWG, 0-100 mm                                 1.0 g  x=   50  [finger] (guess)
+  MODULE: drive pod shell PETG                                     3.8 g  x=   52  [finger] (calc)
+  MODULE: Pololu HP 150:1 N20                                      9.5 g  x=   55  [finger] (looked up: pololu.com/product/997 (brief))
+  MODULE: H4 holder steel 7 OD x12 + magnet                        2.1 g  x=   80  [finger] (calc)
+  MODULE: H4 bit 28 mm                                             3.0 g  x=   91  [finger] (calc)
+  MODULE: TPU bit cap                                              0.5 g  x=  103  [finger] (guess)
+  MODULE: pogo half + latch                                        3.0 g  x=   50  [finger] (guess (iface.md C 3 g))
+  lead across hand, x -110..0                                      1.1 g  x=  -55  [hand] (guess)
+  wrist band electronics block (cell+PCM+fuse+XIAO+DRV8830+wiring)  25.0 g  x= -130  [arm] (guess (seed))
+  wrist band housing 70x25x12 + strap                             10.0 g  x= -130  [arm] (guess)
+  m_f (distal of MCP) = 46.4 g (calc); m_hand = 1.1 g; m_wrist/arm = 35.0 g; m_t = 82.5 g (calc)
+  M_MCP = 0.028 N*m vs ~0.9 N*m extension capacity -> 3 % (calc)
+  M_wrist (wrist crease x=-110, guess) = 0.079 N*m (calc)
+
+2. DRIVE: Pololu HP 6V 150:1 at 1S direct (scale 3.7/6, seed)
+  stall 0.145 N*m, no-load 130 rpm, stall current 0.99 A at 3.7 V (calc)
+  stall torque already at output shaft (Pololu spec) -> no extra gear efficiency applied
+  DRV8830 1 A cap: stall current 0.99 A < 1 A -> not limiting (calc)
+  T_drive = min(stall 0.145, firmware cap 0.05) = 0.050 N*m (calc)
+   T=0.00: rpm   130, I 0.08 A  
+   T=0.02: rpm   112, I 0.21 A  
+   T=0.05: rpm    85, I 0.39 A  
+   T=0.10: rpm    40, I 0.71 A  (above cap - not reachable)
+   T=0.20: rpm     0, I 1.33 A  (above cap - not reachable)(above stall)
+  torque margin: stall/cap = 2.9x; stall vs 0.2 N*m high setting = 0.72x -> high setting impossible at 1S even uncapped (calc)
+   seating spike J=6.0e-09: E=12.4 mJ, spike if stopped in 5 deg bit = 0.14 N*m -> soft-finish ramp needed (calc)
+   seating spike J=1.6e-08: E=33.1 mJ, spike if stopped in 5 deg bit = 0.38 N*m -> soft-finish ramp needed (calc)
+
+3. REACTION PATH (twist): thimble + proximal ring friction, mu 0.5 (seed)
+  p= 4 kPa: thimble r8.5 w20 0.018, prox ring r10 w20 0.025 -> total 0.043 N*m (calc)
+  p= 8 kPa: thimble r8.5 w20 0.036, prox ring r10 w20 0.050 -> total 0.087 N*m (calc)
+  p=16 kPa: thimble r8.5 w20 0.073, prox ring r10 w20 0.101 -> total 0.173 N*m (calc)
+  pressure needed for 0.05 N*m: 4.6 kPa (calc)
+  pressure needed for 0.10 N*m: 9.2 kPa (calc)
+  pressure needed for 0.20 N*m: 18.5 kPa (calc)
+  pressure needed for 0.30 N*m: 27.7 kPa (calc)
+  passive rings cannot raise pressure only during a drive, so strict T_anchor = 8 kPa value = 0.087 N*m (calc)
+  optimistic (nail-flat form fit loads bearing faces to 16 kPa in <=5 s pulses) = 0.173 N*m (calc)
+  thumb wing (y~+25): thumb force for 0.05/0.2 N*m = 2.0/8.0 N; at 16 kPa on 150 mm2 pulp only 2.4 N -> 0.060 N*m (calc; voluntary pinch is normally >>16 kPa)
+  T_usable = min(T_drive 0.050, T_anchor 0.087) = 0.050 N*m (calc)
+  if cap raised to motor stall: T_usable = min(0.145, 0.087) = 0.087 N*m at 52 rpm (calc)
+
+4. PUSH PATH: 30 N nominal into thimble end cap
+  fingertip cap pressure 30 N / 150 mm2 = 200 kPa vs 200 kPa design, 615 kPa PPT (calc)
+  stop-strength 67 N -> 447 kPa (calc) -> above 200 kPa design limit for a human peak push
+  bit at z=+12 mm: pitch moment 0.36 N*m, ring/thimble couple over 60 mm = 6.0 N
+  on ring dorsal half-pad 20x15=300 mm2 -> 20 kPa during push (calc) vs 16 kPa drive limit -> marginal FAIL
+  MCP moment from offset push 30 N x 12 mm = 0.36 N*m vs 0.9 N*m capacity (calc)
+
+5. LATERAL BIT-TIP DEFLECTION (30 N push + T_usable)
+  PETG pod as cantilever from ring (worst, thimble support ignored): 0.113 mm (calc, I_z 1746 mm4)
+  steel bit 28 mm: 0.0071 mm (calc)
+  finger axial roll 2.5-5.0 deg at 0.05 N*m (scaled from 10-20 deg @0.2, guess) x 12 mm offset = 0.52-1.05 mm (calc)
+  total lateral tip deflection 0.57-1.17 mm, mid 0.87 mm (calc)
+  with thumb wing braced: roll path bypassed by thumb -> ~0.22 mm (guess)
+
+6. ENERGY / RUNTIME (300 mAh BT2.0 30C, 8.28 g, looked up betafpv.com)
+  M3x10 PETG: 20 turns at 89 rpm = 13.4 s, 0.36 A, 1.35 mAh each x10 (calc; Tavg guess)
+  M2x6 brass insert: 12 turns at 112 rpm = 6.5 s, 0.21 A, 0.37 mAh each x10 (calc; Tavg guess)
+  laser 10x30 s x 30 mA = 2.5, tester 0.07, XIAO+BLE 5 mA x 30 min = 2.5 mAh (guess currents)
+  session total 22.2 mAh, with 80 % DoD x 80 % ageing = 35 mAh (calc) -> 8.6 sessions per charge (calc)
+  peak cell current 0.99 A (stall, single fault) = 3.3 C vs 30C rating (calc)
+  NOTE: 0.05 N*m cap likely cannot seat M3x10 into PETG (0.1-0.3 N*m guess, drive.md) -> hand finish needed
+
+7. THERMAL: motor full stall 10 s, limiter failed
+  3.7 W x 10 s = 37 J into 9.5 g motor (c~0.5 J/gK guess) -> bulk +8 K (calc); case from 30 C -> ~38 C
+  motor sits in pod (z +8..+20) above a PETG floor; no motor touches skin -> pass if floor+liner kept
+
+8. SPRING-SNAP PETAL CLOSING SPEED
+  spring avg 2.0 N over 12 mm into 1.0 g petal: v_max ~ 6.9 m/s free; snap <0.05 s -> avg 0.24 m/s (calc) >> 0.2 m/s -> FAIL check 8 unless soft edges
+  magnet hold 2x N52 6x3: 2x13.1 N to steel (looked up, seed) -> peel open by other hand, pass check 1
+
+9. MODULE SEAT: magnetic pogo + 2 x d3 steel pins + over-centre flick latch
+  twist 0.9 N*m on 2 pins 12 mm apart: 75 N per pin, bearing on 3x2.5 mm PETG = 10 MPa vs ~30 MPa bearing (guess) -> pass
+  pull 45 N: latch lip shear 2x6 mm = 3.8 MPa; over-centre link tension 6x1.5 = 5.0 MPa vs 15 MPa -> pass
+  (a plain cantilever snap hook 6x1.5x8 would see 160 MPa -> FAIL; latch must be over-centre)
+  bend 1.2 N*m over 30 mm seat = 40 N on latch -> 4.4 MPa pass; push 90 N on 14x20 face = 0.32 MPa pass (calc)
+  electrical: 4-wire lead (M_A, M_B, SW, ID/sense) -> no I2C to module; resistor ID on wire 4
+
+10. COST (USD, all guess unless noted)
+  Pololu HP 150:1 6V (#997)                     $23
+  XIAO nRF52840 Sense                           $16
+  DRV8830 breakout (Grove I2C mini motor)       $9
+  BETAFPV BT2.0 300 mAh 1S 30C, 8-pack          $20
+  1S PCM board + 3 A polyfuse                   $2
+  Adafruit 5467 magnetic 6-pin pair             $5
+  N52 6x3 magnets pack                          $8
+  d3 steel dowel pins                           $3
+  3 mm D-shaft -> H4 holder adapter             $6
+  microswitch 1-3 A (D2F class)                 $2
+  music wire / springs                          $3
+  26 AWG 4-core silicone lead + JST             $6
+  wrist strap + buckle                          $4
+  laser module 1 mW Class 2                     $20
+  tester module pogo probes + divider           $3
+  MOSFETs/brake + thermistor + passives         $3
+  filament 113 g x $0.03 = $3.4 (calc)
+  TOTAL $136 (calc from guesses)
+
+11. PART COUNT / BUILD EFFORT
+  printed parts ~17, bought line items 16 (calc count)
+  hours {'thimble_ring_fit': 8, 'petal_snap': 8, 'pod_holder': 6, 'interface': 5, 'wrist_electronics': 5, 'firmware': 10, 'print_test_iter': 8} = 50 h (guess)
+
+==============================================================================
+SCORES
+==============================================================================
+K1: T_usable 0.050 N*m -> 3.0; rpm at cap 85 (0.1 N*m not reachable; uncapped 40) -> -2; defl 0.87 mm -> -1; K1 = 0.0
+   PASS  1 off <=10 s power dead (magnet peel + slide thimble/ring + band buckle ~8 s)
+   PASS  2 wrap actuator stall (no actuator)
+   PASS  3 hardware dead-man in motor line + brake FET (design rule; DRV8830 has no EN pin)
+   PASS  4 bit 11 mm past tip < 20 mm; no swept arm
+   PASS  5 cell in wrist band proximal of crease, PCM + fuse in BOM
+   PASS  6 motor not touching skin, +8 K on 10 s stall
+   PASS  7 laser 1 mW Class 2, enable via H-bridge -> arrives off
+   FAIL  8 snap petals close >>0.2 m/s, rigid edges
+K2 = 8.75
+K3 points {'auto_wrap': 1, 'extend': 0, 'aiming': 2, 'holster': 2, 'look': 1, 'tech': 1} = 7/12 -> 5.83
+K4: m_f 46 g -> 4.5; m_t 83 g -> 9.9; p_cont 6.9 kPa (ring preload for 0.05 x1.5) -> 7.8;
+    don+doff 16 s (guess) - 4 blocked ['fist (pod splints PIP+DIP)', 'pen pinch', 'type with index', 'write with pen'] -> 4.8; K4 = 6.76
+K5 deductions: ['bench: spring-snap trigger latch reliability/pinch', 'bench: finger roll/anchor at 0.05 N*m + 30 N push (unmeasured)', 'bench: Adafruit 5467 pins at ~1 A (no rating found)', 'precision/lead: 3 mm D-shaft to H4 holder (machined or AliExpress >2 wk)', 'build 50 h -> 1 x 20 h over 20'] -> K5 = 5
+K6: swap 3 s (guess) -> 9.0; seat all pass -> 10; types ['driver', 'laser', 'tester', 'light'] -> 8; K6 = 9.00
+K7: $136 -> 4.58
+
+WEIGHTED TOTAL = 53.6 / 100
+  K1 0.00x22, K2 8.75x20, K3 5.83x18, K4 6.76x15, K5 5.00x12, K6 9.00x8, K7 4.58x5
