@@ -1,0 +1,192 @@
+{
+ "V": {
+  "id": "BEST",
+  "g": {
+   "R": 0.18,
+   "seg_l": 0.08,
+   "seg_w": 0.09,
+   "seg_t": 0.036,
+   "segs": 5,
+   "double_fold": true,
+   "hinge": "steel-yoke",
+   "_al": 0.42
+  },
+  "L": {
+   "k": 4,
+   "yaw": "none",
+   "act": "segment",
+   "hip": "STS3250",
+   "dist": "MG90S",
+   "rem": "ganged",
+   "stance_m": 4,
+   "beta": 0,
+   "spring": 1,
+   "alpha": 60,
+   "id": "L039",
+   "name": "4-joint segment leg, yaw none, STS3250/DS3225 motors, ganged rest, spring"
+  },
+  "S": {
+   "n_rotors": 3,
+   "pitch": 20,
+   "pm": "servo",
+   "drive": "belt3",
+   "motor": "T6007",
+   "pt": "rotor_batt",
+   "lock": "hirth",
+   "att": "move_mass",
+   "move_d": 0.03,
+   "arms_per_rotor": 2,
+   "id": "S064",
+   "name": "3x2 blades, belt3 drive, T6007, servo pitch, rotor_batt, move_mass"
+  },
+  "R": {
+   "type": "bandwheel",
+   "mp": 0.5,
+   "e": 0.5,
+   "motor": "XL430",
+   "gear_inv": 1.0,
+   "uses_battery": true,
+   "wheel_r": 0.03,
+   "frac": 1.0,
+   "id": "R001",
+   "name": "bandwheel 0.5 kg e 0.50 XL430 (battery as mass)"
+  },
+  "Wh": 100
+ },
+ "eval": {
+  "id": "BEST",
+  "n_arms": 6.0,
+  "mass": 8.194907535714286,
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "hover": 4.09872145627174,
+  "hover_p": 3.719712577304828,
+  "margin": 1.6631372858472764,
+  "rpm": 935.9343585788429,
+  "FM": 0.3726007011025448,
+  "Pshaft": 967.5466373156632,
+  "Pel": 1244.290458478493,
+  "tip_alpha": 3.937910033278992,
+  "Rb": 0.4495636257986204,
+  "Fc": 1103.1722545581472,
+  "auth": 0.21021428571428574,
+  "cost": 1782.0,
+  "n_motors": 39.0,
+  "arm_mass": 0.5476624,
+  "roll_ok": true,
+  "cav": 4.711819304916839,
+  "t_cd0": 0.105,
+  "arm_len": 0.4
+ },
+ "leg": {
+  "ok": true,
+  "a": 0.08,
+  "b": 0.08,
+  "x": 0.058508296129533635,
+  "alpha": 43.0,
+  "drop": 0.13417532825853648,
+  "Th": 2.143233742397023,
+  "Tk": 0.10745136288000001,
+  "marg_h": 1.1431324318643312,
+  "marg_d": 1.0237189836563196,
+  "stab": 79.99947600099425,
+  "stroke": 153.38220078943823,
+  "lift": 105.81311228123477,
+  "speed": 8.527905441507071,
+  "dof": 4.0
+ },
+ "roll": {
+  "added_mass": 0.04,
+  "added_cost": 10.0,
+  "extra_motors": 0.0,
+  "slope": 9.30602222245629,
+  "speed": 1.5,
+  "note": "band wheel, needs mast horizontal",
+  "needs_tip": true,
+  "steer": false
+ },
+ "stow_roots_deg": [
+  [
+   -70,
+   3,
+   0
+  ],
+  [
+   -40,
+   3,
+   1
+  ],
+  [
+   -15,
+   3,
+   2
+  ]
+ ],
+ "indep": [
+  [
+   0.45,
+   936,
+   355,
+   3.62,
+   890,
+   337,
+   3.0
+  ],
+  [
+   0.526,
+   737,
+   313,
+   4.05,
+   707,
+   313,
+   3.55
+  ],
+  [
+   0.562,
+   670,
+   299,
+   4.27,
+   644,
+   305,
+   3.82
+  ]
+ ],
+ "stress": {
+  "mass+15%": {
+   "ok": true,
+   "hover": 3.340388478369836,
+   "margin": 1.4466830503449488,
+   "Fc": 1268.2300444664656,
+   "mass": 9.421038197321428,
+   "fails": []
+  },
+  "drag+30%": {
+   "ok": true,
+   "hover": 3.725106968727667,
+   "margin": 1.4788202465058904,
+   "Fc": 1108.8084148531382,
+   "mass": 8.194907535714286,
+   "fails": []
+  },
+  "battery-20%": {
+   "ok": true,
+   "hover": 3.278977165017392,
+   "margin": 1.6631372858472764,
+   "Fc": 1103.1722545581472,
+   "mass": 8.194907535714286,
+   "fails": []
+  },
+  "all three": {
+   "ok": false,
+   "hover": 2.427707668291043,
+   "margin": 1.2863545320836909,
+   "Fc": 1274.7094929768884,
+   "mass": 9.421038197321428,
+   "fails": [
+    "G1 hover power 482 W per motor over 80% of continuous 600 W"
+   ]
+  }
+ },
+ "stow_check": "v3 buried-layer azimuth check passed"
+}

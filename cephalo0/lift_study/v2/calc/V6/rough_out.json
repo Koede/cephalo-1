@@ -1,0 +1,157 @@
+{
+ "M": 5.758751946,
+ "arm_g": 369.18798649999997,
+ "seg_g": [
+  114.81553,
+  43.957485500000004,
+  43.957485500000004,
+  21.957485499999997
+ ],
+ "root_g": 144.5,
+ "shell_g": 607.0,
+ "hover_min": 1.9144091271267745,
+ "hover_ann": 1.7016089191072372,
+ "Pbus": 1880.4757817901918,
+ "Pbus_ann": 2115.6447639500907,
+ "FM": 0.4,
+ "tc": 0.2671148686593753,
+ "A_full": 0.3303762670912485,
+ "A_ann": 0.2596904323854782,
+ "Q": {
+  "A": 2.9709400934820556,
+  "B": 3.166750817114858
+ },
+ "QR": {
+  "A": 0.8252611370783487,
+  "B": 0.8796530047541272
+ },
+ "rpm": {
+  "A": 2452.355897652665,
+  "B": 2300.718585260011
+ },
+ "R_tip": {
+  "A": 0.3163525491562421,
+  "B": 0.33203181864639014
+ },
+ "sens": {
+  "lean shell (-0.27 kg: cam servo inside 60 g, index replaces repo park pins)": [
+   2.05,
+   0.838
+  ],
+  "thin segments 16.1 mm to fit STS3032 (t/c)": [
+   0.275,
+   0.4,
+   1.91
+  ],
+  "M +0.3 kg": [
+   1.78,
+   0.925
+  ],
+  "no rotor hold power": 1.93
+ },
+ "stow_margin_mm": {
+  "A": 69,
+  "B": 38
+ },
+ "margin_mm": 31.0,
+ "margin65_mm": 26.0,
+ "tip_deg": 9.70665240933971,
+ "fmax_N": 32.8272207213673,
+ "hip_joint": 3.0741855388414345,
+ "hip_servo": 1.5370927694207173,
+ "knee": 1.236203333639131,
+ "ratios": {
+  "hip": 0.9405013885910978,
+  "knee": 0.7563960842172941
+ },
+ "hip3_servo": 1.322614708571315,
+ "speed_mm_s": 106.95215042963933,
+ "turn_deg_s": 33.78378378378378,
+ "auth": 0.25898400000000005,
+ "hold_deg": 3.5330214670038367,
+ "bom": 2278.63,
+ "bom_lo": 2078.63,
+ "act": 24,
+ "n_parts": 194,
+ "g_out": 1723.4268852600728,
+ "root_pull": 3059.219199868757,
+ "k1_pull": 1799.5563369097872,
+ "pins": [
+  {
+   "name": "root pin d5, 2 lugs x 10 mm, flanged bushes OD 8",
+   "F": 3059.219199868757,
+   "tau": 77.9023772257193,
+   "sb_pin": 30.59219199868757,
+   "sb_bush": 19.12011999917973
+  },
+  {
+   "name": "knee pin d4, 2 lugs x 8 mm, MR63-class bearings OD 6 / bushes",
+   "F": 1799.5563369097872,
+   "tau": 71.6020715978842,
+   "sb_pin": 28.118067764215425,
+   "sb_bush": 18.74537850947695
+  }
+ ],
+ "lug_max": 19.12011999917973,
+ "lock_cap": 149.76,
+ "index_tooth_SF": 1.9030120481927708,
+ "land": {
+  "hip": 7.304501165813115,
+  "knee": 5.874628305715186
+ },
+ "c5_rows": [
+  {
+   "joint": "hip pitch (exit hinge)",
+   "motor": "STS3250 via printed 2:1, in the shell",
+   "design_x_stall": 0.31,
+   "note": "flight: arm-root wedge key + boss stop, servo 0",
+   "envelope": "in the shell, room OK [guessed]"
+  },
+  {
+   "joint": "knee K1",
+   "motor": "STS3250 1:1 in seg 1",
+   "design_x_stall": 0.25,
+   "note": "flight: free coning 0.5 deg, lift 0.81 N m balanced by CF [calc]; else needs a stop",
+   "envelope": "thick 24.72+4 = 28.7 vs 30.0 OK; length 45.22 vs 60 OK; shaft axis 35.0+8 vs width OK"
+  },
+  {
+   "joint": "K2",
+   "motor": "STS3032 in seg 2",
+   "design_x_stall": 0.11,
+   "note": "stance on back stop 0; stow curl 0.047 N m; flight coning 0.6 deg, lift 0.39 N m = 0.9 x stall if held straight",
+   "envelope": "thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK; shaft axis 28.5+8 vs width OK"
+  },
+  {
+   "joint": "K3",
+   "motor": "STS3032 in seg 3",
+   "design_x_stall": 0.01,
+   "note": "stance at the contact pin 0; toe curl small; flight coning 0.7 deg",
+   "envelope": "thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK; shaft axis 28.5+8 vs width OK"
+  }
+ ],
+ "coning": {
+  "A": {
+   "K1": 0.46287852625582854,
+   "K2": 0.5534453869288589,
+   "K3": 0.7139952995088543
+  },
+  "B": {
+   "K1": 0.4875470055732362,
+   "K2": 0.5821563323855978,
+   "K3": 0.7500360994966044
+  }
+ },
+ "step": 0.5256634994351825,
+ "slope": 1.1783987104344726,
+ "scores": {
+  "C1": 2.0720456356338723,
+  "C2": 5.447851191752438,
+  "C3": 2.312357142857143,
+  "C4": 7,
+  "C5": 7,
+  "C6": 8,
+  "C7": 10,
+  "C8": 6.178398710434473
+ },
+ "weighted": 5.666860650165545
+}

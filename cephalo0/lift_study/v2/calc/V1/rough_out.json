@@ -1,0 +1,332 @@
+{
+ "mass": {
+  "arms_kg": 1.408,
+  "M_method_kg": 5.083,
+  "M_repo_kg": 5.3,
+  "M_body3_kg": 5.416,
+  "M_used_kg": 5.3
+ },
+ "C1": {
+  "T_N": 52.0,
+  "A_full_m2": 0.3801,
+  "A_annulus_m2": 0.3094,
+  "tc_bbox": [
+   0.215,
+   0.279
+  ],
+  "tc_eff": [
+   0.147,
+   0.211
+  ],
+  "FM": 0.45,
+  "P_shaft_W": 1117,
+  "bus_W": 1391,
+  "hold_W": 15.4,
+  "hover_min_full": 2.59,
+  "bus_W_annulus": 1536,
+  "hover_min_annulus": 2.34,
+  "rotors": {
+   "A": {
+    "rpm": 1744,
+    "Q_Nm": 3.06,
+    "ratio": 0.85,
+    "rpm_repo": 1744,
+    "ratio_repo": 0.76
+   },
+   "B": {
+    "rpm": 2023,
+    "Q_Nm": 2.64,
+    "ratio": 0.73,
+    "rpm_repo": 2045,
+    "ratio_repo": 0.76
+   }
+  },
+  "repo_line": "2.7-3.1 min, 2.74 N m = 76 % [repo]; 1.5-1.7 min with the vendor RO80 constants [repo review F03]",
+  "sensitivity_min": {
+   "M 5.083 kg": 2.75,
+   "M 5.300 kg": 2.59,
+   "M 5.416 kg": 2.51,
+   "FM 0.40 (bbox t/c)": 2.31
+  },
+  "score": 5.44
+ },
+ "C6": {
+  "root_pull_N": {
+   "A": {
+    "F_method_N": 1420,
+    "F_repo_rpm_N": 1420
+   },
+   "B": {
+    "F_method_N": 1603,
+    "F_repo_rpm_N": 1639
+   }
+  },
+  "pin_sim_scaled_N": {
+   "A_j2": 1509,
+   "B_j1": 1488
+  },
+  "B_body_hinge_bolt_N": "931 hover, 1369 at 2060 rpm; B body-hinge pin 4833 N if the B crank stays enabled [repo rev6 R2.5]",
+  "pin_tau_MPa": 65,
+  "pin_tau_allow_MPa": 360.0,
+  "lug_bearing_MPa": 17.1,
+  "insert_on_PETG_MPa": 26.3,
+  "park_SF_walk": 10.4,
+  "park_SF_land": 1.73,
+  "fuse": "none",
+  "crank_landing_Nm_4ft_2ft": [
+   2.23,
+   4.46
+  ],
+  "crank_landing_x_stall": [
+   0.45,
+   0.91
+  ],
+  "rpm_parts": "slip ring A 250-800 rated vs 1744; slip ring B vs 2045; RO80 bell 5040 no-load OK; rotor bearings L10 OK [repo body3]",
+  "score": 6
+ },
+ "C2": {
+  "dof": "1 effective DOF per leg (crank-swung exit/body hinge); knuckles cord-curled by one winch, no lateral DOF, no hip yaw [repo]",
+  "F_foot_N": 26.0,
+  "hip_joint_Nm": 3.54,
+  "crank_on_toggle_Nm": 0.37,
+  "crank_off_toggle_Nm": 3.28,
+  "ratio_on_toggle": 0.23,
+  "ratio_step": 2.01,
+  "ratio_standup_peak": 2.22,
+  "margin_mm": -1.5,
+  "margin_with_slide_mm": 0.26,
+  "speed_mm_s": 0,
+  "gait": "none: stands, cannot step [repo]",
+  "pts": {
+   "margin": 0,
+   "torque": 0.0,
+   "dof": 0
+  },
+  "score": 0.0
+ },
+ "C3": {
+  "authority_Nm": 0.129,
+  "authority_corrected_Nm": 0.119,
+  "authority_body3_Nm": 0.21,
+  "hold_angle_deg": 1.77,
+  "launch_cup": true,
+  "P1_printed_Nm": [
+   0.54,
+   0.81
+  ],
+  "P1_bushed_Nm": [
+   0.04,
+   0.19
+  ],
+  "collective": false,
+  "yaw": "differential rpm 0.13 N m per 1 %",
+  "score": 1.16,
+  "score_body3_slide": 1.87
+ },
+ "C5": {
+  "joints": [
+   [
+    "exit/body hinge (swing)",
+    "STS3250 via crank-rocker, in the shell",
+    "stand-up peak 3.62-3.82 N m = 0.74-0.78 stall; step off toggle 3.28 N m = 0.67 stall; B crank in prop mode 2.3 N m = 0.47 stall [repo]"
+   ],
+   [
+    "knuckles A j3-j6, B j1-j4",
+    "coupled: one STS3215 winch + cord per arm",
+    "stance load into flexion stops; winch 32-33 N of 294 N = 0.11 [repo]"
+   ],
+   [
+    "tail knuckles A j7-j9, B j5-j6",
+    "passive torsion spring 0.5 N m/rad",
+    "0.105 N m spring vs 0.12 N m foot load (margin 0.015) [repo legs-up]"
+   ],
+   [
+    "arm lock bolt",
+    "SCS0009",
+    "not a joint"
+   ]
+  ],
+  "g_outer_motor": {
+   "A": 425,
+   "B": 584
+  },
+  "envelope": "no motor in a segment (all in shell pockets); an STS3215 (24.7 mm + 4 mm walls) would not fit the 12-17 mm section",
+  "driven_dof_per_arm": 1,
+  "motors_per_arm": 3,
+  "joints_per_arm": {
+   "A": 8,
+   "B": 7
+  },
+  "arm_mass_g": {
+   "A": 355.8,
+   "B": 348.2
+  },
+  "g_per_motor": 118.6,
+  "score": 5
+ },
+ "C4": {
+  "bom": [
+   {
+    "item": "CubeMars RO80 KV105 Hall outrunner (rotor motor)",
+    "qty": 2,
+    "usd": 115.0,
+    "tag": "[search] store.cubemars.com/products/ro80 104.90 (sold out); ca.robotshop.com 164-191; ozrobotics 114.90; page not opened"
+   },
+   {
+    "item": "rotor ESC / FOC board (repo custom design2 board, custom firmware)",
+    "qty": 2,
+    "usd": 60.0,
+    "tag": "[guessed] PCB + assembly; NOT a shelf ESC"
+   },
+   {
+    "item": "rotor board (buck, MCU, servo bus, lock driver)",
+    "qty": 2,
+    "usd": 25.0,
+    "tag": "[guessed] custom PCB"
+   },
+   {
+    "item": "Feetech STS3250 12 V 50 kg.cm (swing crank)",
+    "qty": 4,
+    "usd": 74.0,
+    "tag": "[search] openelab.com/products/feetech-sts3250-c002-servo-12v 73.99; page not opened"
+   },
+   {
+    "item": "Feetech STS3215 (cord winch x4, steering x2)",
+    "qty": 6,
+    "usd": 22.0,
+    "tag": "[search] Seeed C047 USD 22 [repo v2 arm_form_sweep tag]"
+   },
+   {
+    "item": "Feetech SCS0009 (arm lock x4, park pins x3)",
+    "qty": 7,
+    "usd": 9.0,
+    "tag": "[search] Seeed USD 9 [repo v2 arm_form_sweep tag]"
+   },
+   {
+    "item": "brush slip ring per rotor, 8 rings 2 A (repo: drum + brush carrier, no part number)",
+    "qty": 2,
+    "usd": 50.0,
+    "tag": "[guessed]; shelf capsules 12 wire 2 A are 20-28 USD at 250-300 rpm [search adafruit.com/products/1196, sparkfun ROB-13065]"
+   },
+   {
+    "item": "8S LiPo pack (60 Wh usable class)",
+    "qty": 1,
+    "usd": 75.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "BMS board",
+    "qty": 1,
+    "usd": 20.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "rotor bearings, thin section, 2 per rotor",
+    "qty": 4,
+    "usd": 10.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "AS5047P-class encoder board + magnet",
+    "qty": 2,
+    "usd": 15.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "flight controller + IMU + radio/compute + eye camera",
+    "qty": 1,
+    "usd": 90.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "hinge pins \u00d83/\u00d84, brass bushes, E-clips (about 60 joints' worth)",
+    "qty": 1,
+    "usd": 35.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "ball plungers (detents) + Belleville DIN 2093 discs",
+    "qty": 1,
+    "usd": 35.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "17-4PH \u00d85 bolts, \u00d86 park pins, steel inserts",
+    "qty": 1,
+    "usd": 20.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "Al doublers 2.3 mm, steel coupler plates 5x3 + bronze inserts, alu spools, crank links (custom cut)",
+    "qty": 1,
+    "usd": 40.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "UD CFRP strap stock 6x3, UHMWPE cord",
+    "qty": 1,
+    "usd": 20.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "wire, connectors, screws, heat-set inserts",
+    "qty": 1,
+    "usd": 40.0,
+    "tag": "[guessed]"
+   },
+   {
+    "item": "PETG/PA-CF filament about 1.5 kg",
+    "qty": 1,
+    "usd": 45.0,
+    "tag": "[guessed]"
+   }
+  ],
+  "bom_usd": 1481,
+  "non_shelf": [
+   "custom ESC/rotor PCBs with own FOC firmware (closed loop not robust) [repo review]",
+   "custom-cut metal: Al doublers, steel coupler plates with bronze inserts, alu spools [repo rev6/body3]",
+   "home-made drum/brush slip ring for 1744-2045 rpm, no part number; a rated ring is industrial >150 USD [repo body3, review F04]"
+  ],
+  "tight_fit": [
+   "ball-mode radius margin 0.13 mm and ESC box 0.05 mm margin, below FDM tolerance [repo rev6 S1, review F19]"
+  ],
+  "oversize": [
+   "shell_cap 255x269 mm",
+   "shell_band 288 mm",
+   "shell_upper 288 mm"
+  ],
+  "actuators": 19,
+  "parts_count": "about 41 bought lines-items + about 240 printed/modelled parts",
+  "deductions": {
+   "non_shelf": -6,
+   "tight": -1,
+   "oversize": -3,
+   "bom": 0,
+   "actuators": 0
+  },
+  "score": 0
+ },
+ "C7": {
+  "items": {
+   "1 segments wider than long (80 wide x 30-31 mm pitch) [repo STL, rev6_incidence]": 1,
+   "2 >= 3 segments (A 10, B 7)": 1,
+   "3 hand3 knuckle: curl one way + stop yes, palm relief NO (12 deg curl without palm relief) [repo rev6]": 0,
+   "4 no eighths / Z-fold / C3 chain": 1,
+   "5 extended arms are the blades": 1,
+   "6 blades on spinning shell sections": 1,
+   "7 upper body and eye still on the mast": 1,
+   "8 same arms are the legs": 1,
+   "9 arms fold and clasp as the sphere": 1,
+   "10 no holes/protrusions: B root ears stick out, A coupler notch OPEN 7x8 mm [repo rev6]": 0
+  },
+  "score": 8
+ },
+ "C8": {
+  "step_mm": 0.13,
+  "detent_hold": "yes, ball plungers set dA, servos off 3 s within 0.1 deg [repo rev6 S1]",
+  "tau_Nm": 0.129,
+  "slope_deg": 0.38,
+  "score": 5.38
+ },
+ "weighted_total": 3.42
+}

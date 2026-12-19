@@ -1,0 +1,1104 @@
+{
+ "weights": {
+  "rolling": 0.18,
+  "walking": 0.18,
+  "hover": 0.15,
+  "control": 0.12,
+  "transform": 0.12,
+  "hinge": 0.08,
+  "mass": 0.07,
+  "build": 0.1
+ },
+ "ranking": [
+  "C4-tape-rotor-omni-cart",
+  "C6-eighths-bulge-roller",
+  "C3-hemisphere-two-wheeler",
+  "C7-pole-to-pole-clean-ball",
+  "C2-umbrella-pendulum-core",
+  "C8-popup-hoop-duct",
+  "C5-band-single-rotor-monowheel",
+  "C1-current"
+ ],
+ "concepts": {
+  "C4-tape-rotor-omni-cart": {
+   "total": 5.387,
+   "round1_total": 6.185,
+   "mass": 7.36,
+   "scores": {
+    "rolling": 6.57,
+    "walking": 7.74,
+    "hover": 4.65,
+    "control": 7.36,
+    "transform": 0.9,
+    "hinge": 9.03,
+    "mass": 0.0,
+    "build": 4
+   },
+   "hover_range": [
+    2.81,
+    5.52
+   ],
+   "hover_upside": 4.78,
+   "detail": {
+    "rolling": {
+     "T_drive": 1.442,
+     "slope_deg": 7.072,
+     "v_top": 0.76,
+     "steer": 1.0,
+     "s": 0.517,
+     "m_add": 0.46
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 1.992,
+     "SSM_mm": 20.0,
+     "v": 0.037
+    },
+    "hover": {
+     "t_min": 3.721,
+     "P_ideal": 326.775,
+     "P_shaft": 778.036,
+     "P_bus": 967.393
+    },
+    "control": {
+     "M_ctrl": 0.42,
+     "TW": 1.09,
+     "Q_hover": 3.715,
+     "rpm": 999.878,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 22,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 0.9
+    },
+    "hinge": {
+     "F_cf": 291.0,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 7.36,
+     "lo": 6.65,
+     "hi": 7.75
+    },
+    "build": {
+     "total_deducted": 6
+    }
+   }
+  },
+  "C6-eighths-bulge-roller": {
+   "total": 5.173,
+   "round1_total": 5.675,
+   "mass": 5.488,
+   "scores": {
+    "rolling": 2.62,
+    "walking": 6.9,
+    "hover": 4.3,
+    "control": 8.93,
+    "transform": 4.0,
+    "hinge": 8.28,
+    "mass": 4.27,
+    "build": 3
+   },
+   "hover_range": [
+    2.39,
+    4.83
+   ],
+   "hover_upside": 4.24,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.296,
+     "slope_deg": 1.528,
+     "v_top": 0.13,
+     "steer": 0.7,
+     "s": 0.9,
+     "m_add": 0.35
+    },
+    "walking": {
+     "DOF": 2,
+     "TM": 2.01,
+     "SSM_mm": 20.0,
+     "v": 0.028
+    },
+    "hover": {
+     "t_min": 3.441,
+     "P_ideal": 387.965,
+     "P_shaft": 843.403,
+     "P_bus": 1046.148
+    },
+    "control": {
+     "M_ctrl": 0.416,
+     "TW": 1.359,
+     "Q_hover": 2.252,
+     "rpm": 1787.793,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 15,
+     "n_pass": 2,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 4.0
+    },
+    "hinge": {
+     "F_cf": 515.24,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.488,
+     "lo": 5.008,
+     "hi": 6.198
+    },
+    "build": {
+     "total_deducted": 7
+    }
+   }
+  },
+  "C3-hemisphere-two-wheeler": {
+   "total": 4.809,
+   "round1_total": 5.357,
+   "mass": 5.947,
+   "scores": {
+    "rolling": 4.7,
+    "walking": 7.73,
+    "hover": 3.5,
+    "control": 4.25,
+    "transform": 3.1,
+    "hinge": 7.92,
+    "mass": 0.44,
+    "build": 5
+   },
+   "hover_range": [
+    2.06,
+    3.98
+   ],
+   "hover_upside": 3.45,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.34,
+     "slope_deg": 1.653,
+     "v_top": 2.04,
+     "steer": 0.7,
+     "s": 0.573,
+     "m_add": 0.12
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 2.845,
+     "SSM_mm": 20.0,
+     "v": 0.037
+    },
+    "hover": {
+     "t_min": 2.798,
+     "P_ideal": 479.796,
+     "P_shaft": 1043.035,
+     "P_bus": 1286.669
+    },
+    "control": {
+     "M_ctrl": 0.243,
+     "TW": 1.173,
+     "Q_hover": 2.608,
+     "rpm": 1909.66,
+     "yaw": 1,
+     "landing": 0
+    },
+    "transform": {
+     "n_act": 18,
+     "n_pass": 0,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 1,
+     "raw": 3.1
+    },
+    "hinge": {
+     "F_cf": 623.87,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 5.947,
+     "lo": 5.39,
+     "hi": 6.44
+    },
+    "build": {
+     "total_deducted": 5
+    }
+   }
+  },
+  "C7-pole-to-pole-clean-ball": {
+   "total": 4.774,
+   "round1_total": 5.005,
+   "mass": 6.18,
+   "scores": {
+    "rolling": 4.43,
+    "walking": 6.89,
+    "hover": 4.62,
+    "control": 8.02,
+    "transform": 0.0,
+    "hinge": 8.52,
+    "mass": 0.0,
+    "build": 4
+   },
+   "hover_range": [
+    2.37,
+    4.51
+   ],
+   "hover_upside": 3.87,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.371,
+     "slope_deg": 1.764,
+     "v_top": 0.94,
+     "steer": 0.7,
+     "s": 0.963,
+     "m_add": 0.46
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 1.548,
+     "SSM_mm": 20.0,
+     "v": 0.029
+    },
+    "hover": {
+     "t_min": 3.696,
+     "P_ideal": 360.425,
+     "P_shaft": 783.533,
+     "P_bus": 974.015
+    },
+    "control": {
+     "M_ctrl": 1.319,
+     "TW": 1.17,
+     "Q_hover": 2.614,
+     "rpm": 1430.93,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 23,
+     "n_pass": 2,
+     "n_slide": 21,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": -28.4
+    },
+    "hinge": {
+     "F_cf": 444.589,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.18,
+     "lo": 5.56,
+     "hi": 7.37
+    },
+    "build": {
+     "total_deducted": 6
+    }
+   }
+  },
+  "C2-umbrella-pendulum-core": {
+   "total": 4.717,
+   "round1_total": 6.054,
+   "mass": 6.61,
+   "scores": {
+    "rolling": 3.96,
+    "walking": 7.73,
+    "hover": 3.12,
+    "control": 7.44,
+    "transform": 1.5,
+    "hinge": 8.4,
+    "mass": 0.0,
+    "build": 4
+   },
+   "hover_range": [
+    1.75,
+    3.56
+   ],
+   "hover_upside": 3.08,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.578,
+     "slope_deg": 2.832,
+     "v_top": 0.82,
+     "steer": 0.7,
+     "s": 0.2,
+     "m_add": 0.77
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 2.567,
+     "SSM_mm": 20.0,
+     "v": 0.037
+    },
+    "hover": {
+     "t_min": 2.496,
+     "P_ideal": 539.206,
+     "P_shaft": 1172.187,
+     "P_bus": 1442.273
+    },
+    "control": {
+     "M_ctrl": 1.13,
+     "TW": 1.073,
+     "Q_hover": 2.853,
+     "rpm": 1962.054,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 20,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 1.5
+    },
+    "hinge": {
+     "F_cf": 479.0,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.61,
+     "lo": 5.98,
+     "hi": 7.41
+    },
+    "build": {
+     "total_deducted": 6
+    }
+   }
+  },
+  "C8-popup-hoop-duct": {
+   "total": 4.408,
+   "round1_total": 5.042,
+   "mass": 6.03,
+   "scores": {
+    "rolling": 5.98,
+    "walking": 7.73,
+    "hover": 3.36,
+    "control": 7.21,
+    "transform": 0.0,
+    "hinge": 7.14,
+    "mass": 0.0,
+    "build": 0.0
+   },
+   "hover_range": [
+    1.82,
+    4.16
+   ],
+   "hover_upside": 3.48,
+   "detail": {
+    "rolling": {
+     "T_drive": 1.036,
+     "slope_deg": 6.13,
+     "v_top": 0.94,
+     "steer": 0.7,
+     "s": 0.333,
+     "m_add": 0.77
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 3.666,
+     "SSM_mm": 20.0,
+     "v": 0.037
+    },
+    "hover": {
+     "t_min": 2.69,
+     "P_ideal": 474.566,
+     "P_shaft": 1031.666,
+     "P_bus": 1338.391
+    },
+    "control": {
+     "M_ctrl": 0.62,
+     "TW": 1.034,
+     "Q_hover": 4.216,
+     "rpm": 2336.969,
+     "yaw": 1,
+     "landing": 2
+    },
+    "transform": {
+     "n_act": 24,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 1,
+     "n_cross": 1,
+     "raw": -1.7
+    },
+    "hinge": {
+     "F_cf": 859.439,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.03,
+     "lo": 5.34,
+     "hi": 6.93
+    },
+    "build": {
+     "total_deducted": 10
+    }
+   }
+  },
+  "C5-band-single-rotor-monowheel": {
+   "total": 3.693,
+   "round1_total": 6.048,
+   "mass": 6.2,
+   "scores": {
+    "rolling": 1.32,
+    "walking": 7.28,
+    "hover": 3.14,
+    "control": 4.0,
+    "transform": 3.4,
+    "hinge": 7.33,
+    "mass": 0.0,
+    "build": 2
+   },
+   "hover_range": [
+    1.74,
+    3.75
+   ],
+   "hover_upside": 3.25,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.0,
+     "slope_deg": 0.0,
+     "v_top": 0.0,
+     "steer": 0.0,
+     "s": 0.917,
+     "m_add": 0.18
+    },
+    "walking": {
+     "DOF": 3,
+     "TM": 1.698,
+     "SSM_mm": 20.0,
+     "v": 0.037
+    },
+    "hover": {
+     "t_min": 2.511,
+     "P_ideal": 514.436,
+     "P_shaft": 1118.34,
+     "P_bus": 1433.539
+    },
+    "control": {
+     "M_ctrl": 0.33,
+     "TW": 1.0,
+     "Q_hover": 5.237,
+     "rpm": 2039.349,
+     "yaw": 1,
+     "landing": 0
+    },
+    "transform": {
+     "n_act": 17,
+     "n_pass": 3,
+     "n_slide": 1,
+     "n_index": 0,
+     "n_cross": 0,
+     "raw": 3.4
+    },
+    "hinge": {
+     "F_cf": 800.0,
+     "ded_path": 0,
+     "ded_elec": 0
+    },
+    "mass": {
+     "M": 6.2,
+     "lo": 5.63,
+     "hi": 6.99
+    },
+    "build": {
+     "total_deducted": 8
+    }
+   }
+  },
+  "C1-current": {
+   "total": 3.121,
+   "round1_total": 3.238,
+   "mass": 5.68,
+   "scores": {
+    "rolling": 1.83,
+    "walking": 6.25,
+    "hover": 3.19,
+    "control": 2.38,
+    "transform": 1.4,
+    "hinge": 0.57,
+    "mass": 2.67,
+    "build": 5
+   },
+   "hover_range": [
+    2.01,
+    2.63
+   ],
+   "hover_upside": 2.55,
+   "detail": {
+    "rolling": {
+     "T_drive": 0.0,
+     "slope_deg": 0.0,
+     "v_top": 0.0,
+     "steer": 0.0,
+     "s": 0.833,
+     "m_add": 0.0
+    },
+    "walking": {
+     "DOF": 2,
+     "TM": 1.591,
+     "SSM_mm": 20.0,
+     "v": 0.027
+    },
+    "hover": {
+     "t_min": 2.554,
+     "P_ideal": 515.334,
+     "P_shaft": 1145.186,
+     "P_bus": 1409.742
+    },
+    "control": {
+     "M_ctrl": 0.129,
+     "TW": 1.034,
+     "Q_hover": 2.959,
+     "rpm": 1812.301,
+     "yaw": 1,
+     "landing": 0
+    },
+    "transform": {
+     "n_act": 22,
+     "n_pass": 1,
+     "n_slide": 2,
+     "n_index": 1,
+     "n_cross": 0,
+     "raw": 1.4
+    },
+    "hinge": {
+     "F_cf": 1628.367,
+     "ded_path": 2,
+     "ded_elec": 2
+    },
+    "mass": {
+     "M": 5.68,
+     "lo": 5.56,
+     "hi": 5.87
+    },
+    "build": {
+     "total_deducted": 5
+    }
+   }
+  }
+ },
+ "C5_ballast_case_total": 3.94,
+ "sensitivity": {
+  "central": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.39,
+    "C6-eighths-bulge-roller": 5.17,
+    "C3-hemisphere-two-wheeler": 4.81,
+    "C7-pole-to-pole-clean-ball": 4.77,
+    "C2-umbrella-pendulum-core": 4.72,
+    "C8-popup-hoop-duct": 4.41,
+    "C5-band-single-rotor-monowheel": 3.69,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "upside: round-1 guessed FM/k": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.58,
+    "C6-eighths-bulge-roller": 5.42,
+    "C3-hemisphere-two-wheeler": 5.13,
+    "C2-umbrella-pendulum-core": 5.01,
+    "C7-pole-to-pole-clean-ball": 4.85,
+    "C8-popup-hoop-duct": 4.78,
+    "C5-band-single-rotor-monowheel": 3.83,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "weight rolling x0.7": {
+   "ranking": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C6-eighths-bulge-roller": 5.34,
+    "C4-tape-rotor-omni-cart": 5.31,
+    "C3-hemisphere-two-wheeler": 4.82,
+    "C7-pole-to-pole-clean-ball": 4.8,
+    "C2-umbrella-pendulum-core": 4.77,
+    "C8-popup-hoop-duct": 4.3,
+    "C5-band-single-rotor-monowheel": 3.85,
+    "C1-current": 3.21
+   },
+   "top3": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "weight rolling x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.47,
+    "C6-eighths-bulge-roller": 5.01,
+    "C3-hemisphere-two-wheeler": 4.8,
+    "C7-pole-to-pole-clean-ball": 4.75,
+    "C2-umbrella-pendulum-core": 4.67,
+    "C8-popup-hoop-duct": 4.51,
+    "C5-band-single-rotor-monowheel": 3.54,
+    "C1-current": 3.04
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "weight walking x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.23,
+    "C6-eighths-bulge-roller": 5.06,
+    "C7-pole-to-pole-clean-ball": 4.63,
+    "C3-hemisphere-two-wheeler": 4.62,
+    "C2-umbrella-pendulum-core": 4.52,
+    "C8-popup-hoop-duct": 4.19,
+    "C5-band-single-rotor-monowheel": 3.46,
+    "C1-current": 2.91
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball"
+   ]
+  },
+  "weight walking x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.54,
+    "C6-eighths-bulge-roller": 5.29,
+    "C3-hemisphere-two-wheeler": 5.0,
+    "C2-umbrella-pendulum-core": 4.92,
+    "C7-pole-to-pole-clean-ball": 4.91,
+    "C8-popup-hoop-duct": 4.63,
+    "C5-band-single-rotor-monowheel": 3.93,
+    "C1-current": 3.33
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "weight hover x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.43,
+    "C6-eighths-bulge-roller": 5.22,
+    "C3-hemisphere-two-wheeler": 4.88,
+    "C2-umbrella-pendulum-core": 4.8,
+    "C7-pole-to-pole-clean-ball": 4.78,
+    "C8-popup-hoop-duct": 4.46,
+    "C5-band-single-rotor-monowheel": 3.72,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "weight hover x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.35,
+    "C6-eighths-bulge-roller": 5.13,
+    "C7-pole-to-pole-clean-ball": 4.77,
+    "C3-hemisphere-two-wheeler": 4.74,
+    "C2-umbrella-pendulum-core": 4.63,
+    "C8-popup-hoop-duct": 4.35,
+    "C5-band-single-rotor-monowheel": 3.66,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball"
+   ]
+  },
+  "figure of merit x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.18,
+    "C6-eighths-bulge-roller": 4.73,
+    "C3-hemisphere-two-wheeler": 4.53,
+    "C2-umbrella-pendulum-core": 4.53,
+    "C7-pole-to-pole-clean-ball": 4.45,
+    "C8-popup-hoop-duct": 4.23,
+    "C5-band-single-rotor-monowheel": 3.55,
+    "C1-current": 2.98
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "added mass x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.48,
+    "C6-eighths-bulge-roller": 5.23,
+    "C3-hemisphere-two-wheeler": 4.99,
+    "C7-pole-to-pole-clean-ball": 4.94,
+    "C2-umbrella-pendulum-core": 4.81,
+    "C8-popup-hoop-duct": 4.58,
+    "C5-band-single-rotor-monowheel": 3.79,
+    "C1-current": 3.23
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "servo torque x0.7": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.23,
+    "C6-eighths-bulge-roller": 5.01,
+    "C3-hemisphere-two-wheeler": 4.81,
+    "C2-umbrella-pendulum-core": 4.66,
+    "C7-pole-to-pole-clean-ball": 4.65,
+    "C8-popup-hoop-duct": 4.41,
+    "C5-band-single-rotor-monowheel": 3.56,
+    "C1-current": 2.99
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "figure of merit x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.59,
+    "C6-eighths-bulge-roller": 5.46,
+    "C7-pole-to-pole-clean-ball": 5.21,
+    "C3-hemisphere-two-wheeler": 5.2,
+    "C2-umbrella-pendulum-core": 5.09,
+    "C8-popup-hoop-duct": 4.78,
+    "C5-band-single-rotor-monowheel": 3.83,
+    "C1-current": 3.26
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball"
+   ]
+  },
+  "added mass x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.27,
+    "C6-eighths-bulge-roller": 5.12,
+    "C3-hemisphere-two-wheeler": 4.72,
+    "C7-pole-to-pole-clean-ball": 4.67,
+    "C2-umbrella-pendulum-core": 4.64,
+    "C8-popup-hoop-duct": 4.35,
+    "C5-band-single-rotor-monowheel": 3.65,
+    "C1-current": 3.01
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "servo torque x1.3": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.39,
+    "C6-eighths-bulge-roller": 5.17,
+    "C7-pole-to-pole-clean-ball": 4.9,
+    "C3-hemisphere-two-wheeler": 4.81,
+    "C2-umbrella-pendulum-core": 4.72,
+    "C8-popup-hoop-duct": 4.41,
+    "C5-band-single-rotor-monowheel": 3.77,
+    "C1-current": 3.23
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball"
+   ]
+  },
+  "worst combo": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 4.94,
+    "C6-eighths-bulge-roller": 4.52,
+    "C3-hemisphere-two-wheeler": 4.45,
+    "C2-umbrella-pendulum-core": 4.42,
+    "C7-pole-to-pole-clean-ball": 4.27,
+    "C8-popup-hoop-duct": 4.21,
+    "C5-band-single-rotor-monowheel": 3.38,
+    "C1-current": 2.74
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "best combo": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball",
+    "C3-hemisphere-two-wheeler",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.7,
+    "C6-eighths-bulge-roller": 5.51,
+    "C7-pole-to-pole-clean-ball": 5.45,
+    "C3-hemisphere-two-wheeler": 5.36,
+    "C2-umbrella-pendulum-core": 5.2,
+    "C8-popup-hoop-duct": 4.96,
+    "C5-band-single-rotor-monowheel": 3.99,
+    "C1-current": 3.48
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C7-pole-to-pole-clean-ball"
+   ]
+  },
+  "C6 rolling by rubric bulge formula": {
+   "ranking": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C2-umbrella-pendulum-core",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C6-eighths-bulge-roller": 5.94,
+    "C4-tape-rotor-omni-cart": 5.39,
+    "C3-hemisphere-two-wheeler": 4.81,
+    "C7-pole-to-pole-clean-ball": 4.77,
+    "C2-umbrella-pendulum-core": 4.72,
+    "C8-popup-hoop-duct": 4.41,
+    "C5-band-single-rotor-monowheel": 3.69,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C6-eighths-bulge-roller",
+    "C4-tape-rotor-omni-cart",
+    "C3-hemisphere-two-wheeler"
+   ]
+  },
+  "C2 rolling e 24 mm (attack 5 not accepted)": {
+   "ranking": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C2-umbrella-pendulum-core",
+    "C3-hemisphere-two-wheeler",
+    "C7-pole-to-pole-clean-ball",
+    "C8-popup-hoop-duct",
+    "C5-band-single-rotor-monowheel",
+    "C1-current"
+   ],
+   "totals": {
+    "C4-tape-rotor-omni-cart": 5.39,
+    "C6-eighths-bulge-roller": 5.17,
+    "C2-umbrella-pendulum-core": 4.9,
+    "C3-hemisphere-two-wheeler": 4.81,
+    "C7-pole-to-pole-clean-ball": 4.77,
+    "C8-popup-hoop-duct": 4.41,
+    "C5-band-single-rotor-monowheel": 3.69,
+    "C1-current": 3.12
+   },
+   "top3": [
+    "C4-tape-rotor-omni-cart",
+    "C6-eighths-bulge-roller",
+    "C2-umbrella-pendulum-core"
+   ]
+  }
+ },
+ "mc": {
+  "n": 3000,
+  "p_rank1": {
+   "C1-current": 0.0,
+   "C2-umbrella-pendulum-core": 0.0,
+   "C3-hemisphere-two-wheeler": 0.017,
+   "C4-tape-rotor-omni-cart": 0.754,
+   "C5-band-single-rotor-monowheel": 0.0,
+   "C6-eighths-bulge-roller": 0.211,
+   "C7-pole-to-pole-clean-ball": 0.017,
+   "C8-popup-hoop-duct": 0.0
+  },
+  "p_top2": {
+   "C1-current": 0.0,
+   "C2-umbrella-pendulum-core": 0.063,
+   "C3-hemisphere-two-wheeler": 0.166,
+   "C4-tape-rotor-omni-cart": 0.973,
+   "C5-band-single-rotor-monowheel": 0.0,
+   "C6-eighths-bulge-roller": 0.646,
+   "C7-pole-to-pole-clean-ball": 0.148,
+   "C8-popup-hoop-duct": 0.004
+  }
+ }
+}

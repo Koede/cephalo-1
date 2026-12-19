@@ -1,0 +1,188 @@
+== ROUND 2 FINAL: common basis rho 1.2, g 9.81, 60 Wh usable, drive 0.83 x belt 0.96, 30 W fixed, Cl 0.538, coax 1.28 [criteria]
+drive D3 (both candidates): 2 x T-Motor MN6007II KV320 per rotor on one HTD 3M belt, 8S. Kt 0.0298 N m/A [calc 60/(2 pi KV)].
+torque gate uses a CONTINUOUS limit = 0.60 x the 180-s current (26.5 A per motor) [guessed: no continuous rating found] (V2 attack fix); burst 44.2 A [search-summary]
+
+== Q: V2-R2 feather-yoke quad (4 arms, 2 per rotor, 90 mm wide stubby segments)
+A-polar scan (B at 75 deg): disc, gap at hover+6 with cone +1/-1 (rule >= 15 mm), stow margins, hover [calc]
+  pA 46: R_A 365 R_B 346 mm, plane spacing 65.4 mm, gap -1.2 mm, stow A 28 / B 8 mm, hover 1.79 min, theta75 18.1/18.0 deg
+  pA 44: R_A 361 R_B 346 mm, plane spacing 69.1 mm, gap 2.5 mm, stow A 34 / B 8 mm, hover 1.78 min, theta75 18.1/18.0 deg
+  pA 42: R_A 357 R_B 346 mm, plane spacing 72.6 mm, gap 6.1 mm, stow A 39 / B 8 mm, hover 1.77 min, theta75 18.2/18.0 deg
+  pA 40: R_A 353 R_B 346 mm, plane spacing 76.1 mm, gap 9.5 mm, stow A 44 / B 8 mm, hover 1.76 min, theta75 18.2/18.0 deg
+  pA 38: R_A 349 R_B 346 mm, plane spacing 79.4 mm, gap 12.8 mm, stow A 49 / B 8 mm, hover 1.75 min, theta75 18.3/18.0 deg
+  pA 36: R_A 345 R_B 346 mm, plane spacing 82.5 mm, gap 15.9 mm, stow A 55 / B 8 mm, hover 1.74 min, theta75 18.4/18.0 deg
+  pA 34: R_A 341 R_B 346 mm, plane spacing 85.5 mm, gap 19.0 mm, stow A 60 / B 8 mm, hover 1.73 min, theta75 18.4/18.0 deg
+  pA 32: R_A 336 R_B 346 mm, plane spacing 88.4 mm, gap 21.8 mm, stow A 65 / B 8 mm, hover 1.72 min, theta75 18.5/18.0 deg
+  chosen A hinge polar: 36 deg (largest disc that keeps >= 15 mm) [calc]
+
+== H: V4-R2 hexapod (6 arms, 3 per rotor, 90 mm wide stubby segments)
+A-polar scan (B at 75 deg): disc, gap at hover+6 with cone +1/-1 (rule >= 15 mm), stow margins, hover [calc]
+  pA 46: R_A 337 R_B 344 mm, plane spacing 65.4 mm, gap -3.5 mm, stow A 56 / B 10 mm, hover 1.39 min, theta75 20.2/19.8 deg
+  pA 44: R_A 333 R_B 344 mm, plane spacing 69.1 mm, gap 0.2 mm, stow A 62 / B 10 mm, hover 1.38 min, theta75 20.3/19.8 deg
+  pA 42: R_A 329 R_B 344 mm, plane spacing 72.6 mm, gap 3.8 mm, stow A 67 / B 10 mm, hover 1.38 min, theta75 20.3/19.8 deg
+  pA 40: R_A 325 R_B 344 mm, plane spacing 76.1 mm, gap 7.2 mm, stow A 72 / B 10 mm, hover 1.37 min, theta75 20.4/19.8 deg
+  pA 38: R_A 321 R_B 344 mm, plane spacing 79.4 mm, gap 10.5 mm, stow A 77 / B 10 mm, hover 1.36 min, theta75 20.5/19.8 deg
+  pA 36: R_A 317 R_B 344 mm, plane spacing 82.5 mm, gap 13.6 mm, stow A 83 / B 10 mm, hover 1.35 min, theta75 20.6/19.8 deg
+  pA 34: R_A 313 R_B 344 mm, plane spacing 85.5 mm, gap 16.6 mm, stow A 88 / B 10 mm, hover 1.34 min, theta75 20.7/19.8 deg
+  pA 32: R_A 308 R_B 344 mm, plane spacing 88.4 mm, gap 23.2 mm, stow A 93 / B 10 mm, hover 1.34 min, theta75 20.7/19.8 deg
+  chosen A hinge polar: 34 deg (largest disc that keeps >= 15 mm) [calc]
+
+Q knee knuckle (seg 1 66 x 30 mm, seg 2 56 x 16.5 mm): options (pin depth, relief 1, relief 2, curl cap deg, servo corner clearance mm) [(9, 18, 20.0, 110, 99.0), (9, 20, 20.0, 113, 2.0), (9, 22, 20.0, 115, 0.2), (10, 18, 20.0, 114, 99.0), (10, 20, 20.0, 117, 2.1), (10, 22, 20.0, 119, 0.4), (11, 18, 20.0, 118, 99.0), (11, 20, 20.0, 121, 2.2), (11, 22, 20.0, 123, 0.5), (12, 18, 20.0, 122, 99.0), (12, 20, 20.0, 125, 2.2), (12, 22, 20.0, 128, 0.7)]
+  pick: pin 12 mm under the outer face, reliefs 22/20 mm -> curl cap 128 deg; knee servo clears the relief by 0.7 mm; seg 2 full-thickness length 28 mm vs 23.2 + 4.8 [calc]
+
+H knee knuckle (seg 1 64 x 30 mm, seg 2 50 x 16.5 mm): options (pin depth, relief 1, relief 2, curl cap deg, servo corner clearance mm) [(9, 18, 14.0, 102, 1.9), (10, 18, 14.0, 107, 2.0), (10, 20, 14.0, 110, 0.1), (11, 18, 14.0, 112, 2.0), (11, 20, 14.0, 115, 0.3), (12, 18, 14.0, 117, 2.1), (12, 20, 14.0, 120, 0.4)]
+  pick: pin 12 mm under the outer face, reliefs 20/14 mm -> curl cap 120 deg; knee servo clears the relief by 0.4 mm; seg 2 full-thickness length 28 mm vs 23.2 + 4.8 [calc]
+
+== Q at pA 36 / pB 75: MASS [calc; items tagged in the script]
+  core 3.833 kg (repo 3.675 - 2 RO80 0.704 + 2 x D3 drive 0.431), arm A 573 g, arm B 510 g (x2 each), shell/body 527 g, round-2 fixes 163 g -> M 6.688 kg, W 65.6 N
+  fixes: {'steel hub tie / spider per rotor (2 roots)': 0.09, 'hard cone stops on steel pins': 0.016, 'second bus adapter per rotor (feathers on their own bus)': 0.01, '2S charger + fuel gauge per rotor': 0.012, 'wider pole foot ring r 50 mm': 0.015, 'second MN6007II per rotor (D3) + its ESC share [in drive]': 0.0, 'telescoping pole foot, 40 mm stroke, spring out, pulled in by the Hirth push rod [guessed]': 0.02}
+  ROTORS: R A 345 / B 346 mm, r0 103 / 160 mm, chord 90 mm, t/c 0.197 / 0.213 -> FM 0.45 (rule), Nb 2
+  HOVER: A 0.3751 m2 (annulus 0.3044), shaft 1593 W, bus 2071 W, t 1.74 min full / 1.57 annulus on 60 Wh [calc]
+  rotor A: 1964 rpm, Q 3.87 N m vs continuous 4.56 (0.85) / burst 7.60; motor 22.5 A each (51 % of 180-s), copper 24 W each; theta75 18.4 deg; TM torque 1.96, TM voltage 1.65 [calc]
+  rotor B: 2035 rpm, Q 3.74 N m vs continuous 4.56 (0.82) / burst 7.60; motor 21.7 A each (49 % of 180-s), copper 22 W each; theta75 18.0 deg; TM torque 2.03, TM voltage 1.55 [calc]
+  thrust margin min(torque, voltage, pack 45 C) = 1.29 (pack limit 1.29); pack C at +30 % thrust 45 C; C1 1.19 [calc]
+  A/B blade gaps (mm): hover, nominal cone 25.4, hover +6 deg, cone A+1/B-1 15.9, hover +10 deg, cone A+1/B-1 11.2, hover +6 deg, cone A+2/B-2 14.1 [calc]
+  stow margins A 55 / B 8 mm [calc]
+  CF A: root-pin pull 2796 N (x1.3 3634), knuckle-1 2097 N, shell radial incl. root group 3742 N (into the hub tie, not the printed rim); d6 pin 49 MPa shear, lug 2x12 mm 19.4 MPa; d5 K1 pin 53 MPa, lug 2x10 21.0 MPa (PETG 39 [repo]); outer motor 1230 g [calc]
+  CF B: root-pin pull 2797 N (x1.3 3637), knuckle-1 1736 N, shell radial incl. root group 4466 N (into the hub tie, not the printed rim); d6 pin 49 MPa shear, lug 2x12 mm 19.4 MPa; d5 K1 pin 44 MPa, lug 2x10 17.4 MPa (PETG 39 [repo]); outer motor 1398 g [calc]
+  wake-skew pitch moment, both rotors (a 2.07 / pi): 0.5 m/s 0.12/0.18 N m, 1.0 m/s 0.23/0.35 N m, 2.0 m/s 0.46/0.69 N m, 3.0 m/s 0.67/1.01 N m vs gimbal 0.305 - CG 0.10 = 0.205 N m [calc, repo-V2 attack method]
+  -> steady relative air speed limit for attitude hold about 0.90 m/s (still-air, indoor hover and slow translation only) [calc]
+  K1 back stop: CF line 3.75 mm outboard of the pin -> anti-curl 7.9 / 6.5 N m (A/B), stop force 655 / 542 N on a 90 x 4 mm face = 1.8 / 1.5 MPa vs PETG 39 [calc; 4 mm contact band guessed]
+  LEGS grid (rf, belly, margin mm, worst servo x rated, knee bend needed deg): [(0.19, 0.04, 30.1, {'hip': 0.57, 'roll': 0.8, 'knee': 1.07}, 131, {'A': 131, 'B': 113}), (0.19, 0.05, 30.1, {'hip': 0.59, 'roll': 0.82, 'knee': 0.98}, 128, {'A': 128, 'B': 105}), (0.19, 0.06, 30.1, {'hip': 0.61, 'roll': 0.84, 'knee': 0.88}, 124, {'A': 124, 'B': 98}), (0.2, 0.04, 30.2, {'hip': 0.63, 'roll': 0.8, 'knee': 0.94}, 126, {'A': 126, 'B': 111}), (0.2, 0.05, 30.2, {'hip': 0.66, 'roll': 0.82, 'knee': 0.86}, 123, {'A': 123, 'B': 104}), (0.2, 0.06, 30.2, {'hip': 0.67, 'roll': 0.84, 'knee': 0.76}, 120, {'A': 120, 'B': 97}), (0.21, 0.04, 30.2, {'hip': 0.69, 'roll': 0.8, 'knee': 0.86}, 120, {'A': 120, 'B': 109}), (0.21, 0.05, 30.2, {'hip': 0.72, 'roll': 0.82, 'knee': 0.82}, 118, {'A': 118, 'B': 103}), (0.21, 0.06, 'reach fail'), (0.22, 0.04, 30.3, {'hip': 0.75, 'roll': 0.8, 'knee': 0.97}, 115, {'A': 115, 'B': 107}), (0.22, 0.05, 30.3, {'hip': 0.78, 'roll': 0.82, 'knee': 0.93}, 112, {'A': 112, 'B': 101}), (0.22, 0.06, 'reach fail'), (0.23, 0.04, 30.3, {'hip': 0.82, 'roll': 0.8, 'knee': 1.08}, 109, {'A': 109, 'B': 105}), (0.23, 0.05, 'reach fail'), (0.23, 0.06, 'reach fail')]
+  pick: rf 210 mm, belly 50 mm, static margin 30.2 mm (after 1.5 mm CG), peak foot 33.3 N
+  joint torques: hip 2.94 N m -> STS3250 1.17 N m via 2.5:1 (0.72 x rated); knee 1.61 -> 0.81 via 2:1 (0.82); roll 2.40 -> 0.80 via 3:1 (0.82) [calc]
+  knee belt (V2 attack item 9: a 32T pulley pokes out of seg 1): GT2 24T pitch r 7.64 mm, outer r 7.39 mm vs pin depth 12 mm -> 4.6 mm skin to the outer face, 2.9 mm proud of the seg 2 palm face inside the side pocket; peak belt pull 211 N (= knee joint torque / r24) on a 9 mm GT2 belt [calc; belt rating not looked up]
+  knee bend needed 118 deg vs curl cap 128 (10 deg margin rule) ; ranges {"A": {"q1": [9, 43], "q2": [-122, -9], "roll": [-37, 42], "need": [118, 118]}, "B": {"q1": [-36, -9], "q2": [-78, -9], "roll": [-23, 19], "need": [103, 103]}}
+  robust margin: CG error 5 mm instead of 1.5, swing-leg CG shift 0.8 mm -> 26.0 mm [calc]
+  swing 0.78 s (2 x 0.222 s/60 deg x 1.3 load derate + 0.2 s settle [search-summary, guessed]), cycle 5.18 s, speed 12 mm/s [calc]
+
+== H at pA 34 / pB 75: MASS [calc; items tagged in the script]
+  core 3.833 kg (repo 3.675 - 2 RO80 0.704 + 2 x D3 drive 0.431), arm A 526 g, arm B 512 g (x3 each), shell/body 527 g, round-2 fixes 201 g -> M 7.677 kg, W 75.3 N
+  fixes: {'steel hub tie / spider per rotor (3 roots)': 0.12, 'hard cone stops on steel pins': 0.024, 'second bus adapter per rotor': 0.01, '2S charger + fuel gauge per rotor': 0.012, 'wider pole foot ring r 50 mm': 0.015, 'second MN6007II per rotor (D3) [in drive]': 0.0, 'telescoping pole foot, 40 mm stroke [guessed]': 0.02}
+  ROTORS: R A 313 / B 344 mm, r0 99 / 160 mm, chord 90 mm, t/c 0.200 / 0.213 -> FM 0.45 (rule), Nb 3
+  HOVER: A 0.3395 m2 (annulus 0.2688), shaft 2059 W, bus 2678 W, t 1.34 min full / 1.20 annulus on 60 Wh [calc]
+  rotor A: 1996 rpm, Q 4.93 N m vs continuous 5.62 (0.88) / burst 9.37; motor 23.2 A each (53 % of 180-s), copper 26 W each; theta75 20.7 deg; TM torque 1.90, TM voltage 1.05 [calc]
+  rotor B: 1798 rpm, Q 5.47 N m vs continuous 5.62 (0.97) / burst 9.37; motor 25.8 A each (58 % of 180-s), copper 32 W each; theta75 19.8 deg; TM torque 1.71, TM voltage 1.28 [calc]
+  thrust margin min(torque, voltage, pack 45 C) = 1.05 (pack limit 1.08); pack C at +30 % thrust 59 C; C1 0.00 [calc]
+  A/B blade gaps (mm): hover, nominal cone 25.7, hover +6 deg, cone A+1/B-1 16.6, hover +10 deg, cone A+1/B-1 12.1, hover +6 deg, cone A+2/B-2 15.0 [calc]
+  stow margins A 88 / B 10 mm [calc]
+  CF A: root-pin pull 2190 N (x1.3 2847), knuckle-1 1482 N, shell radial incl. root group 3119 N (into the hub tie, not the printed rim); d6 pin 39 MPa shear, lug 2x12 mm 15.2 MPa; d5 K1 pin 38 MPa, lug 2x10 14.8 MPa (PETG 39 [repo]); outer motor 1060 g [calc]
+  CF B: root-pin pull 2156 N (x1.3 2803), knuckle-1 1314 N, shell radial incl. root group 3457 N (into the hub tie, not the printed rim); d6 pin 38 MPa shear, lug 2x12 mm 15.0 MPa; d5 K1 pin 33 MPa, lug 2x10 13.1 MPa (PETG 39 [repo]); outer motor 1025 g [calc]
+  wake-skew pitch moment, both rotors (a 2.07 / pi): 0.5 m/s 0.14/0.22 N m, 1.0 m/s 0.28/0.43 N m, 2.0 m/s 0.56/0.85 N m, 3.0 m/s 0.82/1.24 N m vs gimbal 0.305 - CG 0.10 = 0.205 N m [calc, repo-V2 attack method]
+  -> steady relative air speed limit for attitude hold about 0.75 m/s (still-air, indoor hover and slow translation only) [calc]
+  K1 back stop: CF line 3.75 mm outboard of the pin -> anti-curl 5.6 / 4.9 N m (A/B), stop force 463 / 411 N on a 90 x 4 mm face = 1.3 / 1.1 MPa vs PETG 39 [calc; 4 mm contact band guessed]
+  LEGS grid (rf, belly, margin mm, worst servo x rated, knee bend needed deg): [(0.19, 0.04, 67.5, {'hip': 0.65, 'roll': 0.5, 'knee': 0.77}, 123, {'A': 123, 'B': 108}), (0.19, 0.05, 67.5, {'hip': 0.65, 'roll': 0.52, 'knee': 0.68}, 120, {'A': 120, 'B': 100}), (0.19, 0.06, 67.5, {'hip': 0.65, 'roll': 0.53, 'knee': 0.61}, 116, {'A': 116, 'B': 92}), (0.2, 0.04, 72.5, {'hip': 0.72, 'roll': 0.5, 'knee': 0.85}, 116, {'A': 116, 'B': 106}), (0.2, 0.05, 72.5, {'hip': 0.72, 'roll': 0.52, 'knee': 0.76}, 113, {'A': 113, 'B': 99}), (0.2, 0.06, 72.5, {'hip': 0.72, 'roll': 0.53, 'knee': 0.7}, 110, {'A': 110, 'B': 91}), (0.21, 0.04, 77.5, {'hip': 0.78, 'roll': 0.5, 'knee': 0.93}, 109, {'A': 109, 'B': 104}), (0.21, 0.05, 77.5, {'hip': 0.78, 'roll': 0.52, 'knee': 0.85}, 107, {'A': 107, 'B': 97}), (0.21, 0.06, 77.5, {'hip': 0.78, 'roll': 0.53, 'knee': 0.79}, 104, {'A': 104, 'B': 90}), (0.22, 0.04, 82.5, {'hip': 0.84, 'roll': 0.5, 'knee': 1.01}, 103, {'A': 103, 'B': 101}), (0.22, 0.05, 82.5, {'hip': 0.84, 'roll': 0.52, 'knee': 0.93}, 101, {'A': 101, 'B': 95}), (0.22, 0.06, 'reach fail'), (0.23, 0.04, 87.5, {'hip': 0.91, 'roll': 0.5, 'knee': 1.09}, 98, {'A': 96, 'B': 98}), (0.23, 0.05, 87.5, {'hip': 0.91, 'roll': 0.52, 'knee': 1.02}, 94, {'A': 94, 'B': 92}), (0.23, 0.06, 'reach fail')]
+  pick: rf 210 mm, belly 60 mm, static margin 77.5 mm (after 1.5 mm CG), peak foot 31.3 N
+  joint torques: hip 3.19 N m -> STS3250 1.27 N m via 2.5:1 (0.78 x rated); knee 1.54 -> 0.77 via 2:1 (0.79); roll 1.57 -> 0.52 via 3:1 (0.53) [calc]
+  knee belt (V2 attack item 9: a 32T pulley pokes out of seg 1): GT2 24T pitch r 7.64 mm, outer r 7.39 mm vs pin depth 12 mm -> 4.6 mm skin to the outer face, 2.9 mm proud of the seg 2 palm face inside the side pocket; peak belt pull 202 N (= knee joint torque / r24) on a 9 mm GT2 belt [calc; belt rating not looked up]
+  knee bend needed 104 deg vs curl cap 120 (10 deg margin rule) ; ranges {"A": {"q1": [9, 40], "q2": [-113, -9], "roll": [-11, 11], "need": [104, 104]}, "B": {"q1": [-47, -9], "q2": [-57, -9], "roll": [-5, 5], "need": [90, 90]}}
+  robust margin: CG error 5 mm instead of 1.5, swing-leg CG shift 0.6 mm, walking toward a tripod edge -4 mm [repo-V4 attack] -> 69.4 mm [calc]
+  swing 0.78 s (2 x 0.222 s/60 deg x 1.3 load derate + 0.2 s settle [search-summary, guessed]), cycle 1.55 s, speed 39 mm/s [calc]
+
+== BOM Q: 33 lines, total 2580 USD, actuators 29 (joint servos + gimbal 2 + Hirth 1 + 4 rotor motors) [calc on guessed prices]
+     4 x T-Motor MN6007II KV320 (2 per rotor): 95.00 -> 380.00 USD [guessed; spec search-summary https://store.tmotor.com/goods.php?id=1113]
+     4 x FOC ESC, VESC class, 8S, >= 50 A, encoder input: 110.00 -> 440.00 USD [guessed]
+     2 x AS5047P encoder board + magnet: 15.00 -> 30.00 USD [guessed]
+     2 x HTD 3M 15 mm belt + 2 x 20T alu pulleys + idler: 26.00 -> 52.00 USD [guessed]
+    11 x Feetech STS3215 12 V bus servo: 22.00 -> 242.00 USD [guessed; repo buy-sheet quotes Seeed https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html]
+     4 x Feetech STS3250 12 V bus servo (hip pitch): 99.00 -> 396.00 USD [guessed; search-summary openelab.io/products/feetech-sts3250-c001-ttl-servo]
+    10 x Feetech STS3032 6 V micro bus servo: 41.66 -> 416.60 USD [guessed; search-summary https://www.robotshop.com/products/feetech-6v-45-kg-serial-bus-servo]
+     5 x Waveshare / Feetech bus servo adapter: 4.99 -> 24.95 USD [guessed; repo buy-sheet]
+     3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+     4 x 2S 300 mAh LiPo (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+     2 x 2S charger IC board + fuel gauge per rotor: 6.00 -> 12.00 USD [guessed]
+     3 x 12 V 3 A boost module: 6.00 -> 18.00 USD [guessed]
+     5 x 6 V 3 A mini buck (one per arm + spare): 3.00 -> 15.00 USD [guessed]
+     1 x 12 V 20 A buck for the pogo rail: 20.00 -> 20.00 USD [guessed]
+     2 x 16-way pogo pin connector pair, concentric pads: 10.00 -> 20.00 USD [guessed]
+     4 x 51100 thrust bearing (feather yoke): 2.00 -> 8.00 USD [guessed]
+     8 x 6800ZZ radial bearing (feather yoke): 1.50 -> 12.00 USD [guessed]
+    40 x MR63/MR85 knuckle bearings: 0.60 -> 24.00 USD [guessed]
+    24 x flanged polymer bushes: 0.50 -> 12.00 USD [guessed]
+     4 x GT2 9 mm belt + 12T/24T pulleys (knee; 24T fits under the 12 mm pin depth): 5.00 -> 20.00 USD [guessed]
+     1 x telescoping pole foot: compression spring, PTFE bush, steel guide pin: 6.00 -> 6.00 USD [guessed]
+     1 x steel dowel pins 3-6 mm, hard cone-stop pins: 20.00 -> 20.00 USD [guessed]
+     2 x M4 steel tie rods + nuts (hub spider): 6.00 -> 12.00 USD [guessed]
+    20 x ball spring plungers (detents): 0.80 -> 16.00 USD [guessed]
+     2 x main pack 8S, 60 Wh usable class, >= 45 C (two 4S packs in series): 55.00 -> 110.00 USD [guessed]
+     1 x flight controller with IMU: 40.00 -> 40.00 USD [guessed]
+     4 x rotor main bearings, 6806/6808 thin section: 6.00 -> 24.00 USD [guessed; 61806 search-summary USD 6.45 zoro.com]
+     4 x gimbal bearings 688ZZ: 1.00 -> 4.00 USD [guessed]
+     1 x Hirth cam springs, push rod, hardware: 8.00 -> 8.00 USD [guessed]
+     1 x TPU filament 0.5 kg (foot ring, toe pads): 20.00 -> 20.00 USD [guessed]
+     3 x PETG filament 1 kg spools: 20.00 -> 60.00 USD [guessed]
+     1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+     1 x silicone wire 20/22 AWG, connectors, polyfuses per arm: 35.00 -> 35.00 USD [guessed]
+
+== BOM H: 34 lines, total 2847 USD, actuators 37 (joint servos + gimbal 2 + Hirth 1 + 4 rotor motors) [calc on guessed prices]
+     4 x T-Motor MN6007II KV320 (2 per rotor): 95.00 -> 380.00 USD [guessed; spec search-summary https://store.tmotor.com/goods.php?id=1113]
+     4 x FOC ESC, VESC class, 8S, >= 50 A, encoder input: 110.00 -> 440.00 USD [guessed]
+     2 x AS5047P encoder board + magnet: 15.00 -> 30.00 USD [guessed]
+     2 x HTD 3M 15 mm belt + 2 x 20T alu pulleys + idler: 26.00 -> 52.00 USD [guessed]
+    15 x Feetech STS3215 12 V bus servo: 22.00 -> 330.00 USD [guessed; repo buy-sheet quotes Seeed https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html]
+     6 x Feetech STS3250 12 V bus servo (hip pitch): 99.00 -> 594.00 USD [guessed; search-summary openelab.io/products/feetech-sts3250-c001-ttl-servo]
+     6 x Feetech STS3032 6 V micro bus servo: 41.66 -> 249.96 USD [guessed; search-summary https://www.robotshop.com/products/feetech-6v-45-kg-serial-bus-servo]
+     6 x Feetech SCS0009 6 V micro bus servo: 16.00 -> 96.00 USD [guessed; repo joint-study catalog EUR 14.65]
+     5 x Waveshare / Feetech bus servo adapter: 4.99 -> 24.95 USD [guessed; repo buy-sheet]
+     3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+     4 x 2S 300 mAh LiPo (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+     2 x 2S charger IC board + fuel gauge per rotor: 6.00 -> 12.00 USD [guessed]
+     3 x 12 V 3 A boost module: 6.00 -> 18.00 USD [guessed]
+     7 x 6 V 3 A mini buck (one per arm + spare): 3.00 -> 21.00 USD [guessed]
+     1 x 12 V 20 A buck for the pogo rail: 20.00 -> 20.00 USD [guessed]
+     2 x 16-way pogo pin connector pair, concentric pads: 10.00 -> 20.00 USD [guessed]
+     6 x 51100 thrust bearing (feather yoke): 2.00 -> 12.00 USD [guessed]
+    12 x 6800ZZ radial bearing (feather yoke): 1.50 -> 18.00 USD [guessed]
+    60 x MR63/MR85 knuckle bearings: 0.60 -> 36.00 USD [guessed]
+    36 x flanged polymer bushes: 0.50 -> 18.00 USD [guessed]
+     6 x GT2 9 mm belt + 12T/24T pulleys (knee; 24T fits under the 12 mm pin depth): 5.00 -> 30.00 USD [guessed]
+     1 x telescoping pole foot: compression spring, PTFE bush, steel guide pin: 6.00 -> 6.00 USD [guessed]
+     1 x steel dowel pins 3-6 mm, hard cone-stop pins: 20.00 -> 20.00 USD [guessed]
+     2 x M4 steel tie rods + nuts (hub spider): 6.00 -> 12.00 USD [guessed]
+    30 x ball spring plungers (detents): 0.80 -> 24.00 USD [guessed]
+     2 x main pack 8S, 60 Wh usable class, >= 45 C (two 4S packs in series): 55.00 -> 110.00 USD [guessed]
+     1 x flight controller with IMU: 40.00 -> 40.00 USD [guessed]
+     4 x rotor main bearings, 6806/6808 thin section: 6.00 -> 24.00 USD [guessed; 61806 search-summary USD 6.45 zoro.com]
+     4 x gimbal bearings 688ZZ: 1.00 -> 4.00 USD [guessed]
+     1 x Hirth cam springs, push rod, hardware: 8.00 -> 8.00 USD [guessed]
+     1 x TPU filament 0.5 kg (foot ring, toe pads): 20.00 -> 20.00 USD [guessed]
+     3 x PETG filament 1 kg spools: 20.00 -> 60.00 USD [guessed]
+     1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+     1 x silicone wire 20/22 AWG, connectors, polyfuses per arm: 35.00 -> 35.00 USD [guessed]
+
+== ROUND 2 SCORES (V2 and V4 are the rebuilt R2 versions, V3 is corrected by its attack, others common-basis rough; C8 = closure only)
+id     C1    C2    C3    C4    C5    C6    C7    C8   total
+V2   1.19  7.41  6.72  6.00  9.00  8.00 10.00  5.00   6.38
+V4   0.00  9.88  6.72  4.00  9.00  8.00 10.00  5.00   6.31
+V5   0.00  6.59 10.00  7.00  4.00  8.00 10.00  5.00   5.93
+V6   2.07  5.45  2.31  7.00  7.00  8.00 10.00  5.00   5.61
+V8   3.98  4.14  2.31  7.00  6.00  8.00 10.00  5.00   5.60
+V7   2.28  4.14  2.72 10.00  6.00  6.00 10.00  2.00   5.40
+V3   1.49  3.70  3.12  3.00  8.00  9.00 10.00  5.00   4.92
+V1   5.44  0.00  1.15  0.00  5.00  3.00  8.00  5.00   3.04
+rank: ['V2', 'V4', 'V5', 'V6', 'V8', 'V7', 'V3', 'V1']
+flight gate (C1 > 0, i.e. > 1.5 min on 60 Wh within the continuous torque limit): ['V2', 'V6', 'V8', 'V7', 'V3', 'V1']
+
+== SENSITIVITY
+base                                   V2 6.38 V4 6.31 V5 5.93 V6 5.61 V8 5.60
+weight C1 x0.7                         V4 6.72 V2 6.72 V5 6.32 V6 5.84 V8 5.70
+weight C1 x1.3                         V2 6.04 V4 5.89 V5 5.54 V8 5.49 V6 5.38
+weight C2 x0.7                         V2 6.31 V4 6.07 V5 5.88 V8 5.69 V6 5.62
+weight C2 x1.3                         V4 6.54 V2 6.45 V5 5.97 V6 5.60 V8 5.50
+FM x0.85                               V4 6.31 V2 6.16 V5 5.93 V6 5.24 V7 5.14
+FM x1.15                               V2 6.60 V4 6.34 V5 5.93 V8 5.90 V6 5.86
+pack 80 Wh (+147 g)                    V2 6.84 V4 6.53 V5 5.93 V6 5.61 V8 5.60
+pack 100 Wh (+293 g)                   V2 7.26 V4 6.31 V5 5.93 V6 5.61 V8 5.60
+flight gate                            V2 6.38 V6 5.61 V8 5.60 V7 5.40 V3 4.92  (gated)
+flight gate, pack 80 Wh                V2 6.84 V4 6.53 V6 5.61 V8 5.60 V7 5.40  (gated)
+  Q FM 0.33 equiv (x0.73) : M 6.69 kg, hover 1.28 min (annulus 1.16), Q/continuous 1.16, thrust margin 1.05 [calc]
+  Q FM rule               : M 6.69 kg, hover 1.74 min (annulus 1.57), Q/continuous 0.85, thrust margin 1.29 [calc]
+  Q FM x1.15              : M 6.69 kg, hover 1.99 min (annulus 1.80), Q/continuous 0.74, thrust margin 1.42 [calc]
+  Q pack 80 Wh            : M 6.83 kg, hover 2.25 min (annulus 2.03), Q/continuous 0.87, thrust margin 1.51 [calc]
+  Q pack 100 Wh           : M 6.98 kg, hover 2.72 min (annulus 2.46), Q/continuous 0.89, thrust margin 1.48 [calc]
+  H FM 0.33 equiv (x0.73) : M 7.68 kg, hover 0.99 min (annulus 0.88), Q/continuous 1.33, thrust margin 0.88 [calc]
+  H FM rule               : M 7.68 kg, hover 1.34 min (annulus 1.20), Q/continuous 0.97, thrust margin 1.05 [calc]
+  H FM x1.15              : M 7.68 kg, hover 1.54 min (annulus 1.37), Q/continuous 0.85, thrust margin 1.07 [calc]
+  H pack 80 Wh            : M 7.82 kg, hover 1.74 min (annulus 1.56), Q/continuous 0.99, thrust margin 1.03 [calc]
+  H pack 100 Wh           : M 7.97 kg, hover 2.12 min (annulus 1.89), Q/continuous 1.01, thrust margin 1.01 [calc]
+
+wrote final_round2.json

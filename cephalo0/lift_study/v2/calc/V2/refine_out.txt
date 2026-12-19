@@ -1,0 +1,253 @@
+== CALIBRATION
+Cd_ref 0.1204: equal split, Cl 0.538 on both rotors, M 6.134 kg reproduces the study method at FM 0.4 [calc]
+check rotor A rpm 2061 (rough 2107), profile share 54 % of rotor power [calc]
+
+== OPTION SWEEP (trimmed coax: T_A + T_B = Mg, Q_A = Q_B, per-rotor collective free, min power)
+B4 | D0 | knee 1.0:1 | M 6.154 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1854 B 2139 | Q 3.48 / lim 3.60 = 0.967 (belt A 1.0 B 1.0) | FM_eff 0.428 | hover 1.97 min (main pack only 2.02) [calc]
+B4 | D0 | knee 2.0:1 | M 6.202 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1861 B 2148 | Q 3.51 / lim 3.60 = 0.975 (belt A 1.0 B 1.0) | FM_eff 0.428 | hover 1.95 min (main pack only 1.99) [calc]
+B4 | D1 | knee 1.0:1 | M 5.930 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1820 B 2100 | Q 3.36 / lim 3.65 = 0.920 (belt A 3.5 B 3.0) | FM_eff 0.428 | hover 2.08 min (main pack only 2.13) [calc]
+B4 | D1 | knee 2.0:1 | M 5.978 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1827 B 2109 | Q 3.38 / lim 3.65 = 0.928 (belt A 3.4 B 3.0) | FM_eff 0.428 | hover 2.06 min (main pack only 2.11) [calc]
+B4 | D2 | knee 1.0:1 | M 5.926 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1819 B 2099 | Q 3.35 / lim 2.87 = 1.169 (belt A 2.6 B 2.2) | FM_eff 0.428 | hover 2.08 min (main pack only 2.13) [calc]
+B4 | D2 | knee 2.0:1 | M 5.974 kg | Cl A 0.65 B 0.65 | T share A 0.487 | rpm A 1827 B 2108 | Q 3.38 / lim 2.87 = 1.179 (belt A 2.6 B 2.2) | FM_eff 0.428 | hover 2.06 min (main pack only 2.11) [calc]
+B5 | D0 | knee 1.0:1 | M 6.243 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1893 B 1900 | Q 3.63 / lim 3.60 = 1.008 (belt A 1.0 B 1.0) | FM_eff 0.427 | hover 1.99 min (main pack only 2.04) [calc]
+B5 | D0 | knee 2.0:1 | M 6.291 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1900 B 1908 | Q 3.66 / lim 3.60 = 1.016 (belt A 1.0 B 1.0) | FM_eff 0.427 | hover 1.97 min (main pack only 2.02) [calc]
+B5 | D1 | knee 1.0:1 | M 6.019 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1858 B 1866 | Q 3.50 / lim 4.13 = 0.847 (belt A 3.4 B 3.4) | FM_eff 0.427 | hover 2.10 min (main pack only 2.15) [calc]
+B5 | D1 | knee 2.0:1 | M 6.067 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1866 B 1873 | Q 3.53 / lim 4.13 = 0.853 (belt A 3.4 B 3.4) | FM_eff 0.427 | hover 2.07 min (main pack only 2.13) [calc]
+B5 | D2 | knee 1.0:1 | M 6.015 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1858 B 1865 | Q 3.50 / lim 3.26 = 1.073 (belt A 2.5 B 2.5) | FM_eff 0.427 | hover 2.10 min (main pack only 2.15) [calc]
+B5 | D2 | knee 2.0:1 | M 6.063 kg | Cl A 0.65 B 0.65 | T share A 0.501 | rpm A 1865 B 1873 | Q 3.52 / lim 3.26 = 1.081 (belt A 2.5 B 2.5) | FM_eff 0.427 | hover 2.08 min (main pack only 2.13) [calc]
+
+== LEG CHECK PER CANDIDATE (crawl duty 0.85, sway 45 mm, rf 185, belly 40, stride 60)
+B4 D0 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.72, hip roll (3:1) 0.61, knee (1.0:1) 1.41}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B4 D0 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.72, hip roll (3:1) 0.61, knee (2.0:1) 0.75}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B4 D1 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.69, hip roll (3:1) 0.59, knee (1.0:1) 1.36}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B4 D1 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.70, hip roll (3:1) 0.59, knee (2.0:1) 0.72}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B4 D2 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.69, hip roll (3:1) 0.59, knee (1.0:1) 1.36}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B4 D2 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.70, hip roll (3:1) 0.59, knee (2.0:1) 0.72}, margin 22.9 mm, reach True, min cos(tibia) -0.41 [calc]
+B5 D0 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.73, hip roll (3:1) 0.62, knee (1.0:1) 1.50}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+B5 D0 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.73, hip roll (3:1) 0.62, knee (2.0:1) 0.80}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+B5 D1 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.70, hip roll (3:1) 0.59, knee (1.0:1) 1.45}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+B5 D1 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.71, hip roll (3:1) 0.60, knee (2.0:1) 0.77}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+B5 D2 knee 1.0:1: servo/rated {hip pitch (2.5:1) 0.70, hip roll (3:1) 0.59, knee (1.0:1) 1.45}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+B5 D2 knee 2.0:1: servo/rated {hip pitch (2.5:1) 0.71, hip roll (3:1) 0.60, knee (2.0:1) 0.77}, margin 22.9 mm, reach True, min cos(tibia) -0.40 [calc]
+
+PICK: B5 (B keeps 5 segments, 25 mm tip) | D1 MN6007II KV320 + HTD3M belt, 8S | knee 2.0:1 -> C1 2.87, M 6.067 kg, hover 2.07 min, Q ratio 0.853 [calc: highest C1 among rows with all stance servos <= 0.85 x rated, then lowest mass]
+
+== MASS BUDGET (refined)
+core: repo 3.50 x 1.05 = 3.675 kg [repo] - 2 x RO80 0.352 [search-summary] + 2 x drive 0.240 = 3.451 kg [calc]
+arm A: segments [116.2, 53.0, 50.0, 50.0, 22.0] g + root group 234 g = 525 g [calc: skin 1.2 mm x 1.45 PETG + 4 g hw + 1.5 g wire + motor + 8 g toggle per knuckle; knee gear 12 g if 1.5:1; 6 V buck 3 g]
+arm B: segments [116.2, 53.0, 50.0, 50.0, 16.6] g + root group 234 g = 520 g [calc: skin 1.2 mm x 1.45 PETG + 4 g hw + 1.5 g wire + motor + 8 g toggle per knuckle; knee gear 12 g if 1.5:1; 6 V buck 3 g]
+root group per arm: {'hip pitch STS3215': 55, 'hip roll / feather STS3215': 55, 'root fitting + lock bolt hw': 35, 'roll yoke: 51100 + 2 radial bearings + housing': 45, 'printed 2.5:1 (pitch) + 3:1 (feather) gear pairs': 30, 'root over-centre toggle': 8, 'centrifugal min-pitch pawl (flyweight + spring)': 6} [repo rough list, guessed items; + 6 g CF pawl]
+shell/body additions: {'rotor packs 2 x 2S 300 mAh LiPo': 40.0, 'rotor 12 V boost + ORing, 2 rotors': 24.0, 'rotor ESP32 + half-duplex bus adapter, 2 rotors': 16.0, 'rotor balance masses opposite the packs': 20.0, 'pogo blocks on the Hirth collars, 2 interfaces': 40.0, 'body 12 V 20 A buck feeding the pogo rail': 30.0, 'Hirth: 2 sliding collars + 2 hub tooth rings [repo v2 locks O2 19.2 g each]': 76.8, 'Hirth engage: 1 STS3215 + over-centre cam + push rod in the mast + springs': 75.0, 'fixed pole foot ring on the mast end (TPU pad) [new]': 25.0, 'Cardan gimbal: 2 STS3215 + ring + 4 bearings': 180.0} sum 527 g [guessed items unless tagged]
+M = 6.067 kg, W = 59.5 N [calc]  (rough 6.134 kg)
+
+== BLADE AND ROTOR (refined, trimmed)
+rotor A: r_root 136.4 mm, R 362.4 mm, blade 226 mm, chord 78 -> 65 mm (mean 68.8), solidity 0.075, t/c (centre) 0.310; thrust 29.8 N; Cl 0.65 (CT/sigma 0.108); 1866 rpm, tip 70.8 m/s (M 0.21), Re(0.75R) 244k; P 689 W (profile 51 %); Q 3.53 N m [calc]
+rotor B: r_root 152.0 mm, R 363.0 mm, blade 211 mm, chord 78 -> 65 mm (mean 69.1), solidity 0.070, t/c (centre) 0.314; thrust 29.7 N; Cl 0.65 (CT/sigma 0.108); 1873 rpm, tip 71.2 m/s (M 0.21), Re(0.75R) 246k; P 692 W (profile 51 %); Q 3.53 N m [calc]
+total shaft 1381 W, FM_eff 0.427 (study anchor 0.4, cited low-Re plate value 0.42); rotor hold 41.5 W; bus 1735 W; hover 2.07 min on 60 Wh (main pack only: 2.13) [calc]
+min-torque trim instead: Cl A 0.49 B 0.49, Q 3.43 N m, shaft 1548 W [calc]
+untrimmed equal Cl 0.538, equal split: Q A 3.44 vs B 3.45 N m -> yaw imbalance -0.01 N m [calc]
+rough geometry (B4) untrimmed: Q A 3.48 vs B 3.31 N m -> 0.17 N m unbalanced yaw; the rough scored A alone. B5 equalises the two rotors, so trim is small [calc]
+  FM anchor 0.42: hover 2.17 min, Q 3.37 N m (0.82 of limit), rpm A 1865 B 1874 [calc, Cd scaled]
+  FM anchor 0.33: hover 1.74 min, Q 4.23 N m (1.02 of limit), rpm A 1866 B 1873 [calc, Cd scaled]
+  FM anchor 0.45: hover 2.31 min, Q 3.16 N m (0.76 of limit), rpm A 1865 B 1874 [calc, Cd scaled]
+
+== DRIVE (what replaces the RO80 direct hub; no slip ring)
+D0 RO80 KV105 hub, direct, 8S: ratio A 1.0 B 1.0, rotor Q limit 3.60 N m, hover Q/limit 0.980, hover rpm / loaded no-load A 0.67 B 0.67. Q limit 3.6 N m = ESC limit [repo rev6]; continuous 1.3 N m [search-summary: RO80 KV105 continuous 1.3 N m, peak 4 N m, 50 A peak, Kt 0.087, 352 g Hall version; https://www.cubemars.com/goods-1158-RO80+KV105-Standard-with-hall.html] [calc]
+D1 MN6007II KV320 + HTD3M belt, 8S: ratio A 3.4 B 3.4, rotor Q limit 4.13 N m, hover Q/limit 0.853, hover rpm / loaded no-load A 0.75 B 0.75; motor current at hover 37.7 A of 44.2 A (180 s), motor power 689 W of 1040 W (180 s, with prop airflow; enclosed here). [search-summary: T-Motor MN6007II KV320, 6S rated, peak current 44.2 A and 1040 W for 180 s, 161 g; https://store.tmotor.com/goods.php?id=1113 (listings disagree, see report)]; belt eta 0.96, pulleys/mount/encoder 79 g [guessed]; 8S is above its 6S rating [calc]
+D2 MN6007II KV160 + HTD3M belt, 12S: ratio A 2.5 B 2.5, rotor Q limit 3.26 N m, hover Q/limit 1.082, hover rpm / loaded no-load A 0.73 B 0.73; motor current at hover 25.6 A of 23.7 A (180 s), motor power 689 W of 1120 W (180 s, with prop airflow; enclosed here). [search-summary: T-Motor MN6007II KV160, 12S, 23.7 A and 1120 W for 180 s, 159 g; https://vegadrones.in/?p=2429]; same belt parts [guessed] [calc]
++30 % thrust (climb/gust): Q 4.58 N m vs limit 4.13 -> 1.11 [calc]
+belt: HTD 3M, 15 mm, motor pulley 20T (pitch r 9.5 mm), rotor pulley 68T printed on the hub; tight-side pull 114 N at hover, belt speed 6.3 m/s [calc, belt rating not looked up]
+
+== CENTRIFUGAL AND BLADE LOADS (hover; x1.30 at +30 % thrust)
+rotor A: root pull 2565 N (x1.3 3334), knuckle-1 pull 1813 N, feather thrust bearing 3121 N vs 51100 C0 14 kN [repo v2 pitch_mech] SF 4.5; motor g-levels [('STS3215', 659), ('STS3032', 865), ('STS3032', 1021), ('STS3032', 1176)]; flap moment at the root 2.12 N m per blade (into the over-centre toggle); propeller moment at 14 deg 0.98 N m + aero 0.15 N m per blade [calc]
+rotor B: root pull 2683 N (x1.3 3488), knuckle-1 pull 1855 N, feather thrust bearing 3316 N vs 51100 C0 14 kN [repo v2 pitch_mech] SF 4.2; motor g-levels [('STS3215', 726), ('STS3032', 934), ('STS3032', 1091), ('STS3032', 1248)]; flap moment at the root 1.93 N m per blade (into the over-centre toggle); propeller moment at 14 deg 0.97 N m + aero 0.15 N m per blade [calc]
+  root pin d5 (304 dowel), lugs 2 x 10 mm: shear 68 MPa vs 0.6 x 205 = 123 [guessed 304 yield]; lug bearing 26.8 MPa vs PETG 39 [repo v2 locks] [calc]
+  knuckle-1 pin d4, lugs 2 x 8 mm: shear 74 MPa vs 0.6 x 205 = 123 [guessed 304 yield]; lug bearing 29.0 MPa vs PETG 39 [repo v2 locks] [calc]
+  root pin d6, lugs 2 x 12 mm (refined): shear 47 MPa vs 0.6 x 205 = 123 [guessed 304 yield]; lug bearing 18.6 MPa vs PETG 39 [repo v2 locks] [calc]
+  lift on a blade acts anti-curl (tips up): it loads the hand3 back stops, not the knuckle servos; before spin-up gravity curls the tips down and the straight-end toggles hold it [calc sign, repo cephalo2 hand3e/hand3_finger.py stop tooth]
+
+== FEATHER (root roll STS3215 through a printed 3:1, 51100 + 2 radial bearings)
+rotor A: hold 1.13 N m per blade -> servo 0.42 N m = 0.43 x rated, 0.14 x stall [calc]
+rotor B: hold 1.13 N m per blade -> servo 0.42 N m = 0.43 x rated, 0.14 x stall [calc]
+the propeller and Cm moments both push toward flat pitch at every pitch above zero, so the 3:1 backlash is always taken up on the same flank: it becomes a fixed offset trimmed on the bench, not a scatter [calc sign]
+blade-to-blade pitch error budget (deg): {encoder 0.029, deadband 0.059, servo_comp 0.100, gear_flex 0.100, bench_trim 0.150} -> RSS 0.22, sum 0.44 [calc; 4096 counts/rev, deadband 2 counts, servo compliance 0.3 deg at the horn and gear flex 0.1 deg guessed, bench trim 0.15 guessed]
+lift slope fitted to Cl 0.538 at 16.0 deg: a = 2.07 /rad (0.33 x 2 pi) [calc]
+thrust at fixed rpm vs pitch (fraction of the 16 deg thrust): {-3.9: 0.0, 0.0: 0.14, 6.0: 0.44, 10.0: 0.66, 12.0: 0.77, 14.0: 0.89, 16.0: 1.0, 20.0: 1.23} [calc]
+hover collective about 20.1 deg (A, Cl 0.65); zero-thrust spin-up at -3.9 deg geometric; CF min-pitch pawl at 10.0 deg keeps 0.53 of hover thrust at hover rpm; holding hover would need +37 % rpm vs +14 % available: the pawl turns a feather brown-out into a fast descent (0.69 W at full rpm), not a flip [calc]
+yaw by differential collective at constant thrust: dQ/dtheta A 0.019, B 0.019 N m/deg (Cl per deg 0.018, half the 2D slope for inflow feedback, guessed) [calc]
+yaw by differential rpm: +1 % rpm on one rotor -> +0.071 N m and +2 % of its thrust (repo quotes 0.13 N m per 1 %) [calc]
+
+== FLIGHT CONTROL (2-axis Cardan chassis gimbal under the mast)
+authority 0.305 N m per axis (1.2 kg x 100 mm x sin 15.0); servo hold 0.30 N m = 0.31 x rated [calc]
+steady demand: CG error 0.10 N m (= 1.7 mm at 60 N) -> 33 % of authority [calc]
+1P pitch-error moment 0.118 N m oscillating at 31/31 Hz (filtered by the body; adds vibration, not trim) [calc]
+3 m/s edgewise gust: rigid-rotor moment A 0.47, B 0.47 N m; counter-rotation cancels all but 0.004 N m; body drag moment 0.011 N m -> gust total 0.015 N m [calc]
+with a 10 % A/B mismatch (rpm, Cl or chord) the residual is 0.047 N m -> CG + gust 0.159 N m; the inflow-gradient pitch moment of a rigid rotor is NOT modelled [calc]
+CG error + 3 m/s gust = 0.115 N m vs authority 0.305 -> margin 2.65x; gust limit for the remainder 40.5 m/s (linear) [calc]
+rotor inertia A 0.043, B 0.047 kg m2; H A 8.3, B 9.2, net 0.8 N m s; a full-authority moment precesses the net momentum at 0.369 rad/s, so pitch and roll couple: feed-forward the cross axis [calc]
+gimbal: chassis J 0.0160 kg m2 about the pivot; 15 deg move at 0.317 s/60 deg -> 0.079 s; attitude loop about 1-2 Hz [calc, guessed loop rule]
+
+TAKE-OFF on a fixed pole foot: TPU ring r 25 mm, 3 mm proud of cap A on the mast end (beside the repo sensor board); CG 93 mm above the floor; foot tip angle 15.0 deg; static hold 1.49 N m before thrust, 0.15 N m at 90 % thrust; past the foot edge it rests on cap A with the CG below the centre (self-righting) [calc]
+blade-tip ground strike angle (deg) by coning: {A 0 deg: 10.9, B 0 deg: 15.3, A 5 deg: 14.4, B 5 deg: 18.4, A 8 deg: 16.5, B 8 deg: 20.3} [calc]
+landing normal 0.5 m/s, TPU 8 mm: 1.6 g, foot/mast 95 N; rotor A (about 1.25 kg) axial into its mast bearing 20 N; arm root flap moment 0.8 N m into the root toggle (arm 0.5 kg at 100 mm) [calc, foot crush guessed]
+landing hard 1.5 m/s: 14.3 g, foot/mast 853 N; rotor A (about 1.25 kg) axial into its mast bearing 176 N; arm root flap moment 7.0 N m into the root toggle (arm 0.5 kg at 100 mm) [calc, foot crush guessed]
+landing motor cut 1 m drop: 125.0 g, foot/mast 7440 N; rotor A (about 1.25 kg) axial into its mast bearing 1533 N; arm root flap moment 61.3 N m into the root toggle (arm 0.5 kg at 100 mm) [calc, foot crush guessed]
+landing never loads the Hirth: the rotors still turn on their bearings when the foot touches; the lock engages after spin-down [design]
+
+== HOW FAR CAN THE KNEE KNUCKLE CURL (66 x 28 mm femur, 40 x 16 mm tibia segment, pin depth from the outer face, palm relief)
+max curl deg by (pin depth mm, relief seg1 mm, relief seg2 mm): {'(5, 0, 0)': 1, '(5, 11, 8)': 61, '(5, 20, 15)': 94, '(5, 25, 20)': 108, '(5, 30, 25)': 118, '(7, 0, 0)': 2, '(7, 11, 8)': 69, '(7, 20, 15)': 102, '(7, 25, 20)': 115, '(7, 30, 25)': 125, '(9, 0, 0)': 2, '(9, 11, 8)': 78, '(9, 20, 15)': 111, '(9, 25, 20)': 123, '(9, 30, 25)': 132} [calc]
+design knee: pin 7 mm under the outer face (own-segment CF then acts anti-curl into the back stop), reliefs (25, 20) mm -> 115 deg; a 25 mm relief cuts into a servo pocket at the knee end, so the knee STS3215 sits at the hip end of segment 1 and drives the knee pin by a GT2 9 mm belt 16T -> 32T (2:1) [design; belt rating not looked up]
+distal knuckle (16 mm both sides, pin 5 mm deep, 8 mm reliefs): 72 deg vs stow 15.3 + toe 40 [calc]
+pre-curled tibia (K2, K3 on their curled-end toggles, the ball-mode pose): chord 117.2 mm, turned 15.3 deg in the curl sense, so the knee needs 15.3 deg less bend [calc]
+
+== LEGS (roll-yoke 3-DOF leg; legs_sweep crawl and IK, refined lever arms)
+straight     rf 185 belly 50 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.86 x rated, roll -28..31, knee bend needed 140 deg (cap 115), least bend -56 (must be < 0), reach True, C2 7.25 [calc]
+straight     rf 185 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.86 x rated, roll -27..31, knee bend needed 140 deg (cap 115), least bend -49 (must be < 0), reach True, C2 7.60 [calc]
+straight     rf 185 belly 60 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.79 x rated, roll -26..29, knee bend needed 133 deg (cap 115), least bend -44 (must be < 0), reach True, C2 7.51 [calc]
+straight     rf 185 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.79 x rated, roll -25..29, knee bend needed 133 deg (cap 115), least bend -35 (must be < 0), reach True, C2 7.84 [calc]
+straight     rf 193 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -28..31, knee bend needed 138 deg (cap 115), least bend -49 (must be < 0), reach True, C2 7.51 [calc]
+straight     rf 193 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.75 x rated, roll -27..31, knee bend needed 137 deg (cap 115), least bend -40 (must be < 0), reach True, C2 7.84 [calc]
+straight     rf 193 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -26..29, knee bend needed 131 deg (cap 115), least bend -34 (must be < 0), reach True, C2 7.51 [calc]
+straight     rf 193 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.75 x rated, roll -25..29, knee bend needed 131 deg (cap 115), least bend -21 (must be < 0), reach True, C2 7.84 [calc]
+straight     rf 200 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -28..31, knee bend needed 135 deg (cap 115), least bend -41 (must be < 0), reach True, C2 7.36 [calc]
+straight     rf 200 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.79 x rated, roll -27..31, knee bend needed 135 deg (cap 115), least bend -30 (must be < 0), reach True, C2 7.84 [calc]
+straight     rf 200 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -26..29, knee bend needed 129 deg (cap 115), least bend -21 (must be < 0), reach True, C2 7.32 [calc]
+straight     rf 200 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.80 x rated, roll -25..29, knee bend needed 999 deg (cap 115), least bend -8 (must be < 0), reach False, C2 7.84 [calc]
+K2 curled    rf 185 belly 50 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.85 x rated, roll -28..31, knee bend needed 129 deg (cap 115), least bend -45 (must be < 0), reach True, C2 7.28 [calc]
+K2 curled    rf 185 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.85 x rated, roll -27..31, knee bend needed 129 deg (cap 115), least bend -38 (must be < 0), reach True, C2 7.62 [calc]
+K2 curled    rf 185 belly 60 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.78 x rated, roll -26..29, knee bend needed 123 deg (cap 115), least bend -32 (must be < 0), reach True, C2 7.51 [calc]
+K2 curled    rf 185 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.78 x rated, roll -25..29, knee bend needed 122 deg (cap 115), least bend -22 (must be < 0), reach True, C2 7.84 [calc]
+K2 curled    rf 193 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -28..31, knee bend needed 127 deg (cap 115), least bend -37 (must be < 0), reach True, C2 7.51 [calc]
+K2 curled    rf 193 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.74 x rated, roll -27..31, knee bend needed 127 deg (cap 115), least bend -28 (must be < 0), reach True, C2 7.84 [calc]
+K2 curled    rf 193 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -26..29, knee bend needed 121 deg (cap 115), least bend -21 (must be < 0), reach True, C2 7.51 [calc]
+K2 curled    rf 193 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.75 x rated, roll -25..29, knee bend needed 121 deg (cap 115), least bend -6 (must be < 0), reach True, C2 7.84 [calc]
+K2 curled    rf 200 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -28..31, knee bend needed 125 deg (cap 115), least bend -29 (must be < 0), reach True, C2 7.36 [calc]
+K2 curled    rf 200 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.79 x rated, roll -27..31, knee bend needed 124 deg (cap 115), least bend -17 (must be < 0), reach True, C2 7.84 [calc]
+K2 curled    rf 200 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -26..29, knee bend needed 119 deg (cap 115), least bend -8 (must be < 0), reach True, C2 7.32 [calc]
+K2 curled    rf 200 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.80 x rated, roll -25..29, knee bend needed 999 deg (cap 115), least bend 3 (must be < 0), reach False, C2 7.84 [calc]
+K2+K3 curled rf 185 belly 50 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.84 x rated, roll -28..31, knee bend needed 123 deg (cap 115), least bend -37 (must be < 0), reach True, C2 7.34 [calc]
+K2+K3 curled rf 185 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.84 x rated, roll -27..31, knee bend needed 123 deg (cap 115), least bend -29 (must be < 0), reach True, C2 7.68 [calc]
+K2+K3 curled rf 185 belly 60 duty 0.85 sway 60: margin 30.1 mm, worst servo 0.76 x rated, roll -26..29, knee bend needed 117 deg (cap 115), least bend -23 (must be < 0), reach True, C2 7.51 [calc]
+K2+K3 curled rf 185 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.76 x rated, roll -25..29, knee bend needed 116 deg (cap 115), least bend -12 (must be < 0), reach True, C2 7.84 [calc]
+K2+K3 curled rf 193 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -28..31, knee bend needed 121 deg (cap 115), least bend -29 (must be < 0), reach True, C2 7.51 [calc]
+K2+K3 curled rf 193 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.73 x rated, roll -27..31, knee bend needed 121 deg (cap 115), least bend -19 (must be < 0), reach True, C2 7.84 [calc]
+K2+K3 curled rf 193 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.77 x rated, roll -26..29, knee bend needed 115 deg (cap 115), least bend -11 (must be < 0), reach True, C2 7.51 [calc]
+K2+K3 curled rf 193 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.75 x rated, roll -25..29, knee bend needed 999 deg (cap 115), least bend 6 (must be < 0), reach False, C2 7.84 [calc]
+K2+K3 curled rf 200 belly 50 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -28..31, knee bend needed 118 deg (cap 115), least bend -20 (must be < 0), reach True, C2 7.36 [calc]
+K2+K3 curled rf 200 belly 50 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.79 x rated, roll -27..31, knee bend needed 118 deg (cap 115), least bend -6 (must be < 0), reach True, C2 7.84 [calc]
+K2+K3 curled rf 200 belly 60 duty 0.85 sway 60: margin 30.2 mm, worst servo 0.84 x rated, roll -26..29, knee bend needed 113 deg (cap 115), least bend 11 (must be < 0), reach True, C2 7.32 [calc]
+K2+K3 curled rf 200 belly 60 duty 0.9 sway 60: margin 36.8 mm, worst servo 0.80 x rated, roll -25..29, knee bend needed 999 deg (cap 115), least bend 4 (must be < 0), reach False, C2 7.84 [calc]
+rows that pass reach, servo <= 0.85 rated, roll span <= 70 deg, knee <= 115 deg, duty 0.85: 1
+careful-mode alternative (same stance, duty 0.90): margin 36.8 mm, C2 7.84, at 2/3 of the speed [calc]
+PICK tibia K2+K3 curled, stance rf 193 mm, belly 60 mm, duty 0.85, sway cap 60 mm: margin 30.2 mm (after 1.5 mm CG tol), sway 60 mm, peak foot 30.3 N (0.509 W) [calc]
+  worst hip: joint 1.80 N m = foot 20.6 N x lever 93 mm (pose hip -5, knee -71, roll 19 deg) [calc]
+  worst knee: joint 1.23 N m = foot 30.0 N x lever -41 mm (pose hip -33, knee -77, roll 15 deg) [calc]
+  worst lat: joint 2.11 N m = foot 28.5 N x lever 46 mm (pose hip -34, knee -74, roll 18 deg) [calc]
+  servo torque (N m) and x rated: {'hip pitch (2.5:1)': (0.76, 0.77), 'hip roll (3:1)': (0.74, 0.76), 'knee (2.0:1)': (0.65, 0.66)} [calc, gear eta 0.95]
+  distal knuckles: min cos(tibia) -0.35. Below 0 the foot is INBOARD of K2 (B legs at the inner stride end), so the load curls the tibia: up to 1.06 N m at K2. K2 and K3 stand on their curled-end toggles (dead-centre crank-rockers), which carry it both ways: coupler 132 N, STS3032 sees about 0.028 N m = 0.19 x rated [calc]
+  without the toggle K2 would need 1.06 N m = 2.4 x STS3032 stall: the toggle is load-bearing, not optional [calc]
+  stow arc A: 264 mm from the hinge to the mast keep-out vs arm 241 mm -> margin 23 mm [calc]
+  stow arc B: 233 mm from the hinge to the mast keep-out vs arm 226 mm -> margin 7 mm [calc]
+  knee drive fit in segment 1 (66 x 78 x 28): STS3215 body 45.2 mm long from 18 to 63 mm from the knee pin (clear of the 25 mm palm relief at the inner face), GT2 9 mm belt 16T -> 32T to a pulley on the knee pin; shaft span 35 of the 78 mm chord leaves room for the belt beside it [calc, layout]
+  hip pitch (femur elevation): stance -37 to 3 deg; +30 mm lift adds {'A': (26.7, -22.5), 'B': (26.3, -28.4)}; flight 0; stow A 72 / B 84 -> joint range -37 to 84 deg, servo x2.5 = 304 deg of 360 [calc]
+  knee joint: stance -86 to -11 deg (curl sense; tibia chord -101 to -27, minus the 15.3 deg pre-curl), with the 30 mm lift -115; stow curl 20.2; flight 0 on the back stop -> needs 115 deg vs 115 deg capacity (variant asked about 125) [calc]
+  with a 20 mm foot lift (flat floor) the knee needs 106 deg -> 9 deg margin; with 30 mm it has 0 [calc]
+  hip roll: stance -26 to 29 deg; flight feather -3.9 to +24; stow 0 -> yoke range -26 to 29, servo x3 = 164 deg [calc]
+  distal knuckles: stow curl 15.3 deg each; stance: K2, K3 on their curled-end toggles; toe K4 curls 20-40 deg in swing [calc]
+  swing: lift/lower 0.71 s, return roll 20 deg joint = 0.32 s, radial 0.17 s -> swing 0.76 s; cycle 5.04 s; step length 60 mm; speed 11.9 mm/s (0.043 km/h) [calc, loaded speed 0.7 x no-load guessed]
+  turning: tangential foot moves of +-20 mm at rf 193 -> about 6 deg per cycle [calc]
+  4-foot static lift at belly 4 mm (W/4 per foot): A: hip servo 0.45, knee servo 0.27 N m (q1 55, q2 -128), B: hip servo 0.35, knee servo -0.01 N m (q1 29, q2 -120) [calc]
+  4-foot static lift at belly 20 mm (W/4 per foot): A: hip servo 0.45, knee servo 0.16 N m (q1 39, q2 -119), B: hip servo 0.35, knee servo -0.06 N m (q1 14, q2 -108) [calc]
+  4-foot static lift at belly 60 mm (W/4 per foot): A: hip servo 0.45, knee servo 0.04 N m (q1 3, q2 -90), B: hip servo 0.35, knee servo -0.04 N m (q1 -21, q2 -71) [calc]
+
+== LOCKS AND PARK
+Hirth 24 T, r 40, face 6 mm, PETG: capacity 196 N m [repo v2 locks model]; walk yaw 10.5 N m (SF 19), 12 g leg drop 41.4 N m (SF 4.7) [calc]
+15 deg flank separation force: walk 30 N, drop 117 N -> over-centre cam preload 60 N holds walking, slips (fuse) in a hard drop [calc, preload guessed]
+spin-down: KE A 814 J, B 898 J; aero drag 3.5 + regen brake 4.1 N m -> about 1.2 s to stop (upper bound, aero torque falls with rpm); index by FOC + encoder to +-7 deg, Hirth flanks centre the rest [calc]
+index: 24 teeth = 15 deg; 2 arms per rotor need 180 deg symmetry only: 12 valid positions of 24; the FOC drive picks the slot pair [calc]
+
+== PER-JOINT MOTORS
+hip roll / feather: STS3215, 3:1 printed; stance 0.74 N m (0.76 x rated); flight hold 0.42 N m (0.43); root yoke on the rotor shell, r ~120 mm [calc]
+hip pitch: STS3215, 2.5:1 printed; stance 0.76 N m (0.77 x rated); flight hold 0.00 N m (0.00); root yoke; flight load in the over-centre toggle [calc]
+knee (K1): STS3215, 2.0:1; stance 0.65 N m (0.66 x rated); flight hold 0.00 N m (0.00); segment 1: through-thickness 24.7+4 = 28.7 mm vs 28.0 at the edge, 29.0 at the servo edge (spherical outer face); length 45.2 vs pitch 66; shaft span 35.0 vs chord 78 [calc]
+K2-K4 (A) / K2-K3(-K4) (B): STS3032, 1:1; stance 0.00 N m (0.00 x rated); flight hold 0.00 N m (0.00); segments 2-4: through-thickness 12.1+4 = 16.1 mm vs 15.5 at the edge, 16.2 at the servo edge (spherical outer face); length 23.2 vs pitch 40; shaft span 28.5 vs chord 65 [calc]
+distal STS3032 duty: stow curl and toe curl only, worst about 0.020 N m = 0.13 x rated (on the ground, arm horizontal) [calc approx]
+motor count: 15 STS3215 (12 leg, 2 gimbal, 1 Hirth) + 12 STS3032 + 2 rotor motors = 29 actuators; arm joints 24 [calc]
+bus per arm: one 3-wire Feetech TTL bus (12 V, GND, data) daisy-chained through every knuckle; 6 V buck in segment 2 feeds the STS3032s; worst root current 9.9 A (3 STS3215 stalled + STS3032 at half stall) -> 20 AWG silicone to K1, 22 AWG beyond; each knuckle carries a 1.5-turn flex coil beside the pin (bend r >= 6 mm), range 125 deg at K1 [calc, guessed wire rules]
+buses: rotor A bus 12 servos (or 10), rotor B bus 12 (or 10), body bus 3 (gimbal x2, Hirth); 1 Mbps sync-write about 1 ms, status reads about 0.3 ms per servo -> 100-200 Hz per bus [guessed protocol timings]
+rotor-side flight power 20.8 W per rotor (41.5 W total, feather servos 0.42 N m each); energy per flight (hover + 1 min spin) 1.06 Wh vs 2S 300 mAh 2.22 Wh x 0.8 x boost 0.88 = 1.56 Wh [calc]
+pogo (leg and ball mode): worst rotor draw 10.0 A at 12 V -> 16-way block: 6 x V+, 6 x GND at about 2 A per pin, 2 data, 2 spare [calc, 2 A per pin guessed]
+rotor pack at r 25 mm sees 98 g in flight: pouch fully potted in a printed pocket, tabs inboard; risk not removed [calc]
+
+== BOM (bought)
+    2 x T-Motor MN6007II KV320 (or KV160 for D2): 95.00 -> 190.00 USD [guessed price; spec search-summary]
+    2 x shelf FOC ESC (VESC-class) with SPI encoder input, 8S/12S, >= 50 A: 110.00 -> 220.00 USD [guessed]
+    2 x AS5047P encoder board + diametric magnet (motor shaft end): 15.00 -> 30.00 USD [guessed]
+    2 x HTD 3M 15 mm belt + 20T aluminium pulley + idler bearings: 18.00 -> 36.00 USD [guessed]
+   15 x Feetech STS3215 12 V: 22.00 -> 330.00 USD [repo-web Seeed buy-sheet]
+   12 x Feetech STS3032 6 V: 41.66 -> 499.92 USD [repo-web RobotShop]
+    3 x Waveshare bus servo adapter: 4.99 -> 14.97 USD [repo-web buy-sheet]
+    3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+    4 x 2S 300 mAh LiPo (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+    3 x 12 V 3 A boost module per rotor + spare: 6.00 -> 18.00 USD [guessed]
+    5 x 6 V 3 A mini buck per arm + spare: 3.00 -> 15.00 USD [guessed]
+    1 x 12 V 20 A buck (body pogo rail): 20.00 -> 20.00 USD [guessed]
+    2 x pogo pin connector pairs, 16-way: 10.00 -> 20.00 USD [guessed]
+    4 x 51100 thrust bearing: 2.00 -> 8.00 USD [guessed]
+    8 x 6800ZZ radial bearing: 1.50 -> 12.00 USD [guessed]
+   40 x MR63/MR85-class knuckle bearings: 0.60 -> 24.00 USD [guessed]
+   24 x flanged polymer bushes: 0.50 -> 12.00 USD [guessed]
+    1 x steel dowel pins 4-6 mm assortment: 15.00 -> 15.00 USD [guessed]
+   20 x ball spring plungers (detents): 0.80 -> 16.00 USD [guessed]
+    2 x main pack 60 Wh usable class (8S 2.7 Ah or 12S 1.8 Ah): 45.00 -> 90.00 USD [guessed]
+    1 x flight controller with IMU: 40.00 -> 40.00 USD [guessed]
+    4 x rotor main bearings, thin-section 6806/6808 class: 6.00 -> 24.00 USD [guessed]
+    4 x gimbal bearings 688ZZ: 1.00 -> 4.00 USD [guessed]
+    1 x Hirth cam springs, push rod, hardware: 8.00 -> 8.00 USD [guessed]
+    1 x TPU filament 0.5 kg (pole foot, toe pads): 20.00 -> 20.00 USD [guessed]
+    1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+    1 x wire (20/22 AWG silicone), connectors: 25.00 -> 25.00 USD [guessed]
+    2 x PETG filament 2 kg: 20.00 -> 40.00 USD [guessed]
+bought BOM 1814 USD, 170 bought items [calc]
+
+== FULL CYCLE (actuator, time, numbers, failure)
+1 ball, rest: none powered: Hirth cam over-centre, knuckles on curled-end toggles + ball detents, feather detent at 0, pogo mated. Numbers: closure step 0.72 mm. Failure: drop: Hirth flanks slip at 121 N separation (fuse), rotor index lost -> FOC re-index [calc/design]
+2 extend arms: 4 hip pitch STS3215 (2.5:1) + every knuckle servo drives its toggle to the straight end. Numbers: hip 84 deg = 210 deg servo, about 1.1 s; arms 65 mm above the floor at the A root. Failure: a toggle short of dead centre lets the tip droop under gravity -> servo position check before unlock [calc/design]
+3 unlock: Hirth STS3215 cam pulls both collars; pogo opens with them; rotor buses switch to the 2S packs + ESP32 radio. Numbers: cam stroke about 3 mm [guessed]. Failure: radio link or rotor pack not healthy -> abort, re-lock (pogo restores power) [calc/design]
+4 spin up: 2 MN6007II via belts, FOC, counter-rotating and torque-matched; collective -3.9 deg (zero thrust) then hover pitch; coning 5 deg. Numbers: about 3.9 s to 1866 rpm; CF pawl engages above about 1200 rpm; tips strike only past 14 deg tilt; foot holds 1.49 N m. Failure: one ESC trips -> the other rotor's torque spins the body on its foot: both brake at once [calc/design]
+5 fly: gimbal (2 STS3215) pitch/roll; differential collective and rpm for yaw; collective + rpm for thrust. Numbers: authority 0.305 N m vs CG 0.10 + 3 m/s gust 0.05 (10 % mismatch); hover 2.07 min; Q 3.53/4.13 N m. Failure: feather brown-out -> pawl 10 deg, fast descent; gimbal servo loss = no attitude control (single point) [calc/design]
+6 land, spin down: descend 0.5 m/s onto the fixed pole foot; collective to the pawl, then regen brake; pawl drops out below 1200 rpm. Numbers: 1.6 g, 95 N into the mast; never through the Hirth. Failure: tilt > 14 deg at touch-down strikes a tip; 1 m motor-cut drop is 7.4 kN (crash case) [calc/design]
+7 lock: FOC parks each rotor at a slot pair (+-7 deg), Hirth cam engages, flanks centre the rest, pogo mates. Numbers: stop in about 1.2 s. Failure: tooth-on-tooth: cam stalls -> nudge rotor 7 deg, retry [calc/design]
+8 legs down, stand: feather/roll to 0, K2+K3 to curled-end toggles, hip pitch down + knee curl until 4 feet touch, then lift. Numbers: from the foot: hip servo 0.45 N m, knee 0.27 N m (A); to belly 60 mm. Failure: a 0.5 mm foot-height error unloads two feet [repo rev6]: level by servo current [calc/design]
+9 walk: 3 driven joints per leg (roll, hip pitch, knee); crawl, duty 0.85, sway 60 mm. Numbers: margin 30.2 mm, servos <= 0.77 x rated, 12 mm/s. Failure: knee at its 115 deg relief limit with a 30 mm lift; a stumble puts landing moments into the knee and hip gears [calc/design]
+10 fold and clasp: sit on the foot, lift legs, hip pitch to stow (72 / 84 deg), knuckles to curled-end toggles, detents click. Numbers: B stow margin 7 mm; hip servo 304 of 360 deg. Failure: B tip strikes the mast keep-out if the hinge stack-up exceeds 7 mm [calc/design]
+11 roll: gimbal bob tilts the chassis 15 deg in the locked ball. Numbers: 0.305 N m, about 79 mm then it stops. Failure: no continuous rolling: the bob turns with the shell (see C8) [calc/design]
+
+== SCORES (criteria rules of v2 scoring.py)
+C1 2.87 (hover 2.07 min, Q ratio 0.853)
+C2 7.51 (margin 30.2 mm -> 1.51; worst servo 0.77 x rated; 3 lateral DOF)
+C3 7.72 (authority 0.305; collective yes; 1P 0.118 < 0.152; no cup: fixed pole foot)
+C4 8 (BOM 1814 USD, 29 actuators)
+C5 9 (held ratios to stall [('feather', 0.14), ('hip pitch', 0.26), ('knee', 0.22), ('roll', 0.25)]; outer motor 1248 g; envelope passes at the servo with the spherical outer face)
+C6 8 (root pull 2683 N > 2 kN: -1; stumble moments into knee/hip gears: -1; no part over its rpm; landing on the foot)
+C7 10
+C8 5.00 by the honest reading (closure step 0.72 mm; the gimbal bob can tilt the locked ball only until the gimbal stop: about 79 mm of travel, no continuous rolling); the criteria formula would give 6.38 (slope 1.38 deg)
+weighted total 7.11 (with the criteria C8 formula 7.18); rough reported 6.22, common-basis 6.10 [calc]
+
+== CHANGED FROM ROUGH
+  mass kg: 6.134 -> 6.067
+  hover min (60 Wh): 1.822 -> 2.075
+  rotor Q N m (A / balanced): 3.601 -> 3.527
+  Q limit N m: 3.600 -> 4.133
+  Q ratio: 1.000 -> 0.853
+  rpm A: 2106.780 -> 1865.678
+  rpm B: 2382.795 -> 1873.348
+  stability margin mm: 22.926 -> 30.164
+  hip pitch servo N m: 0.833 -> 0.758
+  root pull N: 3112.080 -> 2683.142
+  outer motor g: 1460.476 -> 1248.000
+  BOM USD: 1735.350 -> 1813.890
+  C1: 0.000 -> 2.874
+  C2: 5.508 -> 7.508
+  C3: 6.720 -> 7.720
+  C8: 6.361 -> 5.000

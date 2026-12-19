@@ -1,0 +1,140 @@
+{
+ "legs_real_turret_axis": {
+  "U": {
+   "turret_rot_deg": [
+    -9.1,
+    7.8
+   ],
+   "refine_yaw_deg": [
+    -19.0779595601552,
+    19.45132047627083
+   ],
+   "yaw_Nm_vertical_only": 0.82,
+   "yaw_Nm_with_lat": 2.04,
+   "yaw_over_cont": [
+    0.84,
+    2.08
+   ],
+   "yaw_over_stall": [
+    0.28,
+    0.69
+   ],
+   "refine_yaw_Nm": 0.61,
+   "hip_joint_Nm": 1.81,
+   "refine_hip_joint_Nm": 1.82,
+   "knee_joint_Nm": 1.56,
+   "refine_knee_joint_Nm": 1.63
+  },
+  "L": {
+   "turret_rot_deg": [
+    -15.4,
+    19.0
+   ],
+   "refine_yaw_deg": [
+    -34.47138207344908,
+    29.6143803672286
+   ],
+   "yaw_Nm_vertical_only": 0.83,
+   "yaw_Nm_with_lat": 1.44,
+   "yaw_over_cont": [
+    0.85,
+    1.47
+   ],
+   "yaw_over_stall": [
+    0.28,
+    0.49
+   ],
+   "refine_yaw_Nm": 0.4,
+   "hip_joint_Nm": 1.81,
+   "refine_hip_joint_Nm": 1.8,
+   "knee_joint_Nm": 0.72,
+   "refine_knee_joint_Nm": 0.53
+  }
+ },
+ "pitch_index_cf_moment": {
+  "psi_deg": 18.63,
+  "M_cf_Nm": -3.0,
+  "sign": "negative = drives psi back to 0 (flattens the blade)",
+  "refine_net_Nm": 0.39,
+  "bolt_force_N_with_cf": 203,
+  "refine_bolt_N": 54
+ },
+ "gust_2ms": {
+  "CL_U": 0.66,
+  "CL_L": 0.416,
+  "M_U": 0.359,
+  "M_L": 0.218,
+  "net": 0.14,
+  "net_over_one": 0.49,
+  "refine_net": 0.057
+ },
+ "P1": {
+  "Tblade_U": 20.9,
+  "alpha75_U": 11.0,
+  "r_cp": 0.302,
+  "Nm_per_deg": 0.57,
+  "repo_used": 0.27,
+  "P1_at_0p248deg": 0.142,
+  "refine_P1": 0.067
+ },
+ "control_budget_corrected": {
+  "total": 0.387,
+  "frac": 0.92,
+  "refine_total": 0.229
+ },
+ "alpha_18deg": {
+  "alpha_U16": 11.0,
+  "alpha_U18_approx": 12.8,
+  "repo_thin_flat_stall_deg": 8.6,
+  "repo_slab_stall_deg": 11.5,
+  "implied_lift_slope_per_rad": 3.42
+ },
+ "voltage_if_U_rpm_stays_at_16deg": {
+  "V_need": 44.5,
+  "land_cell_V_loaded": 3.9,
+  "refine_land_cell_V": 3.6
+ },
+ "copper": {
+  "Kt_theory_per_A_peak": 0.15,
+  "Kt_theory_per_A_rms": 0.213,
+  "vendor_Kt": 0.2,
+  "Pcu_if_I_peak_W": 37.5,
+  "Pcu_if_I_rms_W": 75.0,
+  "dT_adiabatic_rms_K": 54,
+  "Q_if_FM_0p30": 4.99,
+  "Q_over_rated_FM_0p30": 1.25
+ },
+ "pack_fit": {
+  "z_bottom_mm": -107,
+  "inner_radius_at_pack_bottom_mm": 101,
+  "corner_radius_at_full_diagonal_travel_mm": 157,
+  "edge_at_full_x_travel_mm": 120
+ },
+ "lug_root_SF_vs_PETG_low": 1.02,
+ "tie_M3_bearing_MPa": 563,
+ "g_turret_r115": 457,
+ "g_STS3032_outer": 1262,
+ "F_on_STS3032_body_N": 248,
+ "slide": {
+  "speed_mm_s": 30,
+  "t_full_travel_s": 2.0
+ },
+ "regen": {
+  "J_total": 1580,
+  "P_W": 1541,
+  "A_at_50V": 30.8,
+  "C_rate": 11.9
+ },
+ "encoder": {
+  "cpr": 360,
+  "pole_pairs_if_21": 21,
+  "counts_per_elec_rev": 17.1
+ },
+ "script": {
+  "dtheta_equal_refine": 3.75,
+  "dtheta_equal_fixed": 4.07,
+  "CT_over_sigma_both_rotors": 0.099,
+  "psi_label": "psi_for_16deg holds the 18 deg value",
+  "Q_basis": "Q = Ps(FM 0.40)/sum(omega16) x 0.963 while power stays Ps: P at 18 deg implied 0.886 Ps"
+ }
+}

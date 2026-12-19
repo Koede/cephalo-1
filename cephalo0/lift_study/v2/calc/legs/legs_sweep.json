@@ -1,0 +1,687 @@
+{
+ "rf_sweep": [
+  {
+   "rf_mm": 160.0,
+   "margin_sway30_mm": 17.2,
+   "margin_sway60_mm": 31.5,
+   "margin_sway90_mm": 36.2,
+   "margin_beta0.8_sway45_mm": 6.1,
+   "margin_beta0.9_sway45_mm": 29.5,
+   "margin_sway_mm": 24.3,
+   "sway_mm": 45,
+   "margin_nosway_mm": 2.6,
+   "fmax_xW": 0.508,
+   "hipA_rough_Nm": 1.28,
+   "static_incentre_mm": 66.3
+  },
+  {
+   "rf_mm": 170.0,
+   "margin_sway30_mm": 17.2,
+   "margin_sway60_mm": 31.5,
+   "margin_sway90_mm": 40.2,
+   "margin_beta0.8_sway45_mm": 6.2,
+   "margin_beta0.9_sway45_mm": 29.5,
+   "margin_sway_mm": 24.4,
+   "sway_mm": 45,
+   "margin_nosway_mm": 2.6,
+   "fmax_xW": 0.507,
+   "hipA_rough_Nm": 1.49,
+   "static_incentre_mm": 70.4
+  },
+  {
+   "rf_mm": 185.0,
+   "margin_sway30_mm": 17.2,
+   "margin_sway60_mm": 31.6,
+   "margin_sway90_mm": 41.2,
+   "margin_beta0.8_sway45_mm": 6.2,
+   "margin_beta0.9_sway45_mm": 29.6,
+   "margin_sway_mm": 24.4,
+   "sway_mm": 45,
+   "margin_nosway_mm": 2.6,
+   "fmax_xW": 0.505,
+   "hipA_rough_Nm": 1.83,
+   "static_incentre_mm": 76.6
+  },
+  {
+   "rf_mm": 200.0,
+   "margin_sway30_mm": 17.3,
+   "margin_sway60_mm": 31.7,
+   "margin_sway90_mm": 46.1,
+   "margin_beta0.8_sway45_mm": 6.2,
+   "margin_beta0.9_sway45_mm": 29.7,
+   "margin_sway_mm": 24.5,
+   "sway_mm": 45,
+   "margin_nosway_mm": 2.6,
+   "fmax_xW": 0.503,
+   "hipA_rough_Nm": 2.19,
+   "static_incentre_mm": 82.8
+  },
+  {
+   "rf_mm": 220.0,
+   "margin_sway30_mm": 17.3,
+   "margin_sway60_mm": 31.8,
+   "margin_sway90_mm": 46.3,
+   "margin_beta0.8_sway45_mm": 6.2,
+   "margin_beta0.9_sway45_mm": 29.7,
+   "margin_sway_mm": 24.5,
+   "sway_mm": 45,
+   "margin_nosway_mm": 2.6,
+   "fmax_xW": 0.502,
+   "hipA_rough_Nm": 2.68,
+   "static_incentre_mm": 91.1
+  }
+ ],
+ "options": {
+  "O1 turret 3-DOF": {
+   "name": "O1",
+   "kind": "yaw",
+   "hip_at_W3_neutral_Nm": {
+    "A": 1.1,
+    "B": 0.83
+   },
+   "reach_fail_legs": [],
+   "margin_mm": 24.4,
+   "sway_mm": 45,
+   "fmax_N": 26.2,
+   "hip_joint_Nm": 1.91,
+   "hip_servo_Nm": 0.95,
+   "hip_mot": "STS3215",
+   "gear_hip": 2.0,
+   "hip_x_cont": 0.97,
+   "knee_Nm": 0.83,
+   "knee_mot": "STS3215",
+   "knee_x_cont": 0.85,
+   "lat_Nm": 0.38,
+   "lat_x_cont": 0.39,
+   "reach_ok": true,
+   "ranges": {
+    "LF": {
+     "lat": [
+      -45,
+      35
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -121,
+      -9
+     ]
+    },
+    "LH": {
+     "lat": [
+      -42,
+      62
+     ],
+     "q1": [
+      -8,
+      -1
+     ],
+     "q2": [
+      -99,
+      -9
+     ]
+    },
+    "RH": {
+     "lat": [
+      -45,
+      36
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -122,
+      -9
+     ]
+    },
+    "RF": {
+     "lat": [
+      -42,
+      61
+     ],
+     "q1": [
+      -7,
+      -1
+     ],
+     "q2": [
+      -98,
+      -9
+     ]
+    }
+   },
+   "lift_A": [
+    36.7,
+    -24.5
+   ],
+   "lift_B": [
+    33.1,
+    -29.1
+   ],
+   "motors_per_leg": 7,
+   "motors_total": 28,
+   "arm_g": 392,
+   "shell_side_g": 165,
+   "M_kg": 6.119,
+   "usd_motors": 931,
+   "note": "hip pitch STS3215 via printed 2:1 spur"
+  },
+  "O2 roll-yoke 3-DOF": {
+   "name": "O2",
+   "kind": "roll",
+   "hip_at_W3_neutral_Nm": {
+    "A": 1.1,
+    "B": 0.83
+   },
+   "reach_fail_legs": [],
+   "margin_mm": 24.4,
+   "sway_mm": 45,
+   "fmax_N": 26.2,
+   "hip_joint_Nm": 1.68,
+   "hip_servo_Nm": 0.84,
+   "hip_mot": "STS3215",
+   "gear_hip": 2.0,
+   "hip_x_cont": 0.86,
+   "knee_Nm": 1.15,
+   "knee_mot": "STS3215",
+   "knee_x_cont": 1.17,
+   "lat_Nm": 1.71,
+   "lat_x_cont": 1.74,
+   "reach_ok": true,
+   "ranges": {
+    "LF": {
+     "lat": [
+      -25,
+      29
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -121,
+      -9
+     ]
+    },
+    "LH": {
+     "lat": [
+      -24,
+      20
+     ],
+     "q1": [
+      -13,
+      -2
+     ],
+     "q2": [
+      -99,
+      -9
+     ]
+    },
+    "RH": {
+     "lat": [
+      -25,
+      29
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -122,
+      -9
+     ]
+    },
+    "RF": {
+     "lat": [
+      -24,
+      20
+     ],
+     "q1": [
+      -13,
+      -2
+     ],
+     "q2": [
+      -98,
+      -9
+     ]
+    }
+   },
+   "lift_A": [
+    36.7,
+    -24.5
+   ],
+   "lift_B": [
+    33.1,
+    -29.1
+   ],
+   "motors_per_leg": 7,
+   "motors_total": 28,
+   "arm_g": 392,
+   "shell_side_g": 185,
+   "M_kg": 6.199,
+   "usd_motors": 931,
+   "note": "roll also via printed 2:1 (lat_x_cont shown direct; halve it)"
+  },
+  "O4 turret + spring hip": {
+   "name": "O4",
+   "kind": "yaw",
+   "hip_at_W3_neutral_Nm": {
+    "A": 1.1,
+    "B": 0.83
+   },
+   "reach_fail_legs": [],
+   "margin_mm": 24.4,
+   "sway_mm": 45,
+   "fmax_N": 26.2,
+   "hip_joint_Nm": 1.9,
+   "hip_servo_Nm": 1.11,
+   "hip_mot": "STS3215",
+   "gear_hip": 1.0,
+   "hip_x_cont": 1.13,
+   "knee_Nm": 0.83,
+   "knee_mot": "STS3215",
+   "knee_x_cont": 0.85,
+   "lat_Nm": 0.38,
+   "lat_x_cont": 0.39,
+   "reach_ok": true,
+   "ranges": {
+    "LF": {
+     "lat": [
+      -45,
+      35
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -121,
+      -9
+     ]
+    },
+    "LH": {
+     "lat": [
+      -42,
+      62
+     ],
+     "q1": [
+      -8,
+      -1
+     ],
+     "q2": [
+      -99,
+      -9
+     ]
+    },
+    "RH": {
+     "lat": [
+      -45,
+      36
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -122,
+      -9
+     ]
+    },
+    "RF": {
+     "lat": [
+      -42,
+      61
+     ],
+     "q1": [
+      -7,
+      -1
+     ],
+     "q2": [
+      -98,
+      -9
+     ]
+    }
+   },
+   "lift_A": [
+    36.7,
+    -24.5
+   ],
+   "lift_B": [
+    33.1,
+    -29.1
+   ],
+   "motors_per_leg": 7,
+   "motors_total": 28,
+   "arm_g": 392,
+   "shell_side_g": 162,
+   "M_kg": 6.107,
+   "usd_motors": 931,
+   "note": "torsion spring = half the peak hip moment, engaged only in leg range"
+  },
+  "O5 turret + parallelogram knee": {
+   "name": "O5",
+   "kind": "para",
+   "hip_at_W3_neutral_Nm": {
+    "A": 1.1,
+    "B": 0.83
+   },
+   "reach_fail_legs": [],
+   "margin_mm": 24.4,
+   "sway_mm": 45,
+   "fmax_N": 26.2,
+   "hip_joint_Nm": 1.63,
+   "hip_servo_Nm": 0.81,
+   "hip_mot": "STS3215",
+   "gear_hip": 2.0,
+   "hip_x_cont": 0.83,
+   "knee_Nm": 0.81,
+   "knee_mot": "STS3215",
+   "knee_x_cont": 0.83,
+   "lat_Nm": 0.37,
+   "lat_x_cont": 0.38,
+   "reach_ok": true,
+   "ranges": {
+    "LF": {
+     "lat": [
+      -45,
+      35
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -121,
+      -9
+     ]
+    },
+    "LH": {
+     "lat": [
+      -42,
+      62
+     ],
+     "q1": [
+      -8,
+      -1
+     ],
+     "q2": [
+      -99,
+      -9
+     ]
+    },
+    "RH": {
+     "lat": [
+      -45,
+      36
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -122,
+      -9
+     ]
+    },
+    "RF": {
+     "lat": [
+      -42,
+      61
+     ],
+     "q1": [
+      -7,
+      -1
+     ],
+     "q2": [
+      -98,
+      -9
+     ]
+    }
+   },
+   "lift_A": [
+    36.7,
+    -24.5
+   ],
+   "lift_B": [
+    33.1,
+    -29.1
+   ],
+   "motors_per_leg": 7,
+   "motors_total": 28,
+   "arm_g": 299,
+   "shell_side_g": 228,
+   "M_kg": 5.998,
+   "usd_motors": 931,
+   "note": ""
+  },
+  "O6 all-knuckles-active": {
+   "name": "O6",
+   "kind": "yaw",
+   "hip_at_W3_neutral_Nm": {
+    "A": 1.1,
+    "B": 0.83
+   },
+   "reach_fail_legs": [],
+   "margin_mm": 24.4,
+   "sway_mm": 45,
+   "fmax_N": 26.2,
+   "hip_joint_Nm": 2.08,
+   "hip_servo_Nm": 1.03,
+   "hip_mot": "STS3215",
+   "gear_hip": 2.0,
+   "hip_x_cont": 1.05,
+   "knee_Nm": 0.91,
+   "knee_mot": "STS3215",
+   "knee_x_cont": 0.93,
+   "lat_Nm": 0.42,
+   "lat_x_cont": 0.43,
+   "reach_ok": true,
+   "ranges": {
+    "LF": {
+     "lat": [
+      -45,
+      35
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -121,
+      -9
+     ]
+    },
+    "LH": {
+     "lat": [
+      -42,
+      62
+     ],
+     "q1": [
+      -8,
+      -1
+     ],
+     "q2": [
+      -99,
+      -9
+     ]
+    },
+    "RH": {
+     "lat": [
+      -45,
+      36
+     ],
+     "q1": [
+      9,
+      28
+     ],
+     "q2": [
+      -122,
+      -9
+     ]
+    },
+    "RF": {
+     "lat": [
+      -42,
+      61
+     ],
+     "q1": [
+      -7,
+      -1
+     ],
+     "q2": [
+      -98,
+      -9
+     ]
+    }
+   },
+   "lift_A": [
+    36.7,
+    -24.5
+   ],
+   "lift_B": [
+    33.1,
+    -29.1
+   ],
+   "motors_per_leg": 7,
+   "motors_total": 28,
+   "arm_g": 635,
+   "shell_side_g": 165,
+   "M_kg": 7.09,
+   "usd_motors": 616,
+   "note": ""
+  },
+  "O3 shell-yaw pair shuffle": {
+   "name": "O3",
+   "margin_mm": 33.5,
+   "fmax_N": 30.2,
+   "legs": {
+    "A": {
+     "hip": 2.83,
+     "knee": 1.27,
+     "q1": [
+      20,
+      28
+     ],
+     "q2": [
+      -125,
+      -89
+     ]
+    },
+    "B": {
+     "hip": 2.36,
+     "knee": 1.11,
+     "q1": [
+      -7,
+      -1
+     ],
+     "q2": [
+      -101,
+      -76
+     ]
+    }
+   },
+   "hip_joint_Nm": 3.23,
+   "hip_servo_Nm": 1.61,
+   "hip_x_cont_STS3250": 0.99,
+   "knee_Nm": 1.45,
+   "knee_x_cont_STS3250": 0.89,
+   "tip_angle_deg": 10.0,
+   "motors_total": 26,
+   "M_kg": 6.045,
+   "arm_g": 411,
+   "usd_motors": 1503
+  },
+  "O7 hexapod tripod": {
+   "name": "O7",
+   "margin_mm": 74.0,
+   "fmax_N": 25.5,
+   "hip_joint_Nm": 1.55,
+   "hip_x_cont": 1.58,
+   "lat_Nm": 0.31,
+   "motors_total": 36,
+   "M_kg": 6.201,
+   "arm_g": 235,
+   "usd_motors": 950,
+   "rf_mm": 200.0,
+   "wave_margin_mm": 79.5,
+   "wave_fmax_N": 24.6
+  },
+  "O8 octopod wave": {
+   "name": "O8",
+   "margin_mm": 62.4,
+   "fmax_N": 18.5,
+   "hip_joint_Nm": 1.34,
+   "hip_x_cont": 1.37,
+   "lat_Nm": 0.27,
+   "motors_total": 40,
+   "M_kg": 6.085,
+   "arm_g": 124,
+   "usd_motors": 1091,
+   "rf_mm": 200.0
+  }
+ },
+ "shared": {
+  "W0_N": 51.99,
+  "F_W3_N": 17.33,
+  "F_W4_N": 13.0,
+  "core_kg": 3.892,
+  "hips_mm": {
+   "A": [
+    121.4,
+    -88.2
+   ],
+   "B": [
+    137.0,
+    -61.0
+   ]
+  },
+  "hip_height_above_floor_mm": {
+   "A": 101.8,
+   "B": 129.0
+  },
+  "quad_90deg_one_leg_lift_margin_mm_no_shift": -0.0,
+  "quad_incentre_margin_mm_rf185": 76.6,
+  "cg_shift_needed_mm_rf185": 76.6,
+  "battery_shift_cg_mm": 2.49,
+  "stow_curl_deg": {
+   "thin40": 15.3,
+   "fat55": 21.0
+  },
+  "slot_arc_deg": {
+   "A": 82.1,
+   "B": 97.4
+  },
+  "band_arc_mm_repo_seams": 59.7,
+  "bus_loop_ms_16_servos_1bus": 5.8,
+  "bus_loop_ms_20_servos_1bus": 7.2,
+  "bus_loop_ms_24_servos_1bus": 8.7,
+  "bus_loop_ms_36_servos_1bus": 13.0,
+  "bus_loop_ms_40_servos_1bus": 14.4,
+  "sts3215_s_per_60deg": 0.222,
+  "crawl_cycle_s": 4.96,
+  "crawl_speed_mm_s": 12.1,
+  "pushrod_cf_N": 36.7,
+  "pushrod_horn_Nm_12mm": 0.44,
+  "yaw_hold_in_flight_Nm": 1.37,
+  "hover_power_factor_O1": 1.241,
+  "hover_power_factor_O3": 1.218,
+  "hover_power_factor_O5": 1.204,
+  "hover_power_factor_O6": 1.547,
+  "hover_power_factor_O7": 1.266,
+  "hover_power_factor_O8": 1.23,
+  "spring_rate_O4_Nm_per_rad_90deg_preload": 0.605,
+  "pushrod_force_N_knee0p81": 67.5,
+  "pushrod_euler_N": 1251,
+  "stand_4feet_margin_mm_rf185": 130.8,
+  "tip_angle_deg_O1": 7.3,
+  "tripod_cycle_s": 1.49,
+  "tripod_speed_mm_s": 40.3,
+  "shuffle_cycle_s": 2.4,
+  "shuffle_speed_mm_s": 25.0,
+  "wave8_cycle_s": 2.98,
+  "wave8_speed_mm_s": 20.2,
+  "cf_root_N_note": "1967-2404 N at the arm root [repo v2 arm_form_sweep_out.txt]"
+ }
+}
