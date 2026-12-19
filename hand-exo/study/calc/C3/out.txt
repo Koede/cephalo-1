@@ -1,0 +1,143 @@
+== 1 MASS BUDGET ==
+  F finger splint PETG x0-60                               6.6 g  x=   30  (calc from guessed geometry (C2))
+  F fingertip cup + 3 iris petals                          4.5 g  x=   85  (guess)
+  F Pololu HP 6V 298:1 motor                               9.5 g  x=   22  (looked up: https://www.pololu.com/product/994/specs)
+  F motor clamp + spline output                            3.0 g  x=   30  (guess)
+  F hex plunger + bit holder                               5.0 g  x=   75  (guess (deploy.md ~5 g rod))
+  F H4 bit 28 mm                                           3.0 g  x=  100  (guess (seed))
+  F deploy 2.2 g micro servo + rack                        3.2 g  x=   45  (brief 2.2 g + 1 g rack (guess))
+  F auto-retract cord across MCP + spring                  0.8 g  x=   20  (guess)
+  F dock seat (A dovetail) + module shell                  5.0 g  x=   62  (iface.md A/F 3+2 g (guess))
+  F dock latch 2.2 g servo + manual lever                  2.7 g  x=   58  (iface.md F 2.2 g (brief) + 0.5 g lever (guess))
+  F 6 pogo pins + pads                                     1.0 g  x=   50  (guess)
+  F Bowden sheath on finger                                1.0 g  x=   50  (guess)
+  F articulated finger armour plates x3                    4.0 g  x=   60  (guess)
+  F TPU/foam liner on splint                               1.5 g  x=   30  (guess)
+  F wiring along splint (motor, 2 servos, pogo)            2.0 g  x=   25  (guess)
+  F MCP hinge distal half + lock ring                      2.0 g  x=    3  (guess)
+  F proximal phalanx strap                                 1.0 g  x=   25  (guess)
+  H dorsal plate PETG                                      9.8 g  x=  -50  (calc from guessed geometry (C2))
+  H 2x 20x40 foam pads                                     1.5 g  x=  -45  (guess)
+  H palm/thumb-web strap + buckle                          8.0 g  x=  -50  (guess)
+  H petal servo ES08MA II                                 12.0 g  x=  -30  (looked up (seed, getfpv))
+  H MCP hinge-lock 2.2 g servo + pin                       2.7 g  x=   -8  (brief 2.2 g + 0.5 g (guess))
+  H MCP hinge proximal half + bushing                      3.0 g  x=   -3  (guess)
+  H Bowden anchor on plate                                 1.0 g  x=  -20  (guess)
+  H dorsal armour scales                                   6.0 g  x=  -45  (guess)
+  H 2-DOF wrist hinge, distal yoke                         7.0 g  x= -100  (guess)
+  H wire harness across wrist (flex-rated)                 3.0 g  x= -105  (guess)
+  A bracer clamshell PETG 2 mm                            55.6 g  x= -185  (calc from guessed geometry)
+  A bracer liner EVA foam 2 mm                             6.9 g  x= -185  (calc, EVA 0.10 g/cm3 (guess))
+  A 2-DOF wrist hinge, gimbal ring + proximal yoke         9.0 g  x= -118  (guess)
+  A lace motor Pololu HP 6V 150:1                          9.5 g  x= -200  (looked up: https://www.pololu.com/product/997)
+  A lace spool 5 mm + slip clutch + pull-up knob housing   9.0 g  x= -200  (guess)
+  A lace + 6 guides                                        4.0 g  x= -185  (guess)
+  A electronics block incl. 8.3 g cell                    25.0 g  x= -160  (guess (seed 25 g))
+  A 2nd DRV8830 (lace) + PCM sense                         1.0 g  x= -160  (guess)
+  A 4 show flaps + 4x 2.2 g servos                        16.8 g  x= -175  (4x2.2 g (brief) + 4x2 g flaps (guess))
+  A arc LEDs + diffuser                                    3.0 g  x= -150  (guess)
+  A holster for 2 parked modules                           8.0 g  x= -215  (guess)
+  A parked laser module (DI650 + shell)                    7.0 g  x= -230  (guess)
+  A parked tester module                                   5.0 g  x= -200  (guess)
+  O thumb rocker ring (middle finger) + lead               3.0 g  x=   40  (guess)
+  m_f finger = 55.8 g; m_hand = 54.0 g; forearm = 159.7 g; other = 3.0 g; m_t = 272.5 g (calc)
+  seed estimate was 48 / 106 / 198 g + 25-40 g show (guess) -> 223-238 g; this budget is +34 g over the top end
+  M_MCP = 0.026 N*m (calc) = 3 % of ~0.9 N*m MCP extension capacity (calc, Li 2003)
+  M_wrist (finger+hand parts about crease x=-110) = 0.123 N*m (calc); bracer mass 160 g sits on the forearm
+
+== 2 DRIVE (D1 Pololu HP 6V 298:1 on splint, U3V40F6 6 V, DRV8830 1 A cap) ==
+  298:1 stall 0.39 N*m (looked up pololu 994), 1 A cap -> T_drive 0.234 N*m (calc, I_free 0.1 A guess)
+  rpm at 0.1 N*m = 74 (calc, linear T-n)  -> below 100 rpm
+  cell current at cap = 1.91 A (calc, 85 % boost guess)
+  M3x10 into PETG: 20 turns -> 16.1 s (calc) -> not a <=5 s burst, 8 kPa limit applies
+  M2x6 into brass insert: 15 turns -> 12.1 s (calc) -> not a <=5 s burst, 8 kPa limit applies
+  alt 150:1: 0.141 N*m at 1 A cap, 121 rpm at 0.1 N*m (calc)
+
+== 3 ANCHOR: locked MCP hinge -> dorsal plate couple || 2-DOF wrist hinge (stiff in roll) -> forearm bracer ==
+  plate couple at 8 kPa: (8-2) kPa x 800 mm2 x 50 mm = 0.240 N*m (calc)
+  lace: 6 passes x 3.5 N slip / (130 mm x 42 mm) = 3.8 kPa mean hoop pressure; local at 50% contact = 7.7 kPa (calc)
+  bracer friction twist, mu 0.5 (looked up Derler): 50 % contact 2.77 N*m; conservative 15 % bearing, capped 8 kPa: 0.86 N*m (calc)
+  T_anchor = 0.240 + 0.865 = 1.10 N*m (calc) -> T_usable = min(0.234, 1.10) = 0.234 N*m (drive-limited)
+  push 30 N: wrist hinge is FREE in flex/ext, so the forearm only takes push when the push line passes the hinge pin;
+    worst case all on fingertip end wall 150 mm2 = 200 kPa (calc) vs 200 kPa design; 67 N peak = 447 kPa
+    if the cuff taper took it all: 30 N / 720 mm2 (15 % of 30x160, attach.md guess) = 42 kPa (calc) -> over 34 kPa; cuff is not a push anchor
+
+== 4 BIT-TIP LATERAL DEFLECTION (30 N push + 0.2 N*m) ==
+  splint bending 0.19 mm, torsion 0.33 mm (calc, as C2)
+  plate alone would roll 0.92 deg; bracer stiffness 0.63 N*m/deg after 0.3 deg hinge lash (guess)
+  shared roll 0.46 deg x 25 mm = 0.20 mm; MCP lock lash 0.15 mm (guess)  TOTAL = 0.87 mm (calc)
+
+== 5 STROKE / TIMES / EDGE SPEEDS ==
+  bit stroke 27 mm (x85->x112, as C2); servo rack pinion r 8 mm needs 193 deg -> exceeds 180 deg micro servo
+    -> needs 2:1 rack gear-up or r 9 mm pinion at 172 deg; deploy time ~0.32 s (calc, 0.10 s/60 deg guess)
+    2.2 g servo at 0.1 kg*cm on r 9 mm -> 1.09 N rack force (calc): cannot hold 50 N push -> needs pawl/detent lock at full extension (as C2)
+  tip past fingertip extended: 18 mm (calc) <= 20 mm
+  lace take-up 30 mm on 5 mm spool at 210 rpm: 0.55 s (calc; wrap.md 0.55 s)
+  petals close 0.18 s (ES08MA II 0.12 s/60 deg, looked up getfpv; 90 deg servo travel guess), petal tip r 15 mm swinging 60 deg -> 0.09 m/s (calc) < 0.2
+  show flap 40 mm on 2.2 g servo, 0.10 s/60 deg (guess): edge speed 0.42 m/s (calc) > 0.2 m/s; stall edge force 0.25 N (calc)
+    with MG90S-class servos (TobyM Mark 1, looked up GitHub) edge force would be ~1.8 kg*cm/40 mm = 4.4 N
+  dock latch: 2.2 g servo, latch tip ~6 mm -> 0.063 m/s (calc) OK
+  LACE clutch-stuck: 150:1 6V stall 0.235 N*m / 2.5 mm spool = 94 N lace -> 103 kPa mean hoop (207 local) (calc) -> FAIL 34 kPa
+  LACE clutch-stuck: 298:1 6V stall 0.39 N*m / 2.5 mm spool = 156 N lace -> 171 kPa mean hoop (343 local) (calc) -> FAIL 34 kPa
+  FIX: hardware DRV8830 ILIMIT at 0.3 A (RSENSE, looked up TI DRV8830) -> 12.5 N lace -> 13.8 kPa mean, 27.5 kPa local (calc) pass
+
+== 6 ENERGY / RUNTIME ==
+  base 89.0 mAh + lace 0.67 + show 1.39 + dock 0.12 + deploy 0.83 + BLE 2.5 + servo idle 17.5 = 112 mAh/30 min (calc)
+  x1.5 margin = 168 mAh vs 300 mAh BT2.0 -> 64 min to 80 % DoD (calc); bracer has room for a 600-1000 mAh cell
+  peak: drive 1.91 A + petal servo 0.5 A + 4 flap servos 4x0.25 A if SHOW runs while driving = 3.4 A (calc) -> lock out SHOW in FULL/drive
+
+== 7 COST (USD) ==
+  Pololu HP 6V 298:1 (tool)                                $ 23.95 (looked up: https://www.pololu.com/product/994/specs)
+  Pololu HP 6V 150:1 (lace)                                $ 23.95 (looked up price class: https://www.pololu.com/product/997)
+  XIAO nRF52840 Sense                                      $ 16.82 (looked up: https://robotshop.com/products/seeed-studio-xiao-nrf52840-sense)
+  U3V40F6 boost                                            $  9.95 (looked up: https://www.pololu.com/product/4013)
+  2x DRV8830 breakout                                      $ 16.00 (guess)
+  BETAFPV BT2.0 300 mAh pack                               $ 20.00 (guess)
+  1S PCM + 3 A polyfuse + 2 thermistors                    $  5.00 (guess)
+  ES08MA II (petals)                                       $  8.00 (guess)
+  7x 2.2 g micro servo (MCP lock, deploy, dock, 4 flaps)   $ 35.00 (guess $5 each)
+  BOA-type replacement lace + guides                       $ 15.00 (guess)
+  slip clutch spring/balls + pull-up knob hardware         $  5.00 (guess)
+  2-DOF wrist hinge: 4 flanged bearings + pins             $ 10.00 (guess)
+  palm buckle + Velcro + EVA/TPU liner                     $ 14.00 (guess)
+  pogo pins + pads (seat + 2 parked modules)               $ 12.00 (guess)
+  magnetic 1/4 hex bit holder                              $  3.00 (guess)
+  Bowden (PTFE) + Dyneema cord                             $  5.00 (guess)
+  brass/steel hex tube + rod for spline                    $  8.00 (guess)
+  springs, detents, bushings, screws, inserts, magnets     $ 12.00 (guess)
+  rocker ring switch + flex-rated wire + JST               $  8.00 (guess)
+  WS2812 LEDs + diffuser                                   $  5.00 (guess)
+  laser Picotronic DI650-1-3 1 mW                          $ 25.00 (guess)
+  tester module parts (INA219/ADC)                         $  5.00 (guess)
+  filament 379 g (x3 for iterations, guess) x $0.03 = $11.38   TOTAL = $297 (calc)
+
+== 8 BUILD EFFORT / PART COUNT ==
+  plate fit + straps                                                                 8 h (guess)
+  splint + lockable MCP hinge                                                       12 h (guess)
+  iris petals + Bowden + trigger                                                    10 h (guess)
+  plunger/spline + servo rack + pawl + flexion auto-retract                         16 h (guess)
+  motor module + dovetail + pogo                                                     8 h (guess)
+  bracer clamshell fit on forearm                                                   10 h (guess)
+  2-DOF wrist hinge + alignment                                                     14 h (guess)
+  motorised lace + slip clutch + pull-up release                                    12 h (guess)
+  auto-swap dock + latch servo + manual lever + holster                             14 h (guess)
+  show flaps + LEDs                                                                 10 h (guess)
+  wiring across wrist (flex) + dead-man SPDT brake                                  12 h (guess)
+  firmware: drive/wrap/lock/limits + SAFE/SHOW/FULL + lace + dock + BLE/voice app   45 h (guess)
+  laser + tester modules                                                             6 h (guess)
+  fit on Forest + tests                                                             14 h (guess)
+  total 191 h (guess) -> 8 deductions; actuators 10 (tool motor, lace motor, petal servo, MCP lock, deploy, dock, 4 flaps)
+  bought-part lines 22; printed parts ~22 (guess)
+
+== SCORES ==
+K1 T_usable 0.234 N*m -> 8.68; rpm@0.1 74; defl 0.87 mm; penalties -3 -> 5.68
+   dead-power doff steps {'pull-up lace knob': 1.0, 'open bracer clamshell': 2.0, 'palm strap buckle': 1.5, 'proximal phalanx strap': 1.5, 'slide hand + finger out (petals unpowered, 0.8-1.6 N squeeze)': 2.5, 'rocker ring off': 1.0} = 9.5 s (guess) -> check 1 pass (marginal)
+K2 passes 6/8 as specified; fails: {2: 'lace clutch-stuck 94-157 N -> 100+ kPa (fix: hardware ILIMIT on lace DRV8830)', 8: 'show flap edges 0.42 m/s can close on a fold (fix: flaps open outward onto soft stops, no closing gap <10 mm)'} -> 7.50; with both fixes 8/8 -> 10. Checks 1 and 5 pass (cell at x~-160, proximal of crease)
+K3 {'auto-wrap (press-in triggers petals)': 2, 'extend (button/servo rack)': 1, 'aim (bit on index splint)': 2, 'holster (auto-swap, one hand)': 2, 'look (full gauntlet, moving flaps)': 2, 'tech (current limit + app/voice + modes)': 2} = 11/12 -> 9.17
+K4 m_f 56 g->3.23; m_t 272 g->3.40; p_c max(bracer local 7.7, thumb web 5.0) kPa->7.23; don 25+doff 12 s (guess) - 3 blocked -> 2.07 => 3.98
+K5 deductions {'lockable MCP hinge': 1, 'servo Bowden iris petals': 1, 'hex plunger through spline + rack/pawl/flexion retract': 1, '2-DOF wrist hinge alignment (cuff pistoning)': 1, 'motorised lace slip clutch': 1, 'auto-swap dock latch alignment': 1, 'spline 0.05 mm clearance (custom precision)': 1, 'build hours': 8} = 15 -> 0
+K6 swap 5.0 s as specified (holster on the SAME forearm: index cannot point into it, left hand moves module) -> 7.0; seat A geometry passes x3 loads -> 10; types driver/laser/tester/light -> 8 => 8.33
+   if holster moves to left forearm/desk stand: 1.5 s -> 10 => 9.33
+K7 cost $297 -> 0.08
+WEIGHTED TOTAL (as specified) = 56.7 / 100
+  with lace ILIMIT + outward flaps + off-arm dock: 62.5 / 100

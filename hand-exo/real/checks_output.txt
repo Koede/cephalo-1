@@ -1,0 +1,71 @@
+== sweep
+flex  -15: 3 overlaps > 3.0 mm3 [(44.6, 'dorsal_plate', 'splint'), (31.7, 'dorsal_plate', 'pogo_cap'), (20.9, 'dorsal_plate', 'pogo_board')]
+flex  -10: 2 overlaps > 3.0 mm3 [(6.4, 'dorsal_plate', 'splint'), (4.9, 'dorsal_plate', 'pogo_cap')]
+flex   -8: 0 overlaps > 3.0 mm3 []
+flex    0: 0 overlaps > 3.0 mm3 []
+flex   20: 0 overlaps > 3.0 mm3 []
+flex   40: 0 overlaps > 3.0 mm3 []
+flex   50: 0 overlaps > 3.0 mm3 []
+flex   60: 1 overlaps > 3.0 mm3 [(14.5, 'hand_palm', 'splint')]
+flex   80: 1 overlaps > 3.0 mm3 [(50.2, 'hand_palm', 'splint')]
+flex   90: 2 overlaps > 3.0 mm3 [(72.0, 'hand_palm', 'splint'), (40.9, 'hand_index', 'pad_near')]
+(5s)
+== limits
+extension first hard overlap at -10 [(6.4, 'dorsal_plate', 'splint'), (4.9, 'dorsal_plate', 'pogo_cap')]
+flexion first hard overlap at 60 [(14.5, 'hand_palm', 'splint')]
+(11s)
+== slide
+driver  lift 1 mm: blocked; side 1 mm: blocked; latch up stops at 1.0 mm (gate_key); latch pressed: free to 110 mm  -> PASS
+laser   lift 1 mm: blocked; side 1 mm: blocked; latch up stops at 1.0 mm (gate_key); latch pressed: free to 110 mm  -> PASS
+tester  lift 1 mm: blocked; side 1 mm: blocked; latch up stops at 1.0 mm (gate_key); latch pressed: free to 110 mm  -> PASS
+(5s)
+== wrist
+wrist  -50: 0 []
+wrist  -30: 0 []
+wrist  -15: 0 []
+wrist    0: 0 []
+wrist   20: 0 []
+wrist   40: 0 []
+wrist   60: 0 []
+(3s)
+== loads
+pad areas {'near': 1272.5372288898395, 'far': 1579.9049137421443}
+cap 0.157 N.m -> hinge force 10.0 N, near pad 7.9 kPa
+cap 0.135 N.m -> hinge force 8.6 N, near pad 6.8 kPa
+cap 0.1 N.m -> hinge force 6.4 N, near pad 5.0 kPa
+fingertip cap: dome-equator section 109 mm2 -> 25 N push = 230 kPa
+fingertip cap: dome-equator section 109 mm2 -> 30 N push = 276 kPa
+far pads 1580 mm2: at 25 N tip push, reaction share about 15.8 kPa (upper bound, all on far pads)
+(0s)
+== mass
+hand (plate + finger + rocker)       57.2 g
+wrist pod                            42.9 g
+module                               29.4 g
+total                               129.5 g
+(0s)
+== bedfit
+dorsal_plate      109.0 x   89.7 x   34.5  ok
+thumb_saddle       28.0 x   15.0 x   12.5  ok
+pod_shell         104.0 x   44.0 x   13.0  ok
+pod_lid            99.6 x   39.6 x    1.6  ok
+hinge_arm          56.8 x   26.0 x    8.2  ok
+splint            100.7 x   43.1 x   42.4  ok
+tendon_B           40.0 x    7.2 x    6.0  ok
+tendon_S           39.0 x   14.0 x    6.4  ok
+pogo_cap           16.4 x    4.4 x    0.9  ok
+rocker_ring        22.3 x   21.7 x   21.2  ok
+rocker_housing     16.0 x    8.0 x    6.5  ok
+rocker_arm         12.0 x    4.0 x    0.9  ok
+(0s)
+== bearings
+bearing_a: max overlap with the plate while moving out 15 mm = 0.00 mm3
+bearing_b: max overlap with the plate while moving out 15 mm = 0.00 mm3
+(0s)
+== gap
+middle finger abducted  -5.0 deg: contacts []
+middle finger abducted  -4.0 deg: contacts []
+middle finger abducted  -3.0 deg: contacts []
+middle finger abducted  -2.0 deg: contacts []
+middle finger abducted  -1.0 deg: contacts []
+middle finger abducted   0.0 deg: contacts []
+(2s)
