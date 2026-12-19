@@ -1,0 +1,126 @@
+== MASS BUDGET (C1 step 1)
+core 3.50 x 1.05 = 3.675 kg [repo]
+segments [124.5, 44.0, 44.0, 44.0, 22.0] g (frame = area x 1.2 mm x 1270 x 1.45, +4 g hw +1.5 g wire +2 g detent, + motors; seg 1 + 10 g 2-axis yoke) [calc rule]
+arm outboard 278 g + root group 113 g = 391 g per arm, x4 = 1565 g [calc]
+root group per arm (g): {'hip pitch STS3215 (2:1) [repo catalog 55 g]': 55.0, 'printed 2:1 spur pair + shaft + 2 bearings [repo v2 legs_sweep GEAR_HW, guessed]': 15.0, 'root fitting at the canted exit hinge [repo v2 arm_form ROOT_FIT, guessed]': 35.0, '2 flanged bronze bushes + boss stop (O1b) [guessed 2 g each + 4 g]': 8.0}
+shell/body additions (g): {'rotor packs 2 x 2S 300 mAh LiPo [guessed 20 g each, as V6]': 40.0, 'rotor boards 2 x (ESP32 + bus adapter + 12 V boost / 6 V buck) [guessed 15 g each, as V6]': 30.0, 'pogo blocks 2 rotors, pins on the body lifted by the park-pin servo, pads on the rotor [guessed 16 g each]': 32.0, 'body 12 V 20 A buck feeding the pogo rail [guessed, as V6]': 20.0, 'moteus-class FOC drivers, extra over the rev6.1 ESC boards (heat spreader, encoder wiring) [guessed 10 g each]': 20.0, 'shear fuse in the park-pin bracket, 2 rotors [guessed 3 g each]': 6.0, 'battery slide 2nd axis + longer travel: MGN7 rail, carriage, STS3215 [V3/V6 value 85 g, guessed]': 85.0} sum 233 g
+M = 5.473 kg, T = 53.7 N [calc]  (rev6.1 slip rings / ESC boards in the core NOT subtracted: conservative)
+
+== C1 HOVER (criteria steps 2-7)
+R_tip A 354.4 mm, B 370.0 mm; r_root A 136.4, B 152.0; mean chord 68.5 mm, 2 blades per rotor [calc]
+A full = 0.4123 m2, annulus 0.3416 m2 [calc]
+thrust-weighted t/c A 0.252, B 0.253, mean 0.253 -> FM 0.4 (seg 1 t/c 0.359, thin 0.238) [calc + guessed rule]
+rotor-side hold power 6.64 W per rotor = 2 arms x (2 STS3215 x 0.96 W + knee yaw 0.5 W + 3 STS3032 x 0.30 W) [calc, guessed idle currents]
+full: P_ideal 396 W, P_shaft 1266 W, bus 1568 W, hover 2.30 min [calc]
+annulus: P_ideal 435 W, P_shaft 1390 W, bus 1718 W, hover 2.09 min [calc]
+rpm A 1990, B 1877; tip speed A 73.8, B 72.7 m/s [calc]
+Q A 3.04 N m (0.843 of 3.6), B 3.22 N m (0.894) [calc]
+C1 score 3.98 (raw 3.98; worst torque ratio 0.894: 0 if > 1.00, cap 3 if > 0.90)
+  torque headroom: Q ~ M^1.5 at fixed geometry -> worst ratio 0.90 at M = 5.50 kg, 1.00 at 5.90 kg [calc]
+  RO80 rated 1.3 N m continuous, peak 4 N m [repo review F03, web]: hover Q is 2.5 x rated; the 3-min thermal case is the repo's open F03 item
+  sensitivity (min, worst torque ratio): {'if FM 0.45 (t/c <= 0.24: needs seg 1 thinner or shorter)': (2.57, 0.795), 'M +0.3 kg': (2.12, 0.943), 'no rotor hold power': 2.32}
+  the variant's claim 'about 3.0 min at 65-70 % torque' is not reproduced by the common method [calc]
+
+== STOW ARCS (arms stow UP toward the mast; down to the bottom pole is too short)
+A: up arc 264.4 mm vs need 233 -> margin 31.4 mm [calc]
+B: up arc 233.0 mm vs need 233 -> margin 0.0 mm [calc]
+B has no margin: its tip reaches the 25 deg mast keep-out line [calc]. Fix: B hinge 2 deg lower or tip seg 5 at 35 mm (cost ~2 % of B blade span)
+slot convergence at the 25 deg keep-out: circumference 398 mm vs 4 x 65 = 260 mm -> OK [calc]
+
+== C2 WALKING (legs_sweep crawl_quad, duty 0.85, rf 185, stride 60; 3D IK of the 3-DOF leg)
+femur a = 73 mm (hip pin -> knee pin); hips A r 121.4 z -88.2, B r 137.0 z -61.0 mm [repo]
+knee yaw orders: PY = pitch then yaw about the tibia face normal (tibia swings in its own plane, full lateral reach); YP = yaw about the femur face normal, then pitch
+  sway    0 PY b 120: reach True, margin   1.1 mm, hip servo 0.81 (0.83 cont), knee 1.09 (1.11), knee yaw 1.066 N m (7.3 x STS3032 cont; vertical load alone 0.428), psi [-10, 10] deg -> C2 1.55
+  sway    0 PY b 160: reach True, margin   1.1 mm, hip servo 0.81 (0.83 cont), knee 0.87 (0.89), knee yaw 1.289 N m (8.8 x STS3032 cont; vertical load alone 0.434), psi [-8, 8] deg -> C2 1.55
+  sway    0 YP b 120: reach False, margin   1.1 mm, hip servo 0.81 (0.83 cont), knee 1.16 (1.18), knee yaw 0.447 N m (3.0 x STS3032 cont; vertical load alone 0.137), psi [-70, 43] deg -> C2 1.55
+  sway    0 YP b 160: reach True, margin   1.1 mm, hip servo 0.81 (0.83 cont), knee 0.92 (0.94), knee yaw 1.108 N m (7.5 x STS3032 cont; vertical load alone 0.386), psi [-16, 12] deg -> C2 1.55
+  sway   10 PY b 120: reach True, margin   6.1 mm, hip servo 0.76 (0.78 cont), knee 0.90 (0.92), knee yaw 1.157 N m (7.9 x STS3032 cont; vertical load alone 0.573), psi [-14, 14] deg -> C2 3.31
+  sway   10 PY b 160: reach True, margin   6.1 mm, hip servo 0.76 (0.78 cont), knee 0.64 (0.65), knee yaw 1.358 N m (9.2 x STS3032 cont; vertical load alone 0.573), psi [-10, 10] deg -> C2 3.31
+  sway   10 YP b 120: reach False, margin   6.1 mm, hip servo 0.76 (0.78 cont), knee 2.79 (2.85), knee yaw 0.638 N m (4.3 x STS3032 cont; vertical load alone 0.386), psi [-69, 52] deg -> C2 1.81
+  sway   10 YP b 160: reach True, margin   6.1 mm, hip servo 0.76 (0.78 cont), knee 0.72 (0.74), knee yaw 1.134 N m (7.7 x STS3032 cont; vertical load alone 0.501), psi [-15, 16] deg -> C2 3.31
+  sway   20 PY b 120: reach True, margin  10.9 mm, hip servo 0.78 (0.80 cont), knee 1.06 (1.08), knee yaw 1.217 N m (8.3 x STS3032 cont; vertical load alone 0.688), psi [-17, 17] deg -> C2 3.55
+  sway   20 PY b 160: reach True, margin  10.9 mm, hip servo 0.78 (0.80 cont), knee 0.82 (0.84), knee yaw 1.400 N m (9.5 x STS3032 cont; vertical load alone 0.685), psi [-13, 13] deg -> C2 3.55
+  sway   20 YP b 120: reach False, margin  10.9 mm, hip servo 0.78 (0.80 cont), knee 1.08 (1.10), knee yaw 0.407 N m (2.8 x STS3032 cont; vertical load alone 0.208), psi [-68, 67] deg -> C2 2.05
+  sway   20 YP b 160: reach True, margin  10.9 mm, hip servo 0.78 (0.80 cont), knee 0.84 (0.85), knee yaw 1.126 N m (7.7 x STS3032 cont; vertical load alone 0.583), psi [-18, 21] deg -> C2 3.55
+  sway   30 PY b 120: reach True, margin  15.7 mm, hip servo 0.79 (0.80 cont), knee 1.22 (1.24), knee yaw 1.246 N m (8.5 x STS3032 cont; vertical load alone 0.774), psi [-21, 21] deg -> C2 3.79
+  sway   30 PY b 160: reach True, margin  15.7 mm, hip servo 0.79 (0.80 cont), knee 1.03 (1.05), knee yaw 1.416 N m (9.6 x STS3032 cont; vertical load alone 0.772), psi [-15, 15] deg -> C2 3.79
+  sway   30 YP b 120: reach False, margin  15.7 mm, hip servo 0.79 (0.80 cont), knee 1.27 (1.30), knee yaw 0.464 N m (3.2 x STS3032 cont; vertical load alone 0.214), psi [-69, 69] deg -> C2 2.29
+  sway   30 YP b 160: reach True, margin  15.7 mm, hip servo 0.79 (0.80 cont), knee 1.08 (1.10), knee yaw 1.203 N m (8.2 x STS3032 cont; vertical load alone 0.631), psi [-21, 27] deg -> C2 3.79
+  sway   45 PY b 120: reach True, margin  22.9 mm, hip servo 0.78 (0.80 cont), knee 1.46 (1.49), knee yaw 1.433 N m (9.7 x STS3032 cont; vertical load alone 0.853), psi [-26, 26] deg -> C2 4.15
+  sway   45 PY b 160: reach True, margin  22.9 mm, hip servo 0.78 (0.80 cont), knee 1.37 (1.40), knee yaw 1.687 N m (11.5 x STS3032 cont; vertical load alone 0.898), psi [-19, 19] deg -> C2 4.15
+  sway   45 YP b 120: reach False, margin  22.9 mm, hip servo 0.78 (0.80 cont), knee 1.54 (1.57), knee yaw 0.500 N m (3.4 x STS3032 cont; vertical load alone 0.224), psi [-70, 69] deg -> C2 2.65
+  sway   45 YP b 160: reach True, margin  22.9 mm, hip servo 0.78 (0.80 cont), knee 1.51 (1.54), knee yaw 1.444 N m (9.8 x STS3032 cont; vertical load alone 0.764), psi [-29, 38] deg -> C2 4.15
+best C2 design point: sway 45 mm, PY, b 120 -> C2 4.15 = margin 1.15 + torque 0.0 + DOF 3.0
+as the variant states it (sway 45 mm from the knee yaw), lightest yaw load: PY b 120: yaw 1.43 N m = 9.8 x STS3032 cont = 3.2 x stall -> C2 4.15
+why: a vertical foot load F at lateral offset y from the knee-yaw axis gives F x y x sin(elevation of the lever) [calc]; the tibia runs steeply down to the floor, so the lever is near vertical and the yaw axis sees close to F x y.
+  e.g. F = W/2 = 26.8 N, y = 20 mm: 0.54 N m against STS3032 cont 0.147 N m [calc]
+speed: lift 28.1/18.4 deg hip/knee, swing 0.68 s -> cycle 4.55 s, 13.2 mm/s [calc]
+turning: the crawl can place feet on a rotated pattern with the knee yaw; rotor yaw on FOC with pins out is a trim only (locks O5: SF 0.43 at walking slip) [repo v2 locks]
+
+== C3 FLIGHT CONTROL
+authority 0.259 N m per axis (moving-mass corrected 0.238); hold angle 3.53 deg (< 5: launch cup kept) [calc]
+1P moment 0.038-0.194 N m (bushed bore) vs 0.5 x authority 0.129: fails at the worst bore [calc]
+collective: no (fixed 16 deg); yaw: differential rpm 0.13 N m per 1 % [repo]; FOC gives a tighter rpm loop, not more authority
+  lag hinge A: drag moment at K1 0.46 N m = 1.1 x STS3032 stall -> must sit on the printed lag stop; free lag nu 1.43/rev, CF-balanced lag 0.29 deg; 0.5 deg blade-to-blade lag mismatch -> 4 N rotating 1P force (8 % of W) [calc]
+  lag hinge B: drag moment at K1 0.46 N m = 1.0 x STS3032 stall -> must sit on the printed lag stop; free lag nu 1.49/rev, CF-balanced lag 0.30 deg; 0.5 deg blade-to-blade lag mismatch -> 4 N rotating 1P force (7 % of W) [calc]
+C3 score 2.31
+
+== C6 LOADS
+  root pin d5, 2 lugs x 10 mm, flanged bushes OD 8: F 2670 N; double shear 68 MPa vs 0.6 x 600 = 360; lug bearing 26.7 MPa on the pin, 16.7 MPa on the bush OD, vs 39 [calc]
+  knee pitch pin d4, 2 lugs x 8 mm, bushes OD 6: F 1776 N; double shear 71 MPa vs 0.6 x 600 = 360; lug bearing 27.7 MPa on the pin, 18.5 MPa on the bush OD, vs 39 [calc]
+  knee yaw pivot d5 normal to the face, 2 lugs x 5 mm in 15.5 mm seg 2 root, bushes OD 8: F 1776 N; double shear 45 MPa vs 0.6 x 600 = 360; lug bearing 35.5 MPa on the pin, 22.2 MPa on the bush OD, vs 39 [calc]
+root pull A 2670 N, B 2544 N (> 2.0 kN: True) [calc]
+rotor park lock: tapered pins (locks O1) capacity 86.1 N m [repo v2]; SF walk 10.4, landing 1.73; shear fuse in series (yes) [variant]
+  FOC position hold alone: SF 0.43 at walking slip (locks O5) [repo v2]: index and trim only, pins carry the stance
+knuckle landing path: K2-K4 on back stops / toggles (yes); hip (2:1) and knee pitch (direct) carry it into servo gears: 0.3 m landing on 4 feet (156 N each [repo v2 locks]) -> hip servo 4.52 N m = 1.54 x stall, knee 8.40 = 2.86 x stall; knee yaw sees the lateral landing load (3.74 N m at mu 0.2 = 8 x stall) [calc]
+rpm parts across the rotor joint: RO80 bell ~2000 rpm vs no-load 5040 [repo review] OK; stator on the body, FOC wires do not cross; hub bearings far below rating [guessed] OK; no slip ring (pogo pins lifted by the park-pin servo in flight, rotor packs + ESP-NOW radio on the rotor) OK
+C6 score 8 (rpm 0, lock SF 1.73 with fuse, lug max 22.2 MPa, root pull > 2 kN -1, landing into hip/knee gears -1)
+
+== C5 MOTOR AT EVERY JOINT
+  hip pitch (exit hinge): STS3215 via printed 2:1, in the shell; design torque 0.27 x stall; flight: boss stop + CF, servo idle; envelope in the shell, room OK [guessed]
+  knee pitch K1: STS3215 1:1 in seg 1; design torque 0.50 x stall; flight flap: free coning 0.5 deg, lift 1.13 N m balanced by CF; envelope thick 24.7+4 = 28.7 vs 28.0 FAIL; length 45.2 vs 58 OK
+  knee yaw K1y: STS3032, axis normal to the face; design torque 3.25 x stall; flight lag: drag 0.46 N m on a printed lag stop; envelope shaft normal to the face: height 28.5+4 = 32.5 vs 28.0 (seg 1) / 15.5 (seg 2) FAIL
+  K2: STS3032 in seg 2; design torque 0.22 x stall; stance on back stop 0; stow curl 0.099 N m; flight coning 0.5 deg, lift 0.69 N m; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK
+  K3: STS3032 in seg 3; design torque 0.05 x stall; stance on back stop 0; flight lift 0.33 N m; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK
+  K4: STS3032 in seg 4; design torque 0.01 x stall; contact on the K4 barrel (b 120) or toe; toe curl small; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK
+note: seg 1 holds STS3215 (45.2 long) + STS3032 yaw (23.2) = 68.4 mm in a 58 mm segment if in line: side by side across the 78 mm width instead [guessed layout]
+mass per joint incl. structure: 391 g / 6 = 65 g [calc]
+outer rotor-borne motor (STS3032 K4 in seg 4): A 1303 g at r 294 mm, B 1221 g at r 310 mm [calc]
+C5 score 6 (torque deductions 2, envelope fails ['knee pitch K1', 'knee yaw K1y', 'K2', 'K3', 'K4'], g steps 1)
+
+== C4 BOM (bought)
+    2 x CubeMars RO80 KV105 Hall (hub motor, cap A and band B): 137.99 -> 275.98 USD [repo-web V2/V4/V6: openelab https://openelab.io/a/s/products/cubemars-ro80-kv105-hall ; CubeMars USD 104.90 sold out]
+    2 x moteus-class FOC driver (r4.11 class, 8S input, Hall/encoder input): 120.00 -> 240.00 USD [guessed: mjbots.com did not resolve from this session]
+   10 x Feetech STS3215 12 V (hip + knee pitch x 4, 2 slide axes): 22.00 -> 220.00 USD [repo-web v2 V2/V4/V6: Seeed USD 22.00 https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html ; 55 g, 45.2x24.7x35 mm, 0.222 s/60 deg [repo joint-study/catalog/servo_and_tip_sources.json]]
+   16 x Feetech STS3032 6 V (knee yaw + K2-K4 x 4): 41.66 -> 666.56 USD [repo-web v2 arm_form_sweep: RobotShop USD 41.66; 20 g, 23.2x12.1x28.5 mm, 6 V, 0.09 s/60 deg [repo joint-study/catalog/servo_and_tip_sources.json]]
+    3 x Feetech SCS0009 (tapered park pins, body3 design): 16.00 -> 48.00 USD [repo catalog: EUR 14.65 openelab https://openelab.io/products/feetech-scs0009-ultra-compact-servo]
+    3 x Waveshare bus servo adapter: 4.99 -> 14.97 USD [repo-web V4: https://waveshare.com/bus-servo-adapter-a.htm]
+    3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+    4 x 2S 300 mAh LiPo rotor pack (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+    4 x 12 V boost + 6 V buck modules per rotor: 6.00 -> 24.00 USD [guessed]
+    1 x 12 V 20 A buck (body, pogo rail): 20.00 -> 20.00 USD [guessed]
+    4 x spring pogo-pin blocks (5-6 pin, 2 A per pin): 6.00 -> 24.00 USD [guessed]
+    1 x small PCB pad ring for the pogo pins (JLC-class order): 15.00 -> 15.00 USD [guessed]
+    2 x main pack 2 x 4S 2700 mAh in series (60 Wh class): 45.00 -> 90.00 USD [guessed]
+    1 x flight controller + IMU: 40.00 -> 40.00 USD [guessed]
+    4 x rotor main thin-section bearings: 12.00 -> 48.00 USD [guessed]
+    8 x hip 2:1 gear shaft bearings 6800ZZ class: 1.50 -> 12.00 USD [guessed]
+   48 x flanged bronze bushes (exit hinge 2, K1 pitch 2, K1 yaw 2, K2-K4 6 per arm): 0.50 -> 24.00 USD [guessed]
+    1 x hardened dowel assortment 3-5 mm: 15.00 -> 15.00 USD [guessed]
+    1 x brass shear-fuse pins (pack): 5.00 -> 5.00 USD [guessed]
+   24 x ball spring plungers (knuckle, yaw and root detents): 0.80 -> 19.20 USD [guessed]
+    2 x MGN7 rail + carriage (2-axis battery slide): 12.00 -> 24.00 USD [guessed]
+    1 x springs (pogo lift, pin return): 8.00 -> 8.00 USD [guessed]
+    1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+    1 x wire, connectors: 30.00 -> 30.00 USD [guessed]
+    2 x PETG + nylon filament: 20.00 -> 40.00 USD [guessed]
+bought BOM 1986 USD [calc]; 149 bought items
+printed parts ~63 {'shell_sections_split': 6, 'mast_eye_body': 4, 'segments': 20, 'knee_yokes': 4, 'lag_stops': 4, 'root_fittings': 4, 'hip_gears': 8, 'pin_brackets': 2, 'pogo_blocks': 4, 'rotor_elec_trays': 2, 'slide_parts': 3, 'chassis_trays': 2} [guessed count]; total parts ~212
+actuators 31 = 24 joint (6 per arm) + 2 RO80 + 3 park-pin servos [repo body3] + 2 slide [calc]
+deductions: non-shelf 0 (moteus price guessed < 150 USD; -4 if it is not), tight-fit 0 (bushes at every pin), oversize 0 (shells split), cost -2, actuators > 30: True (-1); C4 score 7
+
+== C7 SKETCH FIT 10/10 ['1 segments wider than long (58 x 78, 40 x 65)', '2 >= 3 segments (5)', '3 hand3 knuckles K2-K4; K1 adds a yaw axis but keeps the pitch curl and back stop', '4 no eighths / Z-fold / C3 chain', '5 extended arms are the blades', '6 blades on spinning cap A and band B', '7 upper body + eye still on the mast', '8 same arms are the legs', '9 arms fold up and clasp: B stow margin ~0 mm (needs the small fix)', '10 skin: no added holes; yaw servo bulge 4.5 mm placed inward']
+== C8 closure step ~0.56 mm (radial 0.53, lateral from yaw play 0.56), detents hold with servos off; on-side rolling: shells on FOC against the body, torque limited by the body bob = battery slide 0.259 N m -> slope 1.27 deg net of Crr; C8 6.27
+   condition: axial CG within 2.5 mm of the centre to stay on its side; the repo CG is 58 mm below the centre (tip-back 3.02 N m) [repo v2 flight_control_rolling]: as built it will not stay on its side
+
+weighted total 5.66 / 10: C1 3.98, C2 4.15, C3 2.31, C4 7.00, C5 6.00, C6 8.00, C7 10.00, C8 6.27

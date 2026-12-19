@@ -1,0 +1,111 @@
+== MASS BUDGET (C1 step 1)
+core 3.50 x 1.05 = 3.675 kg [repo]
+segments fat, thin1-3 (N20), thin4: [94.5, 52.3, 52.3, 52.3, 21.3] g (frame = area x 1.2 mm x 1270 x 1.45 + 4 g hw + 1.5 g wire + 2 g detent + motor; N20 joints + 9 g driver/clutch) [calc rule]
+arm outboard 273 g + root group 233 g = 506 g per arm, x4 = 2023 g [calc]
+root group per arm (g): {'hip pitch STS3215 [repo-web 55 g]': 55.0, 'printed 2:1 spur pair + shaft + 2 bearings [repo v2 legs_sweep GEAR_HW, guessed]': 15.0, 'hip torsion spring + cam engagement [repo v2 legs_sweep SPRING_HW, guessed]': 12.0, 'roll / feather STS3215 [repo-web 55 g]': 55.0, 'roll yoke: 51100 thrust + 2 radial bearings + housing [repo v2 legs_sweep YOKE_HW, guessed]': 45.0, 'printed wedge cam stop + M3 trim screw [guessed]': 5.0, 'AS5600 board + magnet [guessed]': 3.0, 'root fitting [repo v2 arm_form ROOT_FIT, guessed]': 35.0, 'root toggle on the centrifugal line [repo v2 locks O7 8 g, guessed]': 8.0}
+shell/body additions (g): {'outrunner swap: 2 x SK3 5055 369 g minus 2 x RO80 352 g [search / repo]': 34.0, '2 motor pulleys 20T HTD5M alu [guessed 15 g each]': 30.0, '2 rotor pulleys 60T HTD5M printed, pd 95.5 mm [guessed 35 g each]': 70.0, '2 HTD 5M 15 mm belts [guessed 15 g each]': 30.0, '2 belt idler/tensioners [guessed 10 g each]': 20.0, '2 motor mounts on the deck [guessed 20 g each]': 40.0, '2 concentric tubes around the mast (CF or alu) [guessed 50 g each]': 100.0, '4 tube bearings 6806/6808 class [guessed 20 g each]': 80.0, '2 shelf ESCs 80 A replacing 35 g boards [guessed +35 g each]': 70.0, '2 printed ratchet rings + centrifugal pawls [repo v2 locks O8 45 g each]': 90.0, '2 servo pawls: SCS0009 + cam + spring, cam also lifts the pogo block [repo 13.2 g + guessed 5 g]': 36.4, '2 pogo blocks + body pads [guessed 16 g each, as V6]': 32.0, 'inner-chassis gimbal: 2 STS3215 + ring + 4 bearings [repo-web 55 g each + guessed 60 g]': 170.0, 'body bus adapter for the 12 V CAN/RS485 joint bus [guessed]': 5.0} sum 807 g
+M = 6.505 kg, T = 63.8 N [calc]  (slip rings, custom ESC boards, battery slide still in the core: conservative)
+
+== C1 HOVER (criteria steps 2-7)
+R_tip A 354.4 mm, B 370.0 mm; r_root A 136.4, B 152.0; mean chord 68.5 mm, 2 blades per rotor [calc]
+A full = 0.4123 m2, annulus 0.3416 m2 [calc]
+thrust-weighted t/c A 0.224, B 0.225, mean 0.224 (fat root 28/78 = 0.36, thin 13.4/65 = 0.206) -> FM 0.45 [calc + guessed rule]
+rotor-side hold power in flight 0.0 W (nothing powered on the rotor) [variant]; belt stage 0.97 on top of 0.83 [guessed]
+full: P_ideal 512 W, P_shaft 1458 W, bus 1840 W, hover 1.96 min [calc]
+annulus: P_ideal 563 W, P_shaft 1601 W, bus 2019 W, hover 1.78 min [calc]
+rpm A 2170, B 2047; tip speed A 80.5, B 79.3 m/s [calc]
+motor limit: Kt = 60/(2 pi 280) = 0.0341 N m/A; 60 A max loading -> 2.05 N m at the motor x 3 x 0.97 = Q_lim 5.95 N m at the rotor [calc from search spec]
+Q A 3.21 N m (0.54 of 5.95; 0.89 of the rev6 3.6), B 3.40 N m (0.57; 0.94 of 3.6) [calc]
+  motor A: 1.10 N m at 6509 rpm (8S no-load 8288 rpm, 0.79 of it), 32.3 A, copper 32 W; belt speed 10.8 m/s on a 20T pd 31.8 mm pulley [calc]
+  motor B: 1.17 N m at 6140 rpm (8S no-load 8288 rpm, 0.74 of it), 34.3 A, copper 36 W; belt speed 10.2 m/s on a 20T pd 31.8 mm pulley [calc]
+C1 score 2.28 (raw 2.28; worst torque ratio 0.571 of the chosen motor limit: 0 if > 1.00, cap 3 if > 0.90)
+  sensitivity: {'no belt loss (criteria 0.83 only)': 2.02, 'credit slip rings, custom ESC boards+plates+housings, slide (-0.35 kg)': (2.12, 0.54), 'M +0.3 kg': (1.83, 0.597), '4th N20 per arm (16 boards)': 1.91, 'FM 0.40': 1.74}
+
+== STOW ARCS (arms stow UP toward the mast)
+A: up arc 264 mm vs need 233 -> margin 31 mm [calc]
+B: up arc 233 mm vs need 233 -> margin 0 mm [calc]
+slot convergence at the 25 deg mast keep-out: circumference 398 mm vs 4 x 65 = 260 mm [calc]
+
+== C2 WALKING (legs_sweep crawl, duty 0.85, sway cap 45 mm, rf 185, stride 60, roll-yoke legs)
+sim margin 24.4 mm, sway used 45 mm, minus CG tol 1.5 -> 22.9 mm; fmax 0.505 W = 32.2 N [calc]
+  contact on K4 barrel (b 120, toe curled): hip pitch joint 1.77 N m, knee 1.74, roll 1.79; reach all True; 30 mm lift (hip, knee deg) {'A': (28.1, -18.4), 'B': (24.9, -22.3)} [calc]
+  contact at the tip (b 160): hip pitch joint 1.77 N m, knee 1.64, roll 1.79; reach all True; 30 mm lift (hip, knee deg) {'A': (51.5, -26.8), 'B': (36.3, -23.8)} [calc]
+servo torque N m: {'hip pitch (STS3215, 2:1, spring)': 0.44, 'hip roll (STS3215, 1:1 as written)': 1.79, 'knee K1 (STS3215, 1:1)': 1.74}
+ratio to continuous (0.98): {'hip pitch (STS3215, 2:1, spring)': 0.45, 'hip roll (STS3215, 1:1 as written)': 1.83, 'knee K1 (STS3215, 1:1)': 1.78}
+  roll via a printed 2:1 instead (sensitivity): 0.90 N m = 0.91 x cont [calc]
+K2-K4 N20 worms: on back stops (straight) or at the contact pin in stance -> 0 [criteria rule]; if a worm held the foot load at a 40 mm lever: 1.29 N m = 4.4 x N20 stall (slip clutch would slip) [calc]
+roll range 54 deg -> 0.20 s at 1:1; swing 0.64 s (sequential) / 0.54 s (overlapped); speed 14.0-16.5 mm/s [calc, 0.222 s/60 deg]
+C2 score 4.15 = margin 1.15 + torque 0.00 (worst 1.83, roll at 1:1) + DOF 3.0 (3 driven stance DOF, roll is lateral)
+  C2 with roll 2:1 (sensitivity) 4.15
+
+== C3 FLIGHT CONTROL
+gimbal authority 0.305 N m per axis (1.2 kg x 100 mm x sin 15.0 x T/M); gimbal servo hold 0.30 N m vs STS3215 cont 0.98 [calc]
+take-off hold angle 4.16 deg (needs 5) -> launch cup kept [calc]
+1P moment 0.103-0.205 N m (wedge stop 0.38-0.76 deg) vs 0.5 x authority 0.152 -> fails at the worst wedge [calc]
+collective: no (wedge-fixed pitch, servo unpowered in flight); yaw: differential rpm 0.13 N m per 1 % [repo]
+C3 score 2.72
+
+== C6 LOADS
+  hip pitch pin d5, 2 lugs x 10 mm, flanged bushes OD 8: F 4188 N; double shear 107 MPa vs 0.6 x 600 = 360; lug bearing 41.9 MPa on the pin, 26.2 MPa on the bush OD, vs 39 [calc]
+  knee K1 pin d4, 2 lugs x 8 mm, bushes OD 6: F 2427 N; double shear 97 MPa vs 0.6 x 600 = 360; lug bearing 37.9 MPa on the pin, 25.3 MPa on the bush OD, vs 39 [calc]
+root pull (arm outboard of the root) A 3233 N, B 3073 N; at the hip pitch pin incl. yoke + roll servo 4188 N (> 2.0 kN: True) [calc]
+feather bearing 51100 axial = 3233 N vs static C0 ~14 kN [guessed, no datasheet read] -> fine; printed yoke housing carries it in bearing on a 24 mm OD face: 8.6 MPa [calc]
+rotor park lock: printed ratchet r 50 mm, pawl face 10 x 3 mm: bearing 58 N m, tooth shear 50 N m -> 50 N m [calc, guessed sizes]; SF walk 6.0, landing 1.00; no fuse in series (belt + motor in parallel only as inertia)
+  servo pawl (SCS0009) carries the other direction: same tooth, servo only places it [design]
+knuckle landing path: K2-K4 straight on back stops (yes); curled toe: worm + printed slip clutch = fuse (yes). Hip pitch (2:1 + spring) and knee STS3215 1:1: landing moment reaches servo gears (yes, -1)
+  landing 0.3 m on 4 feet (156 N each [repo v2 locks]): hip servo 4.28 N m = 1.46 x stall, knee 8.44 N m = 2.87 x stall [calc]
+  rpm: slip ring: none (pogo at park only, cam-lifted in flight: 0 rpm contact) OK
+  rpm: outrunner 6509 rpm vs 8S no-load 8288 rpm OK
+  rpm: HTD 5M belt 10.8 m/s vs ~40 m/s typical HTD limit [guessed] OK
+  rpm: 20T alu motor pulley at ~6000 rpm [guessed OK]; printed 60T rotor pulley at ~2000 rpm, rim speed 10 m/s [guessed OK]
+  rpm: tube bearings 6806/6808 class at ~2000 rpm vs typical 10000+ rpm limits [guessed] OK
+  rpm: centrifugal pawl: designed to release above ~60 rad/s [repo v2 locks O8] OK
+  rpm: tube and belt whirl at 2000 rpm: NOT checked (no tube spec) -> risk, no deduction
+C6 score 6 (rpm 0, lock SF landing < 1.5 no fuse -2, lug ok, pull > 2 kN -1, landing into hip/knee servo gears -1)
+
+== C5 MOTOR AT EVERY JOINT
+  hip pitch: STS3215 via printed 2:1 + torsion spring, in the shell; design torque 0.15 x stall; flight: root toggle on the CF line, servo unpowered; envelope in the shell/yoke, room OK [guessed]
+  roll / feather: STS3215 1:1 in the yoke; design torque 0.61 x stall; flight: propeller moment presses the horn onto the wedge, servo unpowered; envelope in the shell/yoke, room OK [guessed]
+  knee K1: STS3215 1:1 in the fat segment; design torque 0.59 x stall; flight: lift 1.34 N m into the back stop, servo unpowered; envelope thick 24.7+4 = 28.7 vs 28.0 FAIL; length 45.2 vs 58+5 lug OK; width 35.0+8 vs 78 OK
+  K2: N20 worm 1/300 + slip clutch in thin seg 1; design torque 0.21 x stall; stance 0 (stop/contact pin); stow curl 0.062 N m; flight lift A 0.82 N m into the back stop (= 2.8 x stall if the worm had to hold it); envelope thick 10.0+4 = 14.0 vs 13.4 FAIL; length 39.0 vs 40+5 lug OK; width 12.0+8 vs 65 OK
+  K3: N20 worm 1/300 + slip clutch in thin seg 2; design torque 0.08 x stall; stance 0 (stop/contact pin); stow curl 0.023 N m; flight lift A 0.39 N m into the back stop (= 1.3 x stall if the worm had to hold it); envelope thick 10.0+4 = 14.0 vs 13.4 FAIL; length 39.0 vs 40+5 lug OK; width 12.0+8 vs 65 OK
+  K4: N20 worm 1/300 + slip clutch in thin seg 3; design torque 0.01 x stall; stance 0 (stop/contact pin); stow curl 0.004 N m; flight lift A 0.11 N m into the back stop (= 0.4 x stall if the worm had to hold it); envelope thick 10.0+4 = 14.0 vs 13.4 FAIL; length 39.0 vs 40+5 lug OK; width 12.0+8 vs 65 OK
+mass per joint incl. structure (g): {'hip pitch': 82, 'roll': 108, 'knee K1 (fat seg incl.)': 94, 'K2-K4 (thin seg incl. N20 + driver)': 52, 'tip seg (no motor)': 21}
+outer rotor-borne motor (N20 in thin seg 3): A 1549 g at r 294 mm, B 1452 g at r 310 mm [calc]; N20 mass x g = 304 N on its mount
+C5 score 6 (torque deductions 1, envelope fails ['knee K1', 'K2', 'K3', 'K4'] (STS3215 24.7+4 = 28.7 in 28.0; N20 10+4 = 14 in 13.4), g steps 2)
+
+== C4 BOM (bought)
+    2 x Turnigy Aerodrive SK3 5055-280KV outrunner: 64.99 -> 129.98 USD [search hobbyking https://hobbyking.com/en_us/turnigy-aerodrive-sk3-5055-280kv-brushless-outrunner-motor.html] (sale 47.99)
+    2 x shelf 80 A 8S-capable airplane ESC: 60.00 -> 120.00 USD [guessed]
+   14 x Feetech STS3215 (hip pitch, roll, knee x 4; gimbal x 2): 22.00 -> 308.00 USD [repo-web v2 V2/V4/V6: Seeed USD 22.00 https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html ; 55 g, 45.2x24.7x35 mm [repo joint-study/catalog/servo_and_tip_sources.json]]
+   12 x N20 worm gearmotor 12 V with encoder, 1/300 (K2-K4 x 4): 17.70 -> 212.40 USD [search robotshop E-S Motor 1220WG-N20VA worm w/ encoder: 18x12x10 gearbox, 39 mm long, rated 0.9 / stall >3 kg.cm, USD 15.70-19.62; mass 20 g guessed]
+   12 x joint driver stack: XIAO-class MCU + DRV8833 module + CAN/RS485 transceiver module: 10.00 -> 120.00 USD [guessed]
+    2 x Feetech SCS0009 servo pawl: 9.00 -> 18.00 USD [repo-web v2 arm_form_sweep: Seeed USD 9]
+    2 x Waveshare bus servo adapter: 4.99 -> 9.98 USD [repo-web V4: https://waveshare.com/bus-servo-adapter-a.htm]
+    4 x AS5600 encoder board + magnet: 3.00 -> 12.00 USD [guessed]
+    2 x HTD 5M 15 mm closed belt: 10.00 -> 20.00 USD [guessed]
+    2 x HTD 5M alu pulley 20-25T: 6.99 -> 13.98 USD [search ebay 25T alu USD 6.99 https://www.ebay.com/itm/263229609379]
+    4 x belt idler bearings 623/625: 1.00 -> 4.00 USD [guessed]
+    2 x concentric tubes CF/alu, 2 sizes: 15.00 -> 30.00 USD [guessed]
+    4 x tube bearings 6806/6808 class: 6.00 -> 24.00 USD [guessed]
+    4 x 51100 thrust bearings (feather): 3.00 -> 12.00 USD [guessed]
+   16 x yoke + 2:1 gear radial bearings 6800/MR class: 1.00 -> 16.00 USD [guessed]
+    4 x hip torsion springs: 2.00 -> 8.00 USD [guessed]
+    1 x flanged bronze bushes + hardened dowels assortment: 25.00 -> 25.00 USD [guessed]
+   20 x ball spring plungers (detents): 0.80 -> 16.00 USD [guessed]
+    4 x pogo-pin blocks + pads (cam-lifted): 6.00 -> 24.00 USD [guessed]
+    4 x gimbal bearings: 2.00 -> 8.00 USD [guessed]
+    2 x main pack 2 x 4S 2700 mAh in series (60 Wh class): 45.00 -> 90.00 USD [guessed, as V6]
+    1 x flight controller + IMU + radio: 60.00 -> 60.00 USD [guessed]
+    1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+    1 x wire, connectors, 4-wire bus loom: 35.00 -> 35.00 USD [guessed]
+    2 x PETG + nylon filament: 20.00 -> 40.00 USD [guessed]
+bought BOM 1386 USD [calc]; 124 bought items
+printed parts ~84 {'shell_sections_split': 6, 'mast_eye_body': 4, 'segments': 20, 'root_fittings': 4, 'yokes': 4, 'wedge_cams': 4, 'hip_gears': 8, 'slip_clutches': 12, 'rotor_pulleys': 2, 'motor_mounts': 2, 'tensioners': 2, 'ratchet_rings': 2, 'pawls': 4, 'pogo_blocks': 4, 'gimbal_parts': 4, 'chassis_trays': 2} [guessed count]; total parts ~208
+actuators 30 = 12 STS3215 (3 per arm) + 12 N20 + 2 outrunners + 2 gimbal STS3215 + 2 servo pawls [calc]; 34 if 16 N20 (> 30)
+deductions: non-shelf 0 (if the 12-16 driver boards are a custom PCB as the variant text says: -2), tight-fit 0, oversize 0 (split shells), cost -0, actuators > 30: False; C4 score 10
+
+== C7 SKETCH FIT 10/10: {'1 segments wider than long (58 x 78, 40 x 65)': 1, '2 >= 3 segments (5)': 1, '3 hand3 knuckles: curl one way, back stop, palm relief (assumed in the thin segments)': 1, '4 no eighths / Z-fold / C3 chain': 1, '5 extended arms are the blades': 1, '6 blades on spinning cap A and band B': 1, '7 upper body + eye still on the mast': 1, '8 same arms are the legs': 1, '9 arms fold up and clasp (ratchet + detents + worms); up-stow margin A 31 mm, B 0 mm': 1, '10 skin: no added holes or vanes; belts, pogo, ratchet inside': 1}
+== C8 closure step ~1.10 mm (worm backlash 1.0 deg x 40 mm + 0.3 print + 0.1 root) [calc, guessed backlash]; worms + detents hold shut with power off; rolling tau 0.305 N m (chassis gimbal bob), slope 1.25 deg net of Crr; C8 3.25
+
+weighted total 5.46 / 10: C1 2.28, C2 4.15, C3 2.72, C4 10.00, C5 6.00, C6 6.00, C7 10.00, C8 3.25

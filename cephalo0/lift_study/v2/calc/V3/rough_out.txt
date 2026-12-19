@@ -1,0 +1,161 @@
+== mass
+   segment_frame_g : 16.5
+   segment_g : 22.0
+   seg_masses_g : [30.0, 42.0, 42.0, 42.0, 22.0]
+   arm_outboard_g : 213
+   shell_side_per_arm_g : 220
+   per_arm_total_g : 433
+   additions :
+      ('second band: extra seam rim, hub, spokes, bearing pair (3 seams vs 2)', [80, '[guessed]'])
+      ('second band lock set (tapered servo pins, body3 type)', [97, '[repo v2 locks_sweep O1_pin mass 97 g]'])
+      ('printed shear-fuse sleeves, 2 bands', [6, '[guessed]'])
+      ('turret yaw bolts: 4 x SCS0009 + pin', [73, '[calc, 5 g pin guessed]'])
+      ('rotor packs 2S 300 mAh x 2', [40, '[guessed]'])
+      ('rotor boards x 2 (MCU + radio + 12 V/6 V bucks + bus)', [30, '[guessed]'])
+      ('pogo blocks x 2 (on the lock-pin carriers) + pads', [16, '[guessed]'])
+      ('battery slide 2nd axis (rail, carriage, STS3215)', [75, '[guessed rail 20 g]'])
+      ('fixed bottom foot pad (rubber + printed boss)', [30, '[guessed]'])
+      ('flanged bronze bushes at 4 canted hips (2 each)', [16, '[guessed 2 g each]'])
+   additions_g : 463
+   core_kg : 3.6750000000000003
+   M_kg : 5.869
+   note : slip rings of the rev6 core not subtracted (conservative) [calc]
+== C1
+   T_N : 57.6
+   R_tip_m : 0.3599
+   r0_m : 0.1599
+   A_full_m2 : 0.4069
+   A_annulus_m2 : 0.3362
+   t_over_c : 0.238
+   FM : 0.45
+   P_shaft_W : 1257
+   hold_W : 15.1
+   bus_W : 1560
+   hover_min_full : 2.31
+   bus_W_annulus : 1712
+   hover_min_annulus : 2.1
+   rpm_A : 2101
+   rpm_B : 2101
+   Q_Nm_A : 2.86
+   Q_Nm_B : 2.86
+   torque_ratio : 0.79
+   sensitivity_min : {'walls 2 mm -> t 16.1 mm, t/c 0.248, FM 0.40': 2.06, 'M +0.3 kg': 2.15, 'no rotor hold power': 2.33}
+   score : 4.04
+== stow
+   need_mm : 215
+   pad_keepout_deg : 11.5
+   same_side_margin_mm : {'top': -84, 'bottom': -49}
+   crossing_margin_mm : {'top': -6, 'bottom': 30}
+   note : arms must stow ACROSS the other band (upper-band arms down to the bottom cap, lower-band arms up to the top cap); same-side stow is 49-84 mm short. Crossing: lower-band arm tips run ~6 mm into the 25 deg mast keep-out [calc]
+== C2
+   dof : 3 driven stance DOF per leg (turret yaw = lateral DOF, hip pitch 2:1, pushrod knee); distal STS3032 knuckles on stops in stance
+   reach_need_mm : {'upper': 224, 'lower': 149, 'available_bent': 175, 'available_straight': 215}
+   cases :
+      ('as specified: a 55, tibia 120 both, belly 40 mm', {'reach_ok': {'LF': True, 'LH': False, 'RH': True, 'RF': False}, 'hip_joint_Nm': np.float64(1.41), 'knee_Nm': np.float64(0.72), 'lat_Nm': np.float64(0.28), 'q2_deg': {'LF': [-74, -9], 'LH': [9, -9], 'RH': [-74, -9], 'RF': [9, -9]}})
+      ('upper legs tibia 160 (contact at tip), belly 40', {'reach_ok': {'LF': True, 'LH': False, 'RH': True, 'RF': False}, 'hip_joint_Nm': np.float64(1.41), 'knee_Nm': np.float64(0.72), 'lat_Nm': np.float64(0.28), 'q2_deg': {'LF': [-74, -9], 'LH': [9, -9], 'RH': [-74, -9], 'RF': [9, -9]}})
+      ('upper legs tibia 160, belly 20', {'reach_ok': {'LF': True, 'LH': False, 'RH': True, 'RF': False}, 'hip_joint_Nm': np.float64(1.58), 'knee_Nm': np.float64(0.89), 'lat_Nm': np.float64(0.28), 'q2_deg': {'LF': [-98, -9], 'LH': [-46, -9], 'RH': [-98, -9], 'RF': [-46, -8]}})
+      ('upper legs tibia 160, belly 10', {'reach_ok': {'LF': True, 'LH': True, 'RH': True, 'RF': True}, 'hip_joint_Nm': np.float64(1.6), 'knee_Nm': np.float64(0.9), 'lat_Nm': np.float64(0.28), 'q2_deg': {'LF': [-108, -9], 'LH': [-62, -9], 'RH': [-108, -9], 'RF': [-62, -9]}})
+   case_used : upper legs tibia 160, belly 10
+   F_foot_peak_N : 29.1
+   sway_mm : 45
+   margin_mm : 22.9
+   hip_servo_Nm : 0.8
+   knee_servo_Nm : 0.9
+   yaw_servo_Nm : 0.28
+   ratios_cont : {'hip': np.float64(0.82), 'knee': np.float64(0.92), 'yaw': np.float64(0.29)}
+   speed_mm_s : 12.1
+   pts : {'margin': np.float64(1.15), 'torque': np.float64(2.49), 'dof': 3}
+   score : 6.64
+== C3
+   authority_Nm : 0.259
+   authority_corrected_Nm : 0.24
+   hold_angle_deg : 3.53
+   launch_cup : False
+   foot_pad : True
+   P1_bushed_Nm : [0.038, 0.194]
+   P1_vs_half_auth : 0.129
+   collective : False
+   yaw : differential rpm, 0.13 N m per 1 % [repo]
+   score : 3.31
+   note : 1P passes at 0.14 deg (0.04 N m) and fails at 0.72 deg (0.19 > 0.13); scored at the worst case
+== C6
+   rpm : 2101
+   F_root_N : 2467
+   F_knee_pin_N : 1944
+   root_pin : {'d_mm': 4, 'tau_MPa': 98, 'allow_MPa': 360.0, 'lug_bearing_MPa': 25.7}
+   knee_pin : {'d_mm': 3, 'tau_MPa': 138, 'lug_bearing_MPa': 32.4}
+   lock : {'cap_Nm': 86.1, 'SF_walk': 10.4, 'SF_land': 1.73, 'fuse': 'printed shear sleeve in series [variant]', 'ball_drop_bound_Nm': '199 [repo v2 locks_sweep] -> fuse sacrificed, SF 0.43 on the pin alone'}
+   knuckle_landing : {'distal': 'into back stops/toggles: yes', 'hip_servo_Nm': np.float64(4.3), 'hip_x_stall': np.float64(1.46), 'knee_servo_Nm': np.float64(4.83), 'knee_x_stall': np.float64(1.64), 'into_gears': True}
+   pushrod_cf_N : 45.3
+   knee_horn_Nm : 0.27
+   flight_flap : {'lift_M_knuckle2_Nm': 0.75, 'coning_k2_deg': 0.5, 'lift_M_hip_Nm': 2.01, 'coning_hip_deg': 0.4, 'note': 'knuckle 2 held straight by its toggle; a servo-only hold would need M/stall'}
+   rpm_parts : ['RO80 bell on the mast: 2045-class rpm vs no-load 5040 [repo review] OK', 'mast hub ball bearings 68xx/61xx: far below catalogue limits [guessed] OK', 'no slip ring; pogo pins on the lock-pin carrier, retracted in flight (0 rpm) [design]', 'turret, hip gear and knuckle bushes: static in flight (yaw bolt, toggles)', 'equator seam between counter-rotating bands: running gap, relative ~2x rpm, no contact part']
+   score : 8
+== C5
+   joints :
+      ('turret yaw', 'STS3215 in band, direct', 'stance lateral 0.28 N m = 0.1 stall; flight drag on yaw bolt', 'in shell')
+      ('hip pitch', 'STS3215 in band, printed 2:1', 'stance 0.8 N m = 0.27 stall; flight: hold at coning 0.4 deg ~0', 'in shell')
+      ('knee K1', 'STS3215 on turret, M3 pushrod', 'stance 0.9 N m = 0.31 stall; flight horn 0.27 N m', 'in shell')
+      ('K2, K3', 'STS3032 each, in segments 2, 3', 'stance on stops 0; stow curl ~0.05 N m = 0.1 stall; flight on toggle', '16.1 mm needed vs 15.5 mm: FAILS by 0.6 mm; length 23.2 < 40 OK')
+      ('K4 toe', 'STS3032 in segment 4', 'stance contact at K4 barrel, toe free; stow curl small', 'same envelope fail')
+   g_outer_motor : 1479
+   envelope_STS3032_mm : 16.1
+   segment_t_mm : 15.5
+   mass_per_joint_g : 72.1
+   motors_per_arm : 6
+   score : 8
+== C4
+    2 x CubeMars RO80 KV105 outrunner (band hub motor on the mast) 115.0 [search] store.cubemars.com 104.90 (sold out), others 115-191, page not opened
+    2 x shelf FOC driver with encoder input (ODrive S1 / moteus class) 100.0 [guessed]
+    2 x AS5047P encoder board + magnet 15.0 [guessed]
+    14 x Feetech STS3215 12 V (yaw, hip, knee x 4 legs + 2 slide) 22.0 [search] Seeed C047 USD 22 [search summary quoted in v2 sweeps; page not opened]
+    12 x Feetech STS3032 (knuckles 2-4 x 4 arms) 41.7 [search] RobotShop USD 41.66 [search summary quoted in v2 sweeps; page not opened]
+    10 x Feetech SCS0009 (6 park-lock pins, 4 turret yaw bolts) 9.0 [search] Seeed USD 9 [search summary quoted in v2 sweeps; page not opened]
+    2 x 2S 300 mAh LiPo rotor pack 8.0 [guessed]
+    2 x rotor board: ESP32-C3 module, 12 V + 6 V buck modules, bus-servo adapter 25.0 [guessed]
+    4 x spring pogo-pin connector pair (5-6 pin, 2 A per pin) 6.0 [guessed]
+    1 x main 6S ~3300 mAh LiPo (60 Wh usable class) 65.0 [guessed]
+    1 x BMS / power distribution 20.0 [guessed]
+    1 x flight controller + IMU + radio/compute + eye camera 90.0 [guessed]
+    4 x mast hub ball bearings (68xx class) 5.0 [guessed]
+    8 x turret bearings (thin 68xx class), 2 per turret 4.0 [guessed]
+    2 x flanged bronze bushes assortment (hips 4x6x8, knuckles 3x5x6) 12.0 [guessed]
+    1 x hardened dowel assortment 3 and 4 mm 15.0 [guessed]
+    4 x M3 pushrods + ball links 3.0 [guessed]
+    2 x MGN7 rail + carriage (2-axis battery slide) 12.0 [guessed]
+    1 x ball plungers + Belleville discs (detents) 35.0 [guessed]
+    1 x steel taper pins, inserts 20.0 [guessed]
+    1 x rubber foot pad 5.0 [guessed]
+    1 x wire, connectors, screws, heat-set inserts 40.0 [guessed]
+    1 x PETG + nylon filament ~2.5 kg 60.0 [guessed]
+   bom_usd : 1910
+   non_shelf : []
+   tight_fit : []
+   oversize : ['band U ring, 300 mm OD at the equator seam', 'band L ring, 300 mm OD']
+   actuators : 38
+   bought_items : 79
+   printed_parts : 75
+   deductions : {'non_shelf': 0, 'tight': 0, 'oversize': -2, 'bom': -2, 'actuators': -1}
+   score : 5
+   note : splitting each band into 4 bolted quarters removes -2 but adds 8 bolted joints in 2000 rpm rings
+== C7
+   items :
+      ('1 segments wider than long (65 x 40)', 1)
+      ('2 >= 3 segments (5)', 1)
+      ('3 hand3 knuckle: curl one way, back stop, toggles, detents (palm relief assumed, not drawn)', 1)
+      ('4 no eighths / Z-fold / C3 chain', 1)
+      ('5 extended arms are the blades', 1)
+      ('6 blades on two spinning bands', 1)
+      ('7 fixed top cap with the eye on the mast', 1)
+      ('8 same arms are the legs', 1)
+      ('9 fold and clasp as the sphere: only with crossing stow, lower arms 6 mm into the mast keep-out (marginal)', 1)
+      ('10 skin: flush turret bosses; bottom foot pad is a flat (~3 mm) not a protrusion', 1)
+   score : 10
+== C8
+   step_mm : <=1 with printed spherical segment skins and detents/toggles [guessed]; needs the 6 mm mast overrun fixed
+   detent_hold : yes, ball plungers + curled-end toggles, servos off
+   tau_Nm : 0.259
+   slope_deg : 1.15
+   score : 6.15
+== weighted_total
+   6.16

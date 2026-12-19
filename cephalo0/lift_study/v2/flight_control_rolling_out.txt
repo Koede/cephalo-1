@@ -1,0 +1,50 @@
+W 52.0 N; 0.1 N m CG error = 1.92 mm offset at 52.0 N
+need 0.188 N m (0.1 + 0.044*2.0); design target 0.282 N m
+take-off topple net moment at 2 deg: 0.147 N m
+take-off topple net moment at 3 deg: 0.220 N m
+take-off topple net moment at 5 deg: 0.367 N m
+
+1 moving battery
+  slide +-30 mm: 0.129 N m; CG shift 2.49 mm; swept vol ~330 cm3
+  slide +-60 mm: 0.259 N m; CG shift 4.98 mm; swept vol ~660 cm3
+  hover with +0.03 kg (longer slide): 2.68-3.07 min
+
+2 swashplate on rotor A only
+  0.44 N m/deg; cyclic for target 0.64 deg; for 3 deg topple 0.50 deg
+  at +-6 deg: 2.64 N m
+  pitch link force 71 N (20 mm horn); servo torque ~0.71 N m on 15 mm arm (STS3215 stall 2.94 [repo])
+  hover with +0.22 kg: 2.54-2.92 min
+
+3 torque-modulated cyclic (Paulos-Yim) on rotor A, lag hinge at shell exit
+  Omega 183 rad/s (29.1 Hz 1P); lag freq nu = 1.12/rev (near 1P resonance)
+  lag amplitude 0.64 deg needs hub alpha 41 rad/s2
+  1P torque amplitude 0.21 (hub only) to 1.93 N m (whole rotor); mean 2.74, peak 4.67 vs 3.6 limit [repo]
+   if nu=0.95: alpha 16 rad/s2
+   if nu=1.05: alpha 17 rad/s2
+   if nu=1.2: alpha 73 rad/s2
+
+4 control vanes in the downwash (fixed tail through the cap pole)
+  wake 11.2 m/s, q 75 Pa; force per axis 1.48 N; area per vane 123 cm2, 4 vanes 493 cm2
+  hover with +0.20 kg and 2 pct thrust loss: 2.48-2.85 min
+
+5 inner chassis on a 2-axis gimbal under the mast (weight-shift coax)
+  chassis 1.2 kg at L 100 mm, tilt 10 deg: 0.204 N m; sweep 17 mm; servo hold 0.20 N m
+  chassis 1.2 kg at L 100 mm, tilt 15 deg: 0.305 N m; sweep 26 mm; servo hold 0.30 N m
+  chassis 2.0 kg at L 80 mm, tilt 10 deg: 0.273 N m; sweep 14 mm; servo hold 0.27 N m
+  chassis 2.0 kg at L 80 mm, tilt 15 deg: 0.406 N m; sweep 21 mm; servo hold 0.41 N m
+  per deg (1.2 kg, 100 mm): 0.0205 N m/deg
+
+6 auxiliary 3 in reversible fans in the upper dome, horizontal axis
+  lever 0.178 m; full 1.58 N per fan -> 42 W; steady trim 0.56 N -> 8.9 W
+  hover with +0.13 kg and +10 W trim on 1240 W (60 Wh / 2.9 min): 2.58-2.97 min
+
+Rolling in ball mode (internal drive limit tau = m g e)
+  slide +-30: 0.129 N m, slope 0.4 deg net of rolling resistance
+  slide +-60: 0.259 N m, slope 1.3 deg net of rolling resistance
+  chassis 1.2 kg x 26 mm: 0.306 N m, slope 1.7 deg net of rolling resistance
+  slide60 + chassis: 0.565 N m, slope 3.6 deg net of rolling resistance
+  dedicated 1.0 kg bob e 90 mm: 0.883 N m, slope 5.9 deg net of rolling resistance
+  0.5 m/s needs shell 32 rpm relative to the body
+  1.0 m/s needs shell 64 rpm relative to the body
+  side-roll lean limit 26.2 deg (band B top seam polar 63.8 [repo]): axial CG must be within 2.5 mm of centre
+  design CG 58 mm below centre [repo] gives tip-back moment 3.02 N m on its side

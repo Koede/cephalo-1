@@ -1,0 +1,127 @@
+== MASS BUDGET
+core 3.50 x 1.05 = 3.675 kg [repo]
+arm A outboard of hip pin: hip yoke + feather 71.2 g, root housing (femur, knee STS3215) 114.3 g, seg 1 (STS3032) 62.2 g, seg 2 (STS3032) 62.2 g, seg 3 (STS3032) 62.2 g, seg 4 (tip) 34.2 g -> 406 g [calc rule]
+arm B outboard of hip pin: hip yoke + feather 115.0 g, root housing (femur, knee STS3215) 114.3 g, seg 1 (STS3032) 62.2 g, seg 2 (STS3032) 62.2 g, seg 3 (STS3032) 62.2 g, seg 4 (tip) 34.2 g -> 450 g [calc rule]
+shell-side root group per arm: {'yaw turret STS3215': 55.0, 'turret hw: thin-section bearing + ring + lock pin [repo v2 legs_sweep TURRET_HW, guessed]': 40.0, 'hip pitch STS3215': 55.0, 'printed 2:1 pair [repo v2 GEAR_HW, guessed]': 15.0, 'torsion spring + cam [repo v2 SPRING_HW, guessed]': 12.0, 'root fitting + lock bolt hw [repo v2 arm_form ROOT_FIT, guessed]': 35.0} sum 212 g
+arm totals A 618 g, B 662 g; 4 arms 2561 g [calc]
+shell/body additions: {'rotor packs 2 x 2S 300 mAh LiPo [guessed 20 g each]': 40.0, 'rotor 12 V boost + 6 V buck + ORing, 2 rotors [guessed 12 g each]': 24.0, 'rotor ESP32 + bus adapter, 2 rotors [guessed 8 g each]': 16.0, 'rotor balance masses opposite the packs [guessed 10 g each]': 20.0, 'pogo blocks, rotor + body halves, 2 interfaces [guessed 10 g each half]': 40.0, 'body 12 V 20 A buck feeding the pogo rail [guessed]': 30.0, 'ratchet ring + centrifugal pawl, 2 rotors [repo v2 locks O8, guessed 45 g each]': 90.0, 'servo pawl (other sense): SCS0009 + 10 g hw, 2 rotors [guessed hw]': 46.4, 'swashplate: 3 STS3215 on the mast': 165.0, 'swashplate: thin-section bearing ~60 mm bore [guessed 90 g]': 90.0, 'swashplate: printed inner + outer ring, servo mounts, anti-rotation guide [guessed]': 60.0, 'swashplate: 2 pitch links M3 + 4 ball links [guessed]': 15.0} sum 636 g
+M = 6.873 kg, T = 67.4 N [calc]
+
+== C1 HOVER
+exit polar A 36, B 56 deg; hip pin r A 88.2, B 124.4 mm; rotor plane gap 37.5 mm [calc]
+R_tip A 338.2 mm, B 374.4 mm; blade root r0 A 108.2, B 144.4; chord 110 mm, 2 blades per rotor [calc]
+A full = 0.3998 m2, annulus 0.3291 m2 [calc]
+thrust-weighted t/c A 0.150, B 0.152, mean 0.151 (root housing 29/110 = 0.264, segments 15.5/110 = 0.141) [calc]
+FM: rule gives 0.45 for t/c 0.151; thin-skin x1.31 allowed only if t/c <= 0.15 -> NO; used FM 0.450 [guessed rule]
+in-flight hold power 43.0 W: A 13.4 W, B 18.7 W, swash (fixed side, on the bus) 10.8 W [calc, guessed currents]
+full: P_ideal 565 W, P_shaft 1608 W, bus 2010 W, hover 1.79 min [calc]
+annulus: P_ideal 623 W, P_shaft 1772 W, bus 2208 W, hover 1.63 min [calc]
+rpm A 1863, B 1620; tip speed A 66.0, B 63.5 m/s [calc]
+Q A 4.12 N m (1.14 of 3.6), B 4.74 N m (1.32) [calc]
+C1 score 0.00 (raw 1.46; worst torque ratio 1.316); thrust margin at 3.6 N m, fixed pitch: -24 % [calc]
+  conservative FM 0.45 (no thin-skin credit): bus 2010 W, hover 1.79 min (annulus 1.63), Q A 4.12 B 4.74 N m [calc]
+  sensitivity, thin-skin credit FM 0.590 given anyway (t/c misses 0.15 by 0.001) [guessed]: bus 1551 W, hover 2.32 min, Q A 3.14 (0.87) B 3.62 (1.00) N m [calc]
+  Q ~ M at fixed FM (P ~ M^1.5, rpm ~ M^0.5): M for worst ratio 1.00 -> 5.22 kg, 0.90 -> 4.70 kg [calc]
+  sensitivity, segments 16.5 mm thick (envelope fix): t/c 0.159 -> thin credit NO, hover 1.79 min [calc, mass change ignored]
+
+== STOW ARCS (4 arms stow UP toward the mast)
+A: exit polar 36, arc to the mast keep-out (27.8 deg) 304 vs need 250 mm -> margin 54 mm [calc]
+B: exit polar 56, arc to the mast keep-out (27.8 deg) 252 vs need 250 mm -> margin 2 mm [calc]
+max exit polar for this arm length: 56.7 deg; rev6.1 B at 66 deg would miss by 24 mm [calc]
+NOTE: a stowed arm runs from its exit (polar 36 / 56) to polar ~150, so it lies across band B and the fixed upper body [calc]
+rf 170: sim margin 24.4 mm (sway 45), fmax 34.2 N, hip 2.49, knee 1.37, yaw 0.50 N m, reach+lift True, worst servo/cont 0.93 [calc]
+rf 185: sim margin 24.4 mm (sway 45), fmax 34.0 N, hip 2.93, knee 1.65, yaw 0.59 N m, reach+lift True, worst servo/cont 1.12 [calc]
+rf 200: sim margin 24.5 mm (sway 45), fmax 33.9 N, hip 3.38, knee 1.93, yaw 0.68 N m, reach+lift True, worst servo/cont 1.31 [calc]
+rf 215: sim margin 24.5 mm (sway 45), fmax 33.8 N, hip 3.84, knee 2.22, yaw 0.77 N m, reach+lift True, worst servo/cont 1.51 [calc]
+
+== C2 WALKING (legs_sweep crawl_quad, duty 0.85, sway cap 45 mm, rf 170, stride 60; A legs LF/RH, B legs LH/RF)
+sim margin 24.4 mm minus CG tol 1.5 -> 22.9 mm; peak foot load 0.507 W = 34.2 N [calc]
+  A hip at r 88, z -121 mm; hip->foot 102 mm vs a+b 197 mm; 30 mm lift (hip, knee deg) (29.7, -12.1) [calc]
+  B hip at r 124, z -84 mm; hip->foot 108 mm vs a+b 197 mm; 30 mm lift (hip, knee deg) (33.8, -22.0) [calc]
+joint peaks: hip 2.49, knee 1.37, yaw 0.50 N m; spring 1.24 N m [calc]
+servo torque N m: {'hip pitch (STS3215, 2:1 + spring)': 0.62, 'knee (STS3215 via pushrod 1.5:1)': 0.92, 'yaw turret (STS3215, 1:1)': 0.5}
+ratio to continuous (stall/3 = 0.98 N m): {'hip pitch (STS3215, 2:1 + spring)': 0.64, 'knee (STS3215 via pushrod 1.5:1)': 0.93, 'yaw turret (STS3215, 1:1)': 0.51}
+  knee at 1:1 pushrod would be 1.40 x cont [calc]
+distal knuckles K2-K3 on their back stops in stance -> 0 [criteria rule]; K4 holds the curled toe (seg 4, 34 g) only; contact load goes through the K4 pin
+yaw range 109 deg -> 0.40 s at 1:1; swing 0.85 / 0.54 s; speed 10.6-16.5 mm/s [calc, 0.222 s/60 deg search summary, V2 speed formula]
+C2 score 6.57 = margin 1.14 + torque 2.42 (worst 0.93) + DOF 3.0 (yaw + hip pitch + knee in stance)
+
+== C3 FLIGHT CONTROL
+swashplate authority 2.64 N m per axis at +-6 deg; take-off hold 36 deg (needs 5) [repo k, calc]
+1P moment 0.081-0.135 N m (pitch error 0.3-0.5 deg) vs 0.5 x authority 1.32 [calc]
+collective yes (swash on A, 2 feather servos on B): thrust dump and zero-pitch spin-up
+yaw: diff rpm 0.13 N m per 1 % [repo] + B differential collective ~0.44 N m per deg [guessed scaling as V4]
+CG offset the swash can trim: 1 deg cyclic = 0.44 N m = 6.5 mm of CG at hover [calc]
+C3 score 10.00
+propeller moment per blade at 16 deg: A 3.28, B 2.48 N m (chordwise inertia A 3.26, B 3.26 kg cm2) [calc]
+A pitch link 164 N on a 20 mm horn; swash servo 1.64 N m on 15 mm arm (3 share 2 links) = 0.56 x stall [calc as flight_control_rolling]
+B feather servo through 3:1: 0.83 N m = 0.28 x stall, held all flight [calc]
+
+== C4 BOM (bought)
+    2 x CubeMars RO80 KV105 Hall: 137.99 -> 275.98 USD [repo-web: openelab https://openelab.io/a/s/products/cubemars-ro80-kv105-hall]
+    2 x Shelf FOC ESC with Hall input, 8S, >= 50 A peak (VESC-class): 110.00 -> 220.00 USD [guessed]
+   17 x Feetech STS3215 12 V: 22.00 -> 374.00 USD [repo-web: Seeed USD 22.00 https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html ; 45.2x24.7x35 mm, 55 g, 30 kg.cm at 12 V]
+   12 x Feetech STS3032 6 V: 41.66 -> 499.92 USD [repo-web v2 arm_form_sweep search summary: RobotShop USD 41.66, 20 g, 4.5 kg.cm at 6 V, 23.2x12.1x28.5 mm]
+    4 x Feetech SCS0009 6 V: 9.00 -> 36.00 USD [repo-web v2 arm_form_sweep search summary: Seeed USD 9, 13.2 g, 2.3 kg.cm, 23.2x12.1x25.25 mm]
+    3 x Waveshare bus servo adapter: 4.99 -> 14.97 USD [repo-web https://waveshare.com/bus-servo-adapter-a.htm]
+    3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+    4 x 2S 300 mAh LiPo (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+    4 x 12 V boost + 6 V buck modules per rotor: 6.00 -> 24.00 USD [guessed]
+    1 x 12 V 20 A buck (body, pogo rail): 20.00 -> 20.00 USD [guessed]
+    2 x pogo pin connector pairs, 16-way: 10.00 -> 20.00 USD [guessed]
+    4 x 51100 thrust bearing (feather, 4 blades): 2.00 -> 8.00 USD [guessed price]
+    8 x 6800ZZ radial bearing (feather 2 per blade): 1.50 -> 12.00 USD [guessed]
+    1 x thin-section ball bearing ~60 mm bore (swashplate, 618xx/61812 class): 15.00 -> 15.00 USD [guessed]
+    4 x rotor main bearings, thin-section: 12.00 -> 48.00 USD [guessed]
+    4 x turret thin-section bearings: 8.00 -> 32.00 USD [guessed]
+    1 x M3 ball links (RC heli type), pack of 10: 8.00 -> 8.00 USD [guessed]
+   32 x MR63-class knuckle bearings: 0.60 -> 19.20 USD [guessed]
+   32 x flanged bronze/polymer bushes: 0.50 -> 16.00 USD [guessed]
+    1 x steel dowel pin assortment 3-5 mm: 15.00 -> 15.00 USD [guessed]
+    1 x torsion springs (hip, 4) + pawl springs: 12.00 -> 12.00 USD [guessed]
+   24 x ball spring plungers (detents): 0.80 -> 19.20 USD [guessed]
+    2 x main pack 2 x 4S 2700 mAh in series (60 Wh class): 45.00 -> 90.00 USD [guessed]
+    1 x flight controller with IMU: 40.00 -> 40.00 USD [guessed]
+    1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+    1 x wire, connectors: 30.00 -> 30.00 USD [guessed]
+    2 x PETG filament 2 kg: 20.00 -> 40.00 USD [guessed]
+bought BOM 1971 USD, 173 bought items [calc]
+printed parts ~87 [guessed count]; total parts ~260
+actuators 35: 24 leg/arm joint (turret, hip, knee, K2-K4 x 4) + 2 B feather + 2 A feather lock pins + 3 swash + 2 servo pawls + 2 RO80
+deductions: non-shelf 0, tight-fit 0 (swash on bought bearing + ball links), oversize 0 (shells split), cost 2, actuators > 30: True; C4 score 7
+
+== C5 MOTOR AT EVERY JOINT
+  A feather: swash-coupled (3 shared STS3215) + SCS0009 lock pin; design torque 0.56 x stall; flight: swash servos hold the propeller moment; envelope in shell / yoke / mast
+  B feather: STS3215 via 3:1; design torque 0.28 x stall; flight: holds the propeller moment all flight; envelope in shell / yoke / mast
+  yaw turret: STS3215 1:1 (shell); design torque 0.17 x stall; stance; envelope in shell / yoke / mast
+  hip pitch: STS3215 2:1 + spring (shell); design torque 0.21 x stall; stance; envelope in shell / yoke / mast
+  knee K1: STS3215 in root housing via pushrod 1.5:1; design torque 0.31 x stall; stance; flight on toggle + back stop; envelope thick 24.7+4 = 28.7 vs 29.0 OK; length 45.2 vs 50 OK; shaft-axis 35.0+8 vs 110 wide OK
+  K2: STS3032 in seg 1; design torque 0.11 x stall; stance on back stop; stow curl ~0.05 N m [repo v2 guessed]; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 45 OK; shaft-axis 28.5+8 vs 110 wide OK
+  K3: STS3032 in seg 2; design torque 0.11 x stall; same; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 45 OK; shaft-axis 28.5+8 vs 110 wide OK
+  K4: STS3032 in seg 3; design torque 0.07 x stall; same, lighter tip; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 45 OK; shaft-axis 28.5+8 vs 110 wide OK
+mass per joint incl. structure: arm 640 g / 6 joints = 107 g (+ swash 330 g for rotor A pitch) [calc]
+outer rotor-borne motor (STS3032 in seg 3): A 1050 g at r 271 mm, B 901 g at r 307 mm [calc]
+C5 score 4 (coupled A feather -4, torque deductions 0, envelope fail True (STS3032 needs 16.1 mm, seg 15.5), g steps 1)
+
+== C6 LOADS
+root (hip pin) pull A 2860 N, B 2756 N; feather bearing A 2594, B 2312 N vs 51100 C0 14 kN -> SF 5.4 [calc; C0 repo v2 pitch_mech]; knee K1 pull 2015 N
+  hip pin d5, lugs 2 x 12 mm: double shear 73 MPa vs 0.6 x 205 = 123; lug bearing 23.8 MPa vs 39 [calc]
+  knee K1 pin d4, lugs 2 x 10 mm: double shear 80 MPa vs 0.6 x 205 = 123; lug bearing 25.2 MPa vs 39 [calc]
+  ratchet pawl walk 8.3 N m: F 166 N, pin/lug bearing 3.5 MPa vs 39 -> SF 11.28; tooth flank 4 x 12 mm same [calc]
+  ratchet pawl landing 49.8 N m: F 996 N, pin/lug bearing 20.7 MPa vs 39 -> SF 1.88; tooth flank 4 x 12 mm same [calc]
+  (locks_sweep O8 as swept, 4 x 8 mm pawl: landing 31.1 MPa -> SF 1.25) [repo v2 locks]; no slip or fuse element in series
+  centrifugal release: spring 0.49 N at 60 rad/s = 573 rpm [repo v2 locks O8]; hover A 195 rad/s -> CF margin 10.6 x
+knuckle landing path: K2-K4 into toggles / back stops (yes); knee via pushrod and hip pitch in the bent stance -> servo gears (hip has a parallel spring, still geared)
+rpm parts: no slip ring; pogo pins open in flight; ratchet pawl held out by CF; swash bearing ~1863 rpm vs ~8000 rpm typical limiting speed [guessed]; ball links oscillate at 1P; feather bearings oscillate; RO80 no-load 5040 rpm [repo review] -> none over rating
+rotor pack g-level at r 40 mm: 155 g [calc]
+C6 score 8 (root > 2 kN: True, lug > 39: False, landing lock SF 1.88, knuckle landing to gears -1)
+
+== C7 SKETCH FIT: 10/10 (segments 45 long x 110 wide; root housing 50 x 110; 4 segments; hand3 knuckles; blades on spinning cap A and band B; body + eye still on the mast; same arms are legs; fold flush; pitch horn folds into the slot)
+
+== C8 BALL CLOSURE AND ROLLING
+closure step A 0.62 mm (toggle 0.18 deg x 45 + 0.3 print + lock pin 0.05/15 mm = 0.19 deg x 55 half chord), B 0.92 mm (3:1 gear backlash 0.5 deg at the blade x 55) [repo rev6 toggle play, guessed]; detents hold K1-K4; B feather needs a detent with servos off
+rolling: stowed arms run from polar 36/56 to ~150, across band B and the fixed body, so the locked shells cannot turn against the body -> shell-drive torque 0, slope 0 [calc]
+  if the shells were free: hanging body 3.71 kg x e 10 mm = 0.364 N m -> slope 1.49 deg; and on its side the 58 mm axial CG tips it back with 3.02 N m [repo v2 flight_control_rolling]
+C8 5.00 (closure 0.92 mm with detents, slope 0.0 deg)
+
+weighted total 5.92 / 10: C1 0.00, C2 6.57, C3 10.00, C4 7.00, C5 4.00, C6 8.00, C7 10.00, C8 5.00

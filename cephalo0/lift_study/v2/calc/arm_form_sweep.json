@@ -1,0 +1,922 @@
+{
+ "CL_calibrated": 0.538,
+ "options": [
+  {
+   "name": "O1 quad thin bus-servo knuckles",
+   "arms": 4,
+   "rotors": 2,
+   "segments": 5,
+   "seg_len_mm": [
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "chord_mm": [
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "thick_mm": [
+    15.5,
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3032",
+    "STS3032",
+    "STS3032",
+    "STS3032"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 200,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 215,
+   "stows": false,
+   "seg_mass_g": [
+    42.0,
+    42.0,
+    42.0,
+    42.0,
+    22.0
+   ],
+   "arm_mass_g": 335,
+   "per_joint_g": 55.8,
+   "motors_per_arm": 6,
+   "motors_total": 24,
+   "M_kg": 5.083,
+   "T_N": 49.9,
+   "A_full_m2": 0.3961,
+   "A_annulus_m2": 0.3254,
+   "t_over_c": 0.238,
+   "FM": 0.45,
+   "k": 1.28,
+   "P_ideal_W": 361,
+   "P_shaft_W": 1027,
+   "P_bus_W": 1268,
+   "hover_min": 2.84,
+   "hover_min_annulus": 2.58,
+   "Q_per_rotor_Nm": {
+    "A": 2.37,
+    "B": 2.56
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 2,
+     "r_root": 0.1449,
+     "R_tip": 0.3449,
+     "rpm": 2069,
+     "tip_ms": 74.7,
+     "sigma": 0.07,
+     "F_cf_root_N": 2106,
+     "g_outer_motor": 1363,
+     "M_prop_Nm": 0.78,
+     "flap_M_knuckle1_Nm": 1.09,
+     "coning_deg": 0.4
+    },
+    "B": {
+     "nb": 2,
+     "r_root": 0.165,
+     "R_tip": 0.365,
+     "rpm": 1919,
+     "tip_ms": 73.4,
+     "sigma": 0.062,
+     "F_cf_root_N": 1967,
+     "g_outer_motor": 1256,
+     "M_prop_Nm": 0.67,
+     "flap_M_knuckle1_Nm": 1.07,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 21.6,
+    "hip_pitch_Nm": 1.4,
+    "hip_pitch_x_stall": 0.48,
+    "hip_roll_Nm": 0.51,
+    "hip_roll_x_stall": 0.17,
+    "knee_Nm": 0.56,
+    "knee_best_Nm": 0.22,
+    "knee_x_stall": 1.27,
+    "distal_Nm": 0.21,
+    "distal_x_stall": 0.48,
+    "reach_margin_mm": {
+     "A": 73,
+     "B": 0
+    },
+    "stow_margin_mm": {
+     "A": 34,
+     "B": 0
+    },
+    "stability_margin_mm": 30,
+    "dof_per_leg": 6
+   },
+   "cost_motors_usd_total": 883
+  },
+  {
+   "name": "O2 quad fat STS3215 knuckles",
+   "arms": 4,
+   "rotors": 2,
+   "segments": 3,
+   "seg_len_mm": [
+    62,
+    62,
+    62
+   ],
+   "chord_mm": [
+    75,
+    75,
+    75
+   ],
+   "thick_mm": [
+    28.1,
+    28.1,
+    28.1
+   ],
+   "knuckle_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 186,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 212,
+   "stows": true,
+   "seg_mass_g": [
+    93.4,
+    93.4,
+    38.4
+   ],
+   "arm_mass_g": 370,
+   "per_joint_g": 92.6,
+   "motors_per_arm": 4,
+   "motors_total": 16,
+   "M_kg": 5.232,
+   "T_N": 51.3,
+   "A_full_m2": 0.3655,
+   "A_annulus_m2": 0.2948,
+   "t_over_c": 0.375,
+   "FM": 0.33,
+   "k": 1.28,
+   "P_ideal_W": 393,
+   "P_shaft_W": 1523,
+   "P_bus_W": 1865,
+   "hover_min": 1.93,
+   "hover_min_annulus": 1.74,
+   "Q_per_rotor_Nm": {
+    "A": 3.48,
+    "B": 3.76
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 2,
+     "r_root": 0.1449,
+     "R_tip": 0.3309,
+     "rpm": 2090,
+     "tip_ms": 72.4,
+     "sigma": 0.081,
+     "F_cf_root_N": 2404,
+     "g_outer_motor": 1162,
+     "M_prop_Nm": 1.15,
+     "flap_M_knuckle1_Nm": 0.76,
+     "coning_deg": 0.5
+    },
+    "B": {
+     "nb": 2,
+     "r_root": 0.165,
+     "R_tip": 0.351,
+     "rpm": 1934,
+     "tip_ms": 71.1,
+     "sigma": 0.072,
+     "F_cf_root_N": 2245,
+     "g_outer_motor": 1079,
+     "M_prop_Nm": 0.99,
+     "flap_M_knuckle1_Nm": 0.74,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 22.2,
+    "hip_pitch_Nm": 1.45,
+    "hip_pitch_x_stall": 0.49,
+    "hip_roll_Nm": 0.53,
+    "hip_roll_x_stall": 0.18,
+    "knee_Nm": 0.58,
+    "knee_best_Nm": 0.22,
+    "knee_x_stall": 0.2,
+    "distal_Nm": 0.22,
+    "distal_x_stall": 0.07,
+    "reach_margin_mm": {
+     "A": 59,
+     "B": -14
+    },
+    "stow_margin_mm": {
+     "A": 48,
+     "B": 11
+    },
+    "stability_margin_mm": 30,
+    "dof_per_leg": 4
+   },
+   "cost_motors_usd_total": 376
+  },
+  {
+   "name": "O3 hexapod 3+3 mixed",
+   "arms": 6,
+   "rotors": 2,
+   "segments": 4,
+   "seg_len_mm": [
+    42,
+    42,
+    42,
+    42
+   ],
+   "chord_mm": [
+    55,
+    55,
+    55,
+    55
+   ],
+   "thick_mm": [
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3032",
+    "SCS0009",
+    "SCS0009"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 168,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 170,
+   "stows": false,
+   "seg_mass_g": [
+    40.5,
+    33.7,
+    33.7,
+    20.5
+   ],
+   "arm_mass_g": 273,
+   "per_joint_g": 54.7,
+   "motors_per_arm": 5,
+   "motors_total": 30,
+   "M_kg": 5.399,
+   "T_N": 53.0,
+   "A_full_m2": 0.3227,
+   "A_annulus_m2": 0.252,
+   "t_over_c": 0.282,
+   "FM": 0.4,
+   "k": 1.28,
+   "P_ideal_W": 438,
+   "P_shaft_W": 1402,
+   "P_bus_W": 1719,
+   "hover_min": 2.09,
+   "hover_min_annulus": 1.85,
+   "Q_per_rotor_Nm": {
+    "A": 3.01,
+    "B": 3.2
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 3,
+     "r_root": 0.1449,
+     "R_tip": 0.3129,
+     "rpm": 2220,
+     "tip_ms": 72.8,
+     "sigma": 0.09,
+     "F_cf_root_N": 1519,
+     "g_outer_motor": 1377,
+     "M_prop_Nm": 0.43,
+     "flap_M_knuckle1_Nm": 0.57,
+     "coning_deg": 0.5
+    },
+    "B": {
+     "nb": 3,
+     "r_root": 0.1599,
+     "R_tip": 0.3279,
+     "rpm": 2089,
+     "tip_ms": 71.7,
+     "sigma": 0.082,
+     "F_cf_root_N": 1437,
+     "g_outer_motor": 1293,
+     "M_prop_Nm": 0.38,
+     "flap_M_knuckle1_Nm": 0.56,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 23.0,
+    "hip_pitch_Nm": 1.49,
+    "hip_pitch_x_stall": 0.51,
+    "hip_roll_Nm": 0.55,
+    "hip_roll_x_stall": 0.19,
+    "knee_Nm": 0.6,
+    "knee_best_Nm": 0.23,
+    "knee_x_stall": 1.35,
+    "distal_Nm": 0.22,
+    "distal_x_stall": 0.99,
+    "reach_margin_mm": {
+     "A": 41,
+     "B": 7
+    },
+    "stow_margin_mm": {
+     "A": 66,
+     "B": -13
+    },
+    "stability_margin_mm": 97,
+    "dof_per_leg": 5
+   },
+   "cost_motors_usd_total": 670
+  },
+  {
+   "name": "O4 octopod 4+4 micro",
+   "arms": 8,
+   "rotors": 2,
+   "segments": 4,
+   "seg_len_mm": [
+    38,
+    38,
+    38,
+    38
+   ],
+   "chord_mm": [
+    48,
+    48,
+    48,
+    48
+   ],
+   "thick_mm": [
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3032",
+    "SCS0009",
+    "SCS0009"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3032"
+   ],
+   "L_mm": 152,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 166,
+   "stows": false,
+   "seg_mass_g": [
+    37.8,
+    31.0,
+    31.0,
+    17.8
+   ],
+   "arm_mass_g": 228,
+   "per_joint_g": 45.5,
+   "motors_per_arm": 5,
+   "motors_total": 40,
+   "M_kg": 5.589,
+   "T_N": 54.8,
+   "A_full_m2": 0.2913,
+   "A_annulus_m2": 0.2206,
+   "t_over_c": 0.323,
+   "FM": 0.33,
+   "k": 1.28,
+   "P_ideal_W": 486,
+   "P_shaft_W": 1884,
+   "P_bus_W": 2299,
+   "hover_min": 1.57,
+   "hover_min_annulus": 1.36,
+   "Q_per_rotor_Nm": {
+    "A": 3.93,
+    "B": 4.19
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 4,
+     "r_root": 0.1449,
+     "R_tip": 0.2969,
+     "rpm": 2287,
+     "tip_ms": 71.1,
+     "sigma": 0.105,
+     "F_cf_root_N": 1426,
+     "g_outer_motor": 1403,
+     "M_prop_Nm": 0.31,
+     "flap_M_knuckle1_Nm": 0.39,
+     "coning_deg": 0.4
+    },
+    "B": {
+     "nb": 4,
+     "r_root": 0.1599,
+     "R_tip": 0.3119,
+     "rpm": 2147,
+     "tip_ms": 70.1,
+     "sigma": 0.095,
+     "F_cf_root_N": 1345,
+     "g_outer_motor": 1314,
+     "M_prop_Nm": 0.27,
+     "flap_M_knuckle1_Nm": 0.39,
+     "coning_deg": 0.4
+    }
+   },
+   "leg": {
+    "F_foot_N": 17.8,
+    "hip_pitch_Nm": 1.16,
+    "hip_pitch_x_stall": 0.39,
+    "hip_roll_Nm": 0.42,
+    "hip_roll_x_stall": 0.96,
+    "knee_Nm": 0.46,
+    "knee_best_Nm": 0.18,
+    "knee_x_stall": 1.05,
+    "distal_Nm": 0.17,
+    "distal_x_stall": 0.77,
+    "reach_margin_mm": {
+     "A": 25,
+     "B": -9
+    },
+    "stow_margin_mm": {
+     "A": 82,
+     "B": -1
+    },
+    "stability_margin_mm": 138,
+    "dof_per_leg": 5
+   },
+   "cost_motors_usd_total": 1051
+  },
+  {
+   "name": "O5 quad self-locking worm N20",
+   "arms": 4,
+   "rotors": 2,
+   "segments": 5,
+   "seg_len_mm": [
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "chord_mm": [
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "thick_mm": [
+    13.4,
+    13.4,
+    13.4,
+    13.4,
+    13.4
+   ],
+   "knuckle_motors": [
+    "N20worm",
+    "N20worm",
+    "N20worm",
+    "N20worm"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 200,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 215,
+   "stows": false,
+   "seg_mass_g": [
+    38.3,
+    38.3,
+    38.3,
+    38.3,
+    21.3
+   ],
+   "arm_mass_g": 319,
+   "per_joint_g": 53.2,
+   "motors_per_arm": 6,
+   "motors_total": 24,
+   "M_kg": 5.019,
+   "T_N": 49.2,
+   "A_full_m2": 0.3961,
+   "A_annulus_m2": 0.3254,
+   "t_over_c": 0.206,
+   "FM": 0.45,
+   "k": 1.28,
+   "P_ideal_W": 354,
+   "P_shaft_W": 1008,
+   "P_bus_W": 1244,
+   "hover_min": 2.89,
+   "hover_min_annulus": 2.63,
+   "Q_per_rotor_Nm": {
+    "A": 2.34,
+    "B": 2.52
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 2,
+     "r_root": 0.1449,
+     "R_tip": 0.3449,
+     "rpm": 2056,
+     "tip_ms": 74.2,
+     "sigma": 0.07,
+     "F_cf_root_N": 1916,
+     "g_outer_motor": 1346,
+     "M_prop_Nm": 0.72,
+     "flap_M_knuckle1_Nm": 1.08,
+     "coning_deg": 0.5
+    },
+    "B": {
+     "nb": 2,
+     "r_root": 0.165,
+     "R_tip": 0.365,
+     "rpm": 1907,
+     "tip_ms": 72.9,
+     "sigma": 0.062,
+     "F_cf_root_N": 1789,
+     "g_outer_motor": 1240,
+     "M_prop_Nm": 0.62,
+     "flap_M_knuckle1_Nm": 1.06,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 21.3,
+    "hip_pitch_Nm": 1.39,
+    "hip_pitch_x_stall": 0.47,
+    "hip_roll_Nm": 0.51,
+    "hip_roll_x_stall": 0.17,
+    "knee_Nm": 0.55,
+    "knee_best_Nm": 0.21,
+    "knee_x_stall": 1.91,
+    "distal_Nm": 0.21,
+    "distal_x_stall": 0.72,
+    "reach_margin_mm": {
+     "A": 73,
+     "B": 0
+    },
+    "stow_margin_mm": {
+     "A": 34,
+     "B": 0
+    },
+    "stability_margin_mm": 30,
+    "dof_per_leg": 6
+   },
+   "cost_motors_usd_total": 552
+  },
+  {
+   "name": "O6 quad tapered hybrid",
+   "arms": 4,
+   "rotors": 2,
+   "segments": 5,
+   "seg_len_mm": [
+    58,
+    40,
+    40,
+    40,
+    40
+   ],
+   "chord_mm": [
+    78,
+    65,
+    65,
+    65,
+    65
+   ],
+   "thick_mm": [
+    28.1,
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3215",
+    "STS3032",
+    "STS3032",
+    "STS3032"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 218,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 211,
+   "stows": false,
+   "seg_mass_g": [
+    92.5,
+    42.0,
+    42.0,
+    42.0,
+    22.0
+   ],
+   "arm_mass_g": 385,
+   "per_joint_g": 64.2,
+   "motors_per_arm": 6,
+   "motors_total": 24,
+   "M_kg": 5.296,
+   "T_N": 52.0,
+   "A_full_m2": 0.4373,
+   "A_annulus_m2": 0.3666,
+   "t_over_c": 0.253,
+   "FM": 0.4,
+   "k": 1.28,
+   "P_ideal_W": 366,
+   "P_shaft_W": 1170,
+   "P_bus_W": 1439,
+   "hover_min": 2.5,
+   "hover_min_annulus": 2.29,
+   "Q_per_rotor_Nm": {
+    "A": 2.95,
+    "B": 3.17
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 2,
+     "r_root": 0.1449,
+     "R_tip": 0.3629,
+     "rpm": 1896,
+     "tip_ms": 72.0,
+     "sigma": 0.072,
+     "F_cf_root_N": 2235,
+     "g_outer_motor": 1217,
+     "M_prop_Nm": 0.94,
+     "flap_M_knuckle1_Nm": 1.08,
+     "coning_deg": 0.5
+    },
+    "B": {
+     "nb": 2,
+     "r_root": 0.165,
+     "R_tip": 0.383,
+     "rpm": 1764,
+     "tip_ms": 70.7,
+     "sigma": 0.065,
+     "F_cf_root_N": 2100,
+     "g_outer_motor": 1123,
+     "M_prop_Nm": 0.81,
+     "flap_M_knuckle1_Nm": 1.06,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 22.5,
+    "hip_pitch_Nm": 1.46,
+    "hip_pitch_x_stall": 0.5,
+    "hip_roll_Nm": 0.53,
+    "hip_roll_x_stall": 0.18,
+    "knee_Nm": 0.59,
+    "knee_best_Nm": 0.23,
+    "knee_x_stall": 0.2,
+    "distal_Nm": 0.22,
+    "distal_x_stall": 0.5,
+    "reach_margin_mm": {
+     "A": 91,
+     "B": 18
+    },
+    "stow_margin_mm": {
+     "A": 16,
+     "B": -22
+    },
+    "stability_margin_mm": 30,
+    "dof_per_leg": 6
+   },
+   "cost_motors_usd_total": 804
+  },
+  {
+   "name": "O7 quad 2-axis knee, fixed cant",
+   "arms": 4,
+   "rotors": 2,
+   "segments": 5,
+   "seg_len_mm": [
+    46,
+    40,
+    40,
+    40,
+    40
+   ],
+   "chord_mm": [
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "thick_mm": [
+    15.5,
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3032+STS3032",
+    "STS3032",
+    "STS3032",
+    "STS3032"
+   ],
+   "root_motors": [
+    "STS3215"
+   ],
+   "L_mm": 206,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 215,
+   "stows": false,
+   "seg_mass_g": [
+    64.1,
+    42.0,
+    42.0,
+    42.0,
+    22.0
+   ],
+   "arm_mass_g": 302,
+   "per_joint_g": 50.3,
+   "motors_per_arm": 6,
+   "motors_total": 24,
+   "M_kg": 4.945,
+   "T_N": 48.5,
+   "A_full_m2": 0.4096,
+   "A_annulus_m2": 0.3389,
+   "t_over_c": 0.238,
+   "FM": 0.45,
+   "k": 1.28,
+   "P_ideal_W": 341,
+   "P_shaft_W": 969,
+   "P_bus_W": 1198,
+   "hover_min": 3.01,
+   "hover_min_annulus": 2.74,
+   "Q_per_rotor_Nm": {
+    "A": 2.33,
+    "B": 2.51
+   },
+   "rotors_detail": {
+    "A": {
+     "nb": 2,
+     "r_root": 0.1449,
+     "R_tip": 0.3509,
+     "rpm": 1984,
+     "tip_ms": 72.9,
+     "sigma": 0.069,
+     "F_cf_root_N": 2142,
+     "g_outer_motor": 1280,
+     "M_prop_Nm": 0.81,
+     "flap_M_knuckle1_Nm": 1.04,
+     "coning_deg": 0.5
+    },
+    "B": {
+     "nb": 2,
+     "r_root": 0.165,
+     "R_tip": 0.371,
+     "rpm": 1843,
+     "tip_ms": 71.6,
+     "sigma": 0.062,
+     "F_cf_root_N": 2006,
+     "g_outer_motor": 1181,
+     "M_prop_Nm": 0.69,
+     "flap_M_knuckle1_Nm": 1.02,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 21.0,
+    "hip_pitch_Nm": 1.37,
+    "hip_pitch_x_stall": 0.46,
+    "hip_roll_Nm": 0.5,
+    "hip_roll_x_stall": null,
+    "knee_Nm": 0.55,
+    "knee_best_Nm": 0.21,
+    "knee_x_stall": 1.24,
+    "distal_Nm": 0.2,
+    "distal_x_stall": 0.46,
+    "reach_margin_mm": {
+     "A": 79,
+     "B": 6
+    },
+    "stow_margin_mm": {
+     "A": 28,
+     "B": -6
+    },
+    "stability_margin_mm": 30,
+    "dof_per_leg": 6
+   },
+   "cost_motors_usd_total": 962
+  },
+  {
+   "name": "O8 tri single rotor",
+   "arms": 3,
+   "rotors": 1,
+   "segments": 5,
+   "seg_len_mm": [
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "chord_mm": [
+    75,
+    75,
+    75,
+    75,
+    75
+   ],
+   "thick_mm": [
+    15.5,
+    15.5,
+    15.5,
+    15.5,
+    15.5
+   ],
+   "knuckle_motors": [
+    "STS3032",
+    "STS3032",
+    "STS3032",
+    "STS3032"
+   ],
+   "root_motors": [
+    "STS3215",
+    "STS3215"
+   ],
+   "L_mm": 210,
+   "stow_arc_A_mm": 249,
+   "stow_arc_B_mm": 199,
+   "stows": false,
+   "seg_mass_g": [
+    44.9,
+    44.9,
+    44.9,
+    44.9,
+    24.9
+   ],
+   "arm_mass_g": 349,
+   "per_joint_g": 58.2,
+   "motors_per_arm": 6,
+   "motors_total": 18,
+   "M_kg": 4.778,
+   "T_N": 46.9,
+   "A_full_m2": 0.4418,
+   "A_annulus_m2": 0.3711,
+   "t_over_c": 0.207,
+   "FM": 0.45,
+   "k": 1.0,
+   "P_ideal_W": 312,
+   "P_shaft_W": 692,
+   "P_bus_W": 864,
+   "hover_min": 4.17,
+   "hover_min_annulus": 3.83,
+   "Q_per_rotor_Nm": {
+    "B": 3.46
+   },
+   "rotors_detail": {
+    "B": {
+     "nb": 3,
+     "r_root": 0.165,
+     "R_tip": 0.375,
+     "rpm": 1913,
+     "tip_ms": 75.1,
+     "sigma": 0.107,
+     "F_cf_root_N": 2147,
+     "g_outer_motor": 1276,
+     "M_prop_Nm": 0.98,
+     "flap_M_knuckle1_Nm": 1.42,
+     "coning_deg": 0.5
+    }
+   },
+   "leg": {
+    "F_foot_N": 20.3,
+    "hip_pitch_Nm": 1.32,
+    "hip_pitch_x_stall": 0.45,
+    "hip_roll_Nm": 0.48,
+    "hip_roll_x_stall": 0.16,
+    "knee_Nm": 0.53,
+    "knee_best_Nm": 0.2,
+    "knee_x_stall": 1.2,
+    "distal_Nm": 0.2,
+    "distal_x_stall": 0.45,
+    "reach_margin_mm": {
+     "A": 83,
+     "B": 10
+    },
+    "stow_margin_mm": {
+     "A": 24,
+     "B": -26
+    },
+    "stability_margin_mm": 0,
+    "dof_per_leg": 6
+   },
+   "cost_motors_usd_total": 662
+  }
+ ]
+}
