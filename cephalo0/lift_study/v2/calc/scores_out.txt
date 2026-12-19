@@ -1,0 +1,45 @@
+== common basis: rho 1.2, g 9.81, 60 Wh, drive 0.83, 30 W fixed, Cl 0.538, coax k 1.28, RO80 3.6 N m, servo cont = stall/3
+== C1 recomputed with one hover function (variant's own figure in brackets)
+V1: M 5.300 kg, A 0.3801/0.3094 m2, FM 0.45, bus 1391 W, t 2.59 min [2.59] / ann 2.34, rpm A 1744 B 2023, Q ratio A 0.849 B 0.732 -> C1 5.44 [5.44]
+V2: M 6.134 kg, A 0.3684/0.2977 m2, FM 0.40, bus 1976 W, t 1.82 min [1.82] / ann 1.64, rpm A 2106 B 2383, Q ratio A 1.000 B 0.884 -> C1 0.00 [0]
+V3: M 5.869 kg, A 0.4069/0.3362 m2, FM 0.45, bus 1560 W, t 2.31 min [2.31] / ann 2.10, rpm A 2101 B 2101, Q ratio A 0.794 B 0.794 -> C1 4.04 [4.04]
+V4: M 6.854 kg, A 0.3408/0.2701 m2, FM 0.40, bus 2425 W, t 1.48 min [1.48] / ann 1.33, rpm A 2319 B 2111, Q ratio A 1.116 B 1.226 -> C1 0.00 [0]
+V5: M 6.872 kg, A 0.3998/0.3291 m2, FM 0.45, bus 2010 W, t 1.79 min [1.79] / ann 1.63, rpm A 1863 B 1620, Q ratio A 1.144 B 1.316 -> C1 0.00 [0]
+V6: M 5.759 kg, A 0.3304/0.2597 m2, FM 0.40, bus 1881 W, t 1.91 min [1.91] / ann 1.70, rpm A 2453 B 2301, Q ratio A 0.825 B 0.880 -> C1 2.07 [2.07]
+V7: M 6.505 kg, A 0.4123/0.3416 m2, FM 0.45, bus 1840 W, t 1.96 min [1.96] / ann 1.78, rpm A 2168 B 2046, Q ratio A 0.539 B 0.572 -> C1 2.28 [2.28]
+V8: M 5.473 kg, A 0.4123/0.3416 m2, FM 0.40, bus 1568 W, t 2.30 min [2.3] / ann 2.10, rpm A 1989 B 1877, Q ratio A 0.844 B 0.894 -> C1 3.98 [3.98]
+
+== scores (common basis) vs reported
+id      C1    C2    C3    C4    C5    C6    C7    C8  total  (reported total)
+V3    4.04  6.63  3.31  7.00  8.00  8.00 10.00  6.15   6.46  (6.16)
+V4    0.00  8.90  6.72  7.00  7.00  8.00 10.00  6.16   6.40  (6.55)
+V2    0.00  5.52  6.72  9.00  7.00  8.00 10.00  6.36   6.10  (6.22)
+V5    0.00  6.59 10.00  7.00  4.00  8.00 10.00  5.00   5.93  (5.92)
+V6    2.07  5.45  2.31  7.00  7.00  8.00 10.00  6.18   5.67  (5.67)
+V8    3.98  4.14  2.31  7.00  6.00  8.00 10.00  6.27   5.66  (5.66)
+V7    2.28  4.14  2.72 10.00  6.00  6.00 10.00  3.25   5.46  (5.46)
+V1    5.44  0.00  1.15  0.00  5.00  3.00  8.00  5.37   3.06  (3.42)
+rank: ['V3', 'V4', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']
+
+== criterion scores that moved vs the variant's own estimate: {"V1": {"C6": [6, 3.0]}, "V2": {"C5": [8, 7.0]}, "V3": {"C4": [5, 7]}, "V4": {"C4": [8, 7]}, "V5": {}, "V6": {}, "V7": {}, "V8": {}}
+
+== sensitivity (+-30 %)
+base                                       rank ['V3', 'V4', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.46 V4 6.40 V2 6.10 V5 5.93
+weight C1 x0.7 (others rescaled)           rank ['V4', 'V3', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']  top3 ['V4', 'V3', 'V2']  V4 6.82 V3 6.62 V2 6.50 V5 6.32
+weight C1 x1.3 (others rescaled)           rank ['V3', 'V4', 'V2', 'V8', 'V5', 'V6', 'V7', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.30 V4 5.98 V2 5.70 V8 5.55
+weight C2 x0.7 (others rescaled)           rank ['V3', 'V4', 'V2', 'V5', 'V8', 'V6', 'V7', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.45 V4 6.23 V2 6.14 V5 5.88
+weight C2 x1.3 (others rescaled)           rank ['V4', 'V3', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']  top3 ['V4', 'V3', 'V2']  V4 6.56 V3 6.47 V2 6.06 V5 5.97
+FM x0.7                                    rank ['V4', 'V2', 'V5', 'V3', 'V6', 'V7', 'V8', 'V1']  top3 ['V4', 'V2', 'V5']  V4 6.40 V2 6.10 V5 5.93 V3 5.74
+FM x1.3                                    rank ['V3', 'V2', 'V4', 'V8', 'V6', 'V7', 'V5', 'V1']  top3 ['V3', 'V2', 'V4']  V3 7.06 V2 6.86 V4 6.77 V8 6.26
+pitch error x0.7                           rank ['V3', 'V4', 'V2', 'V5', 'V7', 'V6', 'V8', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.46 V4 6.40 V2 6.10 V5 5.93
+pitch error x1.3                           rank ['V3', 'V4', 'V5', 'V2', 'V6', 'V8', 'V7', 'V1']  top3 ['V3', 'V4', 'V5']  V3 6.46 V4 6.18 V5 5.93 V2 5.88
+servo torque demand/rating x0.7            rank ['V3', 'V4', 'V2', 'V5', 'V6', 'V7', 'V8', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.55 V4 6.53 V2 6.37 V5 6.03
+servo torque demand/rating x1.3            rank ['V3', 'V4', 'V2', 'V5', 'V8', 'V6', 'V7', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.25 V4 6.17 V2 5.85 V5 5.59
+V3 as specified (upper legs miss floor, C2 0) rank ['V4', 'V2', 'V5', 'V6', 'V8', 'V7', 'V3', 'V1']  top3 ['V4', 'V2', 'V5']  V4 6.40 V2 6.10 V5 5.93 V6 5.67
+V7 on the 3.6 N m limit, no belt loss      rank ['V3', 'V4', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']  top3 ['V3', 'V4', 'V2']  V3 6.46 V4 6.40 V2 6.10 V5 5.93
+SCS0009 at 9 USD (V4 C4 back to 8)         rank ['V4', 'V3', 'V2', 'V5', 'V6', 'V8', 'V7', 'V1']  top3 ['V4', 'V3', 'V2']  V4 6.55 V3 6.46 V2 6.10 V5 5.93
+flight-gated rank (C1 > 0 only): [('V3', 6.46), ('V6', 5.67), ('V8', 5.66), ('V7', 5.46), ('V1', 3.06)]
+
+base top three: ['V3', 'V4', 'V2']
+cases where the top-three SET changes: ['FM x0.7', 'pitch error x1.3', 'V3 as specified (upper legs miss floor, C2 0)', 'flight gate (C1 > 0 only)']
+cases where the top-three ORDER changes: ['weight C1 x0.7 (others rescaled)', 'weight C2 x1.3 (others rescaled)', 'FM x0.7', 'FM x1.3', 'pitch error x1.3', 'V3 as specified (upper legs miss floor, C2 0)', 'SCS0009 at 9 USD (V4 C4 back to 8)', 'flight gate (C1 > 0 only)']

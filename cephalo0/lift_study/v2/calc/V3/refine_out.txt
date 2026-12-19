@@ -1,0 +1,563 @@
+== sources
+  sources:
+    STS3215: [search] docs.waveshare.com/ST3215_Servo, servodatabase.com/servo/feetech/sts3215, seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html
+    STS3032: [search] rcdrone.top/products/feetech-sts3032-servo-motor, aifitlab.com/products/feetech-sts3032-servo-motor
+    SCS0009: [search] seeedstudio.com/Feetech-SCS0009-Servo-p-6535.html, files.seeedstudio.com/Bazaar/product_pdf/100067882.pdf
+    RO80: [search] cubemars.com/goods-1158-RO80.html, cubemars.com/product/ro80-kv105-with-hall-sensor.html; [repo review_mech_elec F03]
+    ODriveS1: [search] docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html, docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html, odriverobotics.com/shop/odrive-s1
+    pack4S: [search] horizonhobby.com/product/14.8v-2600mah-4s-45c-lipo-battery-deans/GEA4S260045D.html, rcdrone.top/products/src-gea264s45dgt-gens-ace-2600mah-45c-4s-14-8v-g-tech-lipo-battery-pack-with-deans-plug
+    pogo: [search] digikey.co.uk/en/articles/the-basics-of-pogo-pin-connectors (Assmann WSW pin 2.0 A, 20 mohm), sameskydevices.com CPG series 7-25 A
+    FM: [search] sites.utexas.edu/sirohi/files/2017/07/004_bohorquez_03_jimss.pdf (best measured micro-rotor FM 0.42, single rotor); drum.lib.umd.edu/bitstreams/feb13886-ad0b-4d3d-ba7a-a5e5ee3569e3/download (Bohorquez thesis: FM of order 0.35 for small rotors with full-scale-like sections; 0.65 max for optimised sections; has a rectangular flat-plate section, numbers not seen)
+== geometry
+  geometry:
+    segment_mm: [45.0, 65.0, 16.2]
+    t_over_c: 0.249
+    arm_L_mm: 224.99999999999997
+    hip_r_mm: 144.9
+    hip_z_mm:
+      U: 38.8
+      L: -38.8
+    r0_mm: 159.9
+    R_tip_mm: 384.9
+    seams_polar_deg: (60.0, 90.0, 120.0)
+    pole_keepout_deg: 11.5
+    stow:
+      U:
+        crossing_avail_mm: 244.9
+        crossing_margin_mm: 4.9
+        same_side_margin_mm: -73.7
+      L:
+        crossing_avail_mm: 244.9
+        crossing_margin_mm: 4.9
+        same_side_margin_mm: -73.7
+    stow_curl_per_knuckle_deg: 17.2
+    note: Pole keep-out cut from the rough's guessed 25 deg to 11.5 deg: the repo eye camera is 10x18x18 mm [repo avionics requirements], so a 30 mm radius pole window holds the mast top and the eye. With it, 45 mm segments fit the crossing stow on both bands with the same margin.
+== mass
+  mass:
+    segment_frame_g: 18.5
+    knuckle_hw_g: 6.1
+    seg_masses_g: [34.1, 46.1, 46.1, 46.1, 21.5]
+    arm_outboard_g: 229.0
+    turret_g: 256.0
+    turret_items:
+      3 x STS3215 (yaw, hip pitch, knee): [165.0, '[search]']
+      printed turret yoke + ring: [25.0, '[guessed]']
+      thin ball bearing pair (6806 class): [16.0, '[guessed]']
+      needle thrust bearing AXK3047 + 2 washers (flight CF seat): [12.0, '[guessed]']
+      printed 2:1 hip spur pair + 2:1 knee pair, shafts: [15.0, '[guessed, v2 legs_sweep GEAR_HW]']
+      yaw/pitch-index bolt SCS0009 + pin + index plate with set-screw stops: [18.2, '[repo hand3 mass + guessed]']
+      12 V to 6 V buck module for the STS3032 chain: [5.0, '[guessed]']
+    per_arm_g: 485.0
+    additions:
+      second band: extra seam rim, hub, spokes, bearing pair: [80, '[guessed, rough]']
+      second band lock set (tapered servo pins, body3 type): [97, '[repo v2 locks_sweep O1_pin]']
+      printed shear-fuse sleeves, 2 bands: [6, '[guessed, rough]']
+      rotor packs 2S 300 mAh x 2: [40, '[guessed, rough]']
+      rotor boards x 2 (ESP32-C3, bus adapter, buck): [30, '[guessed, rough]']
+      pogo blocks x 2 (8 pins each) on the lock-pin carriers + pads: [20, '[guessed]']
+      pultruded carbon strips 1 x 10 mm, 4 x 300 mm (turret-to-turret ties): [19, '[calc, 1600 kg/m3 guessed]']
+      band quarter joints: 8 x (2 M3 + inserts + splice plate): [24, '[guessed]']
+      battery slide 2nd axis (MGN7 rail, carriage, STS3215): [75, '[guessed rail 20 g]']
+      fixed bottom foot pad: 8 mm rubber + printed boss: [35, '[guessed]']
+      index sensors: 2 IR reflective + printed 90-line ring per band: [10, '[guessed]']
+    additions_g: 436
+    core_kg: 3.6750000000000003
+    core_less_rev6_pack_kg: 3.235
+    pack_kg: 0.807
+    motor_change_kg: 0.346
+    M_kg: 6.764
+    W_N: 66.4
+    note: rev6 slip rings and the repo custom ESC boards are left in the core (not subtracted, conservative); ODrive Pro mass taken equal to the repo ESC boards [guessed]
+== C1_rotor
+  C1_rotor:
+    T_N: 66.4
+    R_tip_m: 0.3849
+    r0_m: 0.1599
+    chord_m: 0.065
+    blades_per_band: 2
+    A_full_m2: 0.4654
+    A_annulus_m2: 0.3947
+    solidity: 0.108
+    CT: 0.0213
+    CT_over_sigma: 0.198
+    theta75_deg: 18.0
+    thrust_share_U: 0.63
+    alpha75_deg_at16:
+      U: 11.0
+      L: 7.0
+    rpm:
+      U: 1886
+      L: 1819
+    tip_speed_m_s:
+      U: 76.0
+      L: 73.3
+    tip_mach:
+      U: 0.222
+      L: 0.214
+    Re_075R:
+      U: 280000.0
+      L: 270000.0
+    equal_rpm_option: band L 3.8 deg above band U on the index runs both bands at one rpm [calc]
+    FM_band:
+      low (Bohorquez thesis ~0.35, full-scale-like sections): 0.35
+      central (fm_rule for t/c 0.249): 0.4
+      high (rough; JAHS best micro rotor 0.42 +): 0.45
+    FM_sources: [search] sites.utexas.edu/sirohi/files/2017/07/004_bohorquez_03_jimss.pdf (best measured micro-rotor FM 0.42, single rotor); drum.lib.umd.edu/bitstreams/feb13886-ad0b-4d3d-ba7a-a5e5ee3569e3/download (Bohorquez thesis: FM of order 0.35 for small rotors with full-scale-like sections; 0.65 max for optimised sections; has a rectangular flat-plate section, numbers not seen)
+    FM_repo_polars: v2 pitch_sweep at 16 deg: thin flat plate FM_iso 0.426, servo slab 0.200; slab cd0 0.08 -> 0.353 [repo]
+    FM_own_model: 0.419
+    FM_own_model_note: momentum x kappa 1.15 + profile cd0 0.08, coax wake k 1.0 (coax FM incl. interference)
+    P_shaft_W: 1637
+    bus_W: 2002
+    hover_min_60Wh: 1.8
+    hover_min_annulus: 1.66
+    hover_table:
+      low (Bohorquez thesis ~0.35, full-scale-like sections):
+        bus_W: 2284
+        min_60Wh: 1.58
+        min_real_pack: 2.58
+      central (fm_rule for t/c 0.249):
+        bus_W: 2002
+        min_60Wh: 1.8
+        min_real_pack: 2.94
+      high (rough; JAHS best micro rotor 0.42 +):
+        bus_W: 1783
+        min_60Wh: 2.02
+        min_real_pack: 3.3
+    drive_options:
+      RO80 KV105 (Hall) | 8S = 2 x Gens Ace 4S 2600 45C | ODrive S1 | 16 deg:
+        M_kg: 6.149
+        hover_min_60Wh: 2.07
+        E_usable_Wh: 65.4
+        hover_min_real_pack: 2.26
+        bus_W: 1739
+        P_shaft_W: 1419
+        rpm_U: 1954
+        rpm_L: 1884
+        Q_Nm: 3.53
+        Q_over_rated: 2.71
+        I_phase_A: 40.6
+        P_cu_W_per_motor: 148
+        V_bus_needed: 26.1
+        V_end_loaded: 27.2
+        V_full: 33.6
+        ESC_Vmax: 50.5
+        esc_ok: True
+        volt_ok: True
+        thrust_margin_pct:
+          rated: -63
+          esc: -1
+          voltage_end: 11
+          governing: -63
+        bus_A: 58.8
+        C_rate: 22.6
+      RO80 KV105 (Hall) | 8S = 2 x Gens Ace 4S 2600 45C | ODrive S1 | 18 deg:
+        M_kg: 6.149
+        hover_min_60Wh: 2.07
+        E_usable_Wh: 65.4
+        hover_min_real_pack: 2.26
+        bus_W: 1739
+        P_shaft_W: 1419
+        rpm_U: 1798
+        rpm_L: 1734
+        Q_Nm: 3.4
+        Q_over_rated: 2.62
+        I_phase_A: 39.1
+        P_cu_W_per_motor: 137
+        V_bus_needed: 24.2
+        V_end_loaded: 27.2
+        V_full: 33.6
+        ESC_Vmax: 50.5
+        esc_ok: True
+        volt_ok: True
+        thrust_margin_pct:
+          rated: -62
+          esc: 2
+          voltage_end: 34
+          governing: -62
+        bus_A: 58.8
+        C_rate: 22.6
+      RO100 KV55 Lite | 12S = 3 x CNHL 4S 1300 100C | ODrive Pro | 18 deg:
+        M_kg: 6.446
+        hover_min_60Wh: 1.93
+        E_usable_Wh: 49.1
+        hover_min_real_pack: 1.58
+        bus_W: 1865
+        P_shaft_W: 1523
+        rpm_U: 1841
+        rpm_L: 1776
+        Q_Nm: 3.56
+        Q_over_rated: 0.89
+        I_phase_A: 17.8
+        P_cu_W_per_motor: 34
+        V_bus_needed: 40.0
+        V_end_loaded: 40.8
+        V_full: 50.4
+        ESC_Vmax: 58.0
+        esc_ok: True
+        volt_ok: True
+        thrust_margin_pct:
+          rated: 12
+          esc: 293
+          voltage_end: 4
+          governing: 4
+        bus_A: 42.0
+        C_rate: 32.3
+      RO100 KV55 Lite | 12S = 3 x Gens Ace 4S 2600 45C | ODrive Pro | 16 deg:
+        M_kg: 6.764
+        hover_min_60Wh: 1.8
+        E_usable_Wh: 98.1
+        hover_min_real_pack: 2.94
+        bus_W: 2002
+        P_shaft_W: 1637
+        rpm_U: 2049
+        rpm_L: 1976
+        Q_Nm: 3.88
+        Q_over_rated: 0.97
+        I_phase_A: 19.4
+        P_cu_W_per_motor: 40
+        V_bus_needed: 44.5
+        V_end_loaded: 40.8
+        V_full: 50.4
+        ESC_Vmax: 58.0
+        esc_ok: True
+        volt_ok: False
+        thrust_margin_pct:
+          rated: 3
+          esc: 261
+          voltage_end: -17
+          governing: -17
+        bus_A: 45.1
+        C_rate: 17.3
+      RO100 KV55 Lite | 12S = 3 x Gens Ace 4S 2600 45C | ODrive Pro | 18 deg:
+        M_kg: 6.764
+        hover_min_60Wh: 1.8
+        E_usable_Wh: 98.1
+        hover_min_real_pack: 2.94
+        bus_W: 2002
+        P_shaft_W: 1637
+        rpm_U: 1886
+        rpm_L: 1819
+        Q_Nm: 3.74
+        Q_over_rated: 0.94
+        I_phase_A: 18.7
+        P_cu_W_per_motor: 38
+        V_bus_needed: 41.1
+        V_end_loaded: 40.8
+        V_full: 50.4
+        ESC_Vmax: 58.0
+        esc_ok: True
+        volt_ok: False
+        thrust_margin_pct:
+          rated: 7
+          esc: 274
+          voltage_end: -1
+          governing: -1
+        bus_A: 45.1
+        C_rate: 17.3
+    drive_pick: RO100 KV55 Lite | 12S = 3 x Gens Ace 4S 2600 45C | ODrive Pro | 18.0
+    land_at_loaded_cell_V: 3.6
+    land_note: at 3.4 V/cell loaded the 18 deg index has -1 % thrust. With +10 % reserve the landing must start at this loaded cell voltage. At 45 A and about 5 mohm per cell [guessed] that is about 3.83 V resting, near half charge [guessed], so the real pack hover is about half of min_real_pack, close to the 60 Wh figure. A 20 deg index or a higher-KV winding would free the rest (open risk)
+    hover_min_real_pack_volt_limited: 1.47
+    Q_per_band_Nm: 3.74
+    I_phase_A: 18.7
+    P_cu_W_per_motor: 38
+    E_cu_kJ: 4.0
+    dT_adiabatic_K: 27
+    sensitivity_min:
+      FM 0.35: 1.58
+      M +0.3 kg: 1.69
+      drive efficiency 0.88 (RO100 copper is 1/4 of RO80): 1.9
+      rough segments 40 mm (R 0.36): 1.68
+== loads_flight
+  loads_flight:
+    omega_worst: 197.5
+    F_root_N: 2227
+    F_knuckle_pins_N: [1773, 1364, 874, 304]
+    tau_root_dowel4_MPa: 89
+    tau_K1_dowel3_4planes_MPa: 63
+    dowel_allow_MPa: 360
+    lug_root_MPa: 18.6
+    lug_K1_MPa: 17.7
+    PETG_MPa: 19-44 by orientation [repo review F05]
+    F_turret_module_N: 1149
+    F_tie_per_turret_N: 3376
+    tie_stress_MPa: 169
+    ring_hoop_MPa: 1.04
+    turret_thrust_bearing:
+      axial_N: 2151
+      radial_N: 576
+      C0_N: 13000.0
+      SF: 6.0
+    pitch_moment:
+      propeller_Nm: 0.73
+      aero_Nm: 0.34
+      net_Nm: 0.39
+      bolt_force_worst_N: 54
+      bolt_r_mm: 20.0
+    flap:
+      lift_M_hip_Nm: 3.28
+      coning_deg: 0.7
+      centrifugal_stiffness_Nm_per_deg: 4.71
+      hip_stop: back stop at 0 deg: lift presses the femur up into it with ~the full lift moment; servo off
+      lift_M_K2_Nm: 1.26
+      K2_coning_deg: 0.86
+    band:
+      I_kgm2: 0.0405
+      H_Nms: 8.0
+      gyro_Nm_at_1rad_s: 8.0
+      bearing_N_at_1rad_s: 267
+      net_H: counter-rotating, equal torque: net angular momentum ~ I (omU - omL)
+      brake_s: 1.03
+      brake_Nm: 7.8
+      KE_J: 790
+== pitch
+  pitch:
+    method: turret yaw sets the blade pitch: in flight pose the span is 15 deg off the turret axis, so a yaw psi gives pitch psi cos15 and a lead-lag sweep psi sin15; the SCS0009 bolt drops into a set-screw-adjusted stop in the index plate (holes for 12/14/16/18 deg)
+    psi_for_16deg: 18.63
+    sweep_deg: 4.82
+    coning_shift_deg: -0.75
+    per_blade_error_deg: 0.124
+    worst_mismatch_deg: 0.248
+    P1_Nm: 0.067
+    vs_rough: rough: bushed canted hip, 0.14-0.72 deg -> 1P 0.04-0.19 N m
+    hold_in_flight: bolt carries 0.39 N m net (54 N worst at r 20 mm); yaw servo off
+== legs
+  legs:
+    model: v2 legs_sweep crawl_quad (duty 0.85) + own IK: femur 60 mm (hip pin to K1), K1 set by the parallelogram, K2-K4 each on its straight stop (0) or its curl stop; contact at the toe tip 8 mm above the floor; knuckle load sign checked with +-0.05 radial friction
+    fail_counts:
+      reach: 668
+      K4 load sign: 198
+      K3 load sign: 252
+      K1 bend: 1007
+      K2 load sign: 415
+      hits sphere: 22
+    n_feasible: 4
+    chosen:
+      rf_mm: [240.0, 200.0]
+      stride_mm: 40.0
+      sway_max_mm: 30.0
+      belly_mm: 20.0
+      curl_stop_deg: 30.0
+    margin_mm: 15.0
+    sway_mm: 30
+    stand_4feet_margin_mm: 139.9
+    F_foot_peak_N: 33.5
+    per_group:
+      U:
+        knuckle_states_deg: (0.0, 0.0, 0.0)
+        b_eff_mm: 180
+        F_peak_N: 32.6
+        hip_lever_mm: 55.8
+        knee_lever_mm: 21.3
+        hip_joint_Nm: 1.82
+        hip_servo_Nm: 0.91
+        knee_joint_Nm: 1.63
+        knee_servo_Nm: 0.81
+        yaw_servo_Nm: 0.61
+        q1_deg: [-41, -21]
+        K1_bend_deg: [-62, -22]
+        yaw_deg: [-19, 19]
+        hip_range_turret_deg: [-90, -15]
+        knee_crank_range_deg: [-107, -15]
+        lever_offset_deg: -50
+        min_sin_gamma: 0.93
+        min_dist_centre_mm: 166
+        distal_stop_Nm: [1.22, 0.81, 0.41]
+        distal_stop_face_N: [174, 116, 58]
+      L:
+        knuckle_states_deg: (30.0, 30.0, 30.0)
+        b_eff_mm: 151
+        F_peak_N: 33.5
+        hip_lever_mm: 53.8
+        knee_lever_mm: -15.2
+        hip_joint_Nm: 1.8
+        hip_servo_Nm: 0.9
+        knee_joint_Nm: 0.53
+        knee_servo_Nm: 0.26
+        yaw_servo_Nm: 0.4
+        q1_deg: [24, 27]
+        K1_bend_deg: [-77, -57]
+        yaw_deg: [-34, 30]
+        hip_range_turret_deg: [-90, 42]
+        knee_crank_range_deg: [-107, 15]
+        lever_offset_deg: -30
+        min_sin_gamma: 0.96
+        min_dist_centre_mm: 171
+        distal_stop_Nm: [1.47, 1.71, 1.17]
+        distal_stop_face_N: [210, 244, 167]
+    servo_Nm:
+      hip: 0.91
+      knee: 0.81
+      yaw: 0.61
+    servo_over_cont:
+      hip: 0.93
+      knee: 0.83
+      yaw: 0.62
+    servo_over_stall:
+      hip: 0.31
+      knee: 0.28
+      yaw: 0.21
+    pushrod:
+      crank_mm: 6
+      min_sin_gamma: 0.93
+      force_N: 292
+      euler_N: 1051
+      SF: 3.6
+    swing_s: 0.77
+    cycle_s: 5.12
+    speed_mm_s: 7.8
+    standup_hip_servo_Nm: 0.46
+    next_best:
+      - rf: (0.23, 0.2); stride: 0.04; sway: 0.03; belly: 0.02; curl_stop: 30.0; margin: 15.0; worst: 0.94; U: (0.0, 0.0, 0.0); L: (30.0, 30.0, 30.0)
+      - rf: (0.23, 0.2); stride: 0.04; sway: 0.03; belly: 0.02; curl_stop: 45.0; margin: 15.0; worst: 1.01; U: (0.0, 0.0, 0.0); L: (45.0, 45.0, 45.0)
+      - rf: (0.24, 0.2); stride: 0.04; sway: 0.03; belly: 0.02; curl_stop: 45.0; margin: 15.0; worst: 1.02; U: (0.0, 0.0, 0.0); L: (45.0, 45.0, 45.0)
+    radial_friction_sensitivity:
+      radial mu 0.0:
+        U: ok
+        L: ok
+      radial mu 0.1:
+        U: ok
+        L: K2 load sign
+      radial mu 0.15:
+        U: K2 load sign
+        L: K2 load sign
+== C3_control
+  C3_control:
+    slide: 2-axis MGN7 slide, +-60 mm, moving the 807 g 12S pack (STS3215 + GT2 belt)
+    authority_Nm: 0.475
+    authority_corrected_Nm: 0.418
+    pendulum_Nm_per_rad: 3.85
+    hold_angle_deg: 7.07
+    budget:
+      CG_error: 0.1
+      gust_2ms_net: 0.057
+      gust_2ms_one_rotor: 0.287
+      body_drag: 0.0049
+      pitch_1P: 0.067
+      total: 0.229
+      fraction_of_authority: 0.55
+    yaw: differential torque, 0.13 N m per 1 % rpm [repo]
+    ground:
+      tip_strike_tilt_deg: 17.1
+      pad_topple_deg: 18.1
+      launch_cup: False
+    collective: ground-set only (index 12/14/16/18 deg), not in flight
+== C6_locks_landing
+  C6_locks_landing:
+    lock:
+      type: 3 tapered pins per band (SCS0009, body3 type) + printed shear-fuse sleeve in series
+      cap_Nm: 86.1
+      walking_yaw_typ_Nm: 2.12
+      walking_yaw_max_Nm: 6.37
+      SF_walk_max: 13.5
+      stance_tilt_moment_Nm: 8.04
+      catch: ESC brakes and indexes to < 30 rpm first; pin catch limit 38-76 rpm [repo review]
+      ball_drop_bound_Nm: 199 [repo v2 locks_sweep] -> fuse sleeve shears, pins survive
+    landing:
+      path: foot pad on the FIXED bottom cap -> mast -> core; bands and legs not in the path
+      touchdown_v_m_s: 0.5
+      pad_stroke_mm: 5
+      F_N: 235
+      drop_0p3m_F_N: 2555
+      drop_band_bearing_axial_N: 461
+      spinning_arm_drop_hip_Nm: 9.51
+      hip_holds: spinning: centrifugal stiffness takes it (see flap stiffness); stopped: into the hip gears (crash case only)
+== C5_joints
+  C5_joints:
+    joints:
+      - joint: turret yaw (and pitch index); motor: STS3215 12 V, direct; where: band, under the turret ring; load: stance 0.61 N m = 0.21 stall; flight 0 (bolt); 180 deg flip on band L for stow; fit: in the band boss, 45 x 25 x 35 mm
+      - joint: hip pitch; motor: STS3215 12 V, printed 2:1 spur; where: on the turret; load: stance 0.91 N m servo = 0.31 stall; flight 0 (femur on its back stop); fit: on the turret
+      - joint: knee K1; motor: STS3215 12 V, printed 2:1 spur to a 6 mm crank on the hip axis, M3 pushrod in the femur; where: on the turret; load: stance 0.81 N m = 0.28 stall; flight 0 (K1 on its back stop); fit: pushrod stays within +-6 mm of the femur midplane in every pose
+      - joint: K2, K3, K4; motor: STS3032 6 V each, horn -> 6 mm link -> lever on the next segment (parallel to the hinge); where: segments 2, 3, 4; load: stance 0 (on back stops); stow curl 17 deg; toe clasp; flight 0 (on stops); fit: 12.1 mm + 2 x 1.6 mm walls + 2 x 0.15 mm = 16.2 mm section; 23.2 along the 45 mm span, 28.5 along the 65 mm chord; a through 3 mm dowel carries the 1364 N pull, the servo shaft carries torque only
+    motors_per_arm: 6
+    g_outer_motor: 1262
+    mass_per_joint_g: 80.8
+    bus:
+      per_band: one Feetech TTL half-duplex bus, 1 Mbps: 6 STS3215 (12 V) + 6 STS3032 (6 V via a buck on each turret)
+      loop_ms_12_servos: 4.4
+      wires: 3 conductors (V+, GND, data) daisy-chained; AWG 24 silicone
+      knuckle_crossing: wire 4 mm beside the dowel axis, service loop 7.7 mm over 110 deg
+      turret_crossing: coiled loop for -200..+30 deg of yaw
+      band_to_body: pogo block at park (lock pin carrier); rotor pack + ESP32-C3 radio in flight
+      walking_current_A_per_band: 5.66
+      pogo_pins_per_polarity: 4
+      pogo_src: [search] digikey.co.uk/en/articles/the-basics-of-pogo-pin-connectors (Assmann WSW pin 2.0 A, 20 mohm), sameskydevices.com CPG series 7-25 A
+== C8_rolling
+  C8_rolling:
+    closure: arms folded across the other band, knuckles 17 deg each on ball-plunger detents, K4 toe hooks under a lip in the cap slot (clasp)
+    step_mm: <= 1 [guessed]
+    tau_Nm: 0.475
+    slope_if_CG_centred_deg: 2.16
+    lean_with_repo_CG_deg: 7.1
+    roll_window_deg: 31.0
+    verdict: with the CG 58 mm below centre the slide only leans the ball; it rocks, it does not roll on. A body-fixed slide can never roll more than about a quarter turn. Continuous rolling needs a drive that turns the mass relative to the shell; V3 has one only about the mast axis (bands on their side), which needs the axial CG at the centre and fights the flight pendulum.
+== C4_bom
+  C4_bom:
+    items:
+      - item: CubeMars RO100 KV55 Lite band hub motor; qty: 2; usd: 200.0; tag: [search] cubemars.com/goods-1159-RO100.html, cubemars.com/product/ro100-kv55-lite-without-hall-frameless-torque-motor.html, servodatabase.com/servo/cubemars/ro100-kv55 (4 N m rated at 20 A, 12 N m peak at 62 A, Kt 0.2, 143 mohm, 2000 rpm rated at 48 V, Lite 525 g / Hall 710 g); price [guessed]
+      - item: ODrive Pro FOC driver (ABI encoder input); qty: 2; usd: 229.0; tag: [search] odriverobotics.com/shop/odrive-pro (58 V max, up to 70 A cont with heatsink and fan, 120 A peak); price [guessed]
+      - item: Feetech STS3215 12 V (yaw, hip, knee x 4 + 2 slide); qty: 14; usd: 22.0; tag: [search] docs.waveshare.com/ST3215_Servo, servodatabase.com/servo/feetech/sts3215, seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html
+      - item: Feetech STS3032 (K2-K4 x 4 arms); qty: 12; usd: 41.66; tag: [search] rcdrone.top/products/feetech-sts3032-servo-motor, aifitlab.com/products/feetech-sts3032-servo-motor
+      - item: Feetech SCS0009 (6 lock pins, 4 yaw/pitch bolts); qty: 10; usd: 9.0; tag: [search] seeedstudio.com/Feetech-SCS0009-Servo-p-6535.html, files.seeedstudio.com/Bazaar/product_pdf/100067882.pdf
+      - item: main pack: 12S = 3 x Gens Ace 4S 2600 45C; qty: 1; usd: 165.0; tag: [search] horizonhobby.com/product/14.8v-2600mah-4s-45c-lipo-battery-deans/GEA4S260045D.html, rcdrone.top/products/src-gea264s45dgt-gens-ace-2600mah-45c-4s-14-8v-g-tech-lipo-battery-pack-with-deans-plug; price [search/guessed]
+      - item: 2S 300 mAh rotor pack; qty: 2; usd: 8.0; tag: [guessed]
+      - item: ESP32-C3 module + bus adapter + buck (rotor boards); qty: 2; usd: 15.0; tag: [guessed]
+      - item: 12 V to 6 V 5 A buck module (turrets); qty: 4; usd: 3.0; tag: [guessed]
+      - item: pogo pin block 8 pins (2 A class) + target pads; qty: 4; usd: 8.0; tag: [guessed; rating search]
+      - item: BMS / power distribution / XT60s; qty: 1; usd: 25.0; tag: [guessed]
+      - item: flight controller + IMU + compute + eye camera; qty: 1; usd: 90.0; tag: [guessed]
+      - item: mast hub bearings 68xx; qty: 4; usd: 5.0; tag: [guessed]
+      - item: turret bearings 6806 class, 2 per turret; qty: 8; usd: 4.0; tag: [guessed]
+      - item: needle thrust bearing AXK3047 + washers; qty: 4; usd: 4.0; tag: [guessed]
+      - item: flanged bronze bushes assortment; qty: 2; usd: 12.0; tag: [guessed]
+      - item: hardened dowels 3 and 4 mm assortment; qty: 1; usd: 15.0; tag: [guessed]
+      - item: M3 pushrods + ball links; qty: 4; usd: 3.0; tag: [guessed]
+      - item: pultruded carbon strip 1 x 10 mm, 1 m; qty: 2; usd: 8.0; tag: [guessed]
+      - item: MGN7 rail + carriage + GT2 belt (2-axis slide); qty: 2; usd: 14.0; tag: [guessed]
+      - item: ball plungers M5/M3 + Belleville discs (detents); qty: 1; usd: 35.0; tag: [guessed]
+      - item: steel taper pins, inserts, M3 set screws; qty: 1; usd: 20.0; tag: [guessed]
+      - item: IR reflective sensors (index) x 4; qty: 1; usd: 6.0; tag: [guessed]
+      - item: rubber foot pad; qty: 1; usd: 5.0; tag: [guessed]
+      - item: wire, connectors, screws, heat-set inserts; qty: 1; usd: 40.0; tag: [guessed]
+      - item: PETG + nylon filament ~2.5 kg; qty: 1; usd: 60.0; tag: [guessed]
+    bom_usd: 2455
+    actuators: 38
+    oversize: []
+    note: bands split into 4 printed quarters (chord 212 mm, fits a 256 mm bed); the carbon ties carry the CF, the ring only sees its own hoop stress, so the quarter joints are lightly loaded
+    non_shelf: []
+    tight_fit: []
+== cycle
+  cycle:
+    - step: ball (rest or rolled); actuators: none powered; detents + clasp hooks; 6 lock pins in; time: 0; failure: clasp hook not seated -> skin step > 1 mm; check K4 angle and a hall in the slot
+    - step: unclasp + extend to flight pose; actuators: K4 unhooks; hip pitch out to 0 deg; band L turret yaw 180 -> 0 with the arm radial (a roll about its own span); K1-K4 straight onto back stops; yaw to the pitch index, bolt in. Bands locked, pogo powers 12 servos per band; time: 3-4 s [guessed]; failure: arm sweeps the slot wall on the flip if the hip is not radial first -> sequence interlock on hip angle; bolt misses the index -> retry, read bolt servo position
+    - step: unlock; actuators: 3 SCS0009 taper pins out per band; pogo contacts lift with the pin carrier; band boards switch to the rotor packs; time: 0.5 s; failure: pin stuck (side load from a leg) -> retract only with all feet unloaded; pin position feedback
+    - step: spin up and fly; actuators: 2 RO100 KV55 Lite + ODrive Pro, FOC sensorless at speed, IR quadrature ring (ABI) for start and index; battery slide trims CG and steers; yaw by differential torque; time: spool 3 s; hover 1.8 min; failure: winding heat (38 W copper per motor, 27 K adiabatic per hover; the RO80 would be 148 W); 12S end-of-pack voltage vs rpm; 1P from pitch mismatch 0.07 N m
+    - step: spin down, index, lock; actuators: ODrive regen brake to < 30 rpm, index by IR ring + Halls, taper pins in, pogo makes contact; time: brake 1.0 s + index 1-3 s; failure: rotor stops off index -> ODrive position mode creeps to the index; pin catch only < 38-76 rpm [repo]
+    - step: land; actuators: touch down on the FIXED bottom foot pad with the rotors still turning (centrifugal stiff blades), then spin down; time: 1-2 s; failure: tilt > 18 deg on the pad or blade strike at 17 deg tilt; hard drop 2.6 kN through the pad and mast
+    - step: set legs down / stand up; actuators: bolts out; yaw to stance; hip down; knee via pushrod; feet touch; lift the body off the pad; time: 3 s; failure: one foot high (4 feet indeterminate) -> read servo currents and level by the knees
+    - step: stand and walk; actuators: crawl, duty 0.85, sway by the turrets; distal knuckles on stops; time: continuous; failure: servo heat at knee in long walks; foot slip; locks carry the leg yaw torque
+    - step: fold up and clasp; actuators: legs up, band L turret flips 180 deg at hip radial, hip to stow, K1-K4 curl 17 deg each into detents, K4 hooks the lip; time: 4-5 s; failure: arm-to-slot misalignment (band at park within the index window) -> lock pins in first
+    - step: roll; actuators: battery slide only; time: -; failure: rocks (lean only); no continuous roll (section 10)
+== scores
+  scores:
+    scores:
+      C1: 1.49
+      C2: 6.2
+      C3: 6.74
+      C4: 5.0
+      C5: 9.0
+      C6: 9.0
+      C7: 10.0
+      C8: 5.0
+    weighted_total: 6.19
+    rough:
+      C1: 4.04
+      C2: 6.64
+      C3: 3.31
+      C4: 5
+      C5: 8
+      C6: 8
+      C7: 10
+      C8: 6.15
+      total: 6.16
+    notes: C1 uses the picked motor's rated (continuous) torque as the limit; C6 counts landing on the pad (no gear load in a normal landing); C8 scores 0 slope for continuous rolling (lean only)

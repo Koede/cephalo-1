@@ -1,0 +1,101 @@
+== MASS BUDGET (C1 step 1)
+core 3.50 x 1.05 = 3.675 kg [repo]
+segments [114.8, 44.0, 44.0, 22.0] g (frame = area x 1.2 mm x 1270 x 1.45, +4 g hw +1.5 g wire +2 g detent, + motor) [calc rule]
+arm outboard 225 g + root group 144 g = 369 g per arm, x4 = 1477 g [calc]
+root group per arm (g): {'hip pitch STS3250 (2:1) [repo catalog 74.5 g]': 74.5, 'printed 2:1 spur pair + shaft + 2 bearings [repo v2 legs_sweep GEAR_HW, guessed]': 15.0, 'root fitting at the canted exit hinge [repo v2 arm_form ROOT_FIT, guessed]': 35.0, '2 flanged bronze bushes + boss stop (O1b) [guessed 2 g each + 4 g]': 8.0, 'arm-root wedge key with 2 steel dowel faces [guessed]': 12.0}
+shell/body additions (g): {'rotor packs 2 x 2S 300 mAh LiPo [guessed 20 g each]': 40.0, 'rotor boards 2 x (ESP32 + bus adapter + 12 V boost / 6 V buck) [guessed 15 g each]': 30.0, 'pogo blocks 2 rotors, pins on rotor + PCB ring track on body, cam-lifted [guessed 16 g each]': 32.0, 'body 12 V 20 A buck feeding the pogo rail [guessed, V2/V4 value 30 g; 20 g here]': 20.0, 'index drive 2 x (STS3215 + pinion + printed ring gear) [repo v2 legs_sweep SHELL_INDEX 75 g]': 150.0, 'pinion disengage cam + spring, 2 rotors [guessed 10 g each]': 20.0, 'cam ring + 2 wedge keys per rotor [repo v2 locks_sweep O3 60 g]': 120.0, 'cam-ring STS3215 per rotor [repo-web 55 g; counted separately in case the 60 g excludes it]': 110.0, 'battery slide 2nd axis + longer travel: MGN7 rail, carriage, STS3215 [V3 value 75 g + 10 g guessed]': 85.0} sum 607 g
+M = 5.759 kg, T = 56.5 N [calc]  (rev6.1 park pins / slip rings in the core NOT subtracted: conservative)
+
+== C1 HOVER (criteria steps 2-7)
+R_tip A 316.4 mm, B 332.0 mm; r_root A 136.4, B 152.0; mean chord 68.3 mm, 2 blades per rotor [calc]
+A full = 0.3304 m2, annulus 0.2597 m2 [calc]
+thrust-weighted t/c A 0.266, B 0.268, mean 0.267 -> FM 0.4 [calc + guessed rule]
+rotor-side hold power 6.0 W per rotor = 2 arms x (2 STS3250 x 0.96 W + 2 STS3032 x 0.30 W) + cam servo 0.96 W [calc, guessed idle currents]
+full: P_ideal 477 W, P_shaft 1526 W, bus 1880 W, hover 1.91 min [calc]
+annulus: P_ideal 538 W, P_shaft 1721 W, bus 2116 W, hover 1.70 min [calc]
+rpm A 2452, B 2301; tip speed A 81.2, B 80.0 m/s [calc]
+Q A 2.97 N m (0.83 of 3.6), B 3.17 N m (0.88) [calc]
+C1 score 2.07 (raw 2.07; worst torque ratio 0.880: 0 if > 1.00, cap 3 if > 0.90)
+  torque headroom: Q ~ M^1.5 at fixed geometry -> worst ratio 0.90 at M = 5.85 kg, 1.00 at 6.27 kg [calc]
+  sensitivity: {'lean shell (-0.27 kg: cam servo inside 60 g, index replaces repo park pins)': (2.05, 0.838), 'thin segments 16.1 mm to fit STS3032 (t/c)': (0.275, 0.4, 1.91), 'M +0.3 kg': (1.78, 0.925), 'no rotor hold power': 1.93}
+
+== STOW ARCS (all 4 arms stow UP toward the mast; down to the bottom pole is too short)
+A: up arc 264 mm vs need 195 -> margin 69 mm; down arc 117 mm (short) [calc]
+B: up arc 233 mm vs need 195 -> margin 38 mm; down arc 149 mm (short) [calc]
+slot convergence at the 25 deg mast keep-out: circumference 398 mm vs 4 x 75 = 300 mm -> OK [calc]
+
+== C2 WALKING (collinear pair shuffle, legs_sweep O3 model with V6 hips)
+hips A r 121.4 z -88.2 mm, B r 137.0 z -61.0 mm [calc]; floor -190 mm
+peak foot load 32.8 N = 0.581 W (W/2 = 28.2 N) [calc]
+  contact on K3 barrel (b 80, toe seg 4 curled): A reach True, hip 3.07 N m, knee 1.24 N m, q1 [-18, -11], q2 [-100, -62]; B reach True, hip 2.56 N m, knee 1.23 N m, q1 [-42, -33], q2 [-76, -44]
+  contact at the tip (b 120): A reach True, hip 3.07 N m, knee 1.27 N m, q1 [15, 20], q2 [-124, -98]; B reach True, hip 2.56 N m, knee 1.82 N m, q1 [-11, -1], q2 [-106, -88]
+design: contact on K3 barrel (b 80, toe seg 4 curled); hip joint 3.07 N m -> servo 1.54 N m via 2:1 = 0.94 x cont (1.63); knee 1.24 N m = 0.76 x cont [calc]
+knuckles K2 (tibia, on back stop) and K3 (at the contact pin) carry 0 in stance [criteria rule]; if K2's stop sense is wrong: 1.31 N m = 8.9 x STS3032 cont [calc, 40 mm lever]
+stability: collinear stance, foot line 75 mm -> margin 37.5 - 5 - 1.5 = 31.0 mm; tip angle 9.7 deg across the line; if the K3 barrel stays 65 wide: 26.0 mm [calc]
+reference 3-leg case (W/2 on one foot): hip servo 1.32 N m = 0.81 x STS3250 cont [calc]
+speed: hip range 9.1 deg (servo 18), knee range 37.6 deg over the 60 mm stride -> shift 0.14 s; half cycle 0.56 s (lift 0.11 x 2 + shift + 0.2 settle); 107 mm/s [calc]; fully sequential 4-phase value from legs_sweep: 25 mm/s [repo v2]
+turning: rotor yaw via 8:1 index -> 34 deg/s; a 30 deg heading change per pair swap [calc]
+C2 score 5.45 = margin 1.55 + torque 2.40 (worst 0.94 of cont) + DOF 1.5 (2-DOF radial, collinear stance + rotor-yaw turning, no lateral DOF)
+
+== C3 FLIGHT CONTROL
+authority 0.259 N m per axis (corrected for the moving mass x (1 - m/M): 0.239); hold angle 3.53 deg (< 5: launch cup kept) [calc]
+1P moment 0.038-0.194 N m (bushed bore) vs 0.5 x authority 0.129: fails at the worst bore [calc]
+collective: no (fixed 16 deg); yaw: differential rpm 0.13 N m per 1 % [repo]
+C3 score 2.31
+
+== C6 LOADS
+  root pin d5, 2 lugs x 10 mm, flanged bushes OD 8: F 3059 N; double shear 78 MPa vs 0.6 x 600 = 360; lug bearing 30.6 MPa on the pin, 19.1 MPa on the bush OD, vs 39 [calc]
+  knee pin d4, 2 lugs x 8 mm, MR63-class bearings OD 6 / bushes: F 1800 N; double shear 72 MPa vs 0.6 x 600 = 360; lug bearing 28.1 MPa on the pin, 18.7 MPa on the bush OD, vs 39 [calc]
+root pull A 3059 N, B 2897 N (> 2.0 kN: True); hip servo + gear mount on the rotor 561 N [calc]
+rotor park lock (cam wedge, 8 deg < friction angle 11.3 deg: self-locking [repo locks O3]): capacity 150 N m on 39 MPa printed key faces [calc]; SF walk 18.0, landing 3.0; no fuse in series
+index ring gear m1.5 x 10 mm, r 90 mm: tooth cap 176 N -> 15.8 N m; STS3215 x 8 = 23.5 N m stall, 7.8 cont; walking slip 8.3 N m -> tooth SF 1.90, servo cont SF 0.95 [calc]
+  -> land and stand with the wedge keys IN (notched ring, 24 notches, 15 deg) [guessed design]; the pinion holds only during a yaw step
+knuckle landing path: K2 on its back stop (yes), K3 at the contact pin (yes); hip (2:1) and knee (direct STS3250) carry the landing moment into servo gears
+  landing 0.3 m on 4 feet (156 N each [repo v2 locks]): hip servo 7.30 N m = 1.49 x stall, knee 5.87 N m = 1.20 x stall [calc]
+rpm parts across the rotor joint: RO80 bell ~2400 rpm vs no-load 5040 [repo review] OK; hub ball bearings far below rating [guessed] OK; no slip ring; pogo pins cam-lifted off the PCB ring track in flight (0 rpm contact) OK; index pinion cam-disengaged, ring gear spins free OK; cam ring rides with its rotor OK; wedge keys retracted, retained against CF by the cam [design]
+C6 score 8 (rpm 0, lock SF ok, lug ok, root pull > 2 kN -1, landing into hip/knee gears -1)
+
+== C5 MOTOR AT EVERY JOINT
+  hip pitch (exit hinge): STS3250 via printed 2:1, in the shell; design torque 0.31 x stall; flight: arm-root wedge key + boss stop, servo 0; envelope in the shell, room OK [guessed]
+  knee K1: STS3250 1:1 in seg 1; design torque 0.25 x stall; flight: free coning 0.5 deg, lift 0.81 N m balanced by CF [calc]; else needs a stop; envelope thick 24.72+4 = 28.7 vs 30.0 OK; length 45.22 vs 60 OK; shaft axis 35.0+8 vs width OK
+  K2: STS3032 in seg 2; design torque 0.11 x stall; stance on back stop 0; stow curl 0.047 N m; flight coning 0.6 deg, lift 0.39 N m = 0.9 x stall if held straight; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK; shaft axis 28.5+8 vs width OK
+  K3: STS3032 in seg 3; design torque 0.01 x stall; stance at the contact pin 0; toe curl small; flight coning 0.7 deg; envelope thick 12.1+4 = 16.1 vs 15.5 FAIL; length 23.2 vs 40 OK; shaft axis 28.5+8 vs width OK
+mass per joint incl. structure: 369 g / 4 = 92 g [calc]
+outer rotor-borne motor (STS3032 in seg 3): A 1723 g at r 256 mm, B 1610 g at r 272 mm; hip STS3250 ~639 g [calc]
+C5 score 7 (torque deductions 0, envelope fail True (STS3032 needs 16.1 mm in a 15.5 mm segment), g steps 2)
+
+== C4 BOM (bought)
+    2 x CubeMars RO80 KV105 Hall (hub motor, cap A and band B): 137.99 -> 275.98 USD [repo-web V2/V4: openelab https://openelab.io/a/s/products/cubemars-ro80-kv105-hall ; CubeMars USD 104.90 sold out]
+    2 x shelf FOC driver with Hall/encoder input (VESC-class): 110.00 -> 220.00 USD [guessed]
+    8 x Feetech STS3250 12 V (hip pitch + knee x 4): 99.00 -> 792.00 USD [repo-web v2 legs_sweep: openelab search summary USD 99; catalog lists openelab EUR 93.45 https://openelab.io/products/feetech-sts3250-c002-servo-12v and rcdrone USD 125; 74.5 g, 45.22x24.72x35 mm, 12 V [repo joint-study/catalog/servo_and_tip_sources.json]]
+    8 x Feetech STS3032 6 V (K2, K3 x 4): 41.66 -> 333.28 USD [repo-web v2 arm_form_sweep: RobotShop USD 41.66; 20 g, 23.2x12.1x28.5 mm, 6 V [repo joint-study/catalog/servo_and_tip_sources.json]]
+    6 x Feetech STS3215 12 V (2 index pinions, 2 cam rings, 2 slide axes): 22.00 -> 132.00 USD [repo-web v2 V2/V4: Seeed USD 22.00 https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html ; 55 g, 45.2x24.7x35 mm [repo joint-study/catalog/servo_and_tip_sources.json]]
+    3 x Waveshare bus servo adapter: 4.99 -> 14.97 USD [repo-web V4: https://waveshare.com/bus-servo-adapter-a.htm]
+    3 x ESP32 dev board (2 rotor + 1 body): 8.00 -> 24.00 USD [guessed]
+    4 x 2S 300 mAh LiPo rotor pack (2 + 2 spare): 7.00 -> 28.00 USD [guessed]
+    4 x 12 V boost + 6 V buck modules per rotor: 6.00 -> 24.00 USD [guessed]
+    1 x 12 V 20 A buck (body, pogo rail): 20.00 -> 20.00 USD [guessed]
+    4 x spring pogo-pin blocks (5-6 pin, 2 A per pin): 6.00 -> 24.00 USD [guessed]
+    1 x small PCB ring track for the pogo pins (JLC-class order): 15.00 -> 15.00 USD [guessed]
+    2 x main pack 2 x 4S 2700 mAh in series (60 Wh class): 45.00 -> 90.00 USD [guessed]
+    1 x flight controller + IMU: 40.00 -> 40.00 USD [guessed]
+    4 x rotor main thin-section bearings: 12.00 -> 48.00 USD [guessed]
+    8 x hip 2:1 gear shaft bearings 6800ZZ class: 1.50 -> 12.00 USD [guessed]
+   24 x MR63-class knuckle bearings (3 knuckles x 4 arms x 2): 0.60 -> 14.40 USD [guessed]
+   16 x flanged bronze bushes (canted exit hinges, O1b): 0.50 -> 8.00 USD [guessed]
+    1 x hardened dowel assortment 3-5 mm (pins, key faces): 15.00 -> 15.00 USD [guessed]
+   20 x ball spring plungers (knuckle and root detents): 0.80 -> 16.00 USD [guessed]
+    2 x MGN7 rail + carriage (2-axis battery slide): 12.00 -> 24.00 USD [guessed]
+    1 x springs for cams, wedge keys, pinion disengage: 8.00 -> 8.00 USD [guessed]
+    1 x fasteners + heat-set inserts kit: 30.00 -> 30.00 USD [guessed]
+    1 x wire, connectors: 30.00 -> 30.00 USD [guessed]
+    2 x PETG + nylon filament: 20.00 -> 40.00 USD [guessed]
+bought BOM 2279 USD (2079 USD if STS3250 at the 73.99 search price V1 quotes) [calc]; 129 bought items
+printed parts ~65 {'shell_sections_split': 6, 'mast_eye_body': 4, 'segments': 16, 'root_fittings': 4, 'hip_gears': 8, 'ring_gears_split': 4, 'pinions': 2, 'cam_rings': 2, 'wedge_keys': 8, 'pogo_blocks': 4, 'rotor_elec_trays': 2, 'slide_parts': 3, 'chassis_trays': 2} [guessed count]; total parts ~194
+actuators 24 = 16 joint (4 per arm) + 2 index pinions + 2 cam rings + 2 slide + 2 RO80 [calc]
+deductions: non-shelf 0, tight-fit 0 (bushes/bearings everywhere, keys on steel dowel faces), oversize 0 (shells split), cost -3, actuators > 30: False; C4 score 7
+
+== C7 SKETCH FIT 10/10
+== C8 closure step ~0.53 mm, detents + cam keys hold with servos off; rolling tau 0.259 N m (battery bob), slope 1.18 deg net of Crr; C8 6.18
+
+weighted total 5.67 / 10: C1 2.07, C2 5.45, C3 2.31, C4 7.00, C5 7.00, C6 8.00, C7 10.00, C8 6.18
