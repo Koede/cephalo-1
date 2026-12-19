@@ -1,0 +1,109 @@
+<mujoco model="centauri1">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81"><flag warmstart="enable"/></option>
+  <default><geom contype="0" conaffinity="0" group="1"/><joint damping="0.05"/></default>
+  <worldbody>
+    <geom name="floor" type="plane" size="20 2 0.1" contype="1" conaffinity="1" friction="0.7 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    <body name="torso" pos="0 0 0">
+      <joint name="rootx" type="slide" axis="1 0 0" pos="0.0875 0 0.45" damping="0"/>
+      <joint name="rootz" type="slide" axis="0 0 1" pos="0.0875 0 0.45" damping="0"/>
+      <joint name="rooty" type="hinge" axis="0 1 0" pos="0.0875 0 0.45" damping="0"/>
+      <inertial pos="0.079262 0 0.472581" mass="33.11431" fullinertia="1.029 1.93661 2.10321 0 -0.0854844 0"/>
+      <geom name="bodybox" type="box" size="0.36 0.13 0.09" pos="0.05 0 0.52" contype="1" conaffinity="0" rgba=".8 .8 .8 .3"/>
+      <body name="foreL_upper" pos="0.235994 0.1785 0.4675">
+        <inertial pos="0.000665142 0.0231183 -0.0145332" mass="3.03218" fullinertia="0.00901119 0.00904308 0.00456304 1.08528e-05 0.000127595 -0.00100013"/>
+        <joint name="foreL_q0" axis="0 -1 0" range="0 60" solreflimit="0.005 1" armature="0.00486"/>
+        <site name="foreL_piv" pos="0 0 0"/>
+        <body name="foreL_middle" pos="0 0 -0.148592">
+          <inertial pos="-8.1539e-05 -0.00264817 -0.0196301" mass="0.63974" fullinertia="0.00130079 0.00091415 0.000548034 2.88153e-06 9.92987e-08 -1.7711e-05"/>
+          <joint name="foreL_q1" axis="0 1 0" range="50 140" solreflimit="0.005 1" armature="0.00222"/>
+          <body name="foreL_lower" pos="0 0 -0.111444">
+            <inertial pos="-0.0491218 -0.00172806 -0.0824934" mass="0.35693" fullinertia="0.00183997 0.00225198 0.000581098 3.66671e-05 -0.000815743 4.60131e-05"/>
+            <joint name="foreL_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+            <body name="foreL_hoof" pos="-0.125447 0 -0.217281">
+              <inertial pos="-0.00726276 7.89949e-11 -0.0125795" mass="0.02829" fullinertia="5.81893e-06 5.09958e-06 7.25762e-06 -6.83512e-16 1.24595e-06 -1.18388e-15"/>
+              <joint name="foreL_hp" axis="0 1 0" range="-15 15" damping="0.3" stiffness="0.5"/>
+              <geom name="foreL_sole" type="box" size="0.026 0.022 0.004" pos="-0.01 0 -0.0173205" euler="0 30.0000 0" contype="0" conaffinity="1" condim="3" friction="0.7 0.005 0.0001" solref="0.006 1" solimp="0.9 0.98 0.002" rgba=".9 .5 .2 1"/>
+              <site name="foreL_ball" pos="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="foreR_upper" pos="0.235994 -0.1785 0.4675">
+        <inertial pos="0.000665142 -0.0231183 -0.0145332" mass="3.03218" fullinertia="0.00901119 0.00904308 0.00456304 -1.08528e-05 0.000127595 0.00100013"/>
+        <joint name="foreR_q0" axis="0 -1 0" range="0 60" solreflimit="0.005 1" armature="0.00486"/>
+        <site name="foreR_piv" pos="0 0 0"/>
+        <body name="foreR_middle" pos="0 -0 -0.148592">
+          <inertial pos="-8.1539e-05 0.00264817 -0.0196301" mass="0.63974" fullinertia="0.00130079 0.00091415 0.000548034 -2.88153e-06 9.92987e-08 1.7711e-05"/>
+          <joint name="foreR_q1" axis="0 1 0" range="50 140" solreflimit="0.005 1" armature="0.00222"/>
+          <body name="foreR_lower" pos="0 -0 -0.111444">
+            <inertial pos="-0.0491218 0.00172806 -0.0824934" mass="0.35693" fullinertia="0.00183997 0.00225198 0.000581098 -3.66671e-05 -0.000815743 -4.60131e-05"/>
+            <joint name="foreR_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+            <body name="foreR_hoof" pos="-0.125447 -0 -0.217281">
+              <inertial pos="-0.00726276 -7.89949e-11 -0.0125795" mass="0.02829" fullinertia="5.81893e-06 5.09958e-06 7.25762e-06 6.83512e-16 1.24595e-06 1.18388e-15"/>
+              <joint name="foreR_hp" axis="0 1 0" range="-15 15" damping="0.3" stiffness="0.5"/>
+              <geom name="foreR_sole" type="box" size="0.026 0.022 0.004" pos="-0.01 0 -0.0173205" euler="0 30.0000 0" contype="0" conaffinity="1" condim="3" friction="0.7 0.005 0.0001" solref="0.006 1" solimp="0.9 0.98 0.002" rgba=".9 .5 .2 1"/>
+              <site name="foreR_ball" pos="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hindL_upper" pos="-0.135278 0.1785 0.378">
+        <inertial pos="0.000759943 0.0231209 -0.0255109" mass="1.32922" fullinertia="0.00470111 0.00415943 0.0016037 -8.54188e-06 8.23511e-05 -0.000765147"/>
+        <joint name="hindL_q0" axis="0 -1 0" range="-9 67" solreflimit="0.005 1" armature="0.00243"/>
+        <site name="hindL_piv" pos="0 0 0"/>
+        <body name="hindL_middle" pos="0 0 -0.147425">
+          <inertial pos="-0.000243816 -0.00350172 -0.0295865" mass="0.61260" fullinertia="0.00190196 0.00145149 0.000580116 1.80501e-07 9.11424e-06 -1.597e-05"/>
+          <joint name="hindL_q1" axis="0 1 0" range="50 146" solreflimit="0.005 1" armature="0.00243"/>
+          <body name="hindL_lower" pos="0 0 -0.140405">
+            <inertial pos="-0.0197723 -0.00411651 -0.0379599" mass="0.20221" fullinertia="0.000304535 0.000390829 0.000189307 1.18646e-05 -0.000127472 2.01586e-05"/>
+            <joint name="hindL_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+            <body name="hindL_hoof" pos="-0.0768336 0 -0.10973">
+              <inertial pos="-0.00833152 7.8995e-11 -0.0118986" mass="0.02829" fullinertia="6.04621e-06 5.09958e-06 7.03034e-06 -7.8411e-16 1.35193e-06 -1.11983e-15"/>
+              <joint name="hindL_hp" axis="0 1 0" range="-15 15" damping="0.3" stiffness="0.5"/>
+              <geom name="hindL_sole" type="box" size="0.026 0.022 0.004" pos="-0.0114715 0 -0.016383" euler="0 35.0000 0" contype="0" conaffinity="1" condim="3" friction="0.7 0.005 0.0001" solref="0.006 1" solimp="0.9 0.98 0.002" rgba=".9 .5 .2 1"/>
+              <site name="hindL_ball" pos="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hindR_upper" pos="-0.135278 -0.1785 0.378">
+        <inertial pos="0.000759943 -0.0231209 -0.0255109" mass="1.32922" fullinertia="0.00470111 0.00415943 0.0016037 8.54188e-06 8.23511e-05 0.000765147"/>
+        <joint name="hindR_q0" axis="0 -1 0" range="-9 67" solreflimit="0.005 1" armature="0.00243"/>
+        <site name="hindR_piv" pos="0 0 0"/>
+        <body name="hindR_middle" pos="0 -0 -0.147425">
+          <inertial pos="-0.000243816 0.00350172 -0.0295865" mass="0.61260" fullinertia="0.00190196 0.00145149 0.000580116 -1.80501e-07 9.11424e-06 1.597e-05"/>
+          <joint name="hindR_q1" axis="0 1 0" range="50 146" solreflimit="0.005 1" armature="0.00243"/>
+          <body name="hindR_lower" pos="0 -0 -0.140405">
+            <inertial pos="-0.0197723 0.00411651 -0.0379599" mass="0.20221" fullinertia="0.000304535 0.000390829 0.000189307 -1.18646e-05 -0.000127472 -2.01586e-05"/>
+            <joint name="hindR_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+            <body name="hindR_hoof" pos="-0.0768336 -0 -0.10973">
+              <inertial pos="-0.00833152 -7.8995e-11 -0.0118986" mass="0.02829" fullinertia="6.04621e-06 5.09958e-06 7.03034e-06 7.8411e-16 1.35193e-06 1.11983e-15"/>
+              <joint name="hindR_hp" axis="0 1 0" range="-15 15" damping="0.3" stiffness="0.5"/>
+              <geom name="hindR_sole" type="box" size="0.026 0.022 0.004" pos="-0.0114715 0 -0.016383" euler="0 35.0000 0" contype="0" conaffinity="1" condim="3" friction="0.7 0.005 0.0001" solref="0.006 1" solimp="0.9 0.98 0.002" rgba=".9 .5 .2 1"/>
+              <site name="hindR_ball" pos="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="foreL_tendon" joint1="foreL_sl" joint2="foreL_q1" polycoef="0 1 0 0 0" solref="0.002 1"/>
+    <joint name="foreR_tendon" joint1="foreR_sl" joint2="foreR_q1" polycoef="0 1 0 0 0" solref="0.002 1"/>
+    <joint name="hindL_tendon" joint1="hindL_sl" joint2="hindL_q1" polycoef="0 1 0 0 0" solref="0.002 1"/>
+    <joint name="hindR_tendon" joint1="hindR_sl" joint2="hindR_q1" polycoef="0 1 0 0 0" solref="0.002 1"/>
+  </equality>
+  <actuator>
+    <motor name="foreL_q0_m" joint="foreL_q0" ctrlrange="-60.00 60.00" gear="1"/>
+    <motor name="foreL_q1_m" joint="foreL_q1" ctrlrange="-238.36 238.36" gear="1"/>
+    <motor name="foreR_q0_m" joint="foreR_q0" ctrlrange="-60.00 60.00" gear="1"/>
+    <motor name="foreR_q1_m" joint="foreR_q1" ctrlrange="-238.36 238.36" gear="1"/>
+    <motor name="hindL_q0_m" joint="hindL_q0" ctrlrange="-36.00 36.00" gear="1"/>
+    <motor name="hindL_q1_m" joint="hindL_q1" ctrlrange="-36.00 36.00" gear="1"/>
+    <motor name="hindR_q0_m" joint="hindR_q0" ctrlrange="-36.00 36.00" gear="1"/>
+    <motor name="hindR_q1_m" joint="hindR_q1" ctrlrange="-36.00 36.00" gear="1"/>
+  </actuator>
+  <sensor>
+  </sensor>
+</mujoco>

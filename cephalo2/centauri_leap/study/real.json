@@ -1,0 +1,168 @@
+{
+ "legk": 1.0,
+ "spine_nm": 120.0,
+ "m_total_kg": 47.42,
+ "span_mm": 510,
+ "air_travel_mm": 97,
+ "flight_ms": 190,
+ "rise_mm": 88,
+ "ext_err_deg": 0.35,
+ "push_ms": {
+  "fore": 9,
+  "hind": 160
+ },
+ "push_saturated_share": 0.12,
+ "speed_frac_max": 1.0,
+ "peak_Nm": {
+  "fore_q0": 96.0,
+  "fore_q1": 43.6,
+  "hind_q0": 48.0,
+  "hind_q1": 22.8,
+  "spine_q": 96.0
+ },
+ "peak_frac": {
+  "fore_q0": 0.8,
+  "fore_q1": 0.8,
+  "hind_q0": 0.8,
+  "hind_q1": 0.44,
+  "spine_q": 0.8
+ },
+ "spine_range_deg": [
+  -11.4,
+  21.9
+ ],
+ "fore_landing_bw": 3.16,
+ "hind_landing_bw": 1.98,
+ "bus_A_peak": 112.4,
+ "tendon_SF": 13.9,
+ "stop_load_Nm": 0.0,
+ "pitch_range_deg": [
+  -18.1,
+  19.2
+ ],
+ "body_floor_contact": null,
+ "leg_leg_min_mm": 306.0,
+ "final": {
+  "x": 0.014301484553432733,
+  "z": -0.002307917208363597,
+  "pitch": -0.24106846728659,
+  "vx": 0.0004915632054967666,
+  "vz": -4.855604736019391e-05,
+  "w": 0.024689721609875155
+ },
+ "cost": 0.7439,
+ "act": "fore.q0=RobStride 04:1;hind.q0=RobStride 03:1;hind.q1=RobStride 06:1.5",
+ "search_cost": 0.73,
+ "joints": {
+  "fore_q0": {
+   "motor": "RobStride 04",
+   "peak_joint_Nm": 120.0,
+   "rated_joint_Nm": 40.0,
+   "free_speed_deg_s": 990,
+   "peak_Nm": 96.0,
+   "peak_frac": 0.8,
+   "rms_Nm": 24.0,
+   "peak_speed_deg_s": 988,
+   "speed_frac": 1.0,
+   "phase_A_peak": 40.0,
+   "range_used_deg": [
+    17.7,
+    58.0
+   ],
+   "stop_load_Nm": 0.0,
+   "range_deg": [
+    0,
+    60
+   ]
+  },
+  "fore_q1": {
+   "motor": "RobStride 04",
+   "peak_joint_Nm": 54.5,
+   "rated_joint_Nm": 18.2,
+   "free_speed_deg_s": 2070,
+   "peak_Nm": 43.6,
+   "peak_frac": 0.8,
+   "rms_Nm": 13.9,
+   "peak_speed_deg_s": 1346,
+   "speed_frac": 0.65,
+   "phase_A_peak": 40.0,
+   "range_used_deg": [
+    51.1,
+    129.3
+   ],
+   "stop_load_Nm": 0.0,
+   "range_deg": [
+    50,
+    140
+   ]
+  },
+  "hind_q0": {
+   "motor": "RobStride 03",
+   "peak_joint_Nm": 60.0,
+   "rated_joint_Nm": 20.0,
+   "free_speed_deg_s": 965,
+   "peak_Nm": 48.0,
+   "peak_frac": 0.8,
+   "rms_Nm": 10.3,
+   "peak_speed_deg_s": 788,
+   "speed_frac": 0.82,
+   "phase_A_peak": 20.3,
+   "range_used_deg": [
+    -7.4,
+    35.1
+   ],
+   "stop_load_Nm": 0.0,
+   "range_deg": [
+    -9,
+    67
+   ]
+  },
+  "hind_q1": {
+   "motor": "RobStride 06",
+   "peak_joint_Nm": 51.3,
+   "rated_joint_Nm": 15.7,
+   "free_speed_deg_s": 1584,
+   "peak_Nm": 22.8,
+   "peak_frac": 0.44,
+   "rms_Nm": 7.6,
+   "peak_speed_deg_s": 1503,
+   "speed_frac": 0.95,
+   "phase_A_peak": 14.7,
+   "range_used_deg": [
+    51.4,
+    129.5
+   ],
+   "stop_load_Nm": 0.0,
+   "range_deg": [
+    50,
+    146
+   ]
+  },
+  "spine_q": {
+   "motor": "back joint motor",
+   "peak_joint_Nm": 120.0,
+   "rated_joint_Nm": 40.0,
+   "free_speed_deg_s": 990,
+   "peak_Nm": 96.0,
+   "peak_frac": 0.8,
+   "rms_Nm": 36.0,
+   "peak_speed_deg_s": 480,
+   "speed_frac": 0.48,
+   "phase_A_peak": 40.0,
+   "range_used_deg": [
+    -11.4,
+    21.9
+   ],
+   "stop_load_Nm": 0.0,
+   "range_deg": [
+    -25,
+    25
+   ]
+  }
+ },
+ "jitter": {
+  "span_mm_median": 485,
+  "span_mm_worst": 342,
+  "ok_runs": 1
+ }
+}
