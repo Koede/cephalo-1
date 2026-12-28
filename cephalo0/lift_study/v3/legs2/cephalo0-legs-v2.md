@@ -22,3 +22,12 @@ Swing-leg path and ground scuff, torque while a section turns, locked-joint stif
 
 ## Files
 `rt.py` ray tracer, `ballsurf.py` ball surface, `draw_walk_v2.py` legs, `torque_2r.py`, `gait_sim.py`, `gait_plot.py`, `final/` pictures, `../render/draw_sphere_clean.py` clean ball.
+
+## Update 2026-12-28 PM: all six legs the same length (Forest: "they should all come out the same length")
+The first version used identical parts, but the hips still sat at three different heights (the three rotor sections have their arm roots at different heights), so the legs looked and stood unequal. Fix: the hip is no longer always the arm root. It is the arm joint that lands at the same height on every arm: the cap arms keep their first 2 segments stowed flat on the sphere, the lower-band arms keep 1, the upper-band arms keep 0. The rest of each arm (3 to 5 segments) is the leg: thigh 1 segment, shin 2 segments, and any extra segments (0, 1 or 2) folded flat behind the shin. The stowed segments are held by their pocket, so the root hinge carries no leg load.
+- Arm roots move from -70/-40/-15 to -65.9/-40.5/-15 deg (one segment of arc apart) so the three hips all sit at latitude -15 deg, 47 mm below the ball centre, 174 mm from the axis. Stow check (azimuth overlap, buried layer) still passes.
+- Six hips 60 deg apart at one height; identical feet radius 231 mm; cap legs get a printed 36 mm round foot pad so the foot drop matches (they have no folded tail, so they are one layer thinner).
+- Hip 1.53 N m (limit 2.45), knee 0.03 to 0.15 N m standing, up to about 1.15 N m over the 30 to 90 mm reach window (STS3215 limit 1.47).
+- Gait (kinematics only): 25 mm stride works in all 24 headings, tilt margin at least 87 mm (was 44), closest feet of different sections 166 mm (was 115).
+- Cost: strong servos now sit at different joints on different arms (hip + knee at joints 2+3 on cap arms, 1+2 on lower band, 0+1 on upper band): about +0.5 kg, about +$270 (guessed). Model estimate: 8.69 kg, hover 3.8 min (3.4 pessimistic), margin 1.57; mass +15% fails the hip gate; drag +30% 3.4 min; battery -20% 3.0 min. The root servos of the cap and lower-band arms may be downsized (not checked), which would give back about 0.25 kg.
+- Not checked: loads through the stowed proximal segments into the pockets, the unfold sequence for arms whose fold point moves, section turn torque.

@@ -1,11 +1,13 @@
 import json, math, sys, numpy as np
 from PIL import Image
 import rt, ballsurf as bs
+NEWLAT=[-65.9,-40.5,-15.0]
+bs.LAT=NEWLAT; bs.roots=[(math.radians(NEWLAT[k]),m,o) for k,(l_,m,o) in enumerate(bs.roots)]; bs.BND=[(NEWLAT[0]+NEWLAT[1])/2,(NEWLAT[1]+NEWLAT[2])/2,NEWLAT[2]+22]
 import io,contextlib
 with contextlib.redirect_stdout(io.StringIO()): from torque_2r import knee_T
 B=json.load(open('../best_fit.json')); g=B['V']['g']
 R=bs.R; SL=bs.SL; SW=bs.SW; ST=g['seg_t']*1000; NS=g['segs']
-H=300.0; FOOTR=36.0; A_SEG,B_SEG=1,2; LEFT=NS-A_SEG-B_SEG
+H=300.0; FOOTR=36.0; A_SEG,B_SEG=1,2; 
 F=B['eval']['mass']*9.81/3
 def ik(rx,zh,xf,zf,a,b):
     """planar 2R from hip (rx,zh) to foot (xf,zf); returns knee (x,z) with lower knee torque."""
@@ -21,14 +23,15 @@ def nominal_reach(k):
         q=knee_T(A_SEG*SL,B_SEG*SL,D,h)
         if q and (bestw is None or q[0]<bestw[0]): bestw=(q[0],h)
     return bestw[1]
+NST=[2,1,0]   # arm segments left stowed on the sphere before the hip joint (cap, lower band, upper band)
 def build(lift=(),mode='walk',reach_over=None):
     sc=rt.Scene(); C=np.array([0,0,H])
-    sc.sphere(C,R,colfn=bs.make_colfn(mode),spec=.12)
+    sc.sphere(C,R,colfn=bs.make_colfn(mode,present={(k,j):NST[k] for k in range(3) for j in range(2)}),spec=.12)
     info=[]
     for k,j,az,l,d in bs.arms():
         u=np.array([math.cos(az),math.sin(az),0.0]); t=np.array([-math.sin(az),math.cos(az),0.0]); up=np.array([0,0,1.0])
-        rx=R*math.cos(math.radians(bs.LAT[k])); zh=H+R*math.sin(math.radians(bs.LAT[k])); h=(reach_over or {}).get((k,j),57.0)
-        lifted=(k,j) in lift; xf=rx+h; zf=FOOTR+(55 if lifted else 0)
+        lh=bs.LAT[k]+math.degrees(NST[k]*SL/R); rx=R*math.cos(math.radians(lh)); zh=H+R*math.sin(math.radians(lh)); LEFT=NS-NST[k]-A_SEG-B_SEG; h=(reach_over or {}).get((k,j),57.0)
+        lifted=(k,j) in lift; rf=ST; xf=rx+h; zf=rf+(55 if lifted else 0)
         (kx,kz),Tk=ik(rx,zh,xf,zf,A_SEG*SL,B_SEG*SL)
         W=lambda x,z: C*0+u*x+up*z+np.array([0,0,0.0])
         hip=W(rx,zh); knee=W(kx,kz); foot=W(xf,zf)
@@ -49,7 +52,7 @@ def build(lift=(),mode='walk',reach_over=None):
         for i in range(LEFT):
             c0=foot-sv*(i*SL+SL/2)*(Ls/(B_SEG*SL))
             sc.box(c0+sn*ST/2,[sv,t,sn],[SL/2-1.0,SW/2,ST/2],col*0.85)
-        sc.cyl(foot,t,ST,SW/2-1,col*0.62)
+        sc.cyl(foot,t,rf,SW/2-1,col*0.62)
         info.append(dict(k=k,j=j,h=h,Tk=Tk,Th=F*h/1000,knee=(kx,kz),hip=(rx,zh),foot=(xf,zf)))
     return sc,info
 def shot(sc,path,az=-55,el=16,dist=1500,N=900,fov=30,target=(0,0,190),light=(-0.5,-0.7,0.8)):
@@ -60,6 +63,6 @@ if __name__=='__main__':
     T2=[(0,1),(2,1),(1,0)]
     sc,info=build()
     for i in info: print(i['k'],i['j'],'reach %d'%i['h'],'hip %.2f Nm'%i['Th'],'knee %.2f Nm'%i['Tk'])
-    shot(sc,'walk_stand_c.png',az=-38,el=20,dist=1650,N=1000)
-    sc2,_=build(lift=T2); shot(sc2,'walk_lift_c.png',az=-38,el=20,dist=1650,N=1000)
-    shot(sc2,'walk_lift_side_c.png',az=-100,el=6,dist=1750,N=1000,target=(0,0,170))
+    shot(sc,'walk_stand_f.png',az=-38,el=20,dist=1650,N=1000)
+    sc2,_=build(lift=T2); shot(sc2,'walk_lift_f.png',az=-38,el=20,dist=1650,N=1000)
+    shot(sc2,'walk_lift_side_f.png',az=-100,el=6,dist=1750,N=1000,target=(0,0,170))

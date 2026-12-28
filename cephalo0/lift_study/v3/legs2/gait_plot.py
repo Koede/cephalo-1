@@ -1,7 +1,8 @@
 import math, numpy as np, json
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 B=json.load(open('../best_fit.json')); R=B['V']['g']['R']*1000
-rr=[R*math.cos(math.radians(l)) for l,_,_ in B['stow_roots_deg']]
+arc=math.degrees(80/R); nst=[2,1,0]
+rr=[R*math.cos(math.radians(B['stow_roots_deg'][k][0]+nst[k]*arc)) for k in range(3)]
 reach=[57,57,57]; rn=[rr[k]+reach[k] for k in range(3)]
 rmin=[rr[k]+30 for k in range(3)]; rmax=[rr[k]+90 for k in range(3)]
 COL=['#d9772b','#2d6cb0','#2f9a4c']; NAME=['cap','lower band','upper band']
@@ -46,4 +47,4 @@ if __name__=='__main__':
         a1.plot(*(bt+p),'o',color=COL[k],ms=9); a1.plot(*(bt-u*rn[k]),'o',mfc='white',mec=COL[k],ms=9)
     a1.add_patch(plt.Circle(bt,180,fill=False,ls='--',color='gray')); a1.plot(*bt,'k+',ms=12); a1.legend(loc='lower right'); a1.set_xlim(bt[0]-330,bt[0]+330); a1.set_ylim(-330,330)
     a1.set_xlabel('filled = foot on the ground, hollow = foot lifted on the opposite side of the same section')
-    fig.tight_layout(); fig.savefig('gait_footprints.png',dpi=130)
+    fig.tight_layout(); fig.savefig('gait_footprints_d.png',dpi=130)

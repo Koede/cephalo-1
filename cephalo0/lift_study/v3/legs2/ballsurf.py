@@ -20,17 +20,19 @@ def make_colfn(mode='ball',eye_az=-90.0,present=None):
         for k,j,ar,l,d in arms():
             dd=np.abs((az-ar+np.pi)%(2*np.pi)-np.pi); lat_mm=dd*R*cl; along=(lat-l)*d*R; L=per*SL
             d_edge=np.minimum(np.minimum(SW/2-lat_mm,along),L-along); inside=ss(-0.4,0.4,d_edge)
-            stowed=(mode=='ball') or (present is not None and (k,j) in present)
-            if stowed:
-                tint=ARM[k]*TINT+BODY*(1-TINT); col=col*(1-inside[:,None])+tint*inside[:,None]
-                s_=np.mod(along,SL); sd=np.minimum(s_,SL-s_); seam=(1-ss(0.5,1.0,sd))*(along>0)*(along<L)*(SW/2-lat_mm>0)
-                groove=np.maximum(groove,np.maximum(1-ss(0.5,1.1,np.abs(d_edge)),seam*0.8))
-                hinge=((along>-6)&(along<6)&(SW/2-lat_mm>-2)).astype(float); col=col*(1-0.8*hinge[:,None])+GROOVE*0.8*hinge[:,None]
-            else:
-                depth=ss(0.0,8.0,d_edge)             # deeper pocket interior darker towards the middle
-                pk=POCKET*(0.72+0.28*depth)[:,None]; col=col*(1-inside[:,None])+pk*inside[:,None]
+            nst=None
+            if mode=='ball': nst=per
+            elif present is not None: nst=present.get((k,j),0)
+            if mode!='ball':     # empty pocket first
+                depth=ss(0.0,8.0,d_edge); pk=POCKET*(0.72+0.28*depth)[:,None]; col=col*(1-inside[:,None])+pk*inside[:,None]
                 groove=np.maximum(groove,1-ss(0.5,1.4,np.abs(d_edge)))
                 hinge=((np.abs(along)<7)&(SW/2-lat_mm>-2)).astype(float); col=col*(1-0.9*hinge[:,None])+np.array([.35,.36,.4])*0.9*hinge[:,None]
+            if nst:
+                Ls=nst*SL; d_st=np.minimum(np.minimum(SW/2-lat_mm,along),Ls-along); ins=ss(-0.4,0.4,d_st)
+                tint=ARM[k]*TINT+BODY*(1-TINT); col=col*(1-ins[:,None])+tint*ins[:,None]
+                s_=np.mod(along,SL); sd=np.minimum(s_,SL-s_); seam=(1-ss(0.5,1.0,sd))*(along>0)*(along<Ls)*(SW/2-lat_mm>0)
+                groove=np.maximum(groove,np.maximum(1-ss(0.5,1.1,np.abs(d_st)),seam*0.8))
+                hinge=((along>-6)&(along<6)&(SW/2-lat_mm>-2)).astype(float); col=col*(1-0.8*hinge[:,None])+GROOVE*0.8*hinge[:,None]
             cover=np.maximum(cover,inside)
         groove=np.maximum(groove,ring*(1-cover)*0.9)
         col=col*(1-groove[:,None])+GROOVE*groove[:,None]
