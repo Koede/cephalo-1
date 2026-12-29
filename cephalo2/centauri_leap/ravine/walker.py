@@ -87,7 +87,7 @@ mj = lambda s: s ** 3 * (10 - 15 * s + 6 * s * s)
 
 P0 = dict(stride=0.16, Ts=0.60, Td=0.22, clear=0.035, margin=0.030, h=-0.012, wfoot=1.0, edge=1.0, waccx=1.0, wz=1.0, wpitch=1.0, xshift=0.0, kpj=420., kdj=8., kpst=60., kdst=2.5,
           kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06,
-          feel=0.018, gz=0.0, wary=0, hang=0.0, tip=0.0, ease=0, poise=0.0, guard=0.0, finish=9.0, median=0)
+          feel=0.018, gz=0.0, wary=0, hang=0.0, tip=0.0, ease=0, poise=0.0, guard=0.0, finish=9.0, median=0, stumble=0.0)
 
 
 def qp(H, q, A, lo, hi):
@@ -401,7 +401,7 @@ class Walk:
         mujoco.mj_forward(m, d); J = np.zeros((3, m.nv)); Js = [np.zeros((3, m.nv)) for _ in LEGS]; dz = np.zeros(4); tau = np.zeros((4, 4)); lam = np.ones(4); FM = np.zeros((m.nv, m.nv)); fcon = np.zeros(4); fz_f = np.zeros(4); Fd = np.zeros((4, 3))
         s.frames = []; mon = dict(lock=0., sq=np.zeros((4, 4)), pkf=np.zeros((4, 4)), wfr=np.zeros((4, 4)), I=0., Imin=0., E=0., slip=np.zeros(4), slipv=0., strike={}, grf=np.zeros(4), track=0., tz=0., tilt=0., acc=0., accn=0, jerk=0., tend=0., sat=0, headroom=1.)
         J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau", "seek", "dive")], float); fell = None; cf = np.zeros(6)
-        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); wait_ = 0.; tg_w = 0.; fin = False; was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; cdh = np.zeros(2); shr = np.ones(4); tdn = np.zeros(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
+        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); wait_ = 0.; tg_w = 0.; up = np.zeros(4); tbump = -9.; blocked = 0.; fin = False; was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; cdh = np.zeros(2); shr = np.ones(4); tdn = np.zeros(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
         last_v = np.zeros(3); w4 = np.sqrt(np.array([1., 1., 1.6, 30., 30., 10.]))
         for it in range(N):
             t = it * dt
@@ -413,6 +413,10 @@ class Walk:
                 if rx:                                                               # reach for the ground at the end of a swing; a hoof that touches early is planted
                     near = np.abs(d.site_xpos[s.sites] - F["goal"][kf]); early = (early | ((U > .62) & (fcon > 6) & (near[:, 2] < np.where(d.site_xpos[s.sites][:, 2] > F["goal"][kf][:, 2], P["feel"], .018)) & (near[:, 0] < .045))) & ~con; fp[:, 2] -= np.where(con, 0, P["dive"] * np.clip((U - .7) / .3, 0, 1)); con |= early; phr[early] = 1.; down = con & (fcon > 2)
                 if rx:
+                    bump = ~con & (fcon > 20) & (U > .08) & (U < .97) & (P["stumble"] > 0)            # a swinging hoof runs into something: lift it over, and wait for it
+                    if bump.any() and t - tbump > .5: s.events.append((round(t, 2), "stumble " + LEGS[int(np.argmax(bump))]))
+                    if bump.any(): tbump = t
+                    up = np.where(bump, np.minimum(up + .8 * h, P["stumble"]), np.maximum(up - (.05 if t - tbump < .15 else .25) * h, 0)); up[con & (fcon > 2)] = 0.; fp[:, 2] += up; blocked = blocked + h if bump.any() else 0.
                     vs = np.hypot(*(xs - xs0)[:, :2].T) / h; xs0 = xs; new_ = down & ~hasp; anch[new_] = xs[new_]; tdn[new_] = t; hasp = down.copy(); drift = np.where(down, np.hypot(*(xs - anch)[:, :2].T), 0); err = float(np.hypot(*(com[:2] - cd[:2]))); tl = mn[13]
                     si = int(F["sid"][kf])
                     if si != sid:
@@ -454,7 +458,7 @@ class Walk:
                             if rel <= 0: con[j] = False; catch = -1
                     tgt = np.where(con & (hold > 0), 1., phr); shr = np.where(tgt > shr, np.minimum(shr + 10 * h, tgt), np.maximum(shr - h / P["ramp"], tgt)); shr[~con] = 0.; unload = bool((shr > phr + .05)[con].any()); phr = np.where(con, shr, phr)      # while waiting, every planted hoof carries its share; unload again before going on
                     dn = con & (fcon > 2); g_ = (xs[dn, :2].mean(0) - (cd[:2] - cdh)) if (hold > .25 or catch >= 0) and dn.sum() > 2 else np.zeros(2); dv = g_ - cdh; cdh = cdh + dv * min(1., .12 * h / max(float(np.hypot(*dv)), 1e-9))      # a longer pause: weight to the middle of the planted hooves
-                    want = 0. if hold > 0 or catch >= 0 or unload or np.hypot(*cdh) > .004 or wait_ > 0 else 1.; r0 = r; r += min(h * 6, max(-h * 8, want - r))
+                    want = 0. if hold > 0 or catch >= 0 or unload or np.hypot(*cdh) > .004 or wait_ > 0 or 0 < blocked < .4 else 1.; r0 = r; r += min(h * 6, max(-h * 8, want - r))
                     lift = was & ~con; off[lift] = xs[lift] - F["fp"][kf][lift]; fade[lift] = 0.; was = con.copy(); fade = np.minimum(fade + h / .30, 1); fp += np.where(con[:, None], 0, off * (1 - mj(fade))[:, None])
                     if P["poise"] > 0 and it % (4 * n2) == 0:                           # keep the balance point inside the hooves as they really stand, now and at the next lift
                         w_ = np.zeros(2)
