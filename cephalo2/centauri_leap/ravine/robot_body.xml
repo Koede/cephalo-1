@@ -1,0 +1,132 @@
+<!-- Centauri-1, rev D legs, from build_robot.py -->
+<inertial pos="0.0980206 0 0.475314" mass="26.13574" fullinertia="0.828646 1.57758 1.59507 0 -0.0256592 0"/>
+<body name="foreL_cradle" pos="0.235994 0.1135 0.4895">
+ <inertial pos="-0.105107 0.051497 0.0418627" mass="0.94345" fullinertia="0.00169147 0.00658528 0.00682839 -0.000237543 -0.000868948 -0.000350865"/>
+ <joint name="foreL_abd" axis="1 0 0" range="-10 10" solreflimit="0.005 1" armature="0.00243" damping="0.2"/>
+ <body name="foreL_yoke" pos="0 0.065 -0.022">
+  <inertial pos="6.8526e-20 -0.0386841 0.00928105" mass="0.93360" fullinertia="0.00219526 0.00162149 0.00163367 6.67513e-21 -3.48434e-14 -0.000379592"/>
+  <joint name="foreL_yaw" axis="0 0 1" range="-25 25" solreflimit="0.005 1" armature="0.00481" damping="0.2"/>
+  <body name="foreL_upper" pos="0 0 0">
+   <inertial pos="0.000665142 0.0231183 -0.0145332" mass="3.03218" fullinertia="0.00901119 0.00904308 0.00456304 1.08528e-05 0.000127595 -0.00100013"/>
+   <joint name="foreL_q0" axis="0 -1 0" range="0 60" solreflimit="0.005 1" armature="0.00486"/>
+   <geom name="foreL_c_upper" class="limb" type="capsule" size="0.045" fromto="0 0.02 0 0 0.02 -0.148592"/>
+   <body name="foreL_middle" pos="0 0 -0.148592">
+    <inertial pos="-8.1539e-05 -0.00264817 -0.0196301" mass="0.63974" fullinertia="0.00130079 0.00091415 0.000548034 2.88153e-06 9.92987e-08 -1.7711e-05"/>
+    <joint name="foreL_q1" axis="0 1 0" range="50 140" solreflimit="0.005 1" armature="0.00222"/>
+    <geom name="foreL_c_middle" class="limb" type="capsule" size="0.03" fromto="0 0 0 0 0 -0.111444"/>
+    <body name="foreL_lower" pos="0 0 -0.111444">
+     <inertial pos="-0.0304936 -0.002605 -0.0393332" mass="0.23249" fullinertia="0.000515521 0.000629607 0.000253803 2.38277e-05 -0.000242654 2.5489e-05"/>
+     <joint name="foreL_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+     <geom name="foreL_c_lower" class="limb" type="capsule" size="0.022" fromto="0 0 0 -0.0687236 0 -0.119033"/>
+     <body name="foreL_cannon" pos="-0.0687236 0 -0.119033">
+      <inertial pos="-0.0152012 -8.96706e-05 -0.0440967" mass="0.12444" fullinertia="8.17142e-05 0.000148736 9.53759e-05 1.94572e-06 -3.69369e-05 -4.71587e-06"/>
+      <joint name="foreL_fold" axis="0 1 0" range="0 120" solreflimit="0.005 1" armature="0.004" damping="0.05"/>
+      <geom name="foreL_c_cannon" class="limb" type="capsule" size="0.018" fromto="0 0 0 -0.0425427 0 -0.0736861"/>
+      <body name="foreL_hoof" pos="-0.0567236 0 -0.0982482">
+       <inertial pos="-0.00726276 7.89949e-11 -0.0125795" mass="0.02829" fullinertia="5.81893e-06 5.09958e-06 7.25762e-06 -6.8351e-16 1.24595e-06 -1.18387e-15"/>
+       <joint name="foreL_hp" axis="0 1 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+       <joint name="foreL_hr" axis="1 0 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+       <geom name="foreL_sole" class="foot" type="box" size="0.026 0.022 0.006" pos="-0.009 0 -0.0155885" euler="0 30.0000 0"/>
+       <site name="foreL_foot" pos="-0.012 0 -0.0207846"/>
+      </body>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
+<body name="foreR_cradle" pos="0.235994 -0.1135 0.4895">
+ <inertial pos="-0.105107 -0.051497 0.0418627" mass="0.94345" fullinertia="0.00169147 0.00658528 0.00682839 0.000237543 -0.000868948 0.000350865"/>
+ <joint name="foreR_abd" axis="-1 0 0" range="-10 10" solreflimit="0.005 1" armature="0.00243" damping="0.2"/>
+ <body name="foreR_yoke" pos="0 -0.065 -0.022">
+  <inertial pos="6.8526e-20 0.0386841 0.00928105" mass="0.93360" fullinertia="0.00219526 0.00162149 0.00163367 -6.67513e-21 -3.48434e-14 0.000379592"/>
+  <joint name="foreR_yaw" axis="0 0 -1" range="-25 25" solreflimit="0.005 1" armature="0.00481" damping="0.2"/>
+  <body name="foreR_upper" pos="0 -0 0">
+   <inertial pos="0.000665142 -0.0231183 -0.0145332" mass="3.03218" fullinertia="0.00901119 0.00904308 0.00456304 -1.08528e-05 0.000127595 0.00100013"/>
+   <joint name="foreR_q0" axis="0 -1 0" range="0 60" solreflimit="0.005 1" armature="0.00486"/>
+   <geom name="foreR_c_upper" class="limb" type="capsule" size="0.045" fromto="0 -0.02 0 0 -0.02 -0.148592"/>
+   <body name="foreR_middle" pos="0 -0 -0.148592">
+    <inertial pos="-8.1539e-05 0.00264817 -0.0196301" mass="0.63974" fullinertia="0.00130079 0.00091415 0.000548034 -2.88153e-06 9.92987e-08 1.7711e-05"/>
+    <joint name="foreR_q1" axis="0 1 0" range="50 140" solreflimit="0.005 1" armature="0.00222"/>
+    <geom name="foreR_c_middle" class="limb" type="capsule" size="0.03" fromto="0 0 0 0 -0 -0.111444"/>
+    <body name="foreR_lower" pos="0 -0 -0.111444">
+     <inertial pos="-0.0304936 0.002605 -0.0393332" mass="0.23249" fullinertia="0.000515521 0.000629607 0.000253803 -2.38277e-05 -0.000242654 -2.5489e-05"/>
+     <joint name="foreR_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+     <geom name="foreR_c_lower" class="limb" type="capsule" size="0.022" fromto="0 0 0 -0.0687236 -0 -0.119033"/>
+     <body name="foreR_cannon" pos="-0.0687236 -0 -0.119033">
+      <inertial pos="-0.0152012 8.96706e-05 -0.0440967" mass="0.12444" fullinertia="8.17142e-05 0.000148736 9.53759e-05 -1.94572e-06 -3.69369e-05 4.71587e-06"/>
+      <joint name="foreR_fold" axis="0 1 0" range="0 120" solreflimit="0.005 1" armature="0.004" damping="0.05"/>
+      <geom name="foreR_c_cannon" class="limb" type="capsule" size="0.018" fromto="0 0 0 -0.0425427 -0 -0.0736861"/>
+      <body name="foreR_hoof" pos="-0.0567236 -0 -0.0982482">
+       <inertial pos="-0.00726276 -7.89949e-11 -0.0125795" mass="0.02829" fullinertia="5.81893e-06 5.09958e-06 7.25762e-06 6.8351e-16 1.24595e-06 1.18387e-15"/>
+       <joint name="foreR_hp" axis="0 1 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+       <joint name="foreR_hr" axis="-1 0 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+       <geom name="foreR_sole" class="foot" type="box" size="0.026 0.022 0.006" pos="-0.009 0 -0.0155885" euler="0 30.0000 0"/>
+       <site name="foreR_foot" pos="-0.012 0 -0.0207846"/>
+      </body>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
+<body name="hindL_cradle" pos="-0.135278 0.0965 0.4">
+ <inertial pos="-0.102341 0.0667792 0.0326804" mass="0.92118" fullinertia="0.00179098 0.00620774 0.00687294 -0.000138436 -0.000732199 -0.00024421"/>
+ <joint name="hindL_abd" axis="1 0 0" range="-10 10" solreflimit="0.005 1" armature="0.00120" damping="0.2"/>
+ <body name="hindL_yoke" pos="0 0.082 -0.022">
+  <inertial pos="5.05236e-19 -0.0325257 0.0101566" mass="0.69106" fullinertia="0.00151314 0.000982381 0.00116202 -5.6996e-21 3.53977e-21 -0.000260901"/>
+  <joint name="hindL_yaw" axis="0 0 1" range="-25 25" solreflimit="0.005 1" armature="0.00481" damping="0.2"/>
+  <body name="hindL_upper" pos="0 0 0">
+   <inertial pos="0.000759943 0.0231209 -0.0255109" mass="1.32922" fullinertia="0.00470111 0.00415943 0.0016037 -8.54188e-06 8.23511e-05 -0.000765147"/>
+   <joint name="hindL_q0" axis="0 -1 0" range="-9 67" solreflimit="0.005 1" armature="0.00243"/>
+   <geom name="hindL_c_upper" class="limb" type="capsule" size="0.045" fromto="0 0.02 0 0 0.02 -0.147425"/>
+   <body name="hindL_middle" pos="0 0 -0.147425">
+    <inertial pos="-0.000243816 -0.00350172 -0.0295865" mass="0.61260" fullinertia="0.00190196 0.00145149 0.000580116 1.80501e-07 9.11424e-06 -1.597e-05"/>
+    <joint name="hindL_q1" axis="0 1 0" range="50 146" solreflimit="0.005 1" armature="0.00243"/>
+    <geom name="hindL_c_middle" class="limb" type="capsule" size="0.03" fromto="0 0 0 0 0 -0.140405"/>
+    <body name="hindL_lower" pos="0 0 -0.140405">
+     <inertial pos="-0.0197723 -0.00411651 -0.0379599" mass="0.20221" fullinertia="0.000304535 0.000390829 0.000189307 1.18646e-05 -0.000127472 2.01586e-05"/>
+     <joint name="hindL_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+     <geom name="hindL_c_lower" class="limb" type="capsule" size="0.02" fromto="0 0 0 -0.0653086 0 -0.0932703"/>
+     <body name="hindL_hoof" pos="-0.0768336 0 -0.10973">
+      <inertial pos="-0.00833152 7.8995e-11 -0.0118986" mass="0.02829" fullinertia="6.04621e-06 5.09958e-06 7.03034e-06 -7.84108e-16 1.35193e-06 -1.11982e-15"/>
+      <joint name="hindL_hp" axis="0 1 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+      <joint name="hindL_hr" axis="1 0 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+      <geom name="hindL_sole" class="foot" type="box" size="0.026 0.022 0.006" pos="-0.0103244 0 -0.0147447" euler="0 35.0000 0"/>
+      <site name="hindL_foot" pos="-0.0137658 0 -0.0196596"/>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
+<body name="hindR_cradle" pos="-0.135278 -0.0965 0.4">
+ <inertial pos="-0.102341 -0.0667792 0.0326804" mass="0.92118" fullinertia="0.00179098 0.00620774 0.00687294 0.000138436 -0.000732199 0.00024421"/>
+ <joint name="hindR_abd" axis="-1 0 0" range="-10 10" solreflimit="0.005 1" armature="0.00120" damping="0.2"/>
+ <body name="hindR_yoke" pos="0 -0.082 -0.022">
+  <inertial pos="5.05236e-19 0.0325257 0.0101566" mass="0.69106" fullinertia="0.00151314 0.000982381 0.00116202 5.6996e-21 3.53977e-21 0.000260901"/>
+  <joint name="hindR_yaw" axis="0 0 -1" range="-25 25" solreflimit="0.005 1" armature="0.00481" damping="0.2"/>
+  <body name="hindR_upper" pos="0 -0 0">
+   <inertial pos="0.000759943 -0.0231209 -0.0255109" mass="1.32922" fullinertia="0.00470111 0.00415943 0.0016037 8.54188e-06 8.23511e-05 0.000765147"/>
+   <joint name="hindR_q0" axis="0 -1 0" range="-9 67" solreflimit="0.005 1" armature="0.00243"/>
+   <geom name="hindR_c_upper" class="limb" type="capsule" size="0.045" fromto="0 -0.02 0 0 -0.02 -0.147425"/>
+   <body name="hindR_middle" pos="0 -0 -0.147425">
+    <inertial pos="-0.000243816 0.00350172 -0.0295865" mass="0.61260" fullinertia="0.00190196 0.00145149 0.000580116 -1.80501e-07 9.11424e-06 1.597e-05"/>
+    <joint name="hindR_q1" axis="0 1 0" range="50 146" solreflimit="0.005 1" armature="0.00243"/>
+    <geom name="hindR_c_middle" class="limb" type="capsule" size="0.03" fromto="0 0 0 0 -0 -0.140405"/>
+    <body name="hindR_lower" pos="0 -0 -0.140405">
+     <inertial pos="-0.0197723 0.00411651 -0.0379599" mass="0.20221" fullinertia="0.000304535 0.000390829 0.000189307 -1.18646e-05 -0.000127472 -2.01586e-05"/>
+     <joint name="hindR_sl" axis="0 -1 0" range="-200 200" damping="0.02"/>
+     <geom name="hindR_c_lower" class="limb" type="capsule" size="0.02" fromto="0 0 0 -0.0653086 -0 -0.0932703"/>
+     <body name="hindR_hoof" pos="-0.0768336 -0 -0.10973">
+      <inertial pos="-0.00833152 -7.8995e-11 -0.0118986" mass="0.02829" fullinertia="6.04621e-06 5.09958e-06 7.03034e-06 7.84108e-16 1.35193e-06 1.11982e-15"/>
+      <joint name="hindR_hp" axis="0 1 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+      <joint name="hindR_hr" axis="-1 0 0" range="-15 15" solreflimit="0.005 1" damping="0.05" stiffness="0.4"/>
+      <geom name="hindR_sole" class="foot" type="box" size="0.026 0.022 0.006" pos="-0.0103244 0 -0.0147447" euler="0 35.0000 0"/>
+      <site name="hindR_foot" pos="-0.0137658 0 -0.0196596"/>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
