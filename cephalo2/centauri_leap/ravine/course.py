@@ -17,6 +17,7 @@ class Course:
         v = np.asarray(v, float); h = ConvexHull(v); s.p.append(dict(v=v[h.vertices], kind=kind, tone=float(tone), **kw)); return s.p[-1]
 
     def prism(s, poly, z0, z1, kind, tone=0.5, taper=0.0, jitter=0.0):
+        if z1 - z0 < .002: return None                                              # a layer cut off at the top: too thin to be a rock (and to simulate)
         poly = np.asarray(poly, float); c = poly.mean(0); top = c + (poly - c) * (1 - taper)
         a = np.c_[poly, np.full(len(poly), z0)]; b = np.c_[top, np.full(len(poly), z1)]
         if jitter: b[:, 2] += s.rng.uniform(-jitter, jitter, len(b))

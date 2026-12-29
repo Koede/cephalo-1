@@ -28,6 +28,7 @@ class Leg:
         s.piv = np.array(L["pivot"]) * 1e-3; s.a = np.array([0, o["cradle"][1], o["cradle"][2]]); s.c = L["hoof_const"] * D
         j = json.load(open(os.path.join(HERE, "leg_geom.json")))[k]
         s.L1, s.L2, s.L3, s.L4 = j; s.rng = {a: np.array(b) * D for a, b in L["range"].items()}
+        if k == "hind": s.rng["q1"][1] = min(s.rng["q1"][1], 134 * D)            # past this the hind links would touch the body shell (6.7 mm left here, exact mesh sweep)
     def A(s, fold): return s.L1 * s_(np.zeros_like(fold)) + s.L3 * s_(np.full_like(fold, s.c)) + s.L4 * s_(s.c + fold)
     def planar(s, q0, q1, fold):
         A = s.A(fold); c, n = np.cos(-q0), np.sin(-q0)                       # rotate (x, z) by -q0 about y: x' = x c + z s, z' = -x s + z c
@@ -405,7 +406,7 @@ class Walk:
                         tl0 = t; sid = si
                     if not lost and any(con[j] and F["con"][kf, j] and np.hypot(*(xs[j] - F["goal"][kf, j])[:2]) > .042 for j in range(4)): lost = True; s.events.append((round(t, 2), "slid"))
                     sw = np.where(~con)[0]; late = late + h if not len(sw) and (con & (fcon <= 2)).any() and ((phr < .999) & con).any() else 0.
-                    slipping = bool((down & (drift > .018) & (vs > .06) & (t - tdn > .10) & (fcon > 15)).any());                  # the same loaded hoof, not one that is just landing or lifting
+                    slipping = bool((down & (drift > P.get("slip_d", .018)) & (vs > .06) & (t - tdn > .10) & (fcon > P.get("slip_F", 70.))).any());                  # the same loaded hoof, not one that is just landing or lifting
                     trip = err > P.get("r_err", .032) or tl > P.get("r_tilt", 3.) * D or slipping
                     if hold > 0 and len(sw) and not trip and catch < 0 and not lost: hold = 0.          # already lifted: finish the step, do not hang on three legs
                     over = hold > 2.0 and (late > 0 or trip)                                 # waited long enough: whatever holds it up, plan again from this stance
