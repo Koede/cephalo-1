@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centauri-1 Extended Leap</title>
+<meta name="claude:search" content="Interactive 3D physics replay of the Centauri-1 robot, an octopus drone docked on a four-legged horse body. One view walks it through a red-rock Utah ravine with rubble, a tight hole, a crawl-through, potholes and drops; the other shows its extended leap. Turn, zoom, scrub and jump between obstacles, with motor loads, clearances and test limits beside the scene.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: a test-bench readout. Big live 3D stage on the left, instrument panel on the right; stacks on a phone. */
+:root {
+  --bg: #eef0ee; --panel: #ffffff; --ink: #1b1f1d; --ink2: #56605b; --rule: #d3d8d4;
+  --accent: #c4541f; --steel: #3c6e8f; --ok: #2f7d4f; --warn: #b7791f; --bad: #b3362b; --stage: #e2e6e3;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131614; --panel: #1b1f1d; --ink: #e4e8e5; --ink2: #99a39d; --rule: #2e3531;
+  --accent: #e8743c; --steel: #6ea4c7; --ok: #5cb784; --warn: #e0a64a; --bad: #e0675b; --stage: #191d1b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131614; --panel: #1b1f1d; --ink: #e4e8e5; --ink2: #99a39d; --rule: #2e3531;
+  --accent: #e8743c; --steel: #6ea4c7; --ok: #5cb784; --warn: #e0a64a; --bad: #e0675b; --stage: #191d1b; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 28px; max-width: 1400px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { font-family: var(--f-display); font-weight: 600; font-size: 1.9rem; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink2); margin: 0; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--stage); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; display: grid; min-width: 0; }
+#view { width: 100%; aspect-ratio: 16 / 10; max-width: 100%; display: block; touch-action: none; }
+@media (max-width: 600px) { #view { aspect-ratio: 4 / 5; } }
+.hud { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--panel); }
+button { font: 500 13px var(--f-body); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+button:hover { border-color: var(--ink2); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#play { min-width: 64px; }
+#scrub { flex: 1 1 220px; min-width: 0; accent-color: var(--accent); }
+.grp { display: flex; gap: 4px; flex-wrap: wrap; }
+.clock { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 13px; min-width: 7.5ch; }
+.phase { font-family: var(--f-mono); font-size: 12px; color: var(--ink2); display: flex; gap: 10px; flex-wrap: wrap; }
+.phase b { color: var(--ink); font-weight: 500; }
+aside { display: grid; gap: 12px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
+.card h2 { font: 600 11px var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); margin: 0; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.big div { display: grid; gap: 2px; }
+.big .v { font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.big .v small { font-size: .9rem; color: var(--ink2); font-weight: 500; }
+.big .k { font-size: 12px; color: var(--ink2); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: 4px 0; text-align: left; vertical-align: middle; font-size: 13px; }
+th { font: 500 11px var(--f-body); color: var(--ink2); letter-spacing: .04em; }
+td.n { font-family: var(--f-mono); font-size: 12.5px; text-align: right; white-space: nowrap; padding-left: 8px; }
+tr + tr td { border-top: 1px solid var(--rule); }
+.bar { height: 7px; background: var(--rule); border-radius: 4px; position: relative; overflow: hidden; min-width: 60px; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--steel); border-radius: 4px; }
+.bar i.hot { background: var(--warn); } .bar i.max { background: var(--bad); }
+.live .bar i { transition: width .05s linear; }
+.note { color: var(--ink2); font-size: 12.5px; margin: 0; }
+.pill { display: inline-block; font: 500 11px var(--f-mono); padding: 2px 7px; border-radius: 10px; border: 1px solid currentColor; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); }
+ul.est { margin: 0; padding-left: 18px; color: var(--ink2); font-size: 12.5px; display: grid; gap: 3px; }
+.err { color: var(--bad); padding: 16px; }
+@media (prefers-reduced-motion: reduce) { .live .bar i { transition: none; } }
+
+/* ---- ravine view and the switch between the two */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); } body { margin: 0; overflow-x: clip; }
+[hidden] { display: none !important; }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tabs a { font: 500 14px var(--f-body); color: var(--ink); text-decoration: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0 14px; min-height: 44px; display: grid; place-items: center; }
+.tabs a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#ravine, #leap { min-width: 0; }
+#rv-stage { position: relative; }
+#rv-view { width: 100%; aspect-ratio: 16 / 10; display: block; touch-action: none; background: #e9b98c; }
+@media (max-width: 600px) { #rv-view { aspect-ratio: 1 / 1.12; } h1 { font-size: 1.55rem; } .tabs { margin-left: 0; width: 100%; } .tabs a { flex: 1; } }
+#rv-load { position: absolute; inset: 0 0 auto 0; margin: 0; padding: 40% 16px 0; text-align: center; color: #4a2413; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tag { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.tag span { background: rgba(43, 22, 12, .78); color: #fff3e6; border-radius: 4px; padding: 4px 9px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tag span.tight { background: #a32a17; }
+#rv-jump { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px 0; background: var(--panel); border-top: 1px solid var(--rule); scrollbar-width: thin; }
+#rv-jump button { flex: none; }
+.rv-hud button { min-height: 40px; }
+.rv-hud .clock { min-width: 14ch; }
+#rv-jump button { min-height: 40px; }
+.rv-hud input { min-height: 40px; }
+.armnote { margin: 0; padding: 10px 12px; background: var(--panel); border-top: 1px solid var(--rule); font-size: 13px; }
+.live4 { display: grid; grid-template-columns: 84px repeat(4, minmax(0, 1fr)); gap: 8px 8px; align-items: center; font-size: 13px; }
+.lg-h { font-size: 12px; color: var(--ink2); }
+.live4 .bar { min-width: 0; }
+.lower { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+@media (max-width: 900px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+.card h2 { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink); }
+.card p { margin: 0; font-size: 14px; }
+.scroll { overflow-x: auto; }
+.lim td, .lim th { vertical-align: top; padding: 7px 10px 7px 0; }
+.lim td:first-child { font-weight: 500; }
+.ba td.n, .lim td.n { white-space: nowrap; }
+.good { color: var(--ok); } .badc { color: var(--bad); }
+@media (max-width: 600px) { .lim thead { display: none; } .lim tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 0; } .lim tr + tr { border-top: 1px solid var(--rule); } .lim tr + tr td { border-top: 0; } .lim td { padding: 1px 0; white-space: normal; text-align: left; } .lim td[data-l]::before { content: attr(data-l) " "; color: var(--ink2); font: 400 12.5px var(--f-body); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Centauri-1 in the Ravine</h1>
+    <nav class="tabs" aria-label="Replay"><a href="#ravine" id="tab-ravine" aria-current="true">Ravine walk</a><a href="#leap" id="tab-leap">Leap</a></nav>
+    <p class="sub" id="sub-ravine">Physics replay of the full robot walking 8 m of Utah-style canyon: rubble, ledges, a tight hole, a crawl-through, potholes and drops. Drag to turn, pinch or scroll to zoom.</p>
+    <p class="sub" id="sub-leap" hidden>Physics replay on the Hippos-1 rev C legs: fores reach fully forward and hinds fully back in the air, fores land first, then it comes to rest. Drag to turn, pinch or scroll to zoom.</p>
+  </header>
+
+  <section id="ravine" aria-label="Ravine walk">
+    <div class="grid">
+      <div class="stage" id="rv-stage">
+        <div style="position:relative;min-width:0">
+          <canvas id="rv-view" aria-label="3D replay of the robot walking the ravine"></canvas>
+          <p id="rv-load">Loading the ravine</p>
+          <div class="tag"><span id="rv-sec">Basin start</span><span id="rv-gap" hidden></span></div>
+        </div>
+        <div id="rv-jump" role="group" aria-label="Jump to a section"></div>
+        <div class="hud rv-hud">
+          <button id="rv-play" type="button">Pause</button>
+          <input id="rv-scrub" type="range" min="0" max="1000" value="0" aria-label="Time" style="flex:1 1 200px;min-width:0;accent-color:var(--accent)">
+          <span class="clock"><span id="rv-clock">0.0 s</span> <span id="rv-vel"></span></span>
+          <div class="grp" id="rv-speeds" role="group" aria-label="Speed">
+            <button type="button" data-rspeed="0.5">0.5x</button><button type="button" data-rspeed="1">1x</button><button type="button" data-rspeed="2" aria-pressed="true">2x</button><button type="button" data-rspeed="4">4x</button>
+          </div>
+          <div class="grp" id="rv-cams" role="group" aria-label="View">
+            <button type="button" data-rcam="follow" aria-pressed="true">Follow</button><button type="button" data-rcam="side">Side</button><button type="button" data-rcam="front">Front</button><button type="button" data-rcam="behind">Behind</button><button type="button" data-rcam="top">Top</button>
+          </div>
+          <div class="grp"><button type="button" id="rv-force" aria-pressed="false">Hoof forces</button><button type="button" id="rv-arms" aria-pressed="false">Arms up</button></div>
+        </div>
+        <p class="armnote" id="rv-armnote" hidden>With its arms raised as fans the robot is 808 mm wide and 1084 mm tall, so it can't use the tight hole or the crawl-through. The replay was run with the arms tucked.</p>
+      </div>
+      <aside>
+        <div class="card"><h2>The walk</h2><div class="big" id="rv-big"></div><p class="note" id="rv-bignote"></p></div>
+        <div class="card live"><h2>Motor torque now, against its peak</h2><div class="live4" id="rv-live"></div></div>
+        <div class="card" id="rv-bacard"><h2>Before and after tuning</h2><table class="ba" id="rv-ba"></table><p class="note" id="rv-banote"></p></div>
+      </aside>
+    </div>
+    <div class="lower">
+      <div class="card" id="rv-limcard"><h2>What it gets through, and what stops it</h2><table class="lim" id="rv-lim"></table><p class="note" id="rv-limnote"></p></div>
+      <div class="card"><h2>Loads over the whole walk</h2><table id="rv-loads"></table></div>
+      <div class="card"><h2>How it walks</h2><ul class="est" id="rv-how"></ul></div>
+      <div class="card"><h2>Estimated or not checked</h2><ul class="est" id="rv-est"></ul></div>
+    </div>
+  </section>
+
+  <section id="leap" aria-label="Extended leap" hidden>
+  <div class="grid">
+    <section class="stage" aria-label="3D replay">
+      <canvas id="view"></canvas>
+      <div class="hud">
+        <button id="play" type="button">Pause</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
+        <span class="clock" id="clock">0.000 s</span>
+        <div class="grp" role="group" aria-label="Speed">
+          <button type="button" data-speed="0.1">0.1x</button><button type="button" data-speed="0.25" aria-pressed="true">0.25x</button><button type="button" data-speed="1">1x</button>
+        </div>
+        <div class="grp" role="group" aria-label="View">
+          <button type="button" data-cam="side">Side</button><button type="button" data-cam="quarter">3/4</button><button type="button" data-cam="follow" aria-pressed="true">Follow</button>
+        </div>
+        <div class="phase" id="phase"></div>
+      </div>
+    </section>
+    <aside>
+      <div class="card">
+        <h2>The leap</h2>
+        <div class="big" id="big"></div>
+        <p class="note" id="bignote"></p>
+      </div>
+      <div class="card live">
+        <h2>Joint torque now, against motor peak</h2>
+        <table id="live"></table>
+      </div>
+      <div class="card">
+        <h2>Peaks over the whole run</h2>
+        <table id="peaks"></table>
+      </div>
+      <div class="card">
+        <h2>Landing and structure</h2>
+        <table id="loads"></table>
+      </div>
+      <div class="card">
+        <h2>Why it moves so abruptly</h2>
+        <p class="note">Each leg drives two joints in the plane of the leap: the pivot at the body and the flex joint. The elbow or hock follows the flex joint through its tendon, the hoof swings freely, and the Hippos-1 body has no back joint. A real horse gets much of its reach and smoothness in a bound from flexing and stretching its back and from its fetlocks.</p>
+        <p class="note">Without those, the legs alone have to throw the whole robot. The fores push for only 44 ms and the hinds for about 100 ms, with all four motors at full torque, and the fore pivot then swings forward at its top speed. That is the snap you see. A smoother, longer bound probably needs a powered back joint, or stronger leg motors, as well as a gentler controller.</p>
+        <p class="note">The replay itself now blends between the saved frames (20 ms apart), so it no longer jumps from frame to frame.</p>
+      </div>
+      <div class="card">
+        <h2>Back joint and stronger legs (Dec 15 study)</h2>
+        <p class="note">Tested in the leap model only, on the rev D legs; the leg and body CAD are unchanged. Every motor was held to 80 % of its torque.</p>
+        <ul class="est">
+          <li>Today: 92 mm of air travel, 625 mm span.</li>
+          <li>120 N m back joint plus legs twice as strong: about 255 mm of air travel, 709 mm span, about 9 kg heavier.</li>
+          <li>Bigger RobStride motors don't get there because they are slower; two of today's motors per joint do.</li>
+          <li>Stronger motors make the bound bigger, not smoother. The snap is the controller going straight to full torque.</li>
+        </ul>
+        <p class="note">The replay above is still the first (rev C) leap. Full table in the repo: cephalo2/centauri_leap/README.md.</p>
+      </div>
+      <div class="card">
+        <h2>Estimated, not measured</h2>
+        <ul class="est" id="est"></ul>
+      </div>
+    </aside>
+  </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="ravine.js"></script>
+<script src="leap.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id), views = ["ravine", "leap"], started = {}; let rv = null;
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"), f = (v, d = 0) => v == null ? "-" : Number(v).toFixed(d);
+  function cards(W) {
+    const r = W.res, x = W.extra || {};
+    $("rv-big").innerHTML = [[f(r.x, 1) + "<small> m</small>", "walked, no fall"], [f(r.T) + "<small> s</small>", "from start to rest"], [f(r.x / r.T * 100, 1) + "<small> cm/s</small>", "average speed"]].map(([v, k]) => `<div><span class="v">${v}</span><span class="k">${k}</span></div>`).join("");
+    $("rv-bignote").textContent = x.walknote || "";
+    $("rv-ba").innerHTML = x.ba ? "<tr><th></th><th class='n'>Before</th><th class='n'>After</th></tr>" + x.ba.map(([k, a, b]) => `<tr><td>${esc(k)}</td><td class="n">${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join("") : "";
+    $("rv-banote").textContent = x.banote || ""; $("rv-bacard").hidden = !(x.ba && x.ba.length); $("rv-limcard").hidden = !x.limits;
+    $("rv-lim").innerHTML = x.limits ? "<thead><tr><th>Obstacle</th><th>In this ravine</th><th>Most it passed</th><th>What stops it</th></tr></thead>" + x.limits.map(([o, a, b, c]) => `<tr><td>${esc(o)}</td><td data-l="Here:">${esc(a)}</td><td data-l="Most it passed:">${esc(b)}</td><td data-l="Limit:">${esc(c)}</td></tr>`).join("") : "";
+    $("rv-limnote").textContent = x.limnote || "";
+    const pk = r.peak, rm = r.rms, wf = r.speed, J = ["Sideways (abduction)", "Twist (yaw)", "Pivot", "Flex"];
+    $("rv-loads").innerHTML = "<tr><th>Joint, hardest-worked leg</th><th class='n'>Peak torque</th><th class='n'>Heating</th><th class='n'>Top speed</th></tr>" + J.map((n, j) => `<tr><td>${n}</td><td class="n">${f(pk[j] * 100)} %</td><td class="n">${f(rm[j] * 100)} %</td><td class="n">${f(wf[j] * 100)} %</td></tr>`).join("") +
+      [["Hardest hoof landing", f(Math.max(...r.grf)) + " N"], ["Battery current, peak", f(r.bus_A) + " A"], ["Average power", f(r.E / r.T) + " W"], ["Elbow and hock tendon, peak", f(r.tendon_N) + " N, " + f(16000 / r.tendon_N, 0) + "x to spare"], ["Carpus lock, peak", f(r.lock_Nm, 1) + " N m"], ["Body or arm touches on rock", Object.keys(r.strike).filter(k => k.startsWith("b_")).length || "none"]].map(([a, b]) => `<tr><td>${a}</td><td class="n" colspan="3">${b}</td></tr>`).join("") + '<tr><td colspan="4" class="note">Heating is average (RMS) torque against the motor\'s rated torque: under 100 % it can walk all day, over it only for a while. Top speed is against the motor\'s no-load speed.</td></tr>';
+    for (const [id, l] of [["rv-how", x.how], ["rv-est", x.est]]) $(id).innerHTML = (l || []).map(s => `<li>${esc(s)}</li>`).join("");
+  }
+  async function show() {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ravine";
+    for (const n of views) { $(n).hidden = n !== v; $("sub-" + n).hidden = n !== v; n === v ? $("tab-" + n).setAttribute("aria-current", "true") : $("tab-" + n).removeAttribute("aria-current"); }
+    $("title").textContent = v === "leap" ? "Centauri-1 Extended Leap" : "Centauri-1 in the Ravine";
+    if (v === "ravine" && rv) rv.start(); if (v === "leap" && rv) rv.stop();
+    if (!started[v]) { started[v] = true;
+      if (!window.THREE) { const e = v === "leap" ? $("leap").querySelector(".stage") : $("rv-load"); e.textContent = "The 3D library did not load. Check the connection and reload."; return; }
+      if (v === "leap") await initLeap(); else { rv = await initRavine(); window.rv = rv; if (rv) { cards(rv.walk); if ($("ravine").hidden) rv.stop(); } } }
+  }
+  addEventListener("hashchange", show); show();
+}
+</script>
+</body>
+</html>
