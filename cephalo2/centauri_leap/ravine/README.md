@@ -18,7 +18,7 @@ motor that is in the CAD, held to its real peak torque and its torque-speed line
 | `export_page.py`, `viewer/` | page data and the page itself |
 
 Run: `python3 build_robot.py && python3 tune.py score PARAMS.json && python3 export_page.py PARAMS.json && python3 leg_clear.py`
-(needs mujoco, osqp, numba, scipy, trimesh, python-fcl, cma; the arm tools need the workspace of `../clearance/setup_workspace.sh`).
+(needs mujoco, clarabel, numba, scipy, trimesh, python-fcl, cma; the arm tools need the workspace of `../clearance/setup_workspace.sh`).
 
 ## Reflexes
 
