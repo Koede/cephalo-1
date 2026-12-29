@@ -3,7 +3,7 @@
 
 A course is a list of pieces {v (n x 3, m), kind, tone}; kind: ground, rock, ledge, wall, fin, roof (static), loose (free stones).
 Terrain gives the planner an exact height map (highest walkable top under the roofs) and a ceiling map, both from the hull planes."""
-import numpy as np
+import copy, numpy as np
 from scipy.spatial import ConvexHull
 
 RAVINE_HALF = 0.95                 # ravine floor half width (m); the walls start here
@@ -155,6 +155,20 @@ class Terrain:
             ok &= top >= bot
             if p["kind"] == "roof": s.R[i0:i1, j0:j1] = np.where(ok, np.minimum(s.R[i0:i1, j0:j1], bot), s.R[i0:i1, j0:j1])
             else: s.H[i0:i1, j0:j1] = np.where(ok, np.maximum(s.H[i0:i1, j0:j1], top), s.H[i0:i1, j0:j1])
+
+    def filtered(s, k):
+        """the map as the planner uses it: single wrong cells removed by a k x k median, edges kept."""
+        if k < 2: return s
+        if getattr(s, "_f", (0, None))[0] != k:
+            from scipy import ndimage as N
+            t = copy.copy(s); t.H = N.median_filter(s.H, (k, k), mode="nearest"); t._f = (k, t); s._f = (k, t)
+        return s._f[1]
+
+    def misread(s, err, rng):
+        """the map as a camera would give it: height wrong by err (one sigma, in patches about 5 cm across) and the whole map shifted sideways by about err."""
+        from scipy import ndimage as N
+        n = N.gaussian_filter(rng.standard_normal(s.H.shape), 2.0); n *= err / n.std(); sh = rng.normal(0, err, 2) / s.res
+        s.H = N.shift(s.H, sh, order=1, mode="nearest") + n; s.R = N.shift(s.R, sh, order=0, mode="nearest"); s.L = N.shift(s.L, sh, order=1, mode="nearest"); return s
 
     def ij(s, x, y): return np.clip(np.round((np.asarray(x) - s.x0) / s.res).astype(int), 0, s.nx - 1), np.clip(np.round((np.asarray(y) - s.y0) / s.res).astype(int), 0, s.ny - 1)
     def h(s, x, y): i, j = s.ij(x, y); return s.H[i, j]
