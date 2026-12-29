@@ -164,6 +164,11 @@ class Terrain:
             t = copy.copy(s); t.H = N.median_filter(s.H, (k, k), mode="nearest"); t._f = (k, t); s._f = (k, t)
         return s._f[1]
 
+    def touched(s, pts, r=.04):
+        """the same map with what the hooves ran into added: ground at least this high within r of each point."""
+        t = copy.copy(s); t.H = s.H.copy(); X = s.x0 + np.arange(s.nx) * s.res; Y = s.y0 + np.arange(s.ny) * s.res
+        for x, y, z in pts: near = (X[:, None] - x) ** 2 + (Y[None] - y) ** 2 < r * r; t.H[near] = np.maximum(t.H[near], z)
+        t._f = (getattr(s, "_f", (0, 0))[0], t); return t
     def misread(s, err, rng):
         """the map as a camera would give it: height wrong by err (one sigma, in patches about 5 cm across) and the whole map shifted sideways by about err."""
         from scipy import ndimage as N

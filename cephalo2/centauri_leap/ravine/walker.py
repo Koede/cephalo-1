@@ -86,7 +86,7 @@ RT = {k: reach_table(k) for k in ("fore", "hind")}
 mj = lambda s: s ** 3 * (10 - 15 * s + 6 * s * s)
 
 P0 = dict(stride=0.16, Ts=0.60, Td=0.22, clear=0.035, margin=0.030, h=-0.012, wfoot=1.0, edge=1.0, waccx=1.0, wz=1.0, wpitch=1.0, xshift=0.0, kpj=420., kdj=8., kpst=60., kdst=2.5,
-          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06,
+          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06, brake=0.0, memo=0,
           feel=0.018, gz=0.0, wary=0, hang=0.0, tip=0.0, ease=0, poise=0.0, guard=0.0, finish=9.0, median=0, stumble=0.0)
 
 
@@ -120,11 +120,11 @@ class Plan:
         Z = mx(7, 5); mean = N.uniform_filter(H, (7, 5), mode="nearest"); gx = np.abs(N.uniform_filter1d(H, 3, 0)[6:] - N.uniform_filter1d(H, 3, 0)[:-6]); gx = np.pad(gx, ((3, 3), (0, 0)), mode="edge")
         g = N.uniform_filter1d(H, 3, 1); gy = np.pad(np.abs(g[:, 4:] - g[:, :-4]), ((0, 0), (2, 2)), mode="edge")
         s.Zm = Z; s.Cm = s.P["wfoot"] * ((Z - mean) * 90 + (gx + gy) * 25 + np.clip(gx + gy - .010, 0, .05) * 120) + s.P["edge"] * (np.clip(Z - mn(11, 9, e_) - .012, 0, .05) * 25 + np.clip(mx(13, 9, e_) - Z - .02, 0, .08) * 22) + s.P["shin"] * np.clip(mx(11, 9, e_) - Z - .026, 0, .05) * 100; s.Cm += np.clip(N.grey_closing(np.maximum(H, -1), (27, 27), mode="nearest") - Z - .025, 0, .1) * 120; s.Cm += s.P["stone"] * s.T.L; s.Cm[H < -1] = 1e3            # no hoof down a pothole
-    def pick(s, x0, y0, zp, l, rx=.06, ry=.03):
+    def pick(s, x0, y0, zp, l, rx=.06, ry=.03, xm=9e9):
         if not hasattr(s, "Zm"): s.maps()
         T = s.T; i, j = T.ij(x0, y0); a, b = int(rx / T.res), int(ry / T.res); I = np.clip(np.arange(i - a, i + a + 1), 0, T.nx - 1); J = np.arange(j - b, j + b + 1); Z = s.Zm[np.ix_(I, J)]
-        X = T.x0 + I * T.res; Y = T.y0 + J * T.res; C = s.Cm[np.ix_(I, J)] + .35 * (((X - x0) / .05) ** 2)[:, None] + .35 * (((Y - y0) / .03) ** 2)[None] + 3 * np.abs(Z - zp) + 80 * np.maximum(np.abs(Z - zp) - .13, 0); k = np.unravel_index(np.argmin(C), C.shape)
-        if C[k] > 2.2 and rx < .1 and rx > .04: return s.pick(x0, y0, zp, l, .11, .06)            # nothing good near the wanted spot: look wider
+        X = T.x0 + I * T.res; Y = T.y0 + J * T.res; C = s.Cm[np.ix_(I, J)] + .35 * (((X - x0) / .05) ** 2)[:, None] + .35 * (((Y - y0) / .03) ** 2)[None] + 3 * np.abs(Z - zp) + 80 * np.maximum(np.abs(Z - zp) - .13, 0) + 1e3 * np.maximum(X - xm, 0)[:, None]; k = np.unravel_index(np.argmin(C), C.shape)
+        if C[k] > 2.2 and rx < .1 and rx > .04: return s.pick(x0, y0, zp, l, .11, .06, xm)            # nothing good near the wanted spot: look wider
         return np.array([X[k[0]], Y[k[1]], Z[k]])
     def strides(s, x0, x1):
         """stride length of every gait cycle, by dynamic programming over the whole course: hooves land on good rock and line up with the ledges."""
@@ -152,7 +152,7 @@ class Plan:
             for i, l in enumerate(order):
                 Ts, Td = s.g(X + .1, "Ts"), s.g(X + .1, "Td")
                 s.strd.append(S); s.cyt.append(t) if i == 0 else None; s.strd = s.strd if i == 0 else s.strd[:-1]; S2 = 0 if last else (seq[nc] if seq and nc < len(seq) else s.g(X + S + .1, "stride")); ahead = S * (i + 1) / 4 + min(3 / 8 * S2 + .0, (3 / 8) * .5 * (S + S2)) if not last else S
-                xf = X + REST[l][0] + ahead; y0 = REST[l][1]; f = s.pick(xf, y0, foot[l][2], l)
+                xf = X + REST[l][0] + ahead; y0 = REST[l][1]; xm = foot["fore" + l[4:]][0] - .085 if l[:4] == "hind" else 9e9; f = s.pick(min(xf, xm), y0, foot[l][2], l, xm=xm)          # never on the front hoof of the same side
                 if not hasattr(s, "Zm"): s.maps()
                 rise = max(float(max(s.Zm[s.T.ij(foot[l][0] + (f[0] - foot[l][0]) * e, foot[l][1] + (f[1] - foot[l][1]) * e)] for e in np.linspace(0, 1, 9))) - min(foot[l][2], f[2]) - .04, 0); Ts = Ts * (1 + min(s.P["tall"] * rise / .1, 1.5))      # tall steps take longer
                 s.steps.append(dict(l=l, t0=t, t1=t + Ts, a=foot[l].copy(), b=f, X=X)); foot[l] = f; t += Ts + Td
@@ -245,7 +245,7 @@ class Plan:
                 a, b, c = 1.0, -p[0], p[2] - f[2] - hn; v0 = s.start["z"] - p[0] * s.start["th"] + p[1] * SGN[l] * s.start["ro"] if s.start else 0.; dc = float(s.dec(s.t[I])); c -= dc * (v0 + p[2] - s.foot0[l][2] - hn); A0z[i] += wt * a * a; A0p[i] += wt * b * b; Czp[i] += wt * a * b; qz[i] += wt * a * c; qp_[i] += wt * b * c; e = p[1] * SGN[l]; A0r[i] += wt * e * e; Czr[i] += wt * e; Cpr[i] += wt * b * e; qr[i] += wt * e * c
                 if not on and hasattr(s, "fp"): f = s.fp[l][I]; off = f[0] - (X + p[0])                  # the hoof in the air has to stay in reach too (high ledges)
                 if on or hasattr(s, "fp"): row([(i, 1.), (n + i, -p[0]), (4 * n + i, e), ((2 if on else 3) * n + i, 1.)], f[2] + HOOF + np.interp(off, xt, rlo) + .012 - p[2] - dc * max(f[2] + HOOF + np.interp(off, xt, rlo) + .012 - p[2] - v0, 0), np.inf); hi_ = f[2] + HOOF + np.interp(off, xt, rhi) - .012 - p[2]; row([(i, 1.), (n + i, -p[0]), (4 * n + i, e), ((2 if on else 3) * n + i, -1.)], -np.inf, hi_ + dc * max(v0 - hi_, 0))
-            low = s.roof1[s.ix(X - .35):s.ix(X + .60) + 1].min() < 5 or s.narrow(X) < .06; rl = .004 if low else s.P["roll"] * D; rl = max(rl, abs(s.start["ro"]) * (1 - i * h) + 1e-3) if s.start and i * h < 1 else rl; row([(4 * n + i, 1.)], -rl, rl)      # upright in holes and under roofs
+            low = s.roof1[s.ix(X - .35):s.ix(X + .60) + 1].min() < 5 or s.narrow(X) < .06; rl = .004 if low else s.P["roll"] * D; rl = max(rl, abs(s.start["ro"]) * min(1, 1.2 - i * h) + 1e-3) if s.start and i * h < 1.2 else rl; row([(4 * n + i, 1.)], -rl, rl)      # upright in holes and under roofs
             for (px, pz, m) in s.body["top"]:
                 rf = s.roof1[s.ix(X + px)]
                 if rf < 5: row([(i, 1.), (n + i, -px), (2 * n + i, -.3)], -np.inf, rf - m - pz)
@@ -403,6 +403,7 @@ class Walk:
         J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau", "seek", "dive")], float); fell = None; cf = np.zeros(6)
         ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); wait_ = 0.; tg_w = 0.; up = np.zeros(4); tbump = -9.; blocked = 0.; pushes = []; fin = False; was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; cdh = np.zeros(2); shr = np.ones(4); tdn = np.zeros(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
         last_v = np.zeros(3); w4 = np.sqrt(np.array([1., 1., 1.6, 30., 30., 10.]))
+        tbr = 0.; felt = []; hung = np.zeros(4, bool)
         for it in range(N):
             t = it * dt
             if it % n2 == 0:
@@ -414,7 +415,7 @@ class Walk:
                     near = np.abs(d.site_xpos[s.sites] - F["goal"][kf]); early = (early | ((U > .62) & (fcon > 6) & (near[:, 2] < np.where(d.site_xpos[s.sites][:, 2] > F["goal"][kf][:, 2], P["feel"], .018)) & (near[:, 0] < .045))) & ~con; fp[:, 2] -= np.where(con, 0, P["dive"] * np.clip((U - .7) / .3, 0, 1)); con |= early; phr[early] = 1.; down = con & (fcon > 2)
                 if rx:
                     bump = ~con & (fcon > 20) & (U > .08) & (U < .97) & (P["stumble"] > 0)            # a swinging hoof runs into something: lift it over, and wait for it
-                    if bump.any() and t - tbump > .5: s.events.append((round(t, 2), "stumble " + LEGS[int(np.argmax(bump))]))
+                    if bump.any() and t - tbump > .5: jb = int(np.argmax(bump)); s.events.append((round(t, 2), "stumble " + LEGS[jb])); felt += [xs[jb].copy()] if P["memo"] else []
                     if bump.any(): tbump = t
                     up = np.where(bump, np.minimum(up + .8 * h, P["stumble"]), np.maximum(up - (.05 if t - tbump < .15 else .25) * h, 0)); up[con & (fcon > 2)] = 0.; fp[:, 2] += up; blocked = blocked + h if bump.any() else 0.
                     vs = np.hypot(*(xs - xs0)[:, :2].T) / h; xs0 = xs; new_ = down & ~hasp; anch[new_] = xs[new_]; tdn[new_] = t; hasp = down.copy(); drift = np.where(down, np.hypot(*(xs - anch)[:, :2].T), 0); err = float(np.hypot(*(com[:2] - cd[:2]))); tl = mn[13]
@@ -422,10 +423,11 @@ class Walk:
                     if si != sid:
                         if sid >= 0:                                                       # a swing just ended: is the hoof where it should be?
                             st = pl.steps[sid]; j = LEGS.index(st["l"]); e = np.abs(xs[j] - st["b"]); s.landed.append((j, tl0, t, *xs[j]))
-                            if np.hypot(e[0], e[1]) > .05 or e[2] > .03: lost = True; s.events.append((round(t, 2), "missed step " + LEGS[j]))
+                            if np.hypot(e[0], e[1]) > .05 or e[2] > .03: lost = True; s.events.append((round(t, 2), "missed step " + LEGS[j])); felt += [xs[j].copy()] if P["memo"] and fcon[j] > 2 and e[2] > .015 else []
                         tl0 = t; sid = si
                     if not lost and not fin and any(con[j] and F["con"][kf, j] and np.hypot(*(xs[j] - F["goal"][kf, j])[:2]) > .042 for j in range(4)): lost = True; s.events.append((round(t, 2), "slid"))
-                    sw = np.where(~con)[0]; late = late + h if not len(sw) and (con & (fcon <= 2) & (phr < .999) & (~has if P["hang"] else True)).any() else 0.        # planted by the plan, but it has not touched yet
+                    hung &= F["con"][kf] & (fcon <= 2)                                         # hanging when the plan was made and next to step anyway: do not wait for it to touch
+                    sw = np.where(~con)[0]; late = late + h if not len(sw) and (con & (fcon <= 2) & (phr < .999) & (~has if P["hang"] else True) & ~hung).any() else 0.        # planted by the plan, but it has not touched yet
                     slipping = bool((down & (drift > P.get("slip_d", .018)) & (vs > .06) & (t - tdn > .10) & (fcon > P.get("slip_F", 70.))).any());                  # the same loaded hoof, not one that is just landing or lifting
                     trip = err > P.get("r_err", .032) or tl > P.get("r_tilt", 3.) * D or slipping
                     if trip and len(sw) and catch < 0 and U[sw[0]] >= P["finish"]:                 # past the middle of a step: the chosen spot is the nearest good ground, so finish it, then sort it out
@@ -433,7 +435,13 @@ class Walk:
                     if hold > 0 and len(sw) and not trip and catch < 0 and not lost: hold = 0.          # already lifted: finish the step, do not hang on three legs
                     over = hold > 2.0 and (late > 0 or trip)                                 # waited long enough: whatever holds it up, plan again from this stance
                     if over: lost = True
-                    if (late > 0 or trip or (lost and hold == 0 and (not len(sw) or U[sw[0]] < P["finish"]))) and not over:
+                    if P["brake"] > 0 and hold == 0 and catch < 0 and not late > 0 and (trip or lost):           # stop only when the body can still be stopped over the hooves on the ground; otherwise walking on is the safer choice
+                        dn_ = fcon > 2; xc = com[:2] + .21 * d.qvel[:2]
+                        if tbr < 1. and (dn_.sum() < 3 or np.hypot(*inside(xc, xs[dn_, :2], P["brake"])) > .002): tbr += h; lost = lost or slipping; go_on = True
+                        else: go_on = False
+                    else: go_on = False; tbr = 0.
+                    if go_on: trip = False
+                    if not go_on and (late > 0 or trip or (lost and hold == 0 and (not len(sw) or U[sw[0]] < P["finish"]))) and not over:
                         if hold == 0:
                             s.events.append((round(t, 2), "late" if not trip and not lost else "settle" if not trip else "slip" if slipping else "push"))
                             if s.events[-1][1] == "push" and P["stumble"] > 0:              # off the path again and again: the plan no longer fits, make a new one
@@ -448,10 +456,10 @@ class Walk:
                                 nre += 1; here = float(d.qpos[0]); stuck = stuck + 1 if here - xre < .12 else 0; xre = here; P2 = dict(P, stride=P["stride"] * (1, .85, .7, 1.1)[stuck % 4], clear=P["clear"] + .008 * min(stuck, 3)); R9 = d.xmat[1].reshape(3, 3)
                                 st0 = dict(feet={l: xs[j] - [0, 0, P["hang"] * (fcon[j] <= 2)] for j, l in enumerate(LEGS)},                    # a hoof still in the air: the ground is lower than the map says, so the body goes down after it
                                            c=com[:2].copy(), z=float(d.qpos[2]), th=float(np.arctan2(-R9[2, 0], R9[0, 0])), ro=float(np.arctan2(R9[2, 1], R9[2, 2])))
-                                try: x0n = float(np.mean([xs[j][0] - REST[l][0] for j, l in enumerate(LEGS)])); pl = Plan(pl.T, P2, x_goal=pl.goal, body=pl.body, x0=x0n, start=st0) if nre < 40 and x0n < pl.goal - .02 else pl; new = True
+                                try: x0n = float(np.mean([xs[j][0] - REST[l][0] for j, l in enumerate(LEGS)])); tm = pl.T.touched(felt) if felt else pl.T; pl = Plan(tm, P2, x_goal=pl.goal, body=pl.body, x0=x0n, start=st0) if nre < 40 and x0n < pl.goal - .02 else pl; new = True
                                 except ValueError: new = False
                                 fin = x0n >= pl.goal - .02                                 # there already: nothing left to plan
-                                if new and pl.start is st0: F = pl.f; ph = 0.; r = r0 = 0.; kf = 0; con = F["con"][0].copy(); fp = F["fp"][0].copy(); phr = F["ph"][0].copy(); U = F["u"][0]; cdo[:] = 0; cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); cdh = np.zeros(2); cd = F["cd"][0].copy(); early[:] = False; sid = si = -1; catch = -1; fold = F["fold"][0]; s.plans.append((t, pl)); s.events.append((round(t, 2), "replan"))
+                                if new and pl.start is st0: hung = np.array([P["brake"] > 0 and fcon[j] <= 2 and bool(pl.steps) and pl.steps[0]["l"] == l for j, l in enumerate(LEGS)]); F = pl.f; ph = 0.; r = r0 = 0.; kf = 0; con = F["con"][0].copy(); fp = F["fp"][0].copy(); phr = F["ph"][0].copy(); U = F["u"][0]; cdo[:] = 0; cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); cdh = np.zeros(2); cd = F["cd"][0].copy(); early[:] = False; sid = si = -1; catch = -1; fold = F["fold"][0]; s.plans.append((t, pl)); s.events.append((round(t, 2), "replan"))
                                 elif catch >= 0: rel = .12
                                 lost = False
                             hold = 0.
