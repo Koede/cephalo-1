@@ -75,9 +75,9 @@
     drag30: [ {kT:3.014e-3,kQ:4.559e-4}, {kT:4.437e-3,kQ:7.375e-4}, {kT:5.416e-3,kQ:9.503e-4} ]
   };
   const SECT = [
-    {name:'Cap',   z:-0.1644, r0:0.0737, Rb:0.461, I:0.116},   // I = spinning inertia per section: GUESS (arms 0.6 kg each + shell + battery)
-    {name:'Lower', z:-0.1170, r0:0.1370, Rb:0.525, I:0.163},
-    {name:'Upper', z:-0.0466, r0:0.1740, Rb:0.562, I:0.194}
+    {name:'Cap',   z:-0.1644, r0:0.0737, Rb:0.461, I:0.109},   // spin inertia about the axis from the MuJoCo geometry model (mass split is a guess)
+    {name:'Lower', z:-0.1170, r0:0.1370, Rb:0.525, I:0.161},
+    {name:'Upper', z:-0.0466, r0:0.1740, Rb:0.562, I:0.198}
   ];
   const MOTOR = { Qmax:7.5, Pmax:1150, Wmax:0.8*3800/3*2*Math.PI/60 };  // T6007 class, belt 1:3: 2.6 N m peak x3 x0.96, 1150 W peak, 80% of no-load rpm
   const ETA = 0.83*0.96, P_AVIONICS = 30;
@@ -113,8 +113,8 @@
     };
     c.M = c.mass * c.massScale;
     const k = c.M / 8.69;
-    c.It = 0.45 * k;            // transverse inertia incl. spinning blades (disc average): GUESS
-    c.Ib = 0.07 * k;            // fixed body yaw inertia: GUESS
+    c.It = 0.32 * k;            // transverse inertia, average over blade azimuth, from the MuJoCo geometry model
+    c.Ib = 0.028 * k;           // fixed body yaw inertia (geometry model)
     c.rot = ROT[c.dragCase].map((r,i)=>({kT:r.kT, kQ:r.kQ, I:SECT[i].I*k, s:(i===c.lone?-1:1),
       Tmax: Math.min(r.kT*MOTOR.Wmax*MOTOR.Wmax, r.kT*MOTOR.Qmax/r.kQ, r.kT*Math.pow(MOTOR.Pmax/r.kQ,2/3)),
       q: r.kQ/r.kT }));
@@ -199,7 +199,7 @@
     const vcy = (inp.fwd*sp - inp.right*cp)*vmax*act;
     const ex = vcx - S.v[0], ey = vcy - S.v[1];
     L.Ivx = clamp(L.Ivx + 0.15*ex*dt, -1.0, 1.0); L.Ivy = clamp(L.Ivy + 0.15*ey*dt, -1.0, 1.0);
-    let ax = 0.5*ex + L.Ivx, ay = 0.5*ey + L.Ivy;
+    let ax = 0.15*ex + L.Ivx, ay = 0.15*ey + L.Ivy;
     const amax = G*Math.tan(8*Math.PI/180);
     const am = Math.hypot(ax, ay); if (am > amax) { ax *= amax/am; ay *= amax/am; }
     // desired thrust direction
@@ -215,15 +215,15 @@
     const ew = cross(zb, nd);                 // world rotation vector
     const eb = qrotInv(S.q, ew);              // body
     const wlim = Math.min(0.6, 0.85*tauMax/Math.max(Math.abs(Hz), 0.5));
-    let wdx = 0.9*eb[0], wdy = 0.9*eb[1];
+    let wdx = 0.6*eb[0], wdy = 0.6*eb[1];
     const wm = Math.hypot(wdx, wdy); if (wm > wlim) { wdx *= wlim/wm; wdy *= wlim/wm; }
-    const Kw = 8.0;
+    const Kw = 3.0;
     const awx = Kw*(wdx - S.w[0]), awy = Kw*(wdy - S.w[1]);
     if (!L.attSat) { L.tauI[0] = clamp(L.tauI[0] + 0.15*c.It*(wdx - S.w[0])*dt*Kw, -0.5*tauMax, 0.5*tauMax);
     L.tauI[1] = clamp(L.tauI[1] + 0.15*c.It*(wdy - S.w[1])*dt*Kw, -0.5*tauMax, 0.5*tauMax); }
     // tau = It*alpha_d + w x (I w + H)
-    let tx = c.It*awx + (S.w[1]*Hz - S.w[2]*c.It*S.w[1]*0) + L.tauI[0];
-    let ty = c.It*awy + (-S.w[0]*Hz) + L.tauI[1];
+    let tx = c.It*awx + wdy*Hz + L.tauI[0];          // gyro feed-forward from the DESIRED rate (using the measured rate made it orbit)
+    let ty = c.It*awy - wdx*Hz + L.tauI[1];
     const tm = Math.hypot(tx, ty);
     L.attSat = tm > tauMax;
     if (tm > tauMax) { tx *= tauMax/tm; ty *= tauMax/tm; }
@@ -549,7 +549,7 @@
     const tg = (id, label, sub, v) => '<div class="opt"><span>' + label + '<small>' + sub + '</small></span><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '></div>';
     h += tg('o_m15', 'Mass +15%', 'study stress case', cfg.mass15) + tg('o_d30', 'Blade drag +30%', 'study stress case', cfg.drag30) + tg('o_b20', 'Battery -20%', 'study stress case', cfg.batt20);
     h += '<div class="opt"><span>Moving-mass travel<small>attitude control: study value 30 mm each way</small></span><input type="range" id="o_trav" min="20" max="120" step="5" value="' + cfg.travel + '"><b id="v_trav">' + cfg.travel + ' mm</b></div>';
-    h += tg('o_gyro', 'Rotor spin momentum (gyro)', 'off = pretend the rotors have no angular momentum', cfg.gyro) + tg('o_yb', 'Balance yaw with thrust split', 'off = equal thrust, body must be held by yaw torque', cfg.yawBal);
+    h += tg('o_yb', 'Balance yaw with thrust split', 'off = equal thrust, body must be held by yaw torque', cfg.yawBal);
     h += '<h3>Weather and speed</h3>';
     h += '<div class="opt"><span>Steady wind</span><input type="range" id="o_wind" min="0" max="10" step="0.5" value="' + cfg.wind + '"><b id="v_wind">' + cfg.wind + ' m/s</b></div>';
     h += '<div class="opt"><span>Gusts<small>turbulence on top of the wind</small></span><input type="range" id="o_gust" min="0" max="6" step="0.5" value="' + cfg.gust + '"><b id="v_gust">' + cfg.gust + ' m/s</b></div>';
@@ -563,17 +563,18 @@
     h += '<tr><td>shaft W</td>' + hc.P.map(x => '<td>' + Math.round(x) + '</td>').join('') + '</tr></table>';
     const mcls = hc.margin >= 1.25 ? 'good' : (hc.margin >= 1.1 ? 'warn' : 'bad');
     h += '<p class="note">Weight ' + f(hc.W, 0) + ' N. Thrust margin with yaw balanced: <b class="' + mcls + '">' + f(hc.margin, 2) + 'x</b> (the study asks for 1.25x). Electric power ' + Math.round(hc.Pel) + ' W, hover time <b>' + f(hc.tHover, 1) + ' min</b>. Net rotor angular momentum ' + f(Math.abs(hc.Hz), 1) + ' N m s; the moving mass gives ' + f(hc.tauMax, 2) + ' N m, so it can tilt the body at only about ' + f(tilt, 1) + ' deg/s.</p>';
-    h += '<h3>Findings from my scripted test flights</h3><ul class="note" style="padding-left:18px;margin:4px 0">'
-      + '<li>It takes off, climbs, holds altitude and heading, flies at 3 m/s, turns and lands. Hover time in the sim, 3.8 min, matches the study.</li>'
-      + '<li>Balancing yaw with three rotors costs thrust margin: 1.16x here against the study gate of 1.25x (the study\'s 1.57x assumed equal thrust per rotor, which leaves about 3.7 N m of unbalanced torque). Mass +15% leaves 1.01x, blade drag +30% leaves 1.05x, all three stresses together cannot hover.</li>'
-      + '<li>Steady wind up to 6 m/s is fine. Gusts are the weak spot: with the study\'s 30 mm slide, gusts of 2 m/s are fine and 3 m/s loses control; 60 mm holds 4 m/s, 100 mm holds 5 m/s. Cause: the spinning rotors carry about 4.8 N m s of angular momentum (a guess), which makes the body tilt slowly. Switch the gyro option off to see the difference.</li></ul>';
-    h += '<h3>What this is</h3><p class="note">Rigid-body flight model of the sphere with three coaxial rotor sections (cap, lower band, upper band; 2 blades each, blades 0.46, 0.53, 0.56 m). Rotor thrust and torque come from the study\'s blade-element model; motor limits, battery and mass from the same files. Attitude is controlled only by sliding the battery (as in the study). Spin inertia of the rotor sections, body inertia, drag and slide speed are guesses. Nothing here is measured. Controls: left stick climb and turn, right stick move; the aircraft holds altitude, heading and tilt by itself.</p>';
+    h += '<h3>Findings from my test flights</h3><ul class="note" style="padding-left:18px;margin:4px 0">'
+      + '<li>It takes off, climbs, holds altitude and heading, flies at 3 m/s, turns and lands. Hover time, 3.8 min, matches the study. A separate MuJoCo model (inertias from geometry) agrees on hover and on the tilt response.</li>'
+      + '<li>Balancing yaw with three rotors costs thrust margin: 1.16x here against the study gate of 1.25x (the study\'s 1.57x assumed equal thrust per rotor, which leaves about 3.7 N m of unbalanced torque). Mass +15% leaves 1.01x and cannot hold hover in MuJoCo, blade drag +30% leaves 1.05x, all three together cannot hover. The upper band has to be the lone rotor turning the other way; cap or lower band in that role fails.</li>'
+      + '<li>Steady wind to about 12 m/s and gusts to about 5 m/s are held with the study\'s 30 mm slide. Gusts of 7 m/s are survived with big excursions, 10 m/s flips it.</li>'
+      + '<li>Weak spot: recovering from an upset. The rotors\' spin momentum makes tilting slow, about 3 deg/s. A 10 deg kick recovers in 3.5 s, a 20 deg kick tumbled in MuJoCo, even with a 60 mm slide.</li></ul>';
+    h += '<h3>What this is</h3><p class="note">Rigid-body flight model of the sphere with three coaxial rotor sections (cap, lower band, upper band; 2 blades each, blades 0.46, 0.53, 0.56 m). Rotor thrust and torque come from the study\'s blade-element model; motor limits, battery and mass from the same files. Attitude is controlled only by sliding the battery (as in the study). The mass split between parts, drag and slide speed are guesses; the inertias follow from that split. Nothing here is measured. Controls: left stick climb and turn, right stick move; the aircraft holds altitude, heading and tilt by itself.</p>';
     sh.innerHTML = h; sh.style.display = open ? 'block' : 'none';
     const on = (id, fn) => { const el = $(id); if (el) el.onchange = fn; };
     $('sclose').onclick = () => { sh.style.display = 'none'; };
     const re = () => { resetSim(); };
     on('o_legs', (e) => { cfg.legs = e.target.value; re(); }); on('o_m15', (e) => { cfg.mass15 = e.target.checked; re(); }); on('o_d30', (e) => { cfg.drag30 = e.target.checked; re(); }); on('o_b20', (e) => { cfg.batt20 = e.target.checked; re(); });
-    on('o_gyro', (e) => { cfg.gyro = e.target.checked; re(); }); on('o_yb', (e) => { cfg.yawBal = e.target.checked; re(); });
+    on('o_yb', (e) => { cfg.yawBal = e.target.checked; re(); });
     $('o_trav').oninput = (e) => { cfg.travel = +e.target.value; $('v_trav').textContent = cfg.travel + ' mm'; }; $('o_trav').onchange = re;
     $('o_wind').oninput = (e) => { cfg.wind = +e.target.value; $('v_wind').textContent = cfg.wind + ' m/s'; };
     $('o_gust').oninput = (e) => { cfg.gust = +e.target.value; $('v_gust').textContent = cfg.gust + ' m/s'; };

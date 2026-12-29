@@ -182,7 +182,7 @@
     const tg = (id, label, sub, v) => '<div class="opt"><span>' + label + '<small>' + sub + '</small></span><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '></div>';
     h += tg('o_m15', 'Mass +15%', 'study stress case', cfg.mass15) + tg('o_d30', 'Blade drag +30%', 'study stress case', cfg.drag30) + tg('o_b20', 'Battery -20%', 'study stress case', cfg.batt20);
     h += '<div class="opt"><span>Moving-mass travel<small>attitude control: study value 30 mm each way</small></span><input type="range" id="o_trav" min="20" max="120" step="5" value="' + cfg.travel + '"><b id="v_trav">' + cfg.travel + ' mm</b></div>';
-    h += tg('o_gyro', 'Rotor spin momentum (gyro)', 'off = pretend the rotors have no angular momentum', cfg.gyro) + tg('o_yb', 'Balance yaw with thrust split', 'off = equal thrust, body must be held by yaw torque', cfg.yawBal);
+    h += tg('o_yb', 'Balance yaw with thrust split', 'off = equal thrust, body must be held by yaw torque', cfg.yawBal);
     h += '<h3>Weather and speed</h3>';
     h += '<div class="opt"><span>Steady wind</span><input type="range" id="o_wind" min="0" max="10" step="0.5" value="' + cfg.wind + '"><b id="v_wind">' + cfg.wind + ' m/s</b></div>';
     h += '<div class="opt"><span>Gusts<small>turbulence on top of the wind</small></span><input type="range" id="o_gust" min="0" max="6" step="0.5" value="' + cfg.gust + '"><b id="v_gust">' + cfg.gust + ' m/s</b></div>';
@@ -196,17 +196,18 @@
     h += '<tr><td>shaft W</td>' + hc.P.map(x => '<td>' + Math.round(x) + '</td>').join('') + '</tr></table>';
     const mcls = hc.margin >= 1.25 ? 'good' : (hc.margin >= 1.1 ? 'warn' : 'bad');
     h += '<p class="note">Weight ' + f(hc.W, 0) + ' N. Thrust margin with yaw balanced: <b class="' + mcls + '">' + f(hc.margin, 2) + 'x</b> (the study asks for 1.25x). Electric power ' + Math.round(hc.Pel) + ' W, hover time <b>' + f(hc.tHover, 1) + ' min</b>. Net rotor angular momentum ' + f(Math.abs(hc.Hz), 1) + ' N m s; the moving mass gives ' + f(hc.tauMax, 2) + ' N m, so it can tilt the body at only about ' + f(tilt, 1) + ' deg/s.</p>';
-    h += '<h3>Findings from my scripted test flights</h3><ul class="note" style="padding-left:18px;margin:4px 0">'
-      + '<li>It takes off, climbs, holds altitude and heading, flies at 3 m/s, turns and lands. Hover time in the sim, 3.8 min, matches the study.</li>'
-      + '<li>Balancing yaw with three rotors costs thrust margin: 1.16x here against the study gate of 1.25x (the study\'s 1.57x assumed equal thrust per rotor, which leaves about 3.7 N m of unbalanced torque). Mass +15% leaves 1.01x, blade drag +30% leaves 1.05x, all three stresses together cannot hover.</li>'
-      + '<li>Steady wind up to 6 m/s is fine. Gusts are the weak spot: with the study\'s 30 mm slide, gusts of 2 m/s are fine and 3 m/s loses control; 60 mm holds 4 m/s, 100 mm holds 5 m/s. Cause: the spinning rotors carry about 4.8 N m s of angular momentum (a guess), which makes the body tilt slowly. Switch the gyro option off to see the difference.</li></ul>';
-    h += '<h3>What this is</h3><p class="note">Rigid-body flight model of the sphere with three coaxial rotor sections (cap, lower band, upper band; 2 blades each, blades 0.46, 0.53, 0.56 m). Rotor thrust and torque come from the study\'s blade-element model; motor limits, battery and mass from the same files. Attitude is controlled only by sliding the battery (as in the study). Spin inertia of the rotor sections, body inertia, drag and slide speed are guesses. Nothing here is measured. Controls: left stick climb and turn, right stick move; the aircraft holds altitude, heading and tilt by itself.</p>';
+    h += '<h3>Findings from my test flights</h3><ul class="note" style="padding-left:18px;margin:4px 0">'
+      + '<li>It takes off, climbs, holds altitude and heading, flies at 3 m/s, turns and lands. Hover time, 3.8 min, matches the study. A separate MuJoCo model (inertias from geometry) agrees on hover and on the tilt response.</li>'
+      + '<li>Balancing yaw with three rotors costs thrust margin: 1.16x here against the study gate of 1.25x (the study\'s 1.57x assumed equal thrust per rotor, which leaves about 3.7 N m of unbalanced torque). Mass +15% leaves 1.01x and cannot hold hover in MuJoCo, blade drag +30% leaves 1.05x, all three together cannot hover. The upper band has to be the lone rotor turning the other way; cap or lower band in that role fails.</li>'
+      + '<li>Steady wind to about 12 m/s and gusts to about 5 m/s are held with the study\'s 30 mm slide. Gusts of 7 m/s are survived with big excursions, 10 m/s flips it.</li>'
+      + '<li>Weak spot: recovering from an upset. The rotors\' spin momentum makes tilting slow, about 3 deg/s. A 10 deg kick recovers in 3.5 s, a 20 deg kick tumbled in MuJoCo, even with a 60 mm slide.</li></ul>';
+    h += '<h3>What this is</h3><p class="note">Rigid-body flight model of the sphere with three coaxial rotor sections (cap, lower band, upper band; 2 blades each, blades 0.46, 0.53, 0.56 m). Rotor thrust and torque come from the study\'s blade-element model; motor limits, battery and mass from the same files. Attitude is controlled only by sliding the battery (as in the study). The mass split between parts, drag and slide speed are guesses; the inertias follow from that split. Nothing here is measured. Controls: left stick climb and turn, right stick move; the aircraft holds altitude, heading and tilt by itself.</p>';
     sh.innerHTML = h; sh.style.display = open ? 'block' : 'none';
     const on = (id, fn) => { const el = $(id); if (el) el.onchange = fn; };
     $('sclose').onclick = () => { sh.style.display = 'none'; };
     const re = () => { resetSim(); };
     on('o_legs', (e) => { cfg.legs = e.target.value; re(); }); on('o_m15', (e) => { cfg.mass15 = e.target.checked; re(); }); on('o_d30', (e) => { cfg.drag30 = e.target.checked; re(); }); on('o_b20', (e) => { cfg.batt20 = e.target.checked; re(); });
-    on('o_gyro', (e) => { cfg.gyro = e.target.checked; re(); }); on('o_yb', (e) => { cfg.yawBal = e.target.checked; re(); });
+    on('o_yb', (e) => { cfg.yawBal = e.target.checked; re(); });
     $('o_trav').oninput = (e) => { cfg.travel = +e.target.value; $('v_trav').textContent = cfg.travel + ' mm'; }; $('o_trav').onchange = re;
     $('o_wind').oninput = (e) => { cfg.wind = +e.target.value; $('v_wind').textContent = cfg.wind + ' m/s'; };
     $('o_gust').oninput = (e) => { cfg.gust = +e.target.value; $('v_gust').textContent = cfg.gust + ' m/s'; };

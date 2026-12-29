@@ -11,9 +11,9 @@
     drag30: [ {kT:3.014e-3,kQ:4.559e-4}, {kT:4.437e-3,kQ:7.375e-4}, {kT:5.416e-3,kQ:9.503e-4} ]
   };
   const SECT = [
-    {name:'Cap',   z:-0.1644, r0:0.0737, Rb:0.461, I:0.116},   // I = spinning inertia per section: GUESS (arms 0.6 kg each + shell + battery)
-    {name:'Lower', z:-0.1170, r0:0.1370, Rb:0.525, I:0.163},
-    {name:'Upper', z:-0.0466, r0:0.1740, Rb:0.562, I:0.194}
+    {name:'Cap',   z:-0.1644, r0:0.0737, Rb:0.461, I:0.109},   // spin inertia about the axis from the MuJoCo geometry model (mass split is a guess)
+    {name:'Lower', z:-0.1170, r0:0.1370, Rb:0.525, I:0.161},
+    {name:'Upper', z:-0.0466, r0:0.1740, Rb:0.562, I:0.198}
   ];
   const MOTOR = { Qmax:7.5, Pmax:1150, Wmax:0.8*3800/3*2*Math.PI/60 };  // T6007 class, belt 1:3: 2.6 N m peak x3 x0.96, 1150 W peak, 80% of no-load rpm
   const ETA = 0.83*0.96, P_AVIONICS = 30;
@@ -49,8 +49,8 @@
     };
     c.M = c.mass * c.massScale;
     const k = c.M / 8.69;
-    c.It = 0.45 * k;            // transverse inertia incl. spinning blades (disc average): GUESS
-    c.Ib = 0.07 * k;            // fixed body yaw inertia: GUESS
+    c.It = 0.32 * k;            // transverse inertia, average over blade azimuth, from the MuJoCo geometry model
+    c.Ib = 0.028 * k;           // fixed body yaw inertia (geometry model)
     c.rot = ROT[c.dragCase].map((r,i)=>({kT:r.kT, kQ:r.kQ, I:SECT[i].I*k, s:(i===c.lone?-1:1),
       Tmax: Math.min(r.kT*MOTOR.Wmax*MOTOR.Wmax, r.kT*MOTOR.Qmax/r.kQ, r.kT*Math.pow(MOTOR.Pmax/r.kQ,2/3)),
       q: r.kQ/r.kT }));
@@ -135,7 +135,7 @@
     const vcy = (inp.fwd*sp - inp.right*cp)*vmax*act;
     const ex = vcx - S.v[0], ey = vcy - S.v[1];
     L.Ivx = clamp(L.Ivx + 0.15*ex*dt, -1.0, 1.0); L.Ivy = clamp(L.Ivy + 0.15*ey*dt, -1.0, 1.0);
-    let ax = 0.5*ex + L.Ivx, ay = 0.5*ey + L.Ivy;
+    let ax = 0.15*ex + L.Ivx, ay = 0.15*ey + L.Ivy;
     const amax = G*Math.tan(8*Math.PI/180);
     const am = Math.hypot(ax, ay); if (am > amax) { ax *= amax/am; ay *= amax/am; }
     // desired thrust direction
@@ -151,15 +151,15 @@
     const ew = cross(zb, nd);                 // world rotation vector
     const eb = qrotInv(S.q, ew);              // body
     const wlim = Math.min(0.6, 0.85*tauMax/Math.max(Math.abs(Hz), 0.5));
-    let wdx = 0.9*eb[0], wdy = 0.9*eb[1];
+    let wdx = 0.6*eb[0], wdy = 0.6*eb[1];
     const wm = Math.hypot(wdx, wdy); if (wm > wlim) { wdx *= wlim/wm; wdy *= wlim/wm; }
-    const Kw = 8.0;
+    const Kw = 3.0;
     const awx = Kw*(wdx - S.w[0]), awy = Kw*(wdy - S.w[1]);
     if (!L.attSat) { L.tauI[0] = clamp(L.tauI[0] + 0.15*c.It*(wdx - S.w[0])*dt*Kw, -0.5*tauMax, 0.5*tauMax);
     L.tauI[1] = clamp(L.tauI[1] + 0.15*c.It*(wdy - S.w[1])*dt*Kw, -0.5*tauMax, 0.5*tauMax); }
     // tau = It*alpha_d + w x (I w + H)
-    let tx = c.It*awx + (S.w[1]*Hz - S.w[2]*c.It*S.w[1]*0) + L.tauI[0];
-    let ty = c.It*awy + (-S.w[0]*Hz) + L.tauI[1];
+    let tx = c.It*awx + wdy*Hz + L.tauI[0];          // gyro feed-forward from the DESIRED rate (using the measured rate made it orbit)
+    let ty = c.It*awy - wdx*Hz + L.tauI[1];
     const tm = Math.hypot(tx, ty);
     L.attSat = tm > tauMax;
     if (tm > tauMax) { tx *= tauMax/tm; ty *= tauMax/tm; }
