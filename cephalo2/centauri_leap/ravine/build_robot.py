@@ -122,7 +122,7 @@ def build():
 
 
 def meshes():
-    import fast_simplification as FS
+    sys.path.insert(0, HERE); from lite import thin
     out = {}; meta = []; n0 = n1 = 0
     for k in KINDS:
         g, parts, _ = groups(k)
@@ -130,9 +130,9 @@ def meshes():
             org = g[o]["org"]; cols = {}
             for p, R, t in lst:
                 v, f = C.mesh_of(p["solid"]); v = v @ R.T + t - org; ext = np.ptp(v, axis=0).max(); n0 += len(f)
-                if ext < 9 or (ext < 26 and not p["printed"] and p["mass"] is not None and p["mass"] < .006): continue        # screws, inserts, clips
-                tgt = int(np.clip(ext * 3.2, 60, 700))
-                if len(f) > tgt: v, f = FS.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tgt, agg=5)
+                if ext < 13 or (ext < 34 and not p["printed"] and p["mass"] is not None and p["mass"] < .006): continue        # screws, inserts, clips
+                tgt = int(np.clip(ext * 3.0, 40, 520))
+                if len(f) > tgt: v, f = thin(v, f, tgt)
                 cols.setdefault(p["col"], []).append((v, f)); n1 += len(f)
             for c, l in cols.items():
                 vs, fs, n = [], [], 0
