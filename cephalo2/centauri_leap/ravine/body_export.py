@@ -13,9 +13,6 @@ QF = {i: A.D_([-35, 0, -85, 0, 90, 0, -50, 0]) for i in range(1, 7)}; QF[0] = A.
 arms = {i: A.arm_mesh(i, Q[i]) for i in range(8)}
 base = {n: trimesh.Trimesh(Z[n + "_v"], Z[n + "_f"], process=True) for n in ("shell", "trim", "receiver", "c2_body")}
 
-_n = os.path.join(HERE, "../shell_v41/shell_v41.npz")                  # shell v4.1 (no front hip pod) when it is there
-if os.path.exists(_n): N = np.load(_n); base["shell"] = trimesh.Trimesh(N["v"].astype(float), N["f"], process=True); base["trim"] = trimesh.Trimesh(N["trim_v"].astype(float), N["trim_f"], process=True)
-
 
 def links(q, i):
     """arm i as (rigid link meshes, colour): the 9 straight links plus the hand, for hulls and drawing."""
