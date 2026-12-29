@@ -80,7 +80,7 @@ RT = {k: reach_table(k) for k in ("fore", "hind")}
 mj = lambda s: s ** 3 * (10 - 15 * s + 6 * s * s)
 
 P0 = dict(stride=0.16, Ts=0.60, Td=0.22, clear=0.035, margin=0.030, h=-0.012, wfoot=1.0, edge=1.0, waccx=1.0, wz=1.0, wpitch=1.0, xshift=0.0, kpj=420., kdj=8., kpst=60., kdst=2.5,
-          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6)
+          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30)
 
 
 def finite(pr, z):
@@ -235,7 +235,9 @@ class Plan:
         ah = np.zeros((n, 4))                                               # unloading ramp of a hoof about to lift
         for j in range(4):
             off = np.where(~s.f["con"][:, j])[0]; nx = np.searchsorted(off, np.arange(n)); t = np.where(nx < len(off), (off[np.minimum(nx, len(off) - 1)] if len(off) else 0) - np.arange(n), 9999) * h; ah[:, j] = np.where(s.f["con"][:, j], np.clip(t / s.P["ramp"], .025, 1), 0)
-        s.f["ph"] = ah
+        s.f["ph"] = ah; U = np.zeros((n, 4)); T_ = np.arange(n) * h                 # swing progress 0..1
+        for st in s.steps: a, b = np.searchsorted(T_, (st["t0"], st["t1"])); U[a:b, LEGS.index(st["l"])] = np.clip((T_[a:b] - st["t0"]) / (st["t1"] - st["t0"]), 0, 1)
+        s.f["u"] = U
     def com_offset(s):
         """whole-robot centre of mass in torso axes (world aligned) along the plan, from the model's own masses."""
         m, d = s.model(); out = np.zeros((s.n, 3)); st = 5; ks = np.arange(0, s.n, st)
@@ -323,8 +325,8 @@ class Walk:
         for j, l in enumerate(LEGS): set_leg(d, s.ji[l], pl.q[0, j], pl.th[0])
         mujoco.mj_forward(m, d); J = np.zeros((3, m.nv)); Js = [np.zeros((3, m.nv)) for _ in LEGS]; dz = np.zeros(4); tau = np.zeros((4, 4)); lam = np.ones(4); FM = np.zeros((m.nv, m.nv)); fcon = np.zeros(4); fz_f = np.zeros(4); Fd = np.zeros((4, 3))
         s.frames = []; mon = dict(lock=0., sq=np.zeros((4, 4)), pkf=np.zeros((4, 4)), wfr=np.zeros((4, 4)), I=0., Imin=0., E=0., slip=np.zeros(4), slipv=0., strike={}, grf=np.zeros(4), track=0., tz=0., tilt=0., acc=0., accn=0, jerk=0., tend=0., sat=0, headroom=1.)
-        J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau")], float); fell = None; cf = np.zeros(6)
-        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; ntime = 0.
+        J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau", "seek", "dive")], float); fell = None; cf = np.zeros(6)
+        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.
         last_v = np.zeros(3); w4 = np.sqrt(np.array([1., 1., 1.6, 30., 30., 10.]))
         for it in range(N):
             t = it * dt
@@ -332,7 +334,9 @@ class Walk:
                 h = dt * n2; kf = min(int(ph), pl.nf - 1); q = d.qpos[s.qads]; qd = d.qvel[s.dofs]; mujoco.mj_fullM(m, d, FM); fold = F["fold"][kf]
                 # ---- reflexes: the plan's clock slows to a stop when the walk is not where the plan thinks it is
                 con = F["con"][kf].copy(); fp = F["fp"][kf].copy(); phr = F["ph"][kf].copy(); xs = d.site_xpos[s.sites].copy(); com = d.subtree_com[1]; down = con & (fcon > 2)
-                cd = F["cd"][kf].copy(); cd[:2] += cdo
+                cd = F["cd"][kf].copy(); cd[:2] += cdo; U = F["u"][kf]
+                if rx:                                                               # reach for the ground at the end of a swing; a hoof that touches early is planted
+                    early = (early | ((U > .62) & (fcon > 6))) & ~con; fp[:, 2] -= np.where(con, 0, P["dive"] * np.clip((U - .7) / .3, 0, 1)); con |= early; phr[early] = 1.; down = con & (fcon > 2)
                 if rx:
                     vs = np.hypot(*(xs - xs0)[:, :2].T) / h; xs0 = xs; anch[down & ~hasp] = xs[down & ~hasp]; hasp = down.copy(); drift = np.where(down, np.hypot(*(xs - anch)[:, :2].T), 0); err = float(np.hypot(*(com[:2] - cd[:2]))); tl = mn[13]
                     late = late + h if (con & (fcon <= 2)).any() and ((phr < .999) & con).any() else 0.; sw = np.where(~con)[0]
@@ -361,7 +365,7 @@ class Walk:
                 rd = (r - r0) / h
                 bad = K.step(q, qd, d.xmat[1].reshape(3, 3).copy(), d.qpos[:3].copy(), d.qvel[:3].copy(), d.qvel[3:6].copy(), com.copy(), xs, J4, bias, M4, fcon, gT, gT, con, cd, F["vd"][kf] * r, F["ad"][kf] * r * r + F["vd"][kf] * rd, float(F["th"][kf]), float(F["thd"][kf]) * r, float(F["tha"][kf]) * r * r,
                              F["qv"][kf] * r, F["qa"][kf] * r * r, fold, fp, phr, s.geo, s.sgn, s.GEN, s.pk, s.rt, s.wf, G, s.M, gain, dz, lam, land, has, xw, mn, tau, dqo, Fd, s.muk)
-                ph += r; s.clock.append(ph)
+                ph += r; s.clock.append(ph); tw += h * (r < .5)
                 if ph >= pl.nf + 1: break
                 d.ctrl[s.acts] = tau; d.qfrc_applied[s.dofs[:, 3]] = gT
                 for j in s.fores:
@@ -388,7 +392,7 @@ class Walk:
         n = max(1, it // n2); T = max(it * dt, dt); X = float(d.qpos[0]); rms = np.sqrt(mon["sq"] / n)
         return dict(ok=fell is None, fell=fell, T=round(T, 2), x=round(X, 3), v=round(X / T, 4), peak=mon["pkf"].max(0).round(2).tolist(), peak_all=mon["pkf"].round(3).tolist(), rms=(rms / s.rt).max(0).round(2).tolist(), rms_all=(rms / s.rt).round(3).tolist(), speed=mon["wfr"].max(0).round(2).tolist(),
                     bus_A=round(mon["I"], 1), E=round(mon["E"], 0), cot=round(mon["E"] / (s.M * G * max(X, .1)), 2), slip_mm=(mon["slip"] * 1e3).round(0).tolist(), slip_v=round(mon["slipv"], 2), grf=mon["grf"].round(0).tolist(), track_mm=round(mon["track"] * 1e3, 1), tz_mm=round(mon["tz"] * 1e3, 1),
-                    tilt_deg=round(mon["tilt"] / D, 1), acc_rms=round(float(np.sqrt(mon["acc"] / max(mon["accn"], 1))), 3), lock_Nm=round(mon["lock"], 1), tendon_N=round(mon["tend"]), sat=mon["sat"] / n, events=s.events, strike={a: [round(b[0]), round(b[1], 2), round(b[2], 1)] for a, b in mon["strike"].items()})
+                    tilt_deg=round(mon["tilt"] / D, 1), acc_rms=round(float(np.sqrt(mon["acc"] / max(mon["accn"], 1))), 3), lock_Nm=round(mon["lock"], 1), tendon_N=round(mon["tend"]), sat=mon["sat"] / n, events=s.events, wait=round(tw, 2), strike={a: [round(b[0]), round(b[1], 2), round(b[2], 1)] for a, b in mon["strike"].items()})
 
 
 def gas_curve(k):
