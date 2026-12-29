@@ -8,6 +8,9 @@ b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 KIND = ["ground", "ledge", "rock", "fin", "roof", "wall", "loose"]
 
 
+import walker as W
+
+
 def course(c):
     V, F, P, L, nv = [], [], [], [], 0
     for p in c.p:
@@ -64,8 +67,7 @@ def walk(w, r, plan, before=None, extra=None, fps=25):
                 key.append(k)
         st.append(dict(k=key, q=np.c_[np.round(Q[key][:, :3] * 1e4), np.round(Q[key][:, 3:] * 1e4)].astype(int).ravel().tolist()))
     clean = lambda o: {k: (float(v) if isinstance(v, np.floating) else v) for k, v in o.items()}
-    ck = np.array(w.clock); tm = lambda t: round(float(np.searchsorted(ck, t / .002) * .002), 3)            # plan time -> real time (the reflexes stop the plan's clock)
-    ev = [[["hindL", "foreL", "hindR", "foreR"].index(s["l"]), tm(s["t0"]), tm(s["t1"]), *[round(float(v), 3) for v in s["b"]]] for s in plan.steps]
+    ev = [[["hindL", "foreL", "hindR", "foreR"].index(W.LEGS[j]), round(a, 3), round(b, 3), round(float(x), 3), round(float(y), 3), round(float(z), 3)] for j, a, b, x, y, z in w.landed]           # where and when each hoof really landed
     o = dict(n=n, dt=float(fr[1, 0] - fr[0, 0]), legs=LEGS, stride=A.shape[1], a=b64(np.clip(np.round(A), -32767, 32767).astype("<i2")), force=b64(np.clip(fc, 0, 32767).astype("<i2")), load=b64(np.clip(tq * 200, 0, 255).astype("u1")), gap=b64(np.clip(np.nan_to_num(g, nan=999), -99, 999).astype("<i2")), steps=ev, stones=st, res=clean(r), extra=extra or {})
     json.dump(o, open(os.path.join(OUT, "ravine_walk.json"), "w"), separators=(",", ":"), default=float); return o, g
 
