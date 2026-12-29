@@ -86,7 +86,7 @@ RT = {k: reach_table(k) for k in ("fore", "hind")}
 mj = lambda s: s ** 3 * (10 - 15 * s + 6 * s * s)
 
 P0 = dict(stride=0.16, Ts=0.60, Td=0.22, clear=0.035, margin=0.030, h=-0.012, wfoot=1.0, edge=1.0, waccx=1.0, wz=1.0, wpitch=1.0, xshift=0.0, kpj=420., kdj=8., kpst=60., kdst=2.5,
-          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06, brake=0.0, memo=0,
+          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06, brake=0.0, memo=0, firm=0,
           feel=0.018, gz=0.0, wary=0, hang=0.0, tip=0.0, ease=0, poise=0.0, guard=0.0, finish=9.0, median=0, stumble=0.0)
 
 
@@ -491,7 +491,7 @@ class Walk:
                     mujoco.mj_jacSite(m, d, J, None, s.sites[j]); ix = s.dofs[j]; k = s.sld[j]; J4[j] = J[:, ix]; J4[j, :, 3] += J[:, k]; bias[j] = d.qfrc_bias[ix]; bias[j, 3] += d.qfrc_bias[k]
                     if not con[j]: Ml = FM[s.ixg[j]]; Ml[:, 3] += FM[ix, k]; Ml[3] += FM[k, ix]; Ml[3, 3] += FM[k, k]; M4[j] = Ml
                     gT[j] = np.interp(q[j, 3], *s.gast[j])
-                rd = (r - r0) / h; seen[fcon > 2] = t; feff = np.where((fcon <= 2) & con & (t - seen < P["grip_hold"]), 2.5, fcon)                 # keep pushing on a hoof that bounced for an instant
+                rd = (r - r0) / h; seen[fcon > 2] = t; feff = np.where((fcon <= 2) & con & (t - seen < P["grip_hold"]), -2.5 if P["firm"] else 2.5, fcon)                 # keep pushing on a hoof that bounced for an instant
                 bad = K.step(q, qd, d.xmat[1].reshape(3, 3).copy(), d.qpos[:3].copy(), d.qvel[:3].copy(), d.qvel[3:6].copy(), com.copy(), xs, J4, bias, M4, feff, gT, gT, con, cd, F["vd"][kf] * r, F["ad"][kf] * r * r + F["vd"][kf] * rd, float(F["th"][kf]) + cth, float(F["thd"][kf]) * r, float(F["tha"][kf]) * r * r, float(F["ro"][kf]), float(F["rod"][kf]) * r, float(F["roa"][kf]) * r * r,
                              F["qv"][kf] * r, F["qa"][kf] * r * r, fold, fp, phr, s.geo, s.sgn, s.GEN, s.pk, s.rt, s.wf, G, s.M, gain, dz, lam, land, has, xw, mn, tau, dqo, Fd, s.muk)
                 ph = max(ph + r, 0.); s.clock.append(ph); tw += h * (r < .5)
