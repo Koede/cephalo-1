@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cephalo-0 flight sim</title>
+<meta name="claude:search" content="A touch-screen flight simulator for a spherical robot with three coaxial rotor sections. You fly it with two on-screen sticks, change wind, gusts, mass, drag and battery, and watch rotor loads, battery time and control limits. Looks like a small drone game with a live status panel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#9cc3e6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .card{background:rgba(14,22,32,.66);border-radius:10px;padding:7px 9px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #hud{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));font:11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;width:172px}
+  #hud b{font-weight:600}
+  #hud .row{display:flex;justify-content:space-between;gap:12px}
+  #chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px;max-width:210px}
+  .chip{font:600 11px system-ui;padding:2px 6px;border-radius:9px;background:#c0392b;color:#fff}
+  .chip.ok{background:#2f7d4f}
+  #rot{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 142px);display:flex;gap:10px;font:11px system-ui}
+  .bar{width:26px;height:74px;background:#0d141c;border-radius:5px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;right:0;bottom:0;background:#4fb3ff}
+  .bar u{position:absolute;left:0;right:0;height:2px;background:#ffd24d;bottom:92%}
+  .rl{text-align:center;margin-top:2px;font-size:10px;opacity:.85}
+  #top{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+  button{font:600 13px system-ui;color:#fff;background:rgba(14,22,32,.72);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 12px;touch-action:manipulation}
+  button:active{background:#2a3f57}
+  #go{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 6px);padding:13px 22px;font-size:15px;background:#2f7d4f;border-color:#59c488}
+  #go.land{background:#9a5a1d;border-color:#e0a050}
+  .stick{position:fixed;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);width:132px;height:132px;border-radius:50%;background:rgba(14,22,32,.38);border:2px solid rgba(255,255,255,.35)}
+  #sl{left:max(14px,env(safe-area-inset-left))} #sr{right:max(14px,env(safe-area-inset-right))}
+  .knob{position:absolute;left:43px;top:43px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .slab{position:absolute;left:0;right:0;text-align:center;font:600 10px system-ui;opacity:.8;top:-16px;color:#12202e}
+  #msg{position:fixed;left:50%;top:22%;transform:translateX(-50%);text-align:center;font:600 15px system-ui;background:rgba(160,30,20,.9);padding:10px 16px;border-radius:12px;display:none;max-width:80%}
+  #sheet{position:fixed;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:rgba(10,16,24,.94);border-radius:16px 16px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));display:none;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+  #sheet h3{margin:12px 0 6px;font:700 13px system-ui;letter-spacing:.04em;text-transform:uppercase;color:#8fc4ff}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font:14px system-ui}
+  .opt small{display:block;opacity:.65;font-size:11px}
+  .opt input[type=range]{width:46%}
+  .opt input[type=checkbox]{width:22px;height:22px}
+  select{font:14px system-ui;padding:6px;border-radius:8px;background:#16222f;color:#fff;border:1px solid #3a5068}
+  table{border-collapse:collapse;width:100%;font:12px ui-monospace,Menlo,monospace}
+  td,th{padding:3px 5px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right} th{opacity:.7;font-weight:600} td:first-child,th:first-child{text-align:left}
+  .note{font:12px/1.45 system-ui;opacity:.82;margin:6px 0}
+  .good{color:#7ee0a0}.warn{color:#ffd24d}.bad{color:#ff8a7a}
+  @media (max-height:520px){
+    #rot{left:196px;top:max(8px,env(safe-area-inset-top))} .bar{height:52px}
+    .stick{width:116px;height:116px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 40px)} .knob{left:35px;top:35px}
+    #go{padding:9px 16px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 4px)}
+    #sheet{max-height:92%}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="card"></div>
+<div id="rot" class="card"></div>
+<div id="top"><button id="bset">Setup</button><button id="bcam">Camera</button><button id="bpause">Pause</button></div>
+<div class="stick" id="sl"><div class="slab">climb / turn</div><div class="knob"></div></div>
+<div class="stick" id="sr"><div class="slab">move</div><div class="knob"></div></div>
+<button id="go">Take off</button>
+<div id="msg"></div>
+<div id="sheet"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*SIMCORE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>
