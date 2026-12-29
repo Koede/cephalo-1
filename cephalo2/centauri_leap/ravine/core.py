@@ -67,14 +67,14 @@ def nnls_as(H, g, x):
 
 
 @njit(cache=True, fastmath=True)
-def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con, cd, vd, ad, th, thd, tha, qv, qa, fold, fp, ph, geo, sgn, GEN, pk, rt, wf, G9, M, gain, st_dz, lam, land, has, x, mon, tau, dqo, Fd, mu_k):
+def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con, cd, vd, ad, th, thd, tha, ro, rod, roa, qv, qa, fold, fp, ph, geo, sgn, GEN, pk, rt, wf, G9, M, gain, st_dz, lam, land, has, x, mon, tau, dqo, Fd, mu_k):
     kpj, kdj, kpst, kdst, kpc, kdc, kpr, kdr, wtau, seek, dive = gain; dt = 0.002
     w = R @ wl; rx = com - pos; vc = np.array([v0[0] + w[1] * rx[2] - w[2] * rx[1], v0[1] + w[2] * rx[0] - w[0] * rx[2], v0[2] + w[0] * rx[1] - w[1] * rx[0]])
     wr = np.empty(6)
     for i in range(3): wr[i] = M * (min(5., max(-5., ad[i] + kpc * (cd[i] - com[i]) + kdc * (vd[i] - vc[i]))) + (G9 if i == 2 else 0.))
-    c, s = cos(th), sin(th); E = R @ np.array([[c, 0., -s], [0., 1., 0.], [s, 0., c]]); e = np.array([-.5 * (E[2, 1] - E[1, 2]), -.5 * (E[0, 2] - E[2, 0]), -.5 * (E[1, 0] - E[0, 1])])
+    c, s = cos(th), sin(th); cr, sr = cos(ro), sin(ro); Rd = np.array([[c, s * sr, s * cr], [0., cr, -sr], [-s, c * sr, c * cr]]); E = R @ Rd.T; e = np.array([-.5 * (E[2, 1] - E[1, 2]), -.5 * (E[0, 2] - E[2, 0]), -.5 * (E[1, 0] - E[0, 1])])
     for i in range(3): wr[3 + i] = kpr * e[i] - kdr * w[i]
-    wr[4] += kdr * thd + 2.2 * tha; mon[0] = max(mon[0], sqrt(e[0] ** 2 + e[1] ** 2 + e[2] ** 2)); mon[13] = sqrt(e[0] ** 2 + e[1] ** 2 + e[2] ** 2)
+    wr[4] += kdr * thd + 2.2 * tha; wr[3] += kdr * rod + 1.1 * roa; mon[0] = max(mon[0], sqrt(e[0] ** 2 + e[1] ** 2 + e[2] ** 2)); mon[13] = sqrt(e[0] ** 2 + e[1] ** 2 + e[2] ** 2)
     sc = np.array([1 / (M * 9.8), 1 / (M * 9.8), 1.2649 / (M * 9.8), 5.4772 / 60, 5.4772 / 60, 3.1623 / 60]); B = np.zeros((38, 16)); b = np.zeros(38)
     for i in range(6): b[i] = wr[i] * sc[i]
     for j in range(4):
@@ -121,3 +121,45 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
     mon[1] += P * dt; mon[2] = max(mon[2], P / 39.6); mon[3] = min(mon[3], P / 39.6); mon[4] += sat
     h = sqrt((com[0] - cd[0]) ** 2 + (com[1] - cd[1]) ** 2); mon[5] = max(mon[5], h); mon[6] = max(mon[6], abs(com[2] - cd[2]))
     return mon[13] > .6 or com[2] < cd[2] - .16 or h > .25
+
+
+@njit(cache=True, fastmath=True)
+def pick(Z, C, tx0, ty0, x0, y0, zp, a, b):
+    """best cell for a hoof wanted at (x0, y0): cost, x, y, z (10 mm map)."""
+    nx, ny = Z.shape; i0 = min(max(int(round((x0 - tx0) / .01)), 0), nx - 1); j0 = min(max(int(round((y0 - ty0) / .01)), b), ny - 1 - b); m = 1e9; X = Y = z = 0.
+    for i in range(max(i0 - a, 0), min(i0 + a, nx - 1) + 1):
+        x = tx0 + i * .01
+        for j in range(j0 - b, j0 + b + 1):
+            y = ty0 + j * .01; d = abs(Z[i, j] - zp); c = C[i, j] + .35 * ((x - x0) / .05) ** 2 + .35 * ((y - y0) / .03) ** 2 + 3 * d + 80 * max(d - .13, 0.)
+            if c < m: m = c; X = x; Y = y; z = Z[i, j]
+    return m, X, Y, z
+
+
+@njit(cache=True, fastmath=True)
+def cycles(Z, C, tx0, ty0, xs, ss, rest, piv, fore, rx, rlo, rhi, hoof, lift):
+    """cost of one gait cycle from body position xs[i] with stride ss[k]: footing of the four landings, and by how much the legs
+    would run out of reach (best body height and pitch) in each of the four swings."""
+    out = np.zeros((len(xs), len(ss)))
+    for ii in range(len(xs)):
+        X = xs[ii]
+        for kk in range(len(ss)):
+            S = ss[kk]; F = np.zeros((4, 3)); N = np.zeros((4, 3)); cost = 0.
+            for l in range(4):
+                xo = X + rest[l, 0] - S + S * (l + 1) / 4 + .375 * S; _, F[l, 0], F[l, 1], F[l, 2] = pick(Z, C, tx0, ty0, xo, rest[l, 1], Z[min(max(int(round((xo - tx0) / .01)), 0), Z.shape[0] - 1), int(round((rest[l, 1] - ty0) / .01))], 6, 3)
+                c, N[l, 0], N[l, 1], N[l, 2] = pick(Z, C, tx0, ty0, xo + S, rest[l, 1], F[l, 2], 6, 3); cost += c
+            for s in range(4):                                            # hoof s in the air
+                Xb = X + S * (s + .5) / 4; best = 1e9; zt = max(F[s, 2], N[s, 2])
+                for e in range(9):
+                    u = e / 8.; i = min(max(int(round((F[s, 0] + (N[s, 0] - F[s, 0]) * u - tx0) / .01)), 0), Z.shape[0] - 1); j = int(round((F[s, 1] + (N[s, 1] - F[s, 1]) * u - ty0) / .01)); zt = max(zt, Z[i, j])
+                for q in range(-7, 8):
+                    th = q * .035; lo = -1e9; hi = 1e9
+                    for l in range(4):
+                        if l == s: f = .5 * (F[s, 0] + N[s, 0]); zf = zt + lift
+                        else: f = N[l, 0] if l < s else F[l, 0]; zf = N[l, 2] if l < s else F[l, 2]
+                        o = f - Xb - piv[l, 0]; r = 0 if fore[l] else 1; base = zf + hoof - piv[l, 2] + piv[l, 0] * th
+                        lo = max(lo, base + np.interp(o, rx, rlo[r]) + .012)
+                        if l != s: hi = min(hi, base + np.interp(o, rx, rhi[r]) - .012)
+                    best = min(best, 700. * max(lo - hi, 0.) + 6. * th * th)
+                cost += best
+            out[ii, kk] = cost
+    return out

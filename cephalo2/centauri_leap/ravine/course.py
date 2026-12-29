@@ -140,8 +140,10 @@ class Terrain:
         s.c = course; s.res = res; s.x0 = x0; s.y0 = -half; s.nx = int((course.x_end + 0.2 - x0) / res) + 1; s.ny = int(2 * half / res) + 1
         X, Y = np.meshgrid(x0 + np.arange(s.nx) * res, s.y0 + np.arange(s.ny) * res, indexing="ij")
         s.H = np.full(X.shape, -5.0); s.R = np.full(X.shape, 9.0)
+        s.L = np.zeros(X.shape)                                              # loose stones: 1 where a hoof would step on one
         for p in course.p:
-            if p["kind"] in ("loose",): continue
+            if p["kind"] == "loose":
+                r = float(np.hypot(p["v"][:, 0], p["v"][:, 1]).max()); s.L = np.maximum(s.L, np.clip((r + .034 - np.hypot(X - p["pos"][0], Y - p["pos"][1])) / .012, 0, 1)); continue
             v = p["v"]; i0, i1 = [int(np.clip(np.floor((a - x0) / res), 0, s.nx)) for a in (v[:, 0].min(), v[:, 0].max() + res)]; j0, j1 = [int(np.clip(np.floor((a - s.y0) / res), 0, s.ny)) for a in (v[:, 1].min(), v[:, 1].max() + res)]
             if i1 <= i0 or j1 <= j0: continue
             x, y = X[i0:i1, j0:j1], Y[i0:i1, j0:j1]; eq = ConvexHull(v).equations; top = np.full(x.shape, 1e9); bot = np.full(x.shape, -1e9); ok = np.ones(x.shape, bool)
@@ -163,7 +165,7 @@ class Terrain:
 
 def ravine(seed=3, **k):
     """the full course, about 8 m."""
-    P = dict(rubble=0.055, step1=0.07, step2=0.08, win_W=0.66, win_H=0.86, tun_W=0.70, tun_H=0.735, drop1=0.06, drop2=0.09, loose=26); P.update(k)
+    P = dict(rubble=0.065, step1=0.08, step2=0.10, win_W=0.60, win_H=0.84, tun_W=0.64, tun_H=0.725, drop1=0.08, drop2=0.12, loose=26); P.update(k)
     c = Course(seed); z1 = P["step1"]; z2 = z1 + P["step2"]; z3 = z2 - P["drop1"]; z4 = z3 - P["drop2"]
     c.ground(-1.6, 2.45, 0.0, .62); c.rubble(0.75, 2.25, 0.0, 0.012, P["rubble"])
     c.ledge_edge(2.45, z1, 0.0, True); c.ground(2.45, 3.0, z1, .5); c.ledge_edge(3.0, z2, z1, True)
