@@ -147,7 +147,7 @@ window.initRavine = async function () {
   const val = new Float64Array(S), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Z = new T.Vector3(0, 0, 1), q1 = new T.Quaternion();
   function sample(tt) { const u = Math.min(N - 1.0001, Math.max(0, tt / DT)), i = Math.floor(u), a = u - i, i0 = Math.max(0, i - 1) * S, i1 = i * S, i2 = (i + 1) * S, i3 = Math.min(N - 1, i + 2) * S, a2 = a * a, a3 = a2 * a;
     for (let k = 0; k < S; k++) { const p0 = A[i0 + k], p1 = A[i1 + k], p2 = A[i2 + k], p3 = A[i3 + k]; val[k] = 0.5 * (2 * p1 + (p2 - p0) * a + (2 * p0 - 5 * p1 + 4 * p2 - p3) * a2 + (3 * p1 - p0 - 3 * p2 + p3) * a3); } return i; }
-  const secs = C.sections; let curSec = -1;
+  const secs = C.sections; let curSec = -1, pin = -1;      // pin: the section just tapped, shown from its run-up on
   const live = $("rv-live"), JN = ["Sideways", "Twist", "Pivot", "Flex"];
   live.innerHTML = '<div class="lg-h"></div>' + JN.map(n => `<div class="lg-h">${n}</div>`).join("") + ["Fore left", "Fore right", "Hind left", "Hind right"].map((n, l) => `<div class="lg-n">${n}</div>` + JN.map((_, j) => `<div class="bar"><i id="rl${l}${j}"></i></div>`).join("")).join("");
   const bars = [0, 1, 2, 3].map(l => [0, 1, 2, 3].map(j => $("rl" + l + j)));
@@ -164,6 +164,7 @@ window.initRavine = async function () {
     if (force || now - lastTxt > 90) { lastTxt = now;
       const x = torso.position.x + 0.12, b = Math.max(0, i - 12) * S, e = Math.min(N - 1, i + 12) * S, v = (A[e] - A[b]) * s4 / ((e - b) / S * DT);
       let c = secs.findIndex(z => x >= z[1] && x < z[2]); if (c < 0) c = x < secs[0][1] ? 0 : secs.length - 1;
+      if (c < pin && pin - c < 2) c = pin; else pin = -1;
       if (c !== curSec) { curSec = c; $("rv-sec").textContent = secs[c][0]; document.querySelectorAll("#rv-jump button").forEach((b2, j) => { b2.setAttribute("aria-pressed", j === c); if (j === c && b2.parentNode.scrollWidth > b2.parentNode.clientWidth) b2.parentNode.scrollTo({ left: b2.offsetLeft - 60, behavior: "smooth" }); }); }
       const gr = GP[i * 2], gs = GP[i * 2 + 1], g = [gr < 119 ? `roof gap ${gr} mm` : "", gs < 119 ? `side gap ${gs} mm` : ""].filter(Boolean).join(", ");
       if (g !== shownGap) { shownGap = g; $("rv-gap").textContent = g; $("rv-gap").hidden = !g; $("rv-gap").classList.toggle("tight", Math.min(gr, gs) < 12); }
@@ -182,10 +183,10 @@ window.initRavine = async function () {
   const playBtn = $("rv-play"), setPlay = (p) => { playing = p; playBtn.textContent = p ? "Pause" : "Play"; }; setPlay(playing);
   playBtn.addEventListener("click", () => { if (!playing && t >= T1 - 0.01) t = 0; setPlay(!playing); });
   let scrubbing = false; const sc = $("rv-scrub");
-  sc.addEventListener("input", () => { t = T1 * sc.value / 1000; scrubbing = true; setPlay(false); apply(t, true); }); sc.addEventListener("change", () => { scrubbing = false; });
+  sc.addEventListener("input", () => { pin = -1; t = T1 * sc.value / 1000; scrubbing = true; setPlay(false); apply(t, true); }); sc.addEventListener("change", () => { scrubbing = false; });
   $("rv-jump").innerHTML = secs.map((z, i) => `<button type="button" data-i="${i}">${z[0]}</button>`).join("");
   const timeAt = (x) => { for (let i = 0; i < N; i++) if (A[i * S] / 5e3 + 4 + 0.35 >= x) return i * DT; return T1; };
-  document.querySelectorAll("#rv-jump button").forEach(b => b.addEventListener("click", () => { t = secs[+b.dataset.i][1] <= 0 ? 0 : timeAt(secs[+b.dataset.i][1]); apply(t, true); setCam(mode); setPlay(true); }));
+  document.querySelectorAll("#rv-jump button").forEach(b => b.addEventListener("click", () => { t = secs[+b.dataset.i][1] <= 0 ? 0 : timeAt(secs[+b.dataset.i][1]); pin = +b.dataset.i; apply(t, true); setCam(mode); setPlay(true); }));
   const tog = (id, f) => $(id).addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); f(on); });
   tog("rv-force", on => { showForce = on; if (!on) arrows.forEach(a => a.visible = false); apply(t, true); });
   tog("rv-arms", on => { arms.fans.visible = on; arms.tuck.visible = !on; $("rv-armnote").hidden = !on; });
@@ -220,5 +221,5 @@ window.initRavine = async function () {
   apply(0, true); setCam("follow"); load.hidden = true; resize(); start();
   if (window.IntersectionObserver) new IntersectionObserver(([e]) => { if (e.isIntersecting && !stage.closest("section[hidden]")) start(); else stop(); }).observe(canvas);
   const setWalk = (w) => { const x = torso.position.x; prints.forEach(p => scene.remove(p.m)); load2(w); prints = makePrints(W); t = x < 0.05 ? 0 : (() => { for (let i = 0; i < N; i++) if (A[i * S] / 5e3 + 4 >= x) return i * DT; return 0; })(); apply(t, true); setCam(mode); };
-  return { start, stop, setWalk, course: C, get walk() { return W; }, seek: (x) => { t = x; apply(t, true); }, view: setCam, play: setPlay, time: () => t, info: renderer.info };
+  return { start, stop, setWalk, course: C, get walk() { return W; }, seek: (x) => { t = x; pin = -1; apply(t, true); }, view: setCam, play: setPlay, time: () => t, info: renderer.info };
 };
