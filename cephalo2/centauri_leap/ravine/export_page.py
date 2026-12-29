@@ -53,7 +53,7 @@ def gaps(w, frames, nq):
     return out
 
 
-def walk(w, r, plan, before=None, extra=None, fps=25):
+def walk(w, r, plan, before=None, extra=None, fps=25, name="ravine_walk.json", shoves=None):
     nq = w.m.nq; fr = np.array(w.frames); n = len(fr); g = gaps(w, fr, nq); np.save("/tmp/gaps.npy", g); q = fr[:, 1:1 + nq]
     LEGS = ("foreL", "foreR", "hindL", "hindR"); J = [w.ji[l][j][0] for l in LEGS for j in ("abd", "yaw", "q0", "q1", "sl", "hp", "hr") + (("fold",) if l[:4] == "fore" else ())]; root = w.m.joint("root").qposadr[0]
     A = np.c_[(q[:, root:root + 3] - [4, 0, 0]) * 5e3, q[:, root + 3:root + 7] * 3e4, q[:, J] * 1e4]; wl = [["hindL", "foreL", "hindR", "foreR"].index(l) for l in LEGS]
@@ -68,11 +68,16 @@ def walk(w, r, plan, before=None, extra=None, fps=25):
         st.append(dict(k=key, q=np.c_[np.round(Q[key][:, :3] * 1e4), np.round(Q[key][:, 3:] * 1e4)].astype(int).ravel().tolist()))
     clean = lambda o: {k: (float(v) if isinstance(v, np.floating) else v) for k, v in o.items()}
     ev = [[["hindL", "foreL", "hindR", "foreR"].index(W.LEGS[j]), round(a, 3), round(b, 3), round(float(x), 3), round(float(y), 3), round(float(z), 3)] for j, a, b, x, y, z in w.landed]           # where and when each hoof really landed
-    o = dict(n=n, dt=float(fr[1, 0] - fr[0, 0]), legs=LEGS, stride=A.shape[1], a=b64(np.clip(np.round(A), -32767, 32767).astype("<i2")), force=b64(np.clip(fc, 0, 32767).astype("<i2")), load=b64(np.clip(tq * 200, 0, 255).astype("u1")), gap=b64(np.clip(np.nan_to_num(g, nan=999), -99, 999).astype("<i2")), steps=ev, stones=st, res=clean(r), extra=extra or {})
-    json.dump(o, open(os.path.join(OUT, "ravine_walk.json"), "w"), separators=(",", ":"), default=float); return o, g
+    o = dict(n=n, dt=float(fr[1, 0] - fr[0, 0]), legs=LEGS, stride=A.shape[1], a=b64(np.clip(np.round(A), -32767, 32767).astype("<i2")), force=b64(np.clip(fc, 0, 32767).astype("<i2")), load=b64(np.clip(tq * 200, 0, 255).astype("u1")), gap=b64(np.clip(np.nan_to_num(g, nan=999), -99, 999).astype("<i2")), steps=ev, stones=st, res=clean(r), extra=extra or {}, **(dict(shoves=shoves) if shoves else {}))
+    json.dump(o, open(os.path.join(OUT, name), "w"), separators=(",", ":"), default=float); return o, g
 
 
 if __name__ == "__main__":
     import course as CO, walker as W, time
     P = dict(W.P0, stride=.18, Ts=.5, Td=.15); P.update(json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}); c = CO.ravine(); T = CO.Terrain(c); pl = W.Plan(T, P, x_goal=8.0, body=W.body_env(c)); w = W.Walk(c, pl, P); w.c = c; r = w.run(); print({k: v for k, v in r.items() if not k.endswith("_all")})
+    if "hard" in sys.argv:                                                       # the same ravine, planned on a map 10 mm wrong, with a shove of 8 N s every 8 s
+        g_ = np.random.default_rng(903); T = CO.Terrain(c).misread(.010, g_); ang = g_.uniform(0, 2 * np.pi, 40); pl = W.Plan(T, P, x_goal=8.0, body=W.body_env(c))
+        def kick(t, d): k = int(t // 8); f = 40. if t > 4 and t % 8 < .2 else 0.; d.xfrc_applied[1, 0] = f * np.cos(ang[k]); d.xfrc_applied[1, 1] = f * np.sin(ang[k])
+        w = W.Walk(c, pl, P, kick=kick); w.c = c; r = w.run(); print({k: v for k, v in r.items() if not k.endswith("_all")})
+        o, g = walk(w, r, pl, name="ravine_hard.json", shoves=[[8. * k, round(float(ang[k]), 2)] for k in range(1, int(r["T"] // 8) + 1)], extra=dict(walknote="The same ravine, planned on a map that is 10 mm wrong, like one from a camera, with a shove of 8 N s every 8 seconds from a random side. The label on the picture says what the robot is dealing with.")); print("tightest roof / side mm", g.min(0)); sys.exit()
     course(c); robot(); o, g = walk(w, r, pl, extra=json.load(open(os.path.join(HERE, "page_extra.json"))) if os.path.exists(os.path.join(HERE, "page_extra.json")) else None); print("tightest roof / side mm", g.min(0)); [print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "KB") for f in sorted(os.listdir(OUT))]

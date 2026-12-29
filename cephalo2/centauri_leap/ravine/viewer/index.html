@@ -122,10 +122,11 @@ th.n{text-align:right!important}
         <div style="position:relative;min-width:0">
           <canvas id="rv-view" aria-label="3D replay of the robot walking the ravine"></canvas>
           <p id="rv-load">Loading the ravine</p>
-          <div class="tag"><span id="rv-sec">Basin start</span><span id="rv-gap" hidden></span></div>
+          <div class="tag"><span id="rv-sec">Basin start</span><span id="rv-gap" hidden></span><span id="rv-note" hidden></span></div>
         </div>
         <div id="rv-jump" role="group" aria-label="Jump to a section"></div>
         <div class="hud rv-hud">
+          <div class="grp" id="rv-tests" role="group" aria-label="Which walk"><button type="button" data-test="ravine_walk.json" aria-pressed="true">Exact map</button><button type="button" data-test="ravine_hard.json" aria-pressed="false">Wrong map and shoves</button></div>
           <button id="rv-play" type="button">Pause</button>
           <input id="rv-scrub" type="range" min="0" max="1000" value="0" aria-label="Time" style="flex:1 1 200px;min-width:0;accent-color:var(--accent)">
           <span class="clock"><span id="rv-clock">0.0 s</span> <span id="rv-vel"></span></span>
@@ -235,6 +236,12 @@ th.n{text-align:right!important}
       [["Hardest hoof landing", f(Math.max(...r.grf)) + " N"], ["Battery current, peak", f(r.bus_A) + " A"], ["Average power", f(r.E / r.T) + " W"], ["Elbow and hock tendon, peak", f(r.tendon_N) + " N, " + f(16000 / r.tendon_N, 0) + "x to spare"], ["Carpus lock, peak", f(r.lock_Nm, 1) + " N m"], ["Body or arm touches on rock", Object.keys(r.strike).filter(k => k.startsWith("b_")).length || "none"]].map(([a, b]) => `<tr><td>${a}</td><td class="n" colspan="3">${b}</td></tr>`).join("") + '<tr><td colspan="4" class="note">Heating is average (RMS) torque against the motor\'s rated torque: under 100 % it can walk all day, over it only for a while. Top speed is against the motor\'s no-load speed.</td></tr>';
     for (const [id, l] of [["rv-how", x.how], ["rv-est", x.est]]) $(id).innerHTML = (l || []).map(s => `<li>${esc(s)}</li>`).join("");
   }
+  const walks = {};
+  document.querySelectorAll("#rv-tests button").forEach(b => b.addEventListener("click", async () => {
+    if (!rv || b.getAttribute("aria-pressed") === "true") return; const n = b.dataset.test;
+    try { if (!walks[n]) { b.textContent = "Loading"; const r = await fetch(n); if (!r.ok) throw 0; walks[n] = await r.json(); } } catch (e) { b.textContent = "Did not load, tap again"; return; }
+    b.textContent = n.includes("hard") ? "Wrong map and shoves" : "Exact map"; document.querySelectorAll("#rv-tests button").forEach(z => z.setAttribute("aria-pressed", z === b));
+    rv.setWalk(walks[n]); cards({ res: walks[n].res, extra: { ...walks["ravine_walk.json"].extra, ...walks[n].extra } }); }));
   async function show() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ravine";
     for (const n of views) { $(n).hidden = n !== v; $("sub-" + n).hidden = n !== v; n === v ? $("tab-" + n).setAttribute("aria-current", "true") : $("tab-" + n).removeAttribute("aria-current"); }
@@ -242,7 +249,7 @@ th.n{text-align:right!important}
     if (v === "ravine" && rv) rv.start(); if (v === "leap" && rv) rv.stop();
     if (!started[v]) { started[v] = true;
       if (!window.THREE) { const e = v === "leap" ? $("leap").querySelector(".stage") : $("rv-load"); e.textContent = "The 3D library did not load. Check the connection and reload."; return; }
-      if (v === "leap") await initLeap(); else { rv = await initRavine(); window.rv = rv; if (rv) { cards(rv.walk); if ($("ravine").hidden) rv.stop(); } } }
+      if (v === "leap") await initLeap(); else { rv = await initRavine(); window.rv = rv; if (rv) { walks["ravine_walk.json"] = rv.walk; cards(rv.walk); if ($("ravine").hidden) rv.stop(); } } }
   }
   addEventListener("hashchange", show); show();
 }

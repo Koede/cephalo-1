@@ -133,12 +133,16 @@ window.initRavine = async function () {
     return { k, s, N, fore: k === "fore" };
   });
   // hoof prints: where every step landed
-  const prints = (() => { const g = new T.RingGeometry(0.014, 0.024, 16), col = [0xffffff, 0xffe08a, 0xffffff, 0xffe08a]; return W.steps.map(([l, t0, t1, x, y, z]) => { const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: col[l], transparent: true, opacity: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, side: T.DoubleSide })); m.position.set(x, y, z + 0.003); m.visible = false; scene.add(m); return { m, t0, t1 }; }); })();
+  const makePrints = (W) => { const g = new T.RingGeometry(0.014, 0.024, 16), col = [0xffffff, 0xffe08a, 0xffffff, 0xffe08a]; return W.steps.map(([l, t0, t1, x, y, z]) => { const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: col[l], transparent: true, opacity: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, side: T.DoubleSide })); m.position.set(x, y, z + 0.003); m.visible = false; scene.add(m); return { m, t0, t1 }; }); }; let prints = makePrints(W);
   const arrows = W.legs.map(() => { const g = new T.Group(), m = new T.MeshBasicMaterial({ color: 0x1f6fb2 }), a = new T.Mesh(new T.CylinderGeometry(0.006, 0.006, 1, 8), m), h = new T.Mesh(new T.ConeGeometry(0.016, 0.04, 10), m); a.rotation.x = h.rotation.x = Math.PI / 2; g.add(a, h); g.userData = { a, h }; g.visible = false; scene.add(g); return g; });
   let showForce = false;
 
   // ---------- playback: cubic between the 25 frames a second
-  const A = new Int16Array(raw(W.a)), F = new Int16Array(raw(W.force)), LD = new Uint8Array(raw(W.load)), GP = new Int16Array(raw(W.gap)), S = W.stride, N = W.n, DT = W.dt, T1 = (N - 1) * DT;
+  let A, F, LD, GP, S, N, DT, T1, notes;
+  const NOTE = { slip: "Hoof slides", slid: "Hoof slid", push: "Knocked off balance", replan: "Plans again from here", late: "Feels for the ground", missed: "Missed its spot", stumble: "Trips, lifts the hoof over", catch: "Puts the hoof down" };
+  function load2(w) { W = w; A = new Int16Array(raw(W.a)); F = new Int16Array(raw(W.force)); LD = new Uint8Array(raw(W.load)); GP = new Int16Array(raw(W.gap)); S = W.stride; N = W.n; DT = W.dt; T1 = (N - 1) * DT;
+    notes = (W.shoves || []).map(([a]) => [a, "Shoved"]).concat((W.res.events || []).map(([a, k]) => [a, NOTE[k.split(" ")[0]]]).filter(e => e[1])).sort((a, b) => a[0] - b[0]); }
+  load2(W);
   let t = 0, speed = 2, playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, mode = "follow";
   const val = new Float64Array(S), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Z = new T.Vector3(0, 0, 1), q1 = new T.Quaternion();
   function sample(tt) { const u = Math.min(N - 1.0001, Math.max(0, tt / DT)), i = Math.floor(u), a = u - i, i0 = Math.max(0, i - 1) * S, i1 = i * S, i2 = (i + 1) * S, i3 = Math.min(N - 1, i + 2) * S, a2 = a * a, a3 = a2 * a;
@@ -147,7 +151,7 @@ window.initRavine = async function () {
   const live = $("rv-live"), JN = ["Sideways", "Twist", "Pivot", "Flex"];
   live.innerHTML = '<div class="lg-h"></div>' + JN.map(n => `<div class="lg-h">${n}</div>`).join("") + ["Fore left", "Fore right", "Hind left", "Hind right"].map((n, l) => `<div class="lg-n">${n}</div>` + JN.map((_, j) => `<div class="bar"><i id="rl${l}${j}"></i></div>`).join("")).join("");
   const bars = [0, 1, 2, 3].map(l => [0, 1, 2, 3].map(j => $("rl" + l + j)));
-  const hx = new T.Vector3(); let shownGap = "", lastTxt = 0;
+  const hx = new T.Vector3(); let shownGap = "", shownNote = "", lastTxt = 0;
   function apply(tt, force) {
     const i = sample(tt), s4 = 1 / 5e3; torso.position.set(val[0] * s4 + 4, val[1] * s4, val[2] * s4); torso.quaternion.set(val[4], val[5], val[6], val[3]).normalize();
     let k = 7; for (const L of legs) { const a = (j) => val[k + j] * 1e-4, n = L.N, s = L.s;
@@ -163,6 +167,7 @@ window.initRavine = async function () {
       if (c !== curSec) { curSec = c; $("rv-sec").textContent = secs[c][0]; document.querySelectorAll("#rv-jump button").forEach((b2, j) => { b2.setAttribute("aria-pressed", j === c); if (j === c && b2.parentNode.scrollWidth > b2.parentNode.clientWidth) b2.parentNode.scrollTo({ left: b2.offsetLeft - 60, behavior: "smooth" }); }); }
       const gr = GP[i * 2], gs = GP[i * 2 + 1], g = [gr < 119 ? `roof gap ${gr} mm` : "", gs < 119 ? `side gap ${gs} mm` : ""].filter(Boolean).join(", ");
       if (g !== shownGap) { shownGap = g; $("rv-gap").textContent = g; $("rv-gap").hidden = !g; $("rv-gap").classList.toggle("tight", Math.min(gr, gs) < 12); }
+      let nt = ""; for (const [a, k] of notes) { if (a > tt) break; if (tt - a < (k === "Shoved" ? 1.6 : 1.2)) nt = nt === "Shoved" && k !== "Plans again from here" ? nt : k; } if (nt !== shownNote) { shownNote = nt; $("rv-note").textContent = nt; $("rv-note").hidden = !nt; }
       $("rv-clock").textContent = tt.toFixed(1) + " s"; $("rv-vel").textContent = `${v.toFixed(2)} m/s`; if (!scrubbing) $("rv-scrub").value = Math.round(tt / T1 * 1000);
       for (let l = 0; l < 4; l++) for (let j = 0; j < 4; j++) { const f = LD[i * 16 + l * 4 + j] / 200, el = bars[l][j]; el.style.width = Math.min(100, f * 100) + "%"; el.className = f >= 0.98 ? "max" : f >= 0.8 ? "hot" : ""; } }
   }
@@ -214,5 +219,6 @@ window.initRavine = async function () {
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (!stage.closest("section[hidden]")) start(); });
   apply(0, true); setCam("follow"); load.hidden = true; resize(); start();
   if (window.IntersectionObserver) new IntersectionObserver(([e]) => { if (e.isIntersecting && !stage.closest("section[hidden]")) start(); else stop(); }).observe(canvas);
-  return { start, stop, course: C, walk: W, seek: (x) => { t = x; apply(t, true); }, view: setCam, play: setPlay, time: () => t, info: renderer.info };
+  const setWalk = (w) => { const x = torso.position.x; prints.forEach(p => scene.remove(p.m)); load2(w); prints = makePrints(W); t = x < 0.05 ? 0 : (() => { for (let i = 0; i < N; i++) if (A[i * S] / 5e3 + 4 >= x) return i * DT; return 0; })(); apply(t, true); setCam(mode); };
+  return { start, stop, setWalk, course: C, get walk() { return W; }, seek: (x) => { t = x; apply(t, true); }, view: setCam, play: setPlay, time: () => t, info: renderer.info };
 };
