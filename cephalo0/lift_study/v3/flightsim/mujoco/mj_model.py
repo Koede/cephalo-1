@@ -30,8 +30,10 @@ def ring_boxes(r, z, h, mass, n=12, name='ring', rgba='0.8 0.8 0.8 1', t=0.012):
     return '\n'.join(out)
 
 
-def build(total=8.69, mass_scale=1.0, batt_rotating=False, travel=0.03, cd='base', arm_m=0.60):
-    b = breakdown(total * mass_scale, arm_m * mass_scale if False else arm_m, batt_rotating=batt_rotating)
+def build(total=8.69, mass_scale=1.0, batt_rotating=False, travel=0.03, cd='base', arm_m=0.60, ballast=(0, 0, 0), slider_m=None):
+    """ballast = extra kg per section (cap, lower, upper) bolted at the blade tips, split over the two arms; it ADDS to the total.
+    slider_m overrides the sliding battery mass (the extra comes out of the fixed core so the total stays)."""
+    b = breakdown(total * mass_scale, arm_m, batt_m=(0.71 if slider_m is None else slider_m), batt_rotating=batt_rotating)
     k = mass_scale
     x = []
     x.append('<mujoco model="cephalo0">')
@@ -65,6 +67,11 @@ def build(total=8.69, mass_scale=1.0, batt_rotating=False, travel=0.03, cd='base
                 rad = r0 + 0.04 + 0.08 * j
                 x.append(f'<geom type="box" size="0.038 0.045 0.018" pos="{rad*math.cos(ar):.4f} {rad*math.sin(ar):.4f} 0" '
                          f'euler="{20*math.cos(ar):.1f} {20*math.sin(ar):.1f} {a0}" mass="{b["arm"]*k/5:.5f}" rgba="{cols[i]}" contype="0" conaffinity="0"/>')
+        if ballast[i] > 0:
+            rb = r0 + 0.04 + 0.08 * 4
+            for a0 in (0, 180):
+                ar = math.radians(a0)
+                x.append(f'<geom type="box" size="0.02 0.02 0.02" pos="{(rb+0.04)*math.cos(ar):.4f} {(rb+0.04)*math.sin(ar):.4f} 0" mass="{ballast[i]/2:.5f}" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0"/>')
         x.append('</body>')
     x.append('</body></worldbody>')
     x.append('<actuator>')

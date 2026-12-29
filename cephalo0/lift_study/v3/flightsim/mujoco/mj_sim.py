@@ -16,8 +16,8 @@ def quat_mul(a, b):
 
 class Flight:
     def __init__(self, mass_scale=1.0, drag30=False, travel=0.03, batt_rotating=False, lone=2, gyro=True,
-                 total=8.69, batt80=False, z0=3.0, spin_init=True, seed=0):
-        xml, self.b = build(total=total, mass_scale=mass_scale, batt_rotating=batt_rotating, travel=travel)
+                 total=8.69, batt80=False, z0=3.0, spin_init=True, seed=0, ballast=(0, 0, 0), slider_m=None, sat_aware=True):
+        xml, self.b = build(total=total, mass_scale=mass_scale, batt_rotating=batt_rotating, travel=travel, ballast=ballast, slider_m=slider_m)
         self.m = mujoco.MjModel.from_xml_string(xml)
         self.d = mujoco.MjData(self.m)
         m = self.m
@@ -52,6 +52,7 @@ class Flight:
         self.env = dict(wind=0.0, gust=0.0, dir=0.5)
         self.kLin, self.kQuad = 0.6 * (1.3 if drag30 else 1), 0.5 * 1.2 * 0.47 * math.pi * R_BALL**2 * (1.3 if drag30 else 1) + 0.01
         self.t = 0.0
+        self.sat_aware = sat_aware
         self.Kv, self.Kth, self.Kw, self.ffdes = 0.15, 0.6, 3.0, True
         if spin_init:  # start at the hover trim
             W = self.allocate(self.M * G, 0.0)
@@ -163,8 +164,17 @@ class Flight:
             # motor torques: speed loop + aero feed-forward, then one common yaw correction
             Qa = self.kQ * W**2
             base = Qa + np.array(self.Irot) * 8.0 * (c['Wd'] - W)
-            y = (self.yawTq - np.sum(self.s * base)) / 3
-            tmv = np.clip(base + self.s * y, -QMAX, QMAX)
+            if self.sat_aware:
+                # motors cannot exceed QMAX: clip the speed loop first, then spread the yaw correction over the motors that still have room
+                tmv = np.clip(base, 0.0, QMAX)
+                for _ in range(4):
+                    r = self.yawTq - float(np.sum(self.s * tmv))
+                    free = ((r * self.s > 0) & (tmv < QMAX - 1e-9)) | ((r * self.s < 0) & (tmv > 1e-9))
+                    if abs(r) < 1e-6 or not free.any(): break
+                    tmv = np.clip(tmv + self.s * free * r / free.sum(), 0.0, QMAX)
+            else:
+                y = (self.yawTq - np.sum(self.s * base)) / 3
+                tmv = np.clip(base + self.s * y, -QMAX, QMAX)
             for i, nm in enumerate(SECT):
                 d.ctrl[i] = self.s[i] * tmv[i]
             d.ctrl[3] = self.slider_cmd[0] if False else 0  # placeholder, set below
