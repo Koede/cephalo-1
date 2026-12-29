@@ -401,7 +401,7 @@ class Walk:
         mujoco.mj_forward(m, d); J = np.zeros((3, m.nv)); Js = [np.zeros((3, m.nv)) for _ in LEGS]; dz = np.zeros(4); tau = np.zeros((4, 4)); lam = np.ones(4); FM = np.zeros((m.nv, m.nv)); fcon = np.zeros(4); fz_f = np.zeros(4); Fd = np.zeros((4, 3))
         s.frames = []; mon = dict(lock=0., sq=np.zeros((4, 4)), pkf=np.zeros((4, 4)), wfr=np.zeros((4, 4)), I=0., Imin=0., E=0., slip=np.zeros(4), slipv=0., strike={}, grf=np.zeros(4), track=0., tz=0., tilt=0., acc=0., accn=0, jerk=0., tend=0., sat=0, headroom=1.)
         J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau", "seek", "dive")], float); fell = None; cf = np.zeros(6)
-        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); wait_ = 0.; tg_w = 0.; up = np.zeros(4); tbump = -9.; blocked = 0.; fin = False; was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; cdh = np.zeros(2); shr = np.ones(4); tdn = np.zeros(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
+        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); cdz = 0.; cth = 0.; cdp = np.zeros(2); cdp_t = np.zeros(2); wait_ = 0.; tg_w = 0.; up = np.zeros(4); tbump = -9.; blocked = 0.; pushes = []; fin = False; was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; cdh = np.zeros(2); shr = np.ones(4); tdn = np.zeros(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
         last_v = np.zeros(3); w4 = np.sqrt(np.array([1., 1., 1.6, 30., 30., 10.]))
         for it in range(N):
             t = it * dt
@@ -434,7 +434,11 @@ class Walk:
                     over = hold > 2.0 and (late > 0 or trip)                                 # waited long enough: whatever holds it up, plan again from this stance
                     if over: lost = True
                     if (late > 0 or trip or (lost and hold == 0 and (not len(sw) or U[sw[0]] < P["finish"]))) and not over:
-                        if hold == 0: s.events.append((round(t, 2), "late" if not trip and not lost else "settle" if not trip else "slip" if slipping else "push"))
+                        if hold == 0:
+                            s.events.append((round(t, 2), "late" if not trip and not lost else "settle" if not trip else "slip" if slipping else "push"))
+                            if s.events[-1][1] == "push" and P["stumble"] > 0:              # off the path again and again: the plan no longer fits, make a new one
+                                pushes = [p_ for p_ in pushes if t - p_ < 4.] + [t]
+                                if len(pushes) > 2: lost = True; pushes = []
                         hold += h; calm = 0.
                         if (trip or (lost and P["finish"] < 1)) and len(sw) and catch < 0 and rel <= 0: catch = int(sw[0]); s.events.append((round(t, 2), "catch " + LEGS[catch]))
                     elif hold > 0:
