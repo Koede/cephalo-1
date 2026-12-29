@@ -105,7 +105,7 @@ class Plan:
         s.g = lambda x, k: s.sec(x).get(k, par[k])
         s.footholds(x_goal, x0); s.com0 = np.array([0.0875, 0.0, 0.45]); s.coff = None; s.ws = {}
         T = terrain; j0, j1 = T.ij(0, -.26)[1], T.ij(0, .26)[1]; k0, k1 = T.ij(0, -.13)[1], T.ij(0, .13)[1]; from scipy import ndimage as N
-        s.roof1 = N.minimum_filter1d(T.R[:, j0:j1 + 1].min(1), 7); s.bel1 = N.maximum_filter1d(T.H[:, k0:k1 + 1].max(1), 9); s.ix = lambda x: min(max(int(round((x - T.x0) / T.res)), 0), T.nx - 1)
+        s.roof1 = N.minimum_filter1d(T.R[:, j0:j1 + 1].min(1), int(par.get("duck", 21))); s.bel1 = N.maximum_filter1d(T.H[:, k0:k1 + 1].max(1), 9); s.ix = lambda x: min(max(int(round((x - T.x0) / T.res)), 0), T.nx - 1)
         for it in range(2): s.horizontal(); s.vertical(); s.limbs(); s.com_offset()
         if par.get("repair", 1): s.repair(int(np.clip(2 * (x_goal - x0), 3, 6 if start else 14)))
         s.horizontal(); s.vertical(); s.limbs(); s.com_offset()
@@ -204,7 +204,9 @@ class Plan:
             I = idx[i]; F = [l for l in LEGS if s.con[l][I]]; pts = np.array([s.pos[l][I, :2] for l in F]); c = pts.mean(0); an = np.arctan2(*(pts - c).T[::-1]); pts = pts[np.argsort(an)]
             im, ip = max(i - 1, 0), min(i + 1, n - 1); interior = 0 < i < n - 1
             for a in range(len(pts)):
-                p, e = pts[a], pts[(a + 1) % len(pts)] - pts[a]; nn = np.array([-e[1], e[0]]) / np.hypot(*e)          # inward normal (ccw)
+                p, e = pts[a], pts[(a + 1) % len(pts)] - pts[a]
+                if np.hypot(*e) < 1e-6: continue
+                nn = np.array([-e[1], e[0]]) / np.hypot(*e)          # inward normal (ccw)
                 cs = []
                 for d_, off in ((0, 0), (1, n)):
                     if interior: cs += [(off + i, nn[d_] * (1 + 2 * w[i])), (off + im, -nn[d_] * w[i]), (off + ip, -nn[d_] * w[i])]
