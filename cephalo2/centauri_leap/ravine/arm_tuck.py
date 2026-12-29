@@ -148,7 +148,7 @@ if __name__ == "__main__":
     def cl(i): m = arm_mesh(i, q[i]); return cKDTree(np.asarray(trimesh.sample.sample_surface(m, 9000, seed=0)[0]))
     info = {}; cost = {}
     for i in order:
-        q[i], cost[i], info[i] = solve(i, [cloud[j] for j in cloud], XL[i], STARTS[i], n=12); cloud[i] = cl(i); print(seed, "arm", i, "%.4f" % cost[i], flush=True)
+        q[i], cost[i], info[i] = solve(i, [cloud[j] for j in cloud], XL[i], STARTS[i], n=5); cloud[i] = cl(i); print(seed, "arm", i, "%.4f" % cost[i], flush=True)
     for it in range(4):                                       # every arm again, against all the others
         for i in sorted(order, key=lambda k: -cost[k]):
             x, c, inf = solve(i, [cloud[j] for j in cloud if j != i], XL[i], [q[i], q[i] + rng.normal(0, .2, 8), q[i] + rng.normal(0, .5, 8)], n=2)

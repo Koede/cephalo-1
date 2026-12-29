@@ -97,7 +97,7 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
                 if not has[j]: land[j] = sites[j]; has[j] = True
                 for i in range(3): land[j, i] += min(.004, max(-.004, sites[j, i] - land[j, i])) * .02
                 st_dz[j] = 0.
-            else: st_dz[j] = max(st_dz[j] - .15 * dt, -.05)
+            else: st_dz[j] = max(st_dz[j] - .20 * dt, -.12)
             for i in range(3): ft[i] = land[j, i] if has[j] else fp[j, i]
             ft[2] += st_dz[j]
         else:

@@ -5,7 +5,7 @@ Also the exact mesh check of the tucked pose (FCL): arm to arm, arm to shell, do
 import os, sys, json, numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import arm_tuck as A
-import fast_simplification as FS
+from lite import thin
 Z = A.Z; T = json.load(open(os.path.join(HERE, "arm_tuck.json")))
 Q = {int(k): np.radians(v["q_deg"]) for k, v in T.items()}; MIR = np.array([1, -1, 1, -1, 1, -1, 1, -1])
 for i in range(4): Q[7 - i] = Q[i] * MIR
@@ -70,18 +70,18 @@ def visual(q, tag):
     def put(n, m, faces):
         m = trimesh.Trimesh(m.vertices, m.faces, process=True); v, f = m.vertices.astype(np.float32), m.faces.astype(np.int32)
         if n.startswith("arm"):
-            pr = []; cs = [c for c in trimesh.Trimesh(v, f, process=False).split(only_watertight=False) if np.ptp(c.vertices, axis=0).max() > .010]; tot = sum(c.area ** .5 for c in cs)
+            pr = []; cs = [c for c in trimesh.Trimesh(v, f, process=False).split(only_watertight=False) if np.ptp(c.vertices, axis=0).max() > .020]; tot = sum(c.area ** .5 for c in cs)
             for c in cs:
-                t = max(12, int(faces * c.area ** .5 / tot)); cv, cf = np.asarray(c.vertices, np.float32), np.asarray(c.faces, np.int32)
+                t = max(8, int(faces * c.area ** .5 / tot)); cv, cf = np.asarray(c.vertices, np.float32), np.asarray(c.faces, np.int32)
                 if len(cf) > t:
-                    h = c.convex_hull; cv, cf = (np.asarray(h.vertices, np.float32), np.asarray(h.faces, np.int32)) if h.volume < 1.6 * abs(c.volume) + 1e-9 or np.ptp(c.vertices, axis=0).max() < .03 else (cv, cf)
-                    if len(cf) > t: cv, cf = FS.simplify(cv, cf, target_count=t, agg=7)
+                    h = c.convex_hull; cv, cf = (np.asarray(h.vertices, np.float32), np.asarray(h.faces, np.int32)) if h.volume < 1.6 * abs(c.volume) + 1e-9 or np.ptp(c.vertices, axis=0).max() < .045 else (cv, cf)
+                    if len(cf) > t: cv, cf = thin(cv, cf, t)
                 pr.append((cv, cf))
             k = np.cumsum([0] + [len(p[0]) for p in pr]); v = np.vstack([p[0] for p in pr]); f = np.vstack([p[1] + k[i] for i, p in enumerate(pr)])
-        elif len(f) > faces: v, f = FS.simplify(v, f, target_count=faces, agg=6)
+        elif len(f) > faces: v, f = thin(v, f, faces)
         out[n + "_v"], out[n + "_f"] = np.round(v * 1e3, 1).astype(np.float32), f
-    put("shell", base["shell"], 2600); put("receiver", base["receiver"], 500); put("dome", base["c2_body"], 5200); put("trim", base["trim"], 1500)
-    for i in range(4): put("arm%d" % i, A.arm_mesh(i, q[i]), 3200)
+    put("shell", base["shell"], 2600); put("receiver", base["receiver"], 500); put("dome", base["c2_body"], 3600); put("trim", base["trim"], 1500)
+    for i in range(4): put("arm%d" % i, A.arm_mesh(i, q[i]), 2200)
     np.savez_compressed(os.path.join(HERE, "body_meshes_%s.npz" % tag), **out); print(tag, {k: len(v) for k, v in out.items() if k.endswith("_f")})
 
 
