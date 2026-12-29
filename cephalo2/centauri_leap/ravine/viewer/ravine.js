@@ -51,15 +51,19 @@ window.initRavine = async function () {
     tmp.copy(BEDS[((i % 8) + 8) % 8]).lerp(BEDS[(((i + 1) % 8) + 8) % 8], f); if (up > 0.7) tmp.lerp(CAP, 0.45); return tmp;
   }
   const CV = new Int16Array(raw(C.v)), CF = new Uint8Array(raw(C.f)), K = C.kinds; let fo = 0;
-  const bag = {}; const looseGeo = [];
+  const bag = {}; const looseGeo = [], solids = [], cuts = [];
+  const hull2 = (P) => { P = P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const h = (Q) => { const o = []; for (const p of Q) { while (o.length > 1 && (o[o.length - 1][0] - o[o.length - 2][0]) * (p[1] - o[o.length - 2][1]) - (o[o.length - 1][1] - o[o.length - 2][1]) * (p[0] - o[o.length - 2][0]) <= 0) o.pop(); o.push(p); } o.pop(); return o; }; return h(P).concat(h(P.slice().reverse())); };
   for (const [k, tone, vo, nv, nf] of C.pieces) {
     const kind = K[k], cy = (() => { let s = 0; for (let i = 0; i < nv; i++) s += CV[(vo + i) * 3 + 1]; return s / nv; })();
     const key = kind === "loose" ? "loose" : kind === "wall" || kind === "fin" ? kind + (cy > 0 ? "L" : "R") : kind === "roof" ? "roof" : "floor";
     const dst = key === "loose" ? { p: [], c: [] } : (bag[key] = bag[key] || { p: [], c: [] }), sc = kind === "loose" ? 1e-4 : 1e-3;
+    if (kind === "roof" || kind === "fin" || kind === "wall") { const b = [9, -9, 9, -9, 9, -9]; for (let i = 0; i < nv; i++) for (let e = 0; e < 3; e++) { const v = CV[(vo + i) * 3 + e] * 1e-3; b[2 * e] = Math.min(b[2 * e], v); b[2 * e + 1] = Math.max(b[2 * e + 1], v); } solids.push(b); }
+    if (kind === "roof") { const P = []; for (let f = 0; f < nf; f++) for (let j = 0; j < 3; j++) { const a = (vo + CF[(fo + f) * 3 + j]) * 3, b = (vo + CF[(fo + f) * 3 + (j + 1) % 3]) * 3, ya = CV[a + 1], yb = CV[b + 1]; if (ya * yb < 0) { const u = ya / (ya - yb); P.push([(CV[a] + (CV[b] - CV[a]) * u) * 1e-3, (CV[a + 2] + (CV[b + 2] - CV[a + 2]) * u) * 1e-3]); } } if (P.length > 2) cuts.push(hull2(P)); }
     for (let f = 0; f < nf; f++) {
       const q = [0, 1, 2].map(j => { const i = (vo + CF[(fo + f) * 3 + j]) * 3; return [CV[i] * sc, CV[i + 1] * sc, CV[i + 2] * sc]; });
       const ux = q[1][0] - q[0][0], uy = q[1][1] - q[0][1], uz = q[1][2] - q[0][2], wx = q[2][0] - q[0][0], wy = q[2][1] - q[0][1], wz = q[2][2] - q[0][2];
       const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, L = Math.hypot(nx, ny, nz) || 1, up = nz / L, zc = (q[0][2] + q[1][2] + q[2][2]) / 3;
+      if (kind === "ground" && Math.abs(up) < 0.3) { const mx = (q[0][0] + q[1][0] + q[2][0]) / 3, my = (q[0][1] + q[1][1] + q[2][1]) / 3; if (!C.holes.some(h => Math.hypot(mx - h[0], my - h[1]) < h[2] * 1.01)) continue; }      // joints between slabs of the same floor are not drawn
       const parts = [q];
       for (const t of parts) {
         const zt = (t[0][2] + t[1][2] + t[2][2]) / 3, n = kind === "rock" || kind === "loose" ? 0.86 + 0.28 * rnd() : 1;
@@ -90,6 +94,9 @@ window.initRavine = async function () {
     m.customProgramCacheKey = () => "rock"; return m; };
   const land = {};
   for (const k in bag) { const m = new T.Mesh(mkGeo(bag[k]), rockMat(k === "roof" ? { clippingPlanes: [cutRoof], transparent: true } : k.startsWith("fin") ? { clippingPlanes: [cutFin] } : {}, 1)); m.receiveShadow = true; m.castShadow = k !== "floor"; if (k.startsWith("wall")) m.castShadow = false; land[k] = m; scene.add(m); }
+  // the roof cut open down the middle, like a section drawing, for the side views
+  const section = new T.Group(); { const p = [], l = []; for (const h of cuts) { for (let i = 1; i < h.length - 1; i++) for (const v of [h[0], h[i], h[i + 1]]) p.push(v[0], 0, v[1]); h.forEach((v, i) => { const w = h[(i + 1) % h.length]; l.push(v[0], 0, v[1], w[0], 0, w[1]); }); }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); const e = new T.BufferGeometry(); e.setAttribute("position", new T.Float32BufferAttribute(l, 3)); section.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(0x6e2f1c).convertSRGBToLinear(), side: T.DoubleSide, fog: false })), new T.LineSegments(e, new T.LineBasicMaterial({ color: 0xf3cfa4 }))); section.visible = false; scene.add(section); }
   const stoneMat = rockMat({});
   const stones = looseGeo.map((d) => { const m = new T.Mesh(mkGeo(d), stoneMat); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; });
 
@@ -179,7 +186,7 @@ window.initRavine = async function () {
   tog("rv-arms", on => { arms.fans.visible = on; arms.tuck.visible = !on; $("rv-armnote").hidden = !on; });
 
   // ---------- loop, with a drop in quality before a drop in frame rate
-  let vis = true, raf = 0, still = 0, seen = "", last = 0, slow = 0, frames = 0, tier = 0;
+  const keep = new T.Vector3(); let pull = 1, vis = true, raf = 0, still = 0, seen = "", last = 0, slow = 0, frames = 0, tier = 0;
   function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (canvas.width !== Math.floor(w * ratio) || canvas.height !== Math.floor(h * ratio)) { renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } }
   function frame(now) {
     raf = 0; if (!vis) return; raf = requestAnimationFrame(frame);
@@ -194,8 +201,14 @@ window.initRavine = async function () {
     const cy = cam.position.y, el = cam.position.z - focus.z, side = cy < 0 ? 1 : -1, off = Math.abs(cy), sidey = off > 0.45, high = el > 2.0 && off < 1.2;
     land.wallR && (land.wallR.visible = !(cy < -0.7)); land.wallL && (land.wallL.visible = !(cy > 0.7));
     cutFin.normal.set(0, side, 0); cutFin.constant = sidey ? 0.20 : 9; cutRoof.normal.set(0, side, 0); cutRoof.constant = sidey ? 0.0 : 9; land.roof.material.opacity = high ? 0.22 : 1; land.roof.material.depthWrite = !high;
+    section.visible = sidey;
+    // never look from inside the rock: come closer until the line to the robot is free
+    let k = 1; if (!sidey && !high) { const o = [focus.x, focus.y, focus.z], d = [cam.position.x - o[0], cam.position.y - o[1], cam.position.z - o[2]];
+      for (const b of solids) { let a0 = 0, a1 = 1; for (let e = 0; e < 3 && a0 <= a1; e++) { const lo = b[2 * e] - 0.06, hi = b[2 * e + 1] + 0.06; if (Math.abs(d[e]) < 1e-9) { if (o[e] < lo || o[e] > hi) a1 = -1; } else { const u = (lo - o[e]) / d[e], w = (hi - o[e]) / d[e]; a0 = Math.max(a0, Math.min(u, w)); a1 = Math.min(a1, Math.max(u, w)); } } if (a0 <= a1 && a0 > 0) k = Math.min(k, a0); }
+      const L = Math.hypot(...d); k = Math.max(k, Math.min(1, 0.95 / L)); }
+    pull += (k - pull) * (k < pull ? 0.5 : 0.06); if (Math.abs(k - pull) > 0.002) still = 0;
     sun.position.set(focus.x + 1.6, focus.y - 2.0, focus.z + 3.6); sun.target.position.copy(focus);
-    renderer.render(scene, cam);
+    if (pull < 0.998) { keep.copy(cam.position); cam.position.lerpVectors(focus, keep, pull); cam.updateMatrixWorld(); renderer.render(scene, cam); cam.position.copy(keep); cam.updateMatrixWorld(); } else renderer.render(scene, cam);
   }
   const start = () => { vis = true; last = performance.now(); still = 0; if (!raf) raf = requestAnimationFrame(frame); }, stop = () => { vis = false; };
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (!stage.closest("section[hidden]")) start(); });
