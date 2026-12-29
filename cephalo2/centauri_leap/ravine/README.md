@@ -3,7 +3,7 @@
 A physics test of the whole robot walking 8 m of slot-canyon ground: a rubble field, two ledges up, a tight hole, a crawl-through,
 a drop into slickrock with potholes, a bigger drop, and loose stones. Shown on the Centauri-1 page (Ravine tab).
 
-The robot is Hippos-1 with the rev D legs and Cephalo-2 docked, 45.6 kg, with all eight arms tucked. Every joint is a
+The robot is Hippos-1 with the rev D legs, the v4.1 shell and Cephalo-2 docked, 45.6 kg, with all eight arms tucked. Every joint is a
 motor that is in the CAD, held to its real peak torque and its torque-speed line; hoof pads and tendons are passive.
 
 | File | What it does |
