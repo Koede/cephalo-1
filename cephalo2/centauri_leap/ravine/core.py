@@ -68,7 +68,7 @@ def nnls_as(H, g, x):
 
 @njit(cache=True, fastmath=True)
 def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con, cd, vd, ad, th, thd, tha, qv, qa, fold, fp, ph, geo, sgn, GEN, pk, rt, wf, G9, M, gain, st_dz, lam, land, has, x, mon, tau, dqo, Fd, mu_k):
-    kpj, kdj, kpst, kdst, kpc, kdc, kpr, kdr, wtau = gain; dt = 0.002
+    kpj, kdj, kpst, kdst, kpc, kdc, kpr, kdr, wtau, seek, dive = gain; dt = 0.002
     w = R @ wl; rx = com - pos; vc = np.array([v0[0] + w[1] * rx[2] - w[2] * rx[1], v0[1] + w[2] * rx[0] - w[0] * rx[2], v0[2] + w[0] * rx[1] - w[1] * rx[0]])
     wr = np.empty(6)
     for i in range(3): wr[i] = M * (min(5., max(-5., ad[i] + kpc * (cd[i] - com[i]) + kdc * (vd[i] - vc[i]))) + (G9 if i == 2 else 0.))
@@ -97,7 +97,7 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
                 if not has[j]: land[j] = sites[j]; has[j] = True
                 for i in range(3): land[j, i] += min(.004, max(-.004, sites[j, i] - land[j, i])) * .02
                 st_dz[j] = 0.
-            else: st_dz[j] = max(st_dz[j] - .20 * dt, -.12)
+            else: st_dz[j] = min(max(st_dz[j] - seek * dt, -.12), -dive)
             for i in range(3): ft[i] = land[j, i] if has[j] else fp[j, i]
             ft[2] += st_dz[j]
         else:
