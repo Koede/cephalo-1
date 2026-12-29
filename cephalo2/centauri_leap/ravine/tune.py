@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import course as CO, walker as W
 #        name: (low, high, log scale)
 SPACE = dict(stride=(.10, .30, 0), Ts=(.30, .90, 1), Td=(.02, .30, 0), clear=(.015, .060, 0), margin=(.012, .050, 0), h=(-.045, .008, 0), wfoot=(.2, 4, 1), edge=(.2, 4, 1), shin=(.2, 4, 1), waccx=(.1, 10, 1), wz=(.1, 10, 1), wpitch=(.1, 10, 1),
-             xshift=(-.03, .03, 0), kpj=(200, 520, 1), kdj=(4, 11, 1), kpst=(15, 200, 1), kdst=(.8, 6, 1), kpc=(20, 160, 1), kdc=(6, 28, 1), kpr=(300, 2000, 1), kdr=(25, 140, 1), wtau=(.01, .25, 1), fold=(0, 30, 0), ramp=(.05, .20, 0), follow=(0, 1, 0), dive=(0, .02, 0), seek=(.1, .6, 1), tall=(0, 1.5, 0), stone=(0, 4, 0))
+             xshift=(-.03, .03, 0), kpj=(200, 520, 1), kdj=(4, 11, 1), kpst=(15, 200, 1), kdst=(.8, 6, 1), kpc=(20, 160, 1), kdc=(6, 28, 1), kpr=(300, 2000, 1), kdr=(25, 140, 1), wtau=(.01, .25, 1), fold=(0, 30, 0), ramp=(.05, .20, 0), follow=(0, 1, 0), dive=(0, .02, 0), seek=(.1, .6, 1), tall=(0, 1.5, 0), stone=(0, 4, 0), poise=(.005, .040, 0))
 BASE = dict(W.P0, stride=.18, Ts=.5, Td=.15)
 #        course seed, kwargs, x0, x1, friction, mass
 SUITE = [("rubble", 3, {}, .20, 2.45, .7, 1.0), ("ledges", 3, {}, 1.95, 3.35, .7, 1.0), ("hole+crawl", 3, {}, 3.0, 5.55, .7, 1.0), ("potholes+drop", 3, {}, 5.0, 7.4, .7, 1.0), ("loose", 3, {}, 7.15, 8.5, .7, 1.0),
@@ -22,7 +22,9 @@ def quick(it, seed0=1000):
 
 
 @functools.lru_cache(12)
-def ground(seed, kw): c = CO.ravine(seed, **dict(kw)); return c, CO.Terrain(c), W.body_env(c)
+def ground(seed, kw):
+    """MAP_ERR=6: every other layout is walked with a height map that is 6 mm wrong, as from a camera."""
+    c = CO.ravine(seed, **dict(kw)); T = CO.Terrain(c); e = float(os.environ.get("MAP_ERR", 0)) * 1e-3; return c, (T.misread(e, np.random.default_rng(seed + 5)) if e and seed % 2 else T), W.body_env(c)
 
 
 def crop(c, x0, x1):
@@ -44,9 +46,10 @@ def one(a):
     return dict(name=name, J=round(J, 2), ok=r["ok"], dn=round(dn, 2), T=r["T"], v=round((r["x"] - x0) / max(r["T"], .1), 3), parts={k: round(v, 2) for k, v in parts.items()}, wall=round(time.time() - t, 1), r=r if full else None)
 
 
+FIXED = {}                                                                  # settings of the start file that are not searched
 def enc(P): return np.array([((np.log(P[k] / a) / np.log(b / a)) if lg else (P[k] - a) / (b - a)) for k, (a, b, lg) in SPACE.items()])
 def dec(z):
-    P = dict(BASE); z = np.clip(z, 0, 1)
+    P = dict(BASE, **FIXED); z = np.clip(z, 0, 1)
     for v, (k, (a, b, lg)) in zip(z, SPACE.items()): P[k] = float(a * (b / a) ** v if lg else a + (b - a) * v)
     return P
 
@@ -62,7 +65,7 @@ if __name__ == "__main__":
             for r in rs: print({k: v for k, v in r.items() if k != "r"}, r["r"]["events"] if r.get("r") else "")
             print("score %.2f" % score(rs)); sys.exit()
         import cma
-        P = dict(BASE); P.update(json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else {}); out = sys.argv[3] if len(sys.argv) > 3 else "tuned.json"; z0 = np.clip(enc(P), .02, .98); lam = int(os.environ.get("LAM", "12"))
+        P = dict(BASE); P.update(json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else {}); FIXED.update({k: v for k, v in P.items() if k not in SPACE}); out = sys.argv[3] if len(sys.argv) > 3 else "tuned.json"; z0 = np.clip(enc(P), .02, .98); lam = int(os.environ.get("LAM", "12"))
         es = cma.CMAEvolutionStrategy(z0, float(os.environ.get("SIG", "0.14")), dict(bounds=[0, 1], popsize=lam, seed=int(os.environ.get("SEED", "5")), verbose=-9)); t0 = time.time()
         for it in range(int(sys.argv[1])):
             S = quick(it); n = len(S); Z = es.ask(); Ps = [dec(z) for z in Z] + [dec(z0), dec(es.mean)]; jobs = [(p, s) for p in Ps for s in S]; rs = pool.map(one, jobs, chunksize=1); J = [score(rs[i * n:(i + 1) * n]) for i in range(len(Ps))]; es.tell(Z, J[:lam])

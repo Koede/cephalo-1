@@ -1,15 +1,112 @@
-{"walknote": "One hoof in the air at a time, body level, arms tucked. When a loaded hoof slides, it pauses with all four hooves down, plans again from where it really stands, and carries on.",
- "ba": [["This ravine", "falls at 1.7 m", "8 m, 70 s"], ["24 other ravines", "1 gets through", "23 get through"], ["Average speed", "6.7 cm/s", "11.5 cm/s"], ["Rubble it always passes", "65 mm", "85 mm"], ["Ledge up", "100 mm", "120 mm"], ["Lowest roof", "720 mm", "710 mm"]],
- "banote": "The first walk against the current one, on the same ground. The 24 other ravines have new rocks and walls, a grip from 0.55 to 0.8 and 3 % less to 5 % more weight. The one fall was at the big drop.",
- "limits": [["Rubble height", "65 mm", "85 mm", "At 100 mm it falls in 1 of 3 tries"], ["Ledge up", "80 and 100 mm", "120 mm", "Front leg reach: 140 mm passes 1 of 3"], ["Drop", "80 and 120 mm", "140 mm", "Hind leg reach: 160 mm passes 2 of 3"], ["Hole width", "600 mm", "550 mm", "Hip motors are 530 mm wide and touch at 540"], ["Roof height", "725 mm", "710 mm", "Tucked hands touch at 700"], ["Potholes, radius", "up to 100 mm", "120 mm", "Nothing bigger tried; it steps around them"], ["Loose stones", "up to 40 mm", "80 mm", "Nothing bigger tried"]],
- "limnote": "Each size was walked on three random layouts, one obstacle at a time. It counts only if all three get through and nothing but the legs touches rock.",
- "how": ["The path is planned ahead from an exact map of the rock: where each hoof goes, how the body sways over the planted hooves, and how high it rides under the roof. It then finds its own weak spots and changes the strides around them.",
-  "A 500 Hz controller turns that plan into motor torques inside each motor's real torque and speed limits, and corrects for slides and bumps.",
-  "If a hoof lands in the wrong place or slides away, it stops with all four hooves loaded and plans the rest of the way again from there.",
+{
+ "walknote": "One hoof in the air at a time, arms tucked, body following the ground it feels. When something goes wrong it stops on all four hooves if it can, plans again from where it really stands, and carries on. Switch to Wrong map and shoves under the picture to see that.",
+ "ba": [
+  [
+   "This ravine",
+   "falls at 1.7 m",
+   "8 m, 67 s"
+  ],
+  [
+   "48 other ravines",
+   "1 of 24",
+   "all 48"
+  ],
+  [
+   "Same, map 10 mm wrong",
+   "not tried",
+   "46 of 48"
+  ],
+  [
+   "12 with shoves too",
+   "not tried",
+   "all 12"
+  ],
+  [
+   "Average speed",
+   "6.7 cm/s",
+   "11.9 cm/s"
+  ],
+  [
+   "Rubble it always passes",
+   "65 mm",
+   "100 mm"
+  ],
+  [
+   "Ledge up",
+   "100 mm",
+   "120 mm"
+  ],
+  [
+   "Drop",
+   "140 mm",
+   "160 mm"
+  ],
+  [
+   "Lowest roof",
+   "720 mm",
+   "710 mm"
+  ]
+ ],
+ "banote": "The first walk against the current one. The other ravines have new rocks and walls, a grip from 0.55 to 0.8 and 3 % less to 5 % more weight. 10 mm wrong is my guess at what a depth camera would give. Both falls with it came at or just after the big drop near the end, and an arm brushed the rock in two runs.",
+ "limits": [
+  [
+   "Rubble height",
+   "65 mm",
+   "100 mm",
+   "At 115 mm it falls in 1 of 3 tries"
+  ],
+  [
+   "Ledge up",
+   "80 and 100 mm",
+   "120 mm",
+   "Front leg reach: it falls at 140 mm"
+  ],
+  [
+   "Drop",
+   "80 and 120 mm",
+   "160 mm",
+   "Hind leg reach: it falls at 180 mm"
+  ],
+  [
+   "Hole width",
+   "600 mm",
+   "535 mm",
+   "The hip motors are 530 mm wide"
+  ],
+  [
+   "Roof height",
+   "725 mm",
+   "710 mm",
+   "Tucked hands touch at 700"
+  ],
+  [
+   "Potholes, radius",
+   "up to 100 mm",
+   "120 mm",
+   "Nothing bigger tried; it steps around them"
+  ],
+  [
+   "Loose stones",
+   "up to 40 mm",
+   "80 mm",
+   "Nothing bigger tried"
+  ]
+ ],
+ "limnote": "Each size was walked on three random layouts, one obstacle at a time, with an exact map. It counts only if all three get through and nothing but the legs touches rock.",
+ "how": [
+  "The path is planned ahead from a map of the rock: where each hoof goes, how the body sways over the planted hooves, and how high it rides under the roof. It then finds its own weak spots and changes the strides around them.",
+  "A 500 Hz controller turns that plan into motor torques inside each motor's real torque and speed limits.",
+  "It feels for the ground. A hoof keeps reaching down until it touches, and the body's height and tilt follow what the hooves find, not the map.",
+  "A hoof that bumps something lifts over it, and the spot goes on the map, so the next plan steps somewhere else.",
+  "After a slide, a shove or a missed step it plans the rest of the way again. It only stops for that when the body can still be stopped over its hooves. Otherwise it walks on.",
   "The arms are tucked against the body in a pose checked against the exact CAD: at least 4 mm between arms and 20 mm to the shell, dome and neck.",
-  "One part was changed: the front of the body shell is slimmer (v4.1), because the front legs rubbed on it. Legs now clear the shell by at least 5 mm on this walk."],
- "est": ["The rocks are rigid with a grip of 0.7, like dry sandstone under rubber. Sand and mud are not modelled.",
-  "The robot is told exactly where it is and what the ground looks like. A real one needs cameras or lidar for that, and will be less exact.",
+  "One part was changed: the front of the body shell is slimmer (v4.1), because the front legs rubbed on it. Legs now clear the shell by at least 5 mm on this walk."
+ ],
+ "est": [
+  "The rocks are rigid with a grip of 0.7, like dry sandstone under rubber. Sand and mud are not modelled.",
+  "The robot is told exactly where it is, and the map is given to it. A wrong map was tested (10 mm off in height and sideways), but not a wrong position, blind spots or a map that changes on the way.",
   "Each new plan takes seconds of computer time, and the replay does not show that wait.",
   "Tendon, gas strut and buffer stiffness are estimates. Gearbox play and motor heating over time are not modelled.",
-  "The slimmer shell was checked for fit and clearance, not for strength."]}
+  "The slimmer shell was checked for fit and clearance, not for strength."
+ ]
+}

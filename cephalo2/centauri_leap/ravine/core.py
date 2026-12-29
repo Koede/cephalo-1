@@ -79,7 +79,7 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
     for i in range(6): b[i] = wr[i] * sc[i]
     for j in range(4):
         if con[j]:
-            lam[j] = min(lam[j] + .04, 1.) if fcon[j] > 2 else min(lam[j], .3); S = min(lam[j], ph[j]) if fcon[j] > 2 else .02; r = sites[j] - com
+            lam[j] = min(lam[j] + .04, 1.) if abs(fcon[j]) > 2 else min(lam[j], .3); S = min(lam[j], ph[j]) if abs(fcon[j]) > 2 else .02; r = sites[j] - com
             for g in range(4):
                 f0, f1, f2 = GEN[g]; k = 4 * j + g; B[0, k] = f0 * sc[0]; B[1, k] = f1 * sc[1]; B[2, k] = f2 * sc[2]; B[3, k] = (r[1] * f2 - r[2] * f1) * sc[3]; B[4, k] = (r[2] * f0 - r[0] * f2) * sc[4]; B[5, k] = (r[0] * f1 - r[1] * f0) * sc[5]
                 B[6 + k, k] = 4e-4 / max(S, .02)
@@ -91,7 +91,7 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
     P = 0.; sat = False
     for j in range(4):
         for i in range(3): Fd[j, i] = x[4 * j] * GEN[0, i] + x[4 * j + 1] * GEN[1, i] + x[4 * j + 2] * GEN[2, i] + x[4 * j + 3] * GEN[3, i]
-        planted = con[j] and fcon[j] > 2; ft = np.empty(3)
+        planted = con[j] and abs(fcon[j]) > 2; ft = np.empty(3)
         if con[j]:
             if planted:
                 if not has[j]: land[j] = sites[j]; has[j] = True
@@ -105,7 +105,8 @@ def step(q, qd, R, pos, v0, wl, com, sites, J, bias, FM4, fcon, gasv, gasT, con,
             for i in range(3): ft[i] = fp[j, i]
         ge = geo[j]; ex = max(abs(q[j, 2] - ge[10] - fold[j] - th) - 15 * D, 0.); u = np.array([ft[0] - pos[0], ft[1] - pos[1], ft[2] - pos[2] + .024 * cos(ex) + .024 * sin(ex)])
         px = R[0, 0] * u[0] + R[1, 0] * u[1] + R[2, 0] * u[2]; py = R[0, 1] * u[0] + R[1, 1] * u[1] + R[2, 1] * u[2]; pz = R[0, 2] * u[0] + R[1, 2] * u[1] + R[2, 2] * u[2]
-        a0, a2, a3 = ik(ge, px, py * sgn[j], pz, fold[j]); kp, kd = (kpst, kdst) if planted else (kpj, kdj); dq = (a0, 0., a2, a3)
+        a0, a2, a3 = ik(ge, px, py * sgn[j], pz, fold[j]); kp, kd = (kpst, kdst) if planted and fcon[j] > 0 else (kpj, kdj)          # a hoof that only just bounced off keeps its place firmly
+        dq = (a0, 0., a2, a3)
         for a in range(4):
             k_ = max(kp, 150.) if a == 1 else (kp * .5 if a == 3 else kp); dqo[j, a] = dq[a]; tau[j, a] = bias[j, a] + k_ * (dq[a] - q[j, a]) + kd * (.42 if a == 3 else 1.) * (qv[j, a] - qd[j, a])
             if con[j]: tau[j, a] -= J[j, 0, a] * Fd[j, 0] + J[j, 1, a] * Fd[j, 1] + J[j, 2, a] * Fd[j, 2]
