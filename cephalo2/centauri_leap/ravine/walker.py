@@ -12,7 +12,7 @@ Control (500 Hz, physics 1 kHz): wanted body wrench from the plan plus feedback 
 torques, plus joint PD; every torque goes through the motor envelope (peak to half speed, linear to zero at no-load speed).
 The body pose is taken from the simulator (perfect state estimate; a real robot will not have that)."""
 import os, json
-import numpy as np, scipy.sparse as sp, mujoco, osqp
+import numpy as np, scipy.sparse as sp, mujoco, clarabel
 import course as CO, core as K
 HERE = os.path.dirname(os.path.abspath(__file__)); D = np.pi / 180
 INFO = json.load(open(os.path.join(HERE, "robot_info.json")))
@@ -85,21 +85,22 @@ RT = {k: reach_table(k) for k in ("fore", "hind")}
 mj = lambda s: s ** 3 * (10 - 15 * s + 6 * s * s)
 
 P0 = dict(stride=0.16, Ts=0.60, Td=0.22, clear=0.035, margin=0.030, h=-0.012, wfoot=1.0, edge=1.0, waccx=1.0, wz=1.0, wpitch=1.0, xshift=0.0, kpj=420., kdj=8., kpst=60., kdst=2.5,
-          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0)
+          kpc=60., kdc=14., kpr=900., kdr=70., fold=0.0, sag=0.0, shin=1.0, wtau=0.05, ramp=0.12, follow=0.6, dive=0.008, seek=0.30, tall=1.0, stone=1.8, dp=0.0, edgeguard=1, roll=6.0, grip_hold=0.06)
 
 
-def finite(pr, z):
-    """OSQP can call a badly scaled start infeasible: try again cold and softer."""
-    if z.x is not None and np.isfinite(z.x).all(): return z
-    n, m = pr.n, pr.m; pr.update_settings(rho=.02, max_iter=15000, eps_prim_inf=1e-9, eps_dual_inf=1e-9); pr.warm_start(np.zeros(n), np.zeros(m)); z = pr.solve(raise_error=False)
-    if z.x is None or not np.isfinite(z.x).all(): raise ValueError("no plan")
-    return z
+def qp(H, q, A, lo, hi):
+    """min 1/2 x'Hx + q'x, lo <= Ax <= hi, by an interior point method: same answer every time, solved to the end."""
+    A = A.tocsr(); eq = np.isfinite(lo) & np.isfinite(hi) & (hi - lo < 1e-12); u = np.isfinite(hi) & ~eq; l = np.isfinite(lo) & ~eq; G_ = sp.vstack([A[eq], A[u], -A[l]], format="csc"); h = np.r_[hi[eq], hi[u], -lo[l]]
+    o = clarabel.DefaultSettings(); o.verbose = False; o.max_threads = 1; o.tol_gap_abs = o.tol_gap_rel = o.tol_feas = 1e-7; z = clarabel.DefaultSolver(sp.triu(H, format="csc"), q, G_, h, [clarabel.ZeroConeT(int(eq.sum())), clarabel.NonnegativeConeT(int(u.sum() + l.sum()))], o).solve()
+    x = np.array(z.x)
+    if "Solved" not in str(z.status) or not np.isfinite(x).all(): raise ValueError("no plan: " + str(z.status))
+    return x, str(z.status)
 
 
 class Plan:
-    def __init__(s, terrain, par, sec=None, x_goal=8.0, dt=0.02, body=None, x0=0.0):
+    def __init__(s, terrain, par, sec=None, x_goal=8.0, dt=0.02, body=None, x0=0.0, start=None):
         """sec: function x -> dict of overrides (per-section tuning)."""
-        s.T = terrain; s.P = par; s.sec = sec or (lambda x: {}); s.dt = dt; s.body = body or dict(top=[], belly=[])
+        s.T = terrain; s.P = par; s.start = start; s.goal = x_goal; s.sec = sec or (lambda x: {}); s.dt = dt; s.body = body or dict(top=[], belly=[])
         s.g = lambda x, k: s.sec(x).get(k, par[k])
         s.footholds(x_goal, x0); s.com0 = np.array([0.0875, 0.0, 0.45]); s.coff = None; s.ws = {}
         T = terrain; j0, j1 = T.ij(0, -.26)[1], T.ij(0, .26)[1]; k0, k1 = T.ij(0, -.13)[1], T.ij(0, .13)[1]; from scipy import ndimage as N
@@ -136,11 +137,14 @@ class Plan:
     def footholds(s, x_goal, x0=0.0):
         seq = s.strides(x0, x_goal); nc = 0
         X = x0; t = 1.0; foot = {l: np.r_[REST[l][:2] + [x0, 0], 0.0] for l in LEGS}
-        for l in LEGS: foot[l] = s.pick(*foot[l][:2], s.T.h(*foot[l][:2]), l, *((.001, .001) if x0 == 0 else (.03, .02)))
+        for l in LEGS: foot[l] = np.array(s.start["feet"][l], float) if s.start else s.pick(*foot[l][:2], s.T.h(*foot[l][:2]), l, *((.001, .001) if x0 == 0 else (.03, .02)))
         s.steps = []; s.foot0 = {l: foot[l].copy() for l in LEGS}; s.xref = [(0, X), (1.0 - s.P["Td"], X)]
+        order = LEGS
+        if s.start:                                                             # the hoof that stands worst goes first
+            e = [np.hypot(*(foot[l][:2] - REST[l][:2] - [X, 0])) for l in LEGS]; k = int(np.argmax(e)); order = LEGS[k:] + LEGS[:k]
         while X < x_goal:
-            S = seq[min(nc, len(seq) - 1)] if seq else s.g(X + .1, "stride"); S = min(S, max(x_goal - X, .02)); nc += 1; last = x_goal - X <= S + 1e-6
-            for i, l in enumerate(LEGS):
+            S = seq[min(nc, len(seq) - 1)] if seq else s.g(X + .1, "stride"); S = min(S, max(x_goal - X, .02)); S = min(S, .13) if s.start and nc == 0 else S; nc += 1; last = x_goal - X <= S + 1e-6
+            for i, l in enumerate(order):
                 Ts, Td = s.g(X + .1, "Ts"), s.g(X + .1, "Td")
                 S2 = 0 if last else (seq[min(nc, len(seq) - 1)] if seq else s.g(X + S + .1, "stride")); ahead = S * (i + 1) / 4 + min(3 / 8 * S2 + .0, (3 / 8) * .5 * (S + S2)) if not last else S
                 xf = X + REST[l][0] + ahead; y0 = REST[l][1]; f = s.pick(xf, y0, foot[l][2], l)
@@ -189,9 +193,8 @@ class Plan:
             sw = s.narrow(Xr[i]); row([(n + i, 1.), (2 * n + i, 1.)], -sw + c0[i, 1], np.inf); row([(n + i, 1.), (2 * n + i, -1.)], -np.inf, sw + c0[i, 1]); row([(2 * n + i, 1.)], 0, np.inf)
         for i, v in ((0, None), (n - 1, None)):
             for off in (0, n): row([(off + i, 1.), (off + (1 if i == 0 else n - 2), -1.)], 0, 0)
-        A = sp.csc_matrix((V, (R, C)), shape=(r, N)); pr = osqp.OSQP(); pr.setup(sp.triu(P, format="csc"), q, A, np.array(lo), np.array(hi), verbose=False, eps_abs=3e-4, eps_rel=3e-4, max_iter=6000, polishing=False)
-        if "h" in s.ws: pr.warm_start(*s.ws["h"])
-        z = pr.solve(raise_error=False); z = finite(pr, z); s.ws["h"] = (z.x, z.y); s.hstat = z.info.status; x = z.x; s.slack = float(np.max(x[2 * n:]))
+        if s.start: row([(0, 1.)], s.start['c'][0], s.start['c'][0]); row([(n, 1.)], s.start['c'][1], s.start['c'][1])
+        A = sp.csc_matrix((V, (R, C)), shape=(r, N)); x, s.hstat = qp(P, q, A, np.array(lo), np.array(hi)); s.slack = float(np.max(x[2 * n:]))
         up = lambda v: np.interp(s.t, s.t[idx], v); from scipy.interpolate import CubicSpline
         s.c = np.stack([CubicSpline(s.t[idx], x[:n])(s.t), CubicSpline(s.t[idx], x[n:2 * n])(s.t)], -1); s.ca = np.stack([CubicSpline(s.t[idx], x[:n])(s.t, 2), CubicSpline(s.t[idx], x[n:2 * n])(s.t, 2)], -1)
         s.tx = s.c[:, 0] - up(c0[:, 0]); s.ty = s.c[:, 1] - up(c0[:, 1])
@@ -200,7 +203,7 @@ class Plan:
     def vertical(s):
         idx = s.kidx; n = len(idx); h = s.dt * 2; Dd = sp.diags([1., -2., 1.], [0, 1, 2], shape=(n - 2, n)) / h ** 2; Dj = sp.diags([-1., 3., -3., 1.], [0, 1, 2, 3], shape=(n - 3, n)) / h ** 3
         # variables z, pitch (rad, + = nose down), slack
-        A0z = np.zeros(n); A0p = np.zeros(n); Czp = np.zeros(n); qz = np.zeros(n); qp = np.zeros(n); A0r = np.zeros(n); Czr = np.zeros(n); Cpr = np.zeros(n); qr = np.zeros(n); R, C, V, lo, hi = [], [], [], [], []; r = 0
+        A0z = np.zeros(n); A0p = np.zeros(n); Czp = np.zeros(n); qz = np.zeros(n); qp_ = np.zeros(n); A0r = np.zeros(n); Czr = np.zeros(n); Cpr = np.zeros(n); qr = np.zeros(n); R, C, V, lo, hi = [], [], [], [], []; r = 0
         def row(cs, l, u):
             nonlocal r
             for c, v in cs: R.append(r); C.append(c); V.append(v)
@@ -210,10 +213,10 @@ class Plan:
             for l in LEGS:
                 L = LK[l[:4]]; p = L.piv; xt, rlo, rhi = RT[l[:4]]; on = s.con[l][I]; f = s.pos[l][I]; off = f[0] - (X + p[0]); hn = p[2] + s.g(X, "h"); wt = 1.0 if on else .35
                 # pivot height = z + p_z - p_x * pitch ; wanted = f_z + hn
-                a, b, c = 1.0, -p[0], p[2] - f[2] - hn; A0z[i] += wt * a * a; A0p[i] += wt * b * b; Czp[i] += wt * a * b; qz[i] += wt * a * c; qp[i] += wt * b * c; e = p[1] * SGN[l]; A0r[i] += wt * e * e; Czr[i] += wt * e; Cpr[i] += wt * b * e; qr[i] += wt * e * c
+                a, b, c = 1.0, -p[0], p[2] - f[2] - hn; A0z[i] += wt * a * a; A0p[i] += wt * b * b; Czp[i] += wt * a * b; qz[i] += wt * a * c; qp_[i] += wt * b * c; e = p[1] * SGN[l]; A0r[i] += wt * e * e; Czr[i] += wt * e; Cpr[i] += wt * b * e; qr[i] += wt * e * c
                 if not on and hasattr(s, "fp"): f = s.fp[l][I]; off = f[0] - (X + p[0])                  # the hoof in the air has to stay in reach too (high ledges)
                 if on or hasattr(s, "fp"): row([(i, 1.), (n + i, -p[0]), (4 * n + i, e), ((2 if on else 3) * n + i, 1.)], f[2] + HOOF + np.interp(off, xt, rlo) + .012 - p[2], np.inf); row([(i, 1.), (n + i, -p[0]), (4 * n + i, e), ((2 if on else 3) * n + i, -1.)], -np.inf, f[2] + HOOF + np.interp(off, xt, rhi) - .012 - p[2])
-            low = s.roof1[s.ix(X - .35):s.ix(X + .60) + 1].min() < 5 or s.narrow(X) < .06; rl = .004 if low else s.P["roll"] * D; row([(4 * n + i, 1.)], -rl, rl)      # upright in holes and under roofs
+            low = s.roof1[s.ix(X - .35):s.ix(X + .60) + 1].min() < 5 or s.narrow(X) < .06; rl = .004 if low else s.P["roll"] * D; rl = max(rl, abs(s.start["ro"]) * (1 - i * h) + 1e-3) if s.start and i * h < 1 else rl; row([(4 * n + i, 1.)], -rl, rl)      # upright in holes and under roofs
             for (px, pz, m) in s.body["top"]:
                 rf = s.roof1[s.ix(X + px)]
                 if rf < 5: row([(i, 1.), (n + i, -px), (2 * n + i, -.3)], -np.inf, rf - m - pz)
@@ -223,9 +226,8 @@ class Plan:
         for i in (0, n - 1):
             for o in (0, n, 4 * n): row([(o + i, 1.), (o + (1 if i == 0 else n - 2), -1.)], 0, 0)
         for i in range(2 * n): row([(2 * n + i, 1.)], 0, np.inf)
-        A = sp.csc_matrix((V, (R, C)), shape=(r, 5 * n)); pr = osqp.OSQP(); pr.setup(sp.triu(H, format="csc"), np.r_[2 * qz, 2 * qp, np.full(n, 5.), np.full(n, 1.), 2 * qr], A, np.array(lo), np.array(hi), verbose=False, eps_abs=1.5e-4, eps_rel=1.5e-4, max_iter=6000)
-        if "v" in s.ws: pr.warm_start(*s.ws["v"])
-        z = pr.solve(raise_error=False); z = finite(pr, z); s.ws["v"] = (z.x, z.y); s.vstat = z.info.status; x = z.x; s.vslack = float(np.max(x[2 * n:3 * n])); s.vslack_t = float(s.t[idx][np.argmax(x[2 * n:3 * n])])
+        if s.start: [row([(o, 1.)], s.start[k], s.start[k]) for o, k in ((0, 'z'), (n, 'th'), (4 * n, 'ro'))]
+        A = sp.csc_matrix((V, (R, C)), shape=(r, 5 * n)); x, s.vstat = qp(H, np.r_[2 * qz, 2 * qp_, np.full(n, 5.), np.full(n, 1.), 2 * qr], A, np.array(lo), np.array(hi)); s.vslack = float(np.max(x[2 * n:3 * n])); s.vslack_t = float(s.t[idx][np.argmax(x[2 * n:3 * n])])
         from scipy.interpolate import CubicSpline; a, b = CubicSpline(s.t[idx], x[:n]), CubicSpline(s.t[idx], x[n:2 * n]); s.z, s.za, s.th, s.tha = a(s.t), a(s.t, 2), b(s.t), b(s.t, 2); b = CubicSpline(s.t[idx], x[4 * n:]); s.ro, s.roa = b(s.t), b(s.t, 2)
 
     # ------------------------------------------------------------ hoof paths and joint angles
@@ -360,7 +362,7 @@ class Walk:
         mujoco.mj_forward(m, d); J = np.zeros((3, m.nv)); Js = [np.zeros((3, m.nv)) for _ in LEGS]; dz = np.zeros(4); tau = np.zeros((4, 4)); lam = np.ones(4); FM = np.zeros((m.nv, m.nv)); fcon = np.zeros(4); fz_f = np.zeros(4); Fd = np.zeros((4, 3))
         s.frames = []; mon = dict(lock=0., sq=np.zeros((4, 4)), pkf=np.zeros((4, 4)), wfr=np.zeros((4, 4)), I=0., Imin=0., E=0., slip=np.zeros(4), slipv=0., strike={}, grf=np.zeros(4), track=0., tz=0., tilt=0., acc=0., accn=0, jerk=0., tend=0., sat=0, headroom=1.)
         J4 = np.zeros((4, 3, 4)); bias = np.zeros((4, 4)); M4 = np.zeros((4, 4, 4)); gT = np.zeros(4); land = np.zeros((4, 3)); has = np.zeros(4, bool); xw = np.zeros(16); mn = np.zeros(64); dqo = np.zeros((4, 4)); gain = np.array([P[k] for k in ("kpj", "kdj", "kpst", "kdst", "kpc", "kdc", "kpr", "kdr", "wtau", "seek", "dive")], float); fell = None; cf = np.zeros(6)
-        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; back = False; tries = {}; sid = -1; bt = 0
+        ph, r, r0 = 0., 1., 1.; hold = 0.; calm = 0.; catch = -1; rel = 0.; off = np.zeros((4, 3)); fade = np.ones(4); anch = d.site_xpos[s.sites].copy(); hasp = np.ones(4, bool); cdo = np.zeros(2); was = np.ones(4, bool); xs0 = anch.copy(); s.clock = []; s.events = []; late = 0.; early = np.zeros(4, bool); tw = 0.; shr = np.ones(4); lost = False; seen = np.full(4, -9.); sid = -1; tl0 = 0.; nre = 0; stuck = 0; xre = -9.; s.landed = []; s.plans = [(0., pl)]
         last_v = np.zeros(3); w4 = np.sqrt(np.array([1., 1., 1.6, 30., 30., 10.]))
         for it in range(N):
             t = it * dt
@@ -374,40 +376,48 @@ class Walk:
                 if rx:
                     vs = np.hypot(*(xs - xs0)[:, :2].T) / h; xs0 = xs; anch[down & ~hasp] = xs[down & ~hasp]; hasp = down.copy(); drift = np.where(down, np.hypot(*(xs - anch)[:, :2].T), 0); err = float(np.hypot(*(com[:2] - cd[:2]))); tl = mn[13]
                     si = int(F["sid"][kf])
-                    if si < 0 <= sid and catch < 0 and not back:                          # a swing just ended: is the hoof where it should be?
-                        st = pl.steps[sid]; j = LEGS.index(st["l"]); e = np.abs(xs[j] - st["b"])
-                        if (np.hypot(e[0], e[1]) > .06 or e[2] > .035) and tries.get(sid, 0) < 3: catch = j; back = True; bt = int(st["t0"] / h) - 2; tries[sid] = tries.get(sid, 0) + 1; s.events.append((round(t, 2), "retry " + LEGS[j]))
-                    sid = si if si >= 0 else sid if back or catch >= 0 else -1
-                    late = late + h if (con & (fcon <= 2)).any() and ((phr < .999) & con).any() else 0.; sw = np.where(~con)[0]
+                    if si != sid:
+                        if sid >= 0:                                                       # a swing just ended: is the hoof where it should be?
+                            st = pl.steps[sid]; j = LEGS.index(st["l"]); e = np.abs(xs[j] - st["b"]); s.landed.append((j, tl0, t, *xs[j]))
+                            if np.hypot(e[0], e[1]) > .05 or e[2] > .03: lost = True; s.events.append((round(t, 2), "missed step " + LEGS[j]))
+                        tl0 = t; sid = si
+                    if not lost and any(con[j] and F["con"][kf, j] and np.hypot(*(xs[j] - F["goal"][kf, j])[:2]) > .042 for j in range(4)): lost = True; s.events.append((round(t, 2), "slid"))
+                    sw = np.where(~con)[0]; late = late + h if not len(sw) and (con & (fcon <= 2)).any() and ((phr < .999) & con).any() else 0.
                     slipping = bool((drift > .018).any() and (vs[down] > .06).any()); trip = err > P.get("r_err", .032) or tl > P.get("r_tilt", 3.) * D or slipping
-                    if late > 0 or trip:
-                        if hold == 0: s.events.append((round(t, 2), "late" if not trip else "slip" if slipping else "push"))
+                    if hold > 0 and len(sw) and not trip and catch < 0 and not lost: hold = 0.          # already lifted: finish the step, do not hang on three legs
+                    over = hold > 2.0 and (late > 0 or trip)                                 # waited long enough: whatever holds it up, plan again from this stance
+                    if over: lost = True
+                    if (late > 0 or trip or (lost and hold == 0)) and not over:
+                        if hold == 0: s.events.append((round(t, 2), "late" if not trip and not lost else "settle" if not trip else "slip" if slipping else "push"))
                         hold += h; calm = 0.
                         if trip and len(sw) and catch < 0 and rel <= 0: catch = int(sw[0]); s.events.append((round(t, 2), "catch " + LEGS[catch]))
                     elif hold > 0:
                         hold += h; calm = calm + h if err < .022 and np.hypot(*d.qvel[:2]) < .05 and (catch < 0 or fcon[catch] > 2) else 0.
-                        if calm > .15 or hold > 2.5:
-                            if catch >= 0:
-                                st = pl.steps[sid] if sid >= 0 else None; e = np.abs(xs[catch] - st["b"]) if st else np.zeros(3)
-                                if st and (np.hypot(e[0], e[1]) > .06 or e[2] > .035) and tries.get(sid, 0) < 3: back = True; bt = int(st["t0"] / h) - 2; tries[sid] = tries.get(sid, 0) + 1; s.events.append((round(t, 2), "retry " + LEGS[catch]))
-                                else: rel = .12
+                        if calm > .15 or hold > 2.0:
+                            if catch >= 0 or lost:                                          # standing again: plan the rest from here
+                                nre += 1; here = float(d.qpos[0]); stuck = stuck + 1 if here - xre < .12 else 0; xre = here; P2 = dict(P, stride=P["stride"] * (1, .85, .7, 1.1)[stuck % 4], clear=P["clear"] + .008 * min(stuck, 3)); R9 = d.xmat[1].reshape(3, 3)
+                                st0 = dict(feet={l: xs[j].copy() for j, l in enumerate(LEGS)}, c=com[:2].copy(), z=float(d.qpos[2]), th=float(np.arctan2(-R9[2, 0], R9[0, 0])), ro=float(np.arctan2(R9[2, 1], R9[2, 2])))
+                                try: x0n = float(np.mean([xs[j][0] - REST[l][0] for j, l in enumerate(LEGS)])); pl = Plan(pl.T, P2, x_goal=pl.goal, body=pl.body, x0=x0n, start=st0) if nre < 40 and x0n < pl.goal - .02 else pl; new = True
+                                except ValueError: new = False
+                                if new and pl.start is st0: F = pl.f; ph = 0.; r = r0 = 0.; kf = 0; con = F["con"][0].copy(); fp = F["fp"][0].copy(); phr = F["ph"][0].copy(); U = F["u"][0]; cdo[:] = 0; cd = F["cd"][0].copy(); early[:] = False; sid = si = -1; catch = -1; fold = F["fold"][0]; s.plans.append((t, pl)); s.events.append((round(t, 2), "replan"))
+                                elif catch >= 0: rel = .12
+                                lost = False
                             hold = 0.
                     if catch >= 0:
                         j = catch; con[j] = True; phr[j] = 1.
                         if rel > 0:
                             rel -= h; phr[j] = max(rel / .12, .025)
                             if rel <= 0: con[j] = False; catch = -1
-                    if back and ph <= bt: back = False; catch = -1; sid = -1                          # back where that step began: do it again, a bit higher
-                    want = 0. if hold > 0 or (catch >= 0 and not back) else -.8 if back else 1.; r0 = r; r += min(h * 6, max(-h * 8, want - r))
+                    tgt = np.where(con & (hold > 0), 1., phr); shr = np.where(tgt > shr, np.minimum(shr + 10 * h, tgt), np.maximum(shr - h / P["ramp"], tgt)); shr[~con] = 0.; unload = bool((shr > phr + .05)[con].any()); phr = np.where(con, shr, phr)      # while waiting, every planted hoof carries its share; unload again before going on
+                    want = 0. if hold > 0 or catch >= 0 or unload else 1.; r0 = r; r += min(h * 6, max(-h * 8, want - r))
                     lift = was & ~con; off[lift] = xs[lift] - F["fp"][kf][lift]; fade[lift] = 0.; was = con.copy(); fade = np.minimum(fade + h / .30, 1); fp += np.where(con[:, None], 0, off * (1 - mj(fade))[:, None])
-                    if si >= 0 and tries.get(si, 0): fp[:, 2] += np.where(con, 0, .025 * tries[si] * np.sin(np.pi * U) ** 2)
                     e2 = (xs - np.stack([F["fp"][kf][j] for j in range(4)]))[down]; tg = P.get("follow", .6) * e2[:, :2].mean(0) if len(e2) > 2 else cdo; cdo = cdo + np.clip(tg - cdo, -.08 * h, .08 * h)
                 for j in range(4):
                     mujoco.mj_jacSite(m, d, J, None, s.sites[j]); ix = s.dofs[j]; k = s.sld[j]; J4[j] = J[:, ix]; J4[j, :, 3] += J[:, k]; bias[j] = d.qfrc_bias[ix]; bias[j, 3] += d.qfrc_bias[k]
                     if not con[j]: Ml = FM[s.ixg[j]]; Ml[:, 3] += FM[ix, k]; Ml[3] += FM[k, ix]; Ml[3, 3] += FM[k, k]; M4[j] = Ml
                     gT[j] = np.interp(q[j, 3], *s.gast[j])
-                rd = (r - r0) / h
-                bad = K.step(q, qd, d.xmat[1].reshape(3, 3).copy(), d.qpos[:3].copy(), d.qvel[:3].copy(), d.qvel[3:6].copy(), com.copy(), xs, J4, bias, M4, fcon, gT, gT, con, cd, F["vd"][kf] * r, F["ad"][kf] * r * r + F["vd"][kf] * rd, float(F["th"][kf]), float(F["thd"][kf]) * r, float(F["tha"][kf]) * r * r, float(F["ro"][kf]), float(F["rod"][kf]) * r, float(F["roa"][kf]) * r * r,
+                rd = (r - r0) / h; seen[fcon > 2] = t; feff = np.where((fcon <= 2) & con & (t - seen < P["grip_hold"]), 2.5, fcon)                 # keep pushing on a hoof that bounced for an instant
+                bad = K.step(q, qd, d.xmat[1].reshape(3, 3).copy(), d.qpos[:3].copy(), d.qvel[:3].copy(), d.qvel[3:6].copy(), com.copy(), xs, J4, bias, M4, feff, gT, gT, con, cd, F["vd"][kf] * r, F["ad"][kf] * r * r + F["vd"][kf] * rd, float(F["th"][kf]), float(F["thd"][kf]) * r, float(F["tha"][kf]) * r * r, float(F["ro"][kf]), float(F["rod"][kf]) * r, float(F["roa"][kf]) * r * r,
                              F["qv"][kf] * r, F["qa"][kf] * r * r, fold, fp, phr, s.geo, s.sgn, s.GEN, s.pk, s.rt, s.wf, G, s.M, gain, dz, lam, land, has, xw, mn, tau, dqo, Fd, s.muk)
                 ph = max(ph + r, 0.); s.clock.append(ph); tw += h * (r < .5)
                 if ph >= pl.nf + 1: break
@@ -434,7 +444,7 @@ class Walk:
             if s.rec and it % int(every / dt) == 0: s.frames.append(np.r_[t, d.qpos.copy(), fcon, np.abs(d.ctrl[s.acts]).ravel(), Fd.ravel()])
         mon.update(sq=mn[16:32].reshape(4, 4), pkf=mn[32:48].reshape(4, 4), wfr=mn[48:64].reshape(4, 4), I=mn[2], Imin=mn[3], E=mn[1], sat=mn[4], track=mn[5], tz=mn[6], tilt=mn[0])
         n = max(1, it // n2); T = max(it * dt, dt); X = float(d.qpos[0]); rms = np.sqrt(mon["sq"] / n)
-        return dict(ok=fell is None, fell=fell, T=round(T, 2), x=round(X, 3), v=round(X / T, 4), peak=mon["pkf"].max(0).round(2).tolist(), peak_all=mon["pkf"].round(3).tolist(), rms=(rms / s.rt).max(0).round(2).tolist(), rms_all=(rms / s.rt).round(3).tolist(), speed=mon["wfr"].max(0).round(2).tolist(),
+        return dict(replans=nre, ok=fell is None, fell=fell, T=round(T, 2), x=round(X, 3), v=round(X / T, 4), peak=mon["pkf"].max(0).round(2).tolist(), peak_all=mon["pkf"].round(3).tolist(), rms=(rms / s.rt).max(0).round(2).tolist(), rms_all=(rms / s.rt).round(3).tolist(), speed=mon["wfr"].max(0).round(2).tolist(),
                     bus_A=round(mon["I"], 1), E=round(mon["E"], 0), cot=round(mon["E"] / (s.M * G * max(X, .1)), 2), slip_mm=(mon["slip"] * 1e3).round(0).tolist(), slip_v=round(mon["slipv"], 2), grf=mon["grf"].round(0).tolist(), track_mm=round(mon["track"] * 1e3, 1), tz_mm=round(mon["tz"] * 1e3, 1),
                     tilt_deg=round(mon["tilt"] / D, 1), acc_rms=round(float(np.sqrt(mon["acc"] / max(mon["accn"], 1))), 3), lock_Nm=round(mon["lock"], 1), tendon_N=round(mon["tend"]), sat=mon["sat"] / n, events=s.events, wait=round(tw, 2), strike={a: [round(b[0]), round(b[1], 2), round(b[2], 1)] for a, b in mon["strike"].items()})
 
