@@ -104,6 +104,7 @@ html { background: var(--bg); } body { margin: 0; overflow-x: clip; }
 .ba td.n, .lim td.n { white-space: nowrap; }
 .good { color: var(--ok); } .badc { color: var(--bad); }
 @media (max-width: 600px) { .lim thead { display: none; } .lim tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 0; } .lim tr + tr { border-top: 1px solid var(--rule); } .lim tr + tr td { border-top: 0; } .lim td { padding: 1px 0; white-space: normal; text-align: left; } .lim td[data-l]::before { content: attr(data-l) " "; color: var(--ink2); font: 400 12.5px var(--f-body); } }
+th.n{text-align:right!important}
 </style>
 </head>
 <body>
